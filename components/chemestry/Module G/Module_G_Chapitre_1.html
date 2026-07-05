@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module G · Chapitre 1 — Le bilan stœchiométrique</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..900,0..100&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAF6F0;--bg-card:#F4EEE3;--bg-elevated:#FFFCF7;--bg-warm:#EFE6D6;
+  --ink:#1A1612;--ink-soft:#3D3833;--ink-muted:#7A736B;--ink-faint:#B5AEA4;
+  --accent:#1B3A4B;--accent-soft:#2D5366;--accent-tint:#E0E8EC;
+  --warn:#B14E3A;--warn-soft:#D17A66;--warn-tint:#F5E2DC;
+  --valid:#4F6E55;--valid-soft:#7A9180;--valid-tint:#E3EBE2;
+  --gold:#A68B3F;--gold-deep:#7d6726;--gold-tint:#F2E9CC;
+  --crit:#8B2F1E;--crit-tint:#F0DAD4;
+  --rule:rgba(26,22,18,0.10);--rule-soft:rgba(26,22,18,0.04);
+  --shadow:0 1px 2px rgba(26,22,18,0.04),0 4px 16px rgba(26,22,18,0.04);
+  --shadow-lg:0 4px 12px rgba(26,22,18,0.06),0 24px 48px rgba(26,22,18,0.08);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(circle at 15% 5%,rgba(27,58,75,0.04) 0%,transparent 45%),radial-gradient(circle at 85% 95%,rgba(177,78,58,0.03) 0%,transparent 45%);min-height:100vh}
+
+/* TYPO */
+.display-lg{font-family:'Fraunces',Georgia,serif;font-weight:400;font-variation-settings:"opsz" 96;font-size:clamp(2rem,4.5vw,3.25rem);line-height:1.05;letter-spacing:-0.02em}
+.display-md{font-family:'Fraunces',Georgia,serif;font-weight:500;font-variation-settings:"opsz" 48;font-size:clamp(1.5rem,2.8vw,2.1rem);line-height:1.15;letter-spacing:-0.015em}
+.display-sm{font-family:'Fraunces',Georgia,serif;font-weight:500;font-variation-settings:"opsz" 24;font-size:1.35rem;line-height:1.2}
+.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:0.72rem;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:var(--ink-muted)}
+h3.sub{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:1.5rem;margin:2.5rem 0 1rem;color:var(--ink);letter-spacing:-0.01em}
+h4.sub{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:1.15rem;margin:1.75rem 0 0.75rem;color:var(--accent)}
+p{margin-bottom:1.1rem;color:var(--ink-soft)}
+strong{color:var(--ink);font-weight:600}
+em{color:var(--accent-soft);font-style:italic}
+.mono{font-family:'IBM Plex Mono',monospace;font-size:0.85em;background:var(--bg-warm);padding:0.1em 0.4em;border-radius:3px;color:var(--accent)}
+
+/* LAYOUT */
+.container{max-width:1080px;margin:0 auto;padding:0 clamp(1.2rem,4vw,2.5rem)}
+
+/* HEADER */
+.chap-head{padding:clamp(2rem,5vw,3.5rem) 0 1.5rem;border-bottom:1px solid var(--rule);position:relative}
+.chap-head::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent)}
+.crumb{display:flex;align-items:center;gap:0.6rem;font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:var(--ink-muted);margin-bottom:1.25rem;flex-wrap:wrap}
+.crumb a{color:var(--accent);text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.crumb span{color:var(--ink-faint)}
+.head-row{display:flex;align-items:flex-start;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
+.badge{font-family:'IBM Plex Mono',monospace;font-size:0.7rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;padding:0.4rem 0.8rem;border-radius:4px;white-space:nowrap;display:inline-block}
+.badge-moy{background:var(--gold-tint);color:var(--gold-deep);border:1px solid var(--gold)}
+.badge-ele{background:var(--warn-tint);color:var(--warn);border:1px solid var(--warn-soft)}
+.badge-crit{background:var(--crit-tint);color:var(--crit);border:1px solid var(--crit)}
+.chap-sub{font-family:'Fraunces',Georgia,serif;font-weight:300;font-style:italic;font-size:clamp(1rem,1.8vw,1.25rem);color:var(--ink-soft);margin-top:0.75rem;max-width:640px}
+
+/* TABS */
+.tabbar{position:sticky;top:0;z-index:40;background:rgba(250,246,240,0.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule);margin-bottom:2.5rem}
+.tabs{display:flex;gap:0.25rem;overflow-x:auto;padding:0.5rem 0;scrollbar-width:thin}
+.tab{font-family:'IBM Plex Mono',monospace;font-size:0.78rem;font-weight:500;letter-spacing:0.04em;color:var(--ink-muted);background:none;border:none;padding:0.6rem 0.9rem;border-radius:5px;cursor:pointer;white-space:nowrap;transition:all 0.15s ease;display:flex;align-items:center;gap:0.45rem}
+.tab:hover{background:var(--bg-warm);color:var(--ink-soft)}
+.tab.active{background:var(--accent);color:#FAF6F0}
+.tab-n{font-size:0.68rem;opacity:0.6}
+.tab.active .tab-n{opacity:0.85}
+
+/* PANELS */
+.panel{display:none;animation:fade 0.4s ease}
+.panel.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.panel-pad{padding-bottom:4rem}
+
+/* CALLOUTS */
+.callout{background:var(--accent-tint);border-left:4px solid var(--accent);padding:1.1rem 1.4rem;border-radius:0 6px 6px 0;margin:1.5rem 0}
+.callout p{margin:0;color:var(--accent-soft);font-size:0.95rem}
+.callout p strong{color:var(--accent)}
+.callout.warn{background:var(--warn-tint);border-left-color:var(--warn)}
+.callout.warn p{color:var(--warn)}.callout.warn p strong{color:var(--warn)}
+.callout.gold{background:var(--gold-tint);border-left-color:var(--gold)}
+.callout.gold p{color:var(--gold-deep)}.callout.gold p strong{color:var(--gold-deep)}
+.callout.valid{background:var(--valid-tint);border-left-color:var(--valid)}
+.callout.valid p{color:var(--valid)}.callout.valid p strong{color:#3c553f}
+
+/* LISTS */
+ul.clean,ol.clean{padding-left:0;margin:1rem 0;list-style:none}
+ul.clean li{position:relative;padding-left:1.5rem;margin-bottom:0.6rem;color:var(--ink-soft)}
+ul.clean li::before{content:"";position:absolute;left:0;top:0.65em;width:0.55rem;height:1px;background:var(--accent)}
+ol.steps{counter-reset:st;padding-left:0;margin:1.25rem 0;list-style:none}
+ol.steps li{position:relative;padding-left:2.6rem;margin-bottom:0.85rem;color:var(--ink-soft);min-height:1.8rem}
+ol.steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:-0.05em;width:1.8rem;height:1.8rem;background:var(--accent);color:#FAF6F0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:0.85rem;font-weight:600}
+
+/* FORMULA BOX */
+.fbox{background:var(--ink);color:#E8E2D6;border-radius:8px;padding:1.5rem 1.6rem;margin:1.5rem 0;box-shadow:var(--shadow-lg);position:relative;overflow:hidden}
+.fbox::before{content:"";position:absolute;top:0;left:0;width:70px;height:70px;background:linear-gradient(135deg,var(--accent) 0%,transparent 70%);opacity:0.35}
+.fbox-label{font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:0.85rem;position:relative}
+.fbox-eq{font-family:'IBM Plex Mono',monospace;font-size:1.15rem;color:#FAF6F0;line-height:1.9;font-weight:500}
+.fbox-eq .big{font-size:1.35rem}
+.fbox-note{font-family:'IBM Plex Mono',monospace;font-size:0.8rem;color:#B9B1A2;margin-top:0.85rem;line-height:1.6}
+.fbox-note em{color:var(--warn-soft);font-style:normal;font-weight:500}
+.fbox-grid{display:grid;gap:0.6rem;margin-top:0.5rem}
+.unit{color:var(--gold);font-size:0.82rem}
+
+/* GENERIC TABLE */
+.table-wrap{overflow-x:auto;margin:1.5rem 0;border-radius:6px;background:var(--bg-elevated);border:1px solid var(--rule);box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;font-size:0.9rem}
+thead{background:var(--accent);color:#FAF6F0}
+th{padding:0.8rem 0.95rem;text-align:left;font-family:'IBM Plex Mono',monospace;font-size:0.68rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;white-space:nowrap}
+td{padding:0.75rem 0.95rem;border-bottom:1px solid var(--rule-soft);color:var(--ink-soft);vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:var(--bg-warm)}
+td.mono,th.mono{font-family:'IBM Plex Mono',monospace}
+
+/* BILAN TABLE (signature du module G) */
+.bilan-wrap{overflow-x:auto;margin:1.5rem 0;border-radius:8px;border:1px solid var(--accent);box-shadow:var(--shadow-lg)}
+table.bilan{width:100%;border-collapse:collapse;font-family:'IBM Plex Mono',monospace;font-size:0.88rem;background:var(--bg-elevated)}
+table.bilan th{background:var(--accent);color:#FAF6F0;text-align:center;padding:0.7rem 0.85rem;font-size:0.82rem;letter-spacing:0.02em;text-transform:none}
+table.bilan th.rowlab{background:var(--accent-soft);text-align:left}
+table.bilan td{text-align:center;padding:0.7rem 0.85rem;border-bottom:1px solid var(--rule);border-left:1px solid var(--rule-soft);font-weight:500;color:var(--ink)}
+table.bilan td.rowlab{text-align:left;background:var(--bg-warm);color:var(--ink-soft);font-weight:500;white-space:nowrap;border-left:none}
+table.bilan tr:last-child td{border-bottom:none}
+.bilan .lim{background:var(--crit-tint);color:var(--crit);font-weight:600}
+.bilan .exc{background:var(--gold-tint);color:var(--gold-deep);font-weight:600}
+.bilan .react-tag{display:block;font-size:0.66rem;letter-spacing:0.04em;margin-top:0.2rem;text-transform:uppercase}
+.bilan-cap{font-family:'IBM Plex Mono',monospace;font-size:0.72rem;letter-spacing:0.06em;color:var(--ink-muted);margin:0.4rem 0 0;text-align:center}
+
+/* WORKED EXAMPLES */
+.ex{background:var(--bg-elevated);border:1px solid var(--rule);border-radius:8px;padding:1.5rem 1.6rem;margin-bottom:1.4rem;box-shadow:var(--shadow)}
+.ex-head{display:flex;align-items:baseline;gap:0.8rem;margin-bottom:0.9rem;padding-bottom:0.7rem;border-bottom:1px solid var(--rule)}
+.ex-n{font-family:'Fraunces',Georgia,serif;font-weight:300;font-variation-settings:"opsz" 72;font-size:1.9rem;line-height:1;color:var(--accent);font-feature-settings:"lnum" 1}
+.ex-title{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:1.12rem;color:var(--ink);flex:1}
+.ex-statement{background:var(--bg-warm);border-radius:5px;padding:0.9rem 1.1rem;margin-bottom:1rem;font-size:0.96rem;color:var(--ink-soft)}
+.ex-statement strong{color:var(--ink)}
+.ex-sol{font-size:0.95rem}
+.ex-sol h5{font-family:'IBM Plex Mono',monospace;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);margin:1.1rem 0 0.5rem;font-weight:600}
+.calc{font-family:'IBM Plex Mono',monospace;font-size:0.9rem;background:var(--bg-card);border-left:3px solid var(--accent-soft);padding:0.7rem 1rem;margin:0.6rem 0;border-radius:0 4px 4px 0;line-height:1.8;color:var(--ink-soft);overflow-x:auto}
+.calc .res{color:var(--valid);font-weight:600}
+.ex-answer{background:var(--valid-tint);border-left:4px solid var(--valid);padding:0.8rem 1.1rem;border-radius:0 5px 5px 0;margin-top:1rem;font-size:0.95rem;color:#3c553f}
+.ex-answer strong{color:#2f432f}
+
+/* EXERCISES */
+.exo{background:var(--bg-elevated);border:1px solid var(--rule);border-radius:8px;margin-bottom:1rem;box-shadow:var(--shadow);overflow:hidden}
+.exo summary{padding:1.1rem 1.4rem;cursor:pointer;font-size:0.97rem;color:var(--ink);list-style:none;display:flex;align-items:flex-start;gap:0.8rem;transition:background 0.15s ease}
+.exo summary:hover{background:var(--bg-warm)}
+.exo summary::-webkit-details-marker{display:none}
+.exo-tag{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;font-weight:600;color:#FAF6F0;background:var(--accent);padding:0.25rem 0.55rem;border-radius:4px;white-space:nowrap;flex-shrink:0}
+.exo-q{flex:1}
+.exo-q .src{font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:var(--ink-muted);display:block;margin-top:0.3rem}
+.exo summary::after{content:"+";font-family:'IBM Plex Mono',monospace;font-size:1.2rem;color:var(--accent);flex-shrink:0;transition:transform 0.2s}
+.exo[open] summary::after{content:"−"}
+.exo-body{padding:0 1.4rem 1.3rem;border-top:1px solid var(--rule);font-size:0.93rem}
+.exo-body h5{font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--valid);margin:1rem 0 0.5rem;font-weight:600}
+
+/* QCM */
+.qcm-intro{background:var(--bg-card);border-radius:8px;padding:1.3rem 1.5rem;margin-bottom:1.75rem;border:1px solid var(--rule)}
+.q{background:var(--bg-elevated);border:1px solid var(--rule);border-radius:8px;padding:1.4rem 1.5rem;margin-bottom:1.1rem;box-shadow:var(--shadow)}
+.q-head{display:flex;gap:0.7rem;margin-bottom:1rem}
+.q-n{font-family:'IBM Plex Mono',monospace;font-size:0.78rem;font-weight:600;color:#FAF6F0;background:var(--accent);width:1.7rem;height:1.7rem;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.q-text{font-size:0.97rem;color:var(--ink);font-weight:500;flex:1}
+.q-text .src{font-family:'IBM Plex Mono',monospace;font-size:0.7rem;color:var(--ink-muted);font-weight:400;display:block;margin-top:0.3rem}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:0.7rem 1rem;margin-bottom:0.55rem;font-size:0.93rem;color:var(--ink-soft);cursor:pointer;font-family:inherit;transition:all 0.15s ease;display:flex;gap:0.6rem;align-items:flex-start}
+.opt:hover{border-color:var(--accent-soft);background:var(--bg-warm)}
+.opt .ltr{font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--accent);flex-shrink:0}
+.opt.correct{background:var(--valid-tint);border-color:var(--valid);color:#3c553f}
+.opt.correct .ltr{color:var(--valid)}
+.opt.wrong{background:var(--warn-tint);border-color:var(--warn);color:var(--warn)}
+.opt.wrong .ltr{color:var(--warn)}
+.opt.disabled{cursor:default;pointer-events:none;opacity:0.65}
+.opt.disabled.correct,.opt.disabled.wrong{opacity:1}
+.q-exp{margin-top:0.8rem;padding:0.85rem 1.1rem;background:var(--accent-tint);border-left:3px solid var(--accent);border-radius:0 5px 5px 0;font-size:0.9rem;color:var(--accent-soft);display:none}
+.q-exp.show{display:block;animation:fade 0.3s ease}
+.q-exp strong{color:var(--accent)}
+.scorebar{position:sticky;bottom:0;background:rgba(250,246,240,0.95);backdrop-filter:blur(10px);border-top:1px solid var(--rule);padding:1rem 0;margin-top:2rem}
+.scorebar-inner{display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap}
+.score-txt{font-family:'IBM Plex Mono',monospace;font-size:0.85rem;color:var(--ink);font-weight:500}
+.score-txt b{color:var(--accent);font-size:1.05rem}
+.progress{flex:1;min-width:140px;height:8px;background:var(--bg-warm);border-radius:99px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--valid));border-radius:99px;transition:width 0.4s ease}
+.btn-reset{font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:var(--accent);background:none;border:1px solid var(--accent);border-radius:5px;padding:0.4rem 0.8rem;cursor:pointer;transition:all 0.15s}
+.btn-reset:hover{background:var(--accent);color:#FAF6F0}
+
+/* MNEMO */
+.mnemo{background:var(--bg-elevated);border:1px solid var(--rule);border-radius:8px;padding:1.4rem 1.6rem;margin-bottom:1.2rem;box-shadow:var(--shadow)}
+.mnemo-h{display:flex;align-items:center;gap:0.7rem;margin-bottom:0.8rem}
+.mnemo-ic{width:2.1rem;height:2.1rem;background:var(--gold-tint);border:1px solid var(--gold);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.mnemo-t{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:1.1rem;color:var(--ink)}
+.mnemo p{margin-bottom:0.6rem}
+.mnemo p:last-child{margin-bottom:0}
+
+/* NAV */
+.chap-nav{display:flex;justify-content:space-between;gap:1rem;padding:2rem 0 1rem;border-top:1px solid var(--rule);margin-top:1rem;flex-wrap:wrap}
+.chap-nav a{font-family:'IBM Plex Mono',monospace;font-size:0.8rem;color:var(--accent);text-decoration:none;padding:0.7rem 1.1rem;border:1px solid var(--rule);border-radius:6px;transition:all 0.15s;background:var(--bg-elevated)}
+.chap-nav a:hover{background:var(--accent);color:#FAF6F0;border-color:var(--accent)}
+.chap-nav a.next{margin-left:auto}
+
+footer{padding:2.5rem 0 3rem;text-align:center;border-top:1px solid var(--rule)}
+footer p{font-family:'IBM Plex Mono',monospace;font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-muted);margin:0}
+
+@media print{.tabbar,.scorebar,.chap-nav{display:none}.panel{display:block!important}}
+</style>
+</head>
+<body>
+<style>
+.ares-nav{position:static;background:#FFFCF7;border-bottom:1px solid rgba(26,22,18,0.10);font-family:'IBM Plex Sans',system-ui,sans-serif;}
+.ares-nav-inner{max-width:1080px;margin:0 auto;padding:9px clamp(1rem,4vw,2rem);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+.ares-nav-home{font-weight:600;font-size:14.5px;color:#1A1612;text-decoration:none;letter-spacing:-0.01em;display:flex;align-items:center;gap:7px;}
+.ares-nav-links{display:flex;gap:3px;flex-wrap:wrap;align-items:center;}
+.ares-nav-links .sep{color:#B5AEA4;font-size:12px;padding:0 3px;}
+.ares-nav-links a{font-size:13px;font-weight:600;color:#3D3833;text-decoration:none;padding:5px 11px;border-radius:999px;transition:background .15s ease,color .15s ease;line-height:1.1;}
+.ares-nav-links a:hover{background:#EFE6D6;color:#1A1612;}
+.ares-nav-links a.active{background:#1B3A4B;color:#FFFCF7;}
+.ares-nav-links a.ares-home-link{color:#1B3A4B;}
+@media (max-width:640px){.ares-nav-inner{padding:8px 14px;gap:8px;}.ares-nav-home{font-size:13.5px;}.ares-nav-links a{padding:5px 9px;font-size:12.5px;}}
+</style>
+
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="../index.html">⚗️ Chimie · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <span class="sep">·</span>
+    <a class="ares-home-link" href="../index.html">Accueil</a>
+    <span class="sep">·</span>
+    <a href="../Module%20A/Module_A_index.html" title="Module A — Fondamentaux & grandeurs">A</a>
+    <a href="../Module%20B/Module_B_index.html" title="Module B — Structure de la matière">B</a>
+    <a href="../Module%20C/Module_C_index.html" title="Module C — États de la matière & gaz">C</a>
+    <a href="../Module%20D/Module_D_index.html" title="Module D — Solutions & électrolytes">D</a>
+    <a href="../Module%20E/Module_E_index.html" title="Module E — Nomenclature & fonctions chimiques">E</a>
+    <a href="../Module%20F/Module_F_index.html" title="Module F — Réaction chimique — aspect qualitatif">F</a>
+    <a href="Module_G_index.html" class="active" title="Module G — Réaction chimique — aspect quantitatif">G</a>
+    <a href="../Module%20H/module-H-index.html" title="Module H — Équilibre chimique">H</a>
+  </div>
+</div></nav>
+
+
+<header class="chap-head">
+  <div class="container">
+    <div class="crumb">
+      <a href="Module_G_index.html">Module G · Réaction quantitative</a><span>›</span><span>Chapitre 1</span>
+    </div>
+    <div class="head-row">
+      <div>
+        <div class="eyebrow">Chapitre 1 · Stœchiométrie</div>
+        <h1 class="display-lg" style="margin-top:0.4rem">Le bilan stœchiométrique</h1>
+        <p class="chap-sub">La méthode du tableau <em> n<sub>i</sub> / n<sub>r</sub> / n<sub>f</sub></em> — l'outil unique qui résout tous les problèmes quantitatifs du module.</p>
+      </div>
+      <span class="badge badge-ele">Criticité élevée</span>
+    </div>
+  </div>
+</header>
+
+<div class="tabbar">
+  <div class="container">
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-p="cours"><span class="tab-n">01</span>Cours</button>
+      <button class="tab" data-p="formules"><span class="tab-n">02</span>Formules &amp; repères</button>
+      <button class="tab" data-p="exemples"><span class="tab-n">03</span>Exemples résolus</button>
+      <button class="tab" data-p="exos"><span class="tab-n">04</span>Exercices</button>
+      <button class="tab" data-p="qcm"><span class="tab-n">05</span>QCM</button>
+      <button class="tab" data-p="mnemo"><span class="tab-n">06</span>Astuces &amp; mnémo</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- ════════ 01 COURS ════════ -->
+<section class="panel active panel-pad" id="cours">
+
+  <p class="lede" style="font-family:'Fraunces',serif;font-weight:300;font-size:1.2rem;color:var(--ink-soft);margin-bottom:1.5rem">La stœchiométrie est la discipline qui traite du calcul des quantités de matière — réactifs <em>et</em> produits — impliquées dans une réaction, à partir de l'équation qui la décrit.</p>
+
+  <div class="callout">
+    <p><strong>Pourquoi ce chapitre est la fondation du module.</strong> Toutes les questions quantitatives de l'ARES (réactif limitant, rendement, titrage) se résolvent avec <em>un seul et même outil</em> : le bilan de matière en tableau. Le maîtriser ici, c'est avoir débloqué 12,5 % du concours (10 questions sur 80, dont la notion la plus testée de toutes les éditions).</p>
+  </div>
+
+  <h3 class="sub">1 · Les 3 étapes préalables (avant tout calcul)</h3>
+  <p>Le syllabus UNamur impose un réflexe systématique avant de toucher au moindre nombre :</p>
+  <ol class="steps">
+    <li><strong>Lire complètement l'énoncé.</strong> Repérer toutes les données chiffrées et leurs unités, et identifier précisément l'inconnue demandée.</li>
+    <li><strong>Pondérer l'équation.</strong> « Pondérer » est le vocabulaire UNamur pour <em>équilibrer</em> : ajuster les coefficients pour que chaque élément soit conservé (autant d'atomes à gauche qu'à droite). C'est l'étape la plus souvent bâclée — et la plus piégeuse.</li>
+    <li><strong>Identifier données et inconnues.</strong> Noter ce qu'on a (<span class="mono">m</span>, <span class="mono">V</span>, <span class="mono">C</span>…) et ce qu'on cherche.</li>
+  </ol>
+
+  <div class="callout warn">
+    <p><strong>⚠ Une équation non pondérée fausse TOUT.</strong> Les rapports stœchiométriques (le cœur de la méthode) lisent directement les coefficients. Si l'équation est mal équilibrée, chaque ligne du tableau sera fausse. Vérifier la conservation des atomes <em>et</em> des charges avant de continuer.</p>
+  </div>
+
+  <h3 class="sub">2 · La lecture molaire d'une équation</h3>
+  <p>Une équation pondérée se lit <strong>en moles</strong>, jamais en masses ni en volumes directement. Pour la synthèse de l'ammoniac :</p>
+  <div class="fbox">
+    <div class="fbox-label">Lecture molaire</div>
+    <div class="fbox-eq">N₂ &nbsp;+&nbsp; 3 H₂ &nbsp;→&nbsp; 2 NH₃</div>
+    <div class="fbox-note"><em>1 mole</em> de N₂ réagit avec <em>3 moles</em> de H₂ pour donner <em>2 moles</em> de NH₃.<br>Les coefficients sont des <em>rapports de moles</em>, pas de grammes.</div>
+  </div>
+  <p>De cette lecture découlent les <strong>rapports stœchiométriques</strong>, qui relient les quantités de toutes les espèces entre elles. Pour <span class="mono">aA + bB → cC + dD</span> :</p>
+  <div class="fbox">
+    <div class="fbox-label">Rapports stœchiométriques</div>
+    <div class="fbox-eq" style="font-size:1.05rem">n<sub>B</sub>/n<sub>A</sub> = b/a &nbsp;·&nbsp; n<sub>C</sub>/n<sub>A</sub> = c/a &nbsp;·&nbsp; n<sub>D</sub>/n<sub>A</sub> = d/a</div>
+    <div class="fbox-note">Connaissant la quantité d'<em>une</em> espèce, on en déduit toutes les autres :<br>n<sub>B</sub> = (b/a) × n<sub>A</sub>, etc.</div>
+  </div>
+
+  <h3 class="sub">3 · La méthode de résolution en 3 étapes (A · B · C)</h3>
+  <p>C'est la colonne vertébrale du module, valable pour <strong>tous</strong> les problèmes quantitatifs :</p>
+
+  <h4 class="sub">A — Transformer les données en quantité de matière (mol)</h4>
+  <p>On convertit chaque donnée (masse, volume de solution, volume de gaz) en moles, avec les outils du Module A :</p>
+  <ul class="clean">
+    <li>une masse : <span class="mono">n = m / M</span></li>
+    <li>un volume de solution + concentration : <span class="mono">n = C · V</span></li>
+    <li>un volume de gaz (CNTP) : <span class="mono">n = V / V<sub>m</sub></span> avec <span class="mono">V<sub>m</sub> = 22,4 L/mol</span></li>
+    <li>un nombre de particules : <span class="mono">n = N / N<sub>A</sub></span></li>
+  </ul>
+
+  <h4 class="sub">B — Faire le bilan de matière en tableau (3 lignes)</h4>
+  <p>C'est <em>l'outil signature</em> du module. Une colonne par espèce, trois lignes :</p>
+  <div class="bilan-wrap">
+    <table class="bilan">
+      <thead>
+        <tr><th class="rowlab">aA + bB → cC + dD</th><th>A</th><th>B</th><th>C</th><th>D</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="rowlab">n<sub>i</sub> — initiales</td><td>n<sub>A,i</sub></td><td>n<sub>B,i</sub></td><td>0</td><td>0</td></tr>
+        <tr><td class="rowlab">n<sub>r</sub> — qui réagissent</td><td>− a·x</td><td>− b·x</td><td>+ c·x</td><td>+ d·x</td></tr>
+        <tr><td class="rowlab">n<sub>f</sub> — finales</td><td>n<sub>A,i</sub>−a·x</td><td>n<sub>B,i</sub>−b·x</td><td>+c·x</td><td>+d·x</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul class="clean">
+    <li><strong>Ligne n<sub>i</sub></strong> : quantités initiales. Les produits valent généralement <span class="mono">0</span> au départ.</li>
+    <li><strong>Ligne n<sub>r</sub></strong> : quantités qui réagissent. <em>Signe « − » pour les réactifs</em> (ils disparaissent), <em>signe « + » pour les produits</em> (ils apparaissent). Ces quantités respectent les rapports stœchiométriques.</li>
+    <li><strong>Ligne n<sub>f</sub></strong> : quantités finales = <span class="mono">n<sub>i</sub> + n<sub>r</sub></span> (en tenant compte des signes).</li>
+  </ul>
+  <p>Dans ce chapitre, on suppose qu'<strong>un seul réactif est donné</strong> (ou que les proportions sont exactes) : la réaction étant complète, ce réactif est entièrement consommé. La gestion de deux réactifs en quantités quelconques — et donc du réactif limitant — fait l'objet du <a href="Module_G_Chapitre_2.html" style="color:var(--accent)">chapitre&nbsp;2</a>.</p>
+
+  <h4 class="sub">C — Reconvertir les n<sub>f</sub> pour répondre</h4>
+  <p>On retransforme la quantité de matière finale de l'espèce demandée en masse, volume, concentration… selon la question :</p>
+  <ul class="clean">
+    <li>une masse : <span class="mono">m = n · M</span></li>
+    <li>un volume de gaz (CNTP) : <span class="mono">V = n · 22,4</span></li>
+    <li>une concentration : <span class="mono">C = n / V</span></li>
+  </ul>
+
+  <div class="callout gold">
+    <p><strong>Le schéma mental à graver :</strong> &nbsp; <span class="mono" style="background:none;color:inherit">donnée → (÷ M, ÷ V<sub>m</sub>, × C) → MOLES → tableau → MOLES → (× M, × V<sub>m</sub>, ÷ V) → réponse</span>. <br>On <em>entre</em> et on <em>sort</em> toujours par les moles. Le tableau ne travaille qu'en moles.</p>
+  </div>
+
+  <h3 class="sub">4 · Hypothèse du module : réactions complètes</h3>
+  <p>Le syllabus précise : <em>« Nous considérons, pour l'instant, toutes les réactions comme étant complètes ; les problèmes d'équilibre seront revus à la séance 8. »</em> Concrètement, dans tout le Module G :</p>
+  <ul class="clean">
+    <li>la réaction va jusqu'au bout — le réactif limitant est <strong>entièrement consommé</strong> ;</li>
+    <li>il n'y a <strong>pas de constante d'équilibre</strong>, pas de réaction inverse ;</li>
+    <li>l'écart entre la production théorique et la production réelle (le <em>rendement</em>) vient de pertes expérimentales, pas d'un équilibre. Les notions d'équilibre arrivent au Module H.</li>
+  </ul>
+
+  <h3 class="sub">5 · Lire vite une masse molaire (épreuve sans calculatrice)</h3>
+  <p>Le tableau périodique est <strong>fourni</strong> le jour J : aucune masse atomique n'est à mémoriser, mais il faut les <strong>lire et composer vite</strong>. Pour un composé, on additionne les masses atomiques pondérées par les indices de la formule :</p>
+  <div class="fbox">
+    <div class="fbox-label">Masse molaire d'un composé</div>
+    <div class="fbox-eq">M(composé) = Σ [ indice × M(atome) ]</div>
+    <div class="fbox-note">Ex. M(H₂SO₄) = 2×1 + 32 + 4×16 = <span style="color:#9fd3a8">98 g/mol</span><br><em>Sels hydratés</em> : ne pas oublier les molécules d'eau ! M(Na₂CO₃·10H₂O) inclut 10×18.</div>
+  </div>
+  <p>En pratique au concours, on arrondit souvent aux entiers (H≈1, C≈12, N≈14, O≈16, Na≈23, S≈32, Cl≈35,5) : les énoncés sont calibrés pour tomber juste de tête. On affine seulement si l'énoncé l'exige.</p>
+
+</section>
+
+<!-- ════════ 02 FORMULES ════════ -->
+<section class="panel panel-pad" id="formules">
+  <h3 class="sub" style="margin-top:0.5rem">Les conversions d'entrée/sortie (vers et depuis les moles)</h3>
+
+  <div class="fbox">
+    <div class="fbox-label">Masse ↔ moles</div>
+    <div class="fbox-eq big">n = m / M</div>
+    <div class="fbox-note">n <span class="unit">[mol]</span> &nbsp;·&nbsp; m <span class="unit">[g]</span> &nbsp;·&nbsp; M <span class="unit">[g/mol]</span><br>Réciproque : <span style="color:#FAF6F0">m = n · M</span></div>
+  </div>
+
+  <div class="fbox">
+    <div class="fbox-label">Concentration ↔ moles (solution)</div>
+    <div class="fbox-eq big">n = C · V</div>
+    <div class="fbox-note">n <span class="unit">[mol]</span> &nbsp;·&nbsp; C <span class="unit">[mol/L]</span> &nbsp;·&nbsp; V <span class="unit">[L]</span><br><em>Convertir les mL en L avant calcul</em> (÷ 1000).</div>
+  </div>
+
+  <div class="fbox">
+    <div class="fbox-label">Volume de gaz ↔ moles (CNTP)</div>
+    <div class="fbox-eq big">n = V / V<sub>m</sub></div>
+    <div class="fbox-note">V<sub>m</sub> = <span style="color:#9fd3a8">22,4 L/mol</span> aux CNTP (0 °C = 273 K, 1 atm)<br>Hors CNTP : passer par <span style="color:#FAF6F0">PV = nRT</span> (cf. Module C).</div>
+  </div>
+
+  <div class="fbox">
+    <div class="fbox-label">Nombre de particules ↔ moles</div>
+    <div class="fbox-eq big">n = N / N<sub>A</sub></div>
+    <div class="fbox-note">N<sub>A</sub> = 6,022 × 10²³ mol⁻¹</div>
+  </div>
+
+  <h3 class="sub">Le cœur stœchiométrique</h3>
+
+  <div class="fbox">
+    <div class="fbox-label">Masse molaire d'un composé</div>
+    <div class="fbox-eq big">M = Σ ( indice × M<sub>atome</sub> )</div>
+    <div class="fbox-note">Lecture directe sur le tableau périodique fourni.<br><em>Sels hydratés : inclure les H₂O.</em></div>
+  </div>
+
+  <div class="fbox">
+    <div class="fbox-label">Rapports stœchiométriques — pour aA + bB → cC + dD</div>
+    <div class="fbox-grid">
+      <div class="fbox-eq">n<sub>B</sub> = (b/a) · n<sub>A</sub></div>
+      <div class="fbox-eq">n<sub>C</sub> = (c/a) · n<sub>A</sub></div>
+      <div class="fbox-eq">n<sub>D</sub> = (d/a) · n<sub>A</sub></div>
+    </div>
+    <div class="fbox-note">Le coefficient devant chaque espèce est son « poids » molaire dans la réaction.</div>
+  </div>
+
+  <h3 class="sub">La structure du tableau de bilan</h3>
+  <div class="bilan-wrap">
+    <table class="bilan">
+      <thead><tr><th class="rowlab">Ligne</th><th>Rôle</th></tr></thead>
+      <tbody>
+        <tr><td class="rowlab">n<sub>i</sub></td><td style="text-align:left">Quantités <strong>initiales</strong> (produits = 0 en général)</td></tr>
+        <tr><td class="rowlab">n<sub>r</sub></td><td style="text-align:left"><strong>− réactifs</strong> qui disparaissent · <strong>+ produits</strong> qui apparaissent</td></tr>
+        <tr><td class="rowlab">n<sub>f</sub></td><td style="text-align:left">Quantités <strong>finales</strong> = n<sub>i</sub> + n<sub>r</sub></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout valid">
+    <p><strong>Vérification dimensionnelle systématique.</strong> Avant de répondre, contrôler que l'unité finale correspond à la question (g ? mol ? L ? mol/L ?) et que l'ordre de grandeur est plausible. Une masse de produit ne peut pas dépasser la somme des masses des réactifs (conservation de la masse).</p>
+  </div>
+</section>
+
+<!-- ════════ 03 EXEMPLES ════════ -->
+<section class="panel panel-pad" id="exemples">
+  <p style="margin-bottom:1.5rem">Cinq exemples résolus, du plus canonique (celui du syllabus UNamur) au plus transversal. Tous se résolvent avec le même tableau.</p>
+
+  <!-- EX 1 -->
+  <div class="ex">
+    <div class="ex-head"><span class="ex-n">1</span><span class="ex-title">Synthèse de l'ammoniac (exemple du syllabus)</span></div>
+    <div class="ex-statement">En supposant la réaction complète, calculer la masse d'ammoniac obtenue à partir de <strong>100 g de diazote</strong>, ainsi que la masse de dihydrogène nécessaire au minimum.</div>
+    <div class="ex-sol">
+      <h5>Étape A — pondérer & passer en moles</h5>
+      <div class="calc">N₂ + 3 H₂ → 2 NH₃  (équation pondérée)
+M(N₂) = 2 × 14,01 = 28,02 g/mol
+n(N₂) = 100 / 28,02 ≈ <span class="res">3,57 mol</span></div>
+      <h5>Étape B — bilan de matière</h5>
+      <div class="bilan-wrap">
+        <table class="bilan">
+          <thead><tr><th class="rowlab">N₂ + 3 H₂ → 2 NH₃</th><th>N₂</th><th>3 H₂</th><th>2 NH₃</th></tr></thead>
+          <tbody>
+            <tr><td class="rowlab">n<sub>i</sub></td><td>3,57</td><td>—</td><td>0</td></tr>
+            <tr><td class="rowlab">n<sub>r</sub></td><td>− 3,57</td><td>− 10,7 <span class="react-tag">= 3 × 3,57</span></td><td>+ 7,14 <span class="react-tag">= 2 × 3,57</span></td></tr>
+            <tr><td class="rowlab">n<sub>f</sub></td><td>0</td><td>—</td><td>7,14</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h5>Étape C — reconvertir</h5>
+      <div class="calc">M(H₂) = 2,02 g/mol → m(H₂) = 10,7 × 2,02 ≈ <span class="res">21,6 g</span>
+M(NH₃) = 14,01 + 3×1,01 = 17,04 g/mol → m(NH₃) = 7,14 × 17,04 ≈ <span class="res">121 g</span></div>
+      <div class="ex-answer"><strong>100 g de N₂ réagissent avec 21,6 g de H₂ pour former 121 g de NH₃.</strong> Contrôle de masse : 100 + 21,6 = 121,6 ≈ 121 ✓ (conservation respectée).</div>
+    </div>
+  </div>
+
+  <!-- EX 2 -->
+  <div class="ex">
+    <div class="ex-head"><span class="ex-n">2</span><span class="ex-title">Combustion — nombres ronds (calcul mental)</span></div>
+    <div class="ex-statement">On brûle complètement <strong>8 g de dihydrogène</strong> selon 2 H₂ + O₂ → 2 H₂O. Quelle masse d'eau obtient-on ? Quel volume de O₂ (CNTP) est consommé ?</div>
+    <div class="ex-sol">
+      <h5>A — moles</h5>
+      <div class="calc">M(H₂) = 2 g/mol → n(H₂) = 8 / 2 = <span class="res">4 mol</span></div>
+      <h5>B — tableau</h5>
+      <div class="bilan-wrap">
+        <table class="bilan">
+          <thead><tr><th class="rowlab">2 H₂ + O₂ → 2 H₂O</th><th>2 H₂</th><th>O₂</th><th>2 H₂O</th></tr></thead>
+          <tbody>
+            <tr><td class="rowlab">n<sub>i</sub></td><td>4</td><td>—</td><td>0</td></tr>
+            <tr><td class="rowlab">n<sub>r</sub></td><td>− 4</td><td>− 2 <span class="react-tag">= ½ × 4</span></td><td>+ 4 <span class="react-tag">= 1 × 4</span></td></tr>
+            <tr><td class="rowlab">n<sub>f</sub></td><td>0</td><td>—</td><td>4</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:0.88rem;color:var(--ink-muted)">Rapport H₂O/H₂ = 2/2 = 1 → n(H₂O) = 4 mol. Rapport O₂/H₂ = 1/2 → n(O₂) = 2 mol.</p>
+      <h5>C — reconvertir</h5>
+      <div class="calc">m(H₂O) = 4 × 18 = <span class="res">72 g</span>
+V(O₂) = 2 × 22,4 = <span class="res">44,8 L</span></div>
+      <div class="ex-answer"><strong>72 g d'eau</strong> ; <strong>44,8 L de O₂</strong> aux CNTP.</div>
+    </div>
+  </div>
+
+  <!-- EX 3 -->
+  <div class="ex">
+    <div class="ex-head"><span class="ex-n">3</span><span class="ex-title">Décomposition — volume de gaz dégagé</span></div>
+    <div class="ex-statement">On chauffe <strong>50 g de carbonate de calcium</strong> : CaCO₃ → CaO + CO₂. Quel volume de CO₂ (CNTP) se dégage ?</div>
+    <div class="ex-sol">
+      <h5>A — moles</h5>
+      <div class="calc">M(CaCO₃) = 40 + 12 + 3×16 = 100 g/mol
+n(CaCO₃) = 50 / 100 = <span class="res">0,5 mol</span></div>
+      <h5>B — rapport direct (équation 1:1:1)</h5>
+      <div class="calc">n(CO₂) = 1/1 × n(CaCO₃) = <span class="res">0,5 mol</span></div>
+      <h5>C — reconvertir</h5>
+      <div class="calc">V(CO₂) = 0,5 × 22,4 = <span class="res">11,2 L</span></div>
+      <div class="ex-answer"><strong>11,2 L de CO₂</strong> aux CNTP. Astuce : 0,5 mol de gaz = exactement la moitié de 22,4.</div>
+    </div>
+  </div>
+
+  <!-- EX 4 -->
+  <div class="ex">
+    <div class="ex-head"><span class="ex-n">4</span><span class="ex-title">Données en concentration & volume (précipitation)</span></div>
+    <div class="ex-statement">On verse <strong>100 mL de AgNO₃ 0,10 M</strong> dans un excès de NaCl : AgNO₃ + NaCl → AgCl↓ + NaNO₃. Quelle masse de précipité AgCl se forme ? (M(AgCl) = 143,5 g/mol)</div>
+    <div class="ex-sol">
+      <h5>A — moles (n = C·V)</h5>
+      <div class="calc">V = 100 mL = 0,100 L
+n(AgNO₃) = 0,10 × 0,100 = <span class="res">0,010 mol</span></div>
+      <h5>B — rapport 1:1</h5>
+      <div class="calc">n(AgCl) = n(AgNO₃) = <span class="res">0,010 mol</span></div>
+      <p style="font-size:0.88rem;color:var(--ink-muted)">NaCl est en excès → AgNO₃ impose l'avancement (le limitant est traité au ch. 2 ; ici l'énoncé le donne directement).</p>
+      <h5>C — reconvertir</h5>
+      <div class="calc">m(AgCl) = 0,010 × 143,5 = <span class="res">1,435 g</span></div>
+      <div class="ex-answer"><strong>1,435 g de AgCl</strong> précipitent.</div>
+    </div>
+  </div>
+
+  <!-- EX 5 -->
+  <div class="ex">
+    <div class="ex-head"><span class="ex-n">5</span><span class="ex-title">Sel hydraté — composer la masse molaire</span></div>
+    <div class="ex-statement">Quelle masse de carbonate de sodium décahydraté <strong>Na₂CO₃·10H₂O</strong> contient <strong>0,20 mol</strong> de Na₂CO₃ ? (Piège : ne pas oublier les 10 H₂O dans M.)</div>
+    <div class="ex-sol">
+      <h5>Composer M (avec l'eau de cristallisation)</h5>
+      <div class="calc">M(Na₂CO₃) = 2×23 + 12 + 3×16 = 106 g/mol
+M(10 H₂O) = 10 × 18 = 180 g/mol
+M(Na₂CO₃·10H₂O) = 106 + 180 = <span class="res">286 g/mol</span></div>
+      <h5>Convertir</h5>
+      <div class="calc">1 mol de sel hydraté contient 1 mol de Na₂CO₃
+→ n(sel) = 0,20 mol
+m = 0,20 × 286 = <span class="res">57,2 g</span></div>
+      <div class="ex-answer"><strong>57,2 g</strong> de Na₂CO₃·10H₂O. Si on avait oublié l'eau (M = 106), on aurait trouvé 21,2 g — une erreur classique des annales (2022-Q24).</div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ════════ 04 EXERCICES ════════ -->
+<section class="panel panel-pad" id="exos">
+  <p style="margin-bottom:1.5rem">Sept exercices, corrigés dépliables. Difficulté calibrée ARES : nombres conçus pour le calcul mental. Cache le corrigé, cherche, puis vérifie.</p>
+
+  <details class="exo">
+    <summary><span class="exo-tag">EX 1</span><span class="exo-q">Combien de moles de O₂ faut-il pour brûler complètement 0,40 mol de méthane ? CH₄ + 2 O₂ → CO₂ + 2 H₂O.</span></summary>
+    <div class="exo-body">
+      <h5>Corrigé</h5>
+      <div class="calc">Équation déjà pondérée. Rapport O₂/CH₄ = 2/1.
+n(O₂) = 2 × 0,40 = <span class="res">0,80 mol</span></div>
+      <p>On produit aussi n(CO₂) = 0,40 mol et n(H₂O) = 0,80 mol.</p>
+    </div>
+  </details>
+
+  <details class="exo">
+    <summary><span class="exo-tag">EX 2</span><span class="exo-q">Quelle masse de CO₂ se forme par combustion de 12 g de carbone ? C + O₂ → CO₂. (M(C)=12, M(CO₂)=44)</span></summary>
+    <div class="exo-body">
+      <h5>Corrigé</h5>
+      <div class="calc">n(C) = 12 / 12 = 1 mol
+Rapport CO₂/C = 1/1 → n(CO₂) = 1 mol
+m(CO₂) = 1 × 44 = <span class="res">44 g</span></div>
+    </div>
+  </details>
+
+  <details class="exo">
+    <summary><span class="exo-tag">EX 3</span><span class="exo-q">L'aluminium réagit avec le dioxygène : 4 Al + 3 O₂ → 2 Al₂O₃. À partir de 5,4 g d'Al, quelle masse d'alumine obtient-on ? (M(Al)=27, M(Al₂O₃)=102)</span></summary>
+    <div class="exo-body">
+      <h5>Corrigé</h5>
+      <div class="calc">n(Al) = 5,4 / 27 = 0,20 mol
+Rapport Al₂O₃/Al = 2/4 = 1/2 → n(Al₂O₃) = 0,20 / 2 = 0,10 mol
+m(Al₂O₃) = 0,10 × 102 = <span class="res">10,2 g</span></div>
+      <p>Piège classique : ne pas oublier que le coefficient de l'alumine (2) se rapporte à 4 Al, d'où le facteur ½.</p>
+    </div>
+  </details>
+
+  <details class="exo">
+    <summary><span class="exo-tag">EX 4</span><span class="exo-q">Quel volume de H₂ (CNTP) se dégage quand 0,10 mol de zinc réagit avec un excès d'acide ? Zn + 2 HCl → ZnCl₂ + H₂.</span></summary>
+    <div class="exo-body">
+      <h5>Corrigé</h5>
+      <div class="calc">Rapport H₂/Zn = 1/1 → n(H₂) = 0,10 mol
+V(H₂) = 0,10 × 22,4 = <span class="res">2,24 L</span></div>
+    </div>
+  </details>
+
+  <details class="exo">
+    <summary><span class="exo-tag">EX 5</span><span class="exo-q">On dissout 200 mL de H₂SO₄ 0,50 M que l'on neutralise complètement par NaOH : H₂SO₄ + 2 NaOH → Na₂SO₄ + 2 H₂O. Combien de moles de NaOH faut-il ?</span></summary>
+    <div class="exo-body">
+      <h5>Corrigé</h5>
+      <div class="calc">n(H₂SO₄) = 0,50 × 0,200 = 0,10 mol
+Rapport NaOH/H₂SO₄ = 2/1 → n(NaOH) = 2 × 0,10 = <span class="res">0,20 mol</span></div>
+      <p>Le diacide consomme <em>deux fois</em> plus de base : c'est le piège-facteur-2 (cf. titrages, ch. 4).</p>
+    </div>
+  </details>
+
+  <details class="exo">
+    <summary><span class="exo-tag">EX 6</span><span class="exo-q">Quelle masse d'eau de cristallisation contient 28,6 g de Na₂CO₃·10H₂O ? (M = 286 g/mol, M(H₂O)=18)</span></summary>
+    <div class="exo-body">
+      <h5>Corrigé</h5>
+      <div class="calc">n(sel) = 28,6 / 286 = 0,10 mol
+n(H₂O) = 10 × 0,10 = 1,0 mol
+m(H₂O) = 1,0 × 18 = <span class="res">18 g</span></div>
+      <p>Soit 18 / 28,6 ≈ 63 % de la masse du sel hydraté — l'eau pèse lourd, d'où l'importance de l'inclure.</p>
+    </div>
+  </details>
+
+  <details class="exo">
+    <summary><span class="exo-tag">EX 7</span><span class="exo-q">Le fer réagit avec le soufre : Fe + S → FeS. À partir de 5,6 g de fer et de soufre en quantité exactement stœchiométrique, quelle masse de FeS forme-t-on ? (M(Fe)=56, M(S)=32)</span></summary>
+    <div class="exo-body">
+      <h5>Corrigé</h5>
+      <div class="calc">n(Fe) = 5,6 / 56 = 0,10 mol
+Proportions exactes → n(S) = 0,10 mol aussi, tout réagit
+n(FeS) = 0,10 mol
+m(FeS) = 0,10 × (56+32) = 0,10 × 88 = <span class="res">8,8 g</span></div>
+      <p>Contrôle de masse : m(Fe) + m(S) = 5,6 + 0,10×32 = 5,6 + 3,2 = 8,8 g ✓. Quand les proportions sont exactes, <em>aucun réactif n'est limitant ni en excès</em> — point clé du ch. 2.</p>
+    </div>
+  </details>
+
+</section>
+
+<!-- ════════ 05 QCM ════════ -->
+<section class="panel panel-pad" id="qcm">
+  <div class="qcm-intro">
+    <p style="margin:0"><strong>7 questions</strong> style ARES sur la méthode du bilan. Clique une réponse : correction immédiate + explication. Le score se met à jour en bas.</p>
+  </div>
+  <div id="quiz">
+
+    <div class="q" data-correct="b">
+      <div class="q-head"><span class="q-n">1</span><div class="q-text">Dans un tableau de bilan, à quoi sert la ligne n<sub>r</sub> ?<span class="src">Méthode UNamur</span></div></div>
+      <button class="opt" data-o="a"><span class="ltr">A</span><span>Aux quantités finales de chaque espèce.</span></button>
+      <button class="opt" data-o="b"><span class="ltr">B</span><span>Aux quantités qui réagissent : « − » pour les réactifs, « + » pour les produits.</span></button>
+      <button class="opt" data-o="c"><span class="ltr">C</span><span>Aux masses molaires de chaque espèce.</span></button>
+      <button class="opt" data-o="d"><span class="ltr">D</span><span>Aux concentrations initiales.</span></button>
+      <div class="q-exp"><strong>B.</strong> n<sub>r</sub> = quantités qui réagissent, comptées négativement pour les réactifs (ils disparaissent) et positivement pour les produits (ils apparaissent). n<sub>f</sub> = n<sub>i</sub> + n<sub>r</sub>.</div>
+    </div>
+
+    <div class="q" data-correct="c">
+      <div class="q-head"><span class="q-n">2</span><div class="q-text">Pour 2 H₂ + O₂ → 2 H₂O, à partir de 6 mol de H₂ (O₂ en excès), combien de moles d'eau ?</div></div>
+      <button class="opt" data-o="a"><span class="ltr">A</span><span>3 mol</span></button>
+      <button class="opt" data-o="b"><span class="ltr">B</span><span>12 mol</span></button>
+      <button class="opt" data-o="c"><span class="ltr">C</span><span>6 mol</span></button>
+      <button class="opt" data-o="d"><span class="ltr">D</span><span>2 mol</span></button>
+      <div class="q-exp"><strong>C.</strong> Rapport H₂O/H₂ = 2/2 = 1 → n(H₂O) = n(H₂) = 6 mol. Le piège A vient d'une confusion avec le rapport O₂/H₂ = ½.</div>
+    </div>
+
+    <div class="q" data-correct="a">
+      <div class="q-head"><span class="q-n">3</span><div class="q-text">Quelle est la masse molaire de H₂SO₄ ? (H=1, S=32, O=16)</div></div>
+      <button class="opt" data-o="a"><span class="ltr">A</span><span>98 g/mol</span></button>
+      <button class="opt" data-o="b"><span class="ltr">B</span><span>49 g/mol</span></button>
+      <button class="opt" data-o="c"><span class="ltr">C</span><span>66 g/mol</span></button>
+      <button class="opt" data-o="d"><span class="ltr">D</span><span>82 g/mol</span></button>
+      <div class="q-exp"><strong>A.</strong> M = 2×1 + 32 + 4×16 = 2 + 32 + 64 = 98 g/mol. Le piège C oublie les 2 H ; le D oublie un O.</div>
+    </div>
+
+    <div class="q" data-correct="d">
+      <div class="q-head"><span class="q-n">4</span><div class="q-text">Quel volume occupe 0,25 mol d'un gaz aux CNTP ?</div></div>
+      <button class="opt" data-o="a"><span class="ltr">A</span><span>22,4 L</span></button>
+      <button class="opt" data-o="b"><span class="ltr">B</span><span>89,6 L</span></button>
+      <button class="opt" data-o="c"><span class="ltr">C</span><span>11,2 L</span></button>
+      <button class="opt" data-o="d"><span class="ltr">D</span><span>5,6 L</span></button>
+      <div class="q-exp"><strong>D.</strong> V = n × 22,4 = 0,25 × 22,4 = 5,6 L. Astuce : 0,25 = ¼ → 22,4 / 4 = 5,6.</div>
+    </div>
+
+    <div class="q" data-correct="b">
+      <div class="q-head"><span class="q-n">5</span><div class="q-text">Pourquoi faut-il pondérer l'équation AVANT de faire le bilan ?</div></div>
+      <button class="opt" data-o="a"><span class="ltr">A</span><span>Pour connaître les masses molaires.</span></button>
+      <button class="opt" data-o="b"><span class="ltr">B</span><span>Parce que les rapports stœchiométriques lisent directement les coefficients : une équation fausse fausse tout.</span></button>
+      <button class="opt" data-o="c"><span class="ltr">C</span><span>Pour convertir les mL en L.</span></button>
+      <button class="opt" data-o="d"><span class="ltr">D</span><span>Ce n'est pas nécessaire si on a les moles.</span></button>
+      <div class="q-exp"><strong>B.</strong> Les coefficients pondérés donnent les rapports n<sub>B</sub>/n<sub>A</sub> = b/a. Sans pondération, tous les rapports — donc tout le tableau — sont faux.</div>
+    </div>
+
+    <div class="q" data-correct="c">
+      <div class="q-head"><span class="q-n">6</span><div class="q-text">Quelle masse molaire pour Na₂CO₃·10H₂O ? (Na=23, C=12, O=16, H=1)<span class="src">Piège sel hydraté · 2022-Q24</span></div></div>
+      <button class="opt" data-o="a"><span class="ltr">A</span><span>106 g/mol</span></button>
+      <button class="opt" data-o="b"><span class="ltr">B</span><span>124 g/mol</span></button>
+      <button class="opt" data-o="c"><span class="ltr">C</span><span>286 g/mol</span></button>
+      <button class="opt" data-o="d"><span class="ltr">D</span><span>196 g/mol</span></button>
+      <div class="q-exp"><strong>C.</strong> M(Na₂CO₃) = 106 ; M(10 H₂O) = 10×18 = 180 ; total = 286 g/mol. Le piège A (106) oublie complètement l'eau de cristallisation.</div>
+    </div>
+
+    <div class="q" data-correct="b">
+      <div class="q-head"><span class="q-n">7</span><div class="q-text">Pour 4 Al + 3 O₂ → 2 Al₂O₃, à partir de 0,40 mol d'Al (O₂ suffisant), combien de moles d'Al₂O₃ ?</div></div>
+      <button class="opt" data-o="a"><span class="ltr">A</span><span>0,40 mol</span></button>
+      <button class="opt" data-o="b"><span class="ltr">B</span><span>0,20 mol</span></button>
+      <button class="opt" data-o="c"><span class="ltr">C</span><span>0,80 mol</span></button>
+      <button class="opt" data-o="d"><span class="ltr">D</span><span>0,30 mol</span></button>
+      <div class="q-exp"><strong>B.</strong> Rapport Al₂O₃/Al = 2/4 = ½ → n(Al₂O₃) = 0,40 × ½ = 0,20 mol. Le piège A applique un rapport 1:1 erroné.</div>
+    </div>
+
+  </div>
+
+  <div class="scorebar">
+    <div class="container">
+      <div class="scorebar-inner">
+        <span class="score-txt">Score : <b id="sc">0</b> / <span id="tot">7</span></span>
+        <div class="progress"><div class="progress-fill" id="pf"></div></div>
+        <button class="btn-reset" id="rs">Réinitialiser</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ 06 MNEMO ════════ -->
+<section class="panel panel-pad" id="mnemo">
+  <p style="margin-bottom:1.5rem">Réflexes, schémas mentaux et astuces de calcul mental — l'épreuve est <strong>sans calculatrice</strong>.</p>
+
+  <div class="mnemo">
+    <div class="mnemo-h"><span class="mnemo-ic">🧭</span><span class="mnemo-t">Le « sandwich des moles »</span></div>
+    <p>Quoi qu'on te donne (g, L, mL, particules), <strong>entre par les moles, sors par les moles</strong>. Le tableau ne parle qu'une langue : la mole. Visualise : <span class="mono">donnée → MOLES → tableau → MOLES → réponse</span>. Si tu te retrouves à multiplier des grammes par des coefficients, tu as sauté une conversion.</p>
+  </div>
+
+  <div class="mnemo">
+    <div class="mnemo-h"><span class="mnemo-ic">⚖️</span><span class="mnemo-t">« PILI » — l'ordre des réflexes</span></div>
+    <p><strong>P</strong>ondérer · <strong>I</strong>dentifier (données/inconnues) · <strong>L</strong>ire en moles · <strong>I</strong>nscrire au tableau. Tant que l'équation n'est pas pondérée, on ne touche à aucun nombre.</p>
+  </div>
+
+  <div class="mnemo">
+    <div class="mnemo-h"><span class="mnemo-ic">🔢</span><span class="mnemo-t">Les masses molaires « de tête » à reconnaître vite</span></div>
+    <p>Quelques valeurs reviennent sans cesse — les reconnaître évite de recomposer à chaque fois :</p>
+    <ul class="clean" style="margin-top:0.5rem">
+      <li>H₂O = 18 · CO₂ = 44 · O₂ = 32 · N₂ = 28 · NH₃ = 17 · H₂ = 2</li>
+      <li>NaOH = 40 · HCl = 36,5 · H₂SO₄ = 98 · NaCl = 58,5 · CaCO₃ = 100</li>
+      <li>Astuce : V<sub>m</sub> = 22,4 → ½ mol = 11,2 L · ¼ mol = 5,6 L · 2 mol = 44,8 L</li>
+    </ul>
+  </div>
+
+  <div class="mnemo">
+    <div class="mnemo-h"><span class="mnemo-ic">✂️</span><span class="mnemo-t">Simplifier AVANT de diviser</span></div>
+    <p>Sans calculatrice, on simplifie les fractions plutôt qu'on ne divise brutalement. Pour <span class="mono">n = m/M</span>, choisis des masses « rondes » multiples de M : 50 g de CaCO₃ (M=100) → 0,5 mol immédiat. Garde les puissances de 10 séparées : <span class="mono">0,50 × 0,200 = 0,5 × 2 × 10⁻¹ = 0,10</span>.</p>
+  </div>
+
+  <div class="mnemo">
+    <div class="mnemo-h"><span class="mnemo-ic">💧</span><span class="mnemo-t">Le piège de l'eau de cristallisation</span></div>
+    <p>Dès qu'une formule contient « <span class="mono">·n H₂O</span> » (sel hydraté), <strong>ajoute n×18 à la masse molaire</strong>. Oublier l'eau est l'erreur la plus rentable pour les concepteurs d'examen (testée en 2022-Q24). Réflexe : un point « · » dans la formule = un calcul de masse en plus.</p>
+  </div>
+
+  <div class="mnemo">
+    <div class="mnemo-h"><span class="mnemo-ic">🛡️</span><span class="mnemo-t">Le garde-fou de la conservation de masse</span></div>
+    <p>Σ(masses des réactifs consommés) = Σ(masses des produits formés). Si la masse de produit dépasse celle des réactifs, il y a une erreur. C'est une <em>vérification gratuite</em> à faire systématiquement avant de cocher (ex. : 100 g N₂ + 21,6 g H₂ = 121,6 g ≈ 121 g de NH₃ ✓).</p>
+  </div>
+
+</section>
+
+<div class="chap-nav">
+  <a href="Module_G_index.html">↑ Index du module</a>
+  <a class="next" href="Module_G_Chapitre_2.html">Chapitre 2 · Réactif limitant →</a>
+</div>
+
+<footer>
+  <p>Module G · Chapitre 1 — Bilan stœchiométrique · Concours ARES Médecine 2026</p>
+</footer>
+
+</div>
+
+<script>
+// TABS
+document.querySelectorAll('.tab').forEach(t=>{
+  t.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
+    t.classList.add('active');
+    document.getElementById(t.dataset.p).classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+// QCM
+(function(){
+  const answered={};
+  const total=document.querySelectorAll('#quiz .q').length;
+  document.getElementById('tot').textContent=total;
+  function update(){
+    const sc=Object.values(answered).filter(v=>v).length;
+    const done=Object.keys(answered).length;
+    document.getElementById('sc').textContent=sc;
+    document.getElementById('pf').style.width=(done/total*100)+'%';
+  }
+  document.querySelectorAll('#quiz .q').forEach((q,i)=>{
+    const correct=q.dataset.correct;
+    q.querySelectorAll('.opt').forEach(opt=>{
+      opt.addEventListener('click',()=>{
+        if(answered[i]!==undefined)return;
+        const chosen=opt.dataset.o;
+        const ok=chosen===correct;
+        answered[i]=ok;
+        q.querySelectorAll('.opt').forEach(o=>{
+          o.classList.add('disabled');
+          if(o.dataset.o===correct)o.classList.add('correct');
+          else if(o===opt)o.classList.add('wrong');
+        });
+        q.querySelector('.q-exp').classList.add('show');
+        update();
+      });
+    });
+  });
+  document.getElementById('rs').addEventListener('click',()=>{
+    for(const k in answered)delete answered[k];
+    document.querySelectorAll('#quiz .opt').forEach(o=>o.classList.remove('disabled','correct','wrong'));
+    document.querySelectorAll('#quiz .q-exp').forEach(e=>e.classList.remove('show'));
+    update();
+  });
+})();
+</script>
+</body>
+</html>

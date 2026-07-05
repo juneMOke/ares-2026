@@ -1,0 +1,34 @@
+#separator:semicolon
+#html:true
+#tags column:3
+Définition d'une population (génétique);Ensemble d'individus de la même espèce, vivant dans la même zone et pouvant se reproduire entre eux;Module-C::Pop::Definition
+Définition du pool génétique;Ensemble de tous les allèles présents dans une population à un moment donné;Module-C::Pop::Pool
+Définition de la microévolution;Variation des fréquences alléliques dans une population au cours du temps;Module-C::Pop::Microevolution
+Les 2 équations de Hardy-Weinberg;p + q = 1 (fréquences alléliques)<br>p² + 2pq + q² = 1 (fréquences génotypiques);Module-C::Hardy-W::Formules
+Que représente q² dans Hardy-Weinberg ?;Fréquence des homozygotes récessifs (aa). Dans la majorité des exos = fréquence des MALADES (car maladies génétiques souvent récessives).;Module-C::Hardy-W::q-carre
+Que représente 2pq ?;Fréquence des hétérozygotes (Aa) = porteurs SAINS d'une maladie récessive. Ont l'allèle malade mais ne sont pas malades.;Module-C::Hardy-W::2pq
+Les 5 conditions de Hardy-Weinberg;① Pas de mutation<br>② Pas de flux génétique<br>③ Pas de sélection<br>④ Grande population<br>⑤ Croisements aléatoires (panmixie);Module-C::Hardy-W::Conditions
+Mnémo des 5 conditions HW;MUTATION · FLUX · SÉLECTION · DÉRIVE · NON-PANMIXIE = les 5 façons d'évoluer (donc à proscrire pour H-W);Module-C::Hardy-W::Mnemo
+Pourquoi une population réelle n'est-elle jamais en H-W ?;Toute population réelle subit des mutations, une certaine sélection, et a une taille finie. H-W est un MODÈLE THÉORIQUE qui sert de référence pour DÉTECTER l'évolution.;Module-C::Hardy-W::Realite
+Réflexe pour résoudre un exo H-W (5 étapes);1) Identifier q² (= malades)<br>2) q = √q²<br>3) p = 1 − q<br>4) 2pq = porteurs sains<br>5) Vérifier p² + 2pq + q² = 1;Module-C::Hardy-W::Methode
+Astuce H-W : maladie rare;Pour une maladie récessive RARE, la fréquence des porteurs sains (2pq) est environ 2q (car p ≈ 1). Donc ~200× plus de porteurs que de malades.;Module-C::Hardy-W::Astuce
+Calcul de fréquence allélique à partir des génotypes;Fréq(a) = (2 × N_aa + N_Aa) / (2 × N_total)<br>Fréq(A) = 1 − Fréq(a). Diviser par 2N car chaque individu porte 2 allèles.;Module-C::Hardy-W::Calcul
+Définition d'une mutation;Erreur de copie dans la séquence ADN au fil des divisions cellulaires, créant un nouvel allèle. Spontanées et aléatoires (PAS dirigées par le besoin).;Module-C::Mutation::Def
+Citer 4 agents mutagènes;UV, rayons X, rayons γ, radioactivité;Module-C::Mutation::Mutagenes
+Conséquences possibles d'une mutation;Néfastes / bénéfiques / neutres pour l'individu. Imprévisibles. Seules les mutations dans les cellules GERMINALES (lignée gamétique) sont transmissibles.;Module-C::Mutation::Effets
+Définition du flux génétique;Échange génétique entre 2 populations différentes via la migration et la reproduction. Effets : ↗ variabilité dans chaque pop, ↘ différences entre les 2 pops.;Module-C::Flux::Def
+Définition de la dérive génétique;Modification ALÉATOIRE des fréquences alléliques. Forte quand la population est PETITE. Sans rapport avec la valeur sélective des allèles.;Module-C::Derive::Def
+Effet d'étranglement (bottleneck);Réduction brutale et massive de la population (catastrophe, chasse, épidémie). Survivants = échantillon aléatoire de la diversité initiale → perte d'allèles. Ex : guépard.;Module-C::Derive::Etranglement
+Effet fondateur;Petit groupe d'individus colonise une nouvelle région isolée. Si l'un porte un allèle rare, cet allèle peut devenir très fréquent. Ex : Amish (Ellis-van Creveld), moustiques du métro de Londres.;Module-C::Derive::Fondateur
+Mnémo étranglement vs fondateur;FONDateur = des FONDateurs colonisent une nouvelle terre 🏝<br>ÉTRanglement = catastrophe brutale ⚡;Module-C::Derive::Mnemo
+Différence flux génétique / dérive génétique;Flux = mélange entre populations → ↗ diversité, ↘ différences entre pops. Dérive = perte aléatoire dans une petite pop → ↘ diversité, ↗ différences. EFFETS OPPOSÉS.;Module-C::Compare::Flux-Derive
+Conséquence de l'autofécondation;Augmente la fréquence des homozygotes (et diminue celle des hétérozygotes). Les fréquences alléliques p et q ne changent pas, mais la répartition (p², 2pq, q²) est déformée → on n'est plus en H-W.;Module-C::Cas-particuliers::Auto
+Polymorphisme équilibré (drépanocytose/paludisme);Allèle néfaste maintenu car les hétérozygotes (Aa) ont un avantage sélectif. Aa résistent au paludisme, AA y sont sensibles, aa drépanocytaires meurent. Allèle a maintenu en zone palustre.;Module-C::Cas-particuliers::Polymorphisme
+Différence microévolution / macroévolution;Microévolution = variations des fréquences alléliques dans UNE population. Macroévolution = succession de microévolutions OU mutations dans gènes de développement / remaniements chromosomiques → nouvelles espèces, genres, familles.;Module-C::Echelles
+Définition de la spéciation;Processus de formation d'une nouvelle espèce suite à un isolement reproductif. Sans isolement, le flux génétique maintient la population homogène — pas de spéciation possible.;Module-C::Speciation::Def
+Spéciation allopatrique;Populations séparées GÉOGRAPHIQUEMENT (montagne, mer, glacier) → flux interrompu → divergence. Ex : pinsons des Galápagos. « allo » = autre, ailleurs.;Module-C::Speciation::Allopatrique
+Spéciation sympatrique;MÊME zone géographique, isolement reproductif via polyploïdie ou sélection diversifiante. « sym » = ensemble.;Module-C::Speciation::Sympatrique
+Mnémo allopatrique vs sympatrique;ALLO = AILLEURS (séparés). SYM = SYMPA on reste ensemble (même zone).;Module-C::Speciation::Mnemo
+Les 6 isolements prézygotiques;① Géographique ② Écologique ③ Temporelle ④ Comportementale ⑤ Structurale ⑥ Compatibilité des gamètes. Tous empêchent la formation du zygote.;Module-C::Speciation::Prezygotique
+Isolement postzygotique : définition + exemple;La fécondation a lieu mais l'hybride est généralement STÉRILE. Ex : cheval × âne = mulet/mule, vivant mais stérile → cheval et âne sont 2 espèces distinctes.;Module-C::Speciation::Postzygotique
+Polyploïdie : définition et importance;Duplication du nombre de chromosomes entiers (2n → 4n, 6n…). Très fréquente chez les plantes (blé hexaploïde). Crée une nouvelle espèce en UNE génération. Cause principale de spéciation SYMPATRIQUE et rapide.;Module-C::Speciation::Polyploidie

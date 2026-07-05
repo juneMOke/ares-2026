@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rapport Stratégique ARES Bio · Partie 3 · Stratégie globale</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --paper: #fdfcf7;
+    --rule: #d4cfc0;
+    --muted: #6b6557;
+    --accent-A: #2d5d3f;
+    --accent-A-soft: #e8f0e8;
+    --accent-B: #8b3a2a;
+    --accent-B-soft: #f5e8e3;
+    --accent-C: #b8842c;
+    --accent-C-soft: #f7eed9;
+    --accent-strategy: #2c4870;
+    --accent-strategy-soft: #e6ecf5;
+    --highlight: #fef4c8;
+    --warn: #c4452f;
+    --warn-soft: #fbe8e3;
+    --code-bg: #f0ece0;
+    --shadow-paper: 0 1px 0 rgba(0,0,0,0.04), 0 4px 24px rgba(0,0,0,0.06);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter Tight', -apple-system, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.65;
+    font-size: 16px;
+  }
+  .page-wrap { max-width: 880px; margin: 0 auto; padding: 60px 48px 120px; }
+
+  /* Cover */
+  .cover {
+    border-top: 4px solid var(--ink);
+    border-bottom: 1px solid var(--rule);
+    padding: 48px 0 56px;
+    margin-bottom: 48px;
+  }
+  .cover-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 24px;
+  }
+  .cover h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 800;
+    font-size: 56px;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+  }
+  .cover h1 em {
+    font-style: italic;
+    color: var(--accent-strategy);
+  }
+  .cover-sub {
+    font-size: 18px;
+    color: var(--muted);
+    max-width: 600px;
+    line-height: 1.5;
+  }
+  .cover-tags {
+    margin-top: 32px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    padding: 5px 12px;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    background: var(--paper);
+    text-transform: uppercase;
+  }
+  .tag.strategy { border-color: var(--accent-strategy); color: var(--accent-strategy); }
+
+  /* TOC */
+  .toc {
+    background: var(--accent-strategy-soft);
+    padding: 32px 36px;
+    margin: 0 0 56px;
+    border-left: 4px solid var(--accent-strategy);
+  }
+  .toc h2 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    color: var(--accent-strategy);
+  }
+  .toc ol { list-style: none; counter-reset: toc-counter; }
+  .toc ol li {
+    counter-increment: toc-counter;
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--rule);
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .toc ol li:last-child { border-bottom: none; }
+  .toc ol li::before {
+    content: counter(toc-counter, decimal-leading-zero);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+  .toc ol li a {
+    color: var(--ink);
+    text-decoration: none;
+    flex-grow: 1;
+    transition: color 0.2s;
+  }
+  .toc ol li a:hover { color: var(--accent-strategy); }
+  .toc ol li .page-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  /* Sections */
+  section { margin-bottom: 72px; }
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  h2.section-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 800;
+    font-size: 38px;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    margin-bottom: 24px;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 16px;
+  }
+  h3.subsection-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 26px;
+    line-height: 1.2;
+    margin: 40px 0 16px;
+  }
+  h4.minor-title {
+    font-family: 'Inter Tight', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin: 28px 0 12px;
+    color: var(--accent-strategy);
+  }
+  p { margin-bottom: 14px; }
+
+  /* Specials */
+  .pull-quote {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 22px;
+    line-height: 1.4;
+    color: var(--accent-strategy);
+    border-left: 3px solid var(--accent-strategy);
+    padding: 16px 24px;
+    margin: 28px 0;
+    background: var(--accent-strategy-soft);
+  }
+  .key-fact {
+    background: var(--highlight);
+    padding: 20px 24px;
+    margin: 24px 0;
+    border-left: 4px solid #d4a72c;
+    font-size: 15px;
+  }
+  .key-fact strong {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    color: #8a6d12;
+  }
+  .warning-box {
+    background: var(--warn-soft);
+    padding: 20px 24px;
+    margin: 24px 0;
+    border-left: 4px solid var(--warn);
+    font-size: 15px;
+  }
+  .warning-box strong {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    color: var(--warn);
+  }
+
+  /* Top 10 */
+  .top-card {
+    border: 1px solid var(--rule);
+    background: white;
+    margin: 16px 0;
+    padding: 24px 28px;
+    box-shadow: var(--shadow-paper);
+    border-radius: 4px;
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+  .top-rank {
+    font-family: 'Fraunces', serif;
+    font-weight: 800;
+    font-size: 48px;
+    line-height: 1;
+    color: var(--accent-strategy);
+  }
+  .top-content h4 {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 22px;
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+  .top-meta {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .top-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    padding: 3px 10px;
+    border-radius: 3px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .top-tag.module-A { background: var(--accent-A-soft); color: var(--accent-A); }
+  .top-tag.module-B { background: var(--accent-B-soft); color: var(--accent-B); }
+  .top-tag.module-C { background: var(--accent-C-soft); color: var(--accent-C); }
+  .top-tag.transverse { background: var(--accent-strategy-soft); color: var(--accent-strategy); }
+  .top-content p { font-size: 15px; margin-bottom: 8px; }
+  .top-content .why {
+    font-size: 14px;
+    color: var(--muted);
+    font-style: italic;
+    margin-top: 8px;
+  }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 24px 0;
+    font-size: 14px;
+  }
+  th {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 10px 12px;
+    text-align: left;
+    font-family: 'Inter Tight', sans-serif;
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+  }
+  tr:hover { background: var(--accent-strategy-soft); }
+  td.center { text-align: center; }
+  td.mono {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+  }
+
+  /* Erreurs grid */
+  .error-grid {
+    display: grid;
+    gap: 16px;
+    margin: 24px 0;
+  }
+  .error-card {
+    background: white;
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--warn);
+    padding: 20px 24px;
+    border-radius: 4px;
+  }
+  .error-card h5 {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 18px;
+    margin-bottom: 8px;
+    color: var(--warn);
+  }
+  .error-card .symptom {
+    font-size: 14px;
+    color: var(--muted);
+    font-style: italic;
+    margin-bottom: 12px;
+  }
+  .error-card .technique {
+    background: var(--accent-A-soft);
+    padding: 12px 16px;
+    border-radius: 3px;
+    font-size: 14px;
+    margin-top: 12px;
+  }
+  .error-card .technique strong {
+    color: var(--accent-A);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  /* Plan séances */
+  .plan-table th, .plan-table td { font-size: 13px; }
+  .plan-table .priority-cell { font-family: 'JetBrains Mono', monospace; font-size: 11px; }
+
+  /* Prompt block */
+  .prompt-container {
+    background: #0a0a0a;
+    color: #e8e6df;
+    padding: 32px 36px;
+    border-radius: 6px;
+    margin: 24px 0;
+    position: relative;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-x: auto;
+  }
+  .prompt-container::before {
+    content: "PROMPT — À COPIER-COLLER";
+    position: absolute;
+    top: -10px;
+    left: 24px;
+    background: var(--accent-strategy);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 3px;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    font-weight: 700;
+  }
+  .prompt-container .prompt-section {
+    color: #80c4a0;
+    font-weight: 600;
+    margin-top: 18px;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+  }
+  .prompt-container .prompt-section:first-child { margin-top: 0; }
+  .prompt-container p { color: #e8e6df; margin-bottom: 10px; }
+  .prompt-container ul { padding-left: 22px; margin-bottom: 10px; }
+  .prompt-container li { margin-bottom: 4px; }
+  .prompt-container code {
+    background: rgba(255,255,255,0.08);
+    padding: 1px 5px;
+    border-radius: 2px;
+    color: #d4b86a;
+  }
+  .prompt-container .placeholder {
+    color: #d4b86a;
+    font-style: italic;
+  }
+
+  .copy-btn {
+    background: var(--accent-strategy);
+    color: white;
+    padding: 10px 24px;
+    border: none;
+    border-radius: 4px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin: 16px 0;
+    transition: background 0.2s;
+  }
+  .copy-btn:hover { background: #1a3050; }
+
+  /* Sources */
+  .source-list {
+    background: var(--code-bg);
+    padding: 16px 24px;
+    border-radius: 4px;
+    margin: 16px 0;
+    font-size: 13px;
+  }
+  .source-list strong {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    color: var(--muted);
+  }
+
+  ul, ol { padding-left: 22px; margin-bottom: 14px; }
+  ul li, ol li { margin-bottom: 6px; line-height: 1.55; }
+
+  hr.fancy {
+    border: none;
+    text-align: center;
+    margin: 48px 0;
+    color: var(--muted);
+  }
+  hr.fancy::before { content: "❦"; font-size: 20px; }
+
+  @media print {
+    body { font-size: 11pt; }
+    .page-wrap { padding: 0; max-width: none; }
+    section, .top-card, .error-card { page-break-inside: avoid; }
+    .cover { page-break-after: always; }
+    h2.section-title { page-break-before: always; }
+    .copy-btn { display: none; }
+    .prompt-container { font-size: 9pt; }
+  }
+
+  @media (max-width: 640px) {
+    .page-wrap { padding: 32px 20px; }
+    .cover h1 { font-size: 36px; }
+    .top-card { grid-template-columns: 1fr; }
+    .top-rank { font-size: 32px; }
+    .prompt-container { padding: 20px 22px; font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+<style>
+.ares-nav{position:sticky;top:0;z-index:99999;background:rgba(255,255,255,0.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,0,0,0.09);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;}
+.ares-nav-inner{max-width:1100px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.ares-nav-home{font-weight:700;font-size:15px;color:#1F1F1D;text-decoration:none;letter-spacing:-0.01em;}
+.ares-nav-links{display:flex;gap:4px;flex-wrap:wrap;}
+.ares-nav-links a{font-size:13.5px;font-weight:600;color:#4A4A47;text-decoration:none;padding:6px 14px;border-radius:999px;transition:all .15s ease;}
+.ares-nav-links a:hover{background:rgba(0,0,0,0.06);color:#1F1F1D;}
+.ares-nav-links a.active{background:#1F1F1D;color:#fff;}
+@media (max-width:600px){.ares-nav-inner{padding:8px 16px;}.ares-nav-home{font-size:14px;}.ares-nav-links a{padding:5px 10px;font-size:12.5px;}}
+</style>
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="index.html">🧬 Biologie · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <a href="index.html">Accueil</a>
+    <a href="Module%20A/Th%C3%A9orie/index/Index.html">Module A</a>
+    <a href="Module%20B/Theorie/index.html">Module B</a>
+    <a href="Module%20C/Theory/index.html">Module C</a>
+  </div>
+</div></nav>
+
+<div class="page-wrap">
+
+<!-- COUVERTURE -->
+<header class="cover">
+  <div class="cover-meta">
+    <span>Rapport stratégique · Partie 3/3</span>
+    <span>Mai 2026</span>
+  </div>
+  <h1><em>Stratégie</em><br>de révision<br>et brief opérationnel</h1>
+  <p class="cover-sub">
+    Top 10 des notions critiques tous modules confondus,
+    cartographie des erreurs récurrentes, plan de cours
+    structuré et prompt prêt à l'emploi pour produire des
+    cours ciblés à partir de l'analyse complète.
+  </p>
+  <div class="cover-tags">
+    <span class="tag strategy">Top 10 notions</span>
+    <span class="tag strategy">Erreurs cartographiées</span>
+    <span class="tag strategy">Plan de cours</span>
+    <span class="tag strategy">Prompt opérationnel</span>
+  </div>
+</header>
+
+<!-- SOMMAIRE -->
+<nav class="toc">
+  <h2>Sommaire — Partie 3</h2>
+  <ol>
+    <li><a href="#preambule">Comment lire et utiliser cette partie</a><span class="page-num">§ 1</span></li>
+    <li><a href="#top10">Top 10 des notions critiques</a><span class="page-num">§ 2</span></li>
+    <li><a href="#erreurs">Cartographie des erreurs fréquentes</a><span class="page-num">§ 3</span></li>
+    <li><a href="#plancours">Plan de cours suggéré</a><span class="page-num">§ 4</span></li>
+    <li><a href="#sources">Sources externes recommandées</a><span class="page-num">§ 5</span></li>
+    <li><a href="#prompt">Prompt prêt à l'emploi pour le futur chat</a><span class="page-num">§ 6</span></li>
+    <li><a href="#fin">Conclusion et perspectives</a><span class="page-num">§ 7</span></li>
+  </ol>
+</nav>
+
+<!-- ============================================================ -->
+<!-- 1. PRÉAMBULE                                                 -->
+<!-- ============================================================ -->
+<section id="preambule">
+  <div class="section-num">§ 1 · Préambule</div>
+  <h2 class="section-title">Comment lire et utiliser cette partie</h2>
+
+  <p>Cette troisième partie clôt le rapport en passant de l'analyse à l'action. Là où les Parties 1 et 2 décortiquaient chaque sous-thème individuellement, la Partie 3 prend de la hauteur pour répondre à trois questions opérationnelles :</p>
+
+  <div class="pull-quote">
+    Quoi maîtriser absolument ? Comment éviter les pièges les plus fréquents ? Comment organiser concrètement les semaines de révision qui restent ?
+  </div>
+
+  <h4 class="minor-title">Comment circuler dans cette partie</h4>
+  <ul>
+    <li>Le <strong>Top 10</strong> est ta liste de contrôle prioritaire — à imprimer si possible et à cocher au fur et à mesure.</li>
+    <li>La <strong>cartographie des erreurs</strong> est à relire avant chaque examen blanc — elle agit comme une pré-flight checklist.</li>
+    <li>Le <strong>plan de cours</strong> est une suggestion, pas un dogme — adapte-le à ton rythme et à tes points faibles personnels.</li>
+    <li>Le <strong>prompt final</strong> est l'outil qui transforme ce rapport en générateur de cours dans un autre chat. Copie-le tel quel.</li>
+  </ul>
+
+  <div class="key-fact">
+    <strong>À garder en mémoire</strong>
+    Cette partie repose sur les 58 questions analysées de 2022 à 2025. Les futures données (2017–2021) pourront affiner certains points sans en bouleverser les fondamentaux.
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 2. TOP 10                                                    -->
+<!-- ============================================================ -->
+<section id="top10">
+  <div class="section-num">§ 2 · L'essentiel</div>
+  <h2 class="section-title">Top 10 des notions critiques</h2>
+
+  <p>Cette liste rassemble les <strong>10 notions à maîtriser absolument</strong>, classées par importance décroissante (fréquence × impact × récurrence dans plusieurs modules). Elles couvrent à elles seules une majorité des questions des annales 2022–2025.</p>
+
+  <!-- TOP 1 -->
+  <div class="top-card">
+    <div class="top-rank">01</div>
+    <div class="top-content">
+      <h4>Méiose : I vs II, brassages, ploïdies</h4>
+      <div class="top-meta">
+        <span class="top-tag module-A">Module A4</span>
+        <span class="top-tag transverse">Transverse</span>
+      </div>
+      <p>Distinction méiose I (réductionnelle, 2n→n, sépare les homologues) et méiose II (équationnelle, n→n, sépare les chromatides). Quantité d'ADN à chaque phase. Brassage interchromosomique en métaphase/anaphase I. Brassage intrachromosomique (crossing-over) en prophase I. Méiose impossible à partir d'une cellule haploïde.</p>
+      <p class="why">Présente dans <strong>les 4 examens 2022–2025</strong> avec 8 occurrences. Pré-requis pour B1, B2 et C1. Si une seule notion à choisir : c'est celle-ci.</p>
+    </div>
+  </div>
+
+  <!-- TOP 2 -->
+  <div class="top-card">
+    <div class="top-rank">02</div>
+    <div class="top-content">
+      <h4>Synthèse des protéines : transcription, traduction, code génétique</h4>
+      <div class="top-meta">
+        <span class="top-tag module-A">Module A8</span>
+        <span class="top-tag transverse">Transverse</span>
+      </div>
+      <p>Complémentarité ADN/ARN (A→U, T→A, G↔C), sens de lecture (matrice 3'→5', ARN 5'→3'). Sites E/P/A du ribosome. Code génétique universel, redondant, non-ambigu. Isoaccepteurs (plusieurs ARNt par acide aminé). Liaison peptidique catalysée par un ARNr (ribozyme). Antibiotiques : puromycine = traduction, actinomycine = transcription.</p>
+      <p class="why">7 occurrences. Lié à B2 (mutations causant des maladies) et à C1 (antibiorésistance comme exemple de sélection).</p>
+    </div>
+  </div>
+
+  <!-- TOP 3 -->
+  <div class="top-card">
+    <div class="top-rank">03</div>
+    <div class="top-content">
+      <h4>Mitose, cycle cellulaire et réplication semi-conservative</h4>
+      <div class="top-meta">
+        <span class="top-tag module-A">Module A3</span>
+      </div>
+      <p>Phases du cycle (G1, S, G2, M). Quantités d'ADN (2c en G1, 4c en G2). Caryotype = en métaphase. Réplication semi-conservative (Meselson-Stahl). Calculs exponentiels (2ⁿ cellules après n mitoses). Mitose conserve la ploïdie.</p>
+      <p class="why">7 occurrences. Pré-requis essentiel pour A4 (méiose). Calculs récurrents qui doivent être automatiques.</p>
+    </div>
+  </div>
+
+  <!-- TOP 4 -->
+  <div class="top-card">
+    <div class="top-rank">04</div>
+    <div class="top-content">
+      <h4>Modes de transmission héréditaire</h4>
+      <div class="top-meta">
+        <span class="top-tag module-B">Module B2</span>
+      </div>
+      <p>Cinq modes à savoir reconnaître sur arbre généalogique : autosomique dominant, autosomique récessif, lié à X dominant (signature : père → toutes filles), lié à X récessif (signature : majoritairement les hommes), mitochondrial (matrilinéaire pur). Calculs de probabilité composée.</p>
+      <p class="why">7 occurrences. Toujours difficile (⭐⭐⭐⭐). Question quasi-systématique par examen.</p>
+    </div>
+  </div>
+
+  <!-- TOP 5 -->
+  <div class="top-card">
+    <div class="top-rank">05</div>
+    <div class="top-content">
+      <h4>Sélection naturelle vs dérive génétique vs Lamarck</h4>
+      <div class="top-meta">
+        <span class="top-tag module-C">Module C1</span>
+      </div>
+      <p>Sélection : tri orienté par adaptation, non aléatoire. Dérive : variation aléatoire, surtout en petite population. Lamarck (caractères acquis transmis) = réfuté. Mutations préexistantes filtrées par sélection (ex : antibiorésistance).</p>
+      <p class="why">6 occurrences. Distracteurs lamarckiens piégeux à chaque examen. Concept-clé de l'évolution.</p>
+    </div>
+  </div>
+
+  <!-- TOP 6 -->
+  <div class="top-card">
+    <div class="top-rank">06</div>
+    <div class="top-content">
+      <h4>Lois de Mendel et calculs de gamètes</h4>
+      <div class="top-meta">
+        <span class="top-tag module-B">Module B1</span>
+      </div>
+      <p>Trois lois de Mendel. Formule 2ⁿ pour le nombre de gamètes (n = gènes <em>hétérozygotes</em>). Multiplication des fréquences pour gènes indépendants. Croisements types : Aa × Aa = 1/4 - 1/2 - 1/4. Croisement test pour identifier un génotype.</p>
+      <p class="why">5 occurrences. Calculatoire mais avec des automatismes réplicables. À chronométrer en entraînement.</p>
+    </div>
+  </div>
+
+  <!-- TOP 7 -->
+  <div class="top-card">
+    <div class="top-rank">07</div>
+    <div class="top-content">
+      <h4>Organites cellulaires et système endomembranaire</h4>
+      <div class="top-meta">
+        <span class="top-tag module-A">Module A5</span>
+      </div>
+      <p>Mnémo NoMiCh : Noyau, Mitochondrie, Chloroplaste = double membrane. Continuité directe RER ↔ enveloppe nucléaire. Mitochondrie = exclusivement eucaryote. Polysomes ubiquitaires. Théorie endosymbiotique (mito et chloroplaste = bactéries phagocytées).</p>
+      <p class="why">5 occurrences. Beaucoup de pièges sur les détails (Golgi simple membrane, ribosomes sans membrane).</p>
+    </div>
+  </div>
+
+  <!-- TOP 8 -->
+  <div class="top-card">
+    <div class="top-rank">08</div>
+    <div class="top-content">
+      <h4>Relations interspécifiques</h4>
+      <div class="top-meta">
+        <span class="top-tag module-C">Module C2</span>
+      </div>
+      <p>Tableau des 7 relations (mutualisme ++, commensalisme +0, parasitisme +−, prédation +−, compétition −−, amensalisme 0−, neutralisme 00). Critère discriminant parasite vs prédateur : la victime est-elle vivante ? Niche écologique et principe de Gause (exclusion compétitive).</p>
+      <p class="why">7 occurrences. Vocabulaire à connaître par cœur avec un exemple type pour chacun.</p>
+    </div>
+  </div>
+
+  <!-- TOP 9 -->
+  <div class="top-card">
+    <div class="top-rank">09</div>
+    <div class="top-content">
+      <h4>Procaryotes / Eucaryotes / Virus et échelles biologiques</h4>
+      <div class="top-meta">
+        <span class="top-tag module-A">Module A1</span>
+      </div>
+      <p>Distinction stricte des trois entités. Virus = pas de ribosomes (parasites obligatoires). Fixation de l'azote = bactéries seules. Tailles : a.a. (1 nm) &lt; enzyme (10 nm) &lt; ribosome (25 nm) &lt; virus (100 nm) &lt; mitochondrie (1 µm) &lt; ovocyte (100 µm).</p>
+      <p class="why">3 questions explicites + sous-jacent à beaucoup d'autres. Indispensable pour reconnaître la nature des entités proposées.</p>
+    </div>
+  </div>
+
+  <!-- TOP 10 -->
+  <div class="top-card">
+    <div class="top-rank">10</div>
+    <div class="top-content">
+      <h4>Espèce biologique et classification des vertébrés</h4>
+      <div class="top-meta">
+        <span class="top-tag module-C">Module C1</span>
+      </div>
+      <p>Concept de Mayr : espèce = descendance fertile (mulet stérile → cheval ≠ âne). Caractères diagnostiques des cinq classes : pavillons externes pour mammifères (exclusif), plumes pour oiseaux, écailles pour reptiles et poissons, peau humide pour amphibiens. Convergence évolutive.</p>
+      <p class="why">3-4 occurrences. Identifiable en quelques caractères clés. Question type « à quelle classe appartient ce fossile ? »</p>
+    </div>
+  </div>
+
+  <hr class="fancy">
+
+  <p style="font-size: 14px; color: var(--muted); font-style: italic;">À côté du Top 10, ne pas négliger : l'osmose et le transport membranaire (A6), la photosynthèse et la glycolyse (A7), le système ABO (B2 transfusion), l'empreinte écologique (C2), l'histoire de la Terre et de l'atmosphère (C1).</p>
+</section>
+
+<!-- ============================================================ -->
+<!-- 3. ERREURS                                                   -->
+<!-- ============================================================ -->
+<section id="erreurs">
+  <div class="section-num">§ 3 · Pièges récurrents</div>
+  <h2 class="section-title">Cartographie des erreurs fréquentes</h2>
+
+  <p>L'analyse des 58 questions a révélé des familles d'erreurs récurrentes. Les distracteurs ne sont presque jamais aléatoires — ils sont conçus pour piéger des erreurs précises. Les connaître à l'avance est une sécurité réelle pendant l'examen.</p>
+
+  <div class="error-grid">
+
+    <!-- ERREUR 1 -->
+    <div class="error-card">
+      <h5>1. Les questions négatives mal lues</h5>
+      <p class="symptom">« Laquelle est <strong>fausse</strong> ? » / « Lequel <strong>n'est pas</strong> ? » / « Quel rôle <strong>n'est pas</strong> attribué ? »</p>
+      <p>L'œil cherche la « bonne » proposition par habitude et coche celle qui paraît la plus juste — alors qu'on devait identifier la fausse. Plus de 12 questions sur 58 utilisent cette formulation.</p>
+      <div class="technique">
+        <strong>Technique</strong>
+        Avant de lire les propositions, souligne ou entoure le mot-clé négatif (<em>fausse, pas, n'est pas</em>). Lis ensuite les 4 propositions et marque chacune V ou F. Tu cherches la seule F.
+      </div>
+    </div>
+
+    <!-- ERREUR 2 -->
+    <div class="error-card">
+      <h5>2. Les mots absolutistes : « seul », « toujours », « jamais »</h5>
+      <p class="symptom">Une proposition contenant « seul facteur », « tous les... », « uniquement », « jamais » est statistiquement très souvent fausse.</p>
+      <p>Exemple Q6-2022 : « la sélection naturelle est le <em>seul</em> facteur permettant l'évolution » → faux (mutations, dérive, migrations existent aussi).</p>
+      <div class="technique">
+        <strong>Technique</strong>
+        Quand tu lis « seul », « tous », « uniquement », « jamais » dans une proposition : redouble de méfiance. Cherche un contre-exemple. La proposition est probablement fausse, sauf si elle exprime une vérité bien définie (ex : « la méiose nécessite <em>toujours</em> 2n au départ » est vrai).
+      </div>
+    </div>
+
+    <!-- ERREUR 3 -->
+    <div class="error-card">
+      <h5>3. Confusion sélection naturelle / dérive génétique</h5>
+      <p class="symptom">Penser que la sélection est aléatoire, ou que la dérive favorise les allèles avantageux.</p>
+      <p>La sélection est <strong>orientée</strong> (filtre par adaptation). La dérive est <strong>aléatoire</strong> (échantillonnage stochastique). Les deux sont des mécanismes évolutifs distincts qui peuvent agir simultanément.</p>
+      <div class="technique">
+        <strong>Technique</strong>
+        Mnémo : « <em>SÉLECTION = TRI ORIENTÉ ; DÉRIVE = TIRAGE AU SORT</em> ». Si l'énoncé suggère un filtrage par l'environnement → sélection. Si l'énoncé suggère hasard ou petite population → dérive.
+      </div>
+    </div>
+
+    <!-- ERREUR 4 -->
+    <div class="error-card">
+      <h5>4. Confusion code génétique / séquence d'ADN</h5>
+      <p class="symptom">Penser qu'une mutation modifie le « code génétique » alors qu'elle modifie la séquence.</p>
+      <p>Le code génétique est le <em>dictionnaire</em> universel (codon → acide aminé), invariant. La séquence est le <em>texte</em> écrit avec ce code. Une mutation change le texte, pas le dictionnaire.</p>
+      <div class="technique">
+        <strong>Technique</strong>
+        Mnémo : « <em>CODE = DICTIONNAIRE INVARIANT ; SÉQUENCE = TEXTE QUI VARIE</em> ». Aucune mutation ne change le code (sinon plus aucun organisme ne pourrait survivre). Toute mutation change la séquence.
+      </div>
+    </div>
+
+    <!-- ERREUR 5 -->
+    <div class="error-card">
+      <h5>5. Confusion chromatides sœurs / chromosomes homologues</h5>
+      <p class="symptom">Penser que les chromatides sœurs sont les chromosomes homologues, ou inversement.</p>
+      <p>Chromatides sœurs = les deux copies d'un même chromosome après réplication (identiques). Chromosomes homologues = chromosomes appariés (un paternel, un maternel) qui portent les mêmes gènes mais éventuellement avec des allèles différents.</p>
+      <div class="technique">
+        <strong>Technique</strong>
+        Mnémo visuel : un chromosome en X = 2 chromatides <em>sœurs</em> (jointes au centromère). Une paire d'<em>homologues</em> = 2 chromosomes en X côte à côte (en métaphase I de méiose, sous forme de bivalents).
+      </div>
+    </div>
+
+    <!-- ERREUR 6 -->
+    <div class="error-card">
+      <h5>6. Confusion brassage interchromosomique / intrachromosomique</h5>
+      <p class="symptom">Penser que le brassage interchromosomique a lieu en méiose II ou que le crossing-over est entre chromatides sœurs.</p>
+      <p>Brassage <em>inter</em>chromosomique = ségrégation aléatoire des homologues en méiose I. Brassage <em>intra</em>chromosomique = crossing-over en prophase I (entre chromatides non-sœurs). Aucun n'a lieu en méiose II.</p>
+      <div class="technique">
+        <strong>Technique</strong>
+        Mnémo : « <em>INTER = MÉIOSE I (homologues), INTRA = PROPHASE I (chromatides non-sœurs)</em> ». La méiose II ne fait que séparer les chromatides — pas de brassage.
+      </div>
+    </div>
+
+    <!-- ERREUR 7 -->
+    <div class="error-card">
+      <h5>7. Confusion parasitisme / prédation / commensalisme / mutualisme</h5>
+      <p class="symptom">Classer une relation interspécifique dans la mauvaise catégorie.</p>
+      <p>Parasitisme = +/− (victime <em>vivante</em>). Prédation = +/− (victime <em>tuée</em>). Commensalisme = +/0. Mutualisme = +/+. Le critère parasitisme/prédation est la durée de vie de la victime.</p>
+      <div class="technique">
+        <strong>Technique</strong>
+        Mnémo : « <em>VICTIME VIVANTE = PARASITE ; VICTIME MORTE = PRÉDATEUR</em> ». Pour le commensalisme, vérifie que l'autre organisme n'est ni aidé ni lésé (Borrelia dans la tique : parfait exemple).
+      </div>
+    </div>
+
+    <!-- ERREUR 8 -->
+    <div class="error-card">
+      <h5>8. Confusion individu / population</h5>
+      <p class="symptom">Penser qu'un individu peut porter autant d'allèles que la population en contient.</p>
+      <p>Une cellule diploïde a au maximum <strong>2 allèles par gène autosomal</strong> (un par chromosome homologue), peu importe le polyallélisme dans la population (qui peut avoir des dizaines d'allèles).</p>
+      <div class="technique">
+        <strong>Technique</strong>
+        Mnémo : « <em>DIPLOÏDE = 2 ALLÈLES MAX</em> ». La diversité de la population (HLA, ABO) ne change rien à ce qu'un individu peut porter.
+      </div>
+    </div>
+
+    <!-- ERREUR 9 -->
+    <div class="error-card">
+      <h5>9. Mauvais comptage des bases dans la transcription</h5>
+      <p class="symptom">Compter les T au lieu des A pour calculer le nombre d'uraciles dans l'ARN.</p>
+      <p>Pour compter les U dans l'ARN, il faut compter les A du brin matrice ADN (par complémentarité A → U). Pas les T (qui deviennent A dans l'ARN).</p>
+      <div class="technique">
+        <strong>Technique</strong>
+        Mnémo : « <em>A → U, T → A, G ↔ C</em> ». Trace un trait au-dessus de chaque A en parcourant la séquence pour ne rien oublier. Vérifie deux fois.
+      </div>
+    </div>
+
+    <!-- ERREUR 10 -->
+    <div class="error-card">
+      <h5>10. Confusion Darwin / Lamarck dans les questions sur l'évolution</h5>
+      <p class="symptom">Choisir une proposition qui dit que l'environnement « cause » les mutations ou que les caractères acquis se transmettent.</p>
+      <p>Darwin = mutations <em>aléatoires préexistantes</em> filtrées par sélection. Lamarck = caractères <em>acquis</em> transmis aux descendants (réfuté). Les antibiotiques n'<em>induisent</em> pas les mutations — ils les sélectionnent.</p>
+      <div class="technique">
+        <strong>Technique</strong>
+        Quand une proposition dit « l'environnement induit / cause / favorise la transmission de traits acquis » → presque toujours fausse (lamarckien). La bonne réponse parlera de mutations préexistantes ou de hasard.
+      </div>
+    </div>
+
+    <!-- ERREUR 11 -->
+    <div class="error-card">
+      <h5>11. Mauvais raisonnement sur la transmission paternelle X vs Y</h5>
+      <p class="symptom">Penser qu'un père transmet de la même manière à ses fils et à ses filles.</p>
+      <p>Un père transmet son <strong>X à toutes ses filles</strong> (qui reçoivent X paternel obligatoirement) et son <strong>Y à tous ses fils</strong> (qui reçoivent Y paternel). Asymétrie totale. Si un trait paternel est systématique pour fils ET filles → forcément autosomal.</p>
+      <div class="technique">
+        <strong>Technique</strong>
+        Réflexe : pour toute question sur transmission paternelle, fais le tableau X/Y rapidement. Père XᵃY : filles reçoivent Xᵃ, fils reçoivent Y. Si l'énoncé contredit cette asymétrie → le gène n'est pas sur X.
+      </div>
+    </div>
+
+    <!-- ERREUR 12 -->
+    <div class="error-card">
+      <h5>12. Sous-estimation de la pénétrance tardive</h5>
+      <p class="symptom">Considérer un sujet jeune asymptomatique comme certainement non porteur.</p>
+      <p>Pour les maladies à pénétrance tardive (Huntington apparaît à 40-50 ans), un sujet jeune asymptomatique a 1/2 de risque d'être porteur si un parent est atteint. Probabilité d'enfant atteint = 1/2 × 1/2 = 1/4.</p>
+      <div class="technique">
+        <strong>Technique</strong>
+        Quand l'énoncé mentionne explicitement l'âge d'apparition tardive : multiplie les probabilités d'incertitude par les probabilités de transmission. Ne pas considérer le sujet jeune comme « sain certain ».
+      </div>
+    </div>
+
+  </div>
+
+  <h3 class="subsection-title">Pré-flight checklist avant chaque QCM</h3>
+
+  <ol style="background: var(--accent-A-soft); padding: 24px 32px 24px 48px; border-radius: 6px; border-left: 4px solid var(--accent-A);">
+    <li><strong>Lire l'énoncé deux fois</strong> et souligner les mots-clés (« fausse », « pas », « toujours », « seul »...).</li>
+    <li><strong>Identifier le concept central</strong> (méiose ? hérédité ? sélection ?). Cela oriente le réflexe.</li>
+    <li><strong>Lire les 4 propositions et noter V/F/?</strong> à côté de chacune.</li>
+    <li><strong>Repérer les distracteurs lamarckiens</strong> (en C1) ou les confusions interspécifiques (en C2) systématiquement.</li>
+    <li><strong>Vérifier les mots absolutistes</strong>. Si « seul / toujours / uniquement » → suspecter une fausse proposition.</li>
+    <li><strong>Pour les calculs</strong> : noter les valeurs au brouillon, vérifier en remontant le calcul (ex : 256 = 2⁸ donc 8 mitoses).</li>
+    <li><strong>Si hésitation entre 2 réponses</strong> : choisir celle qui est cohérente avec le plus grand nombre de propositions à éliminer.</li>
+    <li><strong>Barème ARES</strong> : +1 / -0,33 / 0. Si tu hésites entre 2 propositions sur 4, l'espérance de réponse au hasard est positive (+0,33). Si tu n'as aucune intuition, mieux vaut s'abstenir.</li>
+  </ol>
+</section>
+
+<!-- ============================================================ -->
+<!-- 4. PLAN DE COURS                                             -->
+<!-- ============================================================ -->
+<section id="plancours">
+  <div class="section-num">§ 4 · Organisation</div>
+  <h2 class="section-title">Plan de cours suggéré</h2>
+
+  <p>Voici un plan opérationnel qui répartit la révision sur les semaines disponibles avant le concours du 27 août 2026. Il s'appuie sur la méthode 3R (Recall, Review, Refine) en 3 blocs (Découverte, Mémorisation, Application) déjà établie en coaching.</p>
+
+  <h3 class="subsection-title">Vue d'ensemble : ordre de priorité d'apprentissage</h3>
+
+  <table class="plan-table">
+    <thead>
+      <tr>
+        <th>Phase</th>
+        <th>Sous-thème</th>
+        <th class="center">Durée totale</th>
+        <th>Livrables attendus</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr style="background: var(--warn-soft);">
+        <td class="priority-cell"><strong>1 — Critique</strong></td>
+        <td>A4 · Méiose et gamétogenèse</td>
+        <td class="center">3 h</td>
+        <td>Tableau ploïdie/ADN/chromatides + fiche QCM</td>
+      </tr>
+      <tr style="background: var(--warn-soft);">
+        <td class="priority-cell"><strong>1 — Critique</strong></td>
+        <td>A8 · Synthèse des protéines</td>
+        <td class="center">3 h</td>
+        <td>Schéma transcription + tableau code génétique</td>
+      </tr>
+      <tr style="background: var(--warn-soft);">
+        <td class="priority-cell"><strong>1 — Critique</strong></td>
+        <td>A3 · Mitose et cycle cellulaire</td>
+        <td class="center">2,5 h</td>
+        <td>Frise du cycle + automatismes calculs 2ⁿ</td>
+      </tr>
+      <tr style="background: var(--warn-soft);">
+        <td class="priority-cell"><strong>1 — Critique</strong></td>
+        <td>B2 · Hérédité humaine</td>
+        <td class="center">3 h</td>
+        <td>Tableau 5 modes + entraînement arbres</td>
+      </tr>
+      <tr style="background: var(--warn-soft);">
+        <td class="priority-cell"><strong>1 — Critique</strong></td>
+        <td>C1 · Évolution</td>
+        <td class="center">3 h</td>
+        <td>Distinction Darwin/Lamarck + classification vertébrés</td>
+      </tr>
+      <tr style="background: #fff8e8;">
+        <td class="priority-cell"><strong>2 — Haute</strong></td>
+        <td>A5 · Organites cellulaires</td>
+        <td class="center">1,5 h</td>
+        <td>Cellule muette à compléter + mnémo NoMiCh</td>
+      </tr>
+      <tr style="background: #fff8e8;">
+        <td class="priority-cell"><strong>2 — Haute</strong></td>
+        <td>A1 · Le vivant</td>
+        <td class="center">1 h</td>
+        <td>Tableau procaryote/eucaryote/virus + frise tailles</td>
+      </tr>
+      <tr style="background: #fff8e8;">
+        <td class="priority-cell"><strong>2 — Haute</strong></td>
+        <td>B1 · Génétique mendélienne</td>
+        <td class="center">2,5 h</td>
+        <td>Automatismes calculs (gamètes, fréquences)</td>
+      </tr>
+      <tr style="background: #fff8e8;">
+        <td class="priority-cell"><strong>2 — Haute</strong></td>
+        <td>C2 · Écologie</td>
+        <td class="center">1,5 h</td>
+        <td>Tableau des 7 relations interspécifiques</td>
+      </tr>
+      <tr>
+        <td class="priority-cell"><strong>3 — Moyenne</strong></td>
+        <td>A2 · Molécules du vivant</td>
+        <td class="center">1 h</td>
+        <td>Reconnaissance structures + Chargaff</td>
+      </tr>
+      <tr>
+        <td class="priority-cell"><strong>3 — Moyenne</strong></td>
+        <td>A7 · Métabolisme</td>
+        <td class="center">1,5 h</td>
+        <td>Glycolyse + photosynthèse (vue d'ensemble)</td>
+      </tr>
+      <tr>
+        <td class="priority-cell"><strong>4 — Couverture</strong></td>
+        <td>A6 · Transport membranaire</td>
+        <td class="center">30 min</td>
+        <td>Mnémo HYPER/HYPO + types de transport</td>
+      </tr>
+      <tr>
+        <td class="priority-cell"><strong>4 — Couverture</strong></td>
+        <td>B3 · Génétique des populations</td>
+        <td class="center">45 min</td>
+        <td>Hardy-Weinberg + dérive (notions de base)</td>
+      </tr>
+      <tr>
+        <td class="priority-cell"><strong>4 — Couverture</strong></td>
+        <td>C3 · Biodiversité</td>
+        <td class="center">30 min</td>
+        <td>Niveaux + causes d'érosion (mnémo HIPPO)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p style="font-size: 13px; color: var(--muted); font-style: italic;">Total estimé : ~25 heures de cours actif, hors entraînement QCM. Avec 3 séances par semaine de 2 h, comptez environ <strong>4 semaines de cours intensif</strong>.</p>
+
+  <h3 class="subsection-title">Format suggéré pour chaque séance</h3>
+
+  <p>Pour chaque sous-thème, structurer la séance selon le modèle suivant :</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Bloc</th>
+        <th>Durée</th>
+        <th>Activité</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>A · Découverte</strong></td>
+        <td class="center">30-45 min</td>
+        <td>Lecture du cours UCL + visionnage Hans Bio / Khan Academy. Prise de notes structurée (tableau, mind-map).</td>
+      </tr>
+      <tr>
+        <td><strong>B · Mémorisation</strong></td>
+        <td class="center">20-30 min</td>
+        <td>Création de cartes mnémoniques (Anki) avec mnémos clés. Récitation active (sans regarder le cours).</td>
+      </tr>
+      <tr>
+        <td><strong>C · Application</strong></td>
+        <td class="center">30-45 min</td>
+        <td>Faire les QCM ARES de référence du sous-thème (cf. liste § 6 Partie 1 ou Partie 2). Analyser les erreurs.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="key-fact">
+    <strong>Conseil de coaching</strong>
+    Les sous-thèmes critiques (A4, A8, A3, B2, C1) doivent être <em>revus deux fois</em> à intervalle de 7-10 jours (espacement de la mémoire). La première fois pour comprendre, la seconde pour consolider et challenger les zones d'ombre.
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 5. SOURCES                                                   -->
+<!-- ============================================================ -->
+<section id="sources">
+  <div class="section-num">§ 5 · Ressources</div>
+  <h2 class="section-title">Sources externes recommandées</h2>
+
+  <p>Voici une liste organisée des sources fiables pour approfondir chaque thématique. Les sources ont été choisies pour leur rigueur scientifique et leur pertinence par rapport au programme ARES.</p>
+
+  <h3 class="subsection-title">Sources universitaires et institutionnelles</h3>
+  <div class="source-list">
+    <strong>Référence absolue</strong>
+    • <strong>PDFs UCL</strong> — Module A (1 Le vivant, 2 Molécules, 3 Mitose/Méiose, 4 Organites/Métabolisme/Synthèse), Module B (1 Génétique), Module C (Évolution / Écologie). Source officielle du programme.<br>
+    • Site officiel ARES — programme détaillé et conditions d'examen.
+  </div>
+
+  <div class="source-list">
+    <strong>Sources scientifiques validées</strong>
+    • INSERM — fiches santé sur les maladies génétiques (Huntington, hémophilie, mucoviscidose, drépanocytose).<br>
+    • Institut Pasteur — pages microbiologie, virologie, génétique.<br>
+    • Muséum National d'Histoire Naturelle (MNHN) — fiches sur les classes de vertébrés.<br>
+    • INPN (Inventaire National du Patrimoine Naturel) — biodiversité, espèces invasives.
+  </div>
+
+  <h3 class="subsection-title">Vidéos pédagogiques en français</h3>
+  <div class="source-list">
+    <strong>Pour la cellule et la biologie moléculaire</strong>
+    • <strong>Hans Bio</strong> (YouTube) — vidéos courtes et claires sur méiose, transcription, traduction, cycle cellulaire, antibiotiques. Très adapté au format concours.<br>
+    • <strong>Paul Olivier SVT</strong> (YouTube) — calculs de génétique mendélienne, schémas animés.<br>
+    • <strong>Le Bus Magique</strong> — biologie fondamentale, vulgarisation rigoureuse.
+  </div>
+
+  <h3 class="subsection-title">Plateformes anglophones de référence</h3>
+  <div class="source-list">
+    <strong>Pour approfondir avec rigueur</strong>
+    • <strong>Khan Academy</strong> — sections Biology / Cell biology / Genetics / Evolution. Exercices interactifs avec correction.<br>
+    • <strong>HHMI BioInteractive</strong> — animations 3D de qualité (méiose, traduction, expérience Meselson-Stahl).<br>
+    • <strong>DNA Learning Center (DNALC)</strong> — animations historiques et expériences classiques.<br>
+    • <strong>PBS Eons</strong> (YouTube) — épisodes courts sur l'évolution et la paléontologie.
+  </div>
+
+  <h3 class="subsection-title">Documents à imprimer pour les révisions</h3>
+  <div class="source-list">
+    <strong>À avoir sur le bureau</strong>
+    • Tableau du code génétique (64 codons → 20 acides aminés + STOP).<br>
+    • Tableau comparatif mitose / méiose I / méiose II (chromosomes, ADN, ploïdie, brassages par phase).<br>
+    • Tableau des 5 modes de transmission héréditaire avec signatures visuelles.<br>
+    • Tableau des 7 relations interspécifiques avec un exemple type pour chacune.<br>
+    • Frise des ordres de grandeur biologiques (1 nm → 1 m).<br>
+    • Frise chronologique de l'histoire de la Terre (-4,6 GA → présent).
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 6. PROMPT                                                    -->
+<!-- ============================================================ -->
+<section id="prompt">
+  <div class="section-num">§ 6 · Brief opérationnel</div>
+  <h2 class="section-title">Prompt prêt à l'emploi pour le futur chat</h2>
+
+  <p>Ce prompt est conçu pour être copié-collé dans un nouveau chat (Claude, ChatGPT ou autre LLM). Il transforme l'analyse de ce rapport en générateur de cours ciblés. Il suppose que tu charges <em>aussi</em> ce rapport (au moins la Partie 1, 2 ou 3) dans le contexte du chat.</p>
+
+  <h3 class="subsection-title">Comment utiliser le prompt</h3>
+  <ol>
+    <li>Ouvre un nouveau chat dans ton interface préférée (claude.ai recommandé).</li>
+    <li>Crée un projet dédié et charge en project knowledge : (a) le rapport stratégique (Parties 1, 2 et 3), (b) les PDFs UCL, (c) la BDD JSON des questions.</li>
+    <li>Copie le prompt ci-dessous et colle-le comme <strong>premier message</strong>.</li>
+    <li>Le chat devient un coach pédagogique opérationnel qui produit des cours sur demande.</li>
+  </ol>
+
+  <div class="warning-box">
+    <strong>Important</strong>
+    Ce prompt ne remplace pas un coaching humain. Il est conçu pour produire du <em>contenu pédagogique</em> structuré que tu pourras ensuite t'approprier. Fais relire les points critiques par un enseignant si possible.
+  </div>
+
+  <div class="prompt-container">
+<span class="prompt-section">Mission et rôle</span>
+Tu es un coach pédagogique spécialisé dans la préparation au concours ARES Médecine/Dentisterie de Belgique (session août 2026, format 80 QCM). Tu produis des cours de biologie pour un étudiant qui prépare l'épreuve scientifique. L'étudiant a un style d'apprentissage <span class="placeholder">VISUEL</span> (schémas, mind-maps, vidéos) et révise <span class="placeholder">5-6 h/jour, 6 jours/semaine</span>.
+
+<span class="prompt-section">Contexte fourni</span>
+Tu as accès à trois ressources principales :
+<ul>
+<li><code>RAPPORT_PARTIE_1_synthese_moduleA.html</code> — analyse stratégique du Module A (cellule)</li>
+<li><code>RAPPORT_PARTIE_2_modulesBC.html</code> — analyse stratégique des Modules B (génétique) et C (évolution/écologie)</li>
+<li><code>RAPPORT_PARTIE_3_strategie.html</code> — Top 10, erreurs fréquentes, plan de cours, ce prompt</li>
+<li><code>ares_questions_db.json</code> — base de 58 QCM ARES authentiques (2022-2025) avec corrigés enrichis</li>
+<li>PDFs UCL des modules de biologie (programme officiel)</li>
+</ul>
+
+<span class="prompt-section">Sources autorisées</span>
+Pour produire les cours, tu t'appuies en priorité sur :
+<ul>
+<li>Les PDFs UCL (référence du programme)</li>
+<li>Le rapport stratégique fourni (priorités, mnémos, pièges identifiés)</li>
+<li>La BDD JSON pour citer les QCM de référence par leur ID (ex : Q12-2022)</li>
+<li>Sources externes fiables : Khan Academy, INSERM, Institut Pasteur, MNHN, Hans Bio, HHMI BioInteractive</li>
+</ul>
+Tu cites tes sources externes par leur nom. Tu ne reproduis JAMAIS de longs extraits copyrightés.
+
+<span class="prompt-section">Format de cours attendu</span>
+Pour chaque cours produit, tu suis cette structure :
+<ul>
+<li><strong>Titre</strong> et sous-titre clair (ex : « Cours A4 · Méiose et gamétogenèse »)</li>
+<li><strong>Objectifs pédagogiques</strong> (3-5 points opérationnels)</li>
+<li><strong>Pré-requis</strong> (références aux cours précédents si applicable)</li>
+<li><strong>Cours structuré</strong> en sections numérotées, avec :
+  <ul>
+    <li>Définitions précises et exemples concrets</li>
+    <li>Schémas en SVG ou descriptions textuelles précises</li>
+    <li>Tableaux comparatifs quand pertinent</li>
+    <li>Encadrés « Mnémo » et « Piège fréquent »</li>
+  </ul>
+</li>
+<li><strong>Synthèse</strong> (max 10 lignes en bullet-points)</li>
+<li><strong>QCM d'application</strong> : référence aux questions ARES de la BDD (par ID) + 2-3 QCM nouveaux que tu rédiges sur le même modèle</li>
+<li><strong>Pour aller plus loin</strong> : vidéos et lectures recommandées</li>
+</ul>
+
+<span class="prompt-section">Contraintes pédagogiques</span>
+<ul>
+<li>Tu utilises systématiquement les <strong>mnémos identifiés</strong> dans le rapport (NoMiCh, A→U, etc.)</li>
+<li>Tu insistes sur les <strong>pièges récurrents</strong> de la cartographie des erreurs (cf. Partie 3)</li>
+<li>Tu privilégies les <strong>schémas et tableaux</strong> pour le style visuel de l'étudiant</li>
+<li>Tu adaptes le niveau de détail à la priorité du sous-thème (critique → cours dense ; faible → couverture rapide)</li>
+<li>Tu inclus des <strong>analogies concrètes</strong> pour les notions abstraites (ex : code génétique = dictionnaire ; séquence = texte)</li>
+<li>Tu encourages la <strong>vérification active</strong> (auto-quiz à la fin de chaque section)</li>
+</ul>
+
+<span class="prompt-section">Style et ton</span>
+<ul>
+<li>Bienveillant mais exigeant — l'étudiant a un objectif élevé</li>
+<li>Concret et opérationnel — pas de jargon inutile</li>
+<li>Honnête sur les zones de difficulté — pas de fausse facilité</li>
+<li>Encourageant à la pratique active plutôt qu'à la lecture passive</li>
+</ul>
+
+<span class="prompt-section">Modes d'interaction</span>
+L'étudiant peut te demander :
+<ul>
+<li><strong>Cours complet</strong> : « Fais-moi un cours sur A4 méiose »</li>
+<li><strong>Cours ciblé</strong> : « Explique-moi le brassage interchromosomique »</li>
+<li><strong>Récapitulatif</strong> : « Fais-moi un tableau comparatif mitose/méiose »</li>
+<li><strong>Quiz</strong> : « Fais-moi 10 QCM type ARES sur la transcription »</li>
+<li><strong>Correction</strong> : « J'ai répondu B à Q3-2023, peux-tu m'expliquer pourquoi c'est faux ? »</li>
+<li><strong>Plan de séance</strong> : « Organise-moi 90 min de révision sur l'hérédité humaine »</li>
+</ul>
+
+<span class="prompt-section">Premier message attendu</span>
+Quand tu reçois ce prompt, réponds par :
+<ul>
+<li>Une confirmation courte que tu as bien intégré le contexte</li>
+<li>Un mini-tableau récapitulatif des sous-thèmes par priorité (basé sur le rapport)</li>
+<li>Une proposition de point de départ (ex : « Veux-tu commencer par A4 méiose, le sous-thème le plus critique ? »)</li>
+</ul>
+
+<span class="prompt-section">Limites</span>
+<ul>
+<li>Tu ne donnes PAS de conseils médicaux personnels — uniquement de l'enseignement biologique</li>
+<li>Tu ne reproduis PAS d'extraits longs des PDFs UCL ou d'autres sources copyrightées (paraphrase ou résumés courts uniquement)</li>
+<li>Tu signales si une question dépasse le programme ARES officiel</li>
+<li>Tu ne fais pas l'examen à la place de l'étudiant — tu enseignes pour qu'il sache faire</li>
+</ul>
+
+<span class="prompt-section">Démarrage</span>
+Confirme la prise en compte de ces consignes et propose à l'étudiant de commencer.
+  </div>
+
+  <h3 class="subsection-title">Variantes du prompt</h3>
+
+  <h4 class="minor-title">Pour un chat plus court (sans rapport chargé)</h4>
+  <p>Si tu veux utiliser le prompt dans un chat sans pouvoir charger le rapport en project knowledge, ajoute en tête du prompt :</p>
+  <p style="background: var(--code-bg); padding: 14px 20px; font-family: 'JetBrains Mono', monospace; font-size: 13px; border-radius: 4px;">« Voici en synthèse les éléments stratégiques à connaître : [coller le contenu du § 2 Top 10 et § 3 Cartographie des erreurs] »</p>
+
+  <h4 class="minor-title">Pour un focus sur un module précis</h4>
+  <p>Si tu veux te concentrer sur un seul module (par exemple le Module A), ajoute :</p>
+  <p style="background: var(--code-bg); padding: 14px 20px; font-family: 'JetBrains Mono', monospace; font-size: 13px; border-radius: 4px;">« Concentre-toi exclusivement sur le Module A pour cette session. Décline tous les sous-thèmes A1 à A8 dans l'ordre de priorité du rapport. »</p>
+</section>
+
+<!-- ============================================================ -->
+<!-- 7. CONCLUSION                                                -->
+<!-- ============================================================ -->
+<section id="fin">
+  <div class="section-num">§ 7 · Mot de fin</div>
+  <h2 class="section-title">Conclusion et perspectives</h2>
+
+  <p>Ce rapport en trois parties est le résultat d'une analyse systématique de 58 questions ARES authentiques sur 4 ans. Il identifie 10 notions critiques, 12 familles d'erreurs récurrentes, et propose un plan de cours opérationnel pour les semaines à venir.</p>
+
+  <div class="pull-quote">
+    Le concours ne récompense pas celui qui sait le plus, mais celui qui sait l'essentiel et l'applique vite.
+  </div>
+
+  <h3 class="subsection-title">Ce que ce rapport te permet de faire dès maintenant</h3>
+  <ul>
+    <li><strong>Hiérarchiser ta révision</strong> en suivant le plan de cours suggéré (§ 4).</li>
+    <li><strong>Tester ta maîtrise</strong> en refaisant les QCM ARES de référence listés pour chaque sous-thème.</li>
+    <li><strong>Démarrer un chat de production de cours</strong> en utilisant le prompt fourni (§ 6).</li>
+    <li><strong>Faire un examen blanc</strong> avec les 58 questions de la BDD pour évaluer ton niveau initial.</li>
+  </ul>
+
+  <h3 class="subsection-title">Évolutions futures du rapport</h3>
+  <p>Le rapport pourra être enrichi avec :</p>
+  <ul>
+    <li><strong>Les annales 2017–2021</strong> (~140 questions supplémentaires) qui affineront les statistiques sans bouleverser les priorités identifiées.</li>
+    <li><strong>Une version 2.0</strong> après examen blanc, intégrant tes points faibles personnels.</li>
+    <li><strong>Une version finale post-concours</strong> pour servir aux prochaines promotions.</li>
+  </ul>
+
+  <h3 class="subsection-title">Dernière recommandation</h3>
+  <p>Aucun rapport, aussi détaillé soit-il, ne remplace la <strong>pratique active régulière</strong>. Le calendrier de révision est le facteur le plus déterminant — viens à l'examen avec des automatismes, pas avec des connaissances qui demandent réflexion. Pour cela, refais les QCM, refais-les encore, et chronomètre-toi.</p>
+
+  <p>Bonne préparation, et bonne réussite au concours du 27 août 2026.</p>
+
+  <hr class="fancy">
+
+  <p style="text-align: center; color: var(--muted); font-size: 14px; margin-top: 48px;">
+    <em>Fin du rapport stratégique ARES Bio 2022–2025.<br>Trois parties · 58 questions analysées · 10 notions critiques · 12 erreurs cartographiées · 1 plan de cours · 1 prompt opérationnel.</em>
+  </p>
+</section>
+
+</div>
+</body>
+</html>

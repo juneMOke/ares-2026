@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" font-family="-apple-system, 'Segoe UI', sans-serif">
+  <style>
+    .title { font-size: 26px; font-weight: 700; fill: #1F1F1D; }
+    .subtitle { font-size: 14px; fill: #8A8A85; }
+    .card-h { font-size: 17px; font-weight: 700; }
+    .card-text { font-size: 12.5px; }
+  </style>
+
+  <text x="600" y="40" text-anchor="middle" class="title">Les 4 mécanismes qui font évoluer une population</text>
+  <text x="600" y="62" text-anchor="middle" class="subtitle">Si une population n'est PAS à l'équilibre H-W, c'est qu'au moins un de ces 4 mécanismes agit (+ croisements non aléatoires)</text>
+
+  <!-- 4 cartes en grille 2x2 -->
+  <!-- 1 : MUTATIONS -->
+  <g transform="translate(60,90)">
+    <rect width="540" height="200" rx="14" fill="#FAEEDA" stroke="#BA7517" stroke-width="2"/>
+    <rect width="540" height="44" rx="14" fill="#BA7517"/>
+    <text x="20" y="30" fill="white" class="card-h">① MUTATIONS</text>
+    <text x="520" y="30" text-anchor="end" fill="white" font-size="13" font-style="italic">source primaire de variabilité</text>
+    <foreignObject x="20" y="58" width="500" height="135">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:13px; color:#5C3909; line-height:1.55;">
+        <b>📌 Définition :</b> erreur de copie dans la séquence ADN au fil des divisions cellulaires, créant un <b>nouvel allèle</b>.<br/><br/>
+        <b>📌 Caractéristiques :</b><br/>
+        • <b>Spontanées et aléatoires</b> (pas dirigées par le besoin)<br/>
+        • Fréquence faible, mais ↗ par <b>agents mutagènes</b> (UV, rayons X, γ, radioactivité)<br/>
+        • Conséquences : <b>néfastes / bénéfiques / neutres</b> (imprévisible)<br/>
+        • Seules les mutations dans les cellules <b>germinales</b> sont transmissibles
+      </div>
+    </foreignObject>
+  </g>
+
+  <!-- 2 : SÉLECTION NATURELLE -->
+  <g transform="translate(620,90)">
+    <rect width="540" height="200" rx="14" fill="#E1F5EE" stroke="#0F6E56" stroke-width="2"/>
+    <rect width="540" height="44" rx="14" fill="#0F6E56"/>
+    <text x="20" y="30" fill="white" class="card-h">② SÉLECTION NATURELLE</text>
+    <text x="520" y="30" text-anchor="end" fill="white" font-size="13" font-style="italic">trie les variations</text>
+    <foreignObject x="20" y="58" width="500" height="135">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:13px; color:#04342C; line-height:1.55;">
+        <b>📌 Définition :</b> certains génotypes ont une <b>meilleure fitness</b> (succès reproducteur) → leurs allèles deviennent plus fréquents.<br/><br/>
+        <b>📌 3 formes (cf. J19) :</b><br/>
+        • Directionnelle (un extrême gagne)<br/>
+        • Stabilisante (le moyen gagne)<br/>
+        • Diversifiante (les 2 extrêmes gagnent)<br/>
+        <b>📌 Sélection sexuelle</b> = forme particulière, focus sur la reproduction
+      </div>
+    </foreignObject>
+  </g>
+
+  <!-- 3 : FLUX GÉNÉTIQUE -->
+  <g transform="translate(60,310)">
+    <rect width="540" height="200" rx="14" fill="#E6F1FB" stroke="#2E75B6" stroke-width="2"/>
+    <rect width="540" height="44" rx="14" fill="#2E75B6"/>
+    <text x="20" y="30" fill="white" class="card-h">③ FLUX GÉNÉTIQUE (migration)</text>
+    <text x="520" y="30" text-anchor="end" fill="white" font-size="13" font-style="italic">homogénéise les populations</text>
+    <foreignObject x="20" y="58" width="500" height="135">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:13px; color:#0C447C; line-height:1.55;">
+        <b>📌 Définition :</b> échange génétique entre 2 populations différentes via la migration et la reproduction.<br/><br/>
+        <b>📌 2 effets principaux :</b><br/>
+        • ↗ <b>variabilité allélique</b> dans chaque population<br/>
+        • ↘ <b>différences génétiques</b> entre les 2 populations (elles se ressemblent davantage)<br/><br/>
+        ⚠ <b>Effet inverse de la dérive</b> : la dérive isole, le flux mélange.
+      </div>
+    </foreignObject>
+  </g>
+
+  <!-- 4 : DÉRIVE GÉNÉTIQUE -->
+  <g transform="translate(620,310)">
+    <rect width="540" height="200" rx="14" fill="#FCEBEB" stroke="#A32D2D" stroke-width="2"/>
+    <rect width="540" height="44" rx="14" fill="#A32D2D"/>
+    <text x="20" y="30" fill="white" class="card-h">④ DÉRIVE GÉNÉTIQUE</text>
+    <text x="520" y="30" text-anchor="end" fill="white" font-size="13" font-style="italic">le hasard prend le dessus</text>
+    <foreignObject x="20" y="58" width="500" height="135">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:13px; color:#501313; line-height:1.55;">
+        <b>📌 Définition :</b> modification <b>ALÉATOIRE</b> de la fréquence allélique. Forte quand la population est <b>petite</b>.<br/><br/>
+        <b>📌 2 causes-types :</b><br/>
+        • <b>Étranglement</b> (bottleneck) : catastrophe → grosse perte d'effectif<br/>
+        • <b>Fondateur</b> : petit groupe colonise une nouvelle région<br/><br/>
+        💡 Peut figer un allèle rare ou en éliminer un fréquent — sans aucun rapport avec sa valeur sélective.
+      </div>
+    </foreignObject>
+  </g>
+
+  <!-- TABLEAU DE COMPARAISON FLUX vs DÉRIVE -->
+  <g transform="translate(60,540)">
+    <rect width="1100" height="160" rx="14" fill="#FAFAF7" stroke="#1F1F1D" stroke-width="1.5"/>
+    <text x="550" y="32" text-anchor="middle" font-size="16" font-weight="700" fill="#1F1F1D">⚖ Le piège : ne JAMAIS confondre flux génétique et dérive</text>
+
+    <!-- Header tableau -->
+    <rect x="20" y="50" width="280" height="35" fill="#1F1F1D"/>
+    <rect x="300" y="50" width="390" height="35" fill="#2E75B6"/>
+    <rect x="690" y="50" width="390" height="35" fill="#A32D2D"/>
+    <text x="160" y="72" text-anchor="middle" fill="white" font-size="14" font-weight="700">Critère</text>
+    <text x="495" y="72" text-anchor="middle" fill="white" font-size="14" font-weight="700">Flux génétique</text>
+    <text x="885" y="72" text-anchor="middle" fill="white" font-size="14" font-weight="700">Dérive génétique</text>
+
+    <!-- Ligne 1 -->
+    <rect x="20" y="85" width="280" height="35" fill="#F1EFE8"/>
+    <rect x="300" y="85" width="390" height="35" fill="#E6F1FB"/>
+    <rect x="690" y="85" width="390" height="35" fill="#FCEBEB"/>
+    <text x="32" y="107" font-size="13" font-weight="600" fill="#1F1F1D">Origine</text>
+    <text x="312" y="107" font-size="12.5" fill="#0C447C">Migration entre populations</text>
+    <text x="702" y="107" font-size="12.5" fill="#501313">Hasard (petite population)</text>
+
+    <!-- Ligne 2 -->
+    <rect x="20" y="120" width="280" height="35" fill="#FAFAF7"/>
+    <rect x="300" y="120" width="390" height="35" fill="#E6F1FB"/>
+    <rect x="690" y="120" width="390" height="35" fill="#FCEBEB"/>
+    <text x="32" y="142" font-size="13" font-weight="600" fill="#1F1F1D">Effet sur la diversité</text>
+    <text x="312" y="142" font-size="12.5" fill="#0C447C">↗ augmente (apport d'allèles nouveaux)</text>
+    <text x="702" y="142" font-size="12.5" fill="#501313">↘ diminue (perte aléatoire d'allèles)</text>
+  </g>
+</svg>

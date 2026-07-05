@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" font-family="-apple-system, 'Segoe UI', sans-serif">
+  <style>
+    .title { font-size: 26px; font-weight: 700; fill: #1F1F1D; }
+    .subtitle { font-size: 14px; fill: #8A8A85; }
+    .date { font-size: 12px; font-weight: 700; }
+    .event { font-size: 12px; }
+    .section-title { font-size: 17px; font-weight: 700; }
+  </style>
+
+  <text x="600" y="40" text-anchor="middle" class="title">L'histoire de la vie sur Terre — frise chronologique</text>
+  <text x="600" y="62" text-anchor="middle" class="subtitle">Ga = milliards d'années · Ma = millions d'années — les dates clés du concours</text>
+
+  <!-- Section frise -->
+  <g transform="translate(40,90)">
+    <rect width="1120" height="320" rx="14" fill="#FAFAF7" stroke="#1F1F1D" stroke-width="1.5"/>
+
+    <!-- Ligne du temps verticale -->
+    <line x1="80" y1="40" x2="80" y2="295" stroke="#1F1F1D" stroke-width="3"/>
+    <polygon points="80,295 73,283 87,283" fill="#1F1F1D"/>
+    <text x="80" y="320" text-anchor="middle" font-size="11" fill="#1F1F1D" font-weight="700">aujourd'hui</text>
+    <text x="80" y="30" text-anchor="middle" font-size="11" fill="#1F1F1D" font-weight="700">passé lointain</text>
+
+    <!-- Événements -->
+    <g>
+      <!-- 4,5 Ga : formation Terre -->
+      <circle cx="80" cy="50" r="7" fill="#A32D2D"/>
+      <line x1="87" y1="50" x2="120" y2="50" stroke="#1F1F1D"/>
+      <text x="125" y="48" font-size="13" font-weight="700" fill="#A32D2D">~4,5 Ga · Formation de la Terre</text>
+      <text x="125" y="63" font-size="11" fill="#4A4A47">Atmosphère primitive (CH₄, NH₃, H₂, vapeur d'eau) — pas d'O₂</text>
+
+      <!-- 3,8-3,5 Ga -->
+      <circle cx="80" cy="95" r="7" fill="#BA7517"/>
+      <line x1="87" y1="95" x2="120" y2="95" stroke="#1F1F1D"/>
+      <text x="125" y="93" font-size="13" font-weight="700" fill="#BA7517">3,8 – 3,5 Ga · Conditions favorables à l'apparition de la vie</text>
+      <text x="125" y="108" font-size="11" fill="#4A4A47">Conditions reproduites dans l'expérience de Miller-Urey</text>
+
+      <!-- 2,7 Ga : 1ères procaryotes + LUCA -->
+      <circle cx="80" cy="140" r="7" fill="#0F6E56"/>
+      <line x1="87" y1="140" x2="120" y2="140" stroke="#1F1F1D"/>
+      <text x="125" y="138" font-size="13" font-weight="700" fill="#0F6E56">&gt; 2,7 Ga · 1ères cellules PROCARYOTES dans l'océan</text>
+      <text x="125" y="153" font-size="11" fill="#4A4A47">Diversification → ancêtre commun à toute la biodiversité = <tspan font-weight="700" font-style="italic">LUCA</tspan> (Last Universal Common Ancestor)</text>
+
+      <!-- 2-1,8 Ga -->
+      <circle cx="80" cy="185" r="7" fill="#534AB7"/>
+      <line x1="87" y1="185" x2="120" y2="185" stroke="#1F1F1D"/>
+      <text x="125" y="183" font-size="13" font-weight="700" fill="#534AB7">2 – 1,8 Ga · 1ers EUCARYOTES unicellulaires</text>
+      <text x="125" y="198" font-size="11" fill="#4A4A47">Cellule compartimentée par invagination de la membrane (RE + noyau) + endosymbiose (mitochondrie, chloroplaste)</text>
+
+      <!-- 1,2 Ga -->
+      <circle cx="80" cy="225" r="7" fill="#0F6E56"/>
+      <line x1="87" y1="225" x2="120" y2="225" stroke="#1F1F1D"/>
+      <text x="125" y="223" font-size="13" font-weight="700" fill="#0F6E56">1,2 Ga · Plus ancien fossile de la « lignée verte »</text>
+
+      <!-- 700-600 Ma -->
+      <circle cx="80" cy="252" r="6" fill="#A32D2D"/>
+      <line x1="86" y1="252" x2="120" y2="252" stroke="#1F1F1D"/>
+      <text x="125" y="250" font-size="12" font-weight="700" fill="#A32D2D">700 – 600 Ma · 1ers ANIMAUX</text>
+
+      <!-- 490 Ma -->
+      <circle cx="80" cy="270" r="5" fill="#2E75B6"/>
+      <text x="125" y="270" font-size="11" fill="#4A4A47"><tspan font-weight="700">490 Ma :</tspan> 1ers vertébrés aquatiques · <tspan font-weight="700">470-440 Ma :</tspan> végétaux colonisent la terre ferme</text>
+
+      <!-- 450 Ma -->
+      <circle cx="80" cy="285" r="5" fill="#BA7517"/>
+      <text x="125" y="285" font-size="11" fill="#4A4A47"><tspan font-weight="700">450 Ma :</tspan> 1ers animaux terrestres (arthropodes) · <tspan font-weight="700">355 Ma :</tspan> 1ers vertébrés terrestres (amphibiens)</text>
+    </g>
+  </g>
+
+  <!-- Section endosymbiose -->
+  <g transform="translate(40,430)">
+    <rect width="1120" height="350" rx="14" fill="#EEEDFE" stroke="#534AB7" stroke-width="2"/>
+    <rect width="1120" height="44" rx="14" fill="#534AB7"/>
+    <text x="20" y="30" fill="white" class="section-title">⚛ Théorie de l'ENDOSYMBIOSE — comment la cellule eucaryote est née</text>
+
+    <!-- 4 étapes en horizontal -->
+    <g transform="translate(40,70)">
+      <!-- Étape 1 : procaryote ancestrale -->
+      <g transform="translate(0,0)">
+        <circle cx="100" cy="100" r="60" fill="white" stroke="#534AB7" stroke-width="2"/>
+        <circle cx="100" cy="100" r="2" fill="#534AB7"/>
+        <text x="100" y="115" font-size="9" text-anchor="middle" fill="#534AB7">ADN circulaire</text>
+        <text x="100" y="180" text-anchor="middle" font-size="11" font-weight="700" fill="#26215C">1. Procaryote</text>
+        <text x="100" y="194" text-anchor="middle" font-size="11" fill="#26215C">ancestrale</text>
+      </g>
+
+      <!-- Flèche -->
+      <path d="M 175,100 L 195,100" stroke="#26215C" stroke-width="2"/>
+      <polygon points="195,100 188,95 188,105" fill="#26215C"/>
+      <text x="185" y="85" text-anchor="middle" font-size="9" fill="#26215C">①</text>
+
+      <!-- Étape 2 : invagination -->
+      <g transform="translate(220,0)">
+        <circle cx="100" cy="100" r="60" fill="white" stroke="#534AB7" stroke-width="2"/>
+        <!-- Invaginations -->
+        <path d="M 100,40 Q 80,80 100,100" fill="none" stroke="#534AB7" stroke-width="1.5"/>
+        <path d="M 60,100 Q 80,120 100,100" fill="none" stroke="#534AB7" stroke-width="1.5"/>
+        <ellipse cx="100" cy="100" rx="18" ry="22" fill="#E6F1FB" stroke="#534AB7"/>
+        <text x="100" y="103" font-size="8" text-anchor="middle" fill="#26215C">noyau</text>
+        <text x="100" y="180" text-anchor="middle" font-size="11" font-weight="700" fill="#26215C">2. Invagination</text>
+        <text x="100" y="194" text-anchor="middle" font-size="10" fill="#26215C">→ noyau + RE</text>
+      </g>
+
+      <path d="M 395,100 L 415,100" stroke="#26215C" stroke-width="2"/>
+      <polygon points="415,100 408,95 408,105" fill="#26215C"/>
+      <text x="405" y="85" text-anchor="middle" font-size="9" fill="#26215C">②</text>
+
+      <!-- Étape 3 : endosymbiose 1 (mitochondrie) -->
+      <g transform="translate(440,0)">
+        <circle cx="100" cy="100" r="60" fill="white" stroke="#534AB7" stroke-width="2"/>
+        <ellipse cx="100" cy="80" rx="18" ry="22" fill="#E6F1FB" stroke="#534AB7"/>
+        <text x="100" y="83" font-size="8" text-anchor="middle" fill="#26215C">noyau</text>
+        <!-- Mitochondrie englobée -->
+        <ellipse cx="100" cy="125" rx="20" ry="10" fill="#FAEEDA" stroke="#A32D2D" stroke-width="1.5"/>
+        <text x="100" y="128" font-size="7" text-anchor="middle" fill="#A32D2D">mitochondrie</text>
+        <!-- Flèche entrante -->
+        <path d="M 145,125 L 122,125" fill="none" stroke="#A32D2D" stroke-width="1.5" stroke-dasharray="3,2"/>
+        <polygon points="122,125 130,121 130,129" fill="#A32D2D"/>
+        <text x="100" y="180" text-anchor="middle" font-size="11" font-weight="700" fill="#26215C">3. Endosymbiose 1</text>
+        <text x="100" y="194" text-anchor="middle" font-size="10" fill="#26215C">bactérie aérobie englobée</text>
+      </g>
+
+      <path d="M 615,100 L 635,100" stroke="#26215C" stroke-width="2"/>
+      <polygon points="635,100 628,95 628,105" fill="#26215C"/>
+      <text x="625" y="85" text-anchor="middle" font-size="9" fill="#26215C">③</text>
+
+      <!-- Étape 4 : endosymbiose 2 (chloroplaste) -->
+      <g transform="translate(660,0)">
+        <circle cx="100" cy="100" r="60" fill="white" stroke="#534AB7" stroke-width="2"/>
+        <ellipse cx="100" cy="80" rx="18" ry="22" fill="#E6F1FB" stroke="#534AB7"/>
+        <text x="100" y="83" font-size="8" text-anchor="middle" fill="#26215C">noyau</text>
+        <ellipse cx="80" cy="125" rx="14" ry="8" fill="#FAEEDA" stroke="#A32D2D" stroke-width="1.5"/>
+        <text x="80" y="128" font-size="6" text-anchor="middle" fill="#A32D2D">mito.</text>
+        <!-- Chloroplaste -->
+        <ellipse cx="120" cy="125" rx="14" ry="9" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1.5"/>
+        <text x="120" y="128" font-size="6" text-anchor="middle" fill="#0F6E56">chloro.</text>
+        <text x="100" y="180" text-anchor="middle" font-size="11" font-weight="700" fill="#26215C">4. Endosymbiose 2</text>
+        <text x="100" y="194" text-anchor="middle" font-size="10" fill="#26215C">cyanobactérie englobée</text>
+      </g>
+
+      <!-- Résultat à droite -->
+      <g transform="translate(880,0)">
+        <text x="100" y="100" text-anchor="middle" font-size="13" font-weight="700" fill="#0F6E56">→ Cellule</text>
+        <text x="100" y="118" text-anchor="middle" font-size="13" font-weight="700" fill="#0F6E56">VÉGÉTALE</text>
+        <text x="100" y="135" text-anchor="middle" font-size="11" fill="#26215C">moderne</text>
+        <text x="100" y="155" text-anchor="middle" font-size="11" fill="#26215C">(autotrophe)</text>
+        <text x="100" y="180" text-anchor="middle" font-size="9" font-style="italic" fill="#26215C">mais : si on saute l'étape 4,</text>
+        <text x="100" y="194" text-anchor="middle" font-size="9" font-style="italic" fill="#26215C">cellule animale (hétérotrophe)</text>
+      </g>
+    </g>
+
+    <!-- Bandeau preuves -->
+    <g transform="translate(40,255)">
+      <rect width="1040" height="80" rx="10" fill="white" stroke="#534AB7"/>
+      <text x="14" y="22" font-size="13" font-weight="700" fill="#26215C">🔬 Preuves de l'endosymbiose (à l'appui de la théorie)</text>
+      <foreignObject x="14" y="28" width="1016" height="55">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:12px; color:#26215C; line-height:1.55;">
+          ① Mitochondries et chloroplastes ont leur <b>propre ADN circulaire</b> (comme les bactéries) · ② <b>Double membrane</b> (la mb interne = ancienne mb bactérienne, l'externe = vésicule d'englobement) · ③ Se divisent <b>indépendamment</b> de la cellule · ④ Ribosomes de type bactérien (70S)
+        </div>
+      </foreignObject>
+    </g>
+  </g>
+</svg>

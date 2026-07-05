@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Module B · Génétique — ARES Bio 2026</title>
+<style>
+  :root {
+    --bg: #fafaf7;
+    --text: #1a1a1a;
+    --muted: #6b6b6b;
+    --accent: #2c5282;
+    --accent-2: #c1272d;
+    --accent-3: #2f7a3f;
+    --warn: #b7791f;
+    --light: #f0ede4;
+    --code-bg: #f5f3ec;
+    --border: #d8d4c7;
+    --module-B: #2c5282;
+    --color-B1: #b7791f;
+    --color-B2: #c1272d;
+    --color-B3: #2f7a3f;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Charter', 'Iowan Old Style', Georgia, serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    font-size: 16px;
+  }
+  .page-wrap {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 36px 32px 60px;
+  }
+
+  /* HEADER */
+  .cover {
+    border-top: 4px solid var(--accent);
+    border-bottom: 1px solid var(--border);
+    padding: 30px 0 26px;
+    margin-bottom: 36px;
+  }
+  .cover-meta {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', 'SF Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+  .cover h1 {
+    font-size: 38px;
+    line-height: 1.05;
+    margin: 0 0 6px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .cover h1 em { color: var(--accent); font-style: italic; }
+  .cover-sub {
+    font-size: 16px;
+    color: var(--muted);
+    font-style: italic;
+    margin: 8px 0 16px;
+  }
+  .tag {
+    display: inline-block;
+    padding: 3px 10px;
+    background: var(--module-B);
+    color: white;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: 3px;
+    margin-right: 6px;
+  }
+
+  /* ECRANS */
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  /* INTRO SCREEN */
+  .intro-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 24px 28px;
+    margin-bottom: 24px;
+  }
+  .intro-card h3 {
+    margin: 0 0 14px;
+    font-size: 18px;
+    color: var(--accent);
+    font-family: 'Charter', Georgia, serif;
+  }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin: 12px 0;
+  }
+  .option-pill {
+    background: var(--code-bg);
+    border: 2px solid var(--border);
+    border-radius: 6px;
+    padding: 12px 14px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-family: 'Charter', Georgia, serif;
+    font-size: 14.5px;
+    text-align: left;
+  }
+  .option-pill:hover { border-color: var(--accent); }
+  .option-pill.selected {
+    background: rgba(44, 82, 130, 0.10);
+    border-color: var(--accent);
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .option-pill .label {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .option-pill.selected .label { color: var(--accent); }
+
+  .switches {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+  }
+  .switch-pill {
+    background: var(--code-bg);
+    border: 2px solid var(--border);
+    border-radius: 18px;
+    padding: 6px 14px;
+    cursor: pointer;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    transition: all 0.15s ease;
+    user-select: none;
+  }
+  .switch-pill:hover { border-color: var(--accent); }
+  .switch-pill.on {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+  }
+
+  .start-btn {
+    display: block;
+    width: 100%;
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 16px 24px;
+    border-radius: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease;
+    margin-top: 20px;
+  }
+  .start-btn:hover { background: #1e3a5f; }
+  .start-btn:disabled {
+    background: #aaa;
+    cursor: not-allowed;
+  }
+
+  /* QUIZ SCREEN */
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .quiz-progress {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .quiz-progress strong { color: var(--accent); font-size: 15px; }
+
+  .timer {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    color: var(--muted);
+    background: var(--code-bg);
+    padding: 6px 12px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+  }
+  .timer.warn { color: var(--warn); border-color: var(--warn); }
+  .timer.danger { color: var(--accent-2); border-color: var(--accent-2); animation: pulse 1.2s infinite; }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+  }
+
+  .progress-bar {
+    width: 100%;
+    height: 6px;
+    background: var(--code-bg);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    transition: width 0.3s ease;
+  }
+
+  /* QCM CARD */
+  .qcm-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 6px;
+    padding: 22px 26px;
+    margin-bottom: 20px;
+  }
+  .qcm-card.B1 { border-left-color: var(--color-B1); }
+  .qcm-card.B2 { border-left-color: var(--color-B2); }
+  .qcm-card.B3 { border-left-color: var(--color-B3); }
+
+  .qcm-meta {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .badge {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 11px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .badge.B1 { background: rgba(183,121,31,0.15); color: var(--color-B1); border: 1px solid var(--color-B1); }
+  .badge.B2 { background: rgba(193,39,45,0.15); color: var(--color-B2); border: 1px solid var(--color-B2); }
+  .badge.B3 { background: rgba(47,122,63,0.15); color: var(--color-B3); border: 1px solid var(--color-B3); }
+  .badge.ares { background: #1a1a1a; color: white; }
+  .badge.new { background: rgba(44,82,130,0.10); color: var(--accent); border: 1px solid var(--accent); }
+  .badge.diff { background: var(--code-bg); color: var(--muted); border: 1px solid var(--border); }
+
+  .qcm-question {
+    font-weight: 600;
+    font-size: 16px;
+    margin: 8px 0 18px;
+    line-height: 1.5;
+  }
+
+  .answer-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .answer-list li {
+    background: var(--code-bg);
+    border: 2px solid var(--border);
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: all 0.12s ease;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .answer-list li:hover { border-color: var(--accent); }
+  .answer-list li.selected {
+    background: rgba(44,82,130,0.08);
+    border-color: var(--accent);
+  }
+  .answer-list li.correct {
+    background: rgba(47,122,63,0.12);
+    border-color: var(--accent-3);
+  }
+  .answer-list li.wrong {
+    background: rgba(193,39,45,0.10);
+    border-color: var(--accent-2);
+  }
+  .answer-list li.disabled {
+    cursor: default;
+    opacity: 0.7;
+  }
+  .answer-list li.disabled:hover { border-color: var(--border); }
+  .answer-list li.correct.disabled,
+  .answer-list li.wrong.disabled,
+  .answer-list li.selected.disabled { opacity: 1; }
+
+  .letter {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    color: var(--accent);
+    flex-shrink: 0;
+    width: 22px;
+  }
+  li.correct .letter { color: var(--accent-3); }
+  li.wrong .letter { color: var(--accent-2); }
+
+  .feedback {
+    margin-top: 18px;
+    padding: 16px 20px;
+    border-radius: 6px;
+    border-left: 4px solid;
+    font-size: 14.5px;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.correct {
+    background: rgba(47,122,63,0.06);
+    border-color: var(--accent-3);
+  }
+  .feedback.wrong {
+    background: rgba(193,39,45,0.06);
+    border-color: var(--accent-2);
+  }
+  .feedback .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    display: block;
+    font-weight: 600;
+  }
+  .feedback.correct .label { color: var(--accent-3); }
+  .feedback.wrong .label { color: var(--accent-2); }
+  .feedback strong { color: var(--text); }
+
+  /* NAV BUTTONS */
+  .quiz-nav {
+    display: flex;
+    gap: 12px;
+    justify-content: space-between;
+    margin-top: 18px;
+  }
+  .nav-btn {
+    background: white;
+    color: var(--accent);
+    border: 2px solid var(--accent);
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    flex: 1;
+    max-width: 200px;
+  }
+  .nav-btn.primary {
+    background: var(--accent);
+    color: white;
+  }
+  .nav-btn.primary:hover { background: #1e3a5f; }
+  .nav-btn:not(.primary):hover { background: rgba(44,82,130,0.08); }
+  .nav-btn:disabled {
+    border-color: var(--border);
+    color: var(--muted);
+    cursor: not-allowed;
+  }
+  .nav-btn:disabled:hover { background: white; }
+
+  /* RESULTS */
+  .score-hero {
+    text-align: center;
+    background: linear-gradient(135deg, rgba(44,82,130,0.08), rgba(44,82,130,0.02));
+    border: 2px solid var(--accent);
+    border-radius: 8px;
+    padding: 32px 24px;
+    margin: 24px 0;
+  }
+  .score-num {
+    font-size: 64px;
+    font-weight: 600;
+    color: var(--accent);
+    line-height: 1;
+    font-family: 'Charter', Georgia, serif;
+  }
+  .score-num .total {
+    color: var(--muted);
+    font-size: 36px;
+  }
+  .score-pct {
+    font-size: 22px;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+  .score-emoji {
+    font-size: 50px;
+    margin-bottom: 6px;
+  }
+  .score-message {
+    font-size: 16px;
+    color: var(--text);
+    margin-top: 14px;
+    font-style: italic;
+  }
+  .score-time {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 8px;
+  }
+
+  .results-breakdown {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 20px 24px;
+    margin: 22px 0;
+  }
+  .results-breakdown h3 {
+    margin: 0 0 14px;
+    font-size: 16px;
+    color: var(--accent);
+  }
+  .breakdown-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .breakdown-row:last-child { border-bottom: none; }
+  .breakdown-label { flex-shrink: 0; width: 110px; font-weight: 600; }
+  .breakdown-bar {
+    flex: 1;
+    height: 18px;
+    background: var(--code-bg);
+    border-radius: 9px;
+    overflow: hidden;
+    position: relative;
+  }
+  .breakdown-fill {
+    height: 100%;
+    transition: width 0.4s ease;
+  }
+  .breakdown-fill.B1 { background: var(--color-B1); }
+  .breakdown-fill.B2 { background: var(--color-B2); }
+  .breakdown-fill.B3 { background: var(--color-B3); }
+  .breakdown-stats {
+    flex-shrink: 0;
+    width: 80px;
+    text-align: right;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .reco-box {
+    background: var(--code-bg);
+    padding: 18px 22px;
+    border-radius: 6px;
+    border-left: 4px solid var(--accent);
+    margin: 20px 0;
+    font-size: 14.5px;
+  }
+  .reco-box h4 {
+    margin: 0 0 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .results-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 24px;
+    justify-content: center;
+  }
+
+  hr.fancy {
+    border: none;
+    text-align: center;
+    margin: 40px 0 20px;
+    color: var(--muted);
+  }
+  hr.fancy::before { content: "❦"; font-size: 22px; }
+
+  @media (max-width: 640px) {
+    .page-wrap { padding: 24px 16px 50px; }
+    .cover h1 { font-size: 28px; }
+    .options-grid { grid-template-columns: 1fr; }
+    .quiz-nav { flex-direction: column; }
+    .nav-btn { max-width: 100%; }
+    .score-num { font-size: 48px; }
+    .score-num .total { font-size: 28px; }
+  }
+</style>
+</head>
+<body>
+<style>
+.ares-nav{position:sticky;top:0;z-index:99999;background:rgba(255,255,255,0.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,0,0,0.09);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;}
+.ares-nav-inner{max-width:1100px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.ares-nav-home{font-weight:700;font-size:15px;color:#1F1F1D;text-decoration:none;letter-spacing:-0.01em;}
+.ares-nav-links{display:flex;gap:4px;flex-wrap:wrap;}
+.ares-nav-links a{font-size:13.5px;font-weight:600;color:#4A4A47;text-decoration:none;padding:6px 14px;border-radius:999px;transition:all .15s ease;}
+.ares-nav-links a:hover{background:rgba(0,0,0,0.06);color:#1F1F1D;}
+.ares-nav-links a.active{background:#1F1F1D;color:#fff;}
+@media (max-width:600px){.ares-nav-inner{padding:8px 16px;}.ares-nav-home{font-size:14px;}.ares-nav-links a{padding:5px 10px;font-size:12.5px;}}
+</style>
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="../../index.html">🧬 Biologie · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../../../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <a href="../../index.html">Accueil</a>
+    <a href="../../Module%20A/Th%C3%A9orie/index/Index.html">Module A</a>
+    <a href="../Theorie/index.html" class="active">Module B</a>
+    <a href="../../Module%20C/Theory/index.html">Module C</a>
+  </div>
+</div></nav>
+
+<div class="page-wrap">
+
+<!-- COUVERTURE -->
+<header class="cover">
+  <div class="cover-meta">
+    <span>Quiz · Module B · Bilan</span>
+    <span>Coach ARES · Bio 2026</span>
+  </div>
+  <h1>Quiz <em>Module B</em></h1>
+  <p class="cover-sub">
+    25 QCM (12 ARES authentiques + 13 nouveaux) couvrant B1, B2 et B3. Chronométré, corrigé, analysé par sous-thème.
+  </p>
+  <div>
+    <span class="tag">Module B</span>
+    <span class="tag" style="background:#1a1a1a;">25 questions</span>
+  </div>
+</header>
+
+<!-- ============================================================ -->
+<!-- ECRAN 1 : INTRO                                              -->
+<!-- ============================================================ -->
+<div id="screen-intro" class="screen active">
+
+  <div class="intro-card">
+    <h3>🎯 Choisis ton mode de quiz</h3>
+    <p style="font-size:14.5px; color:var(--muted); margin-bottom:14px;">
+      Sélectionne le périmètre des questions selon ce que tu veux travailler.
+    </p>
+
+    <div class="options-grid">
+      <div class="option-pill selected" data-scope="all">
+        <span class="label">📚 Quiz complet</span>
+        <strong>Module B entier</strong> · 25 QCM
+      </div>
+      <div class="option-pill" data-scope="B1">
+        <span class="label">📐 Sous-thème B1</span>
+        <strong>Génétique mendélienne</strong> · 8 QCM
+      </div>
+      <div class="option-pill" data-scope="B2">
+        <span class="label">🧬 Sous-thème B2</span>
+        <strong>Hérédité humaine</strong> · 12 QCM
+      </div>
+      <div class="option-pill" data-scope="B3">
+        <span class="label">📊 Sous-thème B3</span>
+        <strong>Génétique des populations</strong> · 5 QCM
+      </div>
+    </div>
+  </div>
+
+  <div class="intro-card">
+    <h3>⚙️ Options</h3>
+
+    <div style="margin-bottom:14px; font-size:14.5px;">
+      <strong>Mode pédagogique :</strong>
+      <div class="switches">
+        <div class="switch-pill on" data-toggle="mode" data-value="training">Training (correction immédiate)</div>
+        <div class="switch-pill" data-toggle="mode" data-value="exam">Concours (correction à la fin)</div>
+      </div>
+    </div>
+
+    <div style="margin-bottom:14px; font-size:14.5px;">
+      <strong>Chronomètre :</strong>
+      <div class="switches">
+        <div class="switch-pill" data-toggle="timer" data-value="off">Sans</div>
+        <div class="switch-pill on" data-toggle="timer" data-value="90s">90 s/QCM (rythme ARES)</div>
+        <div class="switch-pill" data-toggle="timer" data-value="120s">120 s/QCM</div>
+      </div>
+    </div>
+
+    <div style="font-size:14.5px;">
+      <strong>Ordre des questions :</strong>
+      <div class="switches">
+        <div class="switch-pill on" data-toggle="order" data-value="ordered">Ordre logique (B1→B2→B3)</div>
+        <div class="switch-pill" data-toggle="order" data-value="random">Aléatoire</div>
+      </div>
+    </div>
+  </div>
+
+  <button class="start-btn" id="btn-start">🚀 Démarrer le quiz</button>
+
+  <p style="text-align:center; font-size:13px; color:var(--muted); margin-top:14px;">
+    Astuce : pour reproduire les conditions du concours, choisis « Concours » + « 90 s/QCM ».
+  </p>
+</div>
+
+<!-- ============================================================ -->
+<!-- ECRAN 2 : QUIZ                                               -->
+<!-- ============================================================ -->
+<div id="screen-quiz" class="screen">
+
+  <div class="quiz-header">
+    <div class="quiz-progress">
+      Question <strong id="q-current">1</strong> / <span id="q-total">25</span>
+      &nbsp;·&nbsp; <span id="q-score" style="color:var(--accent-3); font-weight:600;">0 ✓</span>
+    </div>
+    <div class="timer" id="timer" style="display:none;">⏱ <span id="timer-value">90</span>s</div>
+  </div>
+
+  <div class="progress-bar">
+    <div class="progress-fill" id="progress-fill" style="width: 0%;"></div>
+  </div>
+
+  <div id="qcm-container"></div>
+
+  <div class="quiz-nav">
+    <button class="nav-btn" id="btn-prev">← Précédente</button>
+    <button class="nav-btn primary" id="btn-next">Suivante →</button>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- ECRAN 3 : RESULTATS                                          -->
+<!-- ============================================================ -->
+<div id="screen-results" class="screen">
+
+  <div class="score-hero">
+    <div class="score-emoji" id="score-emoji">🎯</div>
+    <div class="score-num">
+      <span id="score-correct">0</span><span class="total"> / <span id="score-total">25</span></span>
+    </div>
+    <div class="score-pct"><span id="score-pct">0</span>% de réussite</div>
+    <div class="score-message" id="score-message">Continue à t'entraîner !</div>
+    <div class="score-time" id="score-time"></div>
+  </div>
+
+  <div class="results-breakdown">
+    <h3>📊 Analyse par sous-thème</h3>
+    <div id="breakdown-container"></div>
+  </div>
+
+  <div class="reco-box">
+    <h4>💡 Recommandations personnalisées</h4>
+    <div id="reco-content"></div>
+  </div>
+
+  <div class="results-actions">
+    <button class="nav-btn primary" onclick="restartQuiz()">🔄 Refaire le quiz</button>
+    <button class="nav-btn" onclick="reviewQuestions()">📖 Revoir les corrections</button>
+  </div>
+
+  <hr class="fancy">
+
+  <p style="text-align:center; color:var(--muted); font-size:13px;">
+    <em>Quiz Module B · Coach pédagogique ARES Bio 2026<br>
+    25 QCM dont 12 ARES authentiques 2022-2025</em>
+  </p>
+</div>
+
+</div>
+
+<!-- ============================================================ -->
+<!-- DONNÉES DES QCM                                              -->
+<!-- ============================================================ -->
+<script>
+const QUESTIONS = [
+  // ============ B1 — GÉNÉTIQUE MENDÉLIENNE ============
+  {
+    id: "Q1-2022", sub: "B1", diff: 4, ares: true,
+    q: "Chez le labrador, la couleur du pelage est contrôlée par 2 gènes : C et R. Le gène C code le pigment (allèle « noir » dominant, allèle « chocolat » récessif). Le gène R détermine le dépôt du pigment dans le poil (allèle « poils colorés » dominant, allèle « poils non colorés » récessif). Votre labrador est <strong>beige</strong> (= absence totale de dépôt). Le père est chocolat, la mère est noire. Lequel des génotypes suivants pourrait être celui de votre labrador ?",
+    opts: ["c/c R/R", "C/c r/r", "C/C r/r", "C/C R/r"],
+    correct: 1,
+    expl: "<strong>B — C/c r/r.</strong> Le pelage beige impose r/r (épistasie : le gène R masque tout). Le père chocolat est c/c → il transmet forcément un c. Donc le labrador a au moins un c et est r/r. C/c r/r satisfait les 2 contraintes."
+  },
+  {
+    id: "Q10-2022", sub: "B1", diff: 4, ares: true,
+    q: "Un mammifère diploïde a le génotype suivant pour 4 gènes situés sur des chromosomes différents : <em>A/a · B/B · C/c · D/d</em>. Il produit ses gamètes par méiose, sans crossing-over. Combien de gamètes différents peut-il produire ?",
+    opts: ["2", "4", "8", "16"],
+    correct: 2,
+    expl: "<strong>C — 8.</strong> On compte uniquement les gènes <em>hétérozygotes</em> : A/a, C/c, D/d (3 gènes). B/B est homozygote → 1 seul type de gamète (B). Donc N = 2³ = <strong>8</strong>. Distracteur principal : 16 = 2⁴ (l'étudiant qui compte les 4 gènes)."
+  },
+  {
+    id: "Q19-2022", sub: "B1", diff: 3, ares: true,
+    q: "Le gène A peut être représenté par <strong>220 allèles différents</strong> dans le génome humain. Combien d'allèles de ce gène trouve-t-on au maximum dans une cellule somatique appartenant à un individu féminin ?",
+    opts: ["2", "110", "220", "440"],
+    correct: 0,
+    expl: "<strong>A — 2.</strong> Une cellule somatique humaine est <em>diploïde</em> : elle a 2 copies de chaque chromosome, donc 2 allèles par gène autosomal au maximum. Que la population entière compte 220 allèles différents ne change rien — un individu n'en porte que 2 (un de chaque parent). Distinction essentielle <strong>population ≠ individu</strong>."
+  },
+  {
+    id: "Q8-2023", sub: "B1", diff: 4, ares: true,
+    q: "On croise 2 individus diploïdes dont les génotypes pour 4 gènes indépendants sont respectivement : <em>Aa Bb cc dd</em> et <em>Aa bb CC DD</em>. Les majuscules sont dominantes. Quelle sera la fréquence du phénotype [AbCD] chez les descendants directs ?",
+    opts: ["3/4", "3/8", "3/32", "3/64"],
+    correct: 1,
+    expl: "<strong>B — 3/8.</strong> Calculer par gène, puis multiplier. Gène A : Aa × Aa → P([A]) = 3/4. Gène B : Bb × bb → P([b]) = 1/2. Gène C : cc × CC → P([C]) = <strong>1</strong> (100 % Cc). Gène D : dd × DD → P([D]) = <strong>1</strong>. Total : 3/4 × 1/2 × 1 × 1 = <strong>3/8</strong>. Piège : ne pas écrire 1/2 par automatisme pour les gènes C et D (homo × homo = 100 % uniforme)."
+  },
+  {
+    id: "B1-N1", sub: "B1", diff: 3, ares: false,
+    q: "Un individu de génotype <em>Aa BB Cc Dd Ee FF</em> (6 gènes sur des chromosomes différents) produit ses gamètes par méiose, sans crossing-over. Combien de types de gamètes différents peut-il produire ?",
+    opts: ["8", "16", "32", "64"],
+    correct: 1,
+    expl: "<strong>B — 16.</strong> On compte les hétérozygotes : A/a, C/c, D/d, E/e → 4 gènes. B/B et F/F sont homozygotes (un seul type de gamète chacun). Donc N = 2⁴ = <strong>16</strong>."
+  },
+  {
+    id: "B1-N2", sub: "B1", diff: 4, ares: false,
+    q: "Chez la tomate, la couleur (rouge R dominant sur jaune r) et la forme (rond F dominant sur allongé f) sont contrôlées par 2 gènes indépendants. On croise deux plants <em>RrFf</em>. Quelle est la fréquence de plants à fruits <strong>rouges et allongés</strong> dans la descendance ?",
+    opts: ["9/16", "3/16", "1/16", "1/4"],
+    correct: 1,
+    expl: "<strong>B — 3/16.</strong> Phénotype = [R] (3/4 chez Rr × Rr) ET [f] (1/4 chez Ff × Ff). Multiplication : 3/4 × 1/4 = <strong>3/16</strong>. Distracteur 9/16 = P([RF]) — erreur sur le phénotype demandé."
+  },
+  {
+    id: "B1-N3", sub: "B1", diff: 4, ares: false,
+    q: "Un homme de groupe sanguin A et une femme de groupe sanguin B ont 4 enfants : un de groupe A, un de groupe B, un de groupe AB et un de groupe O. Quels sont les génotypes ABO des deux parents ?",
+    opts: ["I^A I^A et I^B I^B", "I^A I^A et I^B i", "I^A i et I^B i", "I^A I^B et I^A I^B"],
+    correct: 2,
+    expl: "<strong>C — I^A i et I^B i.</strong> L'enfant O est forcément <em>ii</em> → il a reçu un <em>i</em> de chaque parent. Donc le père A est I^A i et la mère B est I^B i. Échiquier I^A i × I^B i → 1/4 I^A I^B (AB), 1/4 I^A i (A), 1/4 I^B i (B), 1/4 ii (O) ✓."
+  },
+  {
+    id: "B1-Q1", sub: "B1", diff: 2, ares: false,
+    q: "Dans un croisement Aa × Aa, quelle est la probabilité d'obtenir un descendant <strong>hétérozygote</strong> ?",
+    opts: ["1/4", "1/3", "1/2", "3/4"],
+    correct: 2,
+    expl: "<strong>C — 1/2.</strong> L'échiquier Aa × Aa donne 1 AA : 2 Aa : 1 aa. Sur 4 cases, 2 sont Aa → fréquence = <strong>2/4 = 1/2</strong>. Piège : ne pas confondre avec 1/4 (probabilité du génotype récessif aa) ou 3/4 (phénotype dominant)."
+  },
+
+  // ============ B2 — HÉRÉDITÉ HUMAINE ============
+  {
+    id: "Q24-2022", sub: "B2", diff: 5, ares: true,
+    q: "Un arbre généalogique sur 3 générations montre une maladie monogénique <strong>autosomique récessive</strong>. Le grand-père paternel (G1) est atteint (aa), ainsi que le grand-père maternel (G1') de l'autre branche. Les parents (G3) sont tous deux phénotypiquement sains. <em>Hypothèse : fréquence des hétérozygotes négligeable dans la population</em>. Quelle est la probabilité que leur enfant soit atteint ?",
+    opts: ["1/16", "1/8", "1/4", "1/2"],
+    correct: 2,
+    expl: "<strong>C — 1/4.</strong> Le père G3 : son père G2 est <em>obligatoirement Aa</em> (issu d'un G1 aa). Sachant que ce père G3 a transmis un <em>a</em>, il est lui-même <em>obligatoirement Aa</em>. Idem pour la mère G3 (lignée avec G1' atteint). Croisement Aa × Aa → P(enfant aa) = <strong>1/4</strong>."
+  },
+  {
+    id: "Q3-2023", sub: "B2", diff: 4, ares: true,
+    q: "La maladie de Huntington est autosomique <strong>dominante</strong>, à pénétrance tardive (40-50 ans). Un homme de 25 ans est phénotypiquement sain. Son <strong>père et son grand-père paternel sont atteints</strong>. Sa conjointe est saine sans antécédents. Ils ont 2 fils. Quels sont les risques pour l'aîné et le cadet d'être atteints ?",
+    opts: ["¼ et ¼", "½ et ¼", "½ et ½", "1 et ½"],
+    correct: 0,
+    expl: "<strong>A — 1/4 et 1/4.</strong> À 25 ans, le sujet est asymptomatique mais peut être porteur (Huntington = pénétrance tardive). P(sujet Aa) = 1/2 (père Aa × mère aa). Pour chaque enfant : P(atteint) = 1/2 × 1/2 = <strong>1/4</strong>. Les 2 grossesses sont <em>indépendantes</em> : pas de mémoire génétique entre frères."
+  },
+  {
+    id: "Q9-2023", sub: "B2", diff: 5, ares: true,
+    q: "L'hémophilie A est causée par déficit du facteur VIII (lié à X récessif). Un Southern Blot quantifie les allèles sauvages et morbides chez 4 individus de la généalogie : Arthur (homme atteint), Chloé (femme porteuse), Christian (homme sain), Marie-France (femme saine). Le tableau donne — A: 1 sauvage / 0 morbide ; B: 0 sauvage / 1 morbide ; C: 2 sauvages / 0 morbide ; D: 1 sauvage / 1 morbide. À quels prénoms correspondent A, B, C, D ?",
+    opts: [
+      "A=Arthur ; B=Christian ; C=Marie-France ; D=Chloé",
+      "A=Christian ; B=Arthur ; C=Marie-France ; D=Chloé",
+      "A=Christian ; B=Arthur ; C=Chloé ; D=Marie-France",
+      "A=Marie-France ; B=Arthur ; C=Christian ; D=Chloé"
+    ],
+    correct: 1,
+    expl: "<strong>B — A=Christian, B=Arthur, C=Marie-France, D=Chloé.</strong> Méthode : un homme XY a 1 seul X donc total = 1 ; une femme XX a 2 X donc total = 2. <em>A (1+0=1)</em> = homme sain → Christian. <em>B (0+1=1)</em> = homme atteint → Arthur. <em>C (2+0=2)</em> = femme saine → Marie-France. <em>D (1+1=2)</em> = femme porteuse → Chloé."
+  },
+  {
+    id: "Q6-2024", sub: "B2", diff: 4, ares: true,
+    q: "Dans une famille, un trait est <em>systématiquement transmis par le père</em> à <strong>tous</strong> ses fils ET <strong>toutes</strong> ses filles. Quel est le mode de transmission le plus probable ?",
+    opts: [
+      "Lié à l'X dominant",
+      "Lié à l'X récessif",
+      "Mitochondrial",
+      "Autosomique"
+    ],
+    correct: 3,
+    expl: "<strong>D — Autosomique.</strong> Un père transmet son X uniquement à ses filles (jamais à ses fils, qui reçoivent Y). Donc un trait systématique <em>chez les fils ET les filles</em> du père ne peut PAS être lié à X. Mitochondrial est exclu : le père ne transmet jamais ses mitochondries. Le seul mode possible est <strong>autosomique</strong> (le gène est sur un chromosome non sexuel)."
+  },
+  {
+    id: "Q9-2024", sub: "B2", diff: 4, ares: true,
+    q: "Quelle affirmation est <strong>commune</strong> aux maladies récessives autosomiques ET aux maladies récessives liées à l'X ?",
+    opts: [
+      "Elles touchent autant d'hommes que de femmes",
+      "Si les 2 parents sont atteints, tous les enfants sont atteints",
+      "La maladie peut sauter une génération",
+      "Les 2 parents d'un enfant atteint sont obligatoirement porteurs"
+    ],
+    correct: 1,
+    expl: "<strong>B — Si les 2 parents sont atteints, tous les enfants sont atteints.</strong> Pour un récessif autosomal aa × aa → 100 % aa. Pour un récessif lié à X : XᵐXᵐ × XᵐY → toutes filles XᵐXᵐ atteintes, tous fils XᵐY atteints. Vrai dans les 2 cas. <em>A faux pour X récessif (surtout les hommes). C faux pour X récessif (touche surtout les hommes, ne « saute » pas pareillement). D faux pour X récessif (le père peut être atteint XᵐY, pas porteur).</em>"
+  },
+  {
+    id: "Q1-2025", sub: "B2", diff: 3, ares: true,
+    q: "Lequel des groupes sanguins suivants est qualifié de <strong>« receveur universel »</strong> ?",
+    opts: ["O négatif", "O positif", "AB négatif", "AB positif"],
+    correct: 3,
+    expl: "<strong>D — AB positif.</strong> Le receveur universel ne possède <em>aucun anticorps</em> dans son plasma : il ne rejettera aucun groupe transfusé. AB = pas d'anticorps anti-A ni anti-B (les 2 antigènes sont du « soi »). Rh+ = pas d'anti-D. Donc <strong>AB+</strong> peut recevoir tous les groupes. Inverse : O− = donneur universel (aucun antigène)."
+  },
+  {
+    id: "Q3-2025", sub: "B2", diff: 4, ares: true,
+    q: "L'atrophie optique de Kjer est une maladie monogénique. Un père atteint a 2 filles, toutes deux atteintes, et 2 fils, tous deux phénotypiquement sains. Sa conjointe est saine sans antécédents. Quel est le mode de transmission le plus probable ?",
+    opts: [
+      "Autosomique dominant",
+      "Lié à l'X dominant",
+      "Mitochondrial",
+      "Lié à l'X récessif"
+    ],
+    correct: 1,
+    expl: "<strong>B — Lié à l'X dominant.</strong> Père atteint + 100 % filles atteintes + 0 % fils atteint = signature <em>exclusive</em> du X dominant. Le père transmet son X^m à toutes ses filles (qui deviennent atteintes car dominant) et son Y à ses fils (qui ne reçoivent pas l'allèle muté). <em>Distracteur C (mitochondrial) : faux, un père atteint MT n'aurait AUCUN enfant atteint, ni fils ni fille.</em>"
+  },
+  {
+    id: "B2-N1", sub: "B2", diff: 4, ares: false,
+    q: "Un couple a un premier enfant atteint de mucoviscidose (autosomique récessive). Les parents et leurs familles sont sains. Le couple souhaite avoir un deuxième enfant. Quelle est la probabilité que ce 2<sup>e</sup> enfant soit également atteint ?",
+    opts: [
+      "0 (le risque ne se reproduit pas)",
+      "1/16",
+      "1/4",
+      "1/2"
+    ],
+    correct: 2,
+    expl: "<strong>C — 1/4.</strong> Le 1<sup>er</sup> enfant atteint (aa) impose que les 2 parents soient Aa obligatoires (porteurs sains, ils ont chacun transmis un <em>a</em>). Pour chaque grossesse <em>indépendamment</em> : Aa × Aa → P(aa) = <strong>1/4</strong>. L'indépendance des grossesses est essentielle : le 1<sup>er</sup> enfant ne « consomme » pas le risque."
+  },
+  {
+    id: "B2-N2", sub: "B2", diff: 4, ares: false,
+    q: "Sur un arbre généalogique, un homme atteint a 4 enfants avec une femme phénotypiquement saine sans antécédents : 2 filles toutes deux atteintes, 2 fils tous deux sains. Aucun cas dans la famille de la mère. Quel est le mode de transmission le plus probable ?",
+    opts: [
+      "Autosomique dominant",
+      "Autosomique récessif",
+      "Lié à l'X dominant",
+      "Mitochondrial"
+    ],
+    correct: 2,
+    expl: "<strong>C — Lié à l'X dominant.</strong> Père atteint + 100 % filles atteintes + 0 fils atteint = signature exclusive XD. <em>A faux : un AD donnerait ~ 50 % d'atteints des 2 sexes. B faux : un récessif autosomal n'expliquerait pas que les 2 filles soient atteintes alors que la mère est saine sans antécédent. D faux : un père atteint mitochondrial n'aurait AUCUN enfant atteint.</em>"
+  },
+  {
+    id: "B2-N3", sub: "B2", diff: 4, ares: false,
+    q: "Un homme de groupe O Rh+ (génotype <em>ii Dd</em>) et une femme de groupe AB Rh− (<em>I^A I^B dd</em>) envisagent d'avoir un enfant. Quels sont les groupes sanguins possibles pour leur enfant ?",
+    opts: [
+      "O ou AB, Rh+ uniquement",
+      "A ou B, Rh+ ou Rh−",
+      "O, A, B ou AB, Rh+ uniquement",
+      "A ou B, Rh+ uniquement"
+    ],
+    correct: 1,
+    expl: "<strong>B — A ou B, Rh+ ou Rh−.</strong> Père : ii Dd → gamètes ABO = i ; gamètes Rh = D ou d. Mère : I^A I^B dd → gamètes ABO = I^A ou I^B ; gamètes Rh = d. Enfant ABO : I^A i (A) ou I^B i (B) — <strong>jamais O ni AB</strong>. Enfant Rh : Dd (Rh+) ou dd (Rh−)."
+  },
+  {
+    id: "B2-Q1", sub: "B2", diff: 3, ares: false,
+    q: "Un homme atteint d'hémophilie A (X récessive) a un enfant avec une femme saine non porteuse. Combien de leurs <strong>fils</strong> seront atteints ?",
+    opts: ["0 %", "25 %", "50 %", "100 %"],
+    correct: 0,
+    expl: "<strong>A — 0 %.</strong> Le père X^m Y transmet à ses fils son chromosome <strong>Y</strong> (jamais son X^m). Le fils reçoit donc Y du père et X^+ de la mère saine → X^+ Y (sain). En revanche, <em>toutes les filles</em> seront porteuses saines (X^+ X^m)."
+  },
+  {
+    id: "B2-Q2", sub: "B2", diff: 3, ares: false,
+    q: "Une mère atteinte d'une maladie mitochondriale a 4 enfants avec un père sain : 2 fils, 2 filles. Combien d'enfants risquent d'être atteints ?",
+    opts: [
+      "0 (aucun enfant n'est touché)",
+      "Les 2 filles uniquement",
+      "Les 2 fils uniquement",
+      "Les 4 enfants"
+    ],
+    correct: 3,
+    expl: "<strong>D — Les 4 enfants.</strong> L'ADN mitochondrial est transmis exclusivement par la mère (l'ovule apporte tout le cytoplasme du zygote). Une mère atteinte transmet ses mitochondries mutées à <strong>tous</strong> ses enfants, peu importe le sexe. Le degré de sévérité peut varier (hétéroplasmie) mais tous sont à risque."
+  },
+
+  // ============ B3 — GÉNÉTIQUE DES POPULATIONS ============
+  {
+    id: "B3-N1", sub: "B3", diff: 3, ares: false,
+    q: "Dans une grande population à l'équilibre de Hardy-Weinberg pour un gène autosomal à 2 allèles A (dominant) et a (récessif), la fréquence de l'allèle <em>a</em> est de 0,3. Quelle est la fréquence des individus <strong>hétérozygotes</strong> (Aa) ?",
+    opts: ["0,09", "0,21", "0,42", "0,49"],
+    correct: 2,
+    expl: "<strong>C — 0,42.</strong> q = 0,3, p = 0,7. Fréquence des hétérozygotes = 2pq = 2 × 0,7 × 0,3 = <strong>0,42</strong>. Distracteurs : 0,09 = q² (homozygotes aa) ; 0,49 = p² (homozygotes AA) ; 0,21 = pq (oubli du facteur 2)."
+  },
+  {
+    id: "B3-N2", sub: "B3", diff: 4, ares: false,
+    q: "Une maladie monogénique autosomique récessive touche 1 enfant sur 10 000. La population est à l'équilibre de Hardy-Weinberg. Quelle proportion approximative d'individus est <strong>porteuse saine</strong> de la maladie ?",
+    opts: [
+      "environ 1 sur 100",
+      "environ 1 sur 50",
+      "environ 1 sur 5 000",
+      "environ 1 sur 10 000"
+    ],
+    correct: 1,
+    expl: "<strong>B — environ 1 sur 50.</strong> q² = 1/10 000 → q = 0,01. Pour une maladie rare, p ≈ 1, donc 2pq ≈ 2q = 0,02 = <strong>1/50</strong>. Il y a donc ~ 200 fois plus de porteurs (1/50) que de malades (1/10 000)."
+  },
+  {
+    id: "B3-Q1", sub: "B3", diff: 3, ares: false,
+    q: "Laquelle des 5 conditions de l'équilibre de Hardy-Weinberg est <strong>rompue</strong> dans le cas d'une petite communauté isolée où les fréquences alléliques varient au hasard d'une génération à l'autre ?",
+    opts: [
+      "L'absence de mutation",
+      "L'absence de sélection naturelle",
+      "La grande taille de la population",
+      "L'absence de migration"
+    ],
+    correct: 2,
+    expl: "<strong>C — La grande taille de la population.</strong> Quand la population est petite, les fréquences alléliques fluctuent par <em>hasard d'échantillonnage</em> à chaque génération : c'est la <strong>dérive génétique</strong>. Ce phénomène est négligeable dans les grandes populations mais peut fixer ou éliminer un allèle dans une petite (ex : effet fondateur)."
+  },
+  {
+    id: "B3-Q2", sub: "B3", diff: 3, ares: false,
+    q: "Dans une population d'animaux où la couleur du pelage est régie par 2 allèles (B noir dominant, b blanc récessif), 16 % des individus ont un pelage blanc. Quelle est la fréquence de l'allèle B dans la population, à l'équilibre de Hardy-Weinberg ?",
+    opts: ["0,16", "0,40", "0,60", "0,84"],
+    correct: 2,
+    expl: "<strong>C — 0,60.</strong> Pelage blanc = phénotype récessif = bb = q². Donc q² = 0,16 → q = √0,16 = 0,4. Fréquence de l'allèle B : <strong>p = 1 − 0,4 = 0,6</strong>. Distracteur 0,84 = p² (fréquence des BB, pas de l'allèle B)."
+  },
+  {
+    id: "B3-Q3", sub: "B3", diff: 4, ares: false,
+    q: "Concernant la loi de Hardy-Weinberg, laquelle des affirmations suivantes est <strong>FAUSSE</strong> ?",
+    opts: [
+      "Elle décrit l'équilibre théorique d'une population idéale",
+      "Elle s'applique à des gènes situés sur les autosomes",
+      "L'équation p² + 2pq + q² = 1 décrit les fréquences génotypiques attendues",
+      "Toute population réelle respecte parfaitement la loi"
+    ],
+    correct: 3,
+    expl: "<strong>D est FAUSSE.</strong> Aucune population réelle ne respecte parfaitement les 5 conditions (mutation, sélection, migration, dérive et accouplements non aléatoires existent toujours). La loi est un <em>modèle de référence théorique</em> qui sert de point de comparaison pour détecter les forces évolutives en jeu. Les autres affirmations (A, B, C) sont vraies."
+  }
+];
+
+// ============================================================
+// LOGIQUE DU QUIZ
+// ============================================================
+
+let state = {
+  scope: 'all',
+  mode: 'training',
+  timer: '90s',
+  order: 'ordered',
+  questions: [],
+  current: 0,
+  answers: [], // tableau d'index choisis
+  startTime: null,
+  endTime: null,
+  timerInterval: null,
+  timeLeft: 0
+};
+
+// Setup options selectors
+document.querySelectorAll('.option-pill').forEach(el => {
+  el.addEventListener('click', () => {
+    document.querySelectorAll('.option-pill').forEach(e => e.classList.remove('selected'));
+    el.classList.add('selected');
+    state.scope = el.dataset.scope;
+  });
+});
+
+// Setup switches
+document.querySelectorAll('.switch-pill').forEach(el => {
+  el.addEventListener('click', () => {
+    const toggle = el.dataset.toggle;
+    document.querySelectorAll(`.switch-pill[data-toggle="${toggle}"]`).forEach(e => e.classList.remove('on'));
+    el.classList.add('on');
+    state[toggle] = el.dataset.value;
+  });
+});
+
+// Start button
+document.getElementById('btn-start').addEventListener('click', () => {
+  let qs = QUESTIONS.slice();
+  if (state.scope !== 'all') {
+    qs = qs.filter(q => q.sub === state.scope);
+  }
+  if (state.order === 'random') {
+    qs.sort(() => Math.random() - 0.5);
+  }
+  state.questions = qs;
+  state.answers = new Array(qs.length).fill(null);
+  state.current = 0;
+  state.startTime = Date.now();
+  document.getElementById('q-total').textContent = qs.length;
+  switchScreen('quiz');
+  renderQuestion();
+});
+
+// Switch screens
+function switchScreen(name) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-' + name).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Render current question
+function renderQuestion() {
+  const q = state.questions[state.current];
+  const container = document.getElementById('qcm-container');
+
+  const subLabels = {
+    'B1': 'B1 · Mendel',
+    'B2': 'B2 · Hérédité humaine',
+    'B3': 'B3 · Populations'
+  };
+
+  const stars = '⭐'.repeat(q.diff);
+  const idLabel = q.ares ? `<span class="badge ares">ARES ${q.id}</span>` : `<span class="badge new">Nouveau</span>`;
+
+  container.innerHTML = `
+    <div class="qcm-card ${q.sub}">
+      <div class="qcm-meta">
+        <span class="badge ${q.sub}">${subLabels[q.sub]}</span>
+        ${idLabel}
+        <span class="badge diff">${stars}</span>
+      </div>
+      <p class="qcm-question">${q.q}</p>
+      <ol class="answer-list" id="answer-list">
+        ${q.opts.map((opt, i) => `
+          <li data-idx="${i}">
+            <span class="letter">${String.fromCharCode(65 + i)}.</span>
+            <span>${opt}</span>
+          </li>
+        `).join('')}
+      </ol>
+      <div class="feedback" id="feedback"></div>
+    </div>
+  `;
+
+  // Update header
+  document.getElementById('q-current').textContent = state.current + 1;
+  document.getElementById('progress-fill').style.width = ((state.current + 1) / state.questions.length * 100) + '%';
+  updateScoreDisplay();
+
+  // Setup answer click
+  document.querySelectorAll('#answer-list li').forEach(li => {
+    li.addEventListener('click', () => selectAnswer(parseInt(li.dataset.idx)));
+  });
+
+  // Si déjà répondu, restaurer l'état
+  const ans = state.answers[state.current];
+  if (ans !== null) {
+    selectAnswer(ans, true);
+  }
+
+  // Update nav
+  document.getElementById('btn-prev').disabled = state.current === 0;
+  const isLast = state.current === state.questions.length - 1;
+  document.getElementById('btn-next').textContent = isLast ? 'Terminer ✓' : 'Suivante →';
+
+  // Reset / start timer
+  resetTimer();
+  if (state.timer !== 'off' && ans === null) {
+    startTimer();
+  } else if (state.timer === 'off') {
+    document.getElementById('timer').style.display = 'none';
+  }
+}
+
+function selectAnswer(idx, restoring = false) {
+  const q = state.questions[state.current];
+  const items = document.querySelectorAll('#answer-list li');
+
+  // Si déjà répondu et qu'on n'est pas en restoring, on bloque
+  if (state.answers[state.current] !== null && !restoring) {
+    return;
+  }
+
+  state.answers[state.current] = idx;
+
+  items.forEach((li, i) => {
+    li.classList.add('disabled');
+    li.classList.remove('selected', 'correct', 'wrong');
+    if (state.mode === 'training') {
+      if (i === q.correct) {
+        li.classList.add('correct');
+      } else if (i === idx) {
+        li.classList.add('wrong');
+      }
+    } else {
+      // mode exam : juste marquer la sélection
+      if (i === idx) li.classList.add('selected');
+    }
+  });
+
+  // Si correcte ET training : marque correct, le wrong ne s'applique pas
+  if (idx === q.correct && state.mode === 'training') {
+    items[idx].classList.remove('wrong');
+    items[idx].classList.add('correct');
+  }
+
+  // Feedback en mode training
+  if (state.mode === 'training') {
+    const fb = document.getElementById('feedback');
+    fb.classList.add('show');
+    if (idx === q.correct) {
+      fb.classList.add('correct');
+      fb.classList.remove('wrong');
+      fb.innerHTML = `<span class="label">✓ Bonne réponse</span>${q.expl}`;
+    } else {
+      fb.classList.add('wrong');
+      fb.classList.remove('correct');
+      fb.innerHTML = `<span class="label">✗ Mauvaise réponse</span>${q.expl}`;
+    }
+  }
+
+  stopTimer();
+  updateScoreDisplay();
+}
+
+function updateScoreDisplay() {
+  let score = 0;
+  state.answers.forEach((ans, i) => {
+    if (ans !== null && ans === state.questions[i].correct) score++;
+  });
+  document.getElementById('q-score').textContent = `${score} ✓`;
+}
+
+// Navigation
+document.getElementById('btn-prev').addEventListener('click', () => {
+  if (state.current > 0) {
+    state.current--;
+    renderQuestion();
+  }
+});
+
+document.getElementById('btn-next').addEventListener('click', () => {
+  if (state.current < state.questions.length - 1) {
+    state.current++;
+    renderQuestion();
+  } else {
+    finishQuiz();
+  }
+});
+
+// Timer
+function startTimer() {
+  const t = state.timer;
+  state.timeLeft = t === '90s' ? 90 : 120;
+  const timerEl = document.getElementById('timer');
+  const valEl = document.getElementById('timer-value');
+  timerEl.style.display = 'inline-block';
+  timerEl.classList.remove('warn', 'danger');
+  valEl.textContent = state.timeLeft;
+  state.timerInterval = setInterval(() => {
+    state.timeLeft--;
+    valEl.textContent = state.timeLeft;
+    if (state.timeLeft <= 30 && state.timeLeft > 10) {
+      timerEl.classList.add('warn');
+    } else if (state.timeLeft <= 10) {
+      timerEl.classList.remove('warn');
+      timerEl.classList.add('danger');
+    }
+    if (state.timeLeft <= 0) {
+      stopTimer();
+      // Auto-pass : marquer comme non-répondu (ou laisser tel quel)
+      if (state.answers[state.current] === null) {
+        // Pas de réponse → on bloque les options
+        document.querySelectorAll('#answer-list li').forEach(li => li.classList.add('disabled'));
+        if (state.mode === 'training') {
+          const fb = document.getElementById('feedback');
+          fb.classList.add('show', 'wrong');
+          fb.innerHTML = `<span class="label">⏱ Temps écoulé</span>La bonne réponse était <strong>${String.fromCharCode(65 + state.questions[state.current].correct)}</strong>. ${state.questions[state.current].expl}`;
+          // Marquer la bonne réponse
+          document.querySelectorAll('#answer-list li').forEach((li, i) => {
+            if (i === state.questions[state.current].correct) li.classList.add('correct');
+          });
+        }
+      }
+    }
+  }, 1000);
+}
+
+function stopTimer() {
+  if (state.timerInterval) {
+    clearInterval(state.timerInterval);
+    state.timerInterval = null;
+  }
+}
+
+function resetTimer() {
+  stopTimer();
+  document.getElementById('timer').classList.remove('warn', 'danger');
+}
+
+// Finish
+function finishQuiz() {
+  state.endTime = Date.now();
+  stopTimer();
+
+  let correct = 0;
+  const breakdown = { B1: { correct: 0, total: 0 }, B2: { correct: 0, total: 0 }, B3: { correct: 0, total: 0 } };
+
+  state.questions.forEach((q, i) => {
+    breakdown[q.sub].total++;
+    if (state.answers[i] === q.correct) {
+      correct++;
+      breakdown[q.sub].correct++;
+    }
+  });
+
+  const total = state.questions.length;
+  const pct = Math.round(correct / total * 100);
+
+  document.getElementById('score-correct').textContent = correct;
+  document.getElementById('score-total').textContent = total;
+  document.getElementById('score-pct').textContent = pct;
+
+  // Emoji et message
+  let emoji, msg;
+  if (pct >= 85) {
+    emoji = '🏆'; msg = 'Excellent ! Maîtrise solide du Module B. Tu peux passer à C.';
+  } else if (pct >= 70) {
+    emoji = '🎯'; msg = 'Bonne maîtrise. Quelques zones à consolider — vise 85%+.';
+  } else if (pct >= 55) {
+    emoji = '📚'; msg = 'Maîtrise partielle. Refais les cours sur les points faibles puis recommence.';
+  } else {
+    emoji = '🔄'; msg = 'À retravailler en profondeur. Reprends les cours B1 et B2 avant de refaire ce quiz.';
+  }
+  document.getElementById('score-emoji').textContent = emoji;
+  document.getElementById('score-message').textContent = msg;
+
+  // Temps
+  const seconds = Math.floor((state.endTime - state.startTime) / 1000);
+  const mins = Math.floor(seconds / 60);
+  const secs = seconds % 60;
+  document.getElementById('score-time').textContent = `⏱ Durée : ${mins} min ${secs.toString().padStart(2, '0')} s · ${Math.round(seconds / total)} s/QCM en moyenne`;
+
+  // Breakdown
+  const bdContainer = document.getElementById('breakdown-container');
+  const subLabels = { 'B1': 'B1 Mendel', 'B2': 'B2 Hérédité', 'B3': 'B3 Populations' };
+  bdContainer.innerHTML = '';
+  ['B1', 'B2', 'B3'].forEach(sub => {
+    const data = breakdown[sub];
+    if (data.total === 0) return;
+    const subPct = Math.round(data.correct / data.total * 100);
+    bdContainer.innerHTML += `
+      <div class="breakdown-row">
+        <div class="breakdown-label">${subLabels[sub]}</div>
+        <div class="breakdown-bar">
+          <div class="breakdown-fill ${sub}" style="width: ${subPct}%;"></div>
+        </div>
+        <div class="breakdown-stats">${data.correct}/${data.total} · ${subPct}%</div>
+      </div>
+    `;
+  });
+
+  // Recommandations
+  const reco = document.getElementById('reco-content');
+  let recos = [];
+  ['B1', 'B2', 'B3'].forEach(sub => {
+    const d = breakdown[sub];
+    if (d.total === 0) return;
+    const p = d.correct / d.total;
+    const subName = { 'B1': 'B1 (Mendel)', 'B2': 'B2 (Hérédité humaine)', 'B3': 'B3 (Populations)' }[sub];
+    if (p < 0.6) {
+      recos.push(`🔴 <strong>${subName}</strong> : score insuffisant (${Math.round(p * 100)}%). Reprends le cours en entier et refais les auto-quiz section par section.`);
+    } else if (p < 0.8) {
+      recos.push(`🟠 <strong>${subName}</strong> : à consolider (${Math.round(p * 100)}%). Refais uniquement les QCM ratés en revoyant la section concernée.`);
+    } else {
+      recos.push(`🟢 <strong>${subName}</strong> : bonne maîtrise (${Math.round(p * 100)}%). Continue à entretenir avec un quiz mensuel.`);
+    }
+  });
+
+  // Time perf
+  const avgTime = seconds / total;
+  if (avgTime > 110) {
+    recos.push(`⏱ <strong>Vitesse</strong> : ${Math.round(avgTime)} s/QCM en moyenne. Au concours, tu n'as que 90 s. Refais le quiz en mode chronométré pour gagner du temps.`);
+  } else if (avgTime < 60 && pct < 70) {
+    recos.push(`⏱ <strong>Vitesse</strong> : tu vas vite (${Math.round(avgTime)} s/QCM) mais tu fais trop d'erreurs. Ralentis pour mieux lire les énoncés.`);
+  } else if (avgTime <= 90 && pct >= 75) {
+    recos.push(`✅ <strong>Vitesse + précision</strong> : bon équilibre (${Math.round(avgTime)} s/QCM, ${pct}% de réussite). Prêt(e) pour le rythme ARES.`);
+  }
+
+  reco.innerHTML = recos.join('<br><br>');
+
+  switchScreen('results');
+}
+
+function restartQuiz() {
+  state.current = 0;
+  state.answers = [];
+  state.startTime = null;
+  state.endTime = null;
+  switchScreen('intro');
+}
+
+function reviewQuestions() {
+  // Mode revue : reprendre le quiz mais en mode training et restaurer toutes les réponses
+  state.mode = 'training';
+  state.timer = 'off';
+  state.current = 0;
+  switchScreen('quiz');
+  renderQuestion();
+  // Re-afficher la correction de la 1re question si elle a une réponse
+  if (state.answers[0] !== null) {
+    selectAnswer(state.answers[0], false);
+  }
+}
+</script>
+
+</body>
+</html>

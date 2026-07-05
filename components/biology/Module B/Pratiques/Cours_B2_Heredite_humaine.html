@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cours B2 · Hérédité humaine</title>
+<style>
+  :root {
+    --bg: #fafaf7;
+    --text: #1a1a1a;
+    --muted: #6b6b6b;
+    --accent: #2c5282;
+    --accent-2: #c1272d;
+    --accent-3: #2f7a3f;
+    --warn: #b7791f;
+    --light: #f0ede4;
+    --code-bg: #f5f3ec;
+    --border: #d8d4c7;
+    --module-B: #2c5282;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Charter', 'Iowan Old Style', Georgia, serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    font-size: 16px;
+  }
+  .page-wrap {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 56px 40px 80px;
+  }
+
+  /* HEADER */
+  .cover {
+    border-top: 4px solid var(--accent);
+    border-bottom: 1px solid var(--border);
+    padding: 32px 0 28px;
+    margin-bottom: 40px;
+  }
+  .cover-meta {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', 'SF Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 18px;
+  }
+  .cover h1 {
+    font-size: 42px;
+    line-height: 1.1;
+    margin: 0 0 8px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .cover h1 em {
+    color: var(--accent);
+    font-style: italic;
+  }
+  .cover-sub {
+    font-size: 17px;
+    color: var(--muted);
+    font-style: italic;
+    margin: 8px 0 18px;
+  }
+  .tag {
+    display: inline-block;
+    padding: 3px 10px;
+    background: var(--module-B);
+    color: white;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: 3px;
+    margin-right: 8px;
+  }
+  .tag.priority { background: #1a1a1a; }
+  .tag.critical { background: var(--accent-2); }
+
+  /* SECTIONS */
+  section { margin-bottom: 48px; }
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  h2.section-title {
+    font-size: 28px;
+    font-weight: 600;
+    margin: 0 0 20px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+  h3.subsection-title {
+    font-size: 19px;
+    font-weight: 600;
+    margin: 28px 0 12px;
+    color: var(--accent);
+  }
+  h4.minor-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 20px 0 10px;
+    color: var(--text);
+  }
+
+  p { margin: 0 0 14px; }
+  ul, ol { padding-left: 22px; margin: 0 0 16px; }
+  li { margin-bottom: 6px; }
+  strong { font-weight: 600; }
+
+  /* OBJECTIFS / PRÉ-REQUIS */
+  .objectifs, .prerequis {
+    background: var(--light);
+    padding: 18px 24px;
+    border-radius: 6px;
+    margin-bottom: 28px;
+  }
+  .objectifs h4, .prerequis h4 {
+    margin-top: 0;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .objectifs ol { margin-bottom: 0; }
+
+  /* TABLES */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0 24px;
+    font-size: 14.5px;
+  }
+  th, td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th {
+    background: var(--code-bg);
+    font-weight: 600;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  tr:hover td { background: rgba(44, 82, 130, 0.04); }
+  td.center, th.center { text-align: center; }
+  td.num { font-family: 'JetBrains Mono', monospace; font-weight: 600; }
+
+  /* MODE COLOR ROWS */
+  .mode-AD { background: rgba(193, 39, 45, 0.06); }
+  .mode-AR { background: rgba(183, 121, 31, 0.06); }
+  .mode-XR { background: rgba(44, 82, 130, 0.06); }
+  .mode-XD { background: rgba(155, 89, 182, 0.08); }
+  .mode-MT { background: rgba(47, 122, 63, 0.06); }
+
+  /* MNEMO BOX */
+  .mnemo {
+    border-left: 4px solid var(--accent-3);
+    background: rgba(47, 122, 63, 0.06);
+    padding: 14px 20px;
+    margin: 20px 0;
+    border-radius: 0 4px 4px 0;
+  }
+  .mnemo .label {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent-3);
+    margin-bottom: 6px;
+  }
+  .mnemo strong { color: var(--accent-3); }
+
+  /* PIEGE BOX */
+  .piege {
+    border-left: 4px solid var(--warn);
+    background: rgba(183, 121, 31, 0.06);
+    padding: 14px 20px;
+    margin: 20px 0;
+    border-radius: 0 4px 4px 0;
+  }
+  .piege .label {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--warn);
+    margin-bottom: 6px;
+  }
+
+  /* PONT (gradient bleu→rouge pour relier B et A) */
+  .pont {
+    background: linear-gradient(90deg, rgba(44, 82, 130, 0.08), rgba(193, 39, 45, 0.08));
+    border-left: 4px solid;
+    border-image: linear-gradient(180deg, var(--accent), var(--accent-2)) 1;
+    padding: 14px 20px;
+    margin: 20px 0;
+    border-radius: 0 4px 4px 0;
+  }
+  .pont .label {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent-2);
+    margin-bottom: 6px;
+  }
+
+  /* SYNTHESE BOX */
+  .synthese {
+    background: #1a1a1a;
+    color: #f0ede4;
+    padding: 24px 28px;
+    border-radius: 6px;
+    margin: 30px 0;
+  }
+  .synthese h4 {
+    color: #f0ede4;
+    margin-top: 0;
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    font-family: 'JetBrains Mono', monospace;
+    border-bottom: 1px solid #444;
+    padding-bottom: 8px;
+  }
+  .synthese ul { padding-left: 20px; }
+  .synthese li { margin-bottom: 8px; }
+  .synthese strong { color: #ffb05a; }
+
+  /* QCM */
+  .qcm {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 18px 22px;
+    margin: 18px 0;
+  }
+  .qcm-header {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .qcm-question { font-weight: 600; margin-bottom: 12px; }
+  .qcm-options { list-style: upper-alpha; padding-left: 28px; }
+  .qcm-options li { margin-bottom: 4px; }
+  .qcm-answer {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border);
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .qcm-answer strong { color: var(--accent-3); }
+
+  /* QCM PILLS */
+  .qcm-pill {
+    display: inline-block;
+    padding: 4px 11px;
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    margin: 3px 4px 3px 0;
+  }
+
+  /* SVG */
+  .schema-wrap {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 20px;
+    margin: 20px 0;
+    text-align: center;
+  }
+  .schema-caption {
+    font-size: 13px;
+    color: var(--muted);
+    font-style: italic;
+    margin-top: 10px;
+  }
+
+  /* AUTO-QUIZ */
+  .auto-quiz {
+    background: rgba(44, 82, 130, 0.05);
+    border: 1px dashed var(--accent);
+    padding: 14px 20px;
+    border-radius: 4px;
+    margin: 18px 0;
+    font-style: italic;
+  }
+  .auto-quiz strong {
+    font-style: normal;
+    color: var(--accent);
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* RESSOURCES */
+  .ressources {
+    background: var(--code-bg);
+    padding: 18px 24px;
+    border-radius: 6px;
+    font-size: 14.5px;
+  }
+  .ressources strong {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    color: var(--muted);
+  }
+
+  /* FICHE MODE */
+  .fiche-mode {
+    background: white;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 6px;
+    padding: 20px 24px;
+    margin: 24px 0;
+  }
+  .fiche-mode h4 {
+    margin: 0 0 8px;
+    font-size: 17px;
+    color: var(--accent);
+    font-family: 'Charter', Georgia, serif;
+  }
+  .fiche-mode .signature {
+    background: rgba(44,82,130,0.06);
+    padding: 8px 14px;
+    border-radius: 4px;
+    font-size: 14px;
+    margin: 10px 0;
+  }
+  .fiche-mode .signature strong { color: var(--accent); }
+  .fiche-mode dl { margin: 12px 0 0; font-size: 14.5px; }
+  .fiche-mode dt {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+  .fiche-mode dd { margin: 2px 0 0; padding-left: 0; }
+
+  /* GENO LEGEND */
+  .legend-arbre {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    justify-content: center;
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+  .legend-arbre span { display: inline-flex; align-items: center; gap: 5px; }
+
+  hr.fancy {
+    border: none;
+    text-align: center;
+    margin: 50px 0;
+    color: var(--muted);
+  }
+  hr.fancy::before { content: "❦"; font-size: 22px; }
+
+  @media (max-width: 640px) {
+    .page-wrap { padding: 32px 20px 60px; }
+    .cover h1 { font-size: 30px; }
+    h2.section-title { font-size: 22px; }
+    table { font-size: 13px; }
+    th, td { padding: 8px 6px; }
+  }
+</style>
+</head>
+<body>
+<style>
+.ares-nav{position:sticky;top:0;z-index:99999;background:rgba(255,255,255,0.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,0,0,0.09);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;}
+.ares-nav-inner{max-width:1100px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.ares-nav-home{font-weight:700;font-size:15px;color:#1F1F1D;text-decoration:none;letter-spacing:-0.01em;}
+.ares-nav-links{display:flex;gap:4px;flex-wrap:wrap;}
+.ares-nav-links a{font-size:13.5px;font-weight:600;color:#4A4A47;text-decoration:none;padding:6px 14px;border-radius:999px;transition:all .15s ease;}
+.ares-nav-links a:hover{background:rgba(0,0,0,0.06);color:#1F1F1D;}
+.ares-nav-links a.active{background:#1F1F1D;color:#fff;}
+@media (max-width:600px){.ares-nav-inner{padding:8px 16px;}.ares-nav-home{font-size:14px;}.ares-nav-links a{padding:5px 10px;font-size:12.5px;}}
+</style>
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="../../index.html">🧬 Biologie · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../../../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <a href="../../index.html">Accueil</a>
+    <a href="../../Module%20A/Th%C3%A9orie/index/Index.html">Module A</a>
+    <a href="../Theorie/index.html" class="active">Module B</a>
+    <a href="../../Module%20C/Theory/index.html">Module C</a>
+  </div>
+</div></nav>
+
+<div class="page-wrap">
+
+<!-- COUVERTURE -->
+<header class="cover">
+  <div class="cover-meta">
+    <span>Cours · Module B · Sous-thème B2</span>
+    <span>Coach ARES · Bio 2026</span>
+  </div>
+  <h1><em>Hérédité</em><br>humaine</h1>
+  <p class="cover-sub">
+    Sous-thème <strong>#4 du concours</strong> en fréquence : 7 occurrences ARES, présent dans <strong>tous</strong> les examens 2022–2025. Difficulté moyenne ⭐⭐⭐⭐.
+  </p>
+  <div>
+    <span class="tag">Module B2</span>
+    <span class="tag critical">Priorité critique</span>
+  </div>
+</header>
+
+<!-- OBJECTIFS -->
+<div class="objectifs">
+  <h4>🎯 Objectifs du cours</h4>
+  <ol>
+    <li>Lire un <strong>arbre généalogique</strong> (conventions, identification des génotypes obligatoires).</li>
+    <li>Identifier les <strong>5 modes de transmission</strong> en moins de 30 secondes via leurs signatures visuelles.</li>
+    <li>Calculer une <strong>probabilité composée</strong> d'enfant atteint, en tenant compte de la pénétrance et de l'incertitude des génotypes parentaux.</li>
+    <li>Distinguer <strong>X dominant</strong> (père atteint → toutes filles atteintes) du <strong>mitochondrial</strong> (mère atteinte → tous enfants atteints).</li>
+    <li>Maîtriser le <strong>système ABO + Rhésus</strong> appliqué (génotypes, phénotypes, donneur/receveur universel).</li>
+    <li>Décoder les <strong>variantes piégeuses</strong> ARES : pénétrance tardive (Huntington), Southern Blot, hétérozygote négligeable.</li>
+  </ol>
+</div>
+
+<div class="prerequis">
+  <h4>📚 Pré-requis</h4>
+  <ul style="margin-bottom:0;">
+    <li>Cours <strong>B1 — génétique mendélienne</strong> : maîtrise des croisements Aa × Aa, formule 2<sup>n</sup>, multiplication des fréquences. <strong>Indispensable.</strong></li>
+    <li>Cours <strong>A4 — méiose</strong> : mécanisme de transmission des allèles dans les gamètes.</li>
+    <li>Cours <strong>A5 — organites</strong> : notion d'<strong>ADN mitochondrial</strong> (transmis exclusivement par la mère).</li>
+    <li>Cours <strong>A8 — mutations</strong> : origine des allèles morbides (mutations ponctuelles, anomalies chromosomiques).</li>
+    <li>Vocabulaire : autosome (paires 1–22), gonosome / hétérosome (paire 23, X et Y).</li>
+  </ul>
+</div>
+
+<!-- ============================================================ -->
+<!-- 1. L'ARBRE GÉNÉALOGIQUE                                      -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 1 · L'outil de base</div>
+  <h2 class="section-title">L'arbre généalogique : lire avant de calculer</h2>
+
+  <p>L'arbre généalogique (= <em>pedigree</em>) est une <strong>convention universelle</strong> qui permet de visualiser la transmission d'un caractère sur plusieurs générations. Avant tout calcul, tu dois savoir le <em>lire</em> en quelques secondes.</p>
+
+  <h3 class="subsection-title">Conventions graphiques</h3>
+
+  <div class="schema-wrap">
+    <svg viewBox="0 0 700 220" xmlns="http://www.w3.org/2000/svg" style="max-width:100%; height:auto;">
+      <!-- Légende symboles -->
+      <!-- Carré sain -->
+      <rect x="50" y="40" width="40" height="40" fill="white" stroke="#1a1a1a" stroke-width="2"/>
+      <text x="70" y="100" text-anchor="middle" font-family="Georgia" font-size="13">Homme</text>
+      <text x="70" y="118" text-anchor="middle" font-family="Georgia" font-size="13" fill="#6b6b6b">sain</text>
+
+      <!-- Rond saine -->
+      <circle cx="170" cy="60" r="20" fill="white" stroke="#1a1a1a" stroke-width="2"/>
+      <text x="170" y="100" text-anchor="middle" font-family="Georgia" font-size="13">Femme</text>
+      <text x="170" y="118" text-anchor="middle" font-family="Georgia" font-size="13" fill="#6b6b6b">saine</text>
+
+      <!-- Carré atteint -->
+      <rect x="270" y="40" width="40" height="40" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="2"/>
+      <text x="290" y="100" text-anchor="middle" font-family="Georgia" font-size="13">Homme</text>
+      <text x="290" y="118" text-anchor="middle" font-family="Georgia" font-size="13" fill="#c1272d">atteint</text>
+
+      <!-- Rond atteinte -->
+      <circle cx="390" cy="60" r="20" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="2"/>
+      <text x="390" y="100" text-anchor="middle" font-family="Georgia" font-size="13">Femme</text>
+      <text x="390" y="118" text-anchor="middle" font-family="Georgia" font-size="13" fill="#c1272d">atteinte</text>
+
+      <!-- Porteur(se) saine : demi-noir -->
+      <circle cx="510" cy="60" r="20" fill="white" stroke="#1a1a1a" stroke-width="2"/>
+      <path d="M 510 40 A 20 20 0 0 1 510 80 Z" fill="#1a1a1a"/>
+      <text x="510" y="100" text-anchor="middle" font-family="Georgia" font-size="13">Porteur</text>
+      <text x="510" y="118" text-anchor="middle" font-family="Georgia" font-size="13" fill="#6b6b6b">(sain)</text>
+
+      <!-- Décédé : barré -->
+      <rect x="610" y="40" width="40" height="40" fill="white" stroke="#1a1a1a" stroke-width="2"/>
+      <line x1="600" y1="90" x2="660" y2="30" stroke="#1a1a1a" stroke-width="2"/>
+      <text x="630" y="100" text-anchor="middle" font-family="Georgia" font-size="13">Décédé</text>
+
+      <!-- Liaisons -->
+      <text x="50" y="170" font-family="Georgia" font-size="13" font-weight="bold" fill="#2c5282">Liaisons :</text>
+      <!-- Mariage horizontal -->
+      <rect x="140" y="155" width="20" height="20" fill="white" stroke="#1a1a1a" stroke-width="1.5"/>
+      <line x1="160" y1="165" x2="200" y2="165" stroke="#1a1a1a" stroke-width="1.5"/>
+      <circle cx="210" cy="165" r="10" fill="white" stroke="#1a1a1a" stroke-width="1.5"/>
+      <text x="180" y="195" text-anchor="middle" font-family="Georgia" font-size="11" fill="#6b6b6b">union</text>
+
+      <!-- Descendance : trait vertical -->
+      <line x1="320" y1="155" x2="320" y2="180" stroke="#1a1a1a" stroke-width="1.5"/>
+      <line x1="300" y1="180" x2="340" y2="180" stroke="#1a1a1a" stroke-width="1.5"/>
+      <line x1="300" y1="180" x2="300" y2="195" stroke="#1a1a1a" stroke-width="1.5"/>
+      <line x1="340" y1="180" x2="340" y2="195" stroke="#1a1a1a" stroke-width="1.5"/>
+      <text x="320" y="215" text-anchor="middle" font-family="Georgia" font-size="11" fill="#6b6b6b">descendance</text>
+
+      <!-- Numérotation -->
+      <text x="450" y="170" font-family="JetBrains Mono, monospace" font-size="12" fill="#2c5282">I, II, III…</text>
+      <text x="450" y="190" font-family="Georgia" font-size="11" fill="#6b6b6b">générations (chiffres romains)</text>
+      <text x="600" y="170" font-family="JetBrains Mono, monospace" font-size="12" fill="#2c5282">1, 2, 3…</text>
+      <text x="600" y="190" font-family="Georgia" font-size="11" fill="#6b6b6b">individus de gauche à droite</text>
+    </svg>
+    <p class="schema-caption">Conventions graphiques de l'arbre généalogique. Les <strong>générations</strong> sont numérotées en chiffres romains (I, II, III…) de haut en bas, les <strong>individus</strong> en chiffres arabes de gauche à droite.</p>
+  </div>
+
+  <h3 class="subsection-title">Notation des allèles</h3>
+
+  <p>Selon le mode de transmission attendu, on adopte une notation rigoureuse :</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Type de gène</th>
+        <th>Notation des allèles</th>
+        <th>Génotypes possibles</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Autosomal</strong></td>
+        <td>A (dominant) / a (récessif)</td>
+        <td>AA, Aa, aa</td>
+      </tr>
+      <tr>
+        <td><strong>Lié à X</strong></td>
+        <td>X<sup>+</sup> (sain) / X<sup>m</sup> (muté)</td>
+        <td>Femme : X<sup>+</sup>X<sup>+</sup>, X<sup>+</sup>X<sup>m</sup>, X<sup>m</sup>X<sup>m</sup>&nbsp;·&nbsp; Homme : X<sup>+</sup>Y, X<sup>m</sup>Y</td>
+      </tr>
+      <tr>
+        <td><strong>Mitochondrial</strong></td>
+        <td>mt<sup>+</sup> / mt<sup>m</sup></td>
+        <td>Hétéroplasmie possible (mélange de mitochondries normales et mutées)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="piege">
+    <span class="label">⚠️ Piège majeur — homme XY</span>
+    Un homme n'a <strong>qu'un seul</strong> chromosome X (l'autre est Y) → il n'a qu'<strong>UN seul allèle</strong> pour les gènes liés à X. On dit qu'il est <strong>hémizygote</strong>. Conséquence-clé : pour un gène X récessif, un homme avec un allèle muté est <em>directement atteint</em> (X<sup>m</sup>Y), il n'y a pas de « porteur sain » mâle. C'est ce qui crée l'asymétrie classique de l'hémophilie et du daltonisme.
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 2. VUE D'ENSEMBLE DES 5 MODES                                -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 2 · La carte mère</div>
+  <h2 class="section-title">Les 5 modes de transmission — vue d'ensemble</h2>
+
+  <p>Cinq mécanismes se partagent l'essentiel de l'hérédité humaine. Chacun a une <strong>signature visuelle</strong> que tu dois reconnaître <em>du premier coup d'œil</em> sur un arbre.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Mode</th>
+        <th>Localisation</th>
+        <th>Signatures sur l'arbre</th>
+        <th>Maladie type</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="mode-AD">
+        <td><strong>Autosomique<br>DOMINANT</strong> (AD)</td>
+        <td>Autosome (chr. 1–22)</td>
+        <td>• Atteints à <strong>chaque génération</strong><br>• Hommes = femmes (50/50)<br>• Au moins 1 parent atteint pour chaque enfant atteint</td>
+        <td>Huntington, achondroplasie</td>
+      </tr>
+      <tr class="mode-AR">
+        <td><strong>Autosomique<br>RÉCESSIF</strong> (AR)</td>
+        <td>Autosome</td>
+        <td>• Peut <strong>sauter des générations</strong><br>• Hommes = femmes (50/50)<br>• Parents souvent <em>porteurs sains</em></td>
+        <td>Mucoviscidose, drépanocytose</td>
+      </tr>
+      <tr class="mode-XR">
+        <td><strong>Lié à X<br>RÉCESSIF</strong> (XR)</td>
+        <td>Chromosome X</td>
+        <td>• <strong>Surtout les hommes</strong> atteints<br>• Mère porteuse (saine) transmet à 1/2 fils<br>• Père atteint <em>jamais</em> à ses fils, mais à toutes ses filles porteuses</td>
+        <td>Hémophilie A, daltonisme, myopathie de Duchenne</td>
+      </tr>
+      <tr class="mode-XD">
+        <td><strong>Lié à X<br>DOMINANT</strong> (XD)</td>
+        <td>Chromosome X</td>
+        <td>• Père atteint → <strong>TOUTES ses filles atteintes</strong>, AUCUN fils<br>• Mère atteinte → 1/2 enfants des 2 sexes</td>
+        <td>Rachitisme vit-D-résistant, atrophie optique de Kjer</td>
+      </tr>
+      <tr class="mode-MT">
+        <td><strong>MITOCHONDRIAL</strong> (MT)</td>
+        <td>ADN mitochondrial<br>(hors noyau)</td>
+        <td>• Mère atteinte → <strong>TOUS ses enfants atteints</strong><br>• Père atteint → <strong>AUCUN enfant atteint</strong> (matrilinéaire pur)</td>
+        <td>LHON (neuropathie optique), MELAS</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="mnemo">
+    <span class="label">🧠 Le réflexe en 3 questions</span>
+    Devant un arbre, pose-toi <em>dans cet ordre</em> :<br>
+    1. <strong>Le caractère saute-t-il des générations ?</strong> → si oui, <em>récessif</em> ; si non, plutôt <em>dominant</em>.<br>
+    2. <strong>Touche-t-il les 2 sexes également ?</strong> → si oui, <em>autosomal</em> ; si surtout les hommes, <em>X récessif</em>.<br>
+    3. <strong>Le père transmet-il à 100 % de ses filles et 0 % de ses fils ?</strong> → si oui, <em>X dominant</em>. Si la mère transmet à 100 % de ses enfants et le père à 0 %, <em>mitochondrial</em>.
+  </div>
+
+  <div class="pont">
+    <span class="label">🌉 Pont vers A4 et A5</span>
+    Pourquoi le mitochondrial est-il matrilinéaire pur ? Lors de la fécondation, l'<strong>ovule apporte tout son cytoplasme</strong> (donc <strong>toutes les mitochondries</strong> du futur zygote). Le spermatozoïde, lui, n'apporte essentiellement que son noyau (= 23 chromosomes). Les mitochondries paternelles sont éliminées par autophagie quelques heures après la fécondation. Conclusion : <strong>l'ADN mitochondrial vient à 100 % de la mère</strong>. Ce point est testé directement par Q3-2025.
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 3. AUTOSOMIQUE DOMINANT                                      -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 3 · Mode 1/5</div>
+  <h2 class="section-title">Autosomique dominant (AD) — Huntington</h2>
+
+  <div class="fiche-mode" style="border-left-color: var(--accent-2);">
+    <h4>Fiche-mode AD</h4>
+    <div class="signature">
+      <strong>Signature :</strong> atteints à chaque génération, hommes et femmes en proportions égales, au moins un parent atteint pour chaque enfant atteint.
+    </div>
+    <dl>
+      <dt>Génotypes atteints</dt>
+      <dd>AA (rare) ou <strong>Aa</strong> (le plus fréquent ; les maladies AD sont souvent létales à l'état AA homozygote)</dd>
+      <dt>Génotype sain</dt>
+      <dd>aa</dd>
+      <dt>Croisement type</dt>
+      <dd>Aa × aa → 1/2 enfants atteints (Aa), 1/2 enfants sains (aa)</dd>
+      <dt>Exemples</dt>
+      <dd>Maladie de Huntington (neurodégénérative tardive), achondroplasie (nanisme), polypose adénomateuse familiale</dd>
+    </dl>
+  </div>
+
+  <h3 class="subsection-title">Arbre type AD</h3>
+
+  <div class="schema-wrap">
+    <svg viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg" style="max-width:100%; height:auto;">
+      <!-- Génération I -->
+      <text x="20" y="50" font-family="JetBrains Mono, monospace" font-size="13" fill="#2c5282" font-weight="bold">I</text>
+      <rect x="220" y="30" width="32" height="32" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="2"/>
+      <text x="236" y="75" text-anchor="middle" font-family="Georgia" font-size="11" fill="#6b6b6b">Aa</text>
+      <line x1="252" y1="46" x2="288" y2="46" stroke="#1a1a1a" stroke-width="1.5"/>
+      <circle cx="304" cy="46" r="16" fill="white" stroke="#1a1a1a" stroke-width="2"/>
+      <text x="304" y="75" text-anchor="middle" font-family="Georgia" font-size="11" fill="#6b6b6b">aa</text>
+
+      <!-- Trait de descendance -->
+      <line x1="270" y1="62" x2="270" y2="90" stroke="#1a1a1a" stroke-width="1.5"/>
+      <line x1="150" y1="90" x2="450" y2="90" stroke="#1a1a1a" stroke-width="1.5"/>
+
+      <!-- Génération II -->
+      <text x="20" y="135" font-family="JetBrains Mono, monospace" font-size="13" fill="#2c5282" font-weight="bold">II</text>
+      <line x1="150" y1="90" x2="150" y2="115" stroke="#1a1a1a" stroke-width="1.5"/>
+      <rect x="134" y="115" width="32" height="32" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="2"/>
+      <text x="150" y="160" text-anchor="middle" font-family="Georgia" font-size="11" fill="#6b6b6b">Aa</text>
+
+      <line x1="250" y1="90" x2="250" y2="115" stroke="#1a1a1a" stroke-width="1.5"/>
+      <circle cx="250" cy="131" r="16" fill="white" stroke="#1a1a1a" stroke-width="2"/>
+      <text x="250" y="160" text-anchor="middle" font-family="Georgia" font-size="11" fill="#6b6b6b">aa</text>
+
+      <line x1="350" y1="90" x2="350" y2="115" stroke="#1a1a1a" stroke-width="1.5"/>
+      <circle cx="350" cy="131" r="16" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="2"/>
+      <text x="350" y="160" text-anchor="middle" font-family="Georgia" font-size="11" fill="#6b6b6b">Aa</text>
+
+      <line x1="450" y1="90" x2="450" y2="115" stroke="#1a1a1a" stroke-width="1.5"/>
+      <rect x="434" y="115" width="32" height="32" fill="white" stroke="#1a1a1a" stroke-width="2"/>
+      <text x="450" y="160" text-anchor="middle" font-family="Georgia" font-size="11" fill="#6b6b6b">aa</text>
+
+      <!-- Mariage II-1 avec partenaire externe -->
+      <line x1="166" y1="131" x2="200" y2="131" stroke="#1a1a1a" stroke-width="1.5"/>
+      <circle cx="216" cy="131" r="16" fill="white" stroke="#1a1a1a" stroke-width="2"/>
+      <text x="216" y="160" text-anchor="middle" font-family="Georgia" font-size="11" fill="#6b6b6b">aa</text>
+
+      <!-- Trait vers G III -->
+      <line x1="183" y1="147" x2="183" y2="180" stroke="#1a1a1a" stroke-width="1.5"/>
+      <line x1="120" y1="180" x2="246" y2="180" stroke="#1a1a1a" stroke-width="1.5"/>
+
+      <!-- Génération III -->
+      <text x="20" y="225" font-family="JetBrains Mono, monospace" font-size="13" fill="#2c5282" font-weight="bold">III</text>
+      <line x1="120" y1="180" x2="120" y2="205" stroke="#1a1a1a" stroke-width="1.5"/>
+      <rect x="104" y="205" width="32" height="32" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="2"/>
+      <text x="120" y="250" text-anchor="middle" font-family="Georgia" font-size="11" fill="#6b6b6b">Aa</text>
+
+      <line x1="183" y1="180" x2="183" y2="205" stroke="#1a1a1a" stroke-width="1.5"/>
+      <circle cx="183" cy="221" r="16" fill="white" stroke="#1a1a1a" stroke-width="2"/>
+      <text x="183" y="250" text-anchor="middle" font-family="Georgia" font-size="11" fill="#6b6b6b">aa</text>
+
+      <line x1="246" y1="180" x2="246" y2="205" stroke="#1a1a1a" stroke-width="1.5"/>
+      <circle cx="246" cy="221" r="16" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="2"/>
+      <text x="246" y="250" text-anchor="middle" font-family="Georgia" font-size="11" fill="#6b6b6b">Aa</text>
+
+      <!-- Annotations -->
+      <text x="490" y="50" font-family="Georgia" font-size="12" fill="#c1272d" font-style="italic">⟵ atteint à chaque</text>
+      <text x="490" y="65" font-family="Georgia" font-size="12" fill="#c1272d" font-style="italic">    génération</text>
+      <text x="490" y="135" font-family="Georgia" font-size="12" fill="#c1272d" font-style="italic">⟵ ~50 % des enfants</text>
+      <text x="490" y="225" font-family="Georgia" font-size="12" fill="#c1272d" font-style="italic">⟵ transmission</text>
+      <text x="490" y="240" font-family="Georgia" font-size="12" fill="#c1272d" font-style="italic">    « verticale »</text>
+    </svg>
+    <p class="schema-caption">Arbre type d'une transmission <strong>autosomique dominante</strong> (Huntington par ex.). Le caractère ne saute jamais une génération : tout enfant atteint a au moins un parent atteint.</p>
+  </div>
+
+  <h3 class="subsection-title">Le piège de la pénétrance tardive (Q3-2023)</h3>
+
+  <p>Certaines maladies AD se déclarent <strong>tardivement</strong>. La maladie de Huntington apparaît typiquement entre <strong>40 et 50 ans</strong>. Un sujet jeune asymptomatique peut donc être <em>déjà porteur</em> du génotype Aa. C'est exactement le piège du Q3-2023.</p>
+
+  <div class="piege">
+    <span class="label">⚠️ Piège Q3-2023 — Huntington à 25 ans</span>
+    Énoncé : père atteint, sujet de 25 ans phénotypiquement sain, conjointe sans antécédents. Quel est le risque pour chacun de ses 2 fils ?<br><br>
+    Logique : sujet à 25 ans = peut-être porteur silencieux. P(sujet Aa) = <strong>1/2</strong> (père Aa × mère aa → 1/2 Aa, 1/2 aa).<br>
+    Pour chaque enfant : P(enfant atteint) = P(sujet Aa) × P(transmet A) = <strong>1/2 × 1/2 = 1/4</strong>.<br>
+    Les 2 grossesses sont <strong>indépendantes</strong> → P(aîné atteint) = 1/4 ; P(cadet atteint) = 1/4. <strong>Réponse A : 1/4 et 1/4.</strong><br><br>
+    Distracteur courant : 1/2 et 1/4 (l'étudiant suppose à tort le sujet certain d'être Aa parce que son père est atteint).
+  </div>
+
+  <div class="auto-quiz">
+    <strong>Auto-quiz §3</strong> · Une mère Aa atteinte de Huntington a un enfant avec un homme aa sain. 1) Quelle est la probabilité que cet enfant soit atteint à terme ? 2) Si le couple a 4 enfants, quelle est la probabilité qu'<em>aucun</em> ne soit atteint ?
+    <br><em>Réponses : 1) 1/2 (Aa × aa = 1/2 Aa atteints, 1/2 aa sains) — 2) (1/2)<sup>4</sup> = 1/16 (indépendance des grossesses).</em>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 4. AUTOSOMIQUE RÉCESSIF                                      -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 4 · Mode 2/5</div>
+  <h2 class="section-title">Autosomique récessif (AR) — mucoviscidose</h2>
+
+  <div class="fiche-mode" style="border-left-color: var(--warn);">
+    <h4>Fiche-mode AR</h4>
+    <div class="signature">
+      <strong>Signature :</strong> peut sauter des générations ; parents fréquemment <em>porteurs sains</em> hétérozygotes (Aa) ; hommes et femmes touchés à parts égales.
+    </div>
+    <dl>
+      <dt>Génotype atteint</dt>
+      <dd><strong>aa uniquement</strong> (les Aa sont des <em>porteurs sains</em>)</dd>
+      <dt>Génotype sain</dt>
+      <dd>AA ou Aa</dd>
+      <dt>Croisement classique</dt>
+      <dd><strong>Aa × Aa → 1/4 atteints (aa)</strong>, 2/4 porteurs (Aa), 1/4 sains (AA). C'est le ratio mendélien 3 sains : 1 atteint.</dd>
+      <dt>Exemples</dt>
+      <dd>Mucoviscidose, drépanocytose, phénylcétonurie, Tay-Sachs, β-thalassémie</dd>
+    </dl>
+  </div>
+
+  <h3 class="subsection-title">Arbre type AR</h3>
+
+  <div class="schema-wrap">
+    <svg viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg" style="max-width:100%; height:auto;">
+      <!-- Génération I : 2 porteurs sains -->
+      <text x="20" y="50" font-family="JetBrains Mono, monospace" font-size="13" fill="#2c5282" font-weight="bold">I</text>
+      <!-- Carré demi-rempli (porteur) -->
+      <rect x="220" y="30" width="32" height="32" fill="white" stroke="#1a1a1a" stroke-width="2"/>
+      <path d="M 220 30 L 252 30 L 220 62 Z" fill="#1a1a1a"/>
+      <text x="236" y="78" text-anchor="middle" font-family="Georgia" font-size="11" fill="#6b6b6b">Aa</text>
+
+      <line x1="252" y1="46" x2="288" y2="46" stroke="#1a1a1a" stroke-width="1.5"/>
+
+      <circle cx="304" cy="46" r="16" fill="white" stroke="#1a1a1a" stroke-width="2"/>
+      <path d="M 304 30 A 16 16 0 0 1 304 62 Z" fill="#1a1a1a"/>
+      <text x="304" y="78" text-anchor="middle" font-family="Georgia" font-size="11" fill="#6b6b6b">Aa</text>
+
+      <!-- Descendance -->
+      <line x1="270" y1="62" x2="270" y2="95" stroke="#1a1a1a" stroke-width="1.5"/>
+      <line x1="150" y1="95" x2="430" y2="95" stroke="#1a1a1a" stroke-width="1.5"/>
+
+      <!-- Génération II : ratio 3:1 -->
+      <text x="20" y="140" font-family="JetBrains Mono, monospace" font-size="13" fill="#2c5282" font-weight="bold">II</text>
+      <!-- AA sain -->
+      <line x1="150" y1="95" x2="150" y2="120" stroke="#1a1a1a" stroke-width="1.5"/>
+      <rect x="134" y="120" width="32" height="32" fill="white" stroke="#1a1a1a" stroke-width="2"/>
+      <text x="150" y="170" text-anchor="middle" font-family="Georgia" font-size="11" fill="#6b6b6b">AA</text>
+
+      <!-- Aa porteur -->
+      <line x1="245" y1="95" x2="245" y2="120" stroke="#1a1a1a" stroke-width="1.5"/>
+      <circle cx="245" cy="136" r="16" fill="white" stroke="#1a1a1a" stroke-width="2"/>
+      <path d="M 245 120 A 16 16 0 0 1 245 152 Z" fill="#1a1a1a"/>
+      <text x="245" y="170" text-anchor="middle" font-family="Georgia" font-size="11" fill="#6b6b6b">Aa</text>
+
+      <!-- Aa porteur -->
+      <line x1="338" y1="95" x2="338" y2="120" stroke="#1a1a1a" stroke-width="1.5"/>
+      <rect x="322" y="120" width="32" height="32" fill="white" stroke="#1a1a1a" stroke-width="2"/>
+      <path d="M 322 120 L 354 120 L 322 152 Z" fill="#1a1a1a"/>
+      <text x="338" y="170" text-anchor="middle" font-family="Georgia" font-size="11" fill="#6b6b6b">Aa</text>
+
+      <!-- aa atteint -->
+      <line x1="430" y1="95" x2="430" y2="120" stroke="#1a1a1a" stroke-width="1.5"/>
+      <rect x="414" y="120" width="32" height="32" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="2"/>
+      <text x="430" y="170" text-anchor="middle" font-family="Georgia" font-size="11" fill="#c1272d" font-weight="bold">aa</text>
+
+      <!-- Annotations -->
+      <text x="480" y="50" font-family="Georgia" font-size="12" fill="#b7791f" font-style="italic">⟵ porteurs sains</text>
+      <text x="480" y="65" font-family="Georgia" font-size="12" fill="#b7791f" font-style="italic">    (apparemment normaux)</text>
+
+      <text x="480" y="140" font-family="Georgia" font-size="12" fill="#c1272d" font-style="italic">⟵ ratio attendu</text>
+      <text x="480" y="155" font-family="Georgia" font-size="12" fill="#c1272d" font-style="italic">    1 AA : 2 Aa : 1 aa</text>
+      <text x="480" y="170" font-family="Georgia" font-size="11" fill="#6b6b6b" font-style="italic">    (1/4 atteints)</text>
+
+      <text x="80" y="220" font-family="Georgia" font-size="13" font-style="italic" fill="#1a1a1a">→ Le caractère apparaît "soudainement" alors qu'aucun</text>
+      <text x="80" y="240" font-family="Georgia" font-size="13" font-style="italic" fill="#1a1a1a">parent n'est atteint : signature classique de récessivité.</text>
+    </svg>
+    <p class="schema-caption">Arbre type d'une transmission <strong>autosomique récessive</strong>. Deux parents porteurs sains (Aa) peuvent avoir un enfant atteint (aa) avec une probabilité de 1/4 à chaque grossesse.</p>
+  </div>
+
+  <h3 class="subsection-title">Méthode « remonter les contraintes » (Q24-2022)</h3>
+
+  <p>Pour calculer une probabilité dans un arbre AR, applique systématiquement la méthode :</p>
+
+  <ol>
+    <li><strong>Repérer les atteints (aa obligatoires)</strong> — point de départ certain.</li>
+    <li><strong>Déduire les Aa obligatoires</strong> : tout parent d'un enfant atteint qui est lui-même sain est forcément Aa (il a transmis un <em>a</em>).</li>
+    <li><strong>Identifier les conjoints externes</strong> : si l'énoncé dit « hétérozygotes négligeables dans la population », tu peux les considérer comme AA.</li>
+    <li><strong>Calculer la probabilité génotype</strong> de chaque parent du sujet d'intérêt, en remontant.</li>
+    <li><strong>Combiner par multiplication</strong> : P(sujet aa) = P(parent 1 Aa) × 1/2 × P(parent 2 Aa) × 1/2.</li>
+  </ol>
+
+  <div class="mnemo">
+    <span class="label">🧠 Mnémo (rapport stratégique)</span>
+    <strong>« ARBRE = REMONTER LES CONTRAINTES »</strong> — pars des aa atteints, déduis les Aa obligatoires, puis combine. Ne jamais commencer le calcul sans avoir <em>écrit le génotype certain ou probable</em> de chaque individu pertinent.
+  </div>
+
+  <div class="piege">
+    <span class="label">⚠️ Piège « hétérozygotes négligeables »</span>
+    Cette précision change tout le calcul ! Sans elle, un conjoint « sain non apparenté » a une probabilité non nulle d'être Aa (qui dépend de la fréquence allélique populationnelle). <strong>Avec</strong> cette précision, le conjoint externe = AA pur. ARES utilise cette mention pour simplifier les calculs aux fractions « propres » (1/4, 1/8, 1/16…).
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 5. LIÉ À X RÉCESSIF                                          -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 5 · Mode 3/5</div>
+  <h2 class="section-title">Lié à X récessif (XR) — hémophilie, daltonisme</h2>
+
+  <div class="fiche-mode" style="border-left-color: var(--accent);">
+    <h4>Fiche-mode XR</h4>
+    <div class="signature">
+      <strong>Signature :</strong> majoritairement les <strong>hommes</strong> atteints. Transmission « en zigzag » : grand-père atteint → mère porteuse saine → petits-fils atteints.
+    </div>
+    <dl>
+      <dt>Génotypes</dt>
+      <dd>
+        Femmes : X<sup>+</sup>X<sup>+</sup> saine · X<sup>+</sup>X<sup>m</sup> <strong>porteuse saine</strong> · X<sup>m</sup>X<sup>m</sup> atteinte (rare)<br>
+        Hommes : X<sup>+</sup>Y sain · <strong>X<sup>m</sup>Y atteint</strong> (hémizygote)
+      </dd>
+      <dt>Croisement classique</dt>
+      <dd><strong>Mère porteuse X<sup>+</sup>X<sup>m</sup> × père sain X<sup>+</sup>Y</strong> → filles : 1/2 saines, 1/2 porteuses ; <strong>fils : 1/2 sains, 1/2 atteints</strong></dd>
+      <dt>Exemples</dt>
+      <dd>Hémophilie A (facteur VIII), hémophilie B (facteur IX), daltonisme rouge-vert, myopathie de Duchenne</dd>
+    </dl>
+  </div>
+
+  <h3 class="subsection-title">Échiquier mère porteuse × père sain</h3>
+
+  <div class="schema-wrap">
+    <table style="width:auto; margin:0 auto; font-family:'JetBrains Mono', monospace; font-size:14px; border:2px solid var(--accent);">
+      <thead>
+        <tr>
+          <th style="background: rgba(44,82,130,0.12); padding:12px 20px;">×</th>
+          <th style="background: rgba(44,82,130,0.12); padding:12px 20px;">X<sup>+</sup> (1/2)</th>
+          <th style="background: rgba(44,82,130,0.12); padding:12px 20px;">X<sup>m</sup> (1/2)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th style="background: rgba(44,82,130,0.12); padding:12px 20px;">X<sup>+</sup> (1/2)</th>
+          <td style="background: rgba(47,122,63,0.10); padding:12px 20px; text-align:center;">
+            <strong>X<sup>+</sup>X<sup>+</sup></strong><br>♀ saine<br>1/4
+          </td>
+          <td style="background: rgba(183,121,31,0.10); padding:12px 20px; text-align:center;">
+            <strong>X<sup>+</sup>X<sup>m</sup></strong><br>♀ porteuse saine<br>1/4
+          </td>
+        </tr>
+        <tr>
+          <th style="background: rgba(44,82,130,0.12); padding:12px 20px;">Y (1/2)</th>
+          <td style="background: rgba(47,122,63,0.10); padding:12px 20px; text-align:center;">
+            <strong>X<sup>+</sup>Y</strong><br>♂ sain<br>1/4
+          </td>
+          <td style="background: rgba(193,39,45,0.15); padding:12px 20px; text-align:center;">
+            <strong>X<sup>m</sup>Y</strong><br>♂ <span style="color:#c1272d;">atteint</span><br>1/4
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="schema-caption">
+      Bilan : <strong>50 % des fils atteints</strong> ; <strong>50 % des filles porteuses saines</strong> ; aucune fille atteinte (sauf si le père est aussi atteint).<br>
+      Sur l'ensemble de la fratrie : 1/4 des enfants sont atteints (uniquement des garçons).
+    </p>
+  </div>
+
+  <div class="mnemo">
+    <span class="label">🧠 Mnémo XR — la « transmission en zigzag »</span>
+    <strong>« GRAND-PÈRE ATTEINT → MÈRE PORTEUSE → PETITS-FILS ATTEINTS »</strong>. C'est la signature classique des familles royales européennes (hémophilie de la reine Victoria, transmise à ses petits-fils via ses filles porteuses).
+  </div>
+
+  <h3 class="subsection-title">Cas du daltonisme et de l'hémophilie</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Maladie</th>
+        <th>Fréquence ♂</th>
+        <th>Fréquence ♀</th>
+        <th>Particularité</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Daltonisme</strong></td>
+        <td>~ 8 %</td>
+        <td>~ 0,4 %</td>
+        <td>Asymétrie ~ 20× : reflet direct de l'hémizygotie mâle</td>
+      </tr>
+      <tr>
+        <td><strong>Hémophilie A</strong></td>
+        <td>~ 1/5 000</td>
+        <td>extrêmement rare</td>
+        <td>Femmes atteintes très rares (à la fois X<sup>m</sup>X<sup>m</sup>) ; femmes porteuses peuvent avoir des saignements légers</td>
+      </tr>
+      <tr>
+        <td><strong>Myopathie de Duchenne</strong></td>
+        <td>~ 1/3 500 garçons</td>
+        <td>quasi nulle</td>
+        <td>Mutation létale précoce → les garçons atteints n'ont pas de descendance</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 class="subsection-title">Le Q9-2023 — hémophilie + Southern Blot</h3>
+
+  <p>La technique du <strong>Southern Blot</strong> (mise au point par Edwin Southern, 1975) permet de détecter et quantifier des séquences d'ADN spécifiques par hybridation avec une sonde. Appliquée aux allèles d'hémophilie, elle distingue :</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Sujet</th>
+        <th class="center">Allèle sauvage</th>
+        <th class="center">Allèle muté</th>
+        <th>Génotype</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>♂ sain</strong></td>
+        <td class="num center">1</td>
+        <td class="num center">0</td>
+        <td>X<sup>+</sup>Y</td>
+      </tr>
+      <tr>
+        <td><strong>♂ atteint</strong></td>
+        <td class="num center">0</td>
+        <td class="num center">1</td>
+        <td>X<sup>m</sup>Y</td>
+      </tr>
+      <tr>
+        <td><strong>♀ saine</strong></td>
+        <td class="num center">2</td>
+        <td class="num center">0</td>
+        <td>X<sup>+</sup>X<sup>+</sup></td>
+      </tr>
+      <tr>
+        <td><strong>♀ porteuse saine</strong></td>
+        <td class="num center">1</td>
+        <td class="num center">1</td>
+        <td>X<sup>+</sup>X<sup>m</sup></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>La méthode : on associe les <em>nombres d'allèles</em> au <em>sexe</em> et au <em>phénotype</em> de chaque individu pour lever l'ambiguïté.</p>
+
+  <div class="piege">
+    <span class="label">⚠️ Piège Q9-2023</span>
+    Lire le tableau Southern Blot <em>colonne par colonne</em>, pas individu par individu. Repère d'abord les <strong>profils 0+1</strong> (forcément homme atteint) et <strong>2+0</strong> (forcément femme saine), puis utilise la combinaison sexe/phénotype pour identifier les <strong>1+1</strong> (homme sain X<sup>+</sup>Y… <em>impossible : un homme n'a qu'un X</em>, donc 1+1 = forcément <strong>femme porteuse</strong>).
+  </div>
+
+  <div class="auto-quiz">
+    <strong>Auto-quiz §5</strong> · Un homme atteint d'hémophilie a 3 enfants avec une femme saine non porteuse. 1) Combien de ses fils sont atteints ? 2) Combien de ses filles sont atteintes ? 3) Combien de ses filles sont porteuses ?
+    <br><em>Réponses : 1) 0 (le père donne Y à ses fils, pas son X<sup>m</sup>) — 2) 0 (les filles reçoivent X<sup>m</sup> du père et X<sup>+</sup> de la mère → toutes porteuses, aucune atteinte) — 3) 100 % de ses filles sont porteuses (X<sup>+</sup>X<sup>m</sup>).</em>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 6. LIÉ À X DOMINANT                                          -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 6 · Mode 4/5</div>
+  <h2 class="section-title">Lié à X dominant (XD) — atrophie optique de Kjer</h2>
+
+  <div class="fiche-mode" style="border-left-color: #9b59b6;">
+    <h4>Fiche-mode XD</h4>
+    <div class="signature">
+      <strong>Signature exclusive :</strong> <em>père atteint → 100 % de ses filles atteintes, 0 % de ses fils atteints</em>. C'est le seul mode qui produit cette asymétrie totale père → enfants.
+    </div>
+    <dl>
+      <dt>Génotypes</dt>
+      <dd>
+        Femmes : X<sup>+</sup>X<sup>+</sup> saine · X<sup>m</sup>X<sup>+</sup> <strong>atteinte</strong> (l'allèle muté dominant suffit) · X<sup>m</sup>X<sup>m</sup> atteinte sévère<br>
+        Hommes : X<sup>+</sup>Y sain · X<sup>m</sup>Y atteint
+      </dd>
+      <dt>Croisement « père atteint »</dt>
+      <dd><strong>X<sup>m</sup>Y × X<sup>+</sup>X<sup>+</sup></strong> → filles : 100 % X<sup>m</sup>X<sup>+</sup> atteintes ; fils : 100 % X<sup>+</sup>Y sains.</dd>
+      <dt>Croisement « mère atteinte hétérozygote »</dt>
+      <dd><strong>X<sup>m</sup>X<sup>+</sup> × X<sup>+</sup>Y</strong> → 1/2 atteints (de chaque sexe).</dd>
+      <dt>Exemples</dt>
+      <dd>Atrophie optique de Kjer, rachitisme vitamino-D-résistant lié à l'X, syndrome de Rett (filles uniquement, létal chez les garçons).</dd>
+    </dl>
+  </div>
+
+  <h3 class="subsection-title">Le piège central — distinguer XD du mitochondrial (Q3-2025)</h3>
+
+  <p>Les deux modes peuvent <em>ressembler</em> à la matrilinéarité quand on regarde la transmission d'une mère atteinte. Mais ils diffèrent radicalement dès qu'on regarde un <strong>père atteint</strong> :</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th></th>
+        <th>X dominant (XD)</th>
+        <th>Mitochondrial (MT)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Père atteint, conjointe saine</strong></td>
+        <td class="mode-XD"><strong>Toutes filles atteintes, 0 fils atteint</strong></td>
+        <td class="mode-MT"><strong>Aucun enfant atteint</strong> (père ne transmet pas)</td>
+      </tr>
+      <tr>
+        <td><strong>Mère atteinte (hétérozygote), conjoint sain</strong></td>
+        <td class="mode-XD">1/2 enfants atteints (chaque sexe)</td>
+        <td class="mode-MT"><strong>Tous les enfants atteints</strong> (sévérité variable)</td>
+      </tr>
+      <tr>
+        <td><strong>Asymétrie</strong></td>
+        <td class="mode-XD">Père → filles seulement</td>
+        <td class="mode-MT">Mère → tous, père → personne</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="mnemo">
+    <span class="label">🧠 Mnémo XD vs MT</span>
+    <strong>« PÈRE ATTEINT, FILS SAIN ? »</strong> — voilà la question qui tranche.<br>
+    • Si <strong>père atteint a 100 % filles atteintes ET 0 fils atteint</strong> → <strong>X DOMINANT</strong>.<br>
+    • Si <strong>père atteint n'a AUCUN enfant atteint</strong> (ni fils ni fille) → <strong>MITOCHONDRIAL</strong>.<br>
+    Dans les deux cas, une mère atteinte transmet beaucoup. Le <em>père</em> est le révélateur.
+  </div>
+
+  <div class="piege">
+    <span class="label">⚠️ Piège Q3-2025 — atrophie optique</span>
+    Énoncé : père atteint → toutes ses filles atteintes, aucun fils atteint. <strong>Distracteur principal : « mitochondrial »</strong>, parce que l'étudiant voit la transmission « par les femmes » dans la suite de l'arbre. Mais le mitochondrial <em>n'épargnerait pas les fils du père atteint</em> — il les épargnerait <em>tous</em>. Si <strong>les filles seules</strong> sont atteintes parmi les enfants d'un père atteint, c'est <strong>X dominant</strong>, point final.
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 7. MITOCHONDRIAL                                             -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 7 · Mode 5/5</div>
+  <h2 class="section-title">Mitochondrial (MT) — la matrilinéarité pure</h2>
+
+  <div class="fiche-mode" style="border-left-color: var(--accent-3);">
+    <h4>Fiche-mode MT</h4>
+    <div class="signature">
+      <strong>Signature unique :</strong> <em>la mère atteinte transmet à TOUS ses enfants ; le père atteint ne transmet à PERSONNE.</em>
+    </div>
+    <dl>
+      <dt>Localisation du gène</dt>
+      <dd>ADN mitochondrial (cytoplasmique, hors noyau, ~ 16 569 paires de bases circulaires, ~ 37 gènes)</dd>
+      <dt>Mécanisme</dt>
+      <dd>L'ovule apporte tout le cytoplasme du zygote = toutes les mitochondries. Les mitochondries paternelles, présentes dans le flagelle du spermatozoïde, sont éliminées dans les heures suivant la fécondation.</dd>
+      <dt>Particularité</dt>
+      <dd><strong>Hétéroplasmie</strong> : une cellule peut contenir un <em>mélange</em> de mitochondries normales et mutées. La sévérité du phénotype dépend du % de mitochondries mutées (« seuil pathologique »).</dd>
+      <dt>Exemples</dt>
+      <dd>LHON (neuropathie optique de Leber), MELAS, MERRF, syndrome de Kearns-Sayre.</dd>
+    </dl>
+  </div>
+
+  <h3 class="subsection-title">Arbre type MT</h3>
+
+  <div class="schema-wrap">
+    <svg viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg" style="max-width:100%; height:auto;">
+      <!-- G I -->
+      <text x="20" y="50" font-family="JetBrains Mono, monospace" font-size="13" fill="#2c5282" font-weight="bold">I</text>
+      <rect x="220" y="30" width="32" height="32" fill="white" stroke="#1a1a1a" stroke-width="2"/>
+      <line x1="252" y1="46" x2="288" y2="46" stroke="#1a1a1a" stroke-width="1.5"/>
+      <circle cx="304" cy="46" r="16" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="2"/>
+      <text x="304" y="78" text-anchor="middle" font-family="Georgia" font-size="11" fill="#c1272d" font-weight="bold">mère atteinte</text>
+
+      <!-- Descendance -->
+      <line x1="278" y1="62" x2="278" y2="95" stroke="#1a1a1a" stroke-width="1.5"/>
+      <line x1="150" y1="95" x2="430" y2="95" stroke="#1a1a1a" stroke-width="1.5"/>
+
+      <!-- G II : tous atteints -->
+      <text x="20" y="140" font-family="JetBrains Mono, monospace" font-size="13" fill="#2c5282" font-weight="bold">II</text>
+      <line x1="150" y1="95" x2="150" y2="120" stroke="#1a1a1a" stroke-width="1.5"/>
+      <rect x="134" y="120" width="32" height="32" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="2"/>
+
+      <line x1="245" y1="95" x2="245" y2="120" stroke="#1a1a1a" stroke-width="1.5"/>
+      <circle cx="245" cy="136" r="16" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="2"/>
+
+      <line x1="338" y1="95" x2="338" y2="120" stroke="#1a1a1a" stroke-width="1.5"/>
+      <rect x="322" y="120" width="32" height="32" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="2"/>
+
+      <line x1="430" y1="95" x2="430" y2="120" stroke="#1a1a1a" stroke-width="1.5"/>
+      <circle cx="430" cy="136" r="16" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="2"/>
+
+      <text x="480" y="138" font-family="Georgia" font-size="12" fill="#c1272d" font-style="italic">⟵ TOUS atteints</text>
+      <text x="480" y="153" font-family="Georgia" font-size="11" fill="#6b6b6b" font-style="italic">     (les 2 sexes)</text>
+
+      <!-- G III : transmission seulement par filles atteintes -->
+      <text x="20" y="225" font-family="JetBrains Mono, monospace" font-size="13" fill="#2c5282" font-weight="bold">III</text>
+      <!-- Le carré II-1 ne transmet pas -->
+      <line x1="150" y1="152" x2="150" y2="200" stroke="#d8d4c7" stroke-width="1.5" stroke-dasharray="3,3"/>
+      <text x="150" y="195" text-anchor="middle" font-family="Georgia" font-size="11" fill="#6b6b6b" font-style="italic">(père atteint :</text>
+      <text x="150" y="210" text-anchor="middle" font-family="Georgia" font-size="11" fill="#6b6b6b" font-style="italic">descendants sains)</text>
+      <rect x="124" y="220" width="22" height="22" fill="white" stroke="#d8d4c7" stroke-width="1.5"/>
+      <circle cx="180" cy="231" r="11" fill="white" stroke="#d8d4c7" stroke-width="1.5"/>
+
+      <!-- La fille II-2 transmet à tous ses enfants -->
+      <line x1="245" y1="152" x2="245" y2="200" stroke="#1a1a1a" stroke-width="1.5"/>
+      <line x1="220" y1="200" x2="290" y2="200" stroke="#1a1a1a" stroke-width="1.5"/>
+      <line x1="220" y1="200" x2="220" y2="220" stroke="#1a1a1a" stroke-width="1.5"/>
+      <line x1="290" y1="200" x2="290" y2="220" stroke="#1a1a1a" stroke-width="1.5"/>
+      <rect x="206" y="220" width="22" height="22" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="2"/>
+      <circle cx="290" cy="231" r="11" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="2"/>
+      <text x="255" y="265" text-anchor="middle" font-family="Georgia" font-size="11" fill="#c1272d" font-style="italic">tous atteints</text>
+
+      <text x="380" y="60" font-family="Georgia" font-size="12" fill="#2f7a3f" font-style="italic">→ matrilinéarité</text>
+      <text x="380" y="75" font-family="Georgia" font-size="12" fill="#2f7a3f" font-style="italic">    pure</text>
+    </svg>
+    <p class="schema-caption">
+      Arbre type d'une transmission <strong>mitochondriale</strong> : la mère atteinte transmet à 100 % de ses enfants ; le père atteint (II-1) ne transmet pas (descendance saine, en pointillés). Seules les <strong>femmes atteintes</strong> propagent ensuite la maladie.
+    </p>
+  </div>
+
+  <div class="pont">
+    <span class="label">🌉 Pont vers A5 — organites</span>
+    Le mitochondrial est l'<strong>unique</strong> mode d'hérédité <em>extra-nucléaire</em> chez l'humain. Il prouve qu'<em>une partie de notre génome est cytoplasmique</em>. C'est aussi pour ça que l'ADN mitochondrial est utilisé pour retracer les lignées maternelles humaines (« Ève mitochondriale », il y a ~ 200 000 ans).
+  </div>
+
+  <div class="auto-quiz">
+    <strong>Auto-quiz §7</strong> · Une mère atteinte de LHON et son conjoint sain ont 4 enfants (2 fils, 2 filles). 1) Combien d'enfants risquent d'être atteints ? 2) Si un fils atteint a ensuite des enfants avec une femme saine, combien seront atteints ?
+    <br><em>Réponses : 1) les 4, en théorie (sévérité variable selon hétéroplasmie) — 2) aucun (le père ne transmet pas l'ADN mitochondrial).</em>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 8. MÉTHODE DE LECTURE D'UN ARBRE                             -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 8 · Le protocole 30 secondes</div>
+  <h2 class="section-title">Méthode systématique d'analyse d'un arbre</h2>
+
+  <p>Devant un arbre généalogique au concours, applique <strong>toujours le même protocole</strong>. L'objectif : identifier le mode de transmission en moins de 30 secondes, avant tout calcul.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:8%;">Étape</th>
+        <th>Question à se poser</th>
+        <th>Conséquence</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="center">1</td>
+        <td>Y a-t-il des <strong>générations sans atteint</strong> entre 2 atteints ?</td>
+        <td>Oui → récessif probable. Non → dominant.</td>
+      </tr>
+      <tr>
+        <td class="center">2</td>
+        <td>Les atteints sont-ils <strong>majoritairement masculins</strong> ?</td>
+        <td>Oui (et asymétrie marquée) → X récessif. Non → autosomal ou X dominant.</td>
+      </tr>
+      <tr>
+        <td class="center">3</td>
+        <td>Un <strong>père atteint</strong> a-t-il des fils atteints ?</td>
+        <td>Oui → autosomal ou mitochondrial. Non → suspect lié à X (filles seulement).</td>
+      </tr>
+      <tr>
+        <td class="center">4</td>
+        <td>Un <strong>père atteint</strong> a-t-il <em>toutes</em> ses filles atteintes ?</td>
+        <td>Oui → <strong>X dominant</strong>. Non + 0 fils atteint → suspect mitochondrial.</td>
+      </tr>
+      <tr>
+        <td class="center">5</td>
+        <td>Un <strong>père atteint</strong> a-t-il <em>aucun</em> enfant atteint ?</td>
+        <td>Oui → <strong>mitochondrial</strong> probable.</td>
+      </tr>
+      <tr>
+        <td class="center">6</td>
+        <td>Une <strong>mère atteinte</strong> a-t-elle <em>tous</em> ses enfants atteints ?</td>
+        <td>Confirme l'hypothèse mitochondriale (mais pas exclusive : XD homozygote pareil).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 class="subsection-title">Arbre de décision visuel</h3>
+
+  <div class="schema-wrap">
+    <svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" style="max-width:100%; height:auto;">
+      <!-- Question 1 -->
+      <rect x="280" y="10" width="160" height="48" rx="6" fill="white" stroke="#2c5282" stroke-width="2"/>
+      <text x="360" y="32" text-anchor="middle" font-family="Georgia" font-size="12" font-weight="bold">Saute-t-il des</text>
+      <text x="360" y="48" text-anchor="middle" font-family="Georgia" font-size="12" font-weight="bold">générations ?</text>
+
+      <line x1="280" y1="58" x2="180" y2="92" stroke="#1a1a1a" stroke-width="1.5"/>
+      <text x="220" y="78" font-family="Georgia" font-size="12" fill="#2f7a3f">non (dom)</text>
+      <line x1="440" y1="58" x2="540" y2="92" stroke="#1a1a1a" stroke-width="1.5"/>
+      <text x="490" y="78" font-family="Georgia" font-size="12" fill="#b7791f">oui (réc)</text>
+
+      <!-- Branche dominant -->
+      <rect x="100" y="92" width="160" height="48" rx="6" fill="white" stroke="#2c5282" stroke-width="2"/>
+      <text x="180" y="113" text-anchor="middle" font-family="Georgia" font-size="12" font-weight="bold">Père atteint →</text>
+      <text x="180" y="130" text-anchor="middle" font-family="Georgia" font-size="12" font-weight="bold">tous fils sains ?</text>
+
+      <line x1="100" y1="140" x2="50" y2="180" stroke="#1a1a1a" stroke-width="1.5"/>
+      <text x="55" y="170" font-family="Georgia" font-size="12">non</text>
+      <line x1="260" y1="140" x2="320" y2="180" stroke="#1a1a1a" stroke-width="1.5"/>
+      <text x="290" y="170" font-family="Georgia" font-size="12">oui</text>
+
+      <!-- Feuille AD -->
+      <rect x="0" y="180" width="100" height="44" rx="6" fill="rgba(193,39,45,0.15)" stroke="#c1272d" stroke-width="2"/>
+      <text x="50" y="200" text-anchor="middle" font-family="Georgia" font-size="13" font-weight="bold" fill="#c1272d">AUTOSOMIQUE</text>
+      <text x="50" y="216" text-anchor="middle" font-family="Georgia" font-size="13" font-weight="bold" fill="#c1272d">DOMINANT</text>
+
+      <!-- Question 2 dom -->
+      <rect x="270" y="180" width="120" height="48" rx="6" fill="white" stroke="#2c5282" stroke-width="2"/>
+      <text x="330" y="200" text-anchor="middle" font-family="Georgia" font-size="11" font-weight="bold">Père atteint →</text>
+      <text x="330" y="215" text-anchor="middle" font-family="Georgia" font-size="11" font-weight="bold">aucun enfant ?</text>
+
+      <line x1="270" y1="228" x2="220" y2="260" stroke="#1a1a1a" stroke-width="1.5"/>
+      <text x="225" y="252" font-family="Georgia" font-size="12">non</text>
+      <line x1="390" y1="228" x2="430" y2="260" stroke="#1a1a1a" stroke-width="1.5"/>
+      <text x="412" y="252" font-family="Georgia" font-size="12">oui</text>
+
+      <!-- Feuille XD -->
+      <rect x="160" y="260" width="100" height="44" rx="6" fill="rgba(155,89,182,0.18)" stroke="#9b59b6" stroke-width="2"/>
+      <text x="210" y="280" text-anchor="middle" font-family="Georgia" font-size="13" font-weight="bold" fill="#7d3c98">LIÉ à X</text>
+      <text x="210" y="295" text-anchor="middle" font-family="Georgia" font-size="13" font-weight="bold" fill="#7d3c98">DOMINANT</text>
+
+      <!-- Feuille MT -->
+      <rect x="380" y="260" width="100" height="44" rx="6" fill="rgba(47,122,63,0.15)" stroke="#2f7a3f" stroke-width="2"/>
+      <text x="430" y="280" text-anchor="middle" font-family="Georgia" font-size="13" font-weight="bold" fill="#2f7a3f">MITOCHON-</text>
+      <text x="430" y="296" text-anchor="middle" font-family="Georgia" font-size="13" font-weight="bold" fill="#2f7a3f">DRIAL</text>
+
+      <!-- Branche récessif -->
+      <rect x="500" y="92" width="160" height="48" rx="6" fill="white" stroke="#2c5282" stroke-width="2"/>
+      <text x="580" y="113" text-anchor="middle" font-family="Georgia" font-size="12" font-weight="bold">Surtout des</text>
+      <text x="580" y="130" text-anchor="middle" font-family="Georgia" font-size="12" font-weight="bold">hommes atteints ?</text>
+
+      <line x1="500" y1="140" x2="450" y2="180" stroke="#1a1a1a" stroke-width="1.5"/>
+      <text x="450" y="170" font-family="Georgia" font-size="12">non</text>
+      <line x1="660" y1="140" x2="690" y2="180" stroke="#1a1a1a" stroke-width="1.5"/>
+      <text x="678" y="170" font-family="Georgia" font-size="12">oui</text>
+
+      <!-- Feuille AR -->
+      <rect x="500" y="180" width="100" height="44" rx="6" fill="rgba(183,121,31,0.15)" stroke="#b7791f" stroke-width="2"/>
+      <text x="550" y="200" text-anchor="middle" font-family="Georgia" font-size="13" font-weight="bold" fill="#b7791f">AUTOSOMIQUE</text>
+      <text x="550" y="216" text-anchor="middle" font-family="Georgia" font-size="13" font-weight="bold" fill="#b7791f">RÉCESSIF</text>
+
+      <!-- Feuille XR -->
+      <rect x="620" y="180" width="100" height="44" rx="6" fill="rgba(44,82,130,0.15)" stroke="#2c5282" stroke-width="2"/>
+      <text x="670" y="200" text-anchor="middle" font-family="Georgia" font-size="13" font-weight="bold" fill="#2c5282">LIÉ à X</text>
+      <text x="670" y="216" text-anchor="middle" font-family="Georgia" font-size="13" font-weight="bold" fill="#2c5282">RÉCESSIF</text>
+    </svg>
+    <p class="schema-caption">Arbre de décision pour identifier le mode de transmission. À appliquer mentalement, dans cet ordre, sur tout arbre généalogique présenté en QCM.</p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 9. SYSTÈME ABO ET RHÉSUS                                     -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 9 · Le tube digestif des QCM</div>
+  <h2 class="section-title">Système ABO + Rhésus appliqué</h2>
+
+  <p>Le système ABO est <strong>incontournable</strong>. Vu sous l'angle B1 (polyallélisme + codominance), il s'applique ici en B2 à la transfusion sanguine. Le Q1-2025 (« AB+ receveur universel ») teste cette compétence directement.</p>
+
+  <h3 class="subsection-title">Récapitulatif des phénotypes ABO</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Groupe</th>
+        <th>Génotypes</th>
+        <th>Antigènes (sur GR)</th>
+        <th>Anticorps (plasma)</th>
+        <th>Reçoit</th>
+        <th>Donne à</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>A</strong></td>
+        <td>I<sup>A</sup>I<sup>A</sup> ou I<sup>A</sup>i</td>
+        <td>A</td>
+        <td>anti-B</td>
+        <td>A, O</td>
+        <td>A, AB</td>
+      </tr>
+      <tr>
+        <td><strong>B</strong></td>
+        <td>I<sup>B</sup>I<sup>B</sup> ou I<sup>B</sup>i</td>
+        <td>B</td>
+        <td>anti-A</td>
+        <td>B, O</td>
+        <td>B, AB</td>
+      </tr>
+      <tr style="background:rgba(44,82,130,0.06);">
+        <td><strong>AB</strong></td>
+        <td>I<sup>A</sup>I<sup>B</sup></td>
+        <td>A et B</td>
+        <td><strong>aucun</strong></td>
+        <td><strong>tous</strong> (A, B, AB, O)</td>
+        <td>AB seulement</td>
+      </tr>
+      <tr style="background:rgba(183,121,31,0.06);">
+        <td><strong>O</strong></td>
+        <td>ii</td>
+        <td><strong>aucun</strong></td>
+        <td>anti-A et anti-B</td>
+        <td>O seulement</td>
+        <td><strong>tous</strong> (A, B, AB, O)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 class="subsection-title">Le système Rhésus</h3>
+
+  <p>Indépendant du système ABO. Un seul gène autosomal, deux allèles : <strong>D dominant (Rh+)</strong> et <strong>d récessif (Rh−)</strong>. Phénotypes : Rh+ (DD ou Dd) ; Rh− (dd).</p>
+
+  <p style="background:var(--code-bg); padding:10px 16px; border-radius:4px; font-size:14.5px;">
+    ⚡ <strong>Règle de transfusion Rhésus :</strong> un Rh− ne peut recevoir que du Rh− (sinon il fabrique des anticorps anti-D au 2<sup>e</sup> contact). Un Rh+ peut recevoir du Rh+ ou du Rh−.
+  </p>
+
+  <div class="mnemo">
+    <span class="label">🧠 Mnémo Q1-2025</span>
+    <strong>« AB+ = TOUT REÇU, RIEN DONNÉ » (sauf à un autre AB+)</strong> — receveur universel.<br>
+    <strong>« O− = TOUT DONNÉ, RIEN REÇU » (sauf de O−)</strong> — donneur universel.<br>
+    Notation simple : AB+ a tout (A, B, +) → ne reconnaît rien comme étranger. O− n'a rien (ni A ni B ni +) → ne contient aucun antigène à attaquer.
+  </div>
+
+  <div class="piege">
+    <span class="label">⚠️ Piège classique</span>
+    <strong>« Donneur universel »</strong> et <strong>« receveur universel »</strong> sont <em>opposés mais souvent confondus</em>. Astuce mnémonique : le donneur ne doit avoir <em>aucun antigène</em> sur ses GR (= O−). Le receveur ne doit avoir <em>aucun anticorps</em> dans son plasma (= AB+, peu importe le Rh dans la pratique mais on précise +).
+  </div>
+
+  <h3 class="subsection-title">Application clinique : l'incompatibilité fœto-maternelle</h3>
+
+  <p>Une mère <strong>Rh−</strong> portant un fœtus <strong>Rh+</strong> (hérité du père) peut développer des anticorps anti-D au moment de l'accouchement (passage de sang fœtal). Lors d'une grossesse ultérieure avec un autre fœtus Rh+, ces anticorps traversent le placenta et provoquent une <strong>maladie hémolytique du nouveau-né</strong>. Prévention : injection de Rhophylac (anti-D prophylactique) à la mère après chaque accouchement à risque. Sources : INSERM, ANSM.</p>
+
+  <div class="auto-quiz">
+    <strong>Auto-quiz §9</strong> · 1) Un homme A+ (génotype I<sup>A</sup>i, Dd) et une femme B− (I<sup>B</sup>i, dd) peuvent-ils avoir un enfant O− ? 2) Si oui, quelle probabilité ?
+    <br><em>Réponses : 1) oui — 2) Pour le groupe : I<sup>A</sup>i × I<sup>B</sup>i → 1/4 ii (O). Pour Rh : Dd × dd → 1/2 dd (Rh−). P(O−) = 1/4 × 1/2 = <strong>1/8</strong>.</em>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 10. SYNTHÈSE                                                 -->
+<!-- ============================================================ -->
+<div class="synthese">
+  <h4>📌 Synthèse — Les 14 points à retenir</h4>
+  <ul>
+    <li>Sur un arbre : <strong>carré = ♂, rond = ♀, noir = atteint, demi-noir = porteur sain</strong>.</li>
+    <li><strong>5 modes</strong> de transmission : AD, AR, XR, XD, MT. Chacun a une signature visuelle unique.</li>
+    <li><strong>AD (Huntington)</strong> : atteint à chaque génération, ♂ = ♀, parent atteint pour chaque enfant atteint.</li>
+    <li><strong>AR (mucoviscidose)</strong> : <strong>saute des générations</strong>, parents <em>porteurs sains</em>, ratio <strong>1/4 atteints</strong> à chaque grossesse de Aa × Aa.</li>
+    <li><strong>XR (hémophilie, daltonisme)</strong> : surtout <strong>les ♂ atteints</strong> (hémizygotie), transmission « zigzag » via mères porteuses.</li>
+    <li><strong>XD (atrophie de Kjer)</strong> : <strong>père atteint → 100 % de ses filles atteintes, 0 fils atteint</strong>. Asymétrie père-enfants exclusive.</li>
+    <li><strong>MT (LHON)</strong> : <strong>matrilinéaire pur</strong>. Mère atteinte → <strong>tous</strong> les enfants ; père atteint → <strong>aucun</strong>.</li>
+    <li>Distinction <strong>XD vs MT</strong> = comportement du père atteint (XD touche les filles, MT touche personne).</li>
+    <li><strong>Pénétrance tardive</strong> (Huntington, 25 ans) : sujet asymptomatique = peut-être Aa. P(enfant atteint) = 1/2 × 1/2 = <strong>1/4</strong>.</li>
+    <li><strong>Indépendance des grossesses</strong> : chaque enfant est un événement séparé, pas de mémoire génétique.</li>
+    <li><strong>« Hétérozygotes négligeables »</strong> = on suppose les conjoints externes <strong>AA pur</strong>, ce qui simplifie les calculs.</li>
+    <li>Méthode arbre : <strong>(1) atteints = aa obligatoires</strong> → <strong>(2) parents d'atteint = Aa obligatoires</strong> → <strong>(3) remonter</strong> → <strong>(4) multiplier les probabilités</strong>.</li>
+    <li><strong>AB+ = receveur universel</strong> (aucun anticorps), <strong>O− = donneur universel</strong> (aucun antigène). Ne pas confondre les deux.</li>
+    <li>Femme porteuse d'hémophilie au Southern Blot = <strong>1 sauvage + 1 muté</strong> ; femme saine = 2 sauvages ; ♂ atteint = 0 sauvage + 1 muté.</li>
+  </ul>
+</div>
+
+<!-- ============================================================ -->
+<!-- 11. QCM                                                      -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 11 · Validation</div>
+  <h2 class="section-title">QCM d'application</h2>
+
+  <h3 class="subsection-title">Questions ARES de référence (à refaire impérativement)</h3>
+  <div>
+    <span class="qcm-pill">Q24-2022 (arbre AR, 1/4)</span>
+    <span class="qcm-pill">Q3-2023 (Huntington, 1/4 1/4)</span>
+    <span class="qcm-pill">Q9-2023 (hémophilie, Southern Blot)</span>
+    <span class="qcm-pill">Q6-2024 (trait paternel autosome)</span>
+    <span class="qcm-pill">Q9-2024 (récessif auto vs X)</span>
+    <span class="qcm-pill">Q1-2025 (AB+ receveur universel)</span>
+    <span class="qcm-pill">Q3-2025 (atrophie optique X dom)</span>
+  </div>
+  <p style="margin-top:12px; font-size:14px;">→ Tu peux me demander la correction détaillée d'une question précise (ex : « explique-moi Q3-2025 »).</p>
+
+  <h3 class="subsection-title">QCM nouveaux (rédigés sur le modèle ARES)</h3>
+
+  <!-- QCM 1 -->
+  <div class="qcm">
+    <div class="qcm-header">QCM B2-N1 · ⭐⭐⭐⭐</div>
+    <p class="qcm-question">Sur un arbre généalogique, un homme atteint d'une maladie monogénique a 4 enfants avec une femme phénotypiquement saine et sans antécédents familiaux : 2 filles, toutes deux atteintes, et 2 fils, tous deux sains. Aucun cas dans la famille de la mère. Quel est le mode de transmission le plus probable ?</p>
+    <ol class="qcm-options">
+      <li>Autosomique dominant</li>
+      <li>Autosomique récessif</li>
+      <li>Lié à l'X dominant</li>
+      <li>Mitochondrial</li>
+    </ol>
+    <div class="qcm-answer">
+      <strong>Réponse : C — Lié à l'X dominant.</strong>
+      Père atteint + 100 % filles atteintes + 0 fils atteint = signature exclusive du XD. Le père transmet son X<sup>m</sup> à toutes ses filles (qui deviennent X<sup>m</sup>X<sup>+</sup>, atteintes car dominant) et son Y à tous ses fils (qui ne reçoivent donc pas l'allèle muté).
+      <em>A faux : un AD donnerait ~50 % d'atteints chez chaque sexe, pas une asymétrie totale. B faux : un récessif autosomal n'expliquerait pas que les 2 filles soient atteintes alors que la mère est saine sans antécédent. D faux : un père atteint mitochondrial n'aurait AUCUN enfant atteint (jamais de transmission paternelle).</em>
+    </div>
+  </div>
+
+  <!-- QCM 2 -->
+  <div class="qcm">
+    <div class="qcm-header">QCM B2-N2 · ⭐⭐⭐⭐</div>
+    <p class="qcm-question">Un couple a un premier enfant atteint de mucoviscidose (autosomique récessive). Les parents et leurs familles sont phénotypiquement sains. Le couple souhaite avoir un deuxième enfant. Quelle est la probabilité que ce deuxième enfant soit également atteint ?</p>
+    <ol class="qcm-options">
+      <li>0 (le risque ne se reproduit pas)</li>
+      <li>1/16</li>
+      <li>1/4</li>
+      <li>1/2</li>
+    </ol>
+    <div class="qcm-answer">
+      <strong>Réponse : C — 1/4.</strong>
+      Le 1<sup>er</sup> enfant atteint (aa) impose que <strong>les deux parents soient Aa</strong> (porteurs sains obligatoires, puisqu'ils ont chacun transmis un <em>a</em>). Donc le couple est Aa × Aa pour ce gène.
+      Pour chaque grossesse <em>indépendamment</em> : 1/4 AA, 1/2 Aa, 1/4 aa → P(aa) = 1/4.
+      <em>A faux : indépendance des grossesses, le 1<sup>er</sup> enfant atteint ne « consomme » pas le risque. B faux : 1/16 viendrait d'un calcul erroné multipliant 1/4 × 1/4. D faux : 1/2 correspondrait à un croisement Aa × aa (dont un parent serait atteint).</em>
+    </div>
+  </div>
+
+  <!-- QCM 3 -->
+  <div class="qcm">
+    <div class="qcm-header">QCM B2-N3 · ⭐⭐⭐⭐</div>
+    <p class="qcm-question">Un homme de groupe sanguin O Rh+ et une femme de groupe sanguin AB Rh− envisagent d'avoir un enfant. L'homme est hétérozygote pour le Rhésus. Quels sont les groupes sanguins possibles pour leur enfant ?</p>
+    <ol class="qcm-options">
+      <li>O ou AB, Rh+ uniquement</li>
+      <li>A ou B, Rh+ ou Rh−</li>
+      <li>O, A, B ou AB, Rh+ uniquement</li>
+      <li>A ou B, Rh+ uniquement</li>
+    </ol>
+    <div class="qcm-answer">
+      <strong>Réponse : B — A ou B, Rh+ ou Rh−.</strong>
+      Père : ii Dd. Gamètes ABO : i (uniquement). Gamètes Rh : 1/2 D, 1/2 d.
+      Mère : I<sup>A</sup>I<sup>B</sup> dd. Gamètes ABO : 1/2 I<sup>A</sup>, 1/2 I<sup>B</sup>. Gamètes Rh : d (uniquement).
+      Enfants ABO : 1/2 I<sup>A</sup>i (groupe A), 1/2 I<sup>B</sup>i (groupe B). <strong>Pas de O ni AB.</strong>
+      Enfants Rh : 1/2 Dd (Rh+), 1/2 dd (Rh−).
+      Donc : groupes A ou B (jamais O, jamais AB) ; Rh+ ou Rh−.
+      <em>A faux : O et AB sont impossibles ici. C faux : O et AB sont impossibles. D faux : le Rh− est possible (la mère ne donne que d, le père peut donner d).</em>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 12. POUR ALLER PLUS LOIN                                     -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 12 · Approfondissement</div>
+  <h2 class="section-title">Pour aller plus loin</h2>
+
+  <div class="ressources">
+    <strong>Vidéos (compatibles style visuel)</strong>
+    • <strong>Hans Bio</strong> — séries « Modes de transmission », « Arbres généalogiques pas-à-pas », « Hémophilie expliquée ».<br>
+    • <strong>Khan Academy</strong> — section « Pedigree analysis », exercices interactifs avec corrections détaillées.<br>
+    • <strong>Paul Olivier SVT</strong> — vidéos sur les calculs de probabilité dans les arbres.<br>
+    • <strong>HHMI BioInteractive</strong> — animations sur les maladies génétiques.
+  </div>
+
+  <div class="ressources" style="margin-top:14px;">
+    <strong>Lectures et fiches</strong>
+    • PDF UCL Bio Module B 1 — Hérédité humaine (référence officielle).<br>
+    • <strong>INSERM</strong> — fiches santé sur Huntington, mucoviscidose, hémophilie, drépanocytose, myopathie de Duchenne.<br>
+    • <strong>Institut Pasteur</strong> — pages sur les maladies génétiques rares.<br>
+    • <strong>Orphanet</strong> — base de données des maladies rares (mode de transmission de chaque maladie).
+  </div>
+
+  <div class="ressources" style="margin-top:14px;">
+    <strong>Stratégie de révision B2 recommandée (sous-thème CRITIQUE)</strong>
+    • <strong>Séance 1 (90 min) — théorie</strong> : lire ce cours + visionner 2 vidéos Hans Bio. Reproduire de mémoire le tableau des 5 modes de transmission et l'arbre de décision §8.<br>
+    • <strong>Séance 2 (90 min) — arbres généalogiques</strong> : refaire les 7 QCM ARES de référence + les 3 nouveaux ci-dessus. Chronométrer (objectif : 90 s pour identifier le mode + 60 s pour calculer).<br>
+    • <strong>Séance 3 (60 min) — calculs intensifs</strong> : entraînement aux calculs de probabilité composée (Q24-2022, Q3-2023). Refaire 10 calculs de probabilité de tête.<br>
+    • <strong>Révision J+7</strong> — sans regarder, redessiner les 5 arbres types et écrire la signature de chaque mode.<br>
+    • <strong>Révision J+30</strong> — refaire les 7 QCM ARES en aveugle. Objectif : 6/7 minimum.
+  </div>
+</section>
+
+<hr class="fancy">
+
+<p style="text-align:center; color:var(--muted); font-size:13px; margin-top:30px;">
+  <em>Cours B2 · Hérédité humaine — Coach pédagogique ARES Bio 2026<br>
+  Sources : PDFs UCL Bio Module B, rapport stratégique 2022–2025, BDD QCM ARES, INSERM, Orphanet.</em>
+</p>
+
+</div>
+</body>
+</html>

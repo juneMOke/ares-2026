@@ -1,0 +1,716 @@
+[
+ {
+  "chapitre": "M3.1",
+  "chapTitre": "Cercle, radians & signes par quadrant",
+  "crit": "orange",
+  "src": "reel",
+  "annee": 2021,
+  "badge": "Annale examen 2021",
+  "enonce": "$\\alpha\\in\\,]\\tfrac{3\\pi}{4};\\pi[$. Quelle combinaison d'inégalités est correcte ?",
+  "opts": {
+   "A": "$\\cos\\alpha<0$ et $|\\sin\\alpha|<|\\cos\\alpha|$",
+   "B": "$\\cos\\alpha<0$ et $|\\sin\\alpha|>|\\cos\\alpha|$",
+   "C": "$\\sin\\alpha<0$ et $|\\sin\\alpha|<|\\cos\\alpha|$",
+   "D": "$\\sin\\alpha<0$ et $|\\sin\\alpha|>|\\cos\\alpha|$"
+  },
+  "correct": "A",
+  "corr": "$]\\tfrac{3\\pi}{4};\\pi[=]135^\\circ;180^\\circ[$ : 2ᵉ quadrant, donc $\\cos\\alpha<0$ et $\\sin\\alpha>0$ (élimine C et D). Près de $180^\\circ$, $|\\cos|$ croît vers 1 et $|\\sin|$ décroît vers 0 : $|\\sin\\alpha|<|\\cos\\alpha|$ (ex. à $150^\\circ$ : $0{,}5<0{,}87$) → A."
+ },
+ {
+  "chapitre": "M3.1",
+  "chapTitre": "Cercle, radians & signes par quadrant",
+  "crit": "orange",
+  "src": "reel",
+  "annee": 2024,
+  "badge": "Annale concours 2024",
+  "enonce": "On considère $\\cos$ et $\\sin$ d'un angle $\\alpha\\in\\,]\\tfrac{3\\pi}{2};\\tfrac{7\\pi}{4}[$ (en radians). Laquelle des combinaisons d'inégalités est correcte ?",
+  "opts": {
+   "A": "$\\cos\\alpha<0$ et $|\\sin\\alpha|<|\\cos\\alpha|$",
+   "B": "$\\cos\\alpha<0$ et $|\\sin\\alpha|>|\\cos\\alpha|$",
+   "C": "$\\sin\\alpha<0$ et $|\\sin\\alpha|<|\\cos\\alpha|$",
+   "D": "$\\sin\\alpha<0$ et $|\\sin\\alpha|>|\\cos\\alpha|$"
+  },
+  "correct": "D",
+  "corr": "$]\\tfrac{3\\pi}{2};\\tfrac{7\\pi}{4}[=]270^\\circ;315^\\circ[$ : 4ᵉ quadrant, donc $\\cos\\alpha>0$ et $\\sin\\alpha<0$ (élimine A et B). On s'approche de l'axe vertical $270^\\circ$ : $|\\sin\\alpha|>|\\cos\\alpha|$ (à $300^\\circ$ : $\\tfrac{\\sqrt3}{2}>\\tfrac12$) → D."
+ },
+ {
+  "chapitre": "M3.1",
+  "chapTitre": "Cercle, radians & signes par quadrant",
+  "crit": "orange",
+  "src": "proche",
+  "annee": null,
+  "badge": "Proche générée · quadrant Q1",
+  "enonce": "$\\alpha\\in\\,]\\tfrac{\\pi}{4};\\tfrac{\\pi}{2}[$. Quelle combinaison est correcte ?",
+  "opts": {
+   "A": "$\\cos\\alpha>0$ et $|\\sin\\alpha|>|\\cos\\alpha|$",
+   "B": "$\\cos\\alpha>0$ et $|\\sin\\alpha|<|\\cos\\alpha|$",
+   "C": "$\\cos\\alpha<0$ et $|\\sin\\alpha|>|\\cos\\alpha|$",
+   "D": "$\\sin\\alpha<0$ et $|\\sin\\alpha|>|\\cos\\alpha|$"
+  },
+  "correct": "A",
+  "corr": "$]\\tfrac{\\pi}{4};\\tfrac{\\pi}{2}[=]45^\\circ;90^\\circ[$ : 1ᵉʳ quadrant, donc $\\cos\\alpha>0$ et $\\sin\\alpha>0$ (élimine C et D). Au-delà de la diagonale $45^\\circ$, vers la verticale $90^\\circ$ : $|\\sin\\alpha|>|\\cos\\alpha|$ → A."
+ },
+ {
+  "chapitre": "M3.1",
+  "chapTitre": "Cercle, radians & signes par quadrant",
+  "crit": "orange",
+  "src": "proche",
+  "annee": null,
+  "badge": "Proche générée · 🔴 Q3, comparaison",
+  "enonce": "$\\alpha\\in\\,]\\pi;\\tfrac{5\\pi}{4}[$. Quelle proposition est correcte ?",
+  "opts": {
+   "A": "$\\cos\\alpha<0,\\ \\sin\\alpha<0$ et $|\\sin\\alpha|<|\\cos\\alpha|$",
+   "B": "$\\cos\\alpha<0,\\ \\sin\\alpha<0$ et $|\\sin\\alpha|>|\\cos\\alpha|$",
+   "C": "$\\cos\\alpha>0,\\ \\sin\\alpha<0$ et $|\\sin\\alpha|<|\\cos\\alpha|$",
+   "D": "$\\cos\\alpha<0,\\ \\sin\\alpha>0$ et $|\\sin\\alpha|<|\\cos\\alpha|$"
+  },
+  "correct": "A",
+  "corr": "$]\\pi;\\tfrac{5\\pi}{4}[=]180^\\circ;225^\\circ[$ : 3ᵉ quadrant, donc $\\cos\\alpha<0$ et $\\sin\\alpha<0$ (élimine C et D). On part de l'axe horizontal $180^\\circ$ vers la diagonale $225^\\circ$ : le cosinus domine, $|\\sin\\alpha|<|\\cos\\alpha|$ → A."
+ },
+ {
+  "chapitre": "M3.1",
+  "chapTitre": "Cercle, radians & signes par quadrant",
+  "crit": "orange",
+  "src": "proche",
+  "annee": null,
+  "badge": "Proche générée · 🔴 Q3, comparaison",
+  "enonce": "$\\alpha\\in\\,]\\tfrac{5\\pi}{4};\\tfrac{3\\pi}{2}[$. Quelle proposition est correcte ?",
+  "opts": {
+   "A": "$\\cos\\alpha<0,\\ \\sin\\alpha<0$ et $|\\sin\\alpha|>|\\cos\\alpha|$",
+   "B": "$\\cos\\alpha<0,\\ \\sin\\alpha<0$ et $|\\sin\\alpha|<|\\cos\\alpha|$",
+   "C": "$\\cos\\alpha>0,\\ \\sin\\alpha<0$ et $|\\sin\\alpha|>|\\cos\\alpha|$",
+   "D": "$\\cos\\alpha<0,\\ \\sin\\alpha>0$ et $|\\sin\\alpha|>|\\cos\\alpha|$"
+  },
+  "correct": "A",
+  "corr": "$]\\tfrac{5\\pi}{4};\\tfrac{3\\pi}{2}[=]225^\\circ;270^\\circ[$ : 3ᵉ quadrant ($\\cos<0,\\sin<0$). De la diagonale $225^\\circ$ vers la verticale $270^\\circ$ : le sinus domine, $|\\sin\\alpha|>|\\cos\\alpha|$ → A."
+ },
+ {
+  "chapitre": "M3.1",
+  "chapTitre": "Cercle, radians & signes par quadrant",
+  "crit": "orange",
+  "src": "proche",
+  "annee": null,
+  "badge": "Proche générée · conversion",
+  "enonce": "Quelle est la mesure en radians de $210^\\circ$ ?",
+  "opts": {
+   "A": "$\\dfrac{7\\pi}{6}$",
+   "B": "$\\dfrac{5\\pi}{6}$",
+   "C": "$\\dfrac{7\\pi}{4}$",
+   "D": "$\\dfrac{11\\pi}{6}$"
+  },
+  "correct": "A",
+  "corr": "$210\\times\\dfrac{\\pi}{180}=\\dfrac{210\\pi}{180}=\\dfrac{7\\pi}{6}$ (on simplifie $\\tfrac{210}{180}=\\tfrac{7}{6}$) → A. Pour info : B$=150^\\circ$, C$=315^\\circ$, D$=330^\\circ$."
+ },
+ {
+  "chapitre": "M3.1",
+  "chapTitre": "Cercle, radians & signes par quadrant",
+  "crit": "orange",
+  "src": "proche",
+  "annee": null,
+  "badge": "Proche générée · réduction mod 2π",
+  "enonce": "Dans quel quadrant se situe l'angle $\\dfrac{17\\pi}{4}$ ?",
+  "opts": {
+   "A": "Q1 (premier quadrant)",
+   "B": "Q2 (deuxième quadrant)",
+   "C": "Q3 (troisième quadrant)",
+   "D": "Q4 (quatrième quadrant)"
+  },
+  "correct": "A",
+  "corr": "On retire deux tours : $\\dfrac{17\\pi}{4}-4\\pi=\\dfrac{17\\pi}{4}-\\dfrac{16\\pi}{4}=\\dfrac{\\pi}{4}=45^\\circ$ → 1ᵉʳ quadrant → A."
+ },
+ {
+  "chapitre": "M3.2",
+  "chapTitre": "Angles associés",
+  "crit": "jaune",
+  "src": "reel",
+  "annee": 2021,
+  "badge": "Annale examen 2021",
+  "enonce": "$0&lt;x&lt;2\\pi$, $\\cos\\!\\left(x-\\tfrac{\\pi}{2}\\right)=1$. Que vaut $\\sin\\!\\left(x+\\tfrac{\\pi}{2}\\right)$ ?",
+  "opts": {
+   "A": "$-1$",
+   "B": "$-\\dfrac{\\sqrt2}{2}$",
+   "C": "$0$",
+   "D": "$\\dfrac{\\sqrt2}{2}$"
+  },
+  "correct": "C",
+  "corr": "$\\cos(x-\\tfrac{\\pi}{2})=\\sin x$, donc $\\sin x=1\\Rightarrow x=\\tfrac{\\pi}{2}$. Alors $\\sin(x+\\tfrac{\\pi}{2})=\\cos x=\\cos\\tfrac{\\pi}{2}=0$ → C."
+ },
+ {
+  "chapitre": "M3.2",
+  "chapTitre": "Angles associés",
+  "crit": "jaune",
+  "src": "proche",
+  "annee": null,
+  "badge": "Proche générée · supplément",
+  "enonce": "Pour tout réel $x$, $\\cos(\\pi-x)$ est égal à :",
+  "opts": {
+   "A": "$\\cos x$",
+   "B": "$-\\cos x$",
+   "C": "$\\sin x$",
+   "D": "$-\\sin x$"
+  },
+  "correct": "B",
+  "corr": "Le supplément change le signe du cosinus : $\\cos(\\pi-x)=-\\cos x$ → B. (Le sinus, lui, serait conservé : $\\sin(\\pi-x)=\\sin x$.)"
+ },
+ {
+  "chapitre": "M3.2",
+  "chapTitre": "Angles associés",
+  "crit": "jaune",
+  "src": "proche",
+  "annee": null,
+  "badge": "Proche générée · décalage π/2",
+  "enonce": "Pour tout réel $x$, $\\sin\\!\\left(x+\\tfrac{\\pi}{2}\\right)$ est égal à :",
+  "opts": {
+   "A": "$\\sin x$",
+   "B": "$-\\cos x$",
+   "C": "$\\cos x$",
+   "D": "$-\\sin x$"
+  },
+  "correct": "C",
+  "corr": "Décalage d'un quart de tour : la fonction change de nom, $\\sin(x+\\tfrac{\\pi}{2})=\\cos x$ → C."
+ },
+ {
+  "chapitre": "M3.2",
+  "chapTitre": "Angles associés",
+  "crit": "jaune",
+  "src": "proche",
+  "annee": null,
+  "badge": "Proche générée · valeur exacte",
+  "enonce": "Que vaut $\\cos 120^\\circ$ ?",
+  "opts": {
+   "A": "$\\dfrac12$",
+   "B": "$\\dfrac{\\sqrt3}{2}$",
+   "C": "$-\\dfrac{\\sqrt3}{2}$",
+   "D": "$-\\dfrac12$"
+  },
+  "correct": "D",
+  "corr": "$\\cos 120^\\circ=\\cos(180^\\circ-60^\\circ)=-\\cos 60^\\circ=-\\dfrac12$ → D."
+ },
+ {
+  "chapitre": "M3.2",
+  "chapTitre": "Angles associés",
+  "crit": "jaune",
+  "src": "proche",
+  "annee": null,
+  "badge": "Proche générée · 🔴 enchaînement",
+  "enonce": "$0&lt;x&lt;2\\pi$ et $\\sin\\!\\left(x+\\tfrac{\\pi}{2}\\right)=-1$. Que vaut $\\cos(x-\\pi)$ ?",
+  "opts": {
+   "A": "$1$",
+   "B": "$-1$",
+   "C": "$0$",
+   "D": "$\\dfrac{\\sqrt2}{2}$"
+  },
+  "correct": "A",
+  "corr": "$\\sin(x+\\tfrac{\\pi}{2})=\\cos x=-1\\Rightarrow x=\\pi$. Et $\\cos(x-\\pi)=-\\cos x=-(-1)=1$ → A."
+ },
+ {
+  "chapitre": "M3.2",
+  "chapTitre": "Angles associés",
+  "crit": "jaune",
+  "src": "proche",
+  "annee": null,
+  "badge": "Proche générée · complément",
+  "enonce": "Pour tout réel $x$, $\\cos\\!\\left(\\tfrac{\\pi}{2}-x\\right)$ est égal à :",
+  "opts": {
+   "A": "$\\cos x$",
+   "B": "$\\sin x$",
+   "C": "$-\\sin x$",
+   "D": "$-\\cos x$"
+  },
+  "correct": "B",
+  "corr": "Cofonction du complémentaire : $\\cos(\\tfrac{\\pi}{2}-x)=\\sin x$ → B."
+ },
+ {
+  "chapitre": "M3.3",
+  "chapTitre": "Nombres trigo & angles usuels",
+  "crit": "jaune",
+  "src": "reel",
+  "annee": 2025,
+  "badge": "Annale concours 2025",
+  "enonce": "Quelle est la valeur de $\\cos\\!\\left(\\dfrac{17\\pi}{3}\\right)$ ?",
+  "opts": {
+   "A": "$-\\dfrac{\\sqrt3}{2}$",
+   "B": "$-\\dfrac12$",
+   "C": "$\\dfrac12$",
+   "D": "$\\dfrac{\\sqrt3}{2}$"
+  },
+  "correct": "C",
+  "corr": "Réduire : $\\dfrac{17\\pi}{3}-2\\cdot2\\pi=\\dfrac{17\\pi}{3}-\\dfrac{12\\pi}{3}=\\dfrac{5\\pi}{3}=300^\\circ$ (Q4). Référence $60^\\circ$ : $\\cos\\dfrac{5\\pi}{3}=\\cos60^\\circ=\\dfrac12$ → C."
+ },
+ {
+  "chapitre": "M3.3",
+  "chapTitre": "Nombres trigo & angles usuels",
+  "crit": "jaune",
+  "src": "proche",
+  "annee": null,
+  "badge": "Proche générée · quadrant Q2",
+  "enonce": "Que vaut $\\sin\\dfrac{2\\pi}{3}$ ?",
+  "opts": {
+   "A": "$\\dfrac{\\sqrt3}{2}$",
+   "B": "$\\dfrac12$",
+   "C": "$\\dfrac{\\sqrt2}{2}$",
+   "D": "$-\\dfrac{\\sqrt3}{2}$"
+  },
+  "correct": "A",
+  "corr": "$\\dfrac{2\\pi}{3}=120^\\circ=180^\\circ-60^\\circ$ (Q2, supplément) : $\\sin\\dfrac{2\\pi}{3}=\\sin60^\\circ=\\dfrac{\\sqrt3}{2}$ → A."
+ },
+ {
+  "chapitre": "M3.3",
+  "chapTitre": "Nombres trigo & angles usuels",
+  "crit": "jaune",
+  "src": "proche",
+  "annee": null,
+  "badge": "Proche générée · quadrant Q3",
+  "enonce": "Que vaut $\\cos\\dfrac{7\\pi}{6}$ ?",
+  "opts": {
+   "A": "$-\\dfrac12$",
+   "B": "$-\\dfrac{\\sqrt3}{2}$",
+   "C": "$\\dfrac{\\sqrt3}{2}$",
+   "D": "$-\\dfrac{\\sqrt2}{2}$"
+  },
+  "correct": "B",
+  "corr": "$\\dfrac{7\\pi}{6}=210^\\circ=180^\\circ+30^\\circ$ (Q3, antisupplément) : $\\cos\\dfrac{7\\pi}{6}=-\\cos30^\\circ=-\\dfrac{\\sqrt3}{2}$ → B."
+ },
+ {
+  "chapitre": "M3.3",
+  "chapTitre": "Nombres trigo & angles usuels",
+  "crit": "jaune",
+  "src": "proche",
+  "annee": null,
+  "badge": "Proche générée · réduction",
+  "enonce": "Que vaut $\\sin\\dfrac{13\\pi}{6}$ ?",
+  "opts": {
+   "A": "$\\dfrac{\\sqrt3}{2}$",
+   "B": "$\\dfrac{\\sqrt2}{2}$",
+   "C": "$\\dfrac12$",
+   "D": "$-\\dfrac12$"
+  },
+  "correct": "C",
+  "corr": "$\\dfrac{13\\pi}{6}-2\\pi=\\dfrac{13\\pi}{6}-\\dfrac{12\\pi}{6}=\\dfrac{\\pi}{6}=30^\\circ$ : $\\sin\\dfrac{\\pi}{6}=\\dfrac12$ → C."
+ },
+ {
+  "chapitre": "M3.3",
+  "chapTitre": "Nombres trigo & angles usuels",
+  "crit": "jaune",
+  "src": "proche",
+  "annee": null,
+  "badge": "Proche générée · tangente",
+  "enonce": "Que vaut $\\tan\\dfrac{5\\pi}{4}$ ?",
+  "opts": {
+   "A": "$-1$",
+   "B": "$-\\sqrt3$",
+   "C": "$\\sqrt3$",
+   "D": "$1$"
+  },
+  "correct": "D",
+  "corr": "$\\dfrac{5\\pi}{4}=225^\\circ=180^\\circ+45^\\circ$ : la tangente a pour période $\\pi$, donc $\\tan\\dfrac{5\\pi}{4}=\\tan45^\\circ=1$ → D."
+ },
+ {
+  "chapitre": "M3.3",
+  "chapTitre": "Nombres trigo & angles usuels",
+  "crit": "jaune",
+  "src": "proche",
+  "annee": null,
+  "badge": "Proche générée · parité",
+  "enonce": "Que vaut $\\cos\\!\\left(-\\dfrac{\\pi}{4}\\right)$ ?",
+  "opts": {
+   "A": "$\\dfrac{\\sqrt2}{2}$",
+   "B": "$-\\dfrac{\\sqrt2}{2}$",
+   "C": "$\\dfrac12$",
+   "D": "$\\dfrac{\\sqrt3}{2}$"
+  },
+  "correct": "A",
+  "corr": "Le cosinus est pair : $\\cos\\!\\left(-\\dfrac{\\pi}{4}\\right)=\\cos\\dfrac{\\pi}{4}=\\dfrac{\\sqrt2}{2}$ → A."
+ },
+ {
+  "chapitre": "M3.4",
+  "chapTitre": "Relation fond., addition & duplication",
+  "crit": "rouge",
+  "src": "reel",
+  "annee": 2021,
+  "badge": "Annale examen 2021",
+  "enonce": "$\\tfrac{\\pi}{2}\\le\\alpha\\le\\pi$ et $\\cos\\alpha=-\\tfrac{\\sqrt3}{2}$. Que vaut $\\sin(2\\alpha)$ ?",
+  "opts": {
+   "A": "$-\\dfrac{\\sqrt3}{2}$",
+   "B": "$-\\dfrac12$",
+   "C": "$\\dfrac12$",
+   "D": "$\\dfrac{\\sqrt3}{2}$"
+  },
+  "correct": "A",
+  "corr": "Q2 → $\\sin\\alpha&gt;0$. $\\sin^2\\alpha=1-\\tfrac34=\\tfrac14\\Rightarrow\\sin\\alpha=\\tfrac12$. $\\sin(2\\alpha)=2\\sin\\alpha\\cos\\alpha=2\\cdot\\tfrac12\\cdot(-\\tfrac{\\sqrt3}{2})=-\\tfrac{\\sqrt3}{2}$ → A."
+ },
+ {
+  "chapitre": "M3.4",
+  "chapTitre": "Relation fond., addition & duplication",
+  "crit": "rouge",
+  "src": "reel",
+  "annee": 2022,
+  "badge": "Annale examen 2022",
+  "enonce": "$\\sin\\alpha=-0{,}8$ avec $\\pi&lt;\\alpha&lt;\\tfrac{3\\pi}{2}$. Que vaut $\\tan\\alpha$ ?",
+  "opts": {
+   "A": "$\\dfrac23$",
+   "B": "$\\dfrac34$",
+   "C": "$\\dfrac43$",
+   "D": "$\\sqrt3$"
+  },
+  "correct": "C",
+  "corr": "Q3 → $\\cos\\alpha&lt;0$. $\\cos^2\\alpha=1-0{,}64=0{,}36\\Rightarrow\\cos\\alpha=-0{,}6$. $\\tan\\alpha=\\dfrac{-0{,}8}{-0{,}6}=\\dfrac43$ → C."
+ },
+ {
+  "chapitre": "M3.4",
+  "chapTitre": "Relation fond., addition & duplication",
+  "crit": "rouge",
+  "src": "reel",
+  "annee": 2023,
+  "badge": "Annale concours 2023",
+  "enonce": "Si $x$ est un angle quelconque, quelle relation est <em>toujours</em> vérifiée ?",
+  "opts": {
+   "A": "$\\cos(x^2)=\\cos^2 x-\\sin^2 x$",
+   "B": "$\\cos(x^2)=2\\cos x\\sin x$",
+   "C": "$\\cos(x^2)=2\\cos^2\\!\\left(\\tfrac{x}{2}\\right)-1$",
+   "D": "$\\cos(x^2)=2\\cos^2\\!\\left(\\tfrac{x^2}{2}\\right)-1$"
+  },
+  "correct": "D",
+  "corr": "$\\cos(2\\theta)=2\\cos^2\\theta-1$ avec $\\theta=\\tfrac{x^2}{2}$ donne $\\cos(x^2)=2\\cos^2(\\tfrac{x^2}{2})-1$ → D. (A donne $\\cos(2x)$, C donne $\\cos x$ : faux en général.)"
+ },
+ {
+  "chapitre": "M3.4",
+  "chapTitre": "Relation fond., addition & duplication",
+  "crit": "rouge",
+  "src": "reel",
+  "annee": 2024,
+  "badge": "Annale concours 2024",
+  "enonce": "Quelle expression est équivalente à $\\cos^4 x-\\sin^4 x$ pour tout réel $x$ ?",
+  "opts": {
+   "A": "$\\cos(2x)$",
+   "B": "$\\cos^2 x$",
+   "C": "$\\cos^2(2x)$",
+   "D": "$2\\cos^2 x$"
+  },
+  "correct": "A",
+  "corr": "$\\cos^4x-\\sin^4x=(\\cos^2x-\\sin^2x)(\\cos^2x+\\sin^2x)=\\cos(2x)\\cdot1=\\cos(2x)$ → A."
+ },
+ {
+  "chapitre": "M3.4",
+  "chapTitre": "Relation fond., addition & duplication",
+  "crit": "rouge",
+  "src": "proche",
+  "annee": null,
+  "badge": "Proche générée · relation fondamentale",
+  "enonce": "$\\sin\\alpha=\\tfrac35$ avec $0&lt;\\alpha&lt;\\tfrac{\\pi}{2}$. Que vaut $\\cos\\alpha$ ?",
+  "opts": {
+   "A": "$\\dfrac35$",
+   "B": "$\\dfrac45$",
+   "C": "$-\\dfrac45$",
+   "D": "$\\dfrac15$"
+  },
+  "correct": "B",
+  "corr": "Q1 → $\\cos\\alpha&gt;0$. $\\cos^2\\alpha=1-\\tfrac{9}{25}=\\tfrac{16}{25}\\Rightarrow\\cos\\alpha=\\tfrac45$ → B."
+ },
+ {
+  "chapitre": "M3.4",
+  "chapTitre": "Relation fond., addition & duplication",
+  "crit": "rouge",
+  "src": "proche",
+  "annee": null,
+  "badge": "Proche générée · duplication",
+  "enonce": "$\\cos\\alpha=\\tfrac13$. Que vaut $\\cos(2\\alpha)$ ?",
+  "opts": {
+   "A": "$\\dfrac79$",
+   "B": "$-\\dfrac19$",
+   "C": "$-\\dfrac79$",
+   "D": "$\\dfrac29$"
+  },
+  "correct": "C",
+  "corr": "$\\cos(2\\alpha)=2\\cos^2\\alpha-1=2\\cdot\\tfrac19-1=\\tfrac29-1=-\\tfrac79$ → C."
+ },
+ {
+  "chapitre": "M3.4",
+  "chapTitre": "Relation fond., addition & duplication",
+  "crit": "rouge",
+  "src": "proche",
+  "annee": null,
+  "badge": "Proche générée · addition (nouveau)",
+  "enonce": "$\\alpha,\\beta$ au 1er quadrant, $\\sin\\alpha=\\tfrac35,\\cos\\alpha=\\tfrac45$ et $\\sin\\beta=\\tfrac{5}{13},\\cos\\beta=\\tfrac{12}{13}$. Que vaut $\\sin(\\alpha+\\beta)$ ?",
+  "opts": {
+   "A": "$\\dfrac{56}{65}$",
+   "B": "$\\dfrac{16}{65}$",
+   "C": "$\\dfrac{63}{65}$",
+   "D": "$\\dfrac{33}{65}$"
+  },
+  "correct": "A",
+  "corr": "$\\sin(\\alpha+\\beta)=\\sin\\alpha\\cos\\beta+\\cos\\alpha\\sin\\beta=\\tfrac35\\cdot\\tfrac{12}{13}+\\tfrac45\\cdot\\tfrac{5}{13}=\\tfrac{36}{65}+\\tfrac{20}{65}=\\tfrac{56}{65}$ → A."
+ },
+ {
+  "chapitre": "M3.4",
+  "chapTitre": "Relation fond., addition & duplication",
+  "crit": "rouge",
+  "src": "proche",
+  "annee": null,
+  "badge": "Proche générée · identité",
+  "enonce": "Pour tout réel $x$, $1-2\\sin^2 x$ est égal à :",
+  "opts": {
+   "A": "$\\sin(2x)$",
+   "B": "$\\cos(2x)$",
+   "C": "$2\\cos^2 x$",
+   "D": "$\\cos^2 x$"
+  },
+  "correct": "B",
+  "corr": "C'est l'une des trois formes de l'angle double : $\\cos(2x)=1-2\\sin^2 x$ → B."
+ },
+ {
+  "chapitre": "M3.5",
+  "chapTitre": "Triangles & aire",
+  "crit": "rouge",
+  "src": "reel",
+  "annee": 2022,
+  "badge": "Annale examen 2022",
+  "enonce": "Logo en « K » : une verticale de 30 cm ; un point la coupe 10 cm sous le sommet ; deux obliques partent vers les coins d'un rectangle. L'oblique basse fait $45^\\circ$ avec la verticale. Que vaut $\\sin\\alpha$ (oblique haute) ?",
+  "opts": {
+   "A": "$\\dfrac23$",
+   "B": "$\\dfrac{\\sqrt2}{2}$",
+   "C": "$\\dfrac{2\\sqrt5}{5}$",
+   "D": "$1$"
+  },
+  "correct": "C",
+  "corr": "Oblique basse à $45^\\circ$ sur 20 cm de verticale → largeur du rectangle $=20$. Oblique haute : horizontale 20, verticale 10, donc $\\tan\\alpha=2$ et $\\sin\\alpha=\\dfrac{2}{\\sqrt5}=\\dfrac{2\\sqrt5}{5}$ → C."
+ },
+ {
+  "chapitre": "M3.5",
+  "chapTitre": "Triangles & aire",
+  "crit": "rouge",
+  "src": "reel",
+  "annee": 2022,
+  "badge": "Annale examen 2022",
+  "enonce": "$A(0;0)$, $B(x;3)$, $C(x;0)$ avec $x&gt;0$ et $\\widehat{CAB}=30^\\circ$. Que vaut $x$ ?",
+  "opts": {
+   "A": "$3$",
+   "B": "$2\\sqrt3$",
+   "C": "$3\\sqrt2$",
+   "D": "$3\\sqrt3$"
+  },
+  "correct": "D",
+  "corr": "Triangle rectangle en $C$ : $\\tan30^\\circ=\\dfrac{CB}{AC}=\\dfrac{3}{x}$. Donc $\\dfrac{1}{\\sqrt3}=\\dfrac3x\\Rightarrow x=3\\sqrt3$ → D."
+ },
+ {
+  "chapitre": "M3.5",
+  "chapTitre": "Triangles & aire",
+  "crit": "rouge",
+  "src": "reel",
+  "annee": 2023,
+  "badge": "Annale concours 2023",
+  "enonce": "Un losange de périmètre $80$ m a un angle de $60^\\circ$. Quelle est son aire ?",
+  "opts": {
+   "A": "$200\\sqrt2$ m²",
+   "B": "$400\\sqrt2$ m²",
+   "C": "$200\\sqrt3$ m²",
+   "D": "$400\\sqrt3$ m²"
+  },
+  "correct": "C",
+  "corr": "Côté $a=\\dfrac{80}{4}=20$. Aire d'un losange $=a^2\\sin\\theta=400\\sin60^\\circ=400\\cdot\\dfrac{\\sqrt3}{2}=200\\sqrt3$ m² → C."
+ },
+ {
+  "chapitre": "M3.5",
+  "chapTitre": "Triangles & aire",
+  "crit": "rouge",
+  "src": "reel",
+  "annee": 2024,
+  "badge": "Annale concours 2024",
+  "enonce": "Un triangle rectangle d'aire $200\\sqrt3$ cm² a un angle de $30^\\circ$. Quelle est la longueur (cm) de son hypoténuse ?",
+  "opts": {
+   "A": "$40$",
+   "B": "$50$",
+   "C": "$50\\sqrt2$",
+   "D": "$100\\sqrt3$"
+  },
+  "correct": "A",
+  "corr": "Cathètes $\\dfrac{c}{2}$ et $\\dfrac{c\\sqrt3}{2}$. Aire $=\\dfrac12\\cdot\\dfrac{c}{2}\\cdot\\dfrac{c\\sqrt3}{2}=\\dfrac{c^2\\sqrt3}{8}=200\\sqrt3\\Rightarrow c^2=1600\\Rightarrow c=40$ → A."
+ },
+ {
+  "chapitre": "M3.5",
+  "chapTitre": "Triangles & aire",
+  "crit": "rouge",
+  "src": "proche",
+  "annee": null,
+  "badge": "Proche générée · triangle rectangle",
+  "enonce": "Triangle rectangle d'hypoténuse $10$ cm avec un angle de $30^\\circ$. Longueur du côté opposé à cet angle ?",
+  "opts": {
+   "A": "$5\\sqrt3$",
+   "B": "$10$",
+   "C": "$5\\sqrt2$",
+   "D": "$5$"
+  },
+  "correct": "D",
+  "corr": "Opposé $=$ hypoténuse $\\times\\sin30^\\circ=10\\cdot\\tfrac12=5$ cm → D."
+ },
+ {
+  "chapitre": "M3.5",
+  "chapTitre": "Triangles & aire",
+  "crit": "rouge",
+  "src": "proche",
+  "annee": null,
+  "badge": "Proche générée · aire ½ab·sinC",
+  "enonce": "Un triangle a deux côtés de $6$ cm et $8$ cm formant un angle de $30^\\circ$. Aire ?",
+  "opts": {
+   "A": "$24$ cm²",
+   "B": "$12$ cm²",
+   "C": "$12\\sqrt3$ cm²",
+   "D": "$48$ cm²"
+  },
+  "correct": "B",
+  "corr": "$\\mathcal A=\\tfrac12\\cdot6\\cdot8\\cdot\\sin30^\\circ=\\tfrac12\\cdot48\\cdot\\tfrac12=12$ cm² → B."
+ },
+ {
+  "chapitre": "M3.5",
+  "chapTitre": "Triangles & aire",
+  "crit": "rouge",
+  "src": "proche",
+  "annee": null,
+  "badge": "Proche générée · parallélogramme",
+  "enonce": "Un parallélogramme a des côtés de $5$ cm et $8$ cm formant un angle de $30^\\circ$. Aire ?",
+  "opts": {
+   "A": "$40$ cm²",
+   "B": "$20\\sqrt3$ cm²",
+   "C": "$20$ cm²",
+   "D": "$40\\sqrt3$ cm²"
+  },
+  "correct": "C",
+  "corr": "Parallélogramme (pas de $\\tfrac12$) : $\\mathcal A=ab\\sin\\theta=5\\cdot8\\cdot\\sin30^\\circ=40\\cdot\\tfrac12=20$ cm² → C."
+ },
+ {
+  "chapitre": "M3.5",
+  "chapTitre": "Triangles & aire",
+  "crit": "rouge",
+  "src": "proche",
+  "annee": null,
+  "badge": "Proche générée · Al-Kashi",
+  "enonce": "Un triangle a deux côtés $b=3$ et $c=5$ formant un angle $\\alpha=60^\\circ$. Longueur du 3ᵉ côté $a$ ?",
+  "opts": {
+   "A": "$\\sqrt{19}$",
+   "B": "$\\sqrt{34}$",
+   "C": "$19$",
+   "D": "$7$"
+  },
+  "correct": "A",
+  "corr": "Al-Kashi : $a^2=b^2+c^2-2bc\\cos\\alpha=9+25-2\\cdot15\\cdot\\tfrac12=34-15=19$, donc $a=\\sqrt{19}$ → A."
+ },
+ {
+  "chapitre": "M3.6",
+  "chapTitre": "Équations trigonométriques",
+  "crit": "orange",
+  "src": "reel",
+  "annee": 2022,
+  "badge": "Annale examen 2022",
+  "enonce": "$\\alpha\\in[\\tfrac{\\pi}{2};\\pi[$ vérifie $\\cos^4\\alpha-\\sin^4\\alpha=\\tfrac12$. Que vaut $\\alpha$ ?",
+  "opts": {
+   "A": "$\\dfrac{\\pi}{2}$",
+   "B": "$\\dfrac{2\\pi}{3}$",
+   "C": "$\\dfrac{3\\pi}{4}$",
+   "D": "$\\dfrac{5\\pi}{6}$"
+  },
+  "correct": "D",
+  "corr": "$\\cos^4\\alpha-\\sin^4\\alpha=\\cos(2\\alpha)=\\tfrac12$. Avec $u=2\\alpha\\in[\\pi;2\\pi[$, la seule solution est $u=\\tfrac{5\\pi}{3}$, d'où $\\alpha=\\tfrac{5\\pi}{6}$ → D."
+ },
+ {
+  "chapitre": "M3.6",
+  "chapTitre": "Équations trigonométriques",
+  "crit": "orange",
+  "src": "reel",
+  "annee": 2025,
+  "badge": "Annale concours 2025",
+  "enonce": "On considère $\\cos(x^2)+\\sin(x^2)=1$ pour $x$ réel. Quel ensemble est inclus dans l'ensemble des solutions ?",
+  "opts": {
+   "A": "$\\left\\{\\sqrt{\\tfrac{(2k+1)\\pi}{4}}:k=0,1,2,\\dots\\right\\}$",
+   "B": "$\\left\\{\\sqrt{\\tfrac{\\pi}{2}+2k\\pi}:k=0,1,2,\\dots\\right\\}$",
+   "C": "$\\left\\{\\sqrt{\\tfrac{k\\pi}{2}}:k=0,1,2,\\dots\\right\\}$",
+   "D": "$\\mathbb R$"
+  },
+  "correct": "B",
+  "corr": "Avec $u=x^2$ : $\\cos u+\\sin u=1\\Rightarrow u=2k\\pi$ ou $u=\\tfrac{\\pi}{2}+2k\\pi$. L'ensemble B donne $x^2=\\tfrac{\\pi}{2}+2k\\pi$ → $\\cos+\\sin=0+1=1$ ✓. (C échoue dès $k=2$ : $x^2=\\pi\\Rightarrow-1$ ; A échoue dès $k=0$ : $\\sqrt2\\ne1$.) → B."
+ },
+ {
+  "chapitre": "M3.6",
+  "chapTitre": "Équations trigonométriques",
+  "crit": "orange",
+  "src": "proche",
+  "annee": null,
+  "badge": "Proche générée · base sinus",
+  "enonce": "Quel est l'ensemble des solutions de $\\sin x=\\tfrac{\\sqrt2}{2}$ dans $[0;2\\pi[$ ?",
+  "opts": {
+   "A": "$\\left\\{\\tfrac{\\pi}{4}\\right\\}$",
+   "B": "$\\left\\{\\tfrac{\\pi}{4};\\tfrac{3\\pi}{4}\\right\\}$",
+   "C": "$\\left\\{\\tfrac{\\pi}{4};\\tfrac{5\\pi}{4}\\right\\}$",
+   "D": "$\\left\\{\\tfrac{\\pi}{3};\\tfrac{2\\pi}{3}\\right\\}$"
+  },
+  "correct": "B",
+  "corr": "$\\sin x=\\tfrac{\\sqrt2}{2}$ : référence $\\tfrac{\\pi}{4}$, sinus positif → Q1 et Q2 : $x=\\tfrac{\\pi}{4}$ ou $x=\\pi-\\tfrac{\\pi}{4}=\\tfrac{3\\pi}{4}$ → B."
+ },
+ {
+  "chapitre": "M3.6",
+  "chapTitre": "Équations trigonométriques",
+  "crit": "orange",
+  "src": "proche",
+  "annee": null,
+  "badge": "Proche générée · base cosinus",
+  "enonce": "Quel est l'ensemble des solutions de $\\cos x=-\\tfrac{\\sqrt3}{2}$ dans $[0;2\\pi[$ ?",
+  "opts": {
+   "A": "$\\left\\{\\tfrac{5\\pi}{6};\\tfrac{7\\pi}{6}\\right\\}$",
+   "B": "$\\left\\{\\tfrac{\\pi}{6};\\tfrac{11\\pi}{6}\\right\\}$",
+   "C": "$\\left\\{\\tfrac{2\\pi}{3};\\tfrac{4\\pi}{3}\\right\\}$",
+   "D": "$\\left\\{\\tfrac{5\\pi}{6}\\right\\}$"
+  },
+  "correct": "A",
+  "corr": "Référence $\\tfrac{\\pi}{6}$, cosinus négatif → Q2 et Q3 : $x=\\pi-\\tfrac{\\pi}{6}=\\tfrac{5\\pi}{6}$ ou $x=\\pi+\\tfrac{\\pi}{6}=\\tfrac{7\\pi}{6}$ → A."
+ },
+ {
+  "chapitre": "M3.6",
+  "chapTitre": "Équations trigonométriques",
+  "crit": "orange",
+  "src": "proche",
+  "annee": null,
+  "badge": "Proche générée · tangente",
+  "enonce": "Quel est l'ensemble des solutions de $\\tan x=\\sqrt3$ dans $[0;2\\pi[$ ?",
+  "opts": {
+   "A": "$\\left\\{\\tfrac{\\pi}{3}\\right\\}$",
+   "B": "$\\left\\{\\tfrac{\\pi}{3};\\tfrac{2\\pi}{3}\\right\\}$",
+   "C": "$\\left\\{\\tfrac{\\pi}{3};\\tfrac{4\\pi}{3}\\right\\}$",
+   "D": "$\\left\\{\\tfrac{\\pi}{6};\\tfrac{7\\pi}{6}\\right\\}$"
+  },
+  "correct": "C",
+  "corr": "$\\tan x=\\sqrt3=\\tan\\tfrac{\\pi}{3}$, période $\\pi$ : $x=\\tfrac{\\pi}{3}$ ou $x=\\tfrac{\\pi}{3}+\\pi=\\tfrac{4\\pi}{3}$ → C."
+ },
+ {
+  "chapitre": "M3.6",
+  "chapTitre": "Équations trigonométriques",
+  "crit": "orange",
+  "src": "proche",
+  "annee": null,
+  "badge": "Proche générée · quadratique",
+  "enonce": "Combien de solutions l'équation $2\\sin^2 x-\\sin x=0$ a-t-elle dans $[0;2\\pi[$ ?",
+  "opts": {
+   "A": "$2$",
+   "B": "$3$",
+   "C": "$4$",
+   "D": "$5$"
+  },
+  "correct": "C",
+  "corr": "$\\sin x(2\\sin x-1)=0$ : $\\sin x=0$ → $x=0,\\pi$ ; $\\sin x=\\tfrac12$ → $x=\\tfrac{\\pi}{6},\\tfrac{5\\pi}{6}$. Total : 4 solutions → C."
+ },
+ {
+  "chapitre": "M3.6",
+  "chapTitre": "Équations trigonométriques",
+  "crit": "orange",
+  "src": "proche",
+  "annee": null,
+  "badge": "Proche générée · intervalle transformé",
+  "enonce": "$x\\in[0;\\pi[$ et $\\cos(2x)=-1$. Que vaut $x$ ?",
+  "opts": {
+   "A": "$\\dfrac{\\pi}{4}$",
+   "B": "$\\dfrac{\\pi}{2}$",
+   "C": "$\\dfrac{3\\pi}{4}$",
+   "D": "$\\pi$"
+  },
+  "correct": "B",
+  "corr": "$u=2x\\in[0;2\\pi[$, $\\cos u=-1\\Rightarrow u=\\pi\\Rightarrow x=\\tfrac{\\pi}{2}$ → B."
+ }
+]

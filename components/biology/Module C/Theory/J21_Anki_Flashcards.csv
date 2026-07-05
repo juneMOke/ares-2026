@@ -1,0 +1,34 @@
+#separator:semicolon
+#html:true
+#tags column:3
+Date et auteur de l'expérience contre la génération spontanée;Pasteur, 1862. Réfute définitivement la génération spontanée avec son ballon à col de cygne.;Module-C::OrigineVie::Pasteur
+Définition de la biogenèse;Tout être vivant provient d'un autre être vivant. Conclusion de Pasteur (1862).;Module-C::OrigineVie::Biogenese
+Hypothèse Oparin-Haldane et date;1920 — Hypothèse de l'abiogenèse originelle : les conditions très particulières de la Terre primitive ont permis l'apparition de la vie à partir du monde minéral.;Module-C::OrigineVie::OparinHaldane
+Date et résultat de l'expérience Miller-Urey;1953 — En reproduisant les conditions de la Terre il y a 3,8-3,5 Ga (CH₄, NH₃, H₂, vapeur d'eau, décharges électriques), Miller et Urey obtiennent en quelques jours/semaines des molécules organiques simples : acides aminés, bases azotées, sucres.;Module-C::OrigineVie::MillerUrey
+Schéma de l'abiogenèse;Matière inorganique → matière organique → protobionte → cellule;Module-C::OrigineVie::Schema
+3 hypothèses complémentaires de l'origine des molécules organiques;① Origine extraterrestre (météorites)<br>② Sources hydrothermales sous-marines (catalyse fer)<br>③ Mares de boues argileuses (catalyse métallique);Module-C::OrigineVie::Hypotheses
+Apparition des premières procaryotes;Plus de 2,7 Ga, dans l'océan;Module-C::Phylo::Procaryotes
+Qu'est-ce que LUCA ?;Last Universal Common Ancestor — ancêtre commun à toute la biodiversité actuelle. Issu de la diversification des premières procaryotes (>2,7 Ga). LUCA est PROCARYOTE.;Module-C::Phylo::LUCA
+Apparition des premiers eucaryotes unicellulaires;Il y a 2 à 1,8 Ga;Module-C::Phylo::Eucaryotes
+Les 4 étapes de l'endosymbiose;① Procaryote ancestrale<br>② Invagination de la membrane → noyau + RE<br>③ Endosymbiose 1 : bactérie aérobie → MITOCHONDRIE<br>④ Endosymbiose 2 : cyanobactérie → CHLOROPLASTE;Module-C::Phylo::Endosymbiose
+4 preuves de l'endosymbiose;① ADN circulaire propre (comme bactéries)<br>② Double membrane<br>③ Division indépendante<br>④ Ribosomes de type bactérien (70S);Module-C::Phylo::Preuves
+Date des premiers animaux;700-600 Ma (Précambrien tardif);Module-C::Phylo::Animaux
+Date des premiers vertébrés terrestres;355 Ma — les amphibiens. Avant : poissons (vertébrés aquatiques) à 490 Ma, et arthropodes (premiers terrestres) à 450 Ma. Végétaux terrestres à 470-440 Ma.;Module-C::Phylo::Vertebres
+Différence clade monophylétique vs paraphylétique;Monophylétique = ancêtre + TOUS ses descendants (vrai clade ✓). Paraphylétique = ancêtre + SEULEMENT UNE PARTIE des descendants (ex : 'reptiles' sans les oiseaux ✗).;Module-C::Phylo::Clades
+Différence caractère ancestral vs caractère dérivé;Ancestral = présent chez l'ancêtre (ex : doigts). Dérivé = apparu après, partagé par certains descendants (ex : pouce opposable).;Module-C::Phylo::Caracteres
+Combien y a-t-il eu de grandes extinctions ?;5 grandes extinctions de masse depuis l'apparition de la vie sur Terre. Chacune suivie d'une RADIATION ÉVOLUTIVE des survivants.;Module-C::Extinctions::Nombre
+L'extinction la PLUS DESTRUCTIVE et sa date;Fin du PERMIEN, ~252 Ma. 60 % des familles animales disparues, dont les TRILOBITES. Marque la fin de l'ère paléozoïque.;Module-C::Extinctions::Permien
+L'extinction des DINOSAURES : date et %;Fin du CRÉTACÉ, ~66 Ma. 50 % des familles animales. Les dinosaures disparaissent (sauf les oiseaux). La plus récente, la plus connue.;Module-C::Extinctions::Cretace
+Qu'est-ce qu'une radiation évolutive ?;Expansion spectaculaire des groupes survivants après une extinction. Ex : mammifères et oiseaux après les dinosaures (fin Crétacé).;Module-C::Extinctions::Radiation
+Date d'apparition des premiers hominines + 3 genres;7-4 Ma : Sahelanthropus (Toumaï), Orrorin, Ardipithecus. Caractères mixtes humains/simiens, appartenance à la lignée encore débattue.;Module-C::Homme::Hominines
+Australopithèques : date, exemples, volume crânien;Pliocène, 4,2-2 Ma. Australopithecus (Lucy), Paranthropus, Kenyanthropus. VC 400-530 cm³. Bipèdes mais bras encore arboricoles.;Module-C::Homme::Australopitheques
+Date d'apparition du genre Homo + critères;2,4 Ma. Critères : VC > 600 cm³, boîte crânienne arrondie, réduction appareil masticateur, BIPÉDIE EXCLUSIVE, petites canines.;Module-C::Homme::Homo
+Espèces du genre Homo (résumé);H. habilis (2,4 Ma, contesté) · H. erectus (1,8 Ma) · H. ergaster (1,8 Ma, biface, lignée avérée) · H. neanderthalensis (disparu il y a 30 000 ans) · H. floresiensis (Indonésie, 50 000 ans, 400 cm³) · H. sapiens (315 000 ans, seul survivant);Module-C::Homme::Especes
+Date d'apparition d'Homo sapiens;315 000 ans. Seule espèce du genre Homo encore vivante aujourd'hui.;Module-C::Homme::Sapiens
+% d'ADN partagé Homme/chimpanzé + nombre de chromosomes;Plus de 99 % d'ADN identique. Mais n = 23 chez l'Homme, n = 24 chez les autres hominoïdes.;Module-C::Homme::Genome
+Caractères dérivés de l'Homme moderne;Bipédie permanente (caractère majeur) → bassin élargi, trou occipital avancé, colonne en S, membres inférieurs > supérieurs, pied sans pouce opposable. Aussi : VC ~1400 cm³, front haut, face aplatie, mâchoires légères, dents petites, émail épais.;Module-C::Homme::Caracteres
+3 hypothèses sur l'origine d'H. sapiens;① Multirégionale (peu plausible) ② Out of Africa (la + soutenue, appuyée par diversité génétique max en Afrique) ③ Réticulée (métissage continu, cohérente avec ADN néanderthalien/dénisovien);Module-C::Homme::Origines
+Métissages confirmés par l'ADN;1-4 % du génome des humains non-africains est néanderthalien · 1-6 % du génome asiatique est dénisovien (espèce du genre Homo découverte en Asie, ~40 000 ans).;Module-C::Homme::Metissages
+Pourquoi les virus ne sont-ils pas dans un règne ?;Organisation (et non organisme) ACELLULAIRE très simple, taille de l'ordre du nm, parasite obligatoire (ne se reproduit qu'à l'intérieur d'une cellule hôte). Pas de métabolisme, pas de mb plasmique, pas de ribosomes propres → AUCUN règne du vivant.;Module-C::Regnes::Virus
+Mnémo des 5 grandes extinctions;CRÉTACÉ · TRIAS · PERMIEN · DÉVONIEN · ORDOVICIEN (du récent au ancien). Le PERMIEN est la pire (60%, trilobites), le CRÉTACÉ le plus connu (66 Ma, dinosaures).;Module-C::Extinctions::Mnemo
+Mnémo taxinomie (du plus large au plus précis);« Reste En Classe Ou Fais Grandes Études » = Règne · Embranchement · Classe · Ordre · Famille · Genre · Espèce;Module-C::Regnes::Mnemo

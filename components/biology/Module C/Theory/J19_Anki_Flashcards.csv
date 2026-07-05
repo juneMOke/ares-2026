@@ -1,0 +1,28 @@
+#separator:semicolon
+#html:true
+#tags column:3
+Définition du fixisme;Vision selon laquelle les espèces sont immuables et ont été créées telles quelles. Dominante aux XVIIIe-XIXe siècles. S'oppose à toute idée d'évolution.;Module-C::Theories::Fixisme
+Qu'est-ce que le catastrophisme de Cuvier ?;Variante du fixisme : plusieurs grandes catastrophes (« déluges ») successives auraient été suivies de recolonisations / re-créations. Pas d'évolution, juste des extinctions et des remplacements.;Module-C::Theories::Cuvier
+Date du Lamarckisme;1809 — Jean-Baptiste de Lamarck propose le « transformisme »;Module-C::Lamarck::Date
+Les 2 piliers du Lamarckisme;① Loi de l'usage et du non-usage des organes<br>② Hérédité des caractères acquis;Module-C::Lamarck::Concept
+Pourquoi le Lamarckisme est-il faux ?;Aucune preuve expérimentale de l'hérédité des caractères acquis. Les modifications subies par un individu (musculature, blessures) ne se transmettent pas génétiquement car elles ne modifient pas l'ADN des cellules germinales.;Module-C::Lamarck::Critique
+Exemple lamarckiste de la girafe;1) Cou court ancestral<br>2) Effort pour atteindre les feuilles (besoin)<br>3) Cou s'allonge au cours de la vie (usage)<br>4) Allongement transmis aux petits (hérédité acquis)<br>→ FAUX scientifiquement;Module-C::Lamarck::Exemple
+Date du Darwinisme;1859 — Charles Darwin publie « De l'origine des espèces »;Module-C::Darwin::Date
+Les 4 piliers du Darwinisme;① Variabilité préexistante dans la population<br>② Sélection naturelle (le milieu trie)<br>③ Hérédité (caractères INNÉS, pas acquis)<br>④ Évolution graduelle sur de longues périodes;Module-C::Darwin::Concept
+Définition de l'adaptation (Darwin);Dispositif qui permet à un organisme de SURVIVRE et de SE REPRODUIRE dans son environnement. ⚠ Les 2 composantes sont obligatoires.;Module-C::Darwin::Adaptation
+Différence-clé Lamarck / Darwin;LAMARCK : l'individu se modifie au cours de sa vie pour s'adapter, puis transmet (caractère acquis). DARWIN : la diversité préexiste dans la population, l'environnement sélectionne les mieux dotés (caractère inné).;Module-C::Compare
+Exemple darwinien de la girafe;1) Variabilité : cous courts ET longs déjà présents<br>2) Sécheresse : feuilles uniquement en hauteur<br>3) Cous longs survivent et se reproduisent mieux<br>4) Caractère héréditaire transmis → fréquence ↗;Module-C::Darwin::Exemple
+Qu'est-ce que la sélection directionnelle ?;Un seul phénotype EXTRÊME devient avantageux. La distribution se DÉPLACE vers cet extrême. Ex : phalène du bouleau pendant la révolution industrielle.;Module-C::Selection::Directionnelle
+Qu'est-ce que la sélection stabilisante ?;Le phénotype MOYEN est avantagé, les extrêmes éliminés. La distribution se RESSERRE. Ex : poids des nouveaux-nés humains.;Module-C::Selection::Stabilisante
+Qu'est-ce que la sélection diversifiante ?;Les 2 phénotypes EXTRÊMES sont avantagés, le moyen disparaît. La distribution se DÉDOUBLE. Ex : pinsons de Darwin (gros becs + petits becs).;Module-C::Selection::Diversifiante
+Mnémo des 3 sélections;DIRECT (déplace) · STABLE (resserre) · DIVERS (dédouble);Module-C::Selection::Mnemo
+Définition de la sélection sexuelle;Mécanisme de la sélection naturelle qui porte sur la capacité à SE REPRODUIRE (pas la simple survie). Explique le dimorphisme sexuel.;Module-C::Selection::Sexuelle
+Pourquoi la queue du paon est-elle un paradoxe ?;C'est un handicap de SURVIE (lourde, voyante, attire les prédateurs) mais un avantage de REPRODUCTION (préférée des femelles). La sélection sexuelle peut maintenir un caractère contre-productif pour la survie tant que le bilan reproductif est positif.;Module-C::Selection::Paon
+Que se passe-t-il chez les guppys avec/sans prédateurs ?;SANS prédateur : mâles tachetés gagnent (sélection sexuelle, préférés des femelles). AVEC prédateur : mâles ternes gagnent (sélection de survie, camouflage). Conflit classique des 2 sélections.;Module-C::Selection::Guppys
+Date et autre nom du Néodarwinisme;1930-1940 — appelé aussi « théorie synthétique ». Développé par Fischer, Haldane, Wright et leurs successeurs.;Module-C::Neo::Date
+Pourquoi appelle-t-on le néodarwinisme « théorie synthétique » ?;Parce qu'il intègre Darwin avec plusieurs disciplines : génétique mendélienne, paléontologie, biogéographie, taxinomie.;Module-C::Neo::Concept
+Quelle est l'unité de l'évolution selon le néodarwinisme ?;La POPULATION (et non l'individu).;Module-C::Neo::Unite
+Comment mesure-t-on l'évolution selon le néodarwinisme ?;Par les VARIATIONS DES FRÉQUENCES ALLÉLIQUES dans la population au cours du temps. Base du modèle de Hardy-Weinberg.;Module-C::Neo::Mesure
+Différence micro-évolution / macro-évolution;Micro = variations des fréquences alléliques dans une population (Hardy-Weinberg). Macro = accumulation de micro-évolutions sur des temps géologiques, conduisant à de nouvelles espèces (spéciation).;Module-C::Echelles
+Test ultime Lamarck/Darwin;Pose-toi UNE question : « la modification apparaît-elle CHEZ L'INDIVIDU ou DANS LA POPULATION ? » Si individu = Lamarck (faux). Si population = Darwin (correct).;Module-C::Compare::Test
+Verbes-pièges lamarckistes;« développe », « acquiert », « s'habitue », « fabrique », « apprend »… → si tu vois ces verbes appliqués à un organisme qui s'adapte au cours de sa vie → c'est du Lamarck → réponse fausse;Module-C::Compare::Pieges

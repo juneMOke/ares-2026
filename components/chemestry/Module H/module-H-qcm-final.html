@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module H · QCM final — Équilibre chimique | ARES Chimie 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<style>
+:root{
+  --bg:#FAF6F0;--bg-card:#F4EEE3;--bg-elevated:#FFFCF7;--bg-warm:#EFE6D6;
+  --ink:#1A1612;--ink-soft:#3D3833;--ink-muted:#7A736B;--ink-faint:#B5AEA4;
+  --accent:#1B3A4B;--accent-soft:#2D5366;--accent-tint:#E0E8EC;
+  --warn:#B14E3A;--warn-tint:#F5E2DC;--valid:#4F6E55;--valid-tint:#E3EBE2;
+  --gold:#A68B3F;--gold-tint:#F2E9CC;
+  --radius:12px;--radius-sm:8px;--radius-lg:18px;
+  --shadow-sm:0 1px 3px rgba(26,22,18,.06);--shadow-md:0 4px 14px rgba(26,22,18,.08);--shadow-lg:0 12px 30px rgba(26,22,18,.10);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'IBM Plex Sans',sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:'Fraunces',serif;color:var(--accent);line-height:1.2}
+.wrap{max-width:760px;margin:0 auto;padding:24px}
+.screen{display:none;animation:fade .35s ease}
+.screen.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* INTRO */
+.hero{background:linear-gradient(135deg,#1B3A4B 0%,#2D5366 100%);color:#FAF6F0;border-radius:var(--radius-lg);padding:38px 30px;position:relative;overflow:hidden;margin-bottom:24px}
+.hero .bl{position:absolute;right:-30px;top:-50px;font-family:'Fraunces',serif;font-weight:700;font-size:240px;color:rgba(255,255,255,.06);line-height:1}
+.hero .crumb{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:#A9C2CE;font-weight:500;margin-bottom:12px;position:relative}
+.hero h1{color:#FFFCF7;font-size:2.1rem;margin-bottom:10px;position:relative}
+.hero p{color:#D8E5EA;font-weight:300;position:relative;max-width:520px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}
+.stat{background:var(--bg-elevated);border:1px solid var(--bg-warm);border-radius:var(--radius);padding:16px 12px;text-align:center;box-shadow:var(--shadow-sm)}
+.stat .v{font-family:'Fraunces',serif;font-weight:700;font-size:1.6rem;color:var(--accent)}
+.stat .l{font-size:.76rem;color:var(--ink-muted);text-transform:uppercase;letter-spacing:.04em;margin-top:4px}
+.rules{background:var(--bg-elevated);border:1px solid var(--bg-warm);border-radius:var(--radius);padding:20px 22px;margin-bottom:22px;box-shadow:var(--shadow-sm)}
+.rules h3{font-size:1.1rem;margin-bottom:12px}
+.rules ul{margin-left:20px;color:var(--ink-soft)}
+.rules li{margin-bottom:7px}
+.rules .data{background:var(--gold-tint);border-radius:var(--radius-sm);padding:12px 16px;margin-top:14px;font-size:.9rem;color:#6e5b29}
+.btn{background:var(--accent);color:#fff;border:none;padding:15px 28px;border-radius:var(--radius);font-family:'IBM Plex Sans',sans-serif;font-weight:600;font-size:1rem;cursor:pointer;transition:all .18s;box-shadow:var(--shadow-sm)}
+.btn:hover{background:var(--accent-soft);box-shadow:var(--shadow-md);transform:translateY(-1px)}
+.btn.big{width:100%;padding:17px;font-size:1.05rem}
+.btn.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent-tint)}
+.btn.ghost:hover{background:var(--bg-card)}
+
+/* QUIZ topbar */
+.topbar{position:sticky;top:0;z-index:30;background:rgba(250,246,240,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--bg-warm);padding:12px 0;margin-bottom:18px}
+.topbar-in{max-width:760px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.chrono{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:1.15rem;color:var(--accent);background:var(--accent-tint);padding:7px 14px;border-radius:30px;display:flex;align-items:center;gap:7px}
+.chrono.danger{background:var(--warn-tint);color:var(--warn);animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.55}}
+.qmeta{font-size:.85rem;color:var(--ink-muted)}
+.qmeta .ch{font-weight:600;color:var(--accent-soft)}
+.progress-track{height:6px;background:var(--bg-warm);border-radius:6px;margin-top:10px;overflow:hidden}
+.progress-fill{height:100%;background:var(--gold);border-radius:6px;transition:width .3s}
+.dots{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0}
+.dot{width:30px;height:30px;border-radius:8px;border:1.5px solid var(--bg-warm);background:var(--bg-elevated);font-size:.82rem;font-weight:600;color:var(--ink-muted);cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;transition:all .15s}
+.dot:hover{border-color:var(--accent-soft)}
+.dot.answered{background:var(--accent-tint);color:var(--accent);border-color:var(--accent-soft)}
+.dot.current{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+.qbox{background:var(--bg-elevated);border:1px solid var(--bg-warm);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow-sm);margin-bottom:18px}
+.qbox .qtag{font-size:.74rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--gold);margin-bottom:10px}
+.qbox .qtext{font-weight:600;font-size:1.08rem;color:var(--ink);margin-bottom:18px}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:flex-start;gap:12px;padding:13px 16px;border:1.5px solid var(--bg-warm);border-radius:var(--radius-sm);cursor:pointer;transition:all .15s;background:var(--bg)}
+.opt:hover{border-color:var(--accent-soft);background:var(--bg-card)}
+.opt.selected{border-color:var(--accent);background:var(--accent-tint)}
+.opt .k{font-weight:700;font-family:'IBM Plex Mono',monospace;color:var(--accent);flex:0 0 auto}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:8px}
+
+/* BILAN */
+.score-circle{width:150px;height:150px;border-radius:50%;margin:0 auto 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;box-shadow:var(--shadow-md)}
+.score-circle .big{font-family:'Fraunces',serif;font-weight:700;font-size:2.8rem;line-height:1}
+.score-circle .sub{font-size:.85rem;opacity:.9}
+.verdict{text-align:center;margin-bottom:8px}
+.verdict h2{font-size:1.7rem}
+.verdict p{color:var(--ink-soft)}
+.net{text-align:center;background:var(--bg-elevated);border:1px solid var(--bg-warm);border-radius:var(--radius);padding:14px;margin:18px 0;box-shadow:var(--shadow-sm)}
+.net .v{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:1.3rem;color:var(--accent)}
+.net .l{font-size:.82rem;color:var(--ink-muted)}
+.bilan-sec{margin:24px 0}
+.bilan-sec h3{font-size:1.15rem;margin-bottom:14px;padding-bottom:7px;border-bottom:2px solid var(--gold)}
+.chbar{margin-bottom:14px}
+.chbar .head{display:flex;justify-content:space-between;font-size:.9rem;margin-bottom:5px}
+.chbar .head .name{font-weight:600;color:var(--ink-soft)}
+.chbar .head .frac{font-family:'IBM Plex Mono',monospace;color:var(--ink-muted)}
+.chbar .track{height:12px;background:var(--bg-warm);border-radius:8px;overflow:hidden}
+.chbar .fill{height:100%;border-radius:8px;transition:width .6s}
+.remediation{background:var(--bg-elevated);border:1px solid var(--accent-tint);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow-sm)}
+.remediation h4{font-size:1.05rem;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.remediation ul{margin-left:20px;color:var(--ink-soft)}
+.remediation li{margin-bottom:7px}
+.review-card{background:var(--bg-elevated);border:1px solid var(--bg-warm);border-left:4px solid var(--warn);border-radius:var(--radius);padding:16px 18px;margin-bottom:14px;box-shadow:var(--shadow-sm)}
+.review-card .rq{font-weight:600;color:var(--ink);margin-bottom:8px;font-size:.96rem}
+.review-card .ra{font-size:.9rem;margin-bottom:4px}
+.review-card .ra.good{color:var(--valid)}
+.review-card .ra.bad{color:var(--warn)}
+.review-card .rf{font-size:.9rem;color:var(--ink-soft);margin-top:8px;padding-top:8px;border-top:1px dashed var(--ink-faint)}
+.katex{font-size:1.03em}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:1.7rem}.wrap{padding:16px}.topbar-in{padding:0 16px}}
+</style>
+</head>
+<body>
+<style>
+.ares-nav{position:static;background:#FFFCF7;border-bottom:1px solid rgba(26,22,18,0.10);font-family:'IBM Plex Sans',system-ui,sans-serif;}
+.ares-nav-inner{max-width:1080px;margin:0 auto;padding:9px clamp(1rem,4vw,2rem);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+.ares-nav-home{font-weight:600;font-size:14.5px;color:#1A1612;text-decoration:none;letter-spacing:-0.01em;display:flex;align-items:center;gap:7px;}
+.ares-nav-links{display:flex;gap:3px;flex-wrap:wrap;align-items:center;}
+.ares-nav-links .sep{color:#B5AEA4;font-size:12px;padding:0 3px;}
+.ares-nav-links a{font-size:13px;font-weight:600;color:#3D3833;text-decoration:none;padding:5px 11px;border-radius:999px;transition:background .15s ease,color .15s ease;line-height:1.1;}
+.ares-nav-links a:hover{background:#EFE6D6;color:#1A1612;}
+.ares-nav-links a.active{background:#1B3A4B;color:#FFFCF7;}
+.ares-nav-links a.ares-home-link{color:#1B3A4B;}
+@media (max-width:640px){.ares-nav-inner{padding:8px 14px;gap:8px;}.ares-nav-home{font-size:13.5px;}.ares-nav-links a{padding:5px 9px;font-size:12.5px;}}
+</style>
+
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="../index.html">⚗️ Chimie · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <span class="sep">·</span>
+    <a class="ares-home-link" href="../index.html">Accueil</a>
+    <span class="sep">·</span>
+    <a href="../Module%20A/Module_A_index.html" title="Module A — Fondamentaux & grandeurs">A</a>
+    <a href="../Module%20B/Module_B_index.html" title="Module B — Structure de la matière">B</a>
+    <a href="../Module%20C/Module_C_index.html" title="Module C — États de la matière & gaz">C</a>
+    <a href="../Module%20D/Module_D_index.html" title="Module D — Solutions & électrolytes">D</a>
+    <a href="../Module%20E/Module_E_index.html" title="Module E — Nomenclature & fonctions chimiques">E</a>
+    <a href="../Module%20F/Module_F_index.html" title="Module F — Réaction chimique — aspect qualitatif">F</a>
+    <a href="../Module%20G/Module_G_index.html" title="Module G — Réaction chimique — aspect quantitatif">G</a>
+    <a href="module-H-index.html" class="active" title="Module H — Équilibre chimique">H</a>
+  </div>
+</div></nav>
+
+
+<!-- ============ INTRO ============ -->
+<div class="screen active" id="screen-intro">
+  <div class="wrap">
+    <div class="hero">
+      <div class="bl">H</div>
+      <div class="crumb">Module H · Équilibre chimique</div>
+      <h1>QCM final du module</h1>
+      <p>L'épreuve de synthèse des 4 chapitres, en conditions proches du concours ARES. Chrono réel, score net, bilan par chapitre.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="v">15</div><div class="l">questions</div></div>
+      <div class="stat"><div class="v">60</div><div class="l">minutes</div></div>
+      <div class="stat"><div class="v">11/15</div><div class="l">seuil réussite</div></div>
+      <div class="stat"><div class="v">4·4·4·3</div><div class="l">par chapitre</div></div>
+    </div>
+    <div class="rules">
+      <h3>Règles de l'épreuve</h3>
+      <ul>
+        <li>Une seule bonne réponse par question. Tu peux naviguer et modifier tes réponses jusqu'à la validation finale.</li>
+        <li>Le chronomètre tourne réellement : à 60 minutes écoulées, l'épreuve se termine automatiquement (même onglet fermé).</li>
+        <li>Notation ARES : <strong>+1</strong> par bonne réponse, <strong>−⅓</strong> par mauvaise réponse, 0 si non répondu (score net affiché au bilan).</li>
+        <li>Distribution équilibrée : 4 questions Ch.1, 4 Ch.2, 4 Ch.3, 3 Ch.4.</li>
+      </ul>
+      <div class="data"><strong>Données fournies :</strong> $K_e = 10^{-14}$ (25 °C) · $\sqrt{K_aC_a}$, Henderson $\text{pH}=\text{p}K_a+\log\frac{[\text{base}]}{[\text{acide}]}$ · $K_p=K_c(RT)^{\Delta n}$ · $\Delta G=\Delta H-T\Delta S$ · $K_a\cdot K_b=K_e$.</div>
+    </div>
+    <button class="btn big" id="start-btn">Démarrer l'épreuve →</button>
+    <p style="text-align:center;margin-top:12px;font-size:.85rem;color:var(--ink-muted)">Une épreuve déjà en cours sera reprise là où tu l'as laissée.</p>
+  </div>
+</div>
+
+<!-- ============ QUIZ ============ -->
+<div class="screen" id="screen-quiz">
+  <div class="topbar">
+    <div class="topbar-in">
+      <div class="chrono" id="chrono">⏱ <span id="chrono-val">60:00</span></div>
+      <div class="qmeta"><span class="ch" id="q-chapter">Ch.1</span> · Question <span id="q-index">1</span>/15</div>
+    </div>
+    <div class="topbar-in" style="margin-top:8px"><div class="progress-track" style="flex:1"><div class="progress-fill" id="progress-fill" style="width:6%"></div></div></div>
+  </div>
+  <div class="wrap">
+    <div class="dots" id="dots"></div>
+    <div class="qbox">
+      <div class="qtag" id="q-tag">Chapitre</div>
+      <div class="qtext" id="q-text"></div>
+      <div class="opts" id="q-opts"></div>
+    </div>
+    <div class="nav">
+      <button class="btn ghost" id="prev-btn">← Précédent</button>
+      <button class="btn" id="next-btn">Suivant →</button>
+      <button class="btn" id="submit-btn" style="display:none;background:var(--valid)">Valider l'épreuve ✓</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ BILAN ============ -->
+<div class="screen" id="screen-bilan">
+  <div class="wrap">
+    <div class="score-circle" id="score-circle"><div class="big" id="score-big">0/15</div><div class="sub" id="score-time">en 00:00</div></div>
+    <div class="verdict" id="verdict"></div>
+    <div class="net"><div class="v" id="net-score">0,00</div><div class="l">score net ARES (bonnes − mauvaises/3)</div></div>
+    <div class="bilan-sec">
+      <h3>Résultats par chapitre</h3>
+      <div id="chapter-bars"></div>
+    </div>
+    <div class="bilan-sec">
+      <h3>Ton plan de travail</h3>
+      <div class="remediation" id="remediation"></div>
+    </div>
+    <div class="bilan-sec" id="review-sec">
+      <h3>Questions à revoir</h3>
+      <div id="review-list"></div>
+    </div>
+    <button class="btn ghost big" id="restart-btn" style="margin-top:10px">↺ Recommencer l'épreuve</button>
+  </div>
+</div>
+
+<script>
+const FKEY='ares-modH-final';
+const DURATION=3600;
+const PASS=11;
+const CHAPTERS={ch1:'Ch.1 · Équilibre & K',ch2:'Ch.2 · Le Chatelier',ch3:'Ch.3 · Acide-base',ch4:'Ch.4 · Solubilité (Ks)'};
+const QUIZ_DATA=[
+{id:'f1',chapter:'ch1',correct:'A',question:'Qu\'est-ce qui caractérise un système chimique à l\'équilibre ?',options:['Les vitesses directe et inverse sont égales, et les concentrations restent constantes.','Toutes les réactions ont cessé au niveau microscopique.','Tous les réactifs ont été entièrement consommés.','Le quotient $Q$ est nécessairement supérieur à $K$.'],feedback:'À l\'équilibre, les deux sens se poursuivent à la même vitesse (équilibre dynamique) ; les concentrations sont constantes mais non nulles, et $Q=K$.'},
+{id:'f2',chapter:'ch1',correct:'B',question:'Pour $2\\,\\text{SO}_2 + \\text{O}_2 \\rightleftharpoons 2\\,\\text{SO}_3$ (tout gazeux), l\'expression de $K_c$ est :',options:['$[\\text{SO}_2]^2[\\text{O}_2]/[\\text{SO}_3]^2$','$[\\text{SO}_3]^2/([\\text{SO}_2]^2[\\text{O}_2])$','$[\\text{SO}_3]/([\\text{SO}_2][\\text{O}_2])$','$[\\text{SO}_2]^2[\\text{O}_2]/[\\text{SO}_3]$'],feedback:'Produits au numérateur, réactifs au dénominateur, chacun à la puissance de son coefficient : $K_c=[\\text{SO}_3]^2/([\\text{SO}_2]^2[\\text{O}_2])$.'},
+{id:'f3',chapter:'ch1',correct:'C',question:'À un instant donné, un système vérifie $Q > K$. Il évolue :',options:['dans le sens direct ($\\rightarrow$).','il est déjà à l\'équilibre.','dans le sens inverse ($\\leftarrow$), pour faire baisser $Q$.','il ne peut plus évoluer.'],feedback:'$Q>K$ : il y a trop de produits → la réaction recule (sens inverse) jusqu\'à ce que $Q$ redescende à $K$.'},
+{id:'f4',chapter:'ch1',correct:'D',question:'Une réaction évolue spontanément dans le sens direct lorsque :',options:['$\\Delta H > 0$ dans tous les cas.','$\\Delta S < 0$ dans tous les cas.','$\\Delta G > 0$.','$\\Delta G = \\Delta H - T\\Delta S < 0$.'],feedback:'Le critère de spontanéité est $\\Delta G<0$, avec $\\Delta G=\\Delta H-T\\Delta S$. (Question type ARES 2025.)'},
+{id:'f5',chapter:'ch2',correct:'A',question:'On retire un produit d\'un système à l\'équilibre. L\'équilibre se déplace :',options:['dans le sens direct ($\\rightarrow$), pour reformer le produit retiré.','dans le sens inverse ($\\leftarrow$).','aucun déplacement.','et $K$ diminue.'],feedback:'Retirer un produit → le système en reforme → déplacement dans le sens direct (Le Chatelier). $K$ ne change pas.'},
+{id:'f6',chapter:'ch2',correct:'B',question:'Pour $\\text{N}_2 + 3\\,\\text{H}_2 \\rightleftharpoons 2\\,\\text{NH}_3$, une compression (↑P) déplace l\'équilibre :',options:['vers les réactifs.','vers les produits (côté à moins de moles de gaz).','aucun effet.','et augmente $K$.'],feedback:'4 moles de gaz à gauche, 2 à droite : la compression favorise le côté à moins de moles → vers NH₃. La pression ne change pas $K$.'},
+{id:'f7',chapter:'ch2',correct:'C',question:'Pour une réaction <strong>endothermique</strong>, augmenter la température :',options:['déplace vers les réactifs et diminue $K$.','n\'a aucun effet.','déplace vers les produits et augmente $K$.','ne modifie que la vitesse.'],feedback:'Endothermique : la chaleur est un « réactif » → ↑T déplace vers les produits et augmente $K$.'},
+{id:'f8',chapter:'ch2',correct:'D',question:'L\'ajout d\'un catalyseur à un système à l\'équilibre :',options:['déplace l\'équilibre vers les produits.','augmente la valeur de $K$.','déplace l\'équilibre vers les réactifs.','ne déplace pas l\'équilibre et ne change pas $K$.'],feedback:'Le catalyseur accélère les deux sens également : même équilibre, atteint plus vite. Ni déplacement, ni changement de $K$.'},
+{id:'f9',chapter:'ch3',correct:'A',question:'Le pH d\'une solution de NaOH (base forte) à $10^{-2}$ mol/L est :',options:['12','2','7','14'],feedback:'$[\\text{OH}^-]=10^{-2}$ → pOH = 2 → pH = 14 − 2 = 12.'},
+{id:'f10',chapter:'ch3',correct:'B',question:'Concernant la force d\'un acide et son $\\text{p}K_a$ :',options:['plus le $\\text{p}K_a$ est grand, plus l\'acide est fort.','plus le $\\text{p}K_a$ est petit, plus l\'acide est fort.','le $\\text{p}K_a$ ne renseigne pas sur la force.','un acide fort a toujours un $\\text{p}K_a$ élevé.'],feedback:'Petit $\\text{p}K_a$ = grand $K_a$ = acide fortement dissocié = acide fort. Ne pas inverser.'},
+{id:'f11',chapter:'ch3',correct:'C',question:'À la <strong>demi-équivalence</strong> du titrage d\'un acide faible par une base forte :',options:['pH = 7','pH = ½ $\\text{p}K_a$','pH = $\\text{p}K_a$','pH = 14 − $\\text{p}K_a$'],feedback:'À la demi-équivalence, $[\\text{HA}]=[\\text{A}^-]$ → $\\log(1)=0$ → pH = $\\text{p}K_a$ (lecture graphique du pKa).'},
+{id:'f12',chapter:'ch3',correct:'D',question:'Pour un couple acide/base conjugué (à 25 °C), la relation entre $K_a$ et $K_b$ est :',options:['$K_a = K_b$','$K_a + K_b = 14$','$K_a \\cdot K_b = 1$','$K_a \\cdot K_b = K_e = 10^{-14}$'],feedback:'$K_a\\cdot K_b=K_e$, soit $\\text{p}K_a+\\text{p}K_b=14$. (B confond avec la forme en « p ».)'},
+{id:'f13',chapter:'ch4',correct:'A',question:'Pour $\\text{Ag}_2\\text{CrO}_{4(s)} \\rightleftharpoons 2\\,\\text{Ag}^+ + \\text{CrO}_4^{2-}$, le produit de solubilité $K_s$ vaut :',options:['$[\\text{Ag}^+]^2[\\text{CrO}_4^{2-}]$','$[\\text{Ag}^+][\\text{CrO}_4^{2-}]$','$[\\text{Ag}^+][\\text{CrO}_4^{2-}]^2$','$[\\text{Ag}^+]^2[\\text{CrO}_4^{2-}]/[\\text{Ag}_2\\text{CrO}_4]$'],feedback:'Chaque ion à la puissance de son coefficient : Ag⁺ à la puissance 2. Le solide est exclu (D fausse).'},
+{id:'f14',chapter:'ch4',correct:'B',question:'Pour AgCl (sel 1:1), $K_s = 1{,}6\\times10^{-10}$. La solubilité $s$ vaut environ :',options:['$1{,}6\\times10^{-10}$ mol/L','$1{,}3\\times10^{-5}$ mol/L','$2{,}6\\times10^{-5}$ mol/L','$8{,}0\\times10^{-11}$ mol/L'],feedback:'Sel 1:1 → $K_s=s^2$ → $s=\\sqrt{1{,}6\\times10^{-10}}\\approx1{,}3\\times10^{-5}$ mol/L.'},
+{id:'f15',chapter:'ch4',correct:'C',question:'Un précipité se forme lorsque le produit ionique $Q$ et $K_s$ vérifient :',options:['$Q < K_s$','$Q = K_s$','$Q > K_s$','$Q = 0$'],feedback:'$Q>K_s$ → solution sursaturée → précipitation. Même logique que le critère $Q$ vs $K$ du Ch.1.'}
+];
+
+function $(id){return document.getElementById(id);}
+function defaultState(){return{started:false,startTime:null,endTime:null,finished:false,currentIdx:0,answers:{}};}
+function loadState(){try{const s=JSON.parse(localStorage.getItem(FKEY));return s||defaultState();}catch(e){return defaultState();}}
+function save(){try{localStorage.setItem(FKEY,JSON.stringify(state));}catch(e){}}
+let state=loadState();
+let timer=null;
+
+function show(name){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$('screen-'+name).classList.add('active');window.scrollTo(0,0);}
+function renderKatex(){if(window.renderMathInElement){renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});}}
+
+/* ---- CHRONO ---- */
+function fmt(s){s=Math.max(0,Math.floor(s));const m=Math.floor(s/60);const sec=s%60;return (m<10?'0':'')+m+':'+(sec<10?'0':'')+sec;}
+function tick(){
+  if(!state.started||state.finished)return;
+  const elapsed=(Date.now()-state.startTime)/1000;
+  const remaining=DURATION-elapsed;
+  $('chrono-val').textContent=fmt(remaining);
+  if(remaining<=300){$('chrono').classList.add('danger');}
+  if(remaining<=0){finish();}
+}
+
+/* ---- QUIZ RENDER ---- */
+function renderDots(){
+  const c=$('dots');c.innerHTML='';
+  QUIZ_DATA.forEach((q,i)=>{
+    const d=document.createElement('div');
+    d.className='dot'+(i===state.currentIdx?' current':'')+(state.answers[q.id]?' answered':'');
+    d.textContent=i+1;
+    d.addEventListener('click',()=>{state.currentIdx=i;save();renderQuestion();});
+    c.appendChild(d);
+  });
+}
+function renderQuestion(){
+  const q=QUIZ_DATA[state.currentIdx];
+  $('q-chapter').textContent=CHAPTERS[q.chapter].split(' · ')[0];
+  $('q-index').textContent=state.currentIdx+1;
+  $('q-tag').textContent=CHAPTERS[q.chapter];
+  $('q-text').innerHTML=q.question;
+  const o=$('q-opts');o.innerHTML='';
+  ['A','B','C','D'].forEach((k,idx)=>{
+    const opt=document.createElement('div');
+    opt.className='opt'+(state.answers[q.id]===k?' selected':'');
+    opt.innerHTML='<span class="k">'+k+'</span><span>'+q.options[idx]+'</span>';
+    opt.addEventListener('click',()=>{state.answers[q.id]=k;save();renderQuestion();renderDots();});
+    o.appendChild(opt);
+  });
+  $('progress-fill').style.width=((state.currentIdx+1)/QUIZ_DATA.length*100)+'%';
+  $('prev-btn').style.visibility=state.currentIdx===0?'hidden':'visible';
+  const last=state.currentIdx===QUIZ_DATA.length-1;
+  $('next-btn').style.display=last?'none':'inline-block';
+  $('submit-btn').style.display=last?'inline-block':'none';
+  renderDots();
+  renderKatex();
+}
+
+/* ---- FLOW ---- */
+function startQuiz(){
+  if(!state.started){state.started=true;state.startTime=Date.now();state.currentIdx=0;state.answers={};state.finished=false;save();}
+  show('quiz');
+  if(!timer)timer=setInterval(tick,1000);
+  tick();renderQuestion();
+}
+function finish(){
+  state.finished=true;state.endTime=state.endTime||Date.now();save();
+  if(timer){clearInterval(timer);timer=null;}
+  renderBilan();show('bilan');
+}
+
+/* ---- BILAN ---- */
+function computeResults(){
+  let correct=0,wrong=0,blank=0;
+  const perCh={};Object.keys(CHAPTERS).forEach(c=>perCh[c]={ok:0,total:0});
+  QUIZ_DATA.forEach(q=>{
+    perCh[q.chapter].total++;
+    const a=state.answers[q.id];
+    if(!a){blank++;}
+    else if(a===q.correct){correct++;perCh[q.chapter].ok++;}
+    else{wrong++;}
+  });
+  const net=correct-wrong/3;
+  return{correct,wrong,blank,net,perCh};
+}
+function renderBilan(){
+  const r=computeResults();
+  const elapsed=state.endTime&&state.startTime?Math.min(DURATION,(state.endTime-state.startTime)/1000):0;
+  $('score-big').textContent=r.correct+'/15';
+  $('score-time').textContent='en '+fmt(elapsed);
+  const sc=$('score-circle');
+  let col,verdictH,verdictP;
+  if(r.correct>=PASS){col='var(--valid)';verdictH='Réussi ! 🎯';verdictP='Tu dépasses le seuil ARES (11/15). Solide maîtrise de l\'équilibre chimique.';}
+  else if(r.correct>=8){col='var(--gold)';verdictH='Presque !';verdictP='Tu es dans la zone intermédiaire (8-10/15). Quelques chapitres à consolider avant le concours.';}
+  else{col='var(--warn)';verdictH='À retravailler';verdictP='En dessous de 8/15. Reprends la théorie chapitre par chapitre, sans te précipiter.';}
+  sc.style.background=col;
+  $('verdict').innerHTML='<h2>'+verdictH+'</h2><p>'+verdictP+'</p>';
+  $('net-score').textContent=r.net.toFixed(2).replace('.',',')+' / 15';
+
+  // chapter bars
+  const cb=$('chapter-bars');cb.innerHTML='';
+  Object.keys(CHAPTERS).forEach(c=>{
+    const p=r.perCh[c];const pct=p.total?Math.round(p.ok/p.total*100):0;
+    let fc=pct>=80?'var(--valid)':(pct>=60?'var(--gold)':'var(--warn)');
+    cb.innerHTML+='<div class="chbar"><div class="head"><span class="name">'+CHAPTERS[c]+'</span><span class="frac">'+p.ok+'/'+p.total+' ('+pct+'%)</span></div><div class="track"><div class="fill" style="width:'+pct+'%;background:'+fc+'"></div></div></div>';
+  });
+
+  // remediation
+  renderRemediation(r);
+
+  // review wrong/blank
+  const rl=$('review-list');rl.innerHTML='';
+  const toReview=QUIZ_DATA.filter(q=>state.answers[q.id]!==q.correct);
+  if(toReview.length===0){$('review-sec').style.display='none';}
+  else{
+    $('review-sec').style.display='block';
+    toReview.forEach(q=>{
+      const a=state.answers[q.id];
+      const ci=['A','B','C','D'].indexOf(q.correct);
+      let html='<div class="review-card"><div class="rq">'+CHAPTERS[q.chapter].split(' · ')[0]+' — '+q.question+'</div>';
+      if(a){const ai=['A','B','C','D'].indexOf(a);html+='<div class="ra bad">Ta réponse : '+a+') '+q.options[ai]+'</div>';}
+      else{html+='<div class="ra bad">Non répondue</div>';}
+      html+='<div class="ra good">Bonne réponse : '+q.correct+') '+q.options[ci]+'</div>';
+      html+='<div class="rf">'+q.feedback+'</div></div>';
+      rl.innerHTML+=html;
+    });
+  }
+  renderKatex();
+}
+function renderRemediation(r){
+  const el=$('remediation');
+  const weak=Object.keys(CHAPTERS).filter(c=>{const p=r.perCh[c];return p.total&&p.ok/p.total<0.6;}).map(c=>CHAPTERS[c]);
+  let h='';
+  if(r.correct>=PASS){
+    h='<h4>✅ Maintien & automatismes</h4><ul>'+
+      '<li>Refais cette épreuve dans ~10 jours pour vérifier que les automatismes tiennent dans le temps.</li>'+
+      '<li>Travaille la vitesse : vise &lt; 3 min par question de calcul (pH, K, Ks).</li>'+
+      '<li>Module H terminé — passe à la phase de révisions blanches en enchaînant les QCM finals de tous les modules.</li>'+
+      (weak.length?'<li>Malgré la réussite, un chapitre reste &lt; 60 % : '+weak.join(', ')+'. Refais-en les exercices.</li>':'')+
+      '</ul>';
+  }else if(r.correct>=8){
+    h='<h4>🟡 Plan ciblé sur 5 jours</h4><ul>'+
+      '<li>Concentre-toi sur '+(weak.length?weak.join(', '):'les chapitres les plus faibles ci-dessus')+'.</li>'+
+      '<li>Pour chaque chapitre faible : relis la théorie (onglet 1), refais les 4 exercices, puis le QCM du chapitre.</li>'+
+      '<li>Reviens ensuite passer ce QCM final : vise 11/15.</li>'+
+      '<li>Soigne les pièges récurrents (catalyseur, sens en température, rapport de Henderson).</li>'+
+      '</ul>';
+  }else{
+    h='<h4>🔴 Plan de reprise sur 10 jours</h4><ul>'+
+      '<li>Reprends les chapitres dans l\'ordre (Ch.1 → Ch.4), un par jour ou deux : théorie + schémas + exercices + QCM.</li>'+
+      '<li>Ne saute pas le Ch.1 : la notion de $Q$ vs $K$ conditionne tout le reste (Le Chatelier, acide-base, Ks).</li>'+
+      '<li>Refais les QCM de chapitre jusqu\'à 8/10 avant de revenir ici.</li>'+
+      '<li>Ne cherche pas la vitesse pour l\'instant : vise la justesse du raisonnement.</li>'+
+      '</ul>';
+  }
+  el.innerHTML=h;
+}
+
+/* ---- EVENTS ---- */
+$('start-btn').addEventListener('click',startQuiz);
+$('prev-btn').addEventListener('click',()=>{if(state.currentIdx>0){state.currentIdx--;save();renderQuestion();}});
+$('next-btn').addEventListener('click',()=>{if(state.currentIdx<QUIZ_DATA.length-1){state.currentIdx++;save();renderQuestion();}});
+$('submit-btn').addEventListener('click',()=>{
+  const unanswered=QUIZ_DATA.filter(q=>!state.answers[q.id]).length;
+  if(unanswered>0&&!confirm('Il te reste '+unanswered+' question(s) sans réponse. Valider quand même ?'))return;
+  finish();
+});
+$('restart-btn').addEventListener('click',()=>{
+  if(!confirm('Recommencer une nouvelle épreuve ? Ton résultat actuel sera effacé.'))return;
+  state=defaultState();save();$('chrono').classList.remove('danger');show('intro');
+});
+
+/* ---- RESUME ---- */
+window.addEventListener('DOMContentLoaded',()=>{
+  renderKatex();
+  if(state.finished){renderBilan();show('bilan');}
+  else if(state.started){
+    const elapsed=(Date.now()-state.startTime)/1000;
+    if(elapsed>=DURATION){finish();}
+    else{show('quiz');timer=setInterval(tick,1000);tick();renderQuestion();}
+  }else{show('intro');}
+});
+</script>
+</body>
+</html>

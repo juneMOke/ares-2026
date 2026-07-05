@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module M1 — Algèbre · Index · ARES Médecine 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Spline+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --encre:#16202e;--encre-2:#22303f;--papier:#fbfaf7;--craie:#ffffff;
+  --signal:#cf4034;--menthe:#0f7b6c;--or:#b5862a;--orange:#e07b39;
+  --ardoise:#5b6675;--brume:#e7e2d7;--brume-2:#f1eee6;
+  --ombre:0 1px 2px rgba(22,32,46,.06), 0 8px 24px rgba(22,32,46,.05);--r:14px;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--papier);color:var(--encre);
+  font-family:'Spline Sans',system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased}
+.wrap{max-width:920px;margin:0 auto;padding:0 22px}
+header{background:var(--encre);color:#eef2f6;padding:38px 0 32px}
+.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:#8aa0b6}
+header h1{font-family:'Archivo';font-weight:800;font-size:clamp(30px,6vw,46px);line-height:1.03;margin:8px 0 8px;letter-spacing:-.02em}
+header .sous{color:#a9bccf;font-size:15.5px;max-width:640px}
+.stats{display:flex;gap:26px;flex-wrap:wrap;margin-top:20px}
+.stat{font-family:'Archivo';font-weight:800;font-size:24px}
+.stat small{display:block;font-family:'IBM Plex Mono';font-weight:500;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8aa0b6;margin-top:2px}
+main{padding:34px 0 80px}
+h2{font-family:'Archivo';font-weight:800;font-size:21px;margin:34px 0 8px}
+.lead{color:var(--ardoise);font-size:15px;margin:2px 0 18px}
+
+/* QCM général highlight */
+.qcmcard{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;
+  background:var(--encre);color:#fff;border-radius:var(--r);padding:20px 24px;margin:6px 0 8px;
+  text-decoration:none;box-shadow:var(--ombre);transition:.16s}
+.qcmcard:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(22,32,46,.18)}
+.qcmcard .t{font-family:'Archivo';font-weight:800;font-size:20px}
+.qcmcard .d{color:#a9bccf;font-size:14px;margin-top:3px}
+.qcmcard .go{font-family:'Archivo';font-weight:700;background:var(--signal);color:#fff;padding:10px 16px;border-radius:9px;white-space:nowrap}
+
+/* grid chapitres */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:8px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.card{display:block;text-decoration:none;color:inherit;background:var(--craie);
+  border:1px solid var(--brume);border-left-width:5px;border-radius:var(--r);padding:16px 18px;box-shadow:var(--ombre);transition:.16s}
+.card:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(22,32,46,.12)}
+.card.r{border-left-color:var(--signal)} .card.o{border-left-color:var(--orange)}
+.card.j{border-left-color:var(--or)} .card.v{border-left-color:var(--menthe)}
+.card .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.card .code{font-family:'IBM Plex Mono';font-weight:600;font-size:13px;color:var(--ardoise)}
+.card .crit{font-size:13px;font-family:'IBM Plex Mono'}
+.card h3{font-family:'Archivo';font-weight:700;font-size:17px;margin:7px 0 4px;line-height:1.2}
+.card p{margin:0;font-size:13.5px;color:var(--ardoise)}
+.card .foot{margin-top:9px;display:flex;align-items:center;justify-content:space-between}
+.card .ann{font-family:'IBM Plex Mono';font-size:11.5px;color:var(--ardoise)}
+.card .open{font-family:'Archivo';font-weight:600;font-size:13px;color:var(--menthe)}
+
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;color:var(--ardoise);
+  background:var(--craie);border:1px solid var(--brume);border-radius:12px;padding:12px 16px;margin:14px 0}
+.legend b{font-family:'IBM Plex Mono';font-weight:600}
+.note{background:#fbf4e6;border:1px solid #ecd9a8;border-radius:12px;padding:14px 18px;margin:18px 0;font-size:14.5px}
+.note b{color:var(--or)}
+footer{border-top:1px solid var(--brume);padding:22px 0;color:var(--ardoise);font-size:13px;font-family:'IBM Plex Mono'}
+</style>
+</head>
+<body>
+<style>
+.ares-nav{position:static;background:#ffffff;border-bottom:1px solid rgba(22,32,46,0.10);font-family:'Spline Sans',system-ui,-apple-system,'Segoe UI',sans-serif;}
+.ares-nav-inner{max-width:1080px;margin:0 auto;padding:9px clamp(1rem,4vw,2rem);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+.ares-nav-home{font-weight:700;font-size:14.5px;color:#16202e;text-decoration:none;letter-spacing:-0.01em;display:flex;align-items:center;gap:7px;}
+.ares-nav-links{display:flex;gap:3px;flex-wrap:wrap;align-items:center;}
+.ares-nav-links .sep{color:#b0a99a;font-size:12px;padding:0 3px;}
+.ares-nav-links a{font-size:13px;font-weight:600;color:#5b6675;text-decoration:none;padding:5px 12px;border-radius:999px;transition:background .15s ease,color .15s ease;line-height:1.1;}
+.ares-nav-links a:hover{background:#f1eee6;color:#16202e;}
+.ares-nav-links a.active{background:#16202e;color:#fbfaf7;}
+.ares-nav-links a.ares-home-link{color:#0f7b6c;}
+@media (max-width:640px){.ares-nav-inner{padding:8px 14px;gap:8px;}.ares-nav-home{font-size:13.5px;}.ares-nav-links a{padding:5px 9px;font-size:12.5px;}}
+</style>
+
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="../index.html">📐 Maths · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <span class="sep">·</span>
+    <a class="ares-home-link" href="../index.html">Accueil</a>
+    <span class="sep">·</span>
+    <a href="index_M1.html" class="active" title="Module 1 — Algèbre & calcul">Algèbre</a>
+    <a href="../Module%202/index_M2.html" title="Module 2 — Géométrie & vecteurs">Géométrie</a>
+    <a href="../Module%203/index_M3.html" title="Module 3 — Trigonométrie">Trigonométrie</a>
+  </div>
+</div></nav>
+
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">ARES Médecine 2026 · Mathématiques</div>
+    <h1>Module M1 — Algèbre</h1>
+    <div class="sous">Dix chapitres, du socle aux sujets les plus fréquents au concours. Chaque fiche est autonome (cours, exemples, exercices, QCM d'annales et pièges).</div>
+    <div class="stats">
+      <div class="stat">10<small>Chapitres</small></div>
+      <div class="stat">27<small>Annales 2021–2025</small></div>
+      <div class="stat">76<small>Questions QCM</small></div>
+      <div class="stat">3 🔴<small>Chapitres prioritaires</small></div>
+    </div>
+  </div>
+</header>
+
+<main><div class="wrap">
+
+  <h2>Tester l'ensemble</h2>
+  <a class="qcmcard" href="QCM_general_M1.html">
+    <div>
+      <div class="t">QCM général M1</div>
+      <div class="d">Les 27 annales + 49 questions proches, filtrables par chapitre, source et année. Cotation ARES, minuteur, récap par chapitre.</div>
+    </div>
+    <div class="go">Lancer →</div>
+  </a>
+
+  <div class="legend">
+    <span><b>🔴</b> très fréquent (à prioriser)</span>
+    <span><b>🟠</b> fréquent</span>
+    <span><b>🟡</b> ponctuel</span>
+    <span><b>🟢</b> jamais tombé (socle)</span>
+  </div>
+
+  <h2>Les chapitres</h2>
+  <p class="lead">Dans l'ordre du programme. Les fiches 🔴 (M1.3, M1.7, M1.9) concentrent le plus de points&nbsp;: à travailler en priorité si le temps manque.</p>
+
+  <div class="grid">
+
+    <a class="card v" href="M1-1_nombres_reels.html">
+      <div class="top"><span class="code">M1.1</span><span class="crit">🟢 CI 0</span></div>
+      <h3>Nombres réels &amp; fractions</h3>
+      <p>Ensembles ℕ⊂ℤ⊂ℚ⊂ℝ, calcul de fractions, priorités, notation scientifique.</p>
+      <div class="foot"><span class="ann">0 annale · socle</span><span class="open">Ouvrir →</span></div>
+    </a>
+
+    <a class="card j" href="M1-2_produits_remarquables.html">
+      <div class="top"><span class="code">M1.2</span><span class="crit">🟡 CI 1</span></div>
+      <h3>Produits remarquables &amp; factorisation</h3>
+      <p>Identités, factorisation, et le carré parfait sous radical √(A²)=|A|.</p>
+      <div class="foot"><span class="ann">1 annale</span><span class="open">Ouvrir →</span></div>
+    </a>
+
+    <a class="card r" href="M1-3_puissances_radicaux.html">
+      <div class="top"><span class="code">M1.3</span><span class="crit">🔴 CI 7</span></div>
+      <h3>Puissances &amp; radicaux</h3>
+      <p>Lois des exposants, racines n-ièmes, exposants fractionnaires, rationalisation.</p>
+      <div class="foot"><span class="ann">5 annales · prioritaire</span><span class="open">Ouvrir →</span></div>
+    </a>
+
+    <a class="card j" href="M1-4_polynomes.html">
+      <div class="top"><span class="code">M1.4</span><span class="crit">🟡 CI 1</span></div>
+      <h3>Polynômes</h3>
+      <p>Degré, forme factorisée par les racines, division euclidienne, règle de Horner.</p>
+      <div class="foot"><span class="ann">1 annale</span><span class="open">Ouvrir →</span></div>
+    </a>
+
+    <a class="card v" href="M1-5_equations_inequations_1er.html">
+      <div class="top"><span class="code">M1.5</span><span class="crit">🟢 CI 0</span></div>
+      <h3>Équations &amp; inéquations du 1er degré</h3>
+      <p>Produit nul, conditions d'existence, sens des inéquations, tableaux de signes.</p>
+      <div class="foot"><span class="ann">0 annale · socle</span><span class="open">Ouvrir →</span></div>
+    </a>
+
+    <a class="card o" href="M1-6_second_degre.html">
+      <div class="top"><span class="code">M1.6</span><span class="crit">🟠 CI 3</span></div>
+      <h3>Équations &amp; inéquations du 2nd degré</h3>
+      <p>Réalisant, racines, somme/produit, signe du trinôme, parabole, paramétrique.</p>
+      <div class="foot"><span class="ann">3 annales</span><span class="open">Ouvrir →</span></div>
+    </a>
+
+    <a class="card r" href="M1-7_systemes_equations.html">
+      <div class="top"><span class="code">M1.7</span><span class="crit">🔴 CI 13</span></div>
+      <h3>Systèmes d'équations</h3>
+      <p>2×2 et 3×3, déterminant, Cramer, mélanges, discussion paramétrique.</p>
+      <div class="foot"><span class="ann">9 annales · le + fréquent</span><span class="open">Ouvrir →</span></div>
+    </a>
+
+    <a class="card j" href="M1-8_equations_irrationnelles.html">
+      <div class="top"><span class="code">M1.8</span><span class="crit">🟡 CI 2</span></div>
+      <h3>Équations irrationnelles</h3>
+      <p>Élever au carré, conditions de signe, et le piège des solutions parasites.</p>
+      <div class="foot"><span class="ann">1 annale</span><span class="open">Ouvrir →</span></div>
+    </a>
+
+    <a class="card r" href="M1-9_proportionnalite_pourcentages.html">
+      <div class="top"><span class="code">M1.9</span><span class="crit">🔴 CI 7</span></div>
+      <h3>Proportionnalité &amp; pourcentages</h3>
+      <p>Règle de trois, coefficient multiplicateur, pourcentages composés, TVA, part fixe.</p>
+      <div class="foot"><span class="ann">5 annales · prioritaire</span><span class="open">Ouvrir →</span></div>
+    </a>
+
+    <a class="card j" href="M1-P_modelisation.html">
+      <div class="top"><span class="code">M1.P</span><span class="crit">🟡 CI 2</span></div>
+      <h3>Modélisation &amp; mise en équation</h3>
+      <p>Traduire un énoncé en formule&nbsp;: proportionnalité, coûts/bénéfices, parenthèses.</p>
+      <div class="foot"><span class="ann">2 annales</span><span class="open">Ouvrir →</span></div>
+    </a>
+
+  </div>
+
+  <div class="note">
+    <b>Astuce d'organisation.</b> Si vous découvrez le module, suivez l'ordre des chapitres. Si vous révisez à l'approche du concours, concentrez-vous d'abord sur les trois 🔴 (M1.7, M1.3, M1.9), puis le 🟠 (M1.6) — ils représentent l'essentiel des points des annales. Les 🟢 (M1.1, M1.5) sont du socle&nbsp;: rapides à parcourir, mais leurs automatismes (fractions, sens des inéquations) sécurisent tous les autres chapitres.
+  </div>
+
+</div></main>
+
+<footer><div class="wrap">
+  Module M1 · Algèbre — ARES Médecine 2026. Index des 10 chapitres + QCM général. Sources&nbsp;: syllabus Namur (De&nbsp;Vleeschouwer &amp; Hardy, 2025-26), annales ARES 2021–2025.
+</div></footer>
+
+</body>
+</html>

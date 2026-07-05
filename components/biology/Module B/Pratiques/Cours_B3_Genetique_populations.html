@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cours B3 · Génétique des populations</title>
+<style>
+  :root {
+    --bg: #fafaf7;
+    --text: #1a1a1a;
+    --muted: #6b6b6b;
+    --accent: #2c5282;
+    --accent-2: #c1272d;
+    --accent-3: #2f7a3f;
+    --warn: #b7791f;
+    --light: #f0ede4;
+    --code-bg: #f5f3ec;
+    --border: #d8d4c7;
+    --module-B: #2c5282;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Charter', 'Iowan Old Style', Georgia, serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    font-size: 16px;
+  }
+  .page-wrap {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 56px 40px 80px;
+  }
+
+  /* HEADER */
+  .cover {
+    border-top: 4px solid var(--accent);
+    border-bottom: 1px solid var(--border);
+    padding: 32px 0 28px;
+    margin-bottom: 40px;
+  }
+  .cover-meta {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', 'SF Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 18px;
+  }
+  .cover h1 {
+    font-size: 42px;
+    line-height: 1.1;
+    margin: 0 0 8px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .cover h1 em {
+    color: var(--accent);
+    font-style: italic;
+  }
+  .cover-sub {
+    font-size: 17px;
+    color: var(--muted);
+    font-style: italic;
+    margin: 8px 0 18px;
+  }
+  .tag {
+    display: inline-block;
+    padding: 3px 10px;
+    background: var(--module-B);
+    color: white;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: 3px;
+    margin-right: 8px;
+  }
+  .tag.priority-low { background: var(--accent-3); }
+
+  /* SECTIONS */
+  section { margin-bottom: 48px; }
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  h2.section-title {
+    font-size: 28px;
+    font-weight: 600;
+    margin: 0 0 20px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+  h3.subsection-title {
+    font-size: 19px;
+    font-weight: 600;
+    margin: 28px 0 12px;
+    color: var(--accent);
+  }
+  h4.minor-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 20px 0 10px;
+    color: var(--text);
+  }
+
+  p { margin: 0 0 14px; }
+  ul, ol { padding-left: 22px; margin: 0 0 16px; }
+  li { margin-bottom: 6px; }
+  strong { font-weight: 600; }
+
+  /* OBJECTIFS / PRÉ-REQUIS */
+  .objectifs, .prerequis {
+    background: var(--light);
+    padding: 18px 24px;
+    border-radius: 6px;
+    margin-bottom: 28px;
+  }
+  .objectifs h4, .prerequis h4 {
+    margin-top: 0;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .objectifs ol { margin-bottom: 0; }
+
+  /* TABLES */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0 24px;
+    font-size: 14.5px;
+  }
+  th, td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th {
+    background: var(--code-bg);
+    font-weight: 600;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  tr:hover td { background: rgba(44, 82, 130, 0.04); }
+  td.center, th.center { text-align: center; }
+  td.num { font-family: 'JetBrains Mono', monospace; font-weight: 600; }
+
+  /* MNEMO BOX */
+  .mnemo {
+    border-left: 4px solid var(--accent-3);
+    background: rgba(47, 122, 63, 0.06);
+    padding: 14px 20px;
+    margin: 20px 0;
+    border-radius: 0 4px 4px 0;
+  }
+  .mnemo .label {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent-3);
+    margin-bottom: 6px;
+  }
+  .mnemo strong { color: var(--accent-3); }
+
+  /* PIEGE BOX */
+  .piege {
+    border-left: 4px solid var(--warn);
+    background: rgba(183, 121, 31, 0.06);
+    padding: 14px 20px;
+    margin: 20px 0;
+    border-radius: 0 4px 4px 0;
+  }
+  .piege .label {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--warn);
+    margin-bottom: 6px;
+  }
+
+  /* PONT */
+  .pont {
+    background: linear-gradient(90deg, rgba(44, 82, 130, 0.08), rgba(193, 39, 45, 0.08));
+    border-left: 4px solid;
+    border-image: linear-gradient(180deg, var(--accent), var(--accent-2)) 1;
+    padding: 14px 20px;
+    margin: 20px 0;
+    border-radius: 0 4px 4px 0;
+  }
+  .pont .label {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent-2);
+    margin-bottom: 6px;
+  }
+
+  /* FORMULA BOX */
+  .formula {
+    background: rgba(44, 82, 130, 0.07);
+    border: 2px solid var(--accent);
+    border-radius: 8px;
+    padding: 22px 28px;
+    text-align: center;
+    margin: 22px auto;
+    max-width: 600px;
+    font-size: 22px;
+    font-family: 'Charter', Georgia, serif;
+  }
+  .formula .label {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  .formula em {
+    color: var(--accent);
+    font-style: italic;
+  }
+
+  /* SYNTHESE BOX */
+  .synthese {
+    background: #1a1a1a;
+    color: #f0ede4;
+    padding: 24px 28px;
+    border-radius: 6px;
+    margin: 30px 0;
+  }
+  .synthese h4 {
+    color: #f0ede4;
+    margin-top: 0;
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    font-family: 'JetBrains Mono', monospace;
+    border-bottom: 1px solid #444;
+    padding-bottom: 8px;
+  }
+  .synthese ul { padding-left: 20px; }
+  .synthese li { margin-bottom: 8px; }
+  .synthese strong { color: #ffb05a; }
+
+  /* QCM */
+  .qcm {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 18px 22px;
+    margin: 18px 0;
+  }
+  .qcm-header {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .qcm-question { font-weight: 600; margin-bottom: 12px; }
+  .qcm-options { list-style: upper-alpha; padding-left: 28px; }
+  .qcm-options li { margin-bottom: 4px; }
+  .qcm-answer {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border);
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .qcm-answer strong { color: var(--accent-3); }
+
+  /* QCM PILLS */
+  .qcm-pill {
+    display: inline-block;
+    padding: 4px 11px;
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    margin: 3px 4px 3px 0;
+  }
+
+  /* SVG */
+  .schema-wrap {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 20px;
+    margin: 20px 0;
+    text-align: center;
+  }
+  .schema-caption {
+    font-size: 13px;
+    color: var(--muted);
+    font-style: italic;
+    margin-top: 10px;
+  }
+
+  /* AUTO-QUIZ */
+  .auto-quiz {
+    background: rgba(44, 82, 130, 0.05);
+    border: 1px dashed var(--accent);
+    padding: 14px 20px;
+    border-radius: 4px;
+    margin: 18px 0;
+    font-style: italic;
+  }
+  .auto-quiz strong {
+    font-style: normal;
+    color: var(--accent);
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* RESSOURCES */
+  .ressources {
+    background: var(--code-bg);
+    padding: 18px 24px;
+    border-radius: 6px;
+    font-size: 14.5px;
+  }
+  .ressources strong {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    color: var(--muted);
+  }
+
+  hr.fancy {
+    border: none;
+    text-align: center;
+    margin: 50px 0;
+    color: var(--muted);
+  }
+  hr.fancy::before { content: "❦"; font-size: 22px; }
+
+  @media (max-width: 640px) {
+    .page-wrap { padding: 32px 20px 60px; }
+    .cover h1 { font-size: 30px; }
+    h2.section-title { font-size: 22px; }
+    table { font-size: 13px; }
+    th, td { padding: 8px 6px; }
+    .formula { font-size: 17px; padding: 16px 18px; }
+  }
+</style>
+</head>
+<body>
+<style>
+.ares-nav{position:sticky;top:0;z-index:99999;background:rgba(255,255,255,0.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,0,0,0.09);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;}
+.ares-nav-inner{max-width:1100px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.ares-nav-home{font-weight:700;font-size:15px;color:#1F1F1D;text-decoration:none;letter-spacing:-0.01em;}
+.ares-nav-links{display:flex;gap:4px;flex-wrap:wrap;}
+.ares-nav-links a{font-size:13.5px;font-weight:600;color:#4A4A47;text-decoration:none;padding:6px 14px;border-radius:999px;transition:all .15s ease;}
+.ares-nav-links a:hover{background:rgba(0,0,0,0.06);color:#1F1F1D;}
+.ares-nav-links a.active{background:#1F1F1D;color:#fff;}
+@media (max-width:600px){.ares-nav-inner{padding:8px 16px;}.ares-nav-home{font-size:14px;}.ares-nav-links a{padding:5px 10px;font-size:12.5px;}}
+</style>
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="../../index.html">🧬 Biologie · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../../../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <a href="../../index.html">Accueil</a>
+    <a href="../../Module%20A/Th%C3%A9orie/index/Index.html">Module A</a>
+    <a href="../Theorie/index.html" class="active">Module B</a>
+    <a href="../../Module%20C/Theory/index.html">Module C</a>
+  </div>
+</div></nav>
+
+<div class="page-wrap">
+
+<!-- COUVERTURE -->
+<header class="cover">
+  <div class="cover-meta">
+    <span>Cours · Module B · Sous-thème B3</span>
+    <span>Coach ARES · Bio 2026</span>
+  </div>
+  <h1><em>Génétique</em><br>des populations</h1>
+  <p class="cover-sub">
+    Couverture rapide d'un sous-thème faiblement testé (1 occurrence implicite). Au programme ARES — pas négligeable, mais à hiérarchiser après B1 et B2.
+  </p>
+  <div>
+    <span class="tag">Module B3</span>
+    <span class="tag priority-low">Priorité faible</span>
+  </div>
+</header>
+
+<!-- OBJECTIFS -->
+<div class="objectifs">
+  <h4>🎯 Objectifs du cours</h4>
+  <ol>
+    <li>Calculer les <strong>fréquences alléliques</strong> (p, q) à partir des fréquences génotypiques.</li>
+    <li>Énoncer la <strong>loi de Hardy-Weinberg</strong> et appliquer la formule p² + 2pq + q² = 1.</li>
+    <li>Connaître les <strong>5 conditions</strong> d'équilibre et les forces qui le rompent (mutation, sélection, dérive, migration, non-panmixie).</li>
+    <li>Faire un calcul classique : déduire la fréquence des hétérozygotes (porteurs sains) à partir de la fréquence des malades.</li>
+  </ol>
+</div>
+
+<div class="prerequis">
+  <h4>📚 Pré-requis</h4>
+  <ul style="margin-bottom:0;">
+    <li>Cours <strong>B1 — génétique mendélienne</strong> : génotypes (AA, Aa, aa), polyallélisme, allèles dominants vs récessifs.</li>
+    <li>Cours <strong>B2 — hérédité humaine</strong> : exemples de maladies récessives (mucoviscidose, drépanocytose).</li>
+    <li>Mathématique : racine carrée, fractions, identité remarquable (a + b)² = a² + 2ab + b².</li>
+  </ul>
+</div>
+
+<!-- ============================================================ -->
+<!-- 1. CHANGEMENT D'ÉCHELLE                                      -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 1 · Vue d'ensemble</div>
+  <h2 class="section-title">De l'individu à la population</h2>
+
+  <p>En B1 et B2, on a étudié la génétique <em>au niveau de l'individu</em> : un gène, deux allèles par individu, des croisements entre deux parents identifiés. La <strong>génétique des populations</strong> change d'échelle : elle décrit le devenir des allèles dans <em>l'ensemble des individus d'une espèce</em>, sur des générations entières.</p>
+
+  <p>La question centrale : <strong>les fréquences des allèles évoluent-elles dans le temps ? Pourquoi ?</strong> C'est aussi le point de jonction avec le Module C (évolution).</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Niveau</th>
+        <th>Question</th>
+        <th>Outil</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Individu</strong> (B1, B2)</td>
+        <td>Quel génotype ? Quelle probabilité d'enfant atteint ?</td>
+        <td>Échiquier de Punnett, multiplication des fréquences</td>
+      </tr>
+      <tr>
+        <td><strong>Population</strong> (B3)</td>
+        <td>Quelle fréquence d'un allèle dans la population ? Évolue-t-elle ?</td>
+        <td><strong>Loi de Hardy-Weinberg</strong></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="pont">
+    <span class="label">🌉 Pont vers B1 (Q19-2022)</span>
+    Q19-2022 demande : « gène avec 220 allèles dans la population — combien dans une cellule somatique ? ». La réponse est <strong>2</strong> (B1, polyallélisme), mais la <em>question elle-même</em> est de niveau <em>populationnel</em>. C'est exactement la frontière B1/B3 : un individu n'a que 2 allèles, mais une <strong>population</strong> peut en compter des centaines.
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 2. FRÉQUENCES ALLÉLIQUES                                     -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 2 · Le vocabulaire</div>
+  <h2 class="section-title">Fréquences alléliques et génotypiques</h2>
+
+  <p>Pour un gène autosomal à 2 allèles A et a, on définit deux types de fréquences :</p>
+
+  <h3 class="subsection-title">Fréquences génotypiques</h3>
+
+  <p>La proportion d'individus de chaque génotype dans la population. Elles s'additionnent à 1 :</p>
+
+  <ul>
+    <li><strong>f(AA)</strong> = proportion d'individus homozygotes dominants</li>
+    <li><strong>f(Aa)</strong> = proportion d'individus hétérozygotes</li>
+    <li><strong>f(aa)</strong> = proportion d'individus homozygotes récessifs</li>
+  </ul>
+
+  <p style="background:var(--code-bg); padding:8px 14px; border-radius:4px; font-family:'JetBrains Mono', monospace; font-size:14px; text-align:center;">
+    f(AA) + f(Aa) + f(aa) = 1
+  </p>
+
+  <h3 class="subsection-title">Fréquences alléliques</h3>
+
+  <p>La proportion de chaque allèle dans le pool génétique de la population. On les note <strong>p</strong> et <strong>q</strong> :</p>
+
+  <ul>
+    <li><strong>p = f(A)</strong> = fréquence de l'allèle A dans la population</li>
+    <li><strong>q = f(a)</strong> = fréquence de l'allèle a dans la population</li>
+  </ul>
+
+  <p style="background:var(--code-bg); padding:8px 14px; border-radius:4px; font-family:'JetBrains Mono', monospace; font-size:14px; text-align:center;">
+    p + q = 1
+  </p>
+
+  <h3 class="subsection-title">Passer du génotype à l'allèle (méthode du « comptage »)</h3>
+
+  <p>Chaque individu a 2 allèles. On compte les allèles A et a portés par chaque génotype, puis on divise par le total :</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Génotype</th>
+        <th class="center">Allèles A apportés</th>
+        <th class="center">Allèles a apportés</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>AA</strong></td>
+        <td class="num center">2</td>
+        <td class="num center">0</td>
+      </tr>
+      <tr>
+        <td><strong>Aa</strong></td>
+        <td class="num center">1</td>
+        <td class="num center">1</td>
+      </tr>
+      <tr>
+        <td><strong>aa</strong></td>
+        <td class="num center">0</td>
+        <td class="num center">2</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>D'où les formules-clés :</p>
+
+  <div class="formula">
+    <span class="label">Fréquences alléliques à partir des génotypes</span>
+    <em>p</em> = f(AA) + ½&thinsp;f(Aa)<br>
+    <em>q</em> = f(aa) + ½&thinsp;f(Aa)
+  </div>
+
+  <p style="font-style:italic; color:var(--muted); font-size:14.5px;">
+    Exemple : dans une population de 1000 personnes, on observe 360 AA, 480 Aa, 160 aa.<br>
+    f(AA) = 0,36 ; f(Aa) = 0,48 ; f(aa) = 0,16.<br>
+    <em>p</em> = 0,36 + 0,24 = <strong>0,60</strong>. <em>q</em> = 0,16 + 0,24 = <strong>0,40</strong>. Vérification : p + q = 1 ✓
+  </p>
+
+  <div class="auto-quiz">
+    <strong>Auto-quiz §2</strong> · Dans une population, on a 49 % d'AA, 42 % d'Aa et 9 % d'aa. 1) Quelle est la fréquence de l'allèle A ? 2) Quelle est celle de l'allèle a ?
+    <br><em>Réponses : 1) p = 0,49 + 0,21 = 0,70 — 2) q = 0,09 + 0,21 = 0,30. Vérif : 0,70 + 0,30 = 1 ✓.</em>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 3. LOI DE HARDY-WEINBERG                                     -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 3 · Le théorème central</div>
+  <h2 class="section-title">La loi de Hardy-Weinberg</h2>
+
+  <p>Énoncée indépendamment en 1908 par le mathématicien anglais <strong>Godfrey Hardy</strong> et le médecin allemand <strong>Wilhelm Weinberg</strong>, cette loi est le <em>fondement</em> de la génétique des populations. Elle décrit l'<strong>équilibre théorique</strong> d'une population idéale.</p>
+
+  <h3 class="subsection-title">Énoncé</h3>
+
+  <p style="font-style:italic; padding-left:14px; border-left: 3px solid var(--accent); color: var(--text);">
+    « Dans une population idéale (large, sans force évolutive), les fréquences alléliques restent <strong>constantes d'une génération à l'autre</strong>, et les fréquences génotypiques se déduisent directement des fréquences alléliques par la formule du carré binomial. »
+  </p>
+
+  <h3 class="subsection-title">La formule</h3>
+
+  <div class="formula">
+    <span class="label">Loi de Hardy-Weinberg</span>
+    <strong>p² + 2pq + q² = 1</strong><br>
+    <span style="font-size:14px; color: var(--muted); display:block; margin-top:8px;">
+      avec &nbsp;<em>p</em> + <em>q</em> = 1
+    </span>
+  </div>
+
+  <p>Chaque terme correspond à une fréquence génotypique attendue :</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Terme</th>
+        <th>Génotype</th>
+        <th>Interprétation</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>p²</strong></td>
+        <td>AA (homozygote dominant)</td>
+        <td>P(recevoir A du père) × P(recevoir A de la mère) = p × p</td>
+      </tr>
+      <tr>
+        <td><strong>2pq</strong></td>
+        <td>Aa (hétérozygote)</td>
+        <td>P(A du père et a de la mère) + P(a du père et A de la mère) = 2 × p × q</td>
+      </tr>
+      <tr>
+        <td><strong>q²</strong></td>
+        <td>aa (homozygote récessif)</td>
+        <td>P(recevoir a du père) × P(recevoir a de la mère) = q × q</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="schema-wrap">
+    <svg viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg" style="max-width:100%; height:auto;">
+      <!-- Titre -->
+      <text x="300" y="25" text-anchor="middle" font-family="Georgia" font-size="14" font-weight="bold" fill="#2c5282">Pool de gamètes &mdash; échiquier populationnel</text>
+
+      <!-- Échiquier populationnel -->
+      <!-- En-tête colonnes -->
+      <rect x="120" y="55" width="180" height="40" fill="rgba(44,82,130,0.12)" stroke="#2c5282" stroke-width="1.5"/>
+      <text x="210" y="75" text-anchor="middle" font-family="Georgia" font-size="14" font-weight="bold">Gamète ♂: A</text>
+      <text x="210" y="90" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#2c5282">fréquence p</text>
+
+      <rect x="300" y="55" width="180" height="40" fill="rgba(44,82,130,0.12)" stroke="#2c5282" stroke-width="1.5"/>
+      <text x="390" y="75" text-anchor="middle" font-family="Georgia" font-size="14" font-weight="bold">Gamète ♂: a</text>
+      <text x="390" y="90" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#2c5282">fréquence q</text>
+
+      <!-- En-tête lignes -->
+      <rect x="20" y="95" width="100" height="80" fill="rgba(44,82,130,0.12)" stroke="#2c5282" stroke-width="1.5"/>
+      <text x="70" y="125" text-anchor="middle" font-family="Georgia" font-size="14" font-weight="bold">Gamète ♀: A</text>
+      <text x="70" y="143" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#2c5282">fréq. p</text>
+
+      <rect x="20" y="175" width="100" height="80" fill="rgba(44,82,130,0.12)" stroke="#2c5282" stroke-width="1.5"/>
+      <text x="70" y="205" text-anchor="middle" font-family="Georgia" font-size="14" font-weight="bold">Gamète ♀: a</text>
+      <text x="70" y="223" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#2c5282">fréq. q</text>
+
+      <!-- Cellules -->
+      <rect x="120" y="95" width="180" height="80" fill="rgba(193,39,45,0.10)" stroke="#1a1a1a" stroke-width="1.5"/>
+      <text x="210" y="130" text-anchor="middle" font-family="Charter, Georgia, serif" font-size="22" font-weight="bold">AA</text>
+      <text x="210" y="155" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" fill="#c1272d">p × p = p²</text>
+
+      <rect x="300" y="95" width="180" height="80" fill="rgba(155,89,182,0.10)" stroke="#1a1a1a" stroke-width="1.5"/>
+      <text x="390" y="130" text-anchor="middle" font-family="Charter, Georgia, serif" font-size="22" font-weight="bold">Aa</text>
+      <text x="390" y="155" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" fill="#7d3c98">p × q</text>
+
+      <rect x="120" y="175" width="180" height="80" fill="rgba(155,89,182,0.10)" stroke="#1a1a1a" stroke-width="1.5"/>
+      <text x="210" y="210" text-anchor="middle" font-family="Charter, Georgia, serif" font-size="22" font-weight="bold">Aa</text>
+      <text x="210" y="235" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" fill="#7d3c98">q × p</text>
+
+      <rect x="300" y="175" width="180" height="80" fill="rgba(183,121,31,0.15)" stroke="#1a1a1a" stroke-width="1.5"/>
+      <text x="390" y="210" text-anchor="middle" font-family="Charter, Georgia, serif" font-size="22" font-weight="bold">aa</text>
+      <text x="390" y="235" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" fill="#b7791f">q × q = q²</text>
+
+      <!-- Bilan -->
+      <text x="510" y="135" font-family="Georgia" font-size="13" fill="#1a1a1a">Bilan :</text>
+      <text x="510" y="155" font-family="JetBrains Mono, monospace" font-size="13" fill="#c1272d">p² (AA)</text>
+      <text x="510" y="175" font-family="JetBrains Mono, monospace" font-size="13" fill="#7d3c98">2pq (Aa)</text>
+      <text x="510" y="195" font-family="JetBrains Mono, monospace" font-size="13" fill="#b7791f">q² (aa)</text>
+    </svg>
+    <p class="schema-caption">
+      Échiquier de Punnett <strong>populationnel</strong> : les gamètes ne viennent plus de 2 individus précis, mais de toute la population. Les fréquences attendues des génotypes sont les <em>termes du développement de</em> (p + q)<sup>2</sup>.
+    </p>
+  </div>
+
+  <div class="mnemo">
+    <span class="label">🧠 Mnémo central B3</span>
+    <strong>« HARDY-WEINBERG = (p + q)² = 1 »</strong><br>
+    Développé : <strong>p² + 2pq + q² = 1</strong>. C'est juste l'identité remarquable mathématique appliquée à la biologie. <em>Le 2 du 2pq</em> vient du fait que l'hétérozygote peut être obtenu par 2 chemins (A♂×a♀ OU a♂×A♀).
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 4. LES 5 CONDITIONS                                          -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 4 · L'idéal et le réel</div>
+  <h2 class="section-title">Les 5 conditions de l'équilibre</h2>
+
+  <p>La loi de Hardy-Weinberg est <strong>idéale</strong> : elle décrit ce qui se passe en l'absence de toute force évolutive. Pour qu'une population soit <em>à l'équilibre HW</em>, elle doit remplir <strong>simultanément</strong> 5 conditions. Si une seule manque, les fréquences alléliques peuvent évoluer.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Condition</th>
+        <th>Si elle est rompue…</th>
+        <th>Conséquence</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1. Population de grande taille</strong></td>
+        <td>Petite population</td>
+        <td><strong>Dérive génétique</strong> (variations aléatoires des fréquences alléliques, particulièrement marquées en petite population)</td>
+      </tr>
+      <tr>
+        <td><strong>2. Pas de mutation</strong></td>
+        <td>Mutations</td>
+        <td>Apparition de nouveaux allèles, modification lente des fréquences</td>
+      </tr>
+      <tr>
+        <td><strong>3. Pas de sélection</strong></td>
+        <td>Sélection naturelle</td>
+        <td>Allèles avantageux favorisés, désavantageux éliminés (lien direct avec C1)</td>
+      </tr>
+      <tr>
+        <td><strong>4. Pas de migration</strong></td>
+        <td>Flux de gènes (immigration / émigration)</td>
+        <td>Apport ou perte d'allèles → modification des fréquences</td>
+      </tr>
+      <tr>
+        <td><strong>5. Panmixie</strong> (croisements aléatoires)</td>
+        <td>Croisements non-aléatoires (consanguinité, choix du partenaire)</td>
+        <td>Augmentation des homozygotes (consanguinité) ; modification des fréquences génotypiques</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="mnemo">
+    <span class="label">🧠 Mnémo des 5 conditions</span>
+    <strong>« GraMSeMiPa »</strong> :<br>
+    <strong>Gra</strong>nde population — <strong>M</strong>utation absente — <strong>Se</strong>lection absente — <strong>Mi</strong>gration absente — <strong>Pa</strong>nmixie.<br>
+    Toutes les forces évolutives sont, par définition, <em>les 5 conditions niées</em>. C'est aussi le pont vers C1 (l'évolution darwinienne = HW rompue).
+  </div>
+
+  <div class="piege">
+    <span class="label">⚠️ Piège conceptuel</span>
+    Hardy-Weinberg est un <strong>modèle de référence</strong>, pas une « loi de la nature » au sens strict. <em>Aucune</em> population réelle ne respecte parfaitement les 5 conditions. La loi sert de <strong>point de comparaison</strong> : on regarde l'écart entre fréquences observées et fréquences HW pour <em>détecter</em> une force évolutive en jeu.
+  </div>
+
+  <h3 class="subsection-title">La dérive génétique en image</h3>
+
+  <p>La dérive est la fluctuation aléatoire des fréquences alléliques due au <strong>hasard de l'échantillonnage des gamètes</strong> à chaque génération. Elle est négligeable dans une grande population, mais peut <strong>fixer</strong> ou <strong>éliminer</strong> un allèle dans une petite population (ex : effet fondateur sur une île).</p>
+
+  <p style="font-style:italic; color:var(--muted); font-size:14.5px;">
+    Exemple : la population des Amish en Pennsylvanie (~ 200 fondateurs au XVIII<sup>e</sup>) présente une fréquence anormalement élevée du syndrome d'Ellis-van Creveld — c'est de la dérive (effet fondateur). Source : INSERM.
+  </p>
+</section>
+
+<!-- ============================================================ -->
+<!-- 5. APPLICATION PRATIQUE                                      -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 5 · Le calcul-roi</div>
+  <h2 class="section-title">L'application clinique : porteurs sains d'une maladie récessive</h2>
+
+  <p>Le calcul HW le plus utile en médecine : <strong>déduire la fréquence des porteurs sains</strong> (Aa) à partir de la fréquence des malades (aa). Très utilisé en conseil génétique pour les maladies récessives autosomales (mucoviscidose, drépanocytose, phénylcétonurie).</p>
+
+  <h3 class="subsection-title">Méthode en 4 étapes</h3>
+
+  <ol>
+    <li>Repérer la <strong>fréquence des malades</strong> (aa) dans l'énoncé : c'est <strong>q²</strong>.</li>
+    <li>Calculer <strong>q</strong> = √q² (racine carrée).</li>
+    <li>Calculer <strong>p</strong> = 1 − q.</li>
+    <li>Calculer <strong>2pq</strong> = fréquence des porteurs sains hétérozygotes.</li>
+  </ol>
+
+  <h3 class="subsection-title">Exemple résolu : la mucoviscidose en Europe</h3>
+
+  <p>En Europe, la fréquence de la mucoviscidose (autosomique récessive) est d'environ <strong>1 / 2 500 naissances</strong>. Quelle est la fréquence des porteurs sains ?</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Étape</th>
+        <th>Calcul</th>
+        <th class="center">Résultat</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1. Fréquence des malades</td>
+        <td class="num">q² = 1/2500 = 0,0004</td>
+        <td class="num center">0,0004</td>
+      </tr>
+      <tr>
+        <td>2. Fréquence allèle muté</td>
+        <td class="num">q = √0,0004 = 0,02</td>
+        <td class="num center"><strong>0,02 (= 2 %)</strong></td>
+      </tr>
+      <tr>
+        <td>3. Fréquence allèle sauvage</td>
+        <td class="num">p = 1 − 0,02 = 0,98</td>
+        <td class="num center">0,98</td>
+      </tr>
+      <tr style="background:rgba(44,82,130,0.06);">
+        <td><strong>4. Fréquence des porteurs sains</strong></td>
+        <td class="num">2pq = 2 × 0,98 × 0,02</td>
+        <td class="num center"><strong>≈ 0,04 (= 4 %)</strong></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>Conclusion clinique : <strong>1 personne sur 25</strong> (4 %) est porteuse saine en Europe, alors que seul 1 sur 2500 est malade. <em>Les hétérozygotes sont 100 fois plus nombreux que les homozygotes atteints</em> — c'est un fait essentiel en conseil génétique.</p>
+
+  <div class="mnemo">
+    <span class="label">🧠 Mnémo « porteur sain »</span>
+    Pour les maladies récessives <em>rares</em>, <strong>2pq ≈ 2q</strong> (car p ≈ 1). Donc <strong>la fréquence des porteurs ≈ 2 × √(fréquence des malades)</strong>. Calcul mental rapide : si q² = 1/10 000 → q = 1/100 → 2pq ≈ 1/50 (2 % de porteurs).
+  </div>
+
+  <div class="piege">
+    <span class="label">⚠️ Piège classique</span>
+    Ne jamais répondre <strong>q (= 0,02)</strong> quand on demande la fréquence des <em>porteurs sains</em>. C'est <strong>2pq</strong> (= 0,04) qu'il faut. <em>q est la fréquence de l'allèle, pas du génotype hétérozygote.</em> Les deux valeurs sont liées mais différentes (facteur ~2 pour les maladies rares).
+  </div>
+
+  <div class="auto-quiz">
+    <strong>Auto-quiz §5</strong> · La drépanocytose est une maladie autosomique récessive. Dans une certaine population africaine, 1 % des individus sont atteints. 1) Quelle est la fréquence de l'allèle muté ? 2) Quelle est la fréquence des porteurs sains ?
+    <br><em>Réponses : 1) q² = 0,01 → q = 0,1 (10 %) — 2) 2pq = 2 × 0,9 × 0,1 = 0,18 → 18 % de porteurs sains. Avec une approximation rapide : ~2q = ~20 %.</em>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 6. SYNTHÈSE                                                  -->
+<!-- ============================================================ -->
+<div class="synthese">
+  <h4>📌 Synthèse — Les 8 points à retenir</h4>
+  <ul>
+    <li><strong>Génétique des populations</strong> = étude des fréquences alléliques dans <em>l'ensemble des individus</em>, sur des générations.</li>
+    <li><strong>p = f(A), q = f(a)</strong>, avec <strong>p + q = 1</strong>.</li>
+    <li><strong>Loi de Hardy-Weinberg</strong> : à l'équilibre, <strong>p² + 2pq + q² = 1</strong>. C'est le développement de (p + q)².</li>
+    <li><strong>p² = f(AA)</strong>, <strong>2pq = f(Aa)</strong>, <strong>q² = f(aa)</strong>. Le 2 du 2pq vient des deux chemins possibles pour obtenir un hétérozygote.</li>
+    <li><strong>5 conditions</strong> d'équilibre (mnémo <em>GraMSeMiPa</em>) : grande population, pas de mutation, pas de sélection, pas de migration, panmixie.</li>
+    <li>Si une condition est rompue, la population <strong>évolue</strong> : c'est exactement l'objet du Module C (sélection, dérive).</li>
+    <li><strong>Calcul des porteurs sains</strong> : si f(malades) = q², alors q = √q², puis <strong>2pq = porteurs sains</strong> (Aa).</li>
+    <li>Pour les maladies rares : <strong>porteurs ≈ 2 × √(fréquence des malades)</strong> → toujours <em>beaucoup plus nombreux</em> que les malades.</li>
+  </ul>
+</div>
+
+<!-- ============================================================ -->
+<!-- 7. QCM                                                       -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 7 · Validation</div>
+  <h2 class="section-title">QCM d'application</h2>
+
+  <h3 class="subsection-title">Lien avec une question ARES</h3>
+  <div>
+    <span class="qcm-pill">Q19-2022 (polyallélisme populationnel)</span>
+  </div>
+  <p style="margin-top:12px; font-size:14px;">B3 n'a aucune question ARES strictement de type Hardy-Weinberg sur 2022–2025. Q19-2022 (220 allèles dans la population, 2 max chez l'individu) est la seule question qui touche au niveau populationnel — déjà traitée en B1.</p>
+
+  <h3 class="subsection-title">QCM nouveaux (rédigés sur le modèle ARES)</h3>
+
+  <!-- QCM 1 -->
+  <div class="qcm">
+    <div class="qcm-header">QCM B3-N1 · ⭐⭐⭐</div>
+    <p class="qcm-question">Dans une grande population à l'équilibre de Hardy-Weinberg pour un gène autosomal à 2 allèles A (dominant) et a (récessif), la fréquence de l'allèle <em>a</em> est de 0,3. Quelle est la fréquence des individus hétérozygotes (Aa) dans cette population ?</p>
+    <ol class="qcm-options">
+      <li>0,09</li>
+      <li>0,21</li>
+      <li>0,42</li>
+      <li>0,49</li>
+    </ol>
+    <div class="qcm-answer">
+      <strong>Réponse : C — 0,42.</strong>
+      Données : q = 0,3, donc p = 1 − 0,3 = 0,7. Fréquence des hétérozygotes = 2pq = 2 × 0,7 × 0,3 = <strong>0,42</strong>.
+      <em>Distracteur A (0,09 = q²) : fréquence des homozygotes récessifs (aa). Distracteur B (0,21 = pq) : la moitié de 2pq, l'étudiant a oublié le facteur 2. Distracteur D (0,49 = p²) : fréquence des homozygotes dominants (AA).</em>
+    </div>
+  </div>
+
+  <!-- QCM 2 -->
+  <div class="qcm">
+    <div class="qcm-header">QCM B3-N2 · ⭐⭐⭐⭐</div>
+    <p class="qcm-question">Une maladie monogénique autosomique récessive touche 1 enfant sur 10 000 dans une population. En supposant que cette population est à l'équilibre de Hardy-Weinberg, quelle proportion approximative d'individus est porteuse saine de la maladie ?</p>
+    <ol class="qcm-options">
+      <li>environ 1 sur 100</li>
+      <li>environ 1 sur 50</li>
+      <li>environ 1 sur 5 000</li>
+      <li>environ 1 sur 10 000</li>
+    </ol>
+    <div class="qcm-answer">
+      <strong>Réponse : B — environ 1 sur 50.</strong>
+      Calcul : q² = 1/10 000 = 0,0001 → q = √0,0001 = 0,01. Comme la maladie est rare, p ≈ 1, donc 2pq ≈ 2q = 0,02 = <strong>1/50</strong>.
+      <em>Distracteur A (1/100) : c'est la fréquence allélique q, pas la fréquence des porteurs (erreur classique). Distracteur D (1/10 000) : c'est la fréquence des malades aa, pas des porteurs Aa.</em>
+      Conclusion clinique : il y a environ <strong>200 fois plus</strong> de porteurs (1/50) que de malades (1/10 000) dans cette population — c'est typique des maladies récessives rares.
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 8. POUR ALLER PLUS LOIN                                      -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 8 · Approfondissement</div>
+  <h2 class="section-title">Pour aller plus loin</h2>
+
+  <div class="ressources">
+    <strong>Vidéos (compatibles style visuel)</strong>
+    • <strong>Hans Bio</strong> — vidéo « Loi de Hardy-Weinberg expliquée simplement » (~ 8 min).<br>
+    • <strong>Khan Academy</strong> — section « Hardy-Weinberg equation » avec exercices guidés.<br>
+    • <strong>HHMI BioInteractive</strong> — animation sur les forces évolutives.
+  </div>
+
+  <div class="ressources" style="margin-top:14px;">
+    <strong>Lectures et fiches</strong>
+    • PDF UCL Bio Module B 1 — section sur la génétique des populations.<br>
+    • <strong>INSERM</strong> — fiches santé sur la mucoviscidose et la drépanocytose (épidémiologie, fréquences populationnelles).<br>
+    • <strong>Site MNHN</strong> (Muséum national d'Histoire naturelle) — vulgarisation sur l'évolution et la génétique des populations.
+  </div>
+
+  <div class="ressources" style="margin-top:14px;">
+    <strong>Stratégie de révision B3 (priorité faible — couverture rapide)</strong>
+    • <strong>Séance unique (45–60 min)</strong> — lire ce cours + visionner Hans Bio. Refaire les 2 QCM ci-dessus + l'auto-quiz §5.<br>
+    • <strong>Compétence-clé à automatiser</strong> : passer en moins de 30 secondes de « q² = 1/X » à « 2pq ≈ 2/√X » (formule mentale rapide).<br>
+    • <strong>Révision J+30</strong> — retenir <em>juste</em> la formule <strong>p² + 2pq + q² = 1</strong> et les 5 conditions (mnémo GraMSeMiPa). L'oublier serait dommage : c'est aussi un pré-requis pour C1 (évolution).<br>
+    • <strong>Bonus</strong> : ce sujet n'a pas été testé directement en 2022–2025, mais reste au programme — une question peut tomber en 2026.
+  </div>
+</section>
+
+<hr class="fancy">
+
+<p style="text-align:center; color:var(--muted); font-size:13px; margin-top:30px;">
+  <em>Cours B3 · Génétique des populations — Coach pédagogique ARES Bio 2026<br>
+  Sources : PDFs UCL Bio Module B, rapport stratégique 2022–2025, INSERM, MNHN.</em>
+</p>
+
+</div>
+</body>
+</html>

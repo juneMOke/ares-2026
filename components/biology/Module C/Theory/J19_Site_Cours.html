@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>J19 — Évolution : Lamarck vs Darwin | ARES 2026</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #FAFAF7; --bg-card: #FFFFFF; --bg-soft: #F1EFE8;
+    --ink: #1F1F1D; --ink-soft: #4A4A47; --muted: #8A8A85;
+    --line: rgba(0,0,0,0.08); --line-strong: rgba(0,0,0,0.18);
+    --primary: #2E75B6; --primary-soft: #E6F1FB;
+    --accent: #0F6E56; --accent-soft: #E1F5EE;
+    --warn: #BA7517; --warn-soft: #FAEEDA;
+    --danger: #A32D2D; --danger-soft: #FCEBEB;
+    --mnemo: #534AB7; --mnemo-soft: #EEEDFE;
+    --font-display: Georgia, 'Times New Roman', serif;
+    --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    --font-mono: 'SF Mono', Menlo, Consolas, monospace;
+    --radius: 12px; --radius-sm: 8px;
+    --shadow-soft: 0 1px 3px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.04);
+    --shadow-card: 0 2px 8px rgba(0,0,0,0.06), 0 12px 32px rgba(0,0,0,0.06);
+  }
+  body { font-family: var(--font-body); color: var(--ink); background: var(--bg); line-height: 1.65; font-size: 16px; min-height: 100vh; }
+  .hero { background: linear-gradient(135deg, #0F6E56 0%, #534AB7 100%); color: white; padding: 48px 32px 80px; position: relative; overflow: hidden; }
+  .hero::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(circle at 20% 30%, rgba(255,255,255,0.08) 0%, transparent 40%), radial-gradient(circle at 80% 70%, rgba(255,255,255,0.06) 0%, transparent 35%); pointer-events: none; }
+  .hero-inner { max-width: 1100px; margin: 0 auto; position: relative; }
+  .hero-eyebrow { font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.85; margin-bottom: 14px; font-weight: 500; }
+  .hero h1 { font-family: var(--font-display); font-size: clamp(34px, 5vw, 52px); font-weight: 700; line-height: 1.1; margin-bottom: 16px; letter-spacing: -0.02em; }
+  .hero p { font-size: 18px; opacity: 0.92; max-width: 720px; }
+  .hero-meta { display: flex; gap: 24px; flex-wrap: wrap; margin-top: 28px; font-size: 14px; opacity: 0.85; }
+  .hero-meta span::before { content: "→ "; opacity: 0.6; margin-right: 4px; }
+  .tabs-wrap { max-width: 1100px; margin: -40px auto 0; padding: 0 32px; position: relative; z-index: 2; }
+  .tabs { background: var(--bg-card); border-radius: var(--radius); box-shadow: var(--shadow-card); display: flex; gap: 0; padding: 6px; overflow-x: auto; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab-btn { flex: 1 1 auto; min-width: 120px; padding: 14px 16px; border: none; background: transparent; cursor: pointer; border-radius: var(--radius-sm); font-family: var(--font-body); font-size: 14px; font-weight: 500; color: var(--ink-soft); transition: all 0.2s ease; white-space: nowrap; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .tab-btn:hover { background: var(--bg-soft); color: var(--ink); }
+  .tab-btn.active { background: var(--ink); color: white; }
+  main { max-width: 1100px; margin: 32px auto 80px; padding: 0 32px; }
+  .panel { display: none; animation: fadeIn 0.35s ease; }
+  .panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  .panel h2 { font-family: var(--font-display); font-size: 32px; font-weight: 700; color: var(--ink); margin: 32px 0 12px; letter-spacing: -0.01em; }
+  .panel h2:first-child { margin-top: 0; }
+  .panel h3 { font-family: var(--font-display); font-size: 22px; font-weight: 600; color: var(--ink); margin: 28px 0 10px; }
+  .panel h4 { font-size: 16px; font-weight: 600; color: var(--ink); margin: 20px 0 8px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .panel p { margin-bottom: 14px; color: var(--ink-soft); }
+  .panel p strong, .panel li strong { color: var(--ink); font-weight: 600; }
+  .lead { font-size: 18px; color: var(--ink); margin-bottom: 24px; line-height: 1.55; }
+
+  .callout { border-radius: var(--radius); padding: 20px 24px; margin: 20px 0; border-left: 4px solid; }
+  .callout-title { font-weight: 600; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; font-size: 15px; }
+  .callout-title .icon { font-size: 20px; }
+  .callout p { margin-bottom: 6px; color: inherit; }
+  .callout ul { margin-left: 18px; }
+  .callout li { margin-bottom: 4px; }
+  .callout-warn { background: var(--warn-soft); border-color: var(--warn); color: #5C3909; }
+  .callout-info { background: var(--primary-soft); border-color: var(--primary); color: #0C447C; }
+  .callout-success { background: var(--accent-soft); border-color: var(--accent); color: #04342C; }
+  .callout-danger { background: var(--danger-soft); border-color: var(--danger); color: #501313; }
+  .callout-mnemo { background: var(--mnemo-soft); border-color: var(--mnemo); color: #26215C; }
+  .table-wrap { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--line); margin: 20px 0; }
+  table { width: 100%; border-collapse: collapse; background: white; }
+  th, td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--line); font-size: 14px; }
+  th { background: var(--bg-soft); font-weight: 600; }
+  td:first-child { font-weight: 500; }
+
+  .schema { background: white; border-radius: var(--radius); padding: 24px; margin: 24px 0; box-shadow: var(--shadow-soft); border: 1px solid var(--line); }
+  .schema svg { width: 100%; height: auto; display: block; border-radius: var(--radius-sm); }
+  .schema-caption { font-size: 13px; color: var(--muted); text-align: center; margin-top: 12px; font-style: italic; }
+
+  .mnemo-big { background: linear-gradient(135deg, var(--mnemo-soft) 0%, #F4F2FE 100%); border-radius: var(--radius); padding: 32px; margin: 20px 0; text-align: center; border: 2px solid var(--mnemo); }
+  .mnemo-big .label { font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--mnemo); font-weight: 600; margin-bottom: 12px; }
+  .mnemo-big .formula { font-family: var(--font-display); font-size: 38px; font-weight: 700; color: var(--mnemo); margin-bottom: 16px; letter-spacing: 0.02em; }
+  .mnemo-big .detail { color: #3C3489; font-size: 15px; line-height: 1.6; }
+
+  .flashcard-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin: 24px 0; }
+  .flashcard { perspective: 1000px; height: 200px; cursor: pointer; }
+  .flashcard-inner { position: relative; width: 100%; height: 100%; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); transform-style: preserve-3d; }
+  .flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+  .flashcard-face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: var(--radius); padding: 20px; display: flex; align-items: center; justify-content: center; text-align: center; box-shadow: var(--shadow-soft); }
+  .flashcard-front { background: var(--bg-card); border: 2px solid var(--line); color: var(--ink); font-weight: 500; font-size: 15px; }
+  .flashcard-back { background: var(--mnemo); color: white; transform: rotateY(180deg); font-size: 14px; line-height: 1.5; }
+  .flashcard-hint { position: absolute; top: 8px; right: 12px; font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.5; }
+
+  .blocs { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin: 24px 0; }
+  .bloc { border-radius: var(--radius); padding: 24px; border-top: 4px solid; }
+  .bloc h3 { margin: 0 0 12px 0; font-size: 18px; }
+  .bloc-time { font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px; font-weight: 600; }
+  .bloc ul { list-style: none; padding: 0; margin-top: 12px; }
+  .bloc li { padding: 6px 0; font-size: 14px; border-bottom: 1px solid rgba(0,0,0,0.06); }
+  .bloc li::before { content: "✓ "; margin-right: 6px; font-weight: bold; }
+  .bloc-a { background: var(--primary-soft); border-color: var(--primary); color: #0C447C; }
+  .bloc-b { background: var(--accent-soft); border-color: var(--accent); color: #04342C; }
+  .bloc-c { background: var(--warn-soft); border-color: var(--warn); color: #5C3909; }
+
+  .pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--bg-soft); color: var(--ink); }
+  .pill-success { background: var(--accent-soft); color: var(--accent); }
+  .pill-warn { background: var(--warn-soft); color: var(--warn); }
+  .pill-danger { background: var(--danger-soft); color: var(--danger); }
+  .pill-info { background: var(--primary-soft); color: var(--primary); }
+
+  ul.clean { list-style: none; padding-left: 0; }
+  ul.clean li { padding: 8px 0; border-bottom: 1px solid var(--line); }
+  ul.clean li:last-child { border: none; }
+  ul.clean li::before { content: "▸ "; color: var(--mnemo); font-weight: bold; margin-right: 6px; }
+
+  .video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 20px 0; }
+  .video-card { background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; text-decoration: none; color: inherit; transition: all 0.2s; display: flex; gap: 14px; align-items: flex-start; }
+  .video-card:hover { border-color: var(--mnemo); transform: translateY(-2px); box-shadow: var(--shadow-card); }
+  .video-thumb { width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, #FF0000, #CC0000); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: white; font-size: 20px; }
+  .video-title { font-weight: 600; font-size: 14px; margin-bottom: 4px; line-height: 1.3; }
+  .video-meta { font-size: 12px; color: var(--muted); }
+
+  .theory-card { background: var(--bg-card); border-radius: var(--radius); padding: 24px; margin: 20px 0; box-shadow: var(--shadow-soft); border-left: 6px solid; }
+  .theory-card h3 { margin-top: 0; font-family: var(--font-display); }
+  .theory-fixisme { border-left-color: #A32D2D; background: #FCEBEB; }
+  .theory-fixisme h3 { color: #501313; }
+  .theory-lamarck { border-left-color: #BA7517; background: #FAEEDA; }
+  .theory-lamarck h3 { color: #5C3909; }
+  .theory-darwin { border-left-color: #0F6E56; background: #E1F5EE; }
+  .theory-darwin h3 { color: #04342C; }
+  .theory-neo { border-left-color: #534AB7; background: #EEEDFE; }
+  .theory-neo h3 { color: #26215C; }
+
+  footer { text-align: center; padding: 40px 20px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); margin-top: 60px; }
+
+  @media (max-width: 640px) {
+    .hero { padding: 32px 20px 60px; }
+    .hero h1 { font-size: 28px; }
+    .tabs-wrap, main { padding: 0 16px; }
+    .tab-btn { min-width: 90px; padding: 10px 12px; font-size: 13px; }
+    .panel h2 { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+<style>
+.ares-nav{position:sticky;top:0;z-index:99999;background:rgba(255,255,255,0.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,0,0,0.09);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;}
+.ares-nav-inner{max-width:1100px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.ares-nav-home{font-weight:700;font-size:15px;color:#1F1F1D;text-decoration:none;letter-spacing:-0.01em;}
+.ares-nav-links{display:flex;gap:4px;flex-wrap:wrap;}
+.ares-nav-links a{font-size:13.5px;font-weight:600;color:#4A4A47;text-decoration:none;padding:6px 14px;border-radius:999px;transition:all .15s ease;}
+.ares-nav-links a:hover{background:rgba(0,0,0,0.06);color:#1F1F1D;}
+.ares-nav-links a.active{background:#1F1F1D;color:#fff;}
+@media (max-width:600px){.ares-nav-inner{padding:8px 16px;}.ares-nav-home{font-size:14px;}.ares-nav-links a{padding:5px 10px;font-size:12.5px;}}
+</style>
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="../../index.html">🧬 Biologie · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../../../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <a href="../../index.html">Accueil</a>
+    <a href="../../Module%20A/Th%C3%A9orie/index/Index.html">Module A</a>
+    <a href="../../Module%20B/Theorie/index.html">Module B</a>
+    <a href="index.html" class="active">Module C</a>
+  </div>
+</div></nav>
+
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Module C · Évolution · J19</div>
+    <h1>Lamarck vs Darwin — la sélection naturelle</h1>
+    <p>De la fixité créationniste au néodarwinisme moderne. Comprendre les 4 grandes théories de l'évolution, démêler Lamarck et Darwin (la confusion préférée du concours), et maîtriser les 3 types de sélection naturelle + la sélection sexuelle.</p>
+    <div class="hero-meta">
+      <span>Durée estimée : 5–6 h</span>
+      <span>Méthode 3R</span>
+      <span>Module C ⚡ piège classique</span>
+    </div>
+  </div>
+</header>
+
+<div class="tabs-wrap">
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="cours" role="tab"><span>📖</span>Cours</button>
+    <button class="tab-btn" data-tab="schemas" role="tab"><span>🎨</span>Schémas</button>
+    <button class="tab-btn" data-tab="mnemos" role="tab"><span>🧠</span>Mnémos</button>
+    <button class="tab-btn" data-tab="flashcards" role="tab"><span>🃏</span>Flashcards</button>
+    <button class="tab-btn" data-tab="plan" role="tab"><span>🎯</span>Plan du jour</button>
+  </nav>
+</div>
+
+<main>
+
+<!-- ============ COURS ============ -->
+<section class="panel active" id="cours" role="tabpanel">
+
+<h2>1. Avant l'évolution : le fixisme</h2>
+<p class="lead">Avant 1809, l'idée dominante en Europe était <strong>fixiste et créationniste</strong> : les espèces auraient été créées telles quelles et ne changeraient pas.</p>
+
+<div class="theory-card theory-fixisme">
+  <h3>Fixisme — Cuvier et le catastrophisme (XVIIIᵉ–XIXᵉ s.)</h3>
+  <ul class="clean">
+    <li>Les espèces se perpétuent <strong>à l'identique</strong> depuis « la nuit des temps »</li>
+    <li><strong>Catastrophisme de Cuvier</strong> : plusieurs grandes catastrophes (« déluges ») suivies de recolonisations / re-créations</li>
+    <li>Aucune évolution réelle : juste des extinctions et des remplacements</li>
+    <li>Vision compatible avec le créationnisme religieux dominant</li>
+  </ul>
+</div>
+
+<div class="callout callout-info">
+  <div class="callout-title"><span class="icon">💡</span>Pourquoi ce point est-il important ?</div>
+  <p>Les théories évolutionnistes (Lamarck, puis Darwin) sont nées <strong>en réaction au fixisme</strong>. Comprendre cette toile de fond permet de saisir pourquoi <strong>l'idée même qu'une espèce puisse changer</strong> était une révolution scientifique au XIXᵉ siècle.</p>
+</div>
+
+<h2>2. Le Lamarckisme (1809) — l'usage et le besoin</h2>
+<p class="lead">Jean-Baptiste de <strong>Lamarck</strong> est le premier à proposer une vraie théorie de l'évolution : le <strong>transformisme</strong>.</p>
+
+<div class="theory-card theory-lamarck">
+  <h3>Les 2 piliers du lamarckisme</h3>
+  <ul class="clean">
+    <li><strong>① Loi de l'usage et du non-usage</strong> : un organe utilisé se développe, un organe inutilisé s'atrophie (au cours de la vie de l'individu)</li>
+    <li><strong>② Hérédité des caractères acquis</strong> : ces modifications sont transmises à la descendance</li>
+    <li>L'évolution est <strong>orientée par le besoin</strong> : c'est l'environnement qui crée le besoin, qui crée l'organe</li>
+    <li>Transformation <strong>graduelle</strong>, sur quelques générations</li>
+  </ul>
+</div>
+
+<h4>🦒 Exemple lamarckiste de la girafe</h4>
+<ol style="margin-left:24px; color:var(--ink-soft); line-height:1.7;">
+  <li>L'ancêtre de la girafe avait un cou court</li>
+  <li>Il devait <strong>étirer son cou</strong> pour atteindre les feuilles en hauteur (besoin)</li>
+  <li>Son cou s'allongeait <strong>au cours de sa vie</strong> (usage)</li>
+  <li>Cet allongement était <strong>transmis à ses petits</strong> (hérédité de l'acquis)</li>
+  <li>Après quelques générations → la girafe moderne apparaît</li>
+</ol>
+
+<div class="callout callout-danger">
+  <div class="callout-title"><span class="icon">✗</span>Pourquoi Lamarck a-t-il tort ?</div>
+  <p><strong>Aucune preuve expérimentale n'a jamais validé l'hérédité des caractères acquis.</strong></p>
+  <p>Un haltérophile musclé n'aura pas un enfant naturellement musclé. Une amputation chez le parent ne se transmet pas à l'enfant. Les caractères acquis pendant la vie (musculature, bronzage, blessures) ne modifient pas l'ADN des cellules germinales (spermatozoïdes/ovules) — donc rien n'est transmis.</p>
+  <p style="margin-top:8px;"><em>Note : l'épigénétique moderne montre quelques cas marginaux de transmission de marques épigénétiques, mais cela ne valide pas le lamarckisme classique.</em></p>
+</div>
+
+<h2>3. Le Darwinisme (1859) — la sélection naturelle</h2>
+<p class="lead">Charles <strong>Darwin</strong> publie <em>L'Origine des espèces</em> en 1859. Sa théorie inverse complètement la logique de Lamarck : <strong>la variabilité existe DÉJÀ, et le milieu trie</strong>.</p>
+
+<div class="theory-card theory-darwin">
+  <h3>Les 4 piliers du darwinisme</h3>
+  <ul class="clean">
+    <li><strong>① Variabilité préexistante</strong> : il existe naturellement des différences importantes entre les individus d'une même population</li>
+    <li><strong>② Sélection naturelle</strong> : seuls les individus aux caractères <strong>les mieux adaptés à l'environnement actuel</strong> survivent et se reproduisent</li>
+    <li><strong>③ Hérédité (innée, non acquise)</strong> : ces caractères avantageux sont transmis à la descendance</li>
+    <li><strong>④ Évolution graduelle</strong> sur de très longues périodes</li>
+  </ul>
+</div>
+
+<div class="callout callout-success">
+  <div class="callout-title"><span class="icon">📚</span>Définition à connaître par cœur</div>
+  <p><strong>Adaptation</strong> = dispositif qui permet à un organisme de <strong>survivre et de se reproduire</strong> dans son environnement.</p>
+  <p>⚠ Attention : la sélection ne porte pas seulement sur la survie, elle porte aussi sur le <strong>succès reproducteur</strong> (cf. sélection sexuelle).</p>
+</div>
+
+<h4>🦒 Le même exemple, version darwinienne</h4>
+<ol style="margin-left:24px; color:var(--ink-soft); line-height:1.7;">
+  <li>Dans la population ancestrale, il existait <strong>déjà</strong> des cous courts ET des cous longs (variabilité)</li>
+  <li>Une sécheresse rend les feuilles basses rares → <strong>seules les feuilles en hauteur</strong> restent disponibles</li>
+  <li>Les girafes à <strong>cou long survivent</strong> mieux et ont plus de descendants</li>
+  <li>Le caractère « cou long » étant héréditaire (génétique), il devient <strong>majoritaire</strong> au fil des générations</li>
+</ol>
+
+<div class="callout callout-warn">
+  <div class="callout-title"><span class="icon">⚠️</span>Le piège ARES n°1 : confondre Lamarck et Darwin</div>
+  <p>Les sujets ARES proposent souvent un énoncé du type :</p>
+  <ul>
+    <li>« Au cours de générations exposées au froid, les ours ont développé une fourrure plus épaisse »</li>
+  </ul>
+  <p>Cet énoncé est <strong>volontairement ambigu</strong>. La formulation « ont développé » suggère Lamarck (transformation active des individus). La bonne lecture darwinienne serait : « les ours <strong>ayant déjà</strong> une fourrure plus épaisse ont mieux survécu et se sont plus reproduits ».</p>
+  <p>👉 <strong>Règle d'or :</strong> si la phrase suggère que l'individu se modifie pour s'adapter → Lamarck. Si elle suggère que les individus déjà adaptés sont sélectionnés → Darwin.</p>
+</div>
+
+<h2>4. La sélection naturelle en détail — 3 formes</h2>
+<p class="lead">La sélection naturelle, mécanisme-clé du darwinisme, peut produire <strong>3 effets différents</strong> sur la distribution des phénotypes selon la pression du milieu.</p>
+
+<div class="theory-card" style="border-left-color:#A32D2D; background:#FCEBEB;">
+  <h3 style="color:#501313;">① Sélection DIRECTIONNELLE</h3>
+  <p style="color:#501313;">Un seul phénotype <strong>extrême</strong> devient avantageux. La distribution se déplace vers cet extrême.</p>
+  <ul class="clean">
+    <li><strong>Exemple type :</strong> phalène du bouleau pendant la révolution industrielle</li>
+    <li><strong>Avant :</strong> troncs clairs → papillons clairs majoritaires (camouflage)</li>
+    <li><strong>Après :</strong> suie → troncs noirs → papillons foncés majoritaires</li>
+    <li><strong>Autre exemple :</strong> taille du cou de la girafe ancestrale (vers les longs cous)</li>
+  </ul>
+</div>
+
+<div class="theory-card" style="border-left-color:#0F6E56; background:#E1F5EE;">
+  <h3 style="color:#04342C;">② Sélection STABILISANTE</h3>
+  <p style="color:#04342C;">Le phénotype <strong>moyen</strong> est avantagé, les extrêmes sont éliminés. La distribution se rétrécit.</p>
+  <ul class="clean">
+    <li><strong>Exemple type :</strong> poids des nouveaux-nés humains</li>
+    <li>Trop petits → fragiles, hypothermie, faible survie</li>
+    <li>Trop gros → accouchement difficile, mortalité maternelle/infantile</li>
+    <li>→ Le poids moyen (≈ 3,5 kg) maximise la survie</li>
+  </ul>
+</div>
+
+<div class="theory-card" style="border-left-color:#534AB7; background:#EEEDFE;">
+  <h3 style="color:#26215C;">③ Sélection DIVERSIFIANTE (ou disruptive)</h3>
+  <p style="color:#26215C;">Les <strong>2 extrêmes</strong> sont avantagés, le moyen disparaît. La distribution se dédouble.</p>
+  <ul class="clean">
+    <li><strong>Exemple type :</strong> pinsons de Darwin sur les Galápagos</li>
+    <li>Sur certaines îles : graines dures (gros becs avantagés) ET graines molles (petits becs avantagés)</li>
+    <li>Les becs « moyens » ne sont efficaces sur aucun type → éliminés</li>
+    <li>Cette sélection peut conduire à une <strong>spéciation</strong> (J20)</li>
+  </ul>
+</div>
+
+<div class="callout callout-mnemo">
+  <div class="callout-title"><span class="icon">🧠</span>Mnémo des 3 sélections : DIRECT-STABLE-DIVERS</div>
+  <ul>
+    <li><strong>DIRECT</strong>ionnelle = la cloche se déplace</li>
+    <li><strong>STABLE</strong> (stabilisante) = la cloche se resserre</li>
+    <li><strong>DIVERS</strong>ifiante = la cloche se dédouble</li>
+  </ul>
+</div>
+
+<h2>5. La sélection SEXUELLE — un cas particulier</h2>
+<p class="lead">La sélection sexuelle est <strong>complémentaire</strong> à la sélection « de survie ». Elle porte sur la <strong>capacité à se reproduire</strong>, pas sur la simple survie.</p>
+
+<div class="callout callout-info">
+  <div class="callout-title"><span class="icon">⚧</span>Définition</div>
+  <p><strong>Sélection sexuelle :</strong> mécanisme de la sélection naturelle qui privilégie les caractères favorisant l'<strong>accès à la reproduction</strong> (séduction, combat entre mâles, choix des femelles).</p>
+  <p>👉 Elle explique le <strong>dimorphisme sexuel</strong> souvent spectaculaire : mâles colorés/ornés, femelles ternes/discrètes.</p>
+</div>
+
+<h4>🦚 Le paradoxe du paon</h4>
+<p>La queue immense et colorée du paon mâle est en théorie un <strong>handicap</strong> :</p>
+<ul style="margin-left:24px; color:var(--ink-soft);">
+  <li>Lourde à porter, gêne la fuite face aux prédateurs</li>
+  <li>Très visible → attire les prédateurs</li>
+  <li>Coûte de l'énergie à fabriquer</li>
+</ul>
+<p>… <strong>mais</strong> les paonnes préfèrent les mâles à la plus belle queue. Le succès reproducteur <strong>dépasse</strong> le handicap de survie. La sélection sexuelle peut donc sélectionner des caractères <strong>contre-productifs pour la survie</strong> tant qu'ils boostent la reproduction.</p>
+
+<h4>🐠 Conflit des deux sélections : les guppys</h4>
+<p>Les guppys (poissons trinités) illustrent parfaitement le bras de fer entre sélection sexuelle et sélection de survie :</p>
+<div class="table-wrap">
+<table>
+  <tr><th>Condition</th><th>Pression dominante</th><th>Phénotype favorisé</th></tr>
+  <tr><td><strong>Sans prédateur</strong></td><td>Sélection sexuelle</td><td>Mâles très tachetés et colorés (préférés des femelles)</td></tr>
+  <tr><td><strong>Avec prédateur</strong></td><td>Sélection de survie</td><td>Mâles ternes et discrets (camouflage)</td></tr>
+</table>
+</div>
+
+<h2>6. Le Néodarwinisme — la théorie synthétique (1930-40)</h2>
+<p class="lead">Le néodarwinisme est aussi appelé <strong>théorie synthétique</strong> car il <strong>réunit</strong> Darwin avec les disciplines apparues après lui.</p>
+
+<div class="theory-card theory-neo">
+  <h3>Ce qui change avec le néodarwinisme</h3>
+  <ul class="clean">
+    <li>Intègre <strong>plusieurs disciplines</strong> : génétique mendélienne, paléontologie, biogéographie, taxinomie</li>
+    <li>L'unité de l'évolution n'est plus l'individu mais la <strong>POPULATION</strong></li>
+    <li>L'évolution = <strong>variation des fréquences alléliques</strong> dans une population au cours du temps</li>
+    <li>La sélection naturelle reste le mécanisme principal</li>
+    <li>Les grands changements (macroévolution) = <strong>accumulation</strong> de petites variations (microévolution) sur des temps géologiques</li>
+  </ul>
+</div>
+
+<div class="callout callout-warn">
+  <div class="callout-title"><span class="icon">⚠️</span>Piège ARES n°2 : « Darwin a découvert la génétique »</div>
+  <p><strong>FAUX.</strong> Darwin (1859) ne connaissait pas la génétique. Mendel publie ses lois en 1865 et son travail sera redécouvert vers 1900. C'est le <strong>néodarwinisme</strong> qui réunit Darwin + Mendel.</p>
+  <p>Darwin postulait l'hérédité des caractères <strong>sans en connaître le mécanisme moléculaire</strong>. C'est l'une des grandes faiblesses de sa théorie originale, comblée 70 ans plus tard.</p>
+</div>
+
+<h2>7. Synthèse visuelle</h2>
+<div class="callout callout-mnemo">
+  <div class="callout-title"><span class="icon">🔄</span>Le J19 en 4 phrases</div>
+  <ul>
+    <li><strong>Fixisme</strong> = pas d'évolution, espèces immuables (vision pré-1809)</li>
+    <li><strong>Lamarck</strong> = l'organisme s'adapte au cours de sa vie ET transmet → ✗ FAUX</li>
+    <li><strong>Darwin</strong> = la diversité préexiste, le milieu trie les survivants → ✓ correct</li>
+    <li><strong>Néodarwinisme</strong> = Darwin + génétique : l'évolution = variation des fréquences alléliques dans la population</li>
+  </ul>
+</div>
+
+</section>
+
+<!-- ============ SCHÉMAS ============ -->
+<section class="panel" id="schemas" role="tabpanel">
+  <h2>Schémas visuels</h2>
+  <p class="lead">Quatre schémas-clés du J19. Les <strong>schémas 2 et 3</strong> sont à pouvoir restituer de mémoire — ce sont eux qui résolvent les pièges du concours.</p>
+
+  <div class="schema">
+    <h3 style="margin-top:0; text-align:center;">1. Chronologie des théories de l'évolution</h3>
+    <p class="schema-caption">De Cuvier au néodarwinisme — comprendre l'enchaînement des idées</p>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" font-family="-apple-system, 'Segoe UI', sans-serif">
+  <style>
+    .title { font-size: 28px; font-weight: 700; fill: #1F1F1D; }
+    .subtitle { font-size: 14px; fill: #8A8A85; }
+    .card-title { font-size: 18px; font-weight: 700; }
+    .card-year { font-size: 13px; font-weight: 600; letter-spacing: 0.1em; }
+    .card-text { font-size: 12.5px; }
+    .small { font-size: 11px; }
+    .pill { font-size: 11px; font-weight: 600; }
+  </style>
+
+  <!-- Titre -->
+  <text x="600" y="40" text-anchor="middle" class="title">Chronologie des théories de l'évolution</text>
+  <text x="600" y="62" text-anchor="middle" class="subtitle">De la fixité des espèces au néodarwinisme — comprendre l'enchaînement des idées</text>
+
+  <!-- Ligne du temps -->
+  <line x1="80" y1="380" x2="1120" y2="380" stroke="#4A4A47" stroke-width="3"/>
+  <polygon points="1120,380 1108,373 1108,387" fill="#4A4A47"/>
+
+  <!-- Repères dates -->
+  <g font-size="12" fill="#4A4A47" text-anchor="middle">
+    <circle cx="180" cy="380" r="6" fill="#A32D2D"/>
+    <text x="180" y="408">XVIII–XIX</text>
+    <circle cx="400" cy="380" r="6" fill="#BA7517"/>
+    <text x="400" y="408">1809</text>
+    <circle cx="620" cy="380" r="6" fill="#0F6E56"/>
+    <text x="620" y="408">1859</text>
+    <circle cx="900" cy="380" r="6" fill="#534AB7"/>
+    <text x="900" y="408">1930–40</text>
+  </g>
+
+  <!-- Carte 1 : FIXISME -->
+  <g transform="translate(80,90)">
+    <rect width="220" height="240" rx="14" fill="#FCEBEB" stroke="#A32D2D" stroke-width="2"/>
+    <rect x="0" y="0" width="220" height="40" rx="14" fill="#A32D2D"/>
+    <text x="110" y="26" text-anchor="middle" fill="white" class="card-year">FIXISME · CRÉATIONNISME</text>
+    <text x="110" y="64" text-anchor="middle" class="card-title" fill="#501313">Cuvier &amp; co.</text>
+    <text x="110" y="84" text-anchor="middle" class="small" fill="#501313">XVIII – XIXᵉ siècles</text>
+    <foreignObject x="14" y="100" width="192" height="130">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:12.5px; color:#501313; line-height:1.45;">
+        ✗ Espèces immuables depuis la création<br/>
+        ✗ <b>Catastrophisme</b> de Cuvier : grandes catastrophes successives, suivies de re-créations (« déluges »)<br/>
+        <b>Aucune évolution réelle</b>
+      </div>
+    </foreignObject>
+  </g>
+  <line x1="190" y1="330" x2="180" y2="375" stroke="#A32D2D" stroke-width="2" stroke-dasharray="4,3"/>
+
+  <!-- Carte 2 : LAMARCK -->
+  <g transform="translate(310,90)">
+    <rect width="220" height="240" rx="14" fill="#FAEEDA" stroke="#BA7517" stroke-width="2"/>
+    <rect x="0" y="0" width="220" height="40" rx="14" fill="#BA7517"/>
+    <text x="110" y="26" text-anchor="middle" fill="white" class="card-year">LAMARCKISME</text>
+    <text x="110" y="64" text-anchor="middle" class="card-title" fill="#5C3909">Lamarck (1809)</text>
+    <text x="110" y="84" text-anchor="middle" class="small" fill="#5C3909">Transformisme</text>
+    <foreignObject x="14" y="100" width="192" height="130">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:12.5px; color:#5C3909; line-height:1.45;">
+        🛠 <b>Usage / non-usage</b> des organes<br/>
+        🧬 <b>Hérédité des caractères acquis</b><br/>
+        🦒 La girafe « étire » son cou de son vivant → transmis aux petits<br/>
+        <b style="color:#A32D2D;">✗ Théorie réfutée</b> (aucune preuve)
+      </div>
+    </foreignObject>
+  </g>
+  <line x1="420" y1="330" x2="400" y2="375" stroke="#BA7517" stroke-width="2" stroke-dasharray="4,3"/>
+
+  <!-- Carte 3 : DARWIN -->
+  <g transform="translate(540,90)">
+    <rect width="220" height="240" rx="14" fill="#E1F5EE" stroke="#0F6E56" stroke-width="2"/>
+    <rect x="0" y="0" width="220" height="40" rx="14" fill="#0F6E56"/>
+    <text x="110" y="26" text-anchor="middle" fill="white" class="card-year">DARWINISME</text>
+    <text x="110" y="64" text-anchor="middle" class="card-title" fill="#04342C">Darwin (1859)</text>
+    <text x="110" y="84" text-anchor="middle" class="small" fill="#04342C">L'Origine des espèces</text>
+    <foreignObject x="14" y="100" width="192" height="130">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:12.5px; color:#04342C; line-height:1.45;">
+        ✓ <b>Variabilité</b> existant DÉJÀ dans la population<br/>
+        ✓ <b>Sélection naturelle</b> : seuls les mieux adaptés survivent &amp; se reproduisent<br/>
+        ✓ Transformation <b>graduelle</b><br/>
+        🦒 Les girafes à long cou sont sélectionnées ↗
+      </div>
+    </foreignObject>
+  </g>
+  <line x1="650" y1="330" x2="620" y2="375" stroke="#0F6E56" stroke-width="2" stroke-dasharray="4,3"/>
+
+  <!-- Carte 4 : NÉODARWINISME -->
+  <g transform="translate(820,90)">
+    <rect width="300" height="240" rx="14" fill="#EEEDFE" stroke="#534AB7" stroke-width="2"/>
+    <rect x="0" y="0" width="300" height="40" rx="14" fill="#534AB7"/>
+    <text x="150" y="26" text-anchor="middle" fill="white" class="card-year">NÉODARWINISME (Théorie synthétique)</text>
+    <text x="150" y="64" text-anchor="middle" class="card-title" fill="#26215C">Fischer · Haldane · Wright</text>
+    <text x="150" y="84" text-anchor="middle" class="small" fill="#26215C">Années 1930–1940</text>
+    <foreignObject x="14" y="100" width="272" height="130">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:12.5px; color:#26215C; line-height:1.45;">
+        Darwin + génétique + paléontologie + biogéographie + taxinomie<br/>
+        ✓ Unité de l'évolution = la <b>POPULATION</b> (pas l'individu)<br/>
+        ✓ Évolution = <b>variation des fréquences alléliques</b><br/>
+        ✓ Macro-évolution = accumulation de petites micro-évolutions
+      </div>
+    </foreignObject>
+  </g>
+  <line x1="970" y1="330" x2="900" y2="375" stroke="#534AB7" stroke-width="2" stroke-dasharray="4,3"/>
+
+  <!-- Bandeau du bas : exemple de la girafe -->
+  <g transform="translate(80,460)">
+    <rect width="1040" height="220" rx="14" fill="#FAFAF7" stroke="#1F1F1D" stroke-width="1.5"/>
+    <text x="520" y="32" text-anchor="middle" font-size="18" font-weight="700" fill="#1F1F1D">🦒 Le test de la girafe : Lamarck vs Darwin sur le MÊME exemple</text>
+
+    <!-- Lamarck -->
+    <g transform="translate(40,60)">
+      <rect width="460" height="140" rx="10" fill="#FAEEDA" stroke="#BA7517"/>
+      <text x="20" y="28" font-size="14" font-weight="700" fill="#5C3909">LAMARCK : « Le besoin crée l'organe »</text>
+      <foreignObject x="20" y="38" width="420" height="100">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:12.5px; color:#5C3909; line-height:1.5;">
+          1️⃣ Tous les ancêtres ont un cou <b>court</b><br/>
+          2️⃣ Ils <b>étirent</b> leur cou pour atteindre les feuilles<br/>
+          3️⃣ Le cou s'allonge <b>au cours de leur vie</b><br/>
+          4️⃣ Cet allongement <b>est transmis</b> à la descendance<br/>
+          <b style="color:#A32D2D;">→ FAUX : un caractère acquis n'est PAS transmis</b>
+        </div>
+      </foreignObject>
+    </g>
+
+    <!-- Darwin -->
+    <g transform="translate(540,60)">
+      <rect width="460" height="140" rx="10" fill="#E1F5EE" stroke="#0F6E56"/>
+      <text x="20" y="28" font-size="14" font-weight="700" fill="#04342C">DARWIN : « L'environnement trie les variations »</text>
+      <foreignObject x="20" y="38" width="420" height="100">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:12.5px; color:#04342C; line-height:1.5;">
+          1️⃣ La population a <b>déjà</b> des cous courts ET longs (variabilité)<br/>
+          2️⃣ Sécheresse → seules les feuilles en hauteur restent<br/>
+          3️⃣ Les <b>cous longs survivent</b> et se reproduisent<br/>
+          4️⃣ Le caractère « cou long » est <b>héréditaire</b> (génétique)<br/>
+          <b>→ Théorie validée par la génétique moderne</b>
+        </div>
+      </foreignObject>
+    </g>
+  </g>
+</svg>
+
+  </div>
+
+  <div class="schema">
+    <h3 style="margin-top:0; text-align:center;">2. Lamarck vs Darwin — le tableau comparatif ⭐</h3>
+    <p class="schema-caption">LE schéma à connaître par cœur. 80 % des pièges du concours portent sur ces différences</p>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" font-family="-apple-system, 'Segoe UI', sans-serif">
+  <style>
+    .title { font-size: 26px; font-weight: 700; fill: #1F1F1D; }
+    .subtitle { font-size: 14px; fill: #8A8A85; }
+    .h-cell { font-size: 16px; font-weight: 700; }
+    .row { font-size: 13.5px; }
+  </style>
+
+  <text x="600" y="40" text-anchor="middle" class="title">Lamarck vs Darwin — face à face</text>
+  <text x="600" y="62" text-anchor="middle" class="subtitle">LE tableau à mémoriser : 80 % des questions pièges du concours portent là-dessus</text>
+
+  <!-- Header -->
+  <g transform="translate(60,90)">
+    <!-- Colonnes -->
+    <rect x="0"   y="0" width="280" height="50" fill="#1F1F1D"/>
+    <rect x="280" y="0" width="400" height="50" fill="#BA7517"/>
+    <rect x="680" y="0" width="400" height="50" fill="#0F6E56"/>
+    <text x="140" y="32" text-anchor="middle" fill="white" class="h-cell">Critère</text>
+    <text x="480" y="32" text-anchor="middle" fill="white" class="h-cell">LAMARCK (1809)</text>
+    <text x="880" y="32" text-anchor="middle" fill="white" class="h-cell">DARWIN (1859)</text>
+  </g>
+
+  <!-- Lignes -->
+  <g transform="translate(60,140)">
+    <!-- Ligne 1 : Variabilité -->
+    <rect x="0"   y="0" width="280" height="55" fill="#F1EFE8"/>
+    <rect x="280" y="0" width="400" height="55" fill="#FAEEDA"/>
+    <rect x="680" y="0" width="400" height="55" fill="#E1F5EE"/>
+    <text x="14" y="32" class="h-cell" fill="#1F1F1D">Origine de la variation</text>
+    <foreignObject x="294" y="6" width="372" height="46">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:13.5px; color:#5C3909; line-height:1.4;">
+        <b>L'environnement crée le besoin</b> → l'organe s'adapte au cours de la vie
+      </div>
+    </foreignObject>
+    <foreignObject x="694" y="6" width="372" height="46">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:13.5px; color:#04342C; line-height:1.4;">
+        <b>La variation pré-existe</b> dans la population (différences innées)
+      </div>
+    </foreignObject>
+
+    <!-- Ligne 2 -->
+    <rect x="0"   y="55" width="280" height="55" fill="#FAFAF7"/>
+    <rect x="280" y="55" width="400" height="55" fill="#FCF7EB"/>
+    <rect x="680" y="55" width="400" height="55" fill="#EEFAF4"/>
+    <text x="14" y="87" class="h-cell" fill="#1F1F1D">Mécanisme moteur</text>
+    <foreignObject x="294" y="61" width="372" height="46">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:13.5px; color:#5C3909; line-height:1.4;">
+        <b>Usage / non-usage</b> des organes (ce qui sert se développe, ce qui ne sert pas s'atrophie)
+      </div>
+    </foreignObject>
+    <foreignObject x="694" y="61" width="372" height="46">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:13.5px; color:#04342C; line-height:1.4;">
+        <b>Sélection naturelle</b> : l'environnement <i>filtre</i> les individus déjà variables
+      </div>
+    </foreignObject>
+
+    <!-- Ligne 3 -->
+    <rect x="0"   y="110" width="280" height="55" fill="#F1EFE8"/>
+    <rect x="280" y="110" width="400" height="55" fill="#FAEEDA"/>
+    <rect x="680" y="110" width="400" height="55" fill="#E1F5EE"/>
+    <text x="14" y="142" class="h-cell" fill="#1F1F1D">Hérédité</text>
+    <foreignObject x="294" y="116" width="372" height="46">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:13.5px; color:#5C3909; line-height:1.4;">
+        <b>Hérédité des caractères ACQUIS</b> au cours de la vie → ✗ FAUX
+      </div>
+    </foreignObject>
+    <foreignObject x="694" y="116" width="372" height="46">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:13.5px; color:#04342C; line-height:1.4;">
+        <b>Hérédité des caractères INNÉS</b> (génétiques) → ✓ correct
+      </div>
+    </foreignObject>
+
+    <!-- Ligne 4 -->
+    <rect x="0"   y="165" width="280" height="55" fill="#FAFAF7"/>
+    <rect x="280" y="165" width="400" height="55" fill="#FCF7EB"/>
+    <rect x="680" y="165" width="400" height="55" fill="#EEFAF4"/>
+    <text x="14" y="197" class="h-cell" fill="#1F1F1D">Direction de l'évolution</text>
+    <foreignObject x="294" y="171" width="372" height="46">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:13.5px; color:#5C3909; line-height:1.4;">
+        <b>Orientée</b> par le besoin (« volonté » de l'organisme)
+      </div>
+    </foreignObject>
+    <foreignObject x="694" y="171" width="372" height="46">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:13.5px; color:#04342C; line-height:1.4;">
+        <b>Aveugle / sans but</b> — ce sont les pressions environnementales qui sélectionnent
+      </div>
+    </foreignObject>
+
+    <!-- Ligne 5 -->
+    <rect x="0"   y="220" width="280" height="55" fill="#F1EFE8"/>
+    <rect x="280" y="220" width="400" height="55" fill="#FAEEDA"/>
+    <rect x="680" y="220" width="400" height="55" fill="#E1F5EE"/>
+    <text x="14" y="252" class="h-cell" fill="#1F1F1D">Rythme</text>
+    <foreignObject x="294" y="226" width="372" height="46">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:13.5px; color:#5C3909; line-height:1.4;">
+        Graduelle, à l'échelle de quelques générations
+      </div>
+    </foreignObject>
+    <foreignObject x="694" y="226" width="372" height="46">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:13.5px; color:#04342C; line-height:1.4;">
+        Graduelle, sur de très longues périodes (millions d'années)
+      </div>
+    </foreignObject>
+
+    <!-- Ligne 6 -->
+    <rect x="0"   y="275" width="280" height="55" fill="#FAFAF7"/>
+    <rect x="280" y="275" width="400" height="55" fill="#FCF7EB"/>
+    <rect x="680" y="275" width="400" height="55" fill="#EEFAF4"/>
+    <text x="14" y="298" class="h-cell" fill="#1F1F1D">Validité aujourd'hui</text>
+    <text x="14" y="318" font-size="11" fill="#8A8A85">au regard de la génétique</text>
+    <foreignObject x="294" y="281" width="372" height="46">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:13.5px; color:#A32D2D; line-height:1.4;">
+        <b>✗ RÉFUTÉE</b> — pas de transmission des caractères acquis
+      </div>
+    </foreignObject>
+    <foreignObject x="694" y="281" width="372" height="46">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:13.5px; color:#0F6E56; line-height:1.4;">
+        <b>✓ VALIDÉE et complétée</b> par le néodarwinisme + génétique
+      </div>
+    </foreignObject>
+  </g>
+
+  <!-- Bordures du tableau -->
+  <g stroke="#1F1F1D" stroke-width="1.2" fill="none">
+    <rect x="60" y="90" width="1080" height="385"/>
+    <line x1="340" y1="140" x2="340" y2="475"/>
+    <line x1="740" y1="140" x2="740" y2="475"/>
+    <line x1="60" y1="195" x2="1140" y2="195"/>
+    <line x1="60" y1="250" x2="1140" y2="250"/>
+    <line x1="60" y1="305" x2="1140" y2="305"/>
+    <line x1="60" y1="360" x2="1140" y2="360"/>
+    <line x1="60" y1="415" x2="1140" y2="415"/>
+  </g>
+
+  <!-- Mnémo bottom -->
+  <g transform="translate(60,510)">
+    <rect width="1080" height="170" rx="14" fill="#EEEDFE" stroke="#534AB7" stroke-width="2"/>
+    <text x="540" y="34" text-anchor="middle" font-size="14" font-weight="700" fill="#534AB7" letter-spacing="0.15em">ASTUCE MNÉMOTECHNIQUE</text>
+    <text x="540" y="74" text-anchor="middle" font-size="26" font-weight="700" fill="#26215C" font-family="Georgia, serif">« LAMA-rck Acquiert · DARwin Devient déjà différent »</text>
+    <foreignObject x="40" y="92" width="1000" height="70">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:14px; color:#26215C; line-height:1.6; text-align:center;">
+        <b>L</b>amarck → <b>L</b>'organe se modifie au cours de la vie (caractères <b>A</b>cquis transmis)<br/>
+        <b>D</b>arwin → <b>D</b>iversité <b>D</b>éjà présente · le milieu trie · seuls les mieux <b>D</b>otés survivent
+      </div>
+    </foreignObject>
+  </g>
+</svg>
+
+  </div>
+
+  <div class="schema">
+    <h3 style="margin-top:0; text-align:center;">3. Les 3 types de sélection naturelle</h3>
+    <p class="schema-caption">Directionnelle (déplace) · Stabilisante (resserre) · Diversifiante (dédouble)</p>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" font-family="-apple-system, 'Segoe UI', sans-serif">
+  <style>
+    .title { font-size: 26px; font-weight: 700; fill: #1F1F1D; }
+    .subtitle { font-size: 14px; fill: #8A8A85; }
+    .col-title { font-size: 17px; font-weight: 700; }
+    .col-sub { font-size: 12px; }
+    .label { font-size: 11px; fill: #4A4A47; }
+    .gen { font-size: 11px; font-weight: 600; fill: #4A4A47; }
+  </style>
+
+  <text x="600" y="40" text-anchor="middle" class="title">Les 3 types de sélection naturelle</text>
+  <text x="600" y="62" text-anchor="middle" class="subtitle">Selon la pression du milieu, la courbe phénotypique évolue différemment</text>
+
+  <!-- 3 colonnes -->
+  <!-- ===== COL 1 : DIRECTIONNELLE ===== -->
+  <g transform="translate(40,90)">
+    <rect width="360" height="540" rx="14" fill="#FCEBEB" stroke="#A32D2D" stroke-width="2"/>
+    <rect width="360" height="50" rx="14" fill="#A32D2D"/>
+    <text x="180" y="32" text-anchor="middle" fill="white" class="col-title">DIRECTIONNELLE</text>
+
+    <text x="180" y="78" text-anchor="middle" class="col-sub" fill="#501313">Un seul phénotype EXTRÊME est avantagé</text>
+
+    <!-- Génération 1 (avant) -->
+    <text x="20" y="110" class="gen">Génération initiale (cloche normale)</text>
+    <g transform="translate(20,118)">
+      <line x1="0" y1="80" x2="320" y2="80" stroke="#4A4A47"/>
+      <line x1="0" y1="80" x2="0" y2="0" stroke="#4A4A47"/>
+      <path d="M 0,80 Q 80,80 130,30 Q 160,5 190,30 Q 240,80 320,80" fill="#A32D2D" fill-opacity="0.35" stroke="#A32D2D" stroke-width="1.5"/>
+      <text x="160" y="95" text-anchor="middle" class="label">phénotype (ex : taille du cou)</text>
+    </g>
+
+    <!-- Flèche pression -->
+    <g transform="translate(180,240)">
+      <path d="M -60,0 L 60,0" stroke="#A32D2D" stroke-width="3"/>
+      <polygon points="60,0 50,-7 50,7" fill="#A32D2D"/>
+      <text x="0" y="-8" text-anchor="middle" font-size="12" font-weight="600" fill="#A32D2D">Pression : milieu favorise les GRANDS</text>
+    </g>
+
+    <!-- Génération n -->
+    <text x="20" y="290" class="gen">Plusieurs générations plus tard</text>
+    <g transform="translate(20,298)">
+      <line x1="0" y1="80" x2="320" y2="80" stroke="#4A4A47"/>
+      <line x1="0" y1="80" x2="0" y2="0" stroke="#4A4A47"/>
+      <!-- Cloche déplacée à droite -->
+      <path d="M 0,80 Q 100,80 200,30 Q 240,5 270,30 Q 310,80 320,80" fill="#A32D2D" fill-opacity="0.55" stroke="#A32D2D" stroke-width="1.5"/>
+      <line x1="240" y1="0" x2="240" y2="80" stroke="#A32D2D" stroke-dasharray="3,3"/>
+      <!-- Cloche origine grisée -->
+      <path d="M 0,80 Q 80,80 130,40 Q 160,20 190,40 Q 240,80 320,80" fill="none" stroke="#8A8A85" stroke-width="1" stroke-dasharray="3,3"/>
+    </g>
+
+    <!-- Exemple -->
+    <g transform="translate(20,420)">
+      <rect width="320" height="100" rx="10" fill="white" stroke="#A32D2D"/>
+      <text x="14" y="22" font-size="13" font-weight="700" fill="#501313">🌳 EXEMPLE — Phalène du bouleau</text>
+      <foreignObject x="14" y="28" width="290" height="70">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:11.5px; color:#501313; line-height:1.4;">
+          Pendant la révolution industrielle, la suie noircit les troncs.<br/>
+          → Les papillons <b>foncés</b> (avant rares) deviennent invisibles aux oiseaux et l'emportent. Le phénotype clair s'effondre.
+        </div>
+      </foreignObject>
+    </g>
+  </g>
+
+  <!-- ===== COL 2 : STABILISANTE ===== -->
+  <g transform="translate(420,90)">
+    <rect width="360" height="540" rx="14" fill="#E1F5EE" stroke="#0F6E56" stroke-width="2"/>
+    <rect width="360" height="50" rx="14" fill="#0F6E56"/>
+    <text x="180" y="32" text-anchor="middle" fill="white" class="col-title">STABILISANTE</text>
+
+    <text x="180" y="78" text-anchor="middle" class="col-sub" fill="#04342C">Le phénotype MOYEN est avantagé · les extrêmes éliminés</text>
+
+    <text x="20" y="110" class="gen">Génération initiale (cloche large)</text>
+    <g transform="translate(20,118)">
+      <line x1="0" y1="80" x2="320" y2="80" stroke="#4A4A47"/>
+      <line x1="0" y1="80" x2="0" y2="0" stroke="#4A4A47"/>
+      <path d="M 0,80 Q 60,75 130,30 Q 160,10 190,30 Q 260,75 320,80" fill="#0F6E56" fill-opacity="0.35" stroke="#0F6E56" stroke-width="1.5"/>
+      <text x="160" y="95" text-anchor="middle" class="label">phénotype</text>
+    </g>
+
+    <g transform="translate(180,240)">
+      <path d="M -60,0 L 60,0" stroke="#0F6E56" stroke-width="3"/>
+      <polygon points="60,0 50,-7 50,7" fill="#0F6E56"/>
+      <text x="0" y="-8" text-anchor="middle" font-size="12" font-weight="600" fill="#0F6E56">Pression : extrêmes éliminés</text>
+    </g>
+
+    <text x="20" y="290" class="gen">Plusieurs générations plus tard</text>
+    <g transform="translate(20,298)">
+      <line x1="0" y1="80" x2="320" y2="80" stroke="#4A4A47"/>
+      <line x1="0" y1="80" x2="0" y2="0" stroke="#4A4A47"/>
+      <!-- Cloche resserrée + plus haute -->
+      <path d="M 0,80 Q 110,80 145,15 Q 160,-5 175,15 Q 210,80 320,80" fill="#0F6E56" fill-opacity="0.55" stroke="#0F6E56" stroke-width="1.5"/>
+      <line x1="160" y1="0" x2="160" y2="80" stroke="#0F6E56" stroke-dasharray="3,3"/>
+      <path d="M 0,80 Q 60,75 130,40 Q 160,20 190,40 Q 260,75 320,80" fill="none" stroke="#8A8A85" stroke-width="1" stroke-dasharray="3,3"/>
+    </g>
+
+    <g transform="translate(20,420)">
+      <rect width="320" height="100" rx="10" fill="white" stroke="#0F6E56"/>
+      <text x="14" y="22" font-size="13" font-weight="700" fill="#04342C">👶 EXEMPLE — Poids des nouveaux-nés</text>
+      <foreignObject x="14" y="28" width="290" height="70">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:11.5px; color:#04342C; line-height:1.4;">
+          Bébés trop petits : fragiles · trop gros : accouchement risqué.<br/>
+          → Les bébés <b>de poids moyen</b> ont la meilleure survie. La courbe se resserre autour de la moyenne.
+        </div>
+      </foreignObject>
+    </g>
+  </g>
+
+  <!-- ===== COL 3 : DIVERSIFIANTE ===== -->
+  <g transform="translate(800,90)">
+    <rect width="360" height="540" rx="14" fill="#EEEDFE" stroke="#534AB7" stroke-width="2"/>
+    <rect width="360" height="50" rx="14" fill="#534AB7"/>
+    <text x="180" y="32" text-anchor="middle" fill="white" class="col-title">DIVERSIFIANTE (disruptive)</text>
+
+    <text x="180" y="78" text-anchor="middle" class="col-sub" fill="#26215C">Les 2 EXTRÊMES sont avantagés · le moyen disparaît</text>
+
+    <text x="20" y="110" class="gen">Génération initiale</text>
+    <g transform="translate(20,118)">
+      <line x1="0" y1="80" x2="320" y2="80" stroke="#4A4A47"/>
+      <line x1="0" y1="80" x2="0" y2="0" stroke="#4A4A47"/>
+      <path d="M 0,80 Q 80,80 130,30 Q 160,5 190,30 Q 240,80 320,80" fill="#534AB7" fill-opacity="0.35" stroke="#534AB7" stroke-width="1.5"/>
+      <text x="160" y="95" text-anchor="middle" class="label">phénotype</text>
+    </g>
+
+    <g transform="translate(180,240)">
+      <path d="M -60,0 L 60,0" stroke="#534AB7" stroke-width="3"/>
+      <polygon points="60,0 50,-7 50,7" fill="#534AB7"/>
+      <text x="0" y="-8" text-anchor="middle" font-size="12" font-weight="600" fill="#534AB7">Pression : milieu hétérogène</text>
+    </g>
+
+    <text x="20" y="290" class="gen">Plusieurs générations plus tard</text>
+    <g transform="translate(20,298)">
+      <line x1="0" y1="80" x2="320" y2="80" stroke="#4A4A47"/>
+      <line x1="0" y1="80" x2="0" y2="0" stroke="#4A4A47"/>
+      <!-- Deux bosses -->
+      <path d="M 0,80 Q 30,80 60,20 Q 75,5 90,20 Q 120,80 160,80 Q 200,80 230,20 Q 245,5 260,20 Q 290,80 320,80" fill="#534AB7" fill-opacity="0.55" stroke="#534AB7" stroke-width="1.5"/>
+      <path d="M 0,80 Q 80,80 130,40 Q 160,20 190,40 Q 240,80 320,80" fill="none" stroke="#8A8A85" stroke-width="1" stroke-dasharray="3,3"/>
+    </g>
+
+    <g transform="translate(20,420)">
+      <rect width="320" height="100" rx="10" fill="white" stroke="#534AB7"/>
+      <text x="14" y="22" font-size="13" font-weight="700" fill="#26215C">🐦 EXEMPLE — Pinsons de Darwin</text>
+      <foreignObject x="14" y="28" width="290" height="70">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:11.5px; color:#26215C; line-height:1.4;">
+          Sur une île, certains aliments durs (gros becs avantagés), d'autres mous (petits becs avantagés).<br/>
+          → 2 phénotypes coexistent, les becs « moyens » disparaissent.
+        </div>
+      </foreignObject>
+    </g>
+  </g>
+
+  <!-- Bandeau astuce mémoire -->
+  <g transform="translate(40,650)">
+    <rect width="1120" height="50" rx="10" fill="#FAFAF7" stroke="#1F1F1D"/>
+    <text x="560" y="32" text-anchor="middle" font-size="14" fill="#1F1F1D">
+      <tspan font-weight="700">🧠 Mémo visuel : </tspan>
+      <tspan fill="#A32D2D" font-weight="700">DIRECT</tspan>ionnelle = la cloche se déplace ·
+      <tspan fill="#0F6E56" font-weight="700">STABILIS</tspan>ante = la cloche se rétrécit ·
+      <tspan fill="#534AB7" font-weight="700">DIVERS</tspan>ifiante = la cloche se dédouble
+    </text>
+  </g>
+</svg>
+
+  </div>
+
+  <div class="schema">
+    <h3 style="margin-top:0; text-align:center;">4. Mécanisme de la sélection naturelle (4 étapes) + sélection sexuelle</h3>
+    <p class="schema-caption">Variabilité → pression → survie différentielle → transmission</p>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" font-family="-apple-system, 'Segoe UI', sans-serif">
+  <style>
+    .title { font-size: 26px; font-weight: 700; fill: #1F1F1D; }
+    .subtitle { font-size: 14px; fill: #8A8A85; }
+    .step-num { font-size: 22px; font-weight: 700; fill: white; }
+    .step-title { font-size: 16px; font-weight: 700; fill: #04342C; }
+    .step-text { font-size: 12.5px; fill: #04342C; }
+  </style>
+
+  <text x="600" y="40" text-anchor="middle" class="title">Mécanisme de la sélection naturelle (Darwin)</text>
+  <text x="600" y="62" text-anchor="middle" class="subtitle">4 étapes obligatoires pour qu'il y ait évolution</text>
+
+  <!-- 4 étapes en horizontal -->
+  <g transform="translate(40,90)">
+    <!-- Étape 1 -->
+    <g transform="translate(0,0)">
+      <rect width="260" height="220" rx="14" fill="#E1F5EE" stroke="#0F6E56" stroke-width="2"/>
+      <circle cx="36" cy="36" r="22" fill="#0F6E56"/>
+      <text x="36" y="44" text-anchor="middle" class="step-num">1</text>
+      <text x="70" y="42" class="step-title">VARIABILITÉ</text>
+      <foreignObject x="14" y="64" width="232" height="100">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:12.5px; color:#04342C; line-height:1.45;">
+          Les individus d'une population sont <b>tous différents</b> (mutations aléatoires, recombinaison méiotique, brassage).<br/><br/>
+          <b>⚠ La variabilité PRÉ-EXISTE</b>, elle n'est pas créée par le besoin.
+        </div>
+      </foreignObject>
+      <!-- mini schéma : 4 papillons de couleurs différentes -->
+      <g transform="translate(40,170)">
+        <circle cx="0" cy="0" r="14" fill="#F4D5B0"/>
+        <circle cx="40" cy="0" r="14" fill="#A0826D"/>
+        <circle cx="80" cy="0" r="14" fill="#3F2B1A"/>
+        <circle cx="120" cy="0" r="14" fill="#E5C39A"/>
+        <circle cx="160" cy="0" r="14" fill="#5C3D24"/>
+      </g>
+    </g>
+
+    <!-- Flèche -->
+    <g transform="translate(265,110)">
+      <path d="M 0,0 L 18,0" stroke="#1F1F1D" stroke-width="2.5"/>
+      <polygon points="18,0 12,-5 12,5" fill="#1F1F1D"/>
+    </g>
+
+    <!-- Étape 2 -->
+    <g transform="translate(290,0)">
+      <rect width="260" height="220" rx="14" fill="#E1F5EE" stroke="#0F6E56" stroke-width="2"/>
+      <circle cx="36" cy="36" r="22" fill="#0F6E56"/>
+      <text x="36" y="44" text-anchor="middle" class="step-num">2</text>
+      <text x="70" y="42" class="step-title">PRESSION DU MILIEU</text>
+      <foreignObject x="14" y="64" width="232" height="100">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:12.5px; color:#04342C; line-height:1.45;">
+          L'environnement impose des <b>contraintes</b> :<br/>
+          • prédateurs<br/>
+          • disponibilité de nourriture<br/>
+          • climat (froid, chaleur, sécheresse)<br/>
+          • maladies, parasites
+        </div>
+      </foreignObject>
+      <g transform="translate(60,170)">
+        <text x="0" y="0" font-size="22">🌡️</text>
+        <text x="40" y="0" font-size="22">🦅</text>
+        <text x="80" y="0" font-size="22">🦠</text>
+        <text x="120" y="0" font-size="22">🌵</text>
+      </g>
+    </g>
+
+    <g transform="translate(555,110)">
+      <path d="M 0,0 L 18,0" stroke="#1F1F1D" stroke-width="2.5"/>
+      <polygon points="18,0 12,-5 12,5" fill="#1F1F1D"/>
+    </g>
+
+    <!-- Étape 3 -->
+    <g transform="translate(580,0)">
+      <rect width="260" height="220" rx="14" fill="#E1F5EE" stroke="#0F6E56" stroke-width="2"/>
+      <circle cx="36" cy="36" r="22" fill="#0F6E56"/>
+      <text x="36" y="44" text-anchor="middle" class="step-num">3</text>
+      <text x="70" y="42" class="step-title">SURVIE DIFFÉRENTIELLE</text>
+      <foreignObject x="14" y="64" width="232" height="100">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:12.5px; color:#04342C; line-height:1.45;">
+          Seuls les individus avec un <b>phénotype favorable</b> dans cet environnement <b>survivent &amp; se reproduisent</b>.<br/><br/>
+          <b>= meilleur succès reproducteur</b>
+        </div>
+      </foreignObject>
+      <!-- 2 ronds verts (survivants) + 3 ronds rouges barrés (morts) -->
+      <g transform="translate(40,170)">
+        <circle cx="0" cy="0" r="14" fill="#F4D5B0" stroke="#A32D2D" stroke-width="2"/>
+        <line x1="-12" y1="-12" x2="12" y2="12" stroke="#A32D2D" stroke-width="2.5"/>
+        <circle cx="40" cy="0" r="14" fill="#A0826D" stroke="#0F6E56" stroke-width="3"/>
+        <circle cx="80" cy="0" r="14" fill="#3F2B1A" stroke="#0F6E56" stroke-width="3"/>
+        <circle cx="120" cy="0" r="14" fill="#E5C39A" stroke="#A32D2D" stroke-width="2"/>
+        <line x1="108" y1="-12" x2="132" y2="12" stroke="#A32D2D" stroke-width="2.5"/>
+        <circle cx="160" cy="0" r="14" fill="#5C3D24" stroke="#0F6E56" stroke-width="3"/>
+      </g>
+    </g>
+
+    <g transform="translate(845,110)">
+      <path d="M 0,0 L 18,0" stroke="#1F1F1D" stroke-width="2.5"/>
+      <polygon points="18,0 12,-5 12,5" fill="#1F1F1D"/>
+    </g>
+
+    <!-- Étape 4 -->
+    <g transform="translate(870,0)">
+      <rect width="260" height="220" rx="14" fill="#E1F5EE" stroke="#0F6E56" stroke-width="2"/>
+      <circle cx="36" cy="36" r="22" fill="#0F6E56"/>
+      <text x="36" y="44" text-anchor="middle" class="step-num">4</text>
+      <text x="70" y="42" class="step-title">TRANSMISSION</text>
+      <foreignObject x="14" y="64" width="232" height="100">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:12.5px; color:#04342C; line-height:1.45;">
+          Les caractères favorables sont <b>transmis</b> à la descendance (parce qu'<b>héréditaires / génétiques</b>).<br/><br/>
+          Au fil des générations, la fréquence des allèles avantageux <b>↗ augmente</b>.
+        </div>
+      </foreignObject>
+      <g transform="translate(40,170)">
+        <circle cx="0" cy="0" r="14" fill="#A0826D"/>
+        <circle cx="40" cy="0" r="14" fill="#A0826D"/>
+        <circle cx="80" cy="0" r="14" fill="#3F2B1A"/>
+        <circle cx="120" cy="0" r="14" fill="#A0826D"/>
+        <circle cx="160" cy="0" r="14" fill="#3F2B1A"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- Section sélection sexuelle -->
+  <g transform="translate(40,340)">
+    <rect width="1120" height="200" rx="14" fill="#FAEEDA" stroke="#BA7517" stroke-width="2"/>
+    <rect width="1120" height="44" rx="14" fill="#BA7517"/>
+    <text x="20" y="30" fill="white" font-size="18" font-weight="700">⚧ Sélection SEXUELLE — un cas particulier de la sélection naturelle</text>
+
+    <foreignObject x="20" y="60" width="540" height="130">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:13px; color:#5C3909; line-height:1.55;">
+        <b>📌 Définition :</b> mécanisme qui porte sur la <b>capacité à se reproduire</b>, pas sur la survie. Complète la « sélection de survie ».<br/><br/>
+        <b>📌 Conséquence remarquable :</b> un caractère qui <b>handicape la survie</b> peut être conservé s'il <b>augmente l'attractivité sexuelle</b>.<br/><br/>
+        <b>📌 Explique :</b> le <b>dimorphisme sexuel</b> souvent spectaculaire (mâles colorés, femelles ternes).
+      </div>
+    </foreignObject>
+
+    <!-- Encart paon + paradisier -->
+    <g transform="translate(580,60)">
+      <rect width="240" height="130" rx="10" fill="white" stroke="#BA7517"/>
+      <text x="120" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#5C3909">🦚 Le paradoxe du paon</text>
+      <foreignObject x="14" y="30" width="212" height="100">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:11.5px; color:#5C3909; line-height:1.4;">
+          La <b>queue du paon</b> est un handicap (lourd, voyant pour les prédateurs).<br/>
+          Mais les femelles préfèrent les longues queues colorées → les mâles « beaux » se reproduisent davantage.
+        </div>
+      </foreignObject>
+    </g>
+
+    <g transform="translate(840,60)">
+      <rect width="260" height="130" rx="10" fill="white" stroke="#BA7517"/>
+      <text x="130" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#5C3909">🐠 Guppys (poissons trinités)</text>
+      <foreignObject x="14" y="30" width="232" height="100">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:11.5px; color:#5C3909; line-height:1.4;">
+          <b>Sans prédateur :</b> les mâles très tachetés sont préférés (sél. sexuelle ↗).<br/>
+          <b>Avec prédateur :</b> les taches deviennent dangereuses → les mâles ternes survivent mieux.<br/>
+          <b>= conflit entre les 2 sélections.</b>
+        </div>
+      </foreignObject>
+    </g>
+  </g>
+
+  <!-- Bandeau néodarwinisme -->
+  <g transform="translate(40,560)">
+    <rect width="1120" height="180" rx="14" fill="#EEEDFE" stroke="#534AB7" stroke-width="2"/>
+    <rect width="1120" height="44" rx="14" fill="#534AB7"/>
+    <text x="20" y="30" fill="white" font-size="18" font-weight="700">⚛ Néodarwinisme — la « théorie synthétique » (1930-40)</text>
+
+    <foreignObject x="20" y="56" width="1080" height="120">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:13px; color:#26215C; line-height:1.6;">
+        <b>Pourquoi « synthétique » ?</b> Parce qu'elle <b>réunit Darwin + plusieurs disciplines</b> nées après lui :
+        génétique mendélienne · paléontologie · biogéographie · taxinomie.<br/><br/>
+        <b>3 idées fondamentales à retenir :</b><br/>
+        ① L'unité de l'évolution n'est plus l'individu mais la <b>POPULATION</b><br/>
+        ② La sélection naturelle reste le mécanisme principal<br/>
+        ③ L'évolution se mesure par les <b>variations des fréquences alléliques</b> dans la population au fil du temps<br/>
+        → C'est la base de la <b>génétique des populations</b> (Hardy-Weinberg, J20)
+      </div>
+    </foreignObject>
+  </g>
+</svg>
+
+  </div>
+</section>
+
+<!-- ============ MNÉMOS ============ -->
+<section class="panel" id="mnemos" role="tabpanel">
+  <h2>Astuces mnémotechniques</h2>
+  <p class="lead">5 mnémos pour le J19 — les deux premiers sont incontournables.</p>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 1 — Distinguer Lamarck / Darwin (incontournable)</div>
+    <div class="formula">LAMA Acquiert · DAR Devient déjà</div>
+    <div class="detail">
+      <strong>LAMA</strong>rck → l'organisme <strong>A</strong>cquiert un caractère (au cours de la vie) puis le transmet<br/>
+      <strong>DAR</strong>win → la <strong>D</strong>iversité existe <strong>D</strong>éjà avant que l'environnement ne sélectionne
+    </div>
+  </div>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 2 — Les 3 sélections (visuel)</div>
+    <div class="formula">DIRECT · STABLE · DIVERS</div>
+    <div class="detail">
+      <strong>DIRECT</strong>ionnelle → la cloche se déplace (un extrême gagne)<br/>
+      <strong>STABLE</strong> (stabilisante) → la cloche se resserre (la moyenne gagne)<br/>
+      <strong>DIVERS</strong>ifiante → la cloche se dédouble (les 2 extrêmes gagnent)
+    </div>
+  </div>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 3 — Les 4 étapes de la sélection naturelle</div>
+    <div class="formula">V P S T</div>
+    <div class="detail">
+      <strong>V</strong>ariabilité → <strong>P</strong>ression → <strong>S</strong>urvie différentielle → <strong>T</strong>ransmission<br/>
+      Phrase mémo : <em>« Voilà Pourquoi Survivent Toujours »</em>
+    </div>
+  </div>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 4 — Dates des théories</div>
+    <div class="formula">1809 · 1859 · 1930</div>
+    <div class="detail">
+      <strong>1809</strong> = Lamarck (transformisme)<br/>
+      <strong>1859</strong> = Darwin (<em>L'Origine des espèces</em>)<br/>
+      <strong>1930s</strong> = Néodarwinisme (théorie synthétique)<br/>
+      <em>Pile 50 ans entre Lamarck et Darwin · presque 70 ans entre Darwin et le néodarwinisme</em>
+    </div>
+  </div>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 5 — Définition de l'adaptation</div>
+    <div class="formula">SURVIVRE + SE REPRODUIRE</div>
+    <div class="detail">
+      L'adaptation = dispositif qui permet de <strong>survivre ET se reproduire</strong> dans son environnement.<br/>
+      <em>Piège ARES : on oublie souvent « se reproduire » → cocher seulement « survivre » est faux !</em>
+    </div>
+  </div>
+
+  <div class="callout callout-warn" style="margin-top:30px;">
+    <div class="callout-title"><span class="icon">🎯</span>Le « test ultime » Lamarck / Darwin</div>
+    <p>Devant une question d'évolution, pose-toi UNE seule question :</p>
+    <p style="font-size:18px; text-align:center; font-weight:600; margin:14px 0;">« La modification apparaît-elle CHEZ L'INDIVIDU ou DANS LA POPULATION ? »</p>
+    <ul>
+      <li><strong>Chez l'individu</strong> (qui se transforme) → Lamarck → ✗ FAUX</li>
+      <li><strong>Dans la population</strong> (où certains gagnent) → Darwin → ✓ correct</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ FLASHCARDS ============ -->
+<section class="panel" id="flashcards" role="tabpanel">
+  <h2>Flashcards — clique pour retourner</h2>
+  <p class="lead">20 flashcards pour ancrer les concepts du J19. Tags Anki suggérés : <code>Module-C::Darwin</code>, <code>Module-C::Lamarck</code>, <code>Module-C::Selection</code>.</p>
+  <div class="flashcard-grid" id="flashcardGrid"></div>
+</section>
+
+<!-- ============ PLAN DU JOUR ============ -->
+<section class="panel" id="plan" role="tabpanel">
+  <h2>Plan du jour — méthode 3R</h2>
+  <p class="lead">Découpage en 3 blocs adaptés à ton emploi du temps fractionné.</p>
+
+  <div class="blocs">
+    <div class="bloc bloc-a">
+      <div class="bloc-time">Bloc A · 2 h · Découverte</div>
+      <h3>Cours + vidéo + schéma</h3>
+      <ul>
+        <li>Lire l'onglet "Cours" en entier (45 min)</li>
+        <li>Regarder une vidéo YouTube (20 min)</li>
+        <li>Re-dessiner le schéma 2 (Lamarck vs Darwin) sur ton cahier (25 min)</li>
+        <li>Re-dessiner le schéma 3 (3 sélections) (30 min)</li>
+      </ul>
+    </div>
+    <div class="bloc bloc-b">
+      <div class="bloc-time">Bloc B · 1 h 30 · Mémorisation</div>
+      <h3>Flashcards + récitation</h3>
+      <ul>
+        <li>Créer 20 cartes Anki (50 min)</li>
+        <li>Récitation active : ferme le cours, raconte les 4 théories à voix haute (15 min)</li>
+        <li>Récitation des 3 types de sélection avec exemple (15 min)</li>
+        <li>Auto-test des 5 mnémos (10 min)</li>
+      </ul>
+    </div>
+    <div class="bloc bloc-c">
+      <div class="bloc-time">Bloc C · 1–2 h · Application</div>
+      <h3>QCM + révision active</h3>
+      <ul>
+        <li>QCM blanc 15 questions (40 min)</li>
+        <li>Correction et compréhension des erreurs (30 min)</li>
+        <li>Re-faire les questions ratées (15 min)</li>
+        <li>Bilan : noter les pièges sur lesquels tu es tombé (15 min)</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 style="margin-top:40px;">📺 Vidéos YouTube recommandées</h2>
+  <div class="video-grid">
+    <a href="https://www.youtube.com/results?search_query=lamarck+darwin+diff%C3%A9rence+%C3%A9volution" target="_blank" class="video-card">
+      <div class="video-thumb">▶</div>
+      <div>
+        <div class="video-title">Recherche : « Lamarck Darwin différence évolution »</div>
+        <div class="video-meta">Comparaison claire des 2 théories</div>
+      </div>
+    </a>
+    <a href="https://www.youtube.com/results?search_query=s%C3%A9lection+naturelle+phal%C3%A8ne+du+bouleau" target="_blank" class="video-card">
+      <div class="video-thumb">▶</div>
+      <div>
+        <div class="video-title">Recherche : « phalène du bouleau sélection »</div>
+        <div class="video-meta">Exemple vivant de sélection directionnelle</div>
+      </div>
+    </a>
+    <a href="https://www.youtube.com/results?search_query=pinsons+darwin+gal%C3%A1pagos" target="_blank" class="video-card">
+      <div class="video-thumb">▶</div>
+      <div>
+        <div class="video-title">Recherche : « pinsons de Darwin Galápagos »</div>
+        <div class="video-meta">Sélection diversifiante en action</div>
+      </div>
+    </a>
+    <a href="https://www.youtube.com/results?search_query=s%C3%A9lection+sexuelle+paon+evolution" target="_blank" class="video-card">
+      <div class="video-thumb">▶</div>
+      <div>
+        <div class="video-title">Recherche : « sélection sexuelle paon »</div>
+        <div class="video-meta">Comprendre le paradoxe du handicap</div>
+      </div>
+    </a>
+  </div>
+
+  <div class="callout callout-danger" style="margin-top:24px;">
+    <div class="callout-title"><span class="icon">⚡</span>Stratégie ARES (-0,33 par mauvaise réponse)</div>
+    <ul>
+      <li>Hésitation pure ? <strong>Ne réponds pas</strong> (espérance = 0)</li>
+      <li>Tu peux éliminer 2 propositions ? <strong>Réponds</strong> (espérance ≈ +0,33)</li>
+      <li>Pour ce chapitre : <strong>relis 2× la formulation</strong> avant de cocher (piège Lamarck/Darwin)</li>
+      <li>Méfie-toi des verbes : « <em>développe</em> », « <em>acquiert</em> », « <em>s'adapte</em> » → souvent du Lamarck déguisé</li>
+    </ul>
+  </div>
+
+  <div style="text-align:center; margin-top:40px;">
+    <a href="J19_QCM_Interactif.html" style="display:inline-block; padding:14px 28px; background:var(--mnemo); color:white; text-decoration:none; border-radius:var(--radius-sm); font-weight:600;">🎯 Lancer le QCM →</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  J19 — Évolution : Lamarck vs Darwin · Module C · Concours ARES Médecine/Dentisterie 2026
+</footer>
+
+<script>
+const tabBtns = document.querySelectorAll('.tab-btn');
+const panels = document.querySelectorAll('.panel');
+tabBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const target = btn.dataset.tab;
+    tabBtns.forEach(b => b.classList.toggle('active', b === btn));
+    panels.forEach(p => p.classList.toggle('active', p.id === target));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+
+const flashcards = [
+  ["Définition du fixisme", "Vision selon laquelle les espèces sont immuables et ont été créées telles quelles. Dominant aux XVIIIᵉ-XIXᵉ siècles."],
+  ["Qu'est-ce que le catastrophisme de Cuvier ?", "Théorie selon laquelle plusieurs grandes catastrophes (« déluges ») successives auraient été suivies de recolonisations / re-créations. Variante du fixisme."],
+  ["Date du Lamarckisme", "1809 — Jean-Baptiste de Lamarck propose le « transformisme »"],
+  ["Les 2 piliers du Lamarckisme", "① Loi de l'usage / non-usage des organes ② Hérédité des caractères acquis"],
+  ["Pourquoi le Lamarckisme est-il faux ?", "Aucune preuve expérimentale de l'hérédité des caractères acquis. Les modifications subies par un individu (musculature, blessures) ne se transmettent pas génétiquement."],
+  ["Date du Darwinisme", "1859 — Charles Darwin publie « De l'origine des espèces »"],
+  ["Les 4 piliers du Darwinisme", "① Variabilité préexistante ② Sélection naturelle ③ Hérédité (innée) ④ Évolution graduelle sur de longues périodes"],
+  ["Définition de l'adaptation (Darwin)", "Dispositif qui permet à un organisme de SURVIVRE et de SE REPRODUIRE dans son environnement"],
+  ["Différence-clé Lamarck / Darwin", "Lamarck : l'individu se modifie pour s'adapter, puis transmet. Darwin : la diversité préexiste, l'environnement sélectionne les mieux adaptés."],
+  ["Qu'est-ce que la sélection directionnelle ?", "Un seul phénotype extrême devient avantageux. La distribution se déplace vers cet extrême. Ex : phalène du bouleau."],
+  ["Qu'est-ce que la sélection stabilisante ?", "Le phénotype moyen est avantagé, les extrêmes éliminés. La distribution se resserre. Ex : poids des nouveaux-nés humains."],
+  ["Qu'est-ce que la sélection diversifiante ?", "Les 2 phénotypes extrêmes sont avantagés, le moyen disparaît. La distribution se dédouble. Ex : pinsons de Darwin."],
+  ["Définition de la sélection sexuelle", "Mécanisme de la sélection naturelle qui porte sur la capacité à se REPRODUIRE (pas la survie). Explique le dimorphisme sexuel."],
+  ["Pourquoi la queue du paon est-elle un paradoxe ?", "C'est un handicap pour la survie (lourde, voyante) mais un avantage pour la reproduction (préférée des femelles). La sélection sexuelle peut donc maintenir un caractère contre-productif pour la survie."],
+  ["Que se passe-t-il chez les guppys avec/sans prédateurs ?", "Sans prédateur : mâles tachetés gagnent (sélection sexuelle). Avec prédateur : mâles ternes gagnent (sélection de survie). Conflit des 2 sélections."],
+  ["Date et autre nom du néodarwinisme", "1930-1940 — appelé aussi « théorie synthétique »"],
+  ["Pourquoi appelle-t-on le néodarwinisme « théorie synthétique » ?", "Parce qu'il intègre Darwin + plusieurs disciplines : génétique mendélienne, paléontologie, biogéographie, taxinomie."],
+  ["Quelle est l'unité de l'évolution selon le néodarwinisme ?", "La POPULATION (et non l'individu)"],
+  ["Comment mesure-t-on l'évolution selon le néodarwinisme ?", "Par les variations des fréquences alléliques dans la population au cours du temps"],
+  ["Différence micro-évolution / macro-évolution", "Micro-évolution = variations des fréquences alléliques dans une population. Macro-évolution = accumulation de micro-évolutions sur des temps géologiques, conduisant à de nouvelles espèces."]
+];
+
+const grid = document.getElementById('flashcardGrid');
+flashcards.forEach(([q, a]) => {
+  const card = document.createElement('div');
+  card.className = 'flashcard';
+  card.innerHTML = `
+    <div class="flashcard-inner">
+      <div class="flashcard-face flashcard-front">
+        <span class="flashcard-hint">Question</span>
+        ${q}
+      </div>
+      <div class="flashcard-face flashcard-back">
+        <span class="flashcard-hint">Réponse</span>
+        ${a}
+      </div>
+    </div>`;
+  card.addEventListener('click', () => card.classList.toggle('flipped'));
+  grid.appendChild(card);
+});
+</script>
+</body>
+</html>

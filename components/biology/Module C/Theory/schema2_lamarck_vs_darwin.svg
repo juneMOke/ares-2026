@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" font-family="-apple-system, 'Segoe UI', sans-serif">
+  <style>
+    .title { font-size: 26px; font-weight: 700; fill: #1F1F1D; }
+    .subtitle { font-size: 14px; fill: #8A8A85; }
+    .h-cell { font-size: 16px; font-weight: 700; }
+    .row { font-size: 13.5px; }
+  </style>
+
+  <text x="600" y="40" text-anchor="middle" class="title">Lamarck vs Darwin — face à face</text>
+  <text x="600" y="62" text-anchor="middle" class="subtitle">LE tableau à mémoriser : 80 % des questions pièges du concours portent là-dessus</text>
+
+  <!-- Header -->
+  <g transform="translate(60,90)">
+    <!-- Colonnes -->
+    <rect x="0"   y="0" width="280" height="50" fill="#1F1F1D"/>
+    <rect x="280" y="0" width="400" height="50" fill="#BA7517"/>
+    <rect x="680" y="0" width="400" height="50" fill="#0F6E56"/>
+    <text x="140" y="32" text-anchor="middle" fill="white" class="h-cell">Critère</text>
+    <text x="480" y="32" text-anchor="middle" fill="white" class="h-cell">LAMARCK (1809)</text>
+    <text x="880" y="32" text-anchor="middle" fill="white" class="h-cell">DARWIN (1859)</text>
+  </g>
+
+  <!-- Lignes -->
+  <g transform="translate(60,140)">
+    <!-- Ligne 1 : Variabilité -->
+    <rect x="0"   y="0" width="280" height="55" fill="#F1EFE8"/>
+    <rect x="280" y="0" width="400" height="55" fill="#FAEEDA"/>
+    <rect x="680" y="0" width="400" height="55" fill="#E1F5EE"/>
+    <text x="14" y="32" class="h-cell" fill="#1F1F1D">Origine de la variation</text>
+    <foreignObject x="294" y="6" width="372" height="46">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:13.5px; color:#5C3909; line-height:1.4;">
+        <b>L'environnement crée le besoin</b> → l'organe s'adapte au cours de la vie
+      </div>
+    </foreignObject>
+    <foreignObject x="694" y="6" width="372" height="46">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:13.5px; color:#04342C; line-height:1.4;">
+        <b>La variation pré-existe</b> dans la population (différences innées)
+      </div>
+    </foreignObject>
+
+    <!-- Ligne 2 -->
+    <rect x="0"   y="55" width="280" height="55" fill="#FAFAF7"/>
+    <rect x="280" y="55" width="400" height="55" fill="#FCF7EB"/>
+    <rect x="680" y="55" width="400" height="55" fill="#EEFAF4"/>
+    <text x="14" y="87" class="h-cell" fill="#1F1F1D">Mécanisme moteur</text>
+    <foreignObject x="294" y="61" width="372" height="46">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:13.5px; color:#5C3909; line-height:1.4;">
+        <b>Usage / non-usage</b> des organes (ce qui sert se développe, ce qui ne sert pas s'atrophie)
+      </div>
+    </foreignObject>
+    <foreignObject x="694" y="61" width="372" height="46">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:13.5px; color:#04342C; line-height:1.4;">
+        <b>Sélection naturelle</b> : l'environnement <i>filtre</i> les individus déjà variables
+      </div>
+    </foreignObject>
+
+    <!-- Ligne 3 -->
+    <rect x="0"   y="110" width="280" height="55" fill="#F1EFE8"/>
+    <rect x="280" y="110" width="400" height="55" fill="#FAEEDA"/>
+    <rect x="680" y="110" width="400" height="55" fill="#E1F5EE"/>
+    <text x="14" y="142" class="h-cell" fill="#1F1F1D">Hérédité</text>
+    <foreignObject x="294" y="116" width="372" height="46">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:13.5px; color:#5C3909; line-height:1.4;">
+        <b>Hérédité des caractères ACQUIS</b> au cours de la vie → ✗ FAUX
+      </div>
+    </foreignObject>
+    <foreignObject x="694" y="116" width="372" height="46">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:13.5px; color:#04342C; line-height:1.4;">
+        <b>Hérédité des caractères INNÉS</b> (génétiques) → ✓ correct
+      </div>
+    </foreignObject>
+
+    <!-- Ligne 4 -->
+    <rect x="0"   y="165" width="280" height="55" fill="#FAFAF7"/>
+    <rect x="280" y="165" width="400" height="55" fill="#FCF7EB"/>
+    <rect x="680" y="165" width="400" height="55" fill="#EEFAF4"/>
+    <text x="14" y="197" class="h-cell" fill="#1F1F1D">Direction de l'évolution</text>
+    <foreignObject x="294" y="171" width="372" height="46">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:13.5px; color:#5C3909; line-height:1.4;">
+        <b>Orientée</b> par le besoin (« volonté » de l'organisme)
+      </div>
+    </foreignObject>
+    <foreignObject x="694" y="171" width="372" height="46">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:13.5px; color:#04342C; line-height:1.4;">
+        <b>Aveugle / sans but</b> — ce sont les pressions environnementales qui sélectionnent
+      </div>
+    </foreignObject>
+
+    <!-- Ligne 5 -->
+    <rect x="0"   y="220" width="280" height="55" fill="#F1EFE8"/>
+    <rect x="280" y="220" width="400" height="55" fill="#FAEEDA"/>
+    <rect x="680" y="220" width="400" height="55" fill="#E1F5EE"/>
+    <text x="14" y="252" class="h-cell" fill="#1F1F1D">Rythme</text>
+    <foreignObject x="294" y="226" width="372" height="46">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:13.5px; color:#5C3909; line-height:1.4;">
+        Graduelle, à l'échelle de quelques générations
+      </div>
+    </foreignObject>
+    <foreignObject x="694" y="226" width="372" height="46">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:13.5px; color:#04342C; line-height:1.4;">
+        Graduelle, sur de très longues périodes (millions d'années)
+      </div>
+    </foreignObject>
+
+    <!-- Ligne 6 -->
+    <rect x="0"   y="275" width="280" height="55" fill="#FAFAF7"/>
+    <rect x="280" y="275" width="400" height="55" fill="#FCF7EB"/>
+    <rect x="680" y="275" width="400" height="55" fill="#EEFAF4"/>
+    <text x="14" y="298" class="h-cell" fill="#1F1F1D">Validité aujourd'hui</text>
+    <text x="14" y="318" font-size="11" fill="#8A8A85">au regard de la génétique</text>
+    <foreignObject x="294" y="281" width="372" height="46">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:13.5px; color:#A32D2D; line-height:1.4;">
+        <b>✗ RÉFUTÉE</b> — pas de transmission des caractères acquis
+      </div>
+    </foreignObject>
+    <foreignObject x="694" y="281" width="372" height="46">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:13.5px; color:#0F6E56; line-height:1.4;">
+        <b>✓ VALIDÉE et complétée</b> par le néodarwinisme + génétique
+      </div>
+    </foreignObject>
+  </g>
+
+  <!-- Bordures du tableau -->
+  <g stroke="#1F1F1D" stroke-width="1.2" fill="none">
+    <rect x="60" y="90" width="1080" height="385"/>
+    <line x1="340" y1="140" x2="340" y2="475"/>
+    <line x1="740" y1="140" x2="740" y2="475"/>
+    <line x1="60" y1="195" x2="1140" y2="195"/>
+    <line x1="60" y1="250" x2="1140" y2="250"/>
+    <line x1="60" y1="305" x2="1140" y2="305"/>
+    <line x1="60" y1="360" x2="1140" y2="360"/>
+    <line x1="60" y1="415" x2="1140" y2="415"/>
+  </g>
+
+  <!-- Mnémo bottom -->
+  <g transform="translate(60,510)">
+    <rect width="1080" height="170" rx="14" fill="#EEEDFE" stroke="#534AB7" stroke-width="2"/>
+    <text x="540" y="34" text-anchor="middle" font-size="14" font-weight="700" fill="#534AB7" letter-spacing="0.15em">ASTUCE MNÉMOTECHNIQUE</text>
+    <text x="540" y="74" text-anchor="middle" font-size="26" font-weight="700" fill="#26215C" font-family="Georgia, serif">« LAMA-rck Acquiert · DARwin Devient déjà différent »</text>
+    <foreignObject x="40" y="92" width="1000" height="70">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:14px; color:#26215C; line-height:1.6; text-align:center;">
+        <b>L</b>amarck → <b>L</b>'organe se modifie au cours de la vie (caractères <b>A</b>cquis transmis)<br/>
+        <b>D</b>arwin → <b>D</b>iversité <b>D</b>éjà présente · le milieu trie · seuls les mieux <b>D</b>otés survivent
+      </div>
+    </foreignObject>
+  </g>
+</svg>

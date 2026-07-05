@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QCM J18 — Morgan & Pedigrees | ARES 2026</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #FAFAF7; --bg-card: #FFFFFF; --bg-soft: #F1EFE8;
+    --ink: #1F1F1D; --ink-soft: #4A4A47; --muted: #8A8A85;
+    --line: rgba(0,0,0,0.08);
+    --primary: #2E75B6; --primary-soft: #E6F1FB;
+    --success: #1D9E75; --success-bg: #E1F5EE; --success-deep: #04342C;
+    --error: #D14545; --error-bg: #FCEBEB; --error-deep: #501313;
+    --warn: #BA7517; --warn-bg: #FAEEDA;
+    --mnemo: #534AB7; --mnemo-bg: #EEEDFE;
+    --font-display: Georgia, 'Times New Roman', serif;
+    --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    --radius: 12px; --radius-sm: 8px;
+    --shadow: 0 2px 8px rgba(0,0,0,0.06), 0 12px 32px rgba(0,0,0,0.06);
+  }
+  body { font-family: var(--font-body); color: var(--ink); background: var(--bg); line-height: 1.6; min-height: 100vh; }
+  header { background: linear-gradient(135deg, #0F6E56 0%, #534AB7 100%); color: white; padding: 36px 24px; text-align: center; }
+  header h1 { font-family: var(--font-display); font-size: clamp(28px, 4vw, 40px); font-weight: 700; }
+  header .subtitle { opacity: 0.85; margin-top: 6px; font-size: 15px; }
+  main { max-width: 820px; margin: 0 auto; padding: 32px 20px 80px; }
+  .progress-wrap { background: var(--bg-card); border-radius: var(--radius); padding: 20px 24px; margin-bottom: 24px; box-shadow: var(--shadow); position: sticky; top: 16px; z-index: 10; }
+  .progress-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .progress-label { font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); font-weight: 600; }
+  .progress-stats { display: flex; gap: 16px; font-size: 14px; font-weight: 500; }
+  .stat-good { color: var(--success); }
+  .stat-bad { color: var(--error); }
+  .stat-skip { color: var(--muted); }
+  .progress-bar { height: 6px; background: var(--bg-soft); border-radius: 3px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--mnemo), var(--success)); transition: width 0.4s ease; width: 0%; }
+  .question { background: var(--bg-card); border-radius: var(--radius); padding: 28px 32px; margin-bottom: 24px; box-shadow: var(--shadow); border-left: 4px solid var(--ink); transition: border-color 0.3s; }
+  .question.answered-correct { border-left-color: var(--success); }
+  .question.answered-wrong { border-left-color: var(--error); }
+  .question.answered-skipped { border-left-color: var(--warn); }
+  .q-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; gap: 12px; }
+  .q-number { background: var(--ink); color: white; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; flex-shrink: 0; font-size: 14px; }
+  .q-text { font-size: 17px; font-weight: 500; color: var(--ink); line-height: 1.5; }
+  .q-text code { background: var(--bg-soft); padding: 2px 6px; border-radius: 4px; font-size: 15px; font-family: monospace; }
+  .options { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+  .option { display: flex; align-items: flex-start; gap: 14px; padding: 14px 18px; border: 2px solid var(--line); border-radius: var(--radius-sm); background: var(--bg-card); cursor: pointer; transition: all 0.15s ease; font-size: 15px; color: var(--ink-soft); }
+  .option:hover:not(.disabled) { border-color: var(--mnemo); background: var(--mnemo-bg); color: var(--ink); }
+  .option.disabled { cursor: not-allowed; pointer-events: none; }
+  .option-letter { width: 28px; height: 28px; border-radius: 50%; background: var(--bg-soft); color: var(--ink); display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 13px; flex-shrink: 0; }
+  .option-text { flex: 1; line-height: 1.45; }
+  .option-text code { background: rgba(0,0,0,0.05); padding: 1px 5px; border-radius: 3px; font-family: monospace; }
+  .option.correct { border-color: var(--success); background: var(--success-bg); color: var(--success-deep); }
+  .option.correct .option-letter { background: var(--success); color: white; }
+  .option.wrong { border-color: var(--error); background: var(--error-bg); color: var(--error-deep); }
+  .option.wrong .option-letter { background: var(--error); color: white; }
+  .actions { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+  .btn { padding: 10px 18px; border: none; border-radius: var(--radius-sm); font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer; transition: all 0.15s; }
+  .btn-skip { background: var(--bg-soft); color: var(--ink-soft); }
+  .btn-skip:hover { background: var(--warn-bg); color: var(--warn); }
+  .btn-skip:disabled { opacity: 0.4; cursor: not-allowed; }
+  .feedback { margin-top: 18px; padding: 18px 22px; border-radius: var(--radius-sm); border-left: 4px solid; font-size: 14.5px; line-height: 1.6; display: none; animation: slideIn 0.3s ease; }
+  .feedback.show { display: block; }
+  @keyframes slideIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+  .feedback-header { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; margin-bottom: 10px; }
+  .feedback-correct { background: var(--success-bg); border-color: var(--success); color: var(--success-deep); }
+  .feedback-wrong { background: var(--error-bg); border-color: var(--error); color: var(--error-deep); }
+  .feedback-skip { background: var(--warn-bg); border-color: var(--warn); color: #5C3909; }
+  .feedback-trap { background: rgba(255,255,255,0.6); padding: 10px 14px; border-radius: 6px; margin-top: 12px; font-size: 13.5px; border-left: 3px solid var(--mnemo); }
+  .feedback-trap::before { content: "🪤 Piège : "; font-weight: 600; color: var(--mnemo); }
+  .breakdown { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(0,0,0,0.1); }
+  .breakdown-title { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: inherit; opacity: 0.7; margin-bottom: 10px; font-weight: 600; }
+  .breakdown-item { display: flex; gap: 10px; padding: 8px 0; font-size: 13.5px; line-height: 1.5; }
+  .breakdown-letter { font-weight: 700; flex-shrink: 0; width: 22px; }
+  .final-card { background: var(--bg-card); border-radius: var(--radius); padding: 40px; box-shadow: var(--shadow); text-align: center; display: none; margin-top: 32px; }
+  .final-card.show { display: block; }
+  .final-card h2 { font-family: var(--font-display); font-size: 32px; margin-bottom: 12px; }
+  .score-big { font-family: var(--font-display); font-size: 72px; font-weight: 700; margin: 20px 0; line-height: 1; }
+  .score-out-of { font-size: 24px; color: var(--muted); font-weight: 400; }
+  .score-points { font-size: 16px; color: var(--ink-soft); margin-bottom: 24px; }
+  .score-points strong { font-size: 22px; color: var(--ink); }
+  .verdict { display: inline-block; padding: 8px 20px; border-radius: 999px; font-weight: 600; margin-bottom: 24px; }
+  .verdict-excellent { background: var(--success-bg); color: var(--success-deep); }
+  .verdict-good { background: var(--primary-soft); color: #0C447C; }
+  .verdict-medium { background: var(--warn-bg); color: #5C3909; }
+  .verdict-low { background: var(--error-bg); color: var(--error-deep); }
+  .breakdown-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 14px; margin: 28px 0; }
+  .stat-card { padding: 16px; border-radius: var(--radius-sm); background: var(--bg-soft); }
+  .stat-num { font-size: 32px; font-weight: 700; line-height: 1; }
+  .stat-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-top: 4px; font-weight: 600; }
+  .restart-btn { background: var(--ink); color: white; padding: 14px 32px; font-size: 15px; font-weight: 600; border-radius: var(--radius-sm); border: none; cursor: pointer; margin-top: 12px; }
+  .intro { background: var(--bg-card); border-radius: var(--radius); padding: 28px 32px; margin-bottom: 24px; box-shadow: var(--shadow); border-left: 4px solid var(--mnemo); }
+  .intro h2 { font-family: var(--font-display); font-size: 22px; margin-bottom: 12px; }
+  .intro ul { margin-left: 20px; margin-top: 8px; }
+  .intro li { margin: 4px 0; font-size: 14.5px; }
+  .intro strong { color: var(--mnemo); }
+  @media (max-width: 600px) {
+    .question { padding: 22px 20px; }
+    .option { padding: 12px 14px; font-size: 14px; }
+    .score-big { font-size: 56px; }
+  }
+</style>
+</head>
+<body>
+<style>
+.ares-nav{position:sticky;top:0;z-index:99999;background:rgba(255,255,255,0.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,0,0,0.09);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;}
+.ares-nav-inner{max-width:1100px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.ares-nav-home{font-weight:700;font-size:15px;color:#1F1F1D;text-decoration:none;letter-spacing:-0.01em;}
+.ares-nav-links{display:flex;gap:4px;flex-wrap:wrap;}
+.ares-nav-links a{font-size:13.5px;font-weight:600;color:#4A4A47;text-decoration:none;padding:6px 14px;border-radius:999px;transition:all .15s ease;}
+.ares-nav-links a:hover{background:rgba(0,0,0,0.06);color:#1F1F1D;}
+.ares-nav-links a.active{background:#1F1F1D;color:#fff;}
+@media (max-width:600px){.ares-nav-inner{padding:8px 16px;}.ares-nav-home{font-size:14px;}.ares-nav-links a{padding:5px 10px;font-size:12.5px;}}
+</style>
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="../../index.html">🧬 Biologie · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../../../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <a href="../../index.html">Accueil</a>
+    <a href="../../Module%20A/Th%C3%A9orie/index/Index.html">Module A</a>
+    <a href="index.html" class="active">Module B</a>
+    <a href="../../Module%20C/Theory/index.html">Module C</a>
+  </div>
+</div></nav>
+
+
+<header>
+  <h1>QCM J18 — Morgan & Pedigrees</h1>
+  <div class="subtitle">15 questions style ARES · Module B · Concours 2026 · QCM final 🎓</div>
+</header>
+
+<main>
+
+<div class="intro">
+  <h2>📌 Avant de commencer</h2>
+  <p><strong>Format ARES :</strong> 1 seule bonne réponse par question.</p>
+  <p><strong>Barème :</strong> +1 point bonne réponse · −0,33 mauvaise réponse · 0 sans réponse</p>
+  <ul>
+    <li>Pour les pedigrees : applique la <strong>méthode 4 étapes</strong> (saut → sexe → règles → génotypes)</li>
+    <li>Saut de génération → <strong>récessif</strong> · Pas de saut → <strong>dominant</strong></li>
+    <li>Plus de fils malades → <strong>récessif lié à X</strong> · Plus de filles atteintes → <strong>dominant lié à X</strong></li>
+    <li>Pour Morgan : ratio test cross 1:1:1:1 = <strong>indépendants</strong> · ratio déséquilibré = <strong>liés</strong></li>
+  </ul>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-top">
+    <span class="progress-label">Progression</span>
+    <div class="progress-stats">
+      <span class="stat-good">✓ <span id="countGood">0</span></span>
+      <span class="stat-bad">✗ <span id="countBad">0</span></span>
+      <span class="stat-skip">– <span id="countSkip">0</span></span>
+    </div>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+</div>
+
+<div id="questions"></div>
+
+<div class="final-card" id="finalCard">
+  <h2>🎯 Résultats</h2>
+  <div class="verdict" id="verdict"></div>
+  <div class="score-big"><span id="scoreGood">0</span><span class="score-out-of">/15</span></div>
+  <div class="score-points">Score ARES : <strong id="scorePoints">0</strong> points</div>
+  <div class="breakdown-stats">
+    <div class="stat-card"><div class="stat-num" style="color:var(--success);" id="finalGood">0</div><div class="stat-label">Bonnes</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:var(--error);" id="finalBad">0</div><div class="stat-label">Mauvaises</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:var(--muted);" id="finalSkip">0</div><div class="stat-label">Passées</div></div>
+  </div>
+  <p id="advice" style="color:var(--ink-soft); font-size:15px; max-width:520px; margin:0 auto;"></p>
+  <button class="restart-btn" onclick="location.reload()">🔄 Refaire le QCM</button>
+</div>
+
+</main>
+
+<script>
+const QUESTIONS = [
+  {
+    q: "Selon Morgan, dans quel cas la 2ᵉ loi de Mendel (assortiment indépendant) ne s'applique-t-elle PAS ?",
+    options: [
+      "Quand les 2 gènes sont sur des chromosomes différents",
+      "Quand les 2 gènes sont sur le même chromosome ET proches l'un de l'autre",
+      "Quand l'un des allèles est dominant et l'autre récessif",
+      "Quand on étudie 2 caractères chez la même espèce"
+    ],
+    correct: 1,
+    explain: {
+      correct: "Exact. Morgan a découvert que des gènes proches sur le même chromosome sont LIÉS et transmis ensemble (sans assortiment indépendant).",
+      a: "Faux : c'est justement le cas où Mendel n°2 fonctionne parfaitement.",
+      c: "Faux : la dominance/récessivité concerne la 1ʳᵉ loi de Mendel, pas la 2ᵉ.",
+      d: "Faux : Mendel a justement étudié 2 caractères chez les pois — la loi 2 fonctionnait car ces gènes étaient sur des chromosomes différents."
+    },
+    trap: "Mendel n°2 a 2 conditions : gènes sur chromosomes différents OU sur le même chromosome mais TRÈS éloignés."
+  },
+  {
+    q: "Quand a lieu le crossing-over (= enjambement) ?",
+    options: [
+      "Pendant la mitose, en métaphase",
+      "Pendant la prophase I de méiose I, lors de la formation des tétrades",
+      "Pendant la prophase II de méiose II",
+      "Lors de la fécondation"
+    ],
+    correct: 1,
+    explain: {
+      correct: "Exact. Le crossing-over a lieu en prophase I de méiose I, durant la formation des tétrades (4 chromatides associées). C'est un mécanisme de brassage génétique majeur.",
+      a: "Faux : la mitose ne fait pas de crossing-over (les chromosomes ne s'apparient pas).",
+      c: "Faux : pas de crossing-over en méiose II (les chromosomes ne sont plus appariés).",
+      d: "Faux : la fécondation se contente de réunir 2 gamètes, sans modifier leur ADN."
+    },
+    trap: "Rappel Module A : prophase I → tétrades → crossing-over. À ne pas confondre avec la mitose."
+  },
+  {
+    q: "Pour 2 gènes A et B, on effectue un test cross AaBb × aabb. On obtient sur 400 descendants : 100 AB, 102 Ab, 98 aB, 100 ab. Que peut-on conclure ?",
+    options: [
+      "Les gènes A et B sont fortement liés",
+      "Les gènes A et B sont indépendants (chromosomes différents ou très éloignés)",
+      "Le crossing-over a été particulièrement efficace",
+      "On ne peut rien conclure"
+    ],
+    correct: 1,
+    explain: {
+      correct: "Le ratio est environ 1:1:1:1 (chaque catégorie ≈ 100). C'est le ratio attendu si Mendel n°2 s'applique → gènes indépendants.",
+      a: "Faux : si les gènes étaient liés, on aurait beaucoup plus de parentaux que de recombinés.",
+      c: "Faux : un crossing-over maximalement efficace donne 50/50 (équivalent à indépendant).",
+      d: "Faux : le ratio 1:1:1:1 est très informatif → gènes indépendants."
+    },
+    trap: "Ratio 1:1:1:1 = indépendants. Ratio déséquilibré (parentaux ≫ recombinés) = liés."
+  },
+  {
+    q: "On observe sur 300 descendants d'un test cross AaBb × aabb : 130 AB, 17 Ab, 23 aB, 130 ab. Que peut-on conclure ?",
+    options: [
+      "Les gènes sont indépendants",
+      "Les gènes sont liés (sur le même chromosome, proches)",
+      "Mendel a été falsifié dans cette expérience",
+      "Le test cross n'a pas fonctionné"
+    ],
+    correct: 1,
+    explain: {
+      correct: "260 parentaux (AB+ab) vs 40 recombinés (Ab+aB) : très déséquilibré. Les gènes sont liés. Taux de recombinaison ≈ 40/300 ≈ 13%.",
+      a: "Faux : si indépendants, on aurait ~75/75/75/75.",
+      c: "Faux : Mendel reste valable, mais sa loi n°2 ne s'applique qu'aux gènes indépendants.",
+      d: "Faux : le test cross fonctionne — il révèle simplement la liaison."
+    },
+    trap: "Plus le ratio s'éloigne de 1:1:1:1, plus les gènes sont liés (proches)."
+  },
+  {
+    q: "Dans la notation de Morgan, comment écrit-on l'allèle sauvage du gène White (yeux blancs) chez la drosophile ?",
+    options: [
+      "W",
+      "w",
+      "w⁺",
+      "Sauvage"
+    ],
+    correct: 2,
+    explain: {
+      correct: "L'allèle est noté avec la 1ʳᵉ lettre du mutant (w pour white). Le « + » en exposant indique l'allèle sauvage (yeux rouges).",
+      a: "Faux : la majuscule W n'est pas la convention Morgan (c'est Mendel pour le dominant).",
+      b: "Faux : w est l'allèle MUTANT (yeux blancs), pas sauvage.",
+      d: "Faux : on note avec une lettre, pas un mot."
+    },
+    trap: "Morgan ≠ Mendel : Morgan utilise la 1ʳᵉ lettre du mutant, pas du dominant. Le sauvage est noté avec le « + »."
+  },
+  {
+    q: "Dans un pedigree, quel symbole représente une femme porteuse saine ?",
+    options: [
+      "Cercle vide ○",
+      "Cercle plein ●",
+      "Cercle vide avec point central (○ avec point au milieu)",
+      "Carré vide"
+    ],
+    correct: 2,
+    explain: {
+      correct: "Un cercle vide avec un point au milieu = femme phénotypiquement saine, mais hétérozygote (porteuse). Symbole utilisé surtout pour les maladies récessives liées à X.",
+      a: "Faux : ○ = femme saine homozygote (non porteuse).",
+      b: "Faux : ● = femme malade.",
+      d: "Faux : carré = homme."
+    },
+    trap: "Important pour les pedigrees de daltonisme/hémophilie : la mère porteuse a ce symbole."
+  },
+  {
+    q: "Dans un pedigree, on observe : 2 parents sains qui ont 4 enfants — 1 garçon malade, 1 garçon sain, 1 fille malade, 1 fille saine. De quel mode de transmission s'agit-il très probablement ?",
+    options: [
+      "Dominant autosomique",
+      "Récessif autosomique",
+      "Récessif lié à X",
+      "Dominant lié à X"
+    ],
+    correct: 1,
+    explain: {
+      correct: "1) Saut de génération (parents sains → enfants malades) → récessif. 2) ♀ et ♂ atteints équitablement → autosomique. Conclusion : récessif autosomique.",
+      a: "Faux : si dominant, un parent serait malade.",
+      c: "Faux : si récessif lié à X, on aurait surtout des garçons malades. Ici 1 fille atteinte sans père malade = impossible (règle d'or).",
+      d: "Faux : si dominant, pas de saut. Et si lié à X, on aurait soit que des filles atteintes (père malade), soit pas de saut."
+    },
+    trap: "Méthode 4 étapes : saut + sexes équivalents = récessif autosomique. Mucoviscidose typique."
+  },
+  {
+    q: "Dans un pedigree, la maladie est présente à chaque génération (jamais de saut), et on compte autant de garçons que de filles atteints. De quel mode s'agit-il ?",
+    options: [
+      "Récessif autosomique",
+      "Dominant autosomique",
+      "Récessif lié à X",
+      "Lié à Y"
+    ],
+    correct: 1,
+    explain: {
+      correct: "Pas de saut → dominant. Sexes équivalents → autosomique. Conclusion : dominant autosomique. Exemple type : maladie de Huntington.",
+      a: "Faux : récessif → saut de génération possible.",
+      c: "Faux : récessif → saut. Lié à X → fils ++.",
+      d: "Faux : lié à Y → uniquement des hommes atteints."
+    },
+    trap: "Pas de saut + sexes équivalents = dominant autosomique. Souvent transmis de père/mère malade à 1/2 enfants."
+  },
+  {
+    q: "Dans une famille, sur 8 garçons cousins, 4 sont atteints d'une maladie. Sur les 6 filles cousines, aucune n'est atteinte. Quel est le mode probable ?",
+    options: [
+      "Récessif autosomique",
+      "Dominant autosomique",
+      "Récessif lié à X",
+      "Dominant lié à X"
+    ],
+    correct: 2,
+    explain: {
+      correct: "Bcp plus de garçons atteints (4/8 = 50%) que de filles (0/6) → suspect récessif lié à X. Une mère porteuse aura ~50% de fils malades.",
+      a: "Faux : récessif autosomique → ratio ♀/♂ équivalent.",
+      b: "Faux : pas le profil d'un dominant (il y aurait des malades à chaque génération).",
+      d: "Faux : dominant lié à X → ce sont les FILLES qui sont surreprésentées."
+    },
+    trap: "Profil typique : daltonisme. ~50% des fils porteurs sont atteints, peu de filles."
+  },
+  {
+    q: "Dans un pedigree, le père est malade. Toutes ses 4 filles sont atteintes mais aucun de ses 3 fils. Quel est le mode probable ?",
+    options: [
+      "Récessif lié à X",
+      "Dominant lié à X",
+      "Lié à Y",
+      "Récessif autosomique"
+    ],
+    correct: 1,
+    explain: {
+      correct: "Père malade → toutes filles atteintes (100%) ET aucun fils → signature parfaite du DOMINANT lié à X. Le père Xᴰ Y (D = dominant malade) donne Xᴰ à toutes ses filles, et Y à tous ses fils.",
+      a: "Faux : récessif lié à X → père malade → toutes filles PORTEUSES (saines), pas atteintes.",
+      c: "Faux : lié à Y → tous fils atteints (par le Y), aucune fille atteinte. Ici c'est l'inverse.",
+      d: "Faux : aucune raison que toutes les filles soient atteintes et aucun fils."
+    },
+    trap: "Signature unique : père malade → 100% filles atteintes + 0% fils. Cas du rachitisme vitamino-résistant."
+  },
+  {
+    q: "Dans une famille, une fille est atteinte de daltonisme (récessif lié à X). Que peut-on conclure sur son père ?",
+    options: [
+      "Le père est forcément daltonien",
+      "Le père peut être sain ou daltonien",
+      "Le père est forcément porteur sain",
+      "Aucune information"
+    ],
+    correct: 0,
+    explain: {
+      correct: "Fille X^d X^d nécessite X^d des 2 parents. Le père doit avoir transmis X^d → il est X^d Y → forcément daltonien. RÈGLE D'OR.",
+      b: "Faux : si le père était sain (X^D Y), la fille aurait au moins un X^D → pas malade.",
+      c: "Faux : un homme ne peut PAS être porteur sain pour les gènes liés à X (hémizygote). Soit X^D Y (sain), soit X^d Y (malade).",
+      d: "Faux : on a au contraire une certitude (père malade)."
+    },
+    trap: "Règle d'or à connaître par cœur : fille malade par maladie récessive liée à X ⟹ père forcément malade."
+  },
+  {
+    q: "Dans la maladie de Huntington (dominante autosomique), quel(s) génotype(s) un individu malade peut-il avoir ?",
+    options: [
+      "mm (homozygote récessif)",
+      "MM ou Mm",
+      "Uniquement MM",
+      "Uniquement Mm"
+    ],
+    correct: 1,
+    explain: {
+      correct: "M = allèle dominant malade. L'individu est malade dès qu'il a au moins un M → MM (homozygote dominant) ou Mm (hétérozygote).",
+      a: "Faux : mm = homozygote récessif → SAIN dans une maladie dominante.",
+      c: "Faux : Mm est aussi malade (l'allèle dominant suffit).",
+      d: "Faux : MM est aussi malade (homozygote dominant)."
+    },
+    trap: "Pour une maladie dominante : 1 seul allèle malade suffit. Pas de porteur sain possible."
+  },
+  {
+    q: "Dans une maladie récessive autosomique (mucoviscidose), un couple a un enfant malade. Quels sont les génotypes les plus probables des 2 parents ?",
+    options: [
+      "Les 2 parents sont aa (malades)",
+      "1 parent AA et 1 parent aa",
+      "Les 2 parents sont Aa (porteurs sains hétérozygotes)",
+      "1 parent Aa et 1 parent AA"
+    ],
+    correct: 2,
+    explain: {
+      correct: "Enfant aa = a reçu a des 2 parents. Si les parents sont sains (cas typique mucoviscidose), ils ont aussi un A → Aa × Aa. Probabilité d'enfant malade = 1/4.",
+      a: "Faux : 2 parents aa seraient eux-mêmes malades. Dans la mucoviscidose, c'est rare (la maladie réduit la fertilité).",
+      b: "Faux : si un parent est AA, il transmet A → l'enfant aura au moins un A → pas aa.",
+      d: "Faux : idem, AA × Aa → impossible d'avoir un enfant aa (AA donne forcément A)."
+    },
+    trap: "C'est le profil classique : 2 parents sains hétérozygotes (Aa) → 1/4 enfants malades. Loi 3 de Mendel."
+  },
+  {
+    q: "Combien de modes de transmission monogénique distinguer dans un pedigree ARES ?",
+    options: [
+      "2 (dominant ou récessif)",
+      "3 (récessif autosomique, dominant autosomique, lié à X)",
+      "4 principaux (récessif autosomique, dominant autosomique, récessif lié à X, dominant lié à X) + lié à Y",
+      "Plus de 10"
+    ],
+    correct: 2,
+    explain: {
+      correct: "Au programme ARES : 4 modes principaux + lié à Y (rare). À chacun ses indices visuels distinctifs dans un pedigree.",
+      a: "Faux : il faut aussi distinguer autosomique vs lié au sexe.",
+      b: "Faux : il manque le dominant lié à X (rare mais au programme).",
+      d: "Faux : à l'ARES, on se limite à ces ~5 modes. Les cas plus complexes (mitochondrial, polygénique) ne sont pas au programme."
+    },
+    trap: "À mémoriser : 2 axes × 2 valeurs = 4 cases (dominant/récessif × autosomique/lié X) + cas particulier Y."
+  },
+  {
+    q: "Un homme daltonien (récessif lié à X) et une femme de groupe O− attendent un enfant. La femme est non daltonienne, son père aussi, mais sa mère était porteuse. Quelle est la probabilité que l'enfant soit un GARÇON daltonien (sur tous les enfants) ?",
+    options: [
+      "0% (impossible)",
+      "1/8 (12,5%)",
+      "1/4 (25%)",
+      "1/2 (50%)"
+    ],
+    correct: 1,
+    explain: {
+      correct: "Mère : son père est sain donc lui a donné X^D. Sa mère porteuse (X^D X^d) a transmis soit X^D soit X^d → mère est X^D X^D ou X^D X^d (50% chacune). P(mère porteuse) = 1/2. Si porteuse : P(garçon daltonien) = 1/4. Total : 1/2 × 1/4 = 1/8.",
+      a: "Faux : c'est possible si la mère est porteuse (50% de chance).",
+      c: "Faux : 1/4 ce serait si on était SÛR que la mère est porteuse.",
+      d: "Faux : trop élevé, on ne sait même pas si la mère est porteuse à 100%."
+    },
+    trap: "Question complexe : il faut multiplier les probabilités conditionnelles. On ne sait pas si la mère est porteuse → 50% × probabilité conditionnelle."
+  }
+];
+
+const questionsContainer = document.getElementById('questions');
+const finalCard = document.getElementById('finalCard');
+const progressFill = document.getElementById('progressFill');
+const countGood = document.getElementById('countGood');
+const countBad = document.getElementById('countBad');
+const countSkip = document.getElementById('countSkip');
+
+let stats = { good: 0, bad: 0, skip: 0 };
+
+QUESTIONS.forEach((q, i) => {
+  const div = document.createElement('div');
+  div.className = 'question';
+  div.id = `q-${i}`;
+  const letters = ['A', 'B', 'C', 'D'];
+  div.innerHTML = `
+    <div class="q-header">
+      <div class="q-number">${i+1}</div>
+      <div class="q-text">${q.q}</div>
+    </div>
+    <div class="options">
+      ${q.options.map((opt, j) => `
+        <div class="option" data-q="${i}" data-idx="${j}">
+          <div class="option-letter">${letters[j]}</div>
+          <div class="option-text">${opt}</div>
+        </div>
+      `).join('')}
+    </div>
+    <div class="actions">
+      <button class="btn btn-skip" onclick="skipQuestion(${i})">Passer (0 point)</button>
+    </div>
+    <div class="feedback" id="fb-${i}"></div>
+  `;
+  questionsContainer.appendChild(div);
+});
+
+document.querySelectorAll('.option').forEach(opt => {
+  opt.addEventListener('click', () => {
+    const qi = parseInt(opt.dataset.q);
+    const idx = parseInt(opt.dataset.idx);
+    answerQuestion(qi, idx);
+  });
+});
+
+function answerQuestion(qi, idx) {
+  const q = QUESTIONS[qi];
+  const qDiv = document.getElementById(`q-${qi}`);
+  const opts = qDiv.querySelectorAll('.option');
+  opts.forEach(o => o.classList.add('disabled'));
+  qDiv.querySelector('.btn-skip').disabled = true;
+
+  const isCorrect = idx === q.correct;
+  opts[idx].classList.add(isCorrect ? 'correct' : 'wrong');
+  if (!isCorrect) opts[q.correct].classList.add('correct');
+
+  qDiv.classList.add(isCorrect ? 'answered-correct' : 'answered-wrong');
+
+  const fb = document.getElementById(`fb-${qi}`);
+  const letters = ['A', 'B', 'C', 'D'];
+  const explainKeys = ['a', 'b', 'c', 'd'];
+
+  let breakdownHTML = '<div class="breakdown"><div class="breakdown-title">Détail des propositions</div>';
+  q.options.forEach((_, j) => {
+    if (j === q.correct) {
+      breakdownHTML += `<div class="breakdown-item"><span class="breakdown-letter">${letters[j]}.</span><span><strong>VRAI :</strong> ${q.explain.correct}</span></div>`;
+    } else {
+      breakdownHTML += `<div class="breakdown-item"><span class="breakdown-letter">${letters[j]}.</span><span>${q.explain[explainKeys[j]]}</span></div>`;
+    }
+  });
+  breakdownHTML += '</div>';
+
+  if (isCorrect) {
+    fb.className = 'feedback feedback-correct show';
+    fb.innerHTML = `
+      <div class="feedback-header">✅ Bonne réponse — +1 point</div>
+      <p>${q.explain.correct}</p>
+      ${q.trap ? `<div class="feedback-trap">${q.trap}</div>` : ''}
+      ${breakdownHTML}
+    `;
+    stats.good++;
+  } else {
+    fb.className = 'feedback feedback-wrong show';
+    fb.innerHTML = `
+      <div class="feedback-header">❌ Mauvaise réponse — −0,33 point · La bonne réponse était ${letters[q.correct]}</div>
+      <p><strong>Pourquoi ${letters[q.correct]} :</strong> ${q.explain.correct}</p>
+      ${q.trap ? `<div class="feedback-trap">${q.trap}</div>` : ''}
+      ${breakdownHTML}
+    `;
+    stats.bad++;
+  }
+
+  updateStats();
+  checkComplete();
+}
+
+function skipQuestion(qi) {
+  const q = QUESTIONS[qi];
+  const qDiv = document.getElementById(`q-${qi}`);
+  const opts = qDiv.querySelectorAll('.option');
+  opts.forEach(o => o.classList.add('disabled'));
+  opts[q.correct].classList.add('correct');
+  qDiv.querySelector('.btn-skip').disabled = true;
+  qDiv.classList.add('answered-skipped');
+
+  const fb = document.getElementById(`fb-${qi}`);
+  const letters = ['A', 'B', 'C', 'D'];
+  fb.className = 'feedback feedback-skip show';
+  fb.innerHTML = `
+    <div class="feedback-header">⏭️ Question passée — 0 point</div>
+    <p><strong>La bonne réponse était ${letters[q.correct]} :</strong> ${q.explain.correct}</p>
+    ${q.trap ? `<div class="feedback-trap">${q.trap}</div>` : ''}
+  `;
+  stats.skip++;
+  updateStats();
+  checkComplete();
+}
+
+function updateStats() {
+  countGood.textContent = stats.good;
+  countBad.textContent = stats.bad;
+  countSkip.textContent = stats.skip;
+  const total = stats.good + stats.bad + stats.skip;
+  progressFill.style.width = `${(total / QUESTIONS.length) * 100}%`;
+}
+
+function checkComplete() {
+  const total = stats.good + stats.bad + stats.skip;
+  if (total === QUESTIONS.length) {
+    setTimeout(showFinalCard, 600);
+  }
+}
+
+function showFinalCard() {
+  const score = stats.good - 0.33 * stats.bad;
+  const scoreRound = Math.round(score * 100) / 100;
+  document.getElementById('scoreGood').textContent = stats.good;
+  document.getElementById('scorePoints').textContent = scoreRound;
+  document.getElementById('finalGood').textContent = stats.good;
+  document.getElementById('finalBad').textContent = stats.bad;
+  document.getElementById('finalSkip').textContent = stats.skip;
+
+  const verdict = document.getElementById('verdict');
+  const advice = document.getElementById('advice');
+  const pct = (stats.good / QUESTIONS.length) * 100;
+  if (pct >= 85) {
+    verdict.className = 'verdict verdict-excellent';
+    verdict.textContent = '🌟 Excellent ! Module B bouclé.';
+    advice.textContent = "Tu maîtrises le Module B en entier (J12 à J18). Ta préparation génétique est complète. Place à la pratique sur des annales et au reste du programme.";
+  } else if (pct >= 70) {
+    verdict.className = 'verdict verdict-good';
+    verdict.textContent = '👍 Bon niveau';
+    advice.textContent = "Bon travail. Refais ce QCM dans 2-3 jours pour consolider les pedigrees, surtout les questions complexes (proba composées).";
+  } else if (pct >= 50) {
+    verdict.className = 'verdict verdict-medium';
+    verdict.textContent = '⚠️ À consolider';
+    advice.textContent = "Reprends la méthode 4 étapes du schéma 4. Les pedigrees demandent de l'entraînement — refais les 5 exercices et ce QCM.";
+  } else {
+    verdict.className = 'verdict verdict-low';
+    verdict.textContent = '🔁 À retravailler';
+    advice.textContent = "Reprends d'abord le J17 (hérédité liée au sexe) car les pedigrees liés à X y reposent. Puis revois la méthode 4 étapes systématiquement.";
+  }
+  finalCard.classList.add('show');
+  finalCard.scrollIntoView({ behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>

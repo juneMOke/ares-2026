@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rapport Stratégique ARES Bio · Partie 2 · Modules B et C</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --paper: #fdfcf7;
+    --rule: #d4cfc0;
+    --muted: #6b6557;
+    --accent-A: #2d5d3f;
+    --accent-A-soft: #e8f0e8;
+    --accent-B: #8b3a2a;
+    --accent-B-soft: #f5e8e3;
+    --accent-C: #b8842c;
+    --accent-C-soft: #f7eed9;
+    --highlight: #fef4c8;
+    --warn: #c4452f;
+    --warn-soft: #fbe8e3;
+    --code-bg: #f0ece0;
+    --shadow-paper: 0 1px 0 rgba(0,0,0,0.04), 0 4px 24px rgba(0,0,0,0.06);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter Tight', -apple-system, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.65;
+    font-size: 16px;
+  }
+  .page-wrap { max-width: 880px; margin: 0 auto; padding: 60px 48px 120px; }
+
+  /* Cover */
+  .cover {
+    border-top: 4px solid var(--ink);
+    border-bottom: 1px solid var(--rule);
+    padding: 48px 0 56px;
+    margin-bottom: 48px;
+  }
+  .cover-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 24px;
+  }
+  .cover h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 800;
+    font-size: 56px;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+  }
+  .cover h1 em.B { font-style: italic; color: var(--accent-B); }
+  .cover h1 em.C { font-style: italic; color: var(--accent-C); }
+  .cover-sub {
+    font-size: 18px;
+    color: var(--muted);
+    max-width: 600px;
+    line-height: 1.5;
+  }
+  .cover-tags {
+    margin-top: 32px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    padding: 5px 12px;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    background: var(--paper);
+    text-transform: uppercase;
+  }
+  .tag.module-B { border-color: var(--accent-B); color: var(--accent-B); }
+  .tag.module-C { border-color: var(--accent-C); color: var(--accent-C); }
+
+  /* TOC */
+  .toc {
+    background: var(--accent-B-soft);
+    padding: 32px 36px;
+    margin: 0 0 56px;
+    border-left: 4px solid var(--accent-B);
+  }
+  .toc h2 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    color: var(--accent-B);
+  }
+  .toc ol { list-style: none; counter-reset: toc-counter; }
+  .toc ol li {
+    counter-increment: toc-counter;
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--rule);
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .toc ol li:last-child { border-bottom: none; }
+  .toc ol li::before {
+    content: counter(toc-counter, decimal-leading-zero);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+  .toc ol li a {
+    color: var(--ink);
+    text-decoration: none;
+    flex-grow: 1;
+    transition: color 0.2s;
+  }
+  .toc ol li a:hover { color: var(--accent-B); }
+  .toc ol li .page-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  /* Sections */
+  section { margin-bottom: 72px; }
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  h2.section-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 800;
+    font-size: 38px;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    margin-bottom: 24px;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 16px;
+  }
+  h3.subsection-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 26px;
+    line-height: 1.2;
+    margin: 40px 0 16px;
+  }
+  h4.minor-title {
+    font-family: 'Inter Tight', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin: 28px 0 12px;
+  }
+  h4.minor-title.B { color: var(--accent-B); }
+  h4.minor-title.C { color: var(--accent-C); }
+  p { margin-bottom: 14px; }
+
+  /* Specials */
+  .pull-quote {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 22px;
+    line-height: 1.4;
+    border-left: 3px solid var(--ink);
+    padding: 16px 24px;
+    margin: 28px 0;
+  }
+  .pull-quote.B { color: var(--accent-B); border-color: var(--accent-B); background: var(--accent-B-soft); }
+  .pull-quote.C { color: var(--accent-C); border-color: var(--accent-C); background: var(--accent-C-soft); }
+
+  .key-fact {
+    background: var(--highlight);
+    padding: 20px 24px;
+    margin: 24px 0;
+    border-left: 4px solid #d4a72c;
+    font-size: 15px;
+  }
+  .key-fact strong {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    color: #8a6d12;
+  }
+  .warning-box {
+    background: var(--warn-soft);
+    padding: 20px 24px;
+    margin: 24px 0;
+    border-left: 4px solid var(--warn);
+    font-size: 15px;
+  }
+  .warning-box strong {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    color: var(--warn);
+  }
+  .mnemo-box {
+    padding: 16px 22px;
+    margin: 16px 0;
+    border-radius: 4px;
+    font-size: 15px;
+  }
+  .mnemo-box.B { background: var(--accent-B-soft); }
+  .mnemo-box.B strong { color: var(--accent-B); font-weight: 700; }
+  .mnemo-box.C { background: var(--accent-C-soft); }
+  .mnemo-box.C strong { color: var(--accent-C); font-weight: 700; }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 24px 0;
+    font-size: 14px;
+  }
+  th {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 10px 12px;
+    text-align: left;
+    font-family: 'Inter Tight', sans-serif;
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+  }
+  tr:hover { background: var(--accent-B-soft); }
+  td.center { text-align: center; }
+
+  /* Theme card */
+  .theme-card {
+    border: 1px solid var(--rule);
+    border-left-width: 6px;
+    padding: 32px 36px;
+    margin: 32px 0;
+    background: white;
+    box-shadow: var(--shadow-paper);
+    border-radius: 2px;
+  }
+  .theme-card.module-B { border-left-color: var(--accent-B); }
+  .theme-card.module-C { border-left-color: var(--accent-C); }
+  .theme-card.priority-critical { border-left-width: 8px; }
+  .theme-card.module-B.priority-critical { border-left-color: var(--warn); }
+  .theme-card.module-C.priority-critical { border-left-color: var(--warn); }
+  .theme-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px dashed var(--rule);
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .theme-card-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 24px;
+    line-height: 1.2;
+    flex-grow: 1;
+  }
+  .theme-card-meta { display: flex; gap: 8px; flex-shrink: 0; }
+  .priority-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    padding: 5px 12px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .priority-critical { background: var(--warn); color: white; }
+  .priority-high { background: #e6a82c; color: white; }
+  .priority-medium { background: var(--muted); color: white; }
+  .priority-low { background: var(--rule); color: var(--ink); }
+  .freq-counter {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    background: var(--code-bg);
+    padding: 5px 10px;
+    border-radius: 4px;
+  }
+  .theme-card h5 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin: 20px 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .theme-card.module-B h5 { color: var(--accent-B); }
+  .theme-card.module-B h5::before { content: "▸"; color: var(--accent-B); }
+  .theme-card.module-C h5 { color: var(--accent-C); }
+  .theme-card.module-C h5::before { content: "▸"; color: var(--accent-C); }
+  .theme-card ul, .theme-card ol { padding-left: 22px; font-size: 15px; }
+  .theme-card ul li, .theme-card ol li { margin-bottom: 6px; line-height: 1.55; }
+
+  .qcm-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .qcm-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 4px 10px;
+    background: var(--code-bg);
+    border-radius: 3px;
+    color: var(--ink);
+  }
+
+  /* Stats */
+  .stats-hero {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin: 32px 0;
+  }
+  .stat-cell {
+    background: white;
+    border: 1px solid var(--rule);
+    padding: 24px 16px;
+    text-align: center;
+    border-radius: 4px;
+  }
+  .stat-num {
+    font-family: 'Fraunces', serif;
+    font-weight: 800;
+    font-size: 42px;
+    line-height: 1;
+    display: block;
+    margin-bottom: 6px;
+  }
+  .stat-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .stat-cell.module-B .stat-num { color: var(--accent-B); }
+  .stat-cell.module-C .stat-num { color: var(--accent-C); }
+
+  .source-list {
+    background: var(--code-bg);
+    padding: 16px 24px;
+    border-radius: 4px;
+    margin: 16px 0;
+    font-size: 13px;
+  }
+  .source-list strong {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    color: var(--muted);
+  }
+
+  hr.fancy {
+    border: none;
+    text-align: center;
+    margin: 48px 0;
+    color: var(--muted);
+  }
+  hr.fancy::before { content: "❦"; font-size: 20px; }
+
+  @media print {
+    body { font-size: 11pt; }
+    .page-wrap { padding: 0; max-width: none; }
+    section, .theme-card { page-break-inside: avoid; }
+    .cover { page-break-after: always; }
+    h2.section-title { page-break-before: always; }
+  }
+
+  @media (max-width: 640px) {
+    .page-wrap { padding: 32px 20px; }
+    .cover h1 { font-size: 36px; }
+    .stats-hero { grid-template-columns: repeat(2, 1fr); }
+    .theme-card { padding: 20px 22px; }
+  }
+</style>
+</head>
+<body>
+<style>
+.ares-nav{position:sticky;top:0;z-index:99999;background:rgba(255,255,255,0.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,0,0,0.09);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;}
+.ares-nav-inner{max-width:1100px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.ares-nav-home{font-weight:700;font-size:15px;color:#1F1F1D;text-decoration:none;letter-spacing:-0.01em;}
+.ares-nav-links{display:flex;gap:4px;flex-wrap:wrap;}
+.ares-nav-links a{font-size:13.5px;font-weight:600;color:#4A4A47;text-decoration:none;padding:6px 14px;border-radius:999px;transition:all .15s ease;}
+.ares-nav-links a:hover{background:rgba(0,0,0,0.06);color:#1F1F1D;}
+.ares-nav-links a.active{background:#1F1F1D;color:#fff;}
+@media (max-width:600px){.ares-nav-inner{padding:8px 16px;}.ares-nav-home{font-size:14px;}.ares-nav-links a{padding:5px 10px;font-size:12.5px;}}
+</style>
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="../index.html">🧬 Biologie · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <a href="../index.html">Accueil</a>
+    <a href="../Module%20A/Th%C3%A9orie/index/Index.html">Module A</a>
+    <a href="Theorie/index.html" class="active">Module B</a>
+    <a href="../Module%20C/Theory/index.html">Module C</a>
+  </div>
+</div></nav>
+
+<div class="page-wrap">
+
+<!-- COUVERTURE -->
+<header class="cover">
+  <div class="cover-meta">
+    <span>Rapport stratégique · Partie 2/3</span>
+    <span>Mai 2026</span>
+  </div>
+  <h1>Modules <em class="B">Génétique</em> &<br><em class="C">Évolution</em><br>2022–2025</h1>
+  <p class="cover-sub">
+    Plongée dans les Modules B et C — 26 questions analysées sur 58.
+    Le Module B (génétique) est dominé par l'hérédité humaine ;
+    le Module C (évolution / écologie) est porté par la sélection naturelle.
+    Les questions y sont parmi les plus difficiles de l'examen.
+  </p>
+  <div class="cover-tags">
+    <span class="tag module-B">Module B · 13 Q</span>
+    <span class="tag module-C">Module C · 13 Q</span>
+    <span class="tag">Difficulté ⭐⭐⭐⭐ moyenne</span>
+  </div>
+</header>
+
+<!-- SOMMAIRE -->
+<nav class="toc">
+  <h2>Sommaire — Partie 2</h2>
+  <ol>
+    <li><a href="#moduleB-intro">Module B — Vue d'ensemble</a><span class="page-num">§ 1</span></li>
+    <li><a href="#B2">B2 · Hérédité humaine <em>(critique)</em></a><span class="page-num">§ 2</span></li>
+    <li><a href="#B1">B1 · Génétique mendélienne <em>(haute)</em></a><span class="page-num">§ 3</span></li>
+    <li><a href="#B3">B3 · Génétique des populations <em>(faible)</em></a><span class="page-num">§ 4</span></li>
+    <li><a href="#moduleC-intro">Module C — Vue d'ensemble</a><span class="page-num">§ 5</span></li>
+    <li><a href="#C1">C1 · Évolution <em>(critique)</em></a><span class="page-num">§ 6</span></li>
+    <li><a href="#C2">C2 · Écologie <em>(haute)</em></a><span class="page-num">§ 7</span></li>
+    <li><a href="#C3">C3 · Biodiversité <em>(faible)</em></a><span class="page-num">§ 8</span></li>
+    <li><a href="#suite">Vers la Partie 3</a><span class="page-num">§ 9</span></li>
+  </ol>
+</nav>
+
+<!-- ============================================================ -->
+<!-- MODULE B — VUE D'ENSEMBLE                                    -->
+<!-- ============================================================ -->
+<section id="moduleB-intro">
+  <div class="section-num">§ 1 · Module B</div>
+  <h2 class="section-title">Module B — Vue d'ensemble</h2>
+
+  <p>Le Module B représente <strong>13 questions sur 58</strong> (22 % des annales). C'est le module le plus mathématique de l'examen — il y a presque toujours au moins un calcul de probabilités à effectuer. Il couvre la génétique mendélienne (lois de transmission), l'hérédité humaine (maladies génétiques, arbres généalogiques) et la génétique des populations (Hardy-Weinberg, dérive).</p>
+
+  <div class="stats-hero">
+    <div class="stat-cell module-B">
+      <span class="stat-num">13</span>
+      <span class="stat-label">Questions Module B</span>
+    </div>
+    <div class="stat-cell module-B">
+      <span class="stat-num">7</span>
+      <span class="stat-label">B2 · Hérédité humaine</span>
+    </div>
+    <div class="stat-cell module-B">
+      <span class="stat-num">5</span>
+      <span class="stat-label">B1 · Mendélienne</span>
+    </div>
+    <div class="stat-cell module-B">
+      <span class="stat-num">⭐⭐⭐⭐</span>
+      <span class="stat-label">Difficulté moy.</span>
+    </div>
+  </div>
+
+  <h3 class="subsection-title">Carte de chaleur du Module B</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Sous-thème</th>
+        <th class="center">Occurrences</th>
+        <th class="center">Difficulté moy.</th>
+        <th class="center">Priorité</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>B2 · Hérédité humaine</strong></td>
+        <td class="center">7</td>
+        <td class="center">⭐⭐⭐⭐</td>
+        <td class="center"><span class="priority-badge priority-critical">Critique</span></td>
+      </tr>
+      <tr>
+        <td><strong>B1 · Génétique mendélienne</strong></td>
+        <td class="center">5</td>
+        <td class="center">⭐⭐⭐½</td>
+        <td class="center"><span class="priority-badge priority-high">Haute</span></td>
+      </tr>
+      <tr>
+        <td><strong>B3 · Génétique des populations</strong></td>
+        <td class="center">1</td>
+        <td class="center">⭐⭐⭐</td>
+        <td class="center"><span class="priority-badge priority-low">Faible</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="key-fact">
+    <strong>Particularité du Module B</strong>
+    Les questions sont <em>presque toujours</em> des calculs ou des analyses d'arbres généalogiques. Le candidat qui maîtrise les lois de Mendel et la mécanique des probabilités composées résout l'essentiel du module. Sans ces automatismes, c'est le sous-thème le plus chronophage.
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- B2 — HÉRÉDITÉ HUMAINE                                        -->
+<!-- ============================================================ -->
+<section id="B2">
+  <div class="section-num">§ 2 · Module B — Sous-thème prioritaire #1</div>
+  <h2 class="section-title">B2 · Hérédité humaine</h2>
+
+  <div class="theme-card module-B priority-critical">
+    <div class="theme-card-header">
+      <div class="theme-card-title">Maladies génétiques, arbres, transmission</div>
+      <div class="theme-card-meta">
+        <span class="freq-counter">7 occurrences</span>
+        <span class="priority-badge priority-critical">Critique</span>
+      </div>
+    </div>
+
+    <h5>Pourquoi c'est critique</h5>
+    <p>B2 apparaît dans <strong>tous les examens de 2022 à 2025</strong>, souvent par 1 à 2 questions. La difficulté moyenne est ⭐⭐⭐⭐ — ces questions demandent de combiner lecture d'arbre généalogique, identification du mode de transmission, et calcul de probabilité composée. C'est aussi un sujet à enjeu réel pour un futur médecin (conseil génétique, diagnostic prénatal).</p>
+
+    <h5>Concepts à maîtriser absolument</h5>
+    <ul>
+      <li><strong>Modes de transmission</strong> : autosomique dominant (Aa, AA atteints), autosomique récessif (aa atteints), lié à X dominant (XᴬX/XᴬY atteints), lié à X récessif (XᵐXᵐ/XᵐY atteints), mitochondrial (matrilinéaire pur).</li>
+      <li><strong>Signatures de chaque mode</strong> :
+        <ul>
+          <li>Autosomique dominant → atteints à chaque génération, hommes et femmes également.</li>
+          <li>Autosomique récessif → peut sauter des générations, parents souvent porteurs sains.</li>
+          <li>Lié à X récessif → majoritairement les hommes atteints, mère porteuse non atteinte.</li>
+          <li>Lié à X dominant → père atteint transmet à TOUTES ses filles, AUCUN de ses fils.</li>
+          <li>Mitochondrial → mère atteinte transmet à TOUS ses enfants, père ne transmet jamais.</li>
+        </ul>
+      </li>
+      <li><strong>Pénétrance tardive</strong> (Huntington : 40-50 ans) — un sujet jeune asymptomatique peut être porteur. Probabilité d'être porteur = 1/2 si parent atteint.</li>
+      <li><strong>Système ABO</strong> — polyallélique (Iᴬ, Iᴮ, i). AB = receveur universel (aucun anticorps). O- = donneur universel (aucun antigène).</li>
+      <li><strong>Calculs de probabilité composée</strong> — multiplier les probabilités d'événements indépendants. Pour Aa × Aa : 1/4 AA, 1/2 Aa, 1/4 aa.</li>
+      <li><strong>Lecture d'arbre généalogique</strong> — convention carré=homme, rond=femme, noir=atteint. Identifier les obligatoires (atteints = aa, parents d'un atteint = Aa minimum), puis remonter.</li>
+    </ul>
+
+    <h5>Pièges récurrents identifiés</h5>
+    <ul>
+      <li><strong>Père atteint, toutes filles atteintes, aucun fils</strong> = lié à X DOMINANT (pas mitochondrial !). Le mitochondrial est matrilinéaire pur — le père ne transmet jamais ses mitochondries (Q3-2025).</li>
+      <li><strong>Pénétrance tardive</strong> — à 25 ans, le sujet est peut-être porteur asymptomatique. P(enfant atteint) = P(parent porteur) × P(transmission) = 1/2 × 1/2 = 1/4 (Q3-2023).</li>
+      <li><strong>Indépendance des grossesses</strong> — chaque enfant est un événement indépendant. Pas de mémoire génétique entre grossesses (Q3-2023).</li>
+      <li><strong>Trait paternel systématique chez fils ET filles</strong> = autosomique (un X paternel ne va qu'aux filles, donc ne peut être systématique pour les deux sexes) (Q6-2024).</li>
+      <li><strong>Point commun récessif autosomique vs lié à X</strong> = 2 parents atteints → tous descendants atteints (Q9-2024). Toutes les autres propositions sont vraies pour un seul des deux modes.</li>
+      <li><strong>Maladies génétiques ≠ modification du code génétique</strong> — c'est la séquence qui change, pas le code (universel et invariant) (Q17-2022).</li>
+      <li><strong>AB+ = receveur universel</strong> (peut recevoir tous les groupes), pas donneur universel (qui est O-) (Q1-2025).</li>
+      <li><strong>Femme porteuse hémophilie</strong> = 1 X sain + 1 X muté = 1 + 1 au Southern Blot. À distinguer d'une femme saine homozygote (2 sauvages, 0 muté) (Q9-2023).</li>
+    </ul>
+
+    <h5>Mnémos clés à intégrer</h5>
+    <div class="mnemo-box B">
+      <strong>« PÈRE → TOUTES FILLES = X DOMINANT »</strong> — le père transmet son X à toutes ses filles uniquement. Si X est muté dominant → toutes filles atteintes.
+    </div>
+    <div class="mnemo-box B">
+      <strong>« MITOCHONDRIAL = TOUS LES ENFANTS DE LA MÈRE ATTEINTS »</strong> — le père ne transmet jamais. Différent du X dominant.
+    </div>
+    <div class="mnemo-box B">
+      <strong>« AB = TOUT REÇU, RIEN DONNÉ (sauf à AB) »</strong> — receveur universel. Inverse de O- qui donne tout mais ne reçoit que de lui-même.
+    </div>
+    <div class="mnemo-box B">
+      <strong>« Aa × Aa = 1/4 atteint pour récessif »</strong> — multiplication des probabilités de transmission.
+    </div>
+    <div class="mnemo-box B">
+      <strong>« Arbre = REMONTER LES CONTRAINTES »</strong> — identifier les aa atteints, en déduire les Aa obligatoires (parents d'atteints), puis calculer les probabilités.
+    </div>
+
+    <h5>Liens conceptuels avec d'autres modules</h5>
+    <ul>
+      <li><strong>Module A4</strong> — la méiose explique pourquoi un parent Aa transmet A ou a avec proba 1/2 (ségrégation indépendante).</li>
+      <li><strong>Module A8</strong> — les mutations produisent les allèles morbides (mutations ponctuelles, anomalies chromosomiques).</li>
+      <li><strong>Module A5</strong> — l'ADN mitochondrial explique l'hérédité matrilinéaire pure.</li>
+      <li><strong>Module C1</strong> — fréquence des allèles dans une population (loi de Hardy-Weinberg, dérive génétique).</li>
+    </ul>
+
+    <h5>QCM ARES de référence</h5>
+    <p>Questions à refaire pour valider la maîtrise de B2 :</p>
+    <div class="qcm-list">
+      <span class="qcm-pill">Q17-2022 (code vs séquence)</span>
+      <span class="qcm-pill">Q24-2022 (arbre généalogique 1/4)</span>
+      <span class="qcm-pill">Q3-2023 (Huntington 1/4)</span>
+      <span class="qcm-pill">Q9-2023 (hémophilie Southern Blot)</span>
+      <span class="qcm-pill">Q6-2024 (trait paternel autosome)</span>
+      <span class="qcm-pill">Q9-2024 (récessif auto vs X)</span>
+      <span class="qcm-pill">Q1-2025 (AB+ receveur universel)</span>
+      <span class="qcm-pill">Q3-2025 (atrophie optique X dom)</span>
+    </div>
+
+    <h5>Sources externes recommandées</h5>
+    <div class="source-list">
+      <strong>Cours et exercices</strong>
+      • Khan Academy — section « Pedigree analysis » avec exercices interactifs<br>
+      • Hans Bio — vidéos sur les modes de transmission et les arbres généalogiques<br>
+      • PDF UCL Bio Module B 1 — Hérédité humaine<br>
+      • Site INSERM — fiches sur les maladies génétiques rares (Huntington, hémophilie, mucoviscidose)
+    </div>
+    <div class="source-list">
+      <strong>Pour la pratique</strong>
+      • Tableau récapitulatif des 5 modes de transmission avec signatures visuelles<br>
+      • Banque d'arbres généalogiques type avec correction (livres de prépa concours)
+    </div>
+
+    <h5>Recommandation pédagogique pour le futur cours</h5>
+    <p>B2 mérite <strong>au moins 2 séances de 90 minutes</strong> : (1) théorie des modes de transmission avec un tableau comparatif détaillé ; (2) entraînement intensif sur arbres généalogiques. Une 3ᵉ séance dédiée aux calculs de probabilité (ABO, monohybridisme, dihybridisme) est fortement recommandée. La compétence-clé à développer : <em>en lisant un arbre généalogique, déduire le mode de transmission le plus probable en moins de 30 secondes</em>.</p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- B1 — GÉNÉTIQUE MENDÉLIENNE                                  -->
+<!-- ============================================================ -->
+<section id="B1">
+  <div class="section-num">§ 3 · Module B — Sous-thème haute priorité</div>
+  <h2 class="section-title">B1 · Génétique mendélienne</h2>
+
+  <div class="theme-card module-B">
+    <div class="theme-card-header">
+      <div class="theme-card-title">Lois de Mendel et calculs de gamètes</div>
+      <div class="theme-card-meta">
+        <span class="freq-counter">5 occurrences</span>
+        <span class="priority-badge priority-high">Haute</span>
+      </div>
+    </div>
+
+    <h5>Pourquoi c'est haute priorité</h5>
+    <p>B1 est le pré-requis de B2. Sans maîtrise des lois de Mendel et des calculs de gamètes, l'analyse d'arbres généalogiques devient impossible. Les questions B1 sont souvent purement calculatoires (Q10-2022 : 8 gamètes ; Q8-2023 : fréquence phénotype 3/8).</p>
+
+    <h5>Concepts à maîtriser</h5>
+    <ul>
+      <li><strong>Les 3 lois de Mendel</strong> :
+        <ul>
+          <li>Loi 1 (uniformité de la F1) — croisement de 2 lignées pures donne une F1 uniforme.</li>
+          <li>Loi 2 (ségrégation des allèles) — chaque gamète ne reçoit qu'un allèle de chaque gène.</li>
+          <li>Loi 3 (ségrégation indépendante) — pour des gènes sur chromosomes différents, transmission indépendante.</li>
+        </ul>
+      </li>
+      <li><strong>Notations</strong> — allèles dominants en majuscule (A), récessifs en minuscule (a). Génotype AA / Aa / aa. Phénotype [A] (dominant) ou [a] (récessif).</li>
+      <li><strong>Calcul du nombre de gamètes</strong> = 2ⁿ où n = nombre de gènes <em>hétérozygotes</em>, à condition que les gènes soient sur des chromosomes différents et sans crossing-over.</li>
+      <li><strong>Liaison génétique</strong> — gènes sur le même chromosome transmis ensemble (sauf crossing-over).</li>
+      <li><strong>Croisement test</strong> — pour identifier le génotype d'un individu de phénotype dominant : on le croise avec un homozygote récessif (aa). Si descendance uniformément dominante → testé est AA. Si 50/50 → testé est Aa.</li>
+      <li><strong>Codominance vs dominance incomplète</strong> — codominance : les 2 phénotypes coexistent (système ABO sur AB). Dominance incomplète : phénotype intermédiaire (rouge × blanc → rose).</li>
+      <li><strong>Polyallélisme</strong> — un gène peut avoir plusieurs allèles dans la population (ABO en a 3 ; HLA en a des milliers). Mais un individu n'en porte que 2 maximum (un par chromosome homologue).</li>
+    </ul>
+
+    <h5>Pièges récurrents identifiés</h5>
+    <ul>
+      <li><strong>Compter uniquement les gènes hétérozygotes</strong> dans la formule 2ⁿ. Les homozygotes (B/B) ne contribuent pas à la diversité gamétique (Q10-2022 : 8 gamètes et non 16).</li>
+      <li><strong>Reconnaître les croisements 100 %</strong> — homozygote dominant × homozygote récessif → 100 % hétérozygotes en F1, donc 100 % phénotype dominant. Ne pas écrire 1/2 par habitude (Q8-2023).</li>
+      <li><strong>Multiplier les fréquences</strong> pour des gènes indépendants. Pour [AbCD] avec 4 gènes : produit des fréquences phénotypiques de chaque caractère (3/4 × 1/2 × 1 × 1 = 3/8).</li>
+      <li><strong>Distinction individu vs population</strong> — un individu diploïde a au max 2 allèles par gène autosomal, peu importe le polyallélisme dans la population (Q19-2022 : 2 allèles max malgré 220 dans la population).</li>
+    </ul>
+
+    <h5>Mnémos clés</h5>
+    <div class="mnemo-box B">
+      <strong>« 2 PUISSANCE n hétérozygotes »</strong> — pour gènes indépendants sans crossing-over, n = nombre de gènes hétéro uniquement.
+    </div>
+    <div class="mnemo-box B">
+      <strong>« HOMO × HOMO RÉCESSIF = 100 % HÉTÉRO »</strong> — automatisme à intérioriser.
+    </div>
+    <div class="mnemo-box B">
+      <strong>« GÈNES INDÉPENDANTS → MULTIPLIER LES FRÉQUENCES »</strong> — pour les phénotypes composés.
+    </div>
+    <div class="mnemo-box B">
+      <strong>« DIPLOÏDE = 2 ALLÈLES MAX »</strong> — un individu n'a que 2 allèles par gène autosomal, peu importe le polyallélisme populationnel.
+    </div>
+
+    <h5>Liens conceptuels</h5>
+    <ul>
+      <li><strong>Module A4</strong> — base mécanique des lois de Mendel : les brassages méiotiques produisent les ratios mendéliens.</li>
+      <li><strong>Module B2</strong> — application des lois aux maladies humaines.</li>
+      <li><strong>Module C1</strong> — fréquence des allèles dans une population et dérive génétique.</li>
+    </ul>
+
+    <h5>QCM ARES de référence</h5>
+    <div class="qcm-list">
+      <span class="qcm-pill">Q10-2022 (8 gamètes)</span>
+      <span class="qcm-pill">Q19-2022 (2 allèles max)</span>
+      <span class="qcm-pill">Q8-2023 (3/8 tétrahybridisme)</span>
+    </div>
+
+    <h5>Sources et recommandation</h5>
+    <div class="source-list">
+      <strong>À utiliser</strong>
+      • Khan Academy — section « Mendelian genetics » avec tableaux de Punnett interactifs<br>
+      • PDF UCL Bio Module B 1 — Génétique mendélienne<br>
+      • Paul Olivier SVT (YouTube) — vidéos calcul de gamètes
+    </div>
+    <p>1 séance de 90 minutes pour la théorie + une séance de 60 min de calculs intensifs (gamètes, fréquences phénotypiques, croisements tests). L'objectif : automatiser les calculs jusqu'à pouvoir les faire mentalement en quelques secondes.</p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- B3 — POPULATIONS                                             -->
+<!-- ============================================================ -->
+<section id="B3">
+  <div class="section-num">§ 4 · Module B — Sous-thème faible priorité</div>
+  <h2 class="section-title">B3 · Génétique des populations</h2>
+
+  <div class="theme-card module-B">
+    <div class="theme-card-header">
+      <div class="theme-card-title">Hardy-Weinberg, dérive, polyallélisme</div>
+      <div class="theme-card-meta">
+        <span class="freq-counter">1 occurrence implicite</span>
+        <span class="priority-badge priority-low">Faible</span>
+      </div>
+    </div>
+
+    <h5>Statut</h5>
+    <p>Aucune question explicite type Hardy-Weinberg dans les annales 2022–2025, mais Q19-2022 (2 allèles max malgré 220 dans la population) est en lien avec le polyallélisme. Le sujet figure au programme — couverture minimale recommandée.</p>
+
+    <h5>Concepts à maîtriser (couverture minimale)</h5>
+    <ul>
+      <li><strong>Loi de Hardy-Weinberg</strong> — dans une population idéale (grande, sans sélection, sans migration, sans mutation), les fréquences alléliques restent stables. p² + 2pq + q² = 1.</li>
+      <li><strong>Conditions de la stabilité</strong> — population infinie, panmixie, pas de sélection, pas de mutation, pas de migration.</li>
+      <li><strong>Dérive génétique</strong> — variation aléatoire des fréquences alléliques (surtout en petite population). Distincte de la sélection naturelle.</li>
+      <li><strong>Effet de fondateur</strong> — une petite population isolée part avec une fraction réduite de la diversité.</li>
+      <li><strong>Goulot d'étranglement</strong> — réduction drastique de la population qui appauvrit la diversité.</li>
+      <li><strong>Polyallélisme</strong> (cf. B1) — un gène peut avoir des dizaines/centaines d'allèles en population (HLA, ABO).</li>
+    </ul>
+
+    <h5>QCM ARES de référence</h5>
+    <div class="qcm-list">
+      <span class="qcm-pill">Q9-2022 (dérive génétique)</span>
+      <span class="qcm-pill">Q19-2022 (polyallélisme)</span>
+    </div>
+
+    <p>Source : PDF UCL Bio Module B. 30 à 60 minutes de révision suffisent.</p>
+  </div>
+
+  <hr class="fancy">
+</section>
+
+<!-- ============================================================ -->
+<!-- MODULE C — VUE D'ENSEMBLE                                    -->
+<!-- ============================================================ -->
+<section id="moduleC-intro">
+  <div class="section-num">§ 5 · Module C</div>
+  <h2 class="section-title">Module C — Vue d'ensemble</h2>
+
+  <p>Le Module C couvre l'évolution, l'écologie et la biodiversité. Il représente <strong>13 questions sur 58</strong> (22 % des annales). Les questions y sont souvent <em>conceptuelles</em> plutôt que calculatoires — elles testent la compréhension fine de concepts évolutifs (Darwin vs Lamarck, sélection vs dérive, parasitisme vs commensalisme).</p>
+
+  <div class="stats-hero">
+    <div class="stat-cell module-C">
+      <span class="stat-num">13</span>
+      <span class="stat-label">Questions Module C</span>
+    </div>
+    <div class="stat-cell module-C">
+      <span class="stat-num">6</span>
+      <span class="stat-label">C1 · Évolution</span>
+    </div>
+    <div class="stat-cell module-C">
+      <span class="stat-num">7</span>
+      <span class="stat-label">C2 · Écologie</span>
+    </div>
+    <div class="stat-cell module-C">
+      <span class="stat-num">⭐⭐⭐</span>
+      <span class="stat-label">Difficulté moy.</span>
+    </div>
+  </div>
+
+  <h3 class="subsection-title">Carte de chaleur du Module C</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Sous-thème</th>
+        <th class="center">Occurrences</th>
+        <th class="center">Difficulté moy.</th>
+        <th class="center">Priorité</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>C1 · Évolution</strong></td>
+        <td class="center">6</td>
+        <td class="center">⭐⭐⭐</td>
+        <td class="center"><span class="priority-badge priority-critical">Critique</span></td>
+      </tr>
+      <tr>
+        <td><strong>C2 · Écologie</strong></td>
+        <td class="center">7</td>
+        <td class="center">⭐⭐⭐</td>
+        <td class="center"><span class="priority-badge priority-high">Haute</span></td>
+      </tr>
+      <tr>
+        <td><strong>C3 · Biodiversité</strong></td>
+        <td class="center">0–1</td>
+        <td class="center">—</td>
+        <td class="center"><span class="priority-badge priority-low">Faible</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="key-fact">
+    <strong>Particularité du Module C</strong>
+    Les questions reposent presque toutes sur des distinctions conceptuelles fines. Les distracteurs sont conçus pour piéger les étudiants qui maîtrisent les définitions à un seul niveau de profondeur. La nuance est ici reine.
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- C1 — ÉVOLUTION                                               -->
+<!-- ============================================================ -->
+<section id="C1">
+  <div class="section-num">§ 6 · Module C — Sous-thème prioritaire #1</div>
+  <h2 class="section-title">C1 · Évolution</h2>
+
+  <div class="theme-card module-C priority-critical">
+    <div class="theme-card-header">
+      <div class="theme-card-title">Sélection, dérive, espèce, classification</div>
+      <div class="theme-card-meta">
+        <span class="freq-counter">6 occurrences</span>
+        <span class="priority-badge priority-critical">Critique</span>
+      </div>
+    </div>
+
+    <h5>Pourquoi c'est critique</h5>
+    <p>C1 apparaît dans tous les examens. Les questions oscillent entre des définitions conceptuelles (sélection naturelle, dérive génétique, espèce biologique) et des analyses appliquées (antibiorésistance, convergence évolutive, classification de fossile). C'est aussi un sujet riche en distracteurs : il y a presque toujours une proposition lamarckienne piégeuse.</p>
+
+    <h5>Concepts à maîtriser absolument</h5>
+    <ul>
+      <li><strong>Théorie de Darwin</strong> — variations héritables apparaissent par mutation aléatoire ; l'environnement sélectionne les plus adaptés (fitness reproductive) ; les caractères avantageux se propagent.</li>
+      <li><strong>Théorie synthétique</strong> (XXᵉ siècle) — Darwin + génétique mendélienne + génétique des populations.</li>
+      <li><strong>Mécanismes d'évolution (4)</strong> :
+        <ul>
+          <li>Mutations — créent la diversité, aléatoires, source de matière première.</li>
+          <li>Sélection naturelle — orientée par l'environnement, non aléatoire.</li>
+          <li>Dérive génétique — aléatoire, surtout en petite population.</li>
+          <li>Migrations — flux de gènes entre populations.</li>
+        </ul>
+      </li>
+      <li><strong>Distinction Darwin vs Lamarck</strong> — Darwin = mutations <em>préexistantes</em> filtrées par sélection. Lamarck = caractères <em>acquis</em> au cours de la vie transmis (réfuté).</li>
+      <li><strong>Concept biologique de l'espèce</strong> (Mayr, 1942) — populations qui se reproduisent entre elles ET donnent une descendance fertile. Le mulet (cheval × âne) = stérile → cheval ≠ âne.</li>
+      <li><strong>Convergence évolutive</strong> — deux lignées éloignées acquièrent indépendamment des traits similaires sous la même pression de sélection (cétacés et poissons : forme hydrodynamique).</li>
+      <li><strong>Homologie vs analogie</strong> — homologie = origine commune (ailes oiseau et patte avant cheval = membres antérieurs des tétrapodes). Analogie = fonction commune sans parenté (aile insecte vs aile oiseau).</li>
+      <li><strong>Classification des vertébrés</strong> — caractères distinctifs des classes :
+        <ul>
+          <li>Mammifères : poils, glandes mammaires, pavillons externes (exclusifs), 3 osselets oreille moyenne, homéothermie.</li>
+          <li>Oiseaux : plumes, ailes, bec sans dents, ovipares, homéothermes.</li>
+          <li>Reptiles : écailles, poïkilothermes, ovipares à coquille parcheminée.</li>
+          <li>Poissons : écailles, nageoires, branchies, poïkilothermes.</li>
+          <li>Amphibiens : peau humide, larves aquatiques, poïkilothermes.</li>
+        </ul>
+      </li>
+      <li><strong>Histoire de la Terre et de la vie</strong> — formation Terre -4,6 GA, vie -3,8 GA, Grande Oxydation -2,4 GA (cyanobactéries), explosion cambrienne -540 MA, mammifères -200 MA, extinction K-T -66 MA.</li>
+      <li><strong>Atmosphère terrestre</strong> — CO₂ initial décroissant ; O₂ apparaît à -2,4 GA (photosynthèse) ; O₃ se forme à partir de O₂ par photolyse UV.</li>
+    </ul>
+
+    <h5>Pièges récurrents identifiés</h5>
+    <ul>
+      <li><strong>Sélection ≠ aléatoire</strong>. La sélection est <em>orientée</em> (filtre par adaptation). C'est la dérive qui est aléatoire (Q6-2022, Q9-2022).</li>
+      <li><strong>La sélection naturelle ne « modifie » pas le génotype</strong> d'un individu. Elle agit sur le phénotype et change les <em>fréquences alléliques dans la population</em> (Q6-2022).</li>
+      <li><strong>La sélection n'est pas le SEUL facteur d'évolution</strong>. Il y a aussi mutations, dérive, migrations (Q6-2022).</li>
+      <li><strong>Les antibiotiques n'INDUISENT pas les mutations</strong> — elles préexistent, l'antibiotique sélectionne. Lamarckisme = piège (Q7-2023, Q9-2025).</li>
+      <li><strong>Dérive génétique = imprévisible</strong>. Elle peut fixer un allèle désavantageux par hasard. Indépendante de la sélection (Q9-2022).</li>
+      <li><strong>Convergence évolutive ≠ parenté</strong>. Cétacés et poissons se ressemblent par adaptation à la vie aquatique, pas par lien évolutif récent (Q23-2022).</li>
+      <li><strong>Espèce biologique = descendance fertile</strong>, pas seulement reproductible. Mulet vivant mais stérile → 2 espèces (Q8-2024).</li>
+      <li><strong>Pavillons externes = signature exclusive des mammifères</strong> — caractère identifiant (Q7-2025).</li>
+      <li><strong>O₃ se forme APRÈS O₂</strong> dans l'histoire atmosphérique, par photolyse de O₂ (Q6-2025).</li>
+    </ul>
+
+    <h5>Mnémos clés à intégrer</h5>
+    <div class="mnemo-box C">
+      <strong>« DARWIN = HASARD MUTATIONS + SÉLECTION ENVIRONNEMENT »</strong> — pas Lamarck (caractères acquis transmis = faux).
+    </div>
+    <div class="mnemo-box C">
+      <strong>« SÉLECTION = TRI ORIENTÉ ; DÉRIVE = TIRAGE AU SORT »</strong> — distinction fondamentale.
+    </div>
+    <div class="mnemo-box C">
+      <strong>« MÊMES CONTRAINTES → MÊMES SOLUTIONS = CONVERGENCE »</strong> — sans parenté nécessaire.
+    </div>
+    <div class="mnemo-box C">
+      <strong>« ESPÈCE = DESCENDANCE FERTILE »</strong> — le mulet est stérile → cheval ≠ âne.
+    </div>
+    <div class="mnemo-box C">
+      <strong>« PAVILLONS EXTERNES = MAMMIFÈRES »</strong> — caractère exclusif et identifiant.
+    </div>
+    <div class="mnemo-box C">
+      <strong>« CHRONOLOGIE ATMOSPHÈRE : CO₂ → O₂ (photosynthèse) → O₃ »</strong> — Grande Oxydation à -2,4 GA.
+    </div>
+
+    <h5>Liens conceptuels avec d'autres modules</h5>
+    <ul>
+      <li><strong>Module A8</strong> — antibiorésistance comme exemple emblématique de sélection naturelle.</li>
+      <li><strong>Module B</strong> — fréquences alléliques en population (lien Hardy-Weinberg).</li>
+      <li><strong>Module A4</strong> — la méiose génère la variabilité génétique sur laquelle la sélection agit.</li>
+      <li><strong>Module C2</strong> — la sélection naturelle agit dans le contexte écologique (ressources, prédateurs, climat).</li>
+    </ul>
+
+    <h5>QCM ARES de référence</h5>
+    <div class="qcm-list">
+      <span class="qcm-pill">Q6-2022 (sélection naturelle)</span>
+      <span class="qcm-pill">Q9-2022 (dérive génétique)</span>
+      <span class="qcm-pill">Q23-2022 (convergence cétacés)</span>
+      <span class="qcm-pill">Q7-2023 (antibiorésistance)</span>
+      <span class="qcm-pill">Q8-2024 (espèce biologique)</span>
+      <span class="qcm-pill">Q6-2025 (atmosphère terrestre)</span>
+      <span class="qcm-pill">Q7-2025 (mammifères pavillons)</span>
+      <span class="qcm-pill">Q9-2025 (sélection au hasard)</span>
+    </div>
+
+    <h5>Sources externes recommandées</h5>
+    <div class="source-list">
+      <strong>Cours et documentaires</strong>
+      • Hans Bio — vidéos « Sélection naturelle », « Dérive génétique »<br>
+      • Documentaires PBS Eons (YouTube) — épisodes courts sur l'évolution<br>
+      • Khan Academy — section « Evolution »<br>
+      • PDF UCL Bio Module C — Évolution
+    </div>
+    <div class="source-list">
+      <strong>Pour la classification</strong>
+      • Site MNHN (Muséum) — fiches sur les classes de vertébrés<br>
+      • Tableau comparatif des caractères diagnostiques mammifères / oiseaux / reptiles / poissons / amphibiens
+    </div>
+
+    <h5>Recommandation pédagogique</h5>
+    <p>C1 mérite <strong>2 séances de 90 minutes</strong> : (1) théorie de l'évolution avec un focus particulier sur la distinction Darwin/Lamarck/dérive ; (2) classification des vertébrés et histoire de la vie avec frises chronologiques. Les concepts évolutifs sont souvent contre-intuitifs — il faut y revenir plusieurs fois.</p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- C2 — ÉCOLOGIE                                                -->
+<!-- ============================================================ -->
+<section id="C2">
+  <div class="section-num">§ 7 · Module C — Sous-thème haute priorité</div>
+  <h2 class="section-title">C2 · Écologie</h2>
+
+  <div class="theme-card module-C">
+    <div class="theme-card-header">
+      <div class="theme-card-title">Relations interspécifiques, écosystèmes, empreinte</div>
+      <div class="theme-card-meta">
+        <span class="freq-counter">7 occurrences</span>
+        <span class="priority-badge priority-high">Haute</span>
+      </div>
+    </div>
+
+    <h5>Pourquoi c'est haute priorité</h5>
+    <p>C2 est aussi représenté que C1 mais légèrement moins prioritaire car les concepts y sont plus mémorisables (vocabulaire des relations interspécifiques, définitions). Cependant, plusieurs questions C2 nécessitent une analyse de texte écologique fine (Q4-2025 sur les espèces invasives), ce qui demande une lecture attentive.</p>
+
+    <h5>Concepts à maîtriser</h5>
+    <ul>
+      <li><strong>Relations interspécifiques</strong> — tableau exhaustif :
+        <ul>
+          <li>Mutualisme / Symbiose : ++ (les deux bénéficient) — abeille et fleur, lichen.</li>
+          <li>Commensalisme : +/0 (l'un bénéficie, l'autre indifférent) — rémora et requin.</li>
+          <li>Parasitisme : +/− (l'un bénéficie, l'autre lésé, mais maintenu vivant) — ténia.</li>
+          <li>Prédation : +/− (la proie est tuée rapidement) — lion / gazelle.</li>
+          <li>Compétition : −/− (les deux pénalisés par le partage de ressources).</li>
+          <li>Amensalisme : 0/− (l'un indifférent, l'autre lésé).</li>
+          <li>Neutralisme : 0/0 (sans interaction notable).</li>
+        </ul>
+      </li>
+      <li><strong>Niche écologique</strong> — ensemble des conditions et ressources utilisées par une espèce. Principe de Gause : 2 espèces avec la même niche ne peuvent coexister durablement → exclusion compétitive.</li>
+      <li><strong>Espèces invasives</strong> — espèces exotiques envahissantes (EEE). 3ᵉ cause d'extinction mondiale.</li>
+      <li><strong>Modes de nutrition</strong> — autotrophe vs hétérotrophe (prédateur, parasite, saprophyte, détritivore).</li>
+      <li><strong>Cycles biogéochimiques</strong> — carbone, azote, eau, phosphore. Rôle des décomposeurs dans le recyclage.</li>
+      <li><strong>Empreinte écologique</strong> — surface biologiquement productive (en hectares globaux) nécessaire pour soutenir un mode de vie. À distinguer de l'empreinte carbone (CO₂ uniquement) et du jour du dépassement.</li>
+      <li><strong>Vecteurs et zoonoses</strong> — maladies transmises par un vecteur (Lyme/tique, paludisme/anophèle).</li>
+    </ul>
+
+    <h5>Pièges récurrents identifiés</h5>
+    <ul>
+      <li><strong>Parasite = victime VIVANTE</strong> ; prédateur = victime tuée. La rhysse persuasoria garde son hôte vivant pour se nourrir → parasitoïde (parasite). Q16-2022.</li>
+      <li><strong>Commensalisme = +/0</strong>, à distinguer de mutualisme (+/+) et parasitisme (+/−). Borrelia dans la tique = commensalisme (Borrelia profite, tique inchangée). Q5-2024.</li>
+      <li><strong>Empreinte écologique = SURFACE</strong>, pas une émission ni un délai. Q1-2023.</li>
+      <li><strong>Saprophyte = matière morte</strong> (du grec sapros = pourri). Pas vivant. Q13-2022.</li>
+      <li><strong>Niches similaires → compétition → exclusion compétitive</strong> (principe de Gause). Q4-2025.</li>
+      <li><strong>Espèces invasives ne sont pas forcément toxiques directement</strong> ; elles évincent les locales par compétition. À ne pas confondre avec toxicité (qui peut concerner aussi les espèces indigènes — érable sycomore). Q4-2025.</li>
+    </ul>
+
+    <h5>Mnémos clés</h5>
+    <div class="mnemo-box C">
+      <strong>« VICTIME VIVANTE = PARASITE ; VICTIME MORTE = PRÉDATEUR »</strong> — critère discriminant.
+    </div>
+    <div class="mnemo-box C">
+      <strong>« COMMENSALISME = +/0 »</strong> — un gagne, l'autre s'en fiche. Comme un poisson rémora qui suit un requin.
+    </div>
+    <div class="mnemo-box C">
+      <strong>« EMPREINTE = SURFACE en hectares globaux »</strong> — pas une émission, pas un délai.
+    </div>
+    <div class="mnemo-box C">
+      <strong>« NICHES SIMILAIRES = COMPÉTITION = EXCLUSION »</strong> — principe de Gause (1934).
+    </div>
+    <div class="mnemo-box C">
+      <strong>« SAPRO = MORT »</strong> — saprophyte se nourrit de matière organique morte.
+    </div>
+
+    <h5>Liens conceptuels</h5>
+    <ul>
+      <li><strong>Module A1</strong> — modes de nutrition (autotrophe / hétérotrophe / saprophyte).</li>
+      <li><strong>Module A7</strong> — photosynthèse comme base des chaînes trophiques.</li>
+      <li><strong>Module C1</strong> — la sélection naturelle agit dans le contexte écologique.</li>
+      <li><strong>Médecine</strong> — zoonoses, maladies vectorielles, épidémiologie.</li>
+    </ul>
+
+    <h5>QCM ARES de référence</h5>
+    <div class="qcm-list">
+      <span class="qcm-pill">Q4-2022 (biosphère)</span>
+      <span class="qcm-pill">Q13-2022 (saprophyte)</span>
+      <span class="qcm-pill">Q16-2022 (parasitisme rhysse)</span>
+      <span class="qcm-pill">Q1-2023 (empreinte écologique)</span>
+      <span class="qcm-pill">Q5-2024 (Lyme commensalisme)</span>
+      <span class="qcm-pill">Q4-2025 (espèces invasives)</span>
+    </div>
+
+    <h5>Sources et recommandation</h5>
+    <div class="source-list">
+      <strong>À utiliser</strong>
+      • PDF UCL Bio Module C — Écologie<br>
+      • Site INPN (Inventaire National du Patrimoine Naturel) — espèces exotiques envahissantes<br>
+      • OMS — fiches sur les maladies à vecteurs (Lyme, paludisme)<br>
+      • Documentaire BBC « Parasites » — illustrations vivantes
+    </div>
+    <p>1 séance de 90 minutes pour le tableau des relations interspécifiques + applications. Le tableau des 7 relations doit être mémorisé par cœur avec un exemple pour chacune.</p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- C3 — BIODIVERSITÉ                                            -->
+<!-- ============================================================ -->
+<section id="C3">
+  <div class="section-num">§ 8 · Module C — Sous-thème faible</div>
+  <h2 class="section-title">C3 · Biodiversité</h2>
+
+  <div class="theme-card module-C">
+    <div class="theme-card-header">
+      <div class="theme-card-title">Diversité du vivant et conservation</div>
+      <div class="theme-card-meta">
+        <span class="freq-counter">0–1 occurrence</span>
+        <span class="priority-badge priority-low">Faible</span>
+      </div>
+    </div>
+
+    <h5>Statut</h5>
+    <p>Aucune question explicite type « biodiversité » dans les annales 2022–2025, mais Q4-2025 (espèces invasives) en est proche. Le sujet figure au programme — couverture rapide.</p>
+
+    <h5>Concepts à maîtriser (couverture minimale)</h5>
+    <ul>
+      <li><strong>Niveaux de biodiversité</strong> — génétique (variabilité au sein d'une espèce), spécifique (variété d'espèces), écosystémique (variété d'écosystèmes).</li>
+      <li><strong>Causes d'érosion de la biodiversité</strong> — destruction d'habitats, changement climatique, espèces invasives, surexploitation, pollution. (Mnémo : <em>HIPPO</em> en anglais — Habitat, Invasive, Pollution, Population, Overexploitation.)</li>
+      <li><strong>Extinctions de masse</strong> — 5 grandes connues, dont la K-T (-66 MA, fin Crétacé). 6ᵉ extinction en cours selon de nombreux scientifiques.</li>
+      <li><strong>Conservation</strong> — aires protégées, gestion in situ et ex situ, listes rouges UICN.</li>
+    </ul>
+
+    <h5>QCM ARES de référence</h5>
+    <div class="qcm-list">
+      <span class="qcm-pill">Q4-2022 (biosphère)</span>
+      <span class="qcm-pill">Q4-2025 (invasives)</span>
+    </div>
+
+    <p>Source : PDF UCL Bio Module C. 30 minutes de révision rapide suffisent.</p>
+  </div>
+
+  <hr class="fancy">
+</section>
+
+<!-- ============================================================ -->
+<!-- SUITE                                                        -->
+<!-- ============================================================ -->
+<section id="suite">
+  <div class="section-num">§ 9 · Vers la Partie 3</div>
+  <h2 class="section-title">Vers la Partie 3 — Stratégie globale</h2>
+
+  <p>La Partie 2 a couvert les Modules B et C dans leur intégralité. La Partie 3 prendra de la hauteur pour produire une stratégie de révision opérationnelle.</p>
+
+  <h4 class="minor-title B">Ce qui arrive en Partie 3</h4>
+  <ul style="padding-left: 22px;">
+    <li><strong>Top 10 des notions critiques</strong> tous modules confondus — la liste de ce qu'il faut absolument maîtriser, classée par enjeu décroissant.</li>
+    <li><strong>Cartographie des erreurs fréquentes</strong> — la grille de pièges récurrents (questions négatives, mots absolus, distinctions subtiles) avec techniques pour les éviter.</li>
+    <li><strong>Plan de cours suggéré</strong> — durées, formats, ordre d'apprentissage et sources externes recommandées sous forme de tableau opérationnel.</li>
+    <li><strong>Prompt prêt à l'emploi pour le futur chat</strong> — un brief complet permettant de générer des cours ciblés à partir de ce rapport et des supports UCL.</li>
+  </ul>
+
+  <hr class="fancy">
+
+  <p style="text-align: center; color: var(--muted); font-size: 14px; margin-top: 48px;">
+    <em>Fin de la Partie 2 — Modules B et C.<br>Suite : Partie 3 (stratégie globale + prompt futur chat).</em>
+  </p>
+</section>
+
+</div>
+</body>
+</html>

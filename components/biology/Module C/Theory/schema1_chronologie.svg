@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" font-family="-apple-system, 'Segoe UI', sans-serif">
+  <style>
+    .title { font-size: 28px; font-weight: 700; fill: #1F1F1D; }
+    .subtitle { font-size: 14px; fill: #8A8A85; }
+    .card-title { font-size: 18px; font-weight: 700; }
+    .card-year { font-size: 13px; font-weight: 600; letter-spacing: 0.1em; }
+    .card-text { font-size: 12.5px; }
+    .small { font-size: 11px; }
+    .pill { font-size: 11px; font-weight: 600; }
+  </style>
+
+  <!-- Titre -->
+  <text x="600" y="40" text-anchor="middle" class="title">Chronologie des théories de l'évolution</text>
+  <text x="600" y="62" text-anchor="middle" class="subtitle">De la fixité des espèces au néodarwinisme — comprendre l'enchaînement des idées</text>
+
+  <!-- Ligne du temps -->
+  <line x1="80" y1="380" x2="1120" y2="380" stroke="#4A4A47" stroke-width="3"/>
+  <polygon points="1120,380 1108,373 1108,387" fill="#4A4A47"/>
+
+  <!-- Repères dates -->
+  <g font-size="12" fill="#4A4A47" text-anchor="middle">
+    <circle cx="180" cy="380" r="6" fill="#A32D2D"/>
+    <text x="180" y="408">XVIII–XIX</text>
+    <circle cx="400" cy="380" r="6" fill="#BA7517"/>
+    <text x="400" y="408">1809</text>
+    <circle cx="620" cy="380" r="6" fill="#0F6E56"/>
+    <text x="620" y="408">1859</text>
+    <circle cx="900" cy="380" r="6" fill="#534AB7"/>
+    <text x="900" y="408">1930–40</text>
+  </g>
+
+  <!-- Carte 1 : FIXISME -->
+  <g transform="translate(80,90)">
+    <rect width="220" height="240" rx="14" fill="#FCEBEB" stroke="#A32D2D" stroke-width="2"/>
+    <rect x="0" y="0" width="220" height="40" rx="14" fill="#A32D2D"/>
+    <text x="110" y="26" text-anchor="middle" fill="white" class="card-year">FIXISME · CRÉATIONNISME</text>
+    <text x="110" y="64" text-anchor="middle" class="card-title" fill="#501313">Cuvier &amp; co.</text>
+    <text x="110" y="84" text-anchor="middle" class="small" fill="#501313">XVIII – XIXᵉ siècles</text>
+    <foreignObject x="14" y="100" width="192" height="130">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:12.5px; color:#501313; line-height:1.45;">
+        ✗ Espèces immuables depuis la création<br/>
+        ✗ <b>Catastrophisme</b> de Cuvier : grandes catastrophes successives, suivies de re-créations (« déluges »)<br/>
+        <b>Aucune évolution réelle</b>
+      </div>
+    </foreignObject>
+  </g>
+  <line x1="190" y1="330" x2="180" y2="375" stroke="#A32D2D" stroke-width="2" stroke-dasharray="4,3"/>
+
+  <!-- Carte 2 : LAMARCK -->
+  <g transform="translate(310,90)">
+    <rect width="220" height="240" rx="14" fill="#FAEEDA" stroke="#BA7517" stroke-width="2"/>
+    <rect x="0" y="0" width="220" height="40" rx="14" fill="#BA7517"/>
+    <text x="110" y="26" text-anchor="middle" fill="white" class="card-year">LAMARCKISME</text>
+    <text x="110" y="64" text-anchor="middle" class="card-title" fill="#5C3909">Lamarck (1809)</text>
+    <text x="110" y="84" text-anchor="middle" class="small" fill="#5C3909">Transformisme</text>
+    <foreignObject x="14" y="100" width="192" height="130">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:12.5px; color:#5C3909; line-height:1.45;">
+        🛠 <b>Usage / non-usage</b> des organes<br/>
+        🧬 <b>Hérédité des caractères acquis</b><br/>
+        🦒 La girafe « étire » son cou de son vivant → transmis aux petits<br/>
+        <b style="color:#A32D2D;">✗ Théorie réfutée</b> (aucune preuve)
+      </div>
+    </foreignObject>
+  </g>
+  <line x1="420" y1="330" x2="400" y2="375" stroke="#BA7517" stroke-width="2" stroke-dasharray="4,3"/>
+
+  <!-- Carte 3 : DARWIN -->
+  <g transform="translate(540,90)">
+    <rect width="220" height="240" rx="14" fill="#E1F5EE" stroke="#0F6E56" stroke-width="2"/>
+    <rect x="0" y="0" width="220" height="40" rx="14" fill="#0F6E56"/>
+    <text x="110" y="26" text-anchor="middle" fill="white" class="card-year">DARWINISME</text>
+    <text x="110" y="64" text-anchor="middle" class="card-title" fill="#04342C">Darwin (1859)</text>
+    <text x="110" y="84" text-anchor="middle" class="small" fill="#04342C">L'Origine des espèces</text>
+    <foreignObject x="14" y="100" width="192" height="130">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:12.5px; color:#04342C; line-height:1.45;">
+        ✓ <b>Variabilité</b> existant DÉJÀ dans la population<br/>
+        ✓ <b>Sélection naturelle</b> : seuls les mieux adaptés survivent &amp; se reproduisent<br/>
+        ✓ Transformation <b>graduelle</b><br/>
+        🦒 Les girafes à long cou sont sélectionnées ↗
+      </div>
+    </foreignObject>
+  </g>
+  <line x1="650" y1="330" x2="620" y2="375" stroke="#0F6E56" stroke-width="2" stroke-dasharray="4,3"/>
+
+  <!-- Carte 4 : NÉODARWINISME -->
+  <g transform="translate(820,90)">
+    <rect width="300" height="240" rx="14" fill="#EEEDFE" stroke="#534AB7" stroke-width="2"/>
+    <rect x="0" y="0" width="300" height="40" rx="14" fill="#534AB7"/>
+    <text x="150" y="26" text-anchor="middle" fill="white" class="card-year">NÉODARWINISME (Théorie synthétique)</text>
+    <text x="150" y="64" text-anchor="middle" class="card-title" fill="#26215C">Fischer · Haldane · Wright</text>
+    <text x="150" y="84" text-anchor="middle" class="small" fill="#26215C">Années 1930–1940</text>
+    <foreignObject x="14" y="100" width="272" height="130">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:12.5px; color:#26215C; line-height:1.45;">
+        Darwin + génétique + paléontologie + biogéographie + taxinomie<br/>
+        ✓ Unité de l'évolution = la <b>POPULATION</b> (pas l'individu)<br/>
+        ✓ Évolution = <b>variation des fréquences alléliques</b><br/>
+        ✓ Macro-évolution = accumulation de petites micro-évolutions
+      </div>
+    </foreignObject>
+  </g>
+  <line x1="970" y1="330" x2="900" y2="375" stroke="#534AB7" stroke-width="2" stroke-dasharray="4,3"/>
+
+  <!-- Bandeau du bas : exemple de la girafe -->
+  <g transform="translate(80,460)">
+    <rect width="1040" height="220" rx="14" fill="#FAFAF7" stroke="#1F1F1D" stroke-width="1.5"/>
+    <text x="520" y="32" text-anchor="middle" font-size="18" font-weight="700" fill="#1F1F1D">🦒 Le test de la girafe : Lamarck vs Darwin sur le MÊME exemple</text>
+
+    <!-- Lamarck -->
+    <g transform="translate(40,60)">
+      <rect width="460" height="140" rx="10" fill="#FAEEDA" stroke="#BA7517"/>
+      <text x="20" y="28" font-size="14" font-weight="700" fill="#5C3909">LAMARCK : « Le besoin crée l'organe »</text>
+      <foreignObject x="20" y="38" width="420" height="100">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:12.5px; color:#5C3909; line-height:1.5;">
+          1️⃣ Tous les ancêtres ont un cou <b>court</b><br/>
+          2️⃣ Ils <b>étirent</b> leur cou pour atteindre les feuilles<br/>
+          3️⃣ Le cou s'allonge <b>au cours de leur vie</b><br/>
+          4️⃣ Cet allongement <b>est transmis</b> à la descendance<br/>
+          <b style="color:#A32D2D;">→ FAUX : un caractère acquis n'est PAS transmis</b>
+        </div>
+      </foreignObject>
+    </g>
+
+    <!-- Darwin -->
+    <g transform="translate(540,60)">
+      <rect width="460" height="140" rx="10" fill="#E1F5EE" stroke="#0F6E56"/>
+      <text x="20" y="28" font-size="14" font-weight="700" fill="#04342C">DARWIN : « L'environnement trie les variations »</text>
+      <foreignObject x="20" y="38" width="420" height="100">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:12.5px; color:#04342C; line-height:1.5;">
+          1️⃣ La population a <b>déjà</b> des cous courts ET longs (variabilité)<br/>
+          2️⃣ Sécheresse → seules les feuilles en hauteur restent<br/>
+          3️⃣ Les <b>cous longs survivent</b> et se reproduisent<br/>
+          4️⃣ Le caractère « cou long » est <b>héréditaire</b> (génétique)<br/>
+          <b>→ Théorie validée par la génétique moderne</b>
+        </div>
+      </foreignObject>
+    </g>
+  </g>
+</svg>

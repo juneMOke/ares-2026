@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module M2 — Index · ARES Médecine 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Spline+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --encre:#16202e;--encre-2:#22303f;--papier:#fbfaf7;--craie:#ffffff;
+  --signal:#cf4034;--signal-bg:#fdf1ef;--menthe:#0f7b6c;--menthe-bg:#eaf6f3;
+  --or:#b5862a;--or-bg:#fbf4e6;--ardoise:#5b6675;--brume:#e7e2d7;--brume-2:#f1eee6;
+  --ombre:0 1px 2px rgba(22,32,46,.06), 0 8px 24px rgba(22,32,46,.05);--r:14px;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--papier);color:var(--encre);
+  font-family:'Spline Sans',system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16.5px;line-height:1.68;-webkit-font-smoothing:antialiased}
+.wrap{max-width:880px;margin:0 auto;padding:0 22px}
+header{background:var(--encre);color:#eef2f6;padding:30px 0 0}
+.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:#8aa0b6}
+.htop{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap}
+header h1{font-family:'Archivo',sans-serif;font-weight:800;font-size:clamp(28px,5vw,42px);line-height:1.05;margin:6px 0 4px;letter-spacing:-.02em}
+header .sous{color:#a9bccf;font-size:15px;margin-bottom:18px;max-width:560px}
+.crit{flex:0 0 auto;border-radius:12px;padding:12px 16px;text-align:center}
+.crit.rouge{background:var(--signal);color:#fff;box-shadow:0 6px 18px rgba(207,64,52,.35)}
+.crit .dot{font-size:22px;line-height:1}
+.crit .lab{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.9;margin-top:2px}
+.crit .ci{font-family:'Archivo';font-weight:800;font-size:20px}
+.rang{display:flex;gap:5px;align-items:flex-end;margin:4px 0 22px;height:46px}
+.rang .b{width:30px;border-radius:4px 4px 0 0;background:#33445a;position:relative;opacity:.55}
+.rang .b.me{background:var(--signal);opacity:1}
+.rang .b span{position:absolute;bottom:-17px;left:0;right:0;text-align:center;font-family:'IBM Plex Mono';font-size:9.5px;color:#8aa0b6}
+.rang-note{font-size:12.5px;color:#8aa0b6;margin:-8px 0 14px;font-family:'IBM Plex Mono'}
+nav.tabs{position:sticky;top:0;z-index:40;background:var(--encre-2);border-top:1px solid #2e3e50;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.tabrow{display:flex;gap:2px;max-width:880px;margin:0 auto;padding:0 12px;overflow-x:auto;scrollbar-width:none}
+.tabrow::-webkit-scrollbar{display:none}
+.tab{appearance:none;border:0;background:transparent;color:#a9bccf;cursor:pointer;font-family:'Archivo';font-weight:600;font-size:14.5px;padding:14px 15px 12px;border-bottom:3px solid transparent;white-space:nowrap;transition:.18s}
+.tab:hover{color:#fff}
+.tab[aria-selected="true"]{color:#fff;border-bottom-color:var(--signal)}
+.tab .n{font-family:'IBM Plex Mono';font-size:11px;color:#7d93a8;margin-right:6px}
+.tab[aria-selected="true"] .n{color:var(--signal)}
+main{padding:34px 0 80px}
+.panel{display:none;animation:fade .35s ease}.panel.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+h2{font-family:'Archivo';font-weight:800;font-size:25px;letter-spacing:-.01em;margin:38px 0 4px}
+h2:first-child{margin-top:0}
+h2 .num{font-family:'IBM Plex Mono';font-weight:500;font-size:15px;color:var(--signal);margin-right:10px;vertical-align:2px}
+h3{font-family:'Archivo';font-weight:700;font-size:18.5px;margin:26px 0 6px;color:var(--encre)}
+.lead{color:var(--ardoise);font-size:15px;margin:2px 0 18px}
+p{margin:10px 0}ul,ol{margin:10px 0;padding-left:22px}li{margin:5px 0}
+strong{font-weight:600}hr{border:0;border-top:1px solid var(--brume);margin:34px 0}a{color:var(--menthe)}
+.formule{background:var(--craie);border:1px solid var(--brume);border-left:4px solid var(--encre);border-radius:10px;padding:14px 18px;margin:18px 0;box-shadow:var(--ombre)}
+.formule .ttl{font-family:'IBM Plex Mono';font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ardoise);margin-bottom:6px}
+.formule.key{border-left-color:var(--signal)}.formule.key .ttl{color:var(--signal)}
+.box{border-radius:12px;padding:14px 18px;margin:18px 0;border:1px solid}
+.box .bt{font-family:'Archivo';font-weight:700;font-size:14px;display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.box.piege{background:var(--signal-bg);border-color:#f1c9c3}.box.piege .bt{color:var(--signal)}
+.box.astuce{background:var(--menthe-bg);border-color:#bfe3db}.box.astuce .bt{color:var(--menthe)}
+.box.note{background:var(--or-bg);border-color:#ecd9a8}.box.note .bt{color:var(--or)}
+.ex{background:var(--craie);border:1px solid var(--brume);border-radius:var(--r);padding:18px 20px;margin:20px 0;box-shadow:var(--ombre)}
+.ex .tag{display:inline-flex;align-items:center;gap:7px;font-family:'IBM Plex Mono';font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--ardoise);margin-bottom:8px}
+.ex .tag .id{background:var(--encre);color:#fff;border-radius:5px;padding:2px 8px;font-weight:600}
+.ex h4{font-family:'Archivo';font-weight:700;font-size:17px;margin:0 0 6px}
+.diff{font-size:12px;padding:1px 8px;border-radius:20px;border:1px solid;font-family:'IBM Plex Mono'}
+.d-r{color:var(--signal);border-color:#f1c9c3;background:var(--signal-bg)}
+.d-o{color:var(--or);border-color:#ecd9a8;background:var(--or-bg)}
+.d-v{color:var(--menthe);border-color:#bfe3db;background:var(--menthe-bg)}
+details{margin-top:10px;border-top:1px dashed var(--brume);padding-top:6px}
+details summary{cursor:pointer;font-family:'Archivo';font-weight:600;font-size:14px;color:var(--menthe);list-style:none;display:flex;align-items:center;gap:7px;padding:6px 0;user-select:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▸";color:var(--menthe);transition:.2s}
+details[open] summary::before{transform:rotate(90deg)}
+.sol{background:var(--menthe-bg);border-radius:10px;padding:12px 16px;margin-top:6px;font-size:15.5px}
+.sol .step{margin:8px 0}
+table{border-collapse:collapse;width:100%;margin:16px 0;font-size:15px;background:var(--craie);border-radius:10px;overflow:hidden;box-shadow:var(--ombre)}
+th,td{border:1px solid var(--brume);padding:9px 12px;text-align:left}
+th{background:var(--brume-2);font-family:'Archivo';font-weight:700;font-size:13.5px}
+.qcm-bar{position:sticky;top:50px;z-index:30;background:var(--craie);border:1px solid var(--brume);border-radius:12px;padding:12px 16px;margin:0 0 22px;box-shadow:var(--ombre);display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.qcm-bar .sc{font-family:'Archivo';font-weight:800;font-size:21px}
+.qcm-bar .sc small{font-family:'IBM Plex Mono';font-weight:500;font-size:12px;color:var(--ardoise);display:block;text-transform:uppercase;letter-spacing:.06em}
+.qcm-bar .mid{color:var(--ardoise);font-size:13.5px;flex:1;min-width:140px}
+.qcm-bar button{font-family:'Archivo';font-weight:600;font-size:13.5px;cursor:pointer;border-radius:9px;padding:9px 14px;border:1px solid var(--brume);background:var(--papier);color:var(--encre)}
+.qcm-bar button:hover{background:var(--brume-2)}
+.q{background:var(--craie);border:1px solid var(--brume);border-radius:var(--r);padding:18px 20px;margin:18px 0;box-shadow:var(--ombre)}
+.q .meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;font-family:'IBM Plex Mono';font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--ardoise)}
+.q .src{padding:2px 8px;border-radius:5px;font-weight:600}
+.src.reel{background:var(--encre);color:#fff}
+.src.proche{background:var(--brume-2);color:var(--ardoise);border:1px solid var(--brume)}
+.q .enonce{font-size:16px;margin:4px 0 12px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:11px;align-items:flex-start;border:1.5px solid var(--brume);border-radius:10px;padding:10px 13px;cursor:pointer;transition:.14s;background:var(--papier)}
+.opt:hover{border-color:var(--ardoise);background:#fff}
+.opt .let{flex:0 0 auto;width:24px;height:24px;border-radius:6px;background:var(--brume-2);font-family:'IBM Plex Mono';font-weight:600;font-size:13px;display:flex;align-items:center;justify-content:center}
+.opt.sel{border-color:var(--encre);background:#fff}.opt.sel .let{background:var(--encre);color:#fff}
+.opt.good{border-color:var(--menthe);background:var(--menthe-bg)}.opt.good .let{background:var(--menthe);color:#fff}
+.opt.bad{border-color:var(--signal);background:var(--signal-bg)}.opt.bad .let{background:var(--signal);color:#fff}
+.opt.lock{cursor:default;pointer-events:none}
+.qactions{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.qactions button{font-family:'Archivo';font-weight:600;font-size:13.5px;cursor:pointer;border-radius:9px;padding:8px 14px;border:1px solid;transition:.15s}
+.b-valid{background:var(--encre);color:#fff;border-color:var(--encre)}.b-valid:hover{background:var(--encre-2)}
+.b-abst{background:var(--papier);color:var(--ardoise);border-color:var(--brume)}.b-abst:hover{background:var(--brume-2)}
+.verdict{margin-top:12px;border-radius:10px;padding:12px 15px;display:none;font-size:15px}
+.verdict.show{display:block}
+.verdict.ok{background:var(--menthe-bg);border:1px solid #bfe3db}
+.verdict.ko{background:var(--signal-bg);border:1px solid #f1c9c3}
+.verdict.ab{background:var(--or-bg);border:1px solid #ecd9a8}
+.verdict .pts{font-family:'IBM Plex Mono';font-weight:600}
+.verdict .corr{margin-top:8px;font-size:14.5px;color:var(--encre);border-top:1px dashed var(--brume);padding-top:8px}
+footer{border-top:1px solid var(--brume);padding:22px 0;color:var(--ardoise);font-size:13px;font-family:'IBM Plex Mono'}
+.katex-display{margin:14px 0!important;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+@media(max-width:560px){body{font-size:16px}.qcm-bar{top:46px}}
+
+:root{--orange:#e07b39;--orange-bg:#fbeee4}
+.crit.jaune{background:var(--or);color:#fff}.crit.orange{background:var(--orange);color:#fff}.crit.vert{background:var(--menthe);color:#fff}
+/* === index === */
+.stats{display:flex;gap:14px;flex-wrap:wrap;margin:26px 0 30px}
+.stat{flex:1;min-width:150px;background:var(--craie);border:1px solid var(--brume);border-radius:var(--r);padding:16px 18px;box-shadow:var(--ombre)}
+.stat .n{font-family:'Archivo';font-weight:800;font-size:30px;line-height:1;color:var(--encre)}
+.stat .l{font-family:'IBM Plex Mono';font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ardoise);margin-top:6px}
+.cta{display:block;text-decoration:none;background:var(--encre);color:#fff;border-radius:var(--r);padding:20px 24px;margin:0 0 34px;box-shadow:var(--ombre);transition:.15s;border:1px solid var(--encre)}
+.cta:hover{background:var(--encre-2);transform:translateY(-1px)}
+.cta .k{font-family:'IBM Plex Mono';font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:#8aa0b6}
+.cta .t{font-family:'Archivo';font-weight:800;font-size:22px;margin:4px 0 2px;display:flex;align-items:center;gap:10px}
+.cta .d{color:#a9bccf;font-size:14.5px}
+.cta .arrow{margin-left:auto;font-size:24px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;background:var(--brume-2);border-radius:12px;padding:12px 18px;margin:0 0 26px;font-size:13.5px}
+.legend .it{display:flex;align-items:center;gap:7px;font-family:'IBM Plex Mono';color:var(--ardoise)}
+.grid{display:grid;grid-template-columns:1fr;gap:14px;margin:0 0 34px}
+@media(min-width:620px){.grid{grid-template-columns:1fr 1fr}}
+.card{display:block;text-decoration:none;color:inherit;background:var(--craie);border:1px solid var(--brume);border-left:5px solid var(--brume);border-radius:var(--r);padding:18px 20px;box-shadow:var(--ombre);transition:.15s}
+.card:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(22,32,46,.08),0 14px 30px rgba(22,32,46,.09)}
+.card.c-rouge{border-left-color:var(--signal)}.card.c-orange{border-left-color:var(--orange)}
+.card.c-jaune{border-left-color:var(--or)}.card.c-vert{border-left-color:var(--menthe)}
+.card .top{display:flex;align-items:center;gap:10px;margin-bottom:7px}
+.card .badge{font-size:20px}
+.card .cid{font-family:'IBM Plex Mono';font-weight:600;font-size:13px;color:var(--ardoise)}
+.card .ci{margin-left:auto;font-family:'IBM Plex Mono';font-size:11px;font-weight:600;padding:2px 8px;border-radius:20px;background:var(--brume-2);color:var(--ardoise)}
+.card h3{font-family:'Archivo';font-weight:700;font-size:18px;margin:0 0 5px}
+.card .desc{font-size:14px;color:var(--ardoise);margin:0 0 10px}
+.card .foot{font-family:'IBM Plex Mono';font-size:12px;color:var(--ardoise);display:flex;gap:14px;border-top:1px dashed var(--brume);padding-top:8px}
+.card .foot b{color:var(--encre)}
+.advice{background:var(--menthe-bg);border:1px solid #bfe3db;border-radius:var(--r);padding:18px 20px;margin:0 0 20px}
+.advice h3{margin:0 0 8px;color:var(--menthe)}
+.advice ol{margin:0;padding-left:20px}.advice li{margin:6px 0}
+
+</style>
+</head>
+<body>
+<style>
+.ares-nav{position:static;background:#ffffff;border-bottom:1px solid rgba(22,32,46,0.10);font-family:'Spline Sans',system-ui,-apple-system,'Segoe UI',sans-serif;}
+.ares-nav-inner{max-width:1080px;margin:0 auto;padding:9px clamp(1rem,4vw,2rem);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+.ares-nav-home{font-weight:700;font-size:14.5px;color:#16202e;text-decoration:none;letter-spacing:-0.01em;display:flex;align-items:center;gap:7px;}
+.ares-nav-links{display:flex;gap:3px;flex-wrap:wrap;align-items:center;}
+.ares-nav-links .sep{color:#b0a99a;font-size:12px;padding:0 3px;}
+.ares-nav-links a{font-size:13px;font-weight:600;color:#5b6675;text-decoration:none;padding:5px 12px;border-radius:999px;transition:background .15s ease,color .15s ease;line-height:1.1;}
+.ares-nav-links a:hover{background:#f1eee6;color:#16202e;}
+.ares-nav-links a.active{background:#16202e;color:#fbfaf7;}
+.ares-nav-links a.ares-home-link{color:#0f7b6c;}
+@media (max-width:640px){.ares-nav-inner{padding:8px 14px;gap:8px;}.ares-nav-home{font-size:13.5px;}.ares-nav-links a{padding:5px 9px;font-size:12.5px;}}
+</style>
+
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="../index.html">📐 Maths · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <span class="sep">·</span>
+    <a class="ares-home-link" href="../index.html">Accueil</a>
+    <span class="sep">·</span>
+    <a href="../Module%201/index_M1.html" title="Module 1 — Algèbre & calcul">Algèbre</a>
+    <a href="index_M2.html" class="active" title="Module 2 — Géométrie & vecteurs">Géométrie</a>
+    <a href="../Module%203/index_M3.html" title="Module 3 — Trigonométrie">Trigonométrie</a>
+  </div>
+</div></nav>
+
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">ARES Médecine 2026 · Mathématiques</div>
+    <div class="htop">
+      <div>
+        <h1>Module M2 — Géométrie &amp; calcul vectoriel</h1>
+        <div class="sous">Géométrie synthétique, vecteurs et géométrie analytique du plan. Cinq chapitres, calibrés sur les annales ARES 2021–2025 et le syllabus de Namur.</div>
+      </div>
+      <div class="crit orange"><div class="dot">📐</div><div class="ci">M2</div><div class="lab">Index</div></div>
+    </div>
+  </div>
+</header>
+
+<main><div class="wrap">
+
+  <div class="stats">
+    <div class="stat"><div class="n">5</div><div class="l">Chapitres</div></div>
+    <div class="stat"><div class="n">13</div><div class="l">Annales 2021–2025</div></div>
+    <div class="stat"><div class="n">38</div><div class="l">Questions QCM</div></div>
+    <div class="stat"><div class="n">22</div><div class="l">Exemples résolus</div></div>
+  </div>
+
+  <a class="cta" href="M2_QCM_general.html">
+    <div class="k">Entraînement global</div>
+    <div class="t">🎯 QCM général M2 <span class="arrow">▸</span></div>
+    <div class="d">38 questions filtrables (chapitre, source, année), cotation ARES live, récap par chapitre, mode minuté optionnel.</div>
+  </a>
+
+  <div class="legend">
+    <span class="it">🔴 Critique (très fréquent)</span>
+    <span class="it">🟠 Important</span>
+    <span class="it">🟡 À connaître</span>
+    <span class="it">🟢 Socle (rare en annale)</span>
+  </div>
+
+  <div class="grid">
+    <a class="card c-jaune" href="M2-1_angles_perpendicularite.html">
+      <div class="top"><span class="badge">🟡</span><span class="cid">Chap. M2.1</span><span class="ci">CI 1</span></div>
+      <h3>Parallélisme, angles &amp; perpendicularité</h3>
+      <div class="desc">Chasse aux angles (alternes-internes, correspondants, opposés par le sommet), somme des angles, triangles isocèle / équilatéral, cas d&#39;égalité.</div>
+      <div class="foot"><span><b>1</b> annale</span><span>5 onglets · cours, exemples, exos, QCM, pièges</span></div>
+    </a>
+    <a class="card c-vert" href="M2-2_pythagore_alkashi.html">
+      <div class="top"><span class="badge">🟢</span><span class="cid">Chap. M2.2</span><span class="ci">CI 0</span></div>
+      <h3>Pythagore &amp; sa généralisation</h3>
+      <div class="desc">Théorème de Pythagore et sa réciproque, triplets pythagoriciens, formule d&#39;Al-Kashi (loi des cosinus).</div>
+      <div class="foot"><span>aucune annale isolée</span><span>5 onglets · cours, exemples, exos, QCM, pièges</span></div>
+    </a>
+    <a class="card c-orange" href="M2-3_vecteurs_chasles.html">
+      <div class="top"><span class="badge">🟠</span><span class="cid">Chap. M2.3</span><span class="ci">CI 5</span></div>
+      <h3>Vecteurs : addition, Chasles, composantes</h3>
+      <div class="desc">Composantes, égalité, opérations, relation de Chasles, combinaisons linéaires et méthode « origine au sommet ».</div>
+      <div class="foot"><span><b>4</b> annales</span><span>5 onglets · cours, exemples, exos, QCM, pièges</span></div>
+    </a>
+    <a class="card c-orange" href="M2-4_produit_scalaire.html">
+      <div class="top"><span class="badge">🟠</span><span class="cid">Chap. M2.4</span><span class="ci">CI 3</span></div>
+      <h3>Produit scalaire, bases orthonormées, norme</h3>
+      <div class="desc">Produit scalaire (deux formes), critère d&#39;orthogonalité, cosinus d&#39;un angle, norme, bases orthonormées.</div>
+      <div class="foot"><span><b>2</b> annales</span><span>5 onglets · cours, exemples, exos, QCM, pièges</span></div>
+    </a>
+    <a class="card c-rouge" href="M2-5_geometrie_analytique.html">
+      <div class="top"><span class="badge">🔴</span><span class="cid">Chap. M2.5</span><span class="ci">CI 9</span></div>
+      <h3>Géométrie analytique : droites, pente, // , ⊥</h3>
+      <div class="desc">Équation de droite, pente (= tan α), équation par 2 points / point+pente, conditions ∥ et ⊥, intersections.</div>
+      <div class="foot"><span><b>6</b> annales</span><span>5 onglets · cours, exemples, exos, QCM, pièges</span></div>
+    </a>
+  </div>
+
+  <div class="advice">
+    <h3>Conseil d'organisation</h3>
+    <ol>
+      <li><strong>Commence par M2.5</strong> (🔴, 6 annales) : c'est le chapitre le plus rentable. Automatise la méthode « 2 points → pente → ∥/⊥ → intersection ».</li>
+      <li><strong>Puis M2.3</strong> (🟠, 4 annales) : la méthode « origine au sommet » débloque presque tous les parallélogrammes.</li>
+      <li><strong>Enchaîne M2.4</strong> (🟠, 2 annales) : produit scalaire pour les angles et l'orthogonalité.</li>
+      <li><strong>Sécurise M2.1 et M2.2</strong> (🟡 / 🟢) : peu d'annales, mais ils fondent les normes, distances et la chasse aux angles. Rapides à réviser.</li>
+      <li>Termine chaque session par le <strong>QCM général</strong> en mode minuté pour t'habituer au rythme de l'examen (sans calculatrice).</li>
+    </ol>
+  </div>
+
+</div></main>
+
+<footer><div class="wrap">
+  Module M2 · Géométrie &amp; calcul vectoriel — ARES Médecine 2026. Sources : syllabus Namur (De&nbsp;Vleeschouwer &amp; Hardy, 2025-26) + 13 annales ARES 2021–2025, complétées au besoin par des ressources standard (cas d'égalité, Chasles). Criticité établie à partir des occurrences en annales.
+</div></footer>
+
+</body>
+</html>

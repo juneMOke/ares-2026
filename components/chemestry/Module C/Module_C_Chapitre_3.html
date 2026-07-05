@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C3 — Mélanges gazeux &amp; pressions partielles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..900,0..100&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAF6F0; --bg-card:#F4EEE3; --bg-elevated:#FFFCF7; --bg-warm:#EFE6D6;
+  --ink:#1A1612; --ink-soft:#3D3833; --ink-muted:#7A736B; --ink-faint:#B5AEA4;
+  --accent:#1B3A4B; --accent-soft:#2D5366; --accent-tint:#E0E8EC;
+  --warn:#B14E3A; --warn-soft:#D17A66; --warn-tint:#F5E2DC;
+  --valid:#4F6E55; --valid-soft:#7A9180; --valid-tint:#E3EBE2;
+  --gold:#A68B3F; --gold-tint:#F2E9CC; --crit:#8B2F1E; --crit-tint:#F0D9D2;
+  --rule:rgba(26,22,18,0.10); --rule-soft:rgba(26,22,18,0.04);
+  --shadow:0 1px 2px rgba(26,22,18,0.04),0 4px 16px rgba(26,22,18,0.04);
+  --shadow-lg:0 4px 12px rgba(26,22,18,0.06),0 24px 48px rgba(26,22,18,0.08);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',system-ui,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(circle at 18% 6%,rgba(27,58,75,0.04) 0%,transparent 45%),radial-gradient(circle at 85% 95%,rgba(166,139,63,0.04) 0%,transparent 50%);min-height:100vh}
+.container{max-width:880px;margin:0 auto;padding:0 clamp(1.1rem,4vw,2rem)}
+.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:.72rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-muted)}
+.mono{font-family:'IBM Plex Mono',monospace;font-size:.88em;background:var(--bg-warm);padding:.08em .38em;border-radius:3px;color:var(--accent)}
+h2.dh{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:clamp(1.5rem,3vw,2rem);line-height:1.15;letter-spacing:-.015em;margin:0 0 1rem}
+h3.sh{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:1.3rem;margin:2.2rem 0 .9rem;color:var(--ink);letter-spacing:-.01em}
+h4.mh{font-family:'IBM Plex Sans',sans-serif;font-weight:600;font-size:1.02rem;margin:1.4rem 0 .5rem;color:var(--accent-soft)}
+p{margin-bottom:1.1rem;color:var(--ink-soft)}
+strong{color:var(--ink);font-weight:600} em{color:var(--accent-soft);font-style:italic}
+
+.chero{padding:clamp(2rem,5vw,3.5rem) 0 1.5rem;border-bottom:1px solid var(--rule);position:relative;overflow:hidden}
+.chero::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.crumb{display:flex;gap:.5rem;align-items:center;font-family:'IBM Plex Mono',monospace;font-size:.74rem;color:var(--ink-muted);margin-bottom:1.1rem;flex-wrap:wrap}
+.crumb a{color:var(--accent);text-decoration:none}
+.chero-id{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:.8rem}
+.chero-num{font-family:'IBM Plex Mono',monospace;font-size:.82rem;font-weight:500;color:var(--accent);background:var(--accent-tint);padding:.28rem .65rem;border-radius:5px}
+.badge{font-family:'IBM Plex Mono',monospace;font-size:.66rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;padding:.3rem .6rem;border-radius:4px}
+.badge.gold{background:var(--gold-tint);color:var(--gold)}
+.chero h1{font-family:'Fraunces',Georgia,serif;font-weight:300;font-variation-settings:"opsz" 144,"SOFT" 30;font-size:clamp(2.1rem,5.5vw,3.5rem);line-height:1.02;letter-spacing:-.025em}
+.chero h1 em{font-style:italic;color:var(--accent);font-variation-settings:"opsz" 144,"SOFT" 100}
+.chero-sub{font-family:'Fraunces',Georgia,serif;font-weight:300;font-style:italic;font-size:1.1rem;color:var(--ink-soft);max-width:600px;margin-top:.7rem}
+
+.tabs{position:sticky;top:0;z-index:40;background:rgba(250,246,240,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--rule);margin-bottom:2rem}
+.tabs-inner{max-width:880px;margin:0 auto;padding:0 clamp(1.1rem,4vw,2rem);display:flex;gap:.3rem;overflow-x:auto;scrollbar-width:none}
+.tabs-inner::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;background:none;border:none;cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:.76rem;font-weight:500;letter-spacing:.04em;color:var(--ink-muted);padding:1rem .85rem;border-bottom:2px solid transparent;transition:color .15s,border-color .15s;white-space:nowrap}
+.tab:hover{color:var(--ink)}
+.tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.tab .tn{color:var(--ink-faint);margin-right:.35rem}
+.tab.active .tn{color:var(--accent)}
+
+.panel{display:none;animation:fadeUp .4s ease-out both;padding-bottom:3rem}
+.panel.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+ul.clean{list-style:none;padding:0;margin:1rem 0}
+ul.clean li{position:relative;padding-left:1.4rem;margin-bottom:.55rem;color:var(--ink-soft);line-height:1.55}
+ul.clean li::before{content:"";position:absolute;left:0;top:.7em;width:.55rem;height:1px;background:var(--accent)}
+.table-wrap{overflow-x:auto;margin:1.5rem 0;border-radius:8px;background:var(--bg-elevated);border:1px solid var(--rule);box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+thead{background:var(--accent);color:#FAF6F0}
+th{padding:.8rem .85rem;text-align:left;font-family:'IBM Plex Mono',monospace;font-size:.68rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase}
+td{padding:.75rem .85rem;border-bottom:1px solid var(--rule-soft);color:var(--ink-soft);vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:var(--bg-warm)}
+tbody td:first-child{font-weight:500;color:var(--ink)}
+table .num{font-family:'IBM Plex Mono',monospace;font-weight:500;color:var(--accent);font-variant-numeric:tabular-nums}
+
+.callout{background:var(--accent-tint);border-left:4px solid var(--accent);padding:1.1rem 1.3rem;border-radius:0 8px 8px 0;margin:1.5rem 0}
+.callout p{margin:0;color:var(--accent-soft);font-size:.94rem}
+.callout strong{color:var(--accent)}
+.warnbox{background:var(--warn-tint);border-left:4px solid var(--warn);padding:1.1rem 1.3rem;border-radius:0 8px 8px 0;margin:1.5rem 0}
+.warnbox p{margin:0;color:var(--ink-soft);font-size:.94rem}
+.warnbox strong{color:var(--warn)}
+.warnbox .lab{font-family:'IBM Plex Mono',monospace;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--warn);display:block;margin-bottom:.4rem}
+.advbox{background:var(--gold-tint);border-left:4px solid var(--gold);padding:1.1rem 1.3rem;border-radius:0 8px 8px 0;margin:1.5rem 0}
+.advbox p{margin:0;color:var(--ink-soft);font-size:.93rem}
+.advbox strong{color:var(--gold)}
+.advbox .lab{font-family:'IBM Plex Mono',monospace;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:.4rem}
+
+.formula{background:var(--ink);color:#E8E2D6;border-radius:10px;padding:1.5rem 1.6rem;margin:1.4rem 0;box-shadow:var(--shadow-lg);position:relative;overflow:hidden}
+.formula::before{content:"";position:absolute;top:0;left:0;width:60px;height:60px;background:linear-gradient(135deg,var(--accent) 0%,transparent 70%);opacity:.35}
+.formula .flab{font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:.7rem}
+.formula .feq{font-family:'IBM Plex Mono',monospace;font-size:1.3rem;color:#FAF6F0;font-weight:500;line-height:1.5;letter-spacing:.01em}
+.formula .feq small{font-size:.62em;color:#C9C1B4}
+.formula .fnote{margin-top:.8rem;font-size:.85rem;color:#C9C1B4;line-height:1.6}
+.formula .fnote strong{color:#F2E9CC}
+.units{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.9rem}
+.unit{font-family:'IBM Plex Mono',monospace;font-size:.74rem;background:rgba(232,226,214,.1);border:1px solid rgba(232,226,214,.16);color:#D4CDBC;padding:.3rem .6rem;border-radius:4px}
+.unit b{color:#F2E9CC;font-weight:600}
+
+.ex{background:var(--bg-elevated);border:1px solid var(--rule);border-radius:10px;padding:1.4rem 1.5rem;margin-bottom:1.3rem;box-shadow:var(--shadow)}
+.ex-head{display:flex;align-items:baseline;gap:.7rem;margin-bottom:.8rem;padding-bottom:.6rem;border-bottom:1px solid var(--rule)}
+.ex-num{font-family:'IBM Plex Mono',monospace;font-size:.72rem;font-weight:500;color:#FAF6F0;background:var(--accent);padding:.2rem .55rem;border-radius:4px}
+.ex-title{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:1.08rem;color:var(--ink)}
+.ex-q{color:var(--ink-soft);margin-bottom:.9rem}
+.ex-sol{background:var(--bg-warm);border-radius:7px;padding:.9rem 1.1rem}
+.ex-sol .sl{font-family:'IBM Plex Mono',monospace;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--valid);margin-bottom:.5rem}
+.ex-sol p{margin-bottom:.6rem;font-size:.93rem}.ex-sol p:last-child{margin-bottom:0}
+.step{font-family:'IBM Plex Mono',monospace;font-size:.85rem;color:var(--ink-soft);line-height:1.85;white-space:pre-wrap}
+
+details.exo{background:var(--bg-elevated);border:1px solid var(--rule);border-radius:9px;margin-bottom:.9rem;box-shadow:var(--shadow);overflow:hidden}
+details.exo summary{cursor:pointer;padding:1.1rem 1.3rem;font-weight:500;color:var(--ink);list-style:none;display:flex;gap:.7rem;align-items:flex-start;transition:background .15s}
+details.exo summary:hover{background:var(--bg-warm)}
+details.exo summary::-webkit-details-marker{display:none}
+.exo-n{font-family:'IBM Plex Mono',monospace;font-size:.72rem;font-weight:500;color:#FAF6F0;background:var(--gold);padding:.2rem .5rem;border-radius:4px;flex:0 0 auto;margin-top:.1rem}
+.exo-q{flex:1}
+.exo-toggle{font-family:'IBM Plex Mono',monospace;font-size:.7rem;color:var(--accent);flex:0 0 auto;margin-top:.15rem}
+details.exo[open] .exo-toggle::after{content:"−"} details.exo .exo-toggle::after{content:"+"}
+.exo-sol{padding:0 1.3rem 1.2rem;border-top:1px solid var(--rule-soft)}
+.exo-sol .sl{font-family:'IBM Plex Mono',monospace;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--valid);margin:1rem 0 .5rem}
+.exo-sol p{font-size:.92rem;margin-bottom:.6rem}
+.exo-sol .step{font-size:.83rem}
+
+.qcm{background:var(--bg-elevated);border:1px solid var(--rule);border-radius:10px;padding:1.3rem 1.4rem;margin-bottom:1.2rem;box-shadow:var(--shadow)}
+.qcm-meta{font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:.5rem}
+.qcm-q{font-weight:500;color:var(--ink);margin-bottom:.9rem;font-size:1rem}
+.opt{display:flex;gap:.7rem;align-items:flex-start;padding:.7rem .9rem;border:1px solid var(--rule);border-radius:7px;margin-bottom:.5rem;cursor:pointer;transition:background .15s,border-color .15s;background:var(--bg)}
+.opt:hover{background:var(--bg-warm)}
+.opt .lt{font-family:'IBM Plex Mono',monospace;font-size:.8rem;font-weight:500;color:var(--accent);flex:0 0 auto}
+.opt .ot{font-size:.93rem;color:var(--ink-soft)}
+.qcm.answered .opt{cursor:default}
+.opt.correct{background:var(--valid-tint);border-color:var(--valid)}
+.opt.correct .lt{color:var(--valid)}
+.opt.wrong{background:var(--warn-tint);border-color:var(--warn)}
+.opt.wrong .lt{color:var(--warn)}
+.qcm-exp{display:none;margin-top:.8rem;padding:.9rem 1.1rem;background:var(--accent-tint);border-left:3px solid var(--accent);border-radius:0 6px 6px 0;font-size:.9rem;color:var(--accent-soft)}
+.qcm.answered .qcm-exp{display:block}
+.qcm-exp strong{color:var(--accent)}
+
+footer{padding:2.5rem 0 3.5rem;background:var(--ink);color:#A8A095;text-align:center;margin-top:1rem}
+footer p{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;margin:0}
+footer a{color:var(--gold);text-decoration:none}
+footer p+p{margin-top:.4rem;color:#7A736B}
+.navfoot{display:flex;justify-content:space-between;gap:1rem;margin:2rem 0 0;flex-wrap:wrap}
+.navfoot a{font-family:'IBM Plex Mono',monospace;font-size:.8rem;color:var(--accent);text-decoration:none;border:1px solid var(--rule);padding:.6rem 1rem;border-radius:6px;transition:background .15s}
+.navfoot a:hover{background:var(--bg-warm)}
+</style>
+</head>
+<body>
+<style>
+.ares-nav{position:static;background:#FFFCF7;border-bottom:1px solid rgba(26,22,18,0.10);font-family:'IBM Plex Sans',system-ui,sans-serif;}
+.ares-nav-inner{max-width:1080px;margin:0 auto;padding:9px clamp(1rem,4vw,2rem);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+.ares-nav-home{font-weight:600;font-size:14.5px;color:#1A1612;text-decoration:none;letter-spacing:-0.01em;display:flex;align-items:center;gap:7px;}
+.ares-nav-links{display:flex;gap:3px;flex-wrap:wrap;align-items:center;}
+.ares-nav-links .sep{color:#B5AEA4;font-size:12px;padding:0 3px;}
+.ares-nav-links a{font-size:13px;font-weight:600;color:#3D3833;text-decoration:none;padding:5px 11px;border-radius:999px;transition:background .15s ease,color .15s ease;line-height:1.1;}
+.ares-nav-links a:hover{background:#EFE6D6;color:#1A1612;}
+.ares-nav-links a.active{background:#1B3A4B;color:#FFFCF7;}
+.ares-nav-links a.ares-home-link{color:#1B3A4B;}
+@media (max-width:640px){.ares-nav-inner{padding:8px 14px;gap:8px;}.ares-nav-home{font-size:13.5px;}.ares-nav-links a{padding:5px 9px;font-size:12.5px;}}
+</style>
+
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="../index.html">⚗️ Chimie · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <span class="sep">·</span>
+    <a class="ares-home-link" href="../index.html">Accueil</a>
+    <span class="sep">·</span>
+    <a href="../Module%20A/Module_A_index.html" title="Module A — Fondamentaux & grandeurs">A</a>
+    <a href="../Module%20B/Module_B_index.html" title="Module B — Structure de la matière">B</a>
+    <a href="Module_C_index.html" class="active" title="Module C — États de la matière & gaz">C</a>
+    <a href="../Module%20D/Module_D_index.html" title="Module D — Solutions & électrolytes">D</a>
+    <a href="../Module%20E/Module_E_index.html" title="Module E — Nomenclature & fonctions chimiques">E</a>
+    <a href="../Module%20F/Module_F_index.html" title="Module F — Réaction chimique — aspect qualitatif">F</a>
+    <a href="../Module%20G/Module_G_index.html" title="Module G — Réaction chimique — aspect quantitatif">G</a>
+    <a href="../Module%20H/module-H-index.html" title="Module H — Équilibre chimique">H</a>
+  </div>
+</div></nav>
+
+
+<header class="chero">
+  <div class="container">
+    <div class="crumb"><a href="Module_C_index.html">Module C</a> <span>›</span> <strong>Chapitre 3</strong></div>
+    <div class="chero-id">
+      <span class="chero-num">C3</span>
+      <span class="badge gold">Criticité moyenne</span>
+    </div>
+    <h1>Mélanges gazeux &amp; <em>pressions partielles</em></h1>
+    <p class="chero-sub">Quand plusieurs gaz partagent une enceinte : loi de Dalton, fraction molaire, et la masse molaire moyenne — le prolongement direct du « pourquoi 29 » de l'air.</p>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="tabs-inner">
+    <button class="tab active" data-p="cours"><span class="tn">01</span>Cours</button>
+    <button class="tab" data-p="formules"><span class="tn">02</span>Formules</button>
+    <button class="tab" data-p="exemples"><span class="tn">03</span>Exemples résolus</button>
+    <button class="tab" data-p="exos"><span class="tn">04</span>Exercices</button>
+    <button class="tab" data-p="qcm"><span class="tn">05</span>QCM</button>
+    <button class="tab" data-p="astuces"><span class="tn">06</span>Astuces &amp; mnémo</button>
+  </div>
+</nav>
+
+<main class="container">
+
+<!-- ════════ 01 COURS ════════ -->
+<section class="panel active" id="cours">
+
+  <h2 class="dh">1. Un mélange de gaz parfaits</h2>
+  <p>Dans une enceinte contenant plusieurs gaz qui ne réagissent pas entre eux, chaque gaz se comporte comme s'il était <strong>seul</strong> dans tout le volume : il occupe l'intégralité du récipient et a sa propre contribution à la pression. C'est la conséquence directe du modèle du gaz parfait (pas d'interaction entre particules).</p>
+  <p>L'équation PV = nRT s'applique au mélange entier avec <strong>n<sub>total</sub></strong> = somme des moles de tous les gaz.</p>
+
+  <div class="formula">
+    <div class="flab">Le mélange entier obéit à PV = nRT</div>
+    <div class="feq">P<small>tot</small> · V = n<small>tot</small> · R · T</div>
+    <div class="fnote">avec <strong>n<sub>tot</sub> = n₁ + n₂ + n₃ + …</strong> (toutes les moles, peu importe le gaz).</div>
+  </div>
+
+  <h2 class="dh" style="margin-top:2.5rem">2. La pression partielle</h2>
+  <p>La <strong>pression partielle</strong> d'un gaz dans un mélange est la pression qu'il exercerait <em>seul</em> dans le même volume, à la même température :</p>
+
+  <div class="formula">
+    <div class="flab">Pression partielle d'un gaz i</div>
+    <div class="feq">P<small>i</small> · V = n<small>i</small> · R · T</div>
+    <div class="fnote">Chaque gaz « ignore » les autres : sa pression partielle ne dépend que de <strong>ses</strong> moles n<sub>i</sub>.</div>
+  </div>
+
+  <h2 class="dh" style="margin-top:2.5rem">3. La loi de Dalton</h2>
+  <p>La pression totale d'un mélange gazeux est la <strong>somme des pressions partielles</strong> de tous ses constituants :</p>
+
+  <div class="formula">
+    <div class="flab">Loi de Dalton</div>
+    <div class="feq">P<small>tot</small> = P₁ + P₂ + P₃ + …</div>
+    <div class="fnote">La pression totale mesurée au manomètre est la somme des contributions individuelles.</div>
+  </div>
+
+  <div class="callout">
+    <p><strong>Image clé.</strong> Trois gaz dans un ballon, c'est comme trois locataires qui poussent chacun sur les parois. La poussée totale (P<sub>tot</sub>) est la somme des poussées individuelles (P₁ + P₂ + P₃), et chacune est proportionnelle au <em>nombre</em> de molécules de ce gaz, pas à leur masse.</p>
+  </div>
+
+  <h2 class="dh" style="margin-top:2.5rem">4. La fraction molaire</h2>
+  <p>La <strong>fraction molaire</strong> x<sub>i</sub> d'un gaz est la proportion de ses moles dans le total. C'est un nombre <strong>sans unité</strong> compris entre 0 et 1, et la somme de toutes les fractions vaut 1.</p>
+
+  <div class="formula">
+    <div class="flab">Fraction molaire</div>
+    <div class="feq">x<small>i</small> = n<small>i</small> / n<small>tot</small> &nbsp;&nbsp;&nbsp; Σ x<small>i</small> = 1</div>
+    <div class="fnote">Sans unité, entre 0 et 1. Le <strong>pourcentage molaire</strong> = x<sub>i</sub> × 100.</div>
+  </div>
+
+  <p>La relation la plus utile relie la fraction molaire à la pression partielle :</p>
+
+  <div class="formula">
+    <div class="flab">Lien pression partielle ↔ fraction molaire</div>
+    <div class="feq">P<small>i</small> = x<small>i</small> · P<small>tot</small></div>
+    <div class="fnote">La pression partielle d'un gaz = sa fraction molaire × la pression totale. <strong>Démo :</strong> P<sub>i</sub>/P<sub>tot</sub> = (n<sub>i</sub>RT/V)/(n<sub>tot</sub>RT/V) = n<sub>i</sub>/n<sub>tot</sub> = x<sub>i</sub>.</div>
+  </div>
+
+  <div class="callout">
+    <p><strong>Pour un gaz parfait, fraction molaire = fraction volumique = fraction de pression.</strong> Les pourcentages molaire et volumique sont <em>identiques</em> (car V ∝ n à P, T fixées — loi d'Avogadro). C'est faux pour les fractions <em>massiques</em>, qui dépendent des masses molaires.</p>
+  </div>
+
+  <h2 class="dh" style="margin-top:2.5rem">5. La masse molaire moyenne d'un mélange</h2>
+  <p>Un mélange gazeux se comporte comme un « gaz fictif » de masse molaire <strong>moyenne</strong> M̄, qui est la moyenne des masses molaires <em>pondérée par les fractions molaires</em> :</p>
+
+  <div class="formula">
+    <div class="flab">Masse molaire moyenne</div>
+    <div class="feq">M̄ = Σ (x<small>i</small> · M<small>i</small>) = x₁M₁ + x₂M₂ + …</div>
+    <div class="fnote">Aussi : M̄ = m<sub>tot</sub> / n<sub>tot</sub> (masse totale / moles totales).</div>
+  </div>
+
+  <p>C'est exactement le calcul du « 29 de l'air » vu en C2 : l'air ≈ 78 % N₂ + 21 % O₂ + 1 % Ar, donc M̄ ≈ 0,78×28 + 0,21×32 + 0,01×40 ≈ <strong>28,96 ≈ 29 g/mol</strong>. On retrouve la masse molaire de l'air comme moyenne pondérée de ses gaz.</p>
+
+  <div class="warnbox">
+    <span class="lab">⚠ Piège fréquent</span>
+    <p>M̄ se pondère par les fractions <strong>molaires</strong>, pas par les masses. Ne fais pas la moyenne arithmétique simple (28+32)/2 = 30 : c'est faux dès que les proportions ne sont pas 50/50. Et pour les pressions partielles, pense en <em>moles</em>, jamais en <em>grammes</em>.</p>
+  </div>
+
+  <div class="advbox">
+    <span class="lab">Niveau avancé · vapeur d'eau</span>
+    <p>Quand on recueille un gaz « sur l'eau » (déplacement d'eau), le gaz est mélangé à de la <strong>vapeur d'eau</strong>. La pression du gaz sec est alors P<sub>gaz</sub> = P<sub>tot</sub> − P<sub>vapeur d'eau</sub> (Dalton à l'envers). Rare à l'ARES mais c'est une application directe de la loi de Dalton.</p>
+  </div>
+
+</section>
+
+<!-- ════════ 02 FORMULES ════════ -->
+<section class="panel" id="formules">
+  <h2 class="dh">Formules à encadrer</h2>
+
+  <div class="formula">
+    <div class="flab">① Loi de Dalton</div>
+    <div class="feq">P<small>tot</small> = P₁ + P₂ + P₃ + …</div>
+    <div class="units"><span class="unit"><b>P</b> même unité partout (atm, Pa…)</span></div>
+  </div>
+
+  <div class="formula">
+    <div class="flab">② Pression partielle (gaz seul)</div>
+    <div class="feq">P<small>i</small> = n<small>i</small> R T / V</div>
+    <div class="fnote">Même V et T que le mélange ; seul n<sub>i</sub> change.</div>
+  </div>
+
+  <div class="formula">
+    <div class="flab">③ Fraction molaire</div>
+    <div class="feq">x<small>i</small> = n<small>i</small> / n<small>tot</small> &nbsp;&nbsp; (Σ x<small>i</small> = 1)</div>
+    <div class="units"><span class="unit"><b>x</b> sans unité, 0 ≤ x ≤ 1</span></div>
+  </div>
+
+  <div class="formula">
+    <div class="flab">④ Pression partielle ↔ fraction molaire</div>
+    <div class="feq">P<small>i</small> = x<small>i</small> · P<small>tot</small></div>
+    <div class="fnote">La relation la plus utile en QCM : pas besoin de R, V, T.</div>
+  </div>
+
+  <div class="formula">
+    <div class="flab">⑤ Fraction molaire = fraction volumique (gaz parfait)</div>
+    <div class="feq">x<small>i</small> = V<small>i</small>/V<small>tot</small> = % molaire/100 = % volumique/100</div>
+    <div class="fnote">Vrai pour les gaz parfaits (V ∝ n). <strong>Faux</strong> pour les fractions massiques.</div>
+  </div>
+
+  <div class="formula">
+    <div class="flab">⑥ Masse molaire moyenne d'un mélange</div>
+    <div class="feq">M̄ = Σ x<small>i</small> M<small>i</small> = m<small>tot</small>/n<small>tot</small></div>
+    <div class="units"><span class="unit"><b>M̄</b> g/mol</span><span class="unit"><b>x</b> sans unité</span></div>
+    <div class="fnote">Moyenne pondérée par les fractions <strong>molaires</strong>.</div>
+  </div>
+</section>
+
+<!-- ════════ 03 EXEMPLES ════════ -->
+<section class="panel" id="exemples">
+  <h2 class="dh">Exemples résolus</h2>
+
+  <div class="ex">
+    <div class="ex-head"><span class="ex-num">EX 1</span><span class="ex-title">Loi de Dalton simple</span></div>
+    <p class="ex-q">Un mélange contient du N₂ à 0,6 atm, de l'O₂ à 0,3 atm et du CO₂ à 0,1 atm. Quelle est la pression totale ?</p>
+    <div class="ex-sol">
+      <div class="sl">Solution</div>
+      <p class="step">Dalton : P<sub>tot</sub> = P(N₂) + P(O₂) + P(CO₂)
+P<sub>tot</sub> = 0,6 + 0,3 + 0,1 = <strong>1,0 atm</strong></p>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-head"><span class="ex-num">EX 2</span><span class="ex-title">Fraction molaire et pression partielle</span></div>
+    <p class="ex-q">Un récipient contient 3,0 mol de N₂ et 1,0 mol de O₂, sous une pression totale de 2,0 atm. Calcule la fraction molaire et la pression partielle de chaque gaz.</p>
+    <div class="ex-sol">
+      <div class="sl">Solution</div>
+      <p class="step">n<sub>tot</sub> = 3,0 + 1,0 = 4,0 mol.
+x(N₂) = 3,0/4,0 = <strong>0,75</strong> ; x(O₂) = 1,0/4,0 = <strong>0,25</strong> (somme = 1 ✓).
+P(N₂) = x(N₂) × P<sub>tot</sub> = 0,75 × 2,0 = <strong>1,5 atm</strong>.
+P(O₂) = 0,25 × 2,0 = <strong>0,5 atm</strong> (somme = 2,0 ✓).</p>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-head"><span class="ex-num">EX 3</span><span class="ex-title">Masse molaire moyenne</span></div>
+    <p class="ex-q">Un mélange est composé de 80 % (molaire) de N₂ (M=28) et 20 % de O₂ (M=32). Quelle est sa masse molaire moyenne ?</p>
+    <div class="ex-sol">
+      <div class="sl">Solution</div>
+      <p class="step">M̄ = x(N₂)·M(N₂) + x(O₂)·M(O₂)
+M̄ = 0,80 × 28 + 0,20 × 32 = 22,4 + 6,4 = <strong>28,8 g/mol</strong></p>
+      <p>C'est (à peu près) la masse molaire de l'air → on retrouve le « 29 » de C2.</p>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-head"><span class="ex-num">EX 4</span><span class="ex-title">Mélange de moles → pression partielle via PV=nRT</span></div>
+    <p class="ex-q">On enferme 0,2 mol de He et 0,3 mol de Ne dans 5,0 L à 300 K. Quelle est la pression partielle de chaque gaz et la pression totale ? (R = 0,0821)</p>
+    <div class="ex-sol">
+      <div class="sl">Solution</div>
+      <p class="step">P(He) = n RT/V = 0,2×0,0821×300/5,0 = <strong>0,985 atm</strong>.
+P(Ne) = 0,3×0,0821×300/5,0 = <strong>1,478 atm</strong>.
+P<sub>tot</sub> = 0,985 + 1,478 = <strong>2,46 atm</strong>.
+Vérif : n<sub>tot</sub> = 0,5 mol → P<sub>tot</sub> = 0,5×0,0821×300/5 = 2,46 atm ✓</p>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-head"><span class="ex-num">EX 5</span><span class="ex-title">Retrouver une fraction depuis les pressions</span></div>
+    <p class="ex-q">Dans l'air, la pression partielle de O₂ est d'environ 0,21 atm pour une pression totale de 1,0 atm. Quelle est la fraction molaire (et le % volumique) de O₂ ?</p>
+    <div class="ex-sol">
+      <div class="sl">Solution</div>
+      <p class="step">x(O₂) = P(O₂)/P<sub>tot</sub> = 0,21/1,0 = <strong>0,21</strong>.
+Soit <strong>21 % molaire = 21 % volumique</strong> (gaz parfait : x = fraction volumique).</p>
+    </div>
+  </div>
+
+</section>
+
+<!-- ════════ 04 EXERCICES ════════ -->
+<section class="panel" id="exos">
+  <h2 class="dh">Exercices</h2>
+  <p>Corrigés dépliables.</p>
+
+  <details class="exo">
+    <summary><span class="exo-n">EX 1</span><span class="exo-q">Un mélange contient H₂ à 1,2 atm, N₂ à 0,5 atm et Ar à 0,3 atm. Pression totale ?</span><span class="exo-toggle"></span></summary>
+    <div class="exo-sol"><div class="sl">Correction</div>
+      <p class="step">Dalton : P<sub>tot</sub> = 1,2 + 0,5 + 0,3 = <strong>2,0 atm</strong>.</p></div>
+  </details>
+
+  <details class="exo">
+    <summary><span class="exo-n">EX 2</span><span class="exo-q">2,0 mol de gaz A et 6,0 mol de gaz B. Quelle est la fraction molaire de A ?</span><span class="exo-toggle"></span></summary>
+    <div class="exo-sol"><div class="sl">Correction</div>
+      <p class="step">n<sub>tot</sub> = 8,0 mol. x(A) = 2,0/8,0 = <strong>0,25</strong> (soit 25 % molaire).</p></div>
+  </details>
+
+  <details class="exo">
+    <summary><span class="exo-n">EX 3</span><span class="exo-q">Un mélange à 4,0 atm contient un gaz de fraction molaire 0,4. Quelle est sa pression partielle ?</span><span class="exo-toggle"></span></summary>
+    <div class="exo-sol"><div class="sl">Correction</div>
+      <p class="step">P<sub>i</sub> = x<sub>i</sub> × P<sub>tot</sub> = 0,4 × 4,0 = <strong>1,6 atm</strong>.</p></div>
+  </details>
+
+  <details class="exo">
+    <summary><span class="exo-n">EX 4</span><span class="exo-q">Mélange équimolaire (50/50) de CH₄ (M=16) et de CO₂ (M=44). Masse molaire moyenne ?</span><span class="exo-toggle"></span></summary>
+    <div class="exo-sol"><div class="sl">Correction</div>
+      <p class="step">x = 0,5 chacun. M̄ = 0,5×16 + 0,5×44 = 8 + 22 = <strong>30 g/mol</strong>. (Ici la moyenne simple marche car 50/50, mais ce serait faux pour d'autres proportions.)</p></div>
+  </details>
+
+  <details class="exo">
+    <summary><span class="exo-n">EX 5</span><span class="exo-q">Un mélange de 0,5 mol He et 1,5 mol Ar occupe 10 L à 273 K. Pression totale ? (R=0,0821)</span><span class="exo-toggle"></span></summary>
+    <div class="exo-sol"><div class="sl">Correction</div>
+      <p class="step">n<sub>tot</sub> = 2,0 mol. P<sub>tot</sub> = n<sub>tot</sub>RT/V = 2,0×0,0821×273/10 = <strong>4,48 atm</strong>. (Astuce : aux CNTP, 2 mol → 44,8 L ; ici 10 L donc P = 44,8/10 = 4,48 atm.)</p></div>
+  </details>
+
+  <details class="exo">
+    <summary><span class="exo-n">EX 6</span><span class="exo-q">Piège. Un mélange contient 28 g de N₂ et 32 g de O₂. Quelle est la fraction molaire de O₂ ? (M : N₂=28, O₂=32)</span><span class="exo-toggle"></span></summary>
+    <div class="exo-sol"><div class="sl">Correction</div>
+      <p class="step">Convertir en moles d'abord ! n(N₂) = 28/28 = 1,0 mol ; n(O₂) = 32/32 = 1,0 mol.
+n<sub>tot</sub> = 2,0 mol → x(O₂) = 1,0/2,0 = <strong>0,5</strong>.
+Piège : malgré des masses différentes (28 g vs 32 g), les fractions molaires sont égales car les moles sont égales. On raisonne en moles, jamais en grammes.</p></div>
+  </details>
+
+  <details class="exo">
+    <summary><span class="exo-n">EX 7</span><span class="exo-q">Dans un mélange, P(CO₂) = 0,8 atm pour P<sub>tot</sub> = 4,0 atm. Quel est le pourcentage volumique de CO₂ ?</span><span class="exo-toggle"></span></summary>
+    <div class="exo-sol"><div class="sl">Correction</div>
+      <p class="step">x(CO₂) = P(CO₂)/P<sub>tot</sub> = 0,8/4,0 = 0,2 → <strong>20 % volumique</strong> (= % molaire pour un gaz parfait).</p></div>
+  </details>
+
+</section>
+
+<!-- ════════ 05 QCM ════════ -->
+<section class="panel" id="qcm">
+  <h2 class="dh">QCM interactif</h2>
+  <p>Questions de style ARES. Clique pour révéler la correction.</p>
+
+  <div class="qcm">
+    <div class="qcm-meta">Question 1 · loi de Dalton</div>
+    <div class="qcm-q">Un mélange de trois gaz a des pressions partielles de 0,4 — 0,5 — 0,3 atm. Quelle est la pression totale ?</div>
+    <div class="opt" data-c="0"><span class="lt">A</span><span class="ot">0,4 atm (la plus grande)</span></div>
+    <div class="opt" data-c="1"><span class="lt">B</span><span class="ot">1,2 atm</span></div>
+    <div class="opt" data-c="0"><span class="lt">C</span><span class="ot">0,06 atm (le produit)</span></div>
+    <div class="opt" data-c="0"><span class="lt">D</span><span class="ot">0,4 atm (la moyenne)</span></div>
+    <div class="qcm-exp"><strong>Réponse : B.</strong> Dalton : P<sub>tot</sub> = somme des pressions partielles = 0,4 + 0,5 + 0,3 = 1,2 atm. On additionne, on ne multiplie ni ne moyenne pas.</div>
+  </div>
+
+  <div class="qcm">
+    <div class="qcm-meta">Question 2 · pression partielle</div>
+    <div class="qcm-q">Un gaz a une fraction molaire de 0,30 dans un mélange à 5,0 atm. Sa pression partielle est :</div>
+    <div class="opt" data-c="0"><span class="lt">A</span><span class="ot">5,0 atm</span></div>
+    <div class="opt" data-c="0"><span class="lt">B</span><span class="ot">0,30 atm</span></div>
+    <div class="opt" data-c="1"><span class="lt">C</span><span class="ot">1,5 atm</span></div>
+    <div class="opt" data-c="0"><span class="lt">D</span><span class="ot">16,7 atm</span></div>
+    <div class="qcm-exp"><strong>Réponse : C.</strong> P<sub>i</sub> = x<sub>i</sub> × P<sub>tot</sub> = 0,30 × 5,0 = 1,5 atm.</div>
+  </div>
+
+  <div class="qcm">
+    <div class="qcm-meta">Question 3 · somme des fractions</div>
+    <div class="qcm-q">Un mélange de deux gaz a x₁ = 0,65. Quelle est la fraction molaire du second gaz ?</div>
+    <div class="opt" data-c="0"><span class="lt">A</span><span class="ot">0,65</span></div>
+    <div class="opt" data-c="1"><span class="lt">B</span><span class="ot">0,35</span></div>
+    <div class="opt" data-c="0"><span class="lt">C</span><span class="ot">1,65</span></div>
+    <div class="opt" data-c="0"><span class="lt">D</span><span class="ot">Impossible à savoir</span></div>
+    <div class="qcm-exp"><strong>Réponse : B.</strong> Σ x = 1 → x₂ = 1 − 0,65 = 0,35.</div>
+  </div>
+
+  <div class="qcm">
+    <div class="qcm-meta">Question 4 · masse molaire moyenne</div>
+    <div class="qcm-q">Un mélange contient 75 % de He (M=4) et 25 % de Ne (M=20) en fraction molaire. Sa masse molaire moyenne est :</div>
+    <div class="opt" data-c="0"><span class="lt">A</span><span class="ot">12 g/mol (moyenne simple)</span></div>
+    <div class="opt" data-c="1"><span class="lt">B</span><span class="ot">8 g/mol</span></div>
+    <div class="opt" data-c="0"><span class="lt">C</span><span class="ot">24 g/mol</span></div>
+    <div class="opt" data-c="0"><span class="lt">D</span><span class="ot">16 g/mol</span></div>
+    <div class="qcm-exp"><strong>Réponse : B.</strong> M̄ = 0,75×4 + 0,25×20 = 3 + 5 = 8 g/mol. La moyenne simple (12, option A) est le piège : il faut pondérer par les fractions molaires.</div>
+  </div>
+
+  <div class="qcm">
+    <div class="qcm-meta">Question 5 · piège grammes vs moles</div>
+    <div class="qcm-q">Un récipient contient 4 g de He (M=4) et 4 g de H₂ (M=2). Quel gaz a la plus grande pression partielle ?</div>
+    <div class="opt" data-c="0"><span class="lt">A</span><span class="ot">He (même masse, plus lourd)</span></div>
+    <div class="opt" data-c="1"><span class="lt">B</span><span class="ot">H₂ (plus de moles)</span></div>
+    <div class="opt" data-c="0"><span class="lt">C</span><span class="ot">Les deux ont la même pression partielle</span></div>
+    <div class="opt" data-c="0"><span class="lt">D</span><span class="ot">Impossible sans connaître V</span></div>
+    <div class="qcm-exp"><strong>Réponse : B.</strong> La pression dépend des <em>moles</em>, pas de la masse. n(He) = 4/4 = 1 mol ; n(H₂) = 4/2 = 2 mol. H₂ a 2× plus de moles → 2× plus de pression partielle. Piège « grammes » classique.</div>
+  </div>
+
+  <div class="qcm">
+    <div class="qcm-meta">Question 6 · fraction molaire = fraction volumique</div>
+    <div class="qcm-q">Pour un mélange de gaz parfaits, la fraction molaire d'un constituant est égale à :</div>
+    <div class="opt" data-c="0"><span class="lt">A</span><span class="ot">Sa fraction massique</span></div>
+    <div class="opt" data-c="1"><span class="lt">B</span><span class="ot">Sa fraction volumique et à P_i / P_tot</span></div>
+    <div class="opt" data-c="0"><span class="lt">C</span><span class="ot">Sa masse molaire divisée par M_air</span></div>
+    <div class="opt" data-c="0"><span class="lt">D</span><span class="ot">Toujours 0,5</span></div>
+    <div class="qcm-exp"><strong>Réponse : B.</strong> Pour un gaz parfait, V ∝ n (Avogadro) et P_i ∝ n_i, donc x_i = V_i/V_tot = P_i/P_tot. En revanche, la fraction <em>massique</em> diffère (elle dépend des masses molaires).</div>
+  </div>
+
+  <div class="qcm">
+    <div class="qcm-meta">Question 7 · « toutes fausses »</div>
+    <div class="qcm-q">À propos d'un mélange de gaz parfaits, quelle affirmation est <strong>vraie</strong> ?</div>
+    <div class="opt" data-c="0"><span class="lt">A</span><span class="ot">La pression totale est le produit des pressions partielles</span></div>
+    <div class="opt" data-c="0"><span class="lt">B</span><span class="ot">La masse molaire moyenne est la moyenne arithmétique simple des M</span></div>
+    <div class="opt" data-c="0"><span class="lt">C</span><span class="ot">La somme des fractions molaires peut dépasser 1</span></div>
+    <div class="opt" data-c="1"><span class="lt">D</span><span class="ot">Toutes les propositions ci-dessus sont fausses</span></div>
+    <div class="qcm-exp"><strong>Réponse : D.</strong> A faux (c'est la <em>somme</em>, pas le produit), B faux (moyenne <em>pondérée</em>), C faux (Σx = 1 exactement). Ici « toutes fausses » est bien la bonne réponse — d'où l'importance de vérifier chaque ligne plutôt que de l'éliminer par réflexe.</div>
+  </div>
+
+</section>
+
+<!-- ════════ 06 ASTUCES ════════ -->
+<section class="panel" id="astuces">
+  <h2 class="dh">Astuces &amp; moyens mnémotechniques</h2>
+
+  <h3 class="sh">Dalton : « on additionne »</h3>
+  <div class="callout">
+    <p>La loi de Dalton, c'est <strong>une addition</strong>, jamais un produit ni une moyenne : P<sub>tot</sub> = P₁ + P₂ + … Si une question propose un produit ou une moyenne des pressions, c'est un piège.</p>
+  </div>
+
+  <h3 class="sh">La formule reine : P_i = x_i × P_tot</h3>
+  <div class="callout">
+    <p>Cette relation résout la majorité des QCM <em>sans</em> R, V ni T. Connaître deux des trois (P<sub>i</sub>, x<sub>i</sub>, P<sub>tot</sub>) donne le troisième. À avoir comme réflexe absolu.</p>
+  </div>
+
+  <h3 class="sh">Toujours raisonner en MOLES</h3>
+  <div class="warnbox">
+    <p>Pression partielle, fraction molaire, M̄ : tout se calcule à partir des <strong>moles</strong>, jamais des grammes. Si l'énoncé donne des masses, la <em>première</em> étape est n = m/M. C'est le piège n°1 du chapitre.</p>
+  </div>
+
+  <h3 class="sh">M̄ = moyenne PONDÉRÉE</h3>
+  <div class="warnbox">
+    <p>M̄ = Σ x<sub>i</sub>M<sub>i</sub>. La moyenne arithmétique simple (M₁+M₂)/2 n'est correcte <strong>que</strong> si le mélange est exactement 50/50. Dans tous les autres cas, pondère par les fractions molaires.</p>
+  </div>
+
+  <h3 class="sh">x molaire = x volumique (mais pas massique)</h3>
+  <div class="callout">
+    <p>Pour un gaz parfait : <strong>% molaire = % volumique = % de pression</strong>. Le seul intrus est le <strong>% massique</strong>, qui dépend des masses molaires. Si une question mélange « volumique » et « molaire » pour un gaz, ce sont les mêmes.</p>
+  </div>
+
+  <h3 class="sh">Le lien avec C2</h3>
+  <div class="advbox">
+    <span class="lab">Vue d'ensemble du module</span>
+    <p>Le « 29 de l'air » de C2 n'est rien d'autre qu'un M̄ : la masse molaire moyenne de 78 % N₂ + 21 % O₂ + 1 % Ar. C3 explique <em>d'où vient</em> ce chiffre. Tout le module gaz tient dans PV = nRT + Dalton.</p>
+  </div>
+
+  <div class="navfoot">
+    <a href="Module_C_Chapitre_2.html">← C2 · Le gaz parfait</a>
+    <a href="Module_C_QCM_general.html">QCM général du module →</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>Chapitre C3 · Mélanges gazeux &amp; pressions partielles</p>
+  <p><a href="Module_C_index.html">Retour à l'index du Module C</a></p>
+</footer>
+
+<script>
+const tabs=document.querySelectorAll('.tab');
+const panels=document.querySelectorAll('.panel');
+tabs.forEach(t=>t.addEventListener('click',()=>{
+  tabs.forEach(x=>x.classList.remove('active'));
+  panels.forEach(p=>p.classList.remove('active'));
+  t.classList.add('active');
+  document.getElementById(t.dataset.p).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}));
+document.querySelectorAll('.qcm').forEach(q=>{
+  const opts=q.querySelectorAll('.opt');
+  opts.forEach(o=>o.addEventListener('click',()=>{
+    if(q.classList.contains('answered'))return;
+    q.classList.add('answered');
+    opts.forEach(x=>{if(x.dataset.c==='1')x.classList.add('correct');});
+    if(o.dataset.c!=='1')o.classList.add('wrong');
+  }));
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cours A4 · Méiose et gamétogenèse</title>
+<style>
+  :root {
+    --bg: #fafaf7;
+    --text: #1a1a1a;
+    --muted: #6b6b6b;
+    --accent: #c1272d;
+    --accent-2: #2c5282;
+    --accent-3: #2f7a3f;
+    --warn: #b7791f;
+    --light: #f0ede4;
+    --code-bg: #f5f3ec;
+    --border: #d8d4c7;
+    --module-A: #c1272d;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Charter', 'Iowan Old Style', Georgia, serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    font-size: 16px;
+  }
+  .page-wrap {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 56px 40px 80px;
+  }
+
+  /* HEADER */
+  .cover {
+    border-top: 4px solid var(--accent);
+    border-bottom: 1px solid var(--border);
+    padding: 32px 0 28px;
+    margin-bottom: 40px;
+  }
+  .cover-meta {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', 'SF Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 18px;
+  }
+  .cover h1 {
+    font-size: 42px;
+    line-height: 1.1;
+    margin: 0 0 8px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .cover h1 em {
+    color: var(--accent);
+    font-style: italic;
+  }
+  .cover-sub {
+    font-size: 17px;
+    color: var(--muted);
+    font-style: italic;
+    margin: 8px 0 18px;
+  }
+  .tag {
+    display: inline-block;
+    padding: 3px 10px;
+    background: var(--module-A);
+    color: white;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: 3px;
+    margin-right: 8px;
+  }
+  .tag.priority {
+    background: #1a1a1a;
+  }
+
+  /* SECTIONS */
+  section { margin-bottom: 48px; }
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  h2.section-title {
+    font-size: 28px;
+    font-weight: 600;
+    margin: 0 0 20px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+  h3.subsection-title {
+    font-size: 19px;
+    font-weight: 600;
+    margin: 28px 0 12px;
+    color: var(--accent-2);
+  }
+  h4.minor-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 20px 0 10px;
+    color: var(--text);
+  }
+
+  p { margin: 0 0 14px; }
+  ul, ol { padding-left: 22px; margin: 0 0 16px; }
+  li { margin-bottom: 6px; }
+  strong { font-weight: 600; }
+
+  /* OBJECTIFS / PRÉ-REQUIS */
+  .objectifs, .prerequis {
+    background: var(--light);
+    padding: 18px 24px;
+    border-radius: 6px;
+    margin-bottom: 28px;
+  }
+  .objectifs h4, .prerequis h4 {
+    margin-top: 0;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .objectifs ol { margin-bottom: 0; }
+
+  /* TABLES */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0 24px;
+    font-size: 14.5px;
+  }
+  th, td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th {
+    background: var(--code-bg);
+    font-weight: 600;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  tr:hover td { background: rgba(193, 39, 45, 0.03); }
+  td.center, th.center { text-align: center; }
+  td.num { font-family: 'JetBrains Mono', monospace; font-weight: 600; }
+  .meiose-I { background: rgba(44, 82, 130, 0.06); }
+  .meiose-II { background: rgba(47, 122, 63, 0.06); }
+
+  /* MNEMO BOX */
+  .mnemo {
+    border-left: 4px solid var(--accent-3);
+    background: rgba(47, 122, 63, 0.06);
+    padding: 14px 20px;
+    margin: 20px 0;
+    border-radius: 0 4px 4px 0;
+  }
+  .mnemo .label {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent-3);
+    margin-bottom: 6px;
+  }
+  .mnemo strong { color: var(--accent-3); }
+
+  /* PIEGE BOX */
+  .piege {
+    border-left: 4px solid var(--warn);
+    background: rgba(183, 121, 31, 0.06);
+    padding: 14px 20px;
+    margin: 20px 0;
+    border-radius: 0 4px 4px 0;
+  }
+  .piege .label {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--warn);
+    margin-bottom: 6px;
+  }
+
+  /* SYNTHESE BOX */
+  .synthese {
+    background: #1a1a1a;
+    color: #f0ede4;
+    padding: 24px 28px;
+    border-radius: 6px;
+    margin: 30px 0;
+  }
+  .synthese h4 {
+    color: #f0ede4;
+    margin-top: 0;
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    font-family: 'JetBrains Mono', monospace;
+    border-bottom: 1px solid #444;
+    padding-bottom: 8px;
+  }
+  .synthese ul { padding-left: 20px; }
+  .synthese li { margin-bottom: 8px; }
+  .synthese strong { color: #ffb05a; }
+
+  /* QCM */
+  .qcm {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 18px 22px;
+    margin: 18px 0;
+  }
+  .qcm-header {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .qcm-question {
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .qcm-options {
+    list-style: upper-alpha;
+    padding-left: 28px;
+  }
+  .qcm-options li { margin-bottom: 4px; }
+  .qcm-answer {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border);
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .qcm-answer strong { color: var(--accent-3); }
+
+  /* QCM PILLS */
+  .qcm-pill {
+    display: inline-block;
+    padding: 4px 11px;
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    margin: 3px 4px 3px 0;
+  }
+
+  /* SVG */
+  .schema-wrap {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 20px;
+    margin: 20px 0;
+    text-align: center;
+  }
+  .schema-caption {
+    font-size: 13px;
+    color: var(--muted);
+    font-style: italic;
+    margin-top: 10px;
+  }
+
+  /* AUTO-QUIZ */
+  .auto-quiz {
+    background: rgba(44, 82, 130, 0.05);
+    border: 1px dashed var(--accent-2);
+    padding: 14px 20px;
+    border-radius: 4px;
+    margin: 18px 0;
+    font-style: italic;
+  }
+  .auto-quiz strong {
+    font-style: normal;
+    color: var(--accent-2);
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* RESSOURCES */
+  .ressources {
+    background: var(--code-bg);
+    padding: 18px 24px;
+    border-radius: 6px;
+    font-size: 14.5px;
+  }
+  .ressources strong {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    color: var(--muted);
+  }
+
+  hr.fancy {
+    border: none;
+    text-align: center;
+    margin: 50px 0;
+    color: var(--muted);
+  }
+  hr.fancy::before { content: "❦"; font-size: 22px; }
+
+  @media (max-width: 640px) {
+    .page-wrap { padding: 32px 20px 60px; }
+    .cover h1 { font-size: 30px; }
+    h2.section-title { font-size: 22px; }
+    table { font-size: 13px; }
+    th, td { padding: 8px 6px; }
+  }
+</style>
+</head>
+<body>
+<style>
+.ares-nav{position:sticky;top:0;z-index:99999;background:rgba(255,255,255,0.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,0,0,0.09);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;}
+.ares-nav-inner{max-width:1100px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.ares-nav-home{font-weight:700;font-size:15px;color:#1F1F1D;text-decoration:none;letter-spacing:-0.01em;}
+.ares-nav-links{display:flex;gap:4px;flex-wrap:wrap;}
+.ares-nav-links a{font-size:13.5px;font-weight:600;color:#4A4A47;text-decoration:none;padding:6px 14px;border-radius:999px;transition:all .15s ease;}
+.ares-nav-links a:hover{background:rgba(0,0,0,0.06);color:#1F1F1D;}
+.ares-nav-links a.active{background:#1F1F1D;color:#fff;}
+@media (max-width:600px){.ares-nav-inner{padding:8px 16px;}.ares-nav-home{font-size:14px;}.ares-nav-links a{padding:5px 10px;font-size:12.5px;}}
+</style>
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="../../index.html">🧬 Biologie · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../../../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <a href="../../index.html">Accueil</a>
+    <a href="../Th%C3%A9orie/index/Index.html" class="active">Module A</a>
+    <a href="../../Module%20B/Theorie/index.html">Module B</a>
+    <a href="../../Module%20C/Theory/index.html">Module C</a>
+  </div>
+</div></nav>
+
+<div class="page-wrap">
+
+<!-- COUVERTURE -->
+<header class="cover">
+  <div class="cover-meta">
+    <span>Cours · Module A · Sous-thème A4</span>
+    <span>Coach ARES · Bio 2026</span>
+  </div>
+  <h1><em>Méiose</em><br>et gamétogenèse</h1>
+  <p class="cover-sub">
+    Le sous-thème le plus testé sur 4 ans (8 occurrences, présent dans <strong>tous</strong> les examens 2022–2025).
+  </p>
+  <div>
+    <span class="tag">Module A4</span>
+    <span class="tag priority">Priorité critique</span>
+  </div>
+</header>
+
+<!-- OBJECTIFS -->
+<div class="objectifs">
+  <h4>🎯 Objectifs du cours</h4>
+  <ol>
+    <li>Distinguer méiose I (réductionnelle, 2n→n) et méiose II (équationnelle, n→n).</li>
+    <li>Calculer la <strong>quantité d'ADN, le nombre de chromosomes et de chromatides</strong> à chaque phase (compétence centrale).</li>
+    <li>Localiser et expliquer les <strong>deux brassages</strong> (intra- et interchromosomique).</li>
+    <li>Comparer <strong>spermatogenèse et ovogenèse</strong> (chronologie, durée, produits).</li>
+    <li>Identifier la phase d'une cellule sur un schéma (forme des chromosomes, comptage).</li>
+  </ol>
+</div>
+
+<div class="prerequis">
+  <h4>📚 Pré-requis</h4>
+  <ul style="margin-bottom:0;">
+    <li>Cours A3 — mitose, cycle cellulaire, réplication semi-conservative en phase S.</li>
+    <li>Vocabulaire : chromosome, chromatide sœur, chromosome homologue, ploïdie, ADN.</li>
+  </ul>
+</div>
+
+<!-- ============================================================ -->
+<!-- 1. POURQUOI LA MÉIOSE                                        -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 1 · Vue d'ensemble</div>
+  <h2 class="section-title">À quoi sert la méiose</h2>
+
+  <p>La méiose est le mode de division qui produit les <strong>gamètes</strong> (spermatozoïdes et ovules). Elle remplit deux fonctions indissociables :</p>
+
+  <ul>
+    <li><strong>Réduire la ploïdie de moitié</strong> (2n → n). Sans cette réduction, la fécondation doublerait la quantité d'ADN à chaque génération. Une cellule humaine 2n=46 produit donc des gamètes à n=23.</li>
+    <li><strong>Brasser le matériel génétique</strong> via deux mécanismes (crossing-over en prophase I + ségrégation indépendante des homologues en anaphase I) qui rendent chaque gamète <em>génétiquement unique</em>.</li>
+  </ul>
+
+  <p>Une méiose part <strong>obligatoirement d'une cellule diploïde 2n</strong> (sinon il n'y a pas de chromosomes homologues à apparier) et produit en deux divisions successives <strong>4 cellules haploïdes n</strong>. Aucune réplication d'ADN n'a lieu entre les deux divisions.</p>
+
+  <div class="mnemo">
+    <span class="label">🧠 Mnémo central</span>
+    <strong>« 1 → 4 / 2n → n / 2 divisions / 1 réplication »</strong> — c'est le squelette à toujours avoir en tête.
+  </div>
+
+  <div class="piege">
+    <span class="label">⚠️ Piège fréquent (Q28-2022)</span>
+    Une cellule <strong>haploïde n</strong> ne peut <strong>pas</strong> faire de méiose. Sans homologues à apparier, le mécanisme est impossible. Une cellule n ne peut faire que de la mitose (qui conserve la ploïdie).
+  </div>
+
+  <h3 class="subsection-title">Schéma général</h3>
+
+  <div class="schema-wrap">
+    <svg viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg" style="max-width:100%; height:auto;">
+      <!-- Cellule mère 2n -->
+      <circle cx="60" cy="140" r="38" fill="#fef0f1" stroke="#c1272d" stroke-width="2"/>
+      <text x="60" y="138" text-anchor="middle" font-family="Georgia" font-size="14" font-weight="bold" fill="#c1272d">2n</text>
+      <text x="60" y="156" text-anchor="middle" font-family="Georgia" font-size="11" fill="#1a1a1a">cellule mère</text>
+      <text x="60" y="200" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#6b6b6b">après réplication S</text>
+      <text x="60" y="214" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#6b6b6b">(4c d'ADN)</text>
+
+      <!-- Flèche méiose I -->
+      <path d="M 105 140 L 235 100" stroke="#2c5282" stroke-width="2" fill="none" marker-end="url(#arrowblue)"/>
+      <path d="M 105 140 L 235 180" stroke="#2c5282" stroke-width="2" fill="none" marker-end="url(#arrowblue)"/>
+      <text x="155" y="105" font-family="JetBrains Mono, monospace" font-size="11" fill="#2c5282" font-weight="bold">MÉIOSE I</text>
+      <text x="155" y="120" font-family="Georgia" font-size="10" font-style="italic" fill="#2c5282">réductionnelle</text>
+
+      <!-- 2 cellules n (avec 2 chromatides) -->
+      <circle cx="270" cy="90" r="28" fill="#e8f0fa" stroke="#2c5282" stroke-width="2"/>
+      <text x="270" y="93" text-anchor="middle" font-family="Georgia" font-size="13" font-weight="bold" fill="#2c5282">n</text>
+      <circle cx="270" cy="190" r="28" fill="#e8f0fa" stroke="#2c5282" stroke-width="2"/>
+      <text x="270" y="193" text-anchor="middle" font-family="Georgia" font-size="13" font-weight="bold" fill="#2c5282">n</text>
+      <text x="270" y="240" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#6b6b6b">chromosomes encore à 2 chr.</text>
+      <text x="270" y="254" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#6b6b6b">(2c d'ADN)</text>
+
+      <!-- Flèche méiose II -->
+      <path d="M 305 80 L 415 50" stroke="#2f7a3f" stroke-width="2" fill="none" marker-end="url(#arrowgreen)"/>
+      <path d="M 305 100 L 415 130" stroke="#2f7a3f" stroke-width="2" fill="none" marker-end="url(#arrowgreen)"/>
+      <path d="M 305 180 L 415 160" stroke="#2f7a3f" stroke-width="2" fill="none" marker-end="url(#arrowgreen)"/>
+      <path d="M 305 200 L 415 240" stroke="#2f7a3f" stroke-width="2" fill="none" marker-end="url(#arrowgreen)"/>
+      <text x="345" y="40" font-family="JetBrains Mono, monospace" font-size="11" fill="#2f7a3f" font-weight="bold">MÉIOSE II</text>
+      <text x="345" y="55" font-family="Georgia" font-size="10" font-style="italic" fill="#2f7a3f">équationnelle</text>
+
+      <!-- 4 gamètes n -->
+      <circle cx="450" cy="50" r="22" fill="#eaf3ec" stroke="#2f7a3f" stroke-width="2"/>
+      <text x="450" y="54" text-anchor="middle" font-family="Georgia" font-size="12" font-weight="bold" fill="#2f7a3f">n</text>
+      <circle cx="450" cy="130" r="22" fill="#eaf3ec" stroke="#2f7a3f" stroke-width="2"/>
+      <text x="450" y="134" text-anchor="middle" font-family="Georgia" font-size="12" font-weight="bold" fill="#2f7a3f">n</text>
+      <circle cx="450" cy="160" r="22" fill="#eaf3ec" stroke="#2f7a3f" stroke-width="2"/>
+      <text x="450" y="164" text-anchor="middle" font-family="Georgia" font-size="12" font-weight="bold" fill="#2f7a3f">n</text>
+      <circle cx="450" cy="240" r="22" fill="#eaf3ec" stroke="#2f7a3f" stroke-width="2"/>
+      <text x="450" y="244" text-anchor="middle" font-family="Georgia" font-size="12" font-weight="bold" fill="#2f7a3f">n</text>
+
+      <text x="500" y="145" font-family="Georgia" font-size="13" fill="#1a1a1a" font-weight="bold">4 gamètes</text>
+      <text x="500" y="162" font-family="Georgia" font-size="11" fill="#6b6b6b">haploïdes</text>
+      <text x="500" y="178" font-family="JetBrains Mono, monospace" font-size="10" fill="#6b6b6b">(1c d'ADN chacun)</text>
+
+      <defs>
+        <marker id="arrowblue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+          <polygon points="0 0, 8 4, 0 8" fill="#2c5282"/>
+        </marker>
+        <marker id="arrowgreen" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+          <polygon points="0 0, 8 4, 0 8" fill="#2f7a3f"/>
+        </marker>
+      </defs>
+    </svg>
+    <p class="schema-caption">Méiose I sépare les chromosomes <strong>homologues</strong> (réductionnelle).<br>Méiose II sépare les <strong>chromatides sœurs</strong> (équationnelle, comme une mitose haploïde).</p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 2. PHASES DÉTAILLÉES                                         -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 2 · Les 8 phases</div>
+  <h2 class="section-title">Phases de la méiose I et II</h2>
+
+  <h3 class="subsection-title">Méiose I — la réductionnelle</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:18%;">Phase</th>
+        <th>Évènement clé</th>
+        <th class="center" style="width:24%;">État chromosomique</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="meiose-I">
+        <td><strong>Prophase I</strong><br><em>(90 % du temps de la méiose)</em></td>
+        <td>Condensation. <strong>Appariement des homologues</strong> (synapsis) → formation de bivalents (= tétrades). <strong>Crossing-over</strong> au sous-stade pachytène. Disparition de l'enveloppe nucléaire en fin de phase.</td>
+        <td class="center">2n chromosomes<br>à 2 chromatides<br>= bivalents</td>
+      </tr>
+      <tr class="meiose-I">
+        <td><strong>Métaphase I</strong></td>
+        <td>Les <strong>bivalents</strong> s'alignent <em>côte à côte</em> sur la plaque équatoriale. Orientation aléatoire de chaque bivalent (chaque homologue paternel/maternel a 50 % de chances de partir d'un côté ou de l'autre) → base du brassage interchromosomique.</td>
+        <td class="center">bivalents<br>en plaque équatoriale</td>
+      </tr>
+      <tr class="meiose-I">
+        <td><strong>Anaphase I</strong></td>
+        <td><strong>Séparation des chromosomes homologues</strong>. Les chromatides sœurs <em>restent ensemble</em>. Chaque homologue (à 2 chromatides) migre vers un pôle. <span style="color:var(--accent);"><strong>Forme : chromosomes en X.</strong></span></td>
+        <td class="center">homologues séparés<br>(en X)</td>
+      </tr>
+      <tr class="meiose-I">
+        <td><strong>Télophase I</strong></td>
+        <td>Reformation des enveloppes nucléaires (parfois absente). Cytodiérèse → 2 cellules filles haploïdes mais à <strong>chromosomes encore doubles</strong>.</td>
+        <td class="center">2 cellules n<br>(chr. à 2 chromatides)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 class="subsection-title">Méiose II — l'équationnelle</h3>
+
+  <p style="background:var(--code-bg); padding:10px 16px; border-radius:4px; font-size:14.5px;">
+    ⚡ <strong>Pas de réplication d'ADN</strong> entre méiose I et méiose II. Les chromosomes sont déjà à 2 chromatides en entrant en prophase II.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:18%;">Phase</th>
+        <th>Évènement clé</th>
+        <th class="center" style="width:24%;">État chromosomique</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="meiose-II">
+        <td><strong>Prophase II</strong></td>
+        <td>Recondensation des chromosomes (s'ils s'étaient relâchés). Pas de crossing-over, pas d'appariement (il n'y a plus d'homologues dans la cellule).</td>
+        <td class="center">n chromosomes<br>à 2 chromatides</td>
+      </tr>
+      <tr class="meiose-II">
+        <td><strong>Métaphase II</strong></td>
+        <td>Les chromosomes (à 2 chromatides) s'alignent sur la plaque équatoriale, <em>seuls</em>, comme dans une mitose.</td>
+        <td class="center">chr. seuls<br>en plaque</td>
+      </tr>
+      <tr class="meiose-II">
+        <td><strong>Anaphase II</strong></td>
+        <td><strong>Séparation des chromatides sœurs</strong>. Chaque chromatide devient un chromosome simple à part entière. <span style="color:var(--accent);"><strong>Forme : chromosomes simples (en /).</strong></span></td>
+        <td class="center">chromatides<br>séparées (en /)</td>
+      </tr>
+      <tr class="meiose-II">
+        <td><strong>Télophase II</strong></td>
+        <td>Reformation des noyaux + cytodiérèse → <strong>4 cellules haploïdes</strong> à chromosomes simples (1 chromatide).</td>
+        <td class="center">4 cellules n<br>(chr. simples)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="mnemo">
+    <span class="label">🧠 Mnémo visuel</span>
+    <strong>« CHROMOSOMES en X = HOMOLOGUES (anaphase I) »</strong><br>
+    <strong>« chromosomes en / = CHROMATIDES (anaphase II) »</strong><br>
+    Sur un schéma, ne pas compter avant d'avoir <em>observé la forme</em>.
+  </div>
+
+  <h4 class="minor-title">Les 5 sous-stades de la prophase I (à connaître)</h4>
+  <p>La prophase I est subdivisée en 5 sous-stades (mnémo : <strong>« Le Zoo Pas Drôle Décolle »</strong>) :</p>
+  <ol>
+    <li><strong>Leptotène</strong> — chromosomes commencent à se condenser, fins filaments.</li>
+    <li><strong>Zygotène</strong> — appariement (synapsis) des homologues, formation des bivalents.</li>
+    <li><strong>Pachytène</strong> — <strong>crossing-over</strong> entre chromatides non-sœurs (formation des chiasmas).</li>
+    <li><strong>Diplotène</strong> — les homologues commencent à se séparer mais restent liés aux chiasmas.</li>
+    <li><strong>Diacinèse</strong> — condensation maximale, disparition de l'enveloppe nucléaire.</li>
+  </ol>
+
+  <div class="auto-quiz">
+    <strong>Auto-quiz §2</strong> · 1) À quel sous-stade de la prophase I a lieu le crossing-over ? — 2) Pourquoi la méiose II est-elle dite « équationnelle » ? — 3) Vrai ou faux : « Il y a une réplication d'ADN entre méiose I et II » ?
+    <br><em>Réponses : 1) pachytène — 2) parce qu'elle conserve la ploïdie (n→n) — 3) faux.</em>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 3. ADN À CHAQUE PHASE                                        -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 3 · Le tableau qu'il faut savoir par cœur</div>
+  <h2 class="section-title">Quantité d'ADN, chromosomes & chromatides</h2>
+
+  <p>C'est <strong>la</strong> compétence la plus testée : savoir dire, à n'importe quelle phase, combien d'ADN, combien de chromosomes et combien de chromatides contient une cellule. Exemple chez l'humain (2n = 46) :</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Étape</th>
+        <th class="center">Ploïdie</th>
+        <th class="center">Nb chromosomes</th>
+        <th class="center">Nb chromatides</th>
+        <th class="center">ADN (réf.)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>G1 (avant réplication)</td>
+        <td class="center">2n</td>
+        <td class="num center">46</td>
+        <td class="num center">46</td>
+        <td class="num center">2c</td>
+      </tr>
+      <tr>
+        <td>G2 (après réplication S)</td>
+        <td class="center">2n</td>
+        <td class="num center">46</td>
+        <td class="num center">92</td>
+        <td class="num center">4c</td>
+      </tr>
+      <tr class="meiose-I">
+        <td>Prophase I → Métaphase I</td>
+        <td class="center">2n</td>
+        <td class="num center">46</td>
+        <td class="num center">92</td>
+        <td class="num center">4c</td>
+      </tr>
+      <tr class="meiose-I">
+        <td>Anaphase I (en cours)</td>
+        <td class="center">2n</td>
+        <td class="num center">46</td>
+        <td class="num center">92</td>
+        <td class="num center">4c</td>
+      </tr>
+      <tr class="meiose-I">
+        <td><strong>Fin Méiose I</strong> (chaque cellule fille)</td>
+        <td class="center"><strong>n</strong></td>
+        <td class="num center"><strong>23</strong></td>
+        <td class="num center"><strong>46</strong></td>
+        <td class="num center"><strong>2c</strong></td>
+      </tr>
+      <tr class="meiose-II">
+        <td>Prophase II → Métaphase II</td>
+        <td class="center">n</td>
+        <td class="num center">23</td>
+        <td class="num center">46</td>
+        <td class="num center">2c</td>
+      </tr>
+      <tr class="meiose-II">
+        <td>Anaphase II (en cours)</td>
+        <td class="center">n</td>
+        <td class="num center">46*</td>
+        <td class="num center">46</td>
+        <td class="num center">2c</td>
+      </tr>
+      <tr class="meiose-II">
+        <td><strong>Fin Méiose II</strong> (chaque gamète)</td>
+        <td class="center"><strong>n</strong></td>
+        <td class="num center"><strong>23</strong></td>
+        <td class="num center"><strong>23</strong></td>
+        <td class="num center"><strong>1c</strong></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p style="font-size:13px; color:var(--muted);"><em>* En anaphase II, dès que les chromatides sœurs se séparent, chaque chromatide est comptée comme un chromosome à part entière. La cellule en cours d'anaphase II contient donc transitoirement 46 « chromosomes simples » (qui se répartiront en 2 lots de 23 dans les cellules filles).</em></p>
+
+  <h3 class="subsection-title">Évolution graphique de l'ADN</h3>
+
+  <div class="schema-wrap">
+    <svg viewBox="0 0 720 290" xmlns="http://www.w3.org/2000/svg" style="max-width:100%; height:auto;">
+      <!-- Axes -->
+      <line x1="60" y1="240" x2="690" y2="240" stroke="#1a1a1a" stroke-width="1.5"/>
+      <line x1="60" y1="40" x2="60" y2="240" stroke="#1a1a1a" stroke-width="1.5"/>
+
+      <!-- Y-axis labels -->
+      <text x="50" y="245" text-anchor="end" font-family="JetBrains Mono" font-size="11">0</text>
+      <text x="50" y="195" text-anchor="end" font-family="JetBrains Mono" font-size="11">1c</text>
+      <text x="50" y="145" text-anchor="end" font-family="JetBrains Mono" font-size="11">2c</text>
+      <text x="50" y="95" text-anchor="end" font-family="JetBrains Mono" font-size="11">4c</text>
+      <text x="35" y="40" font-family="Georgia" font-size="12" font-style="italic" fill="#6b6b6b">ADN</text>
+
+      <!-- Dashed reference lines -->
+      <line x1="60" y1="195" x2="690" y2="195" stroke="#d8d4c7" stroke-dasharray="3,3"/>
+      <line x1="60" y1="145" x2="690" y2="145" stroke="#d8d4c7" stroke-dasharray="3,3"/>
+      <line x1="60" y1="95" x2="690" y2="95" stroke="#d8d4c7" stroke-dasharray="3,3"/>
+
+      <!-- Curve -->
+      <!-- G1: 2c -->
+      <line x1="60" y1="145" x2="160" y2="145" stroke="#c1272d" stroke-width="3"/>
+      <!-- S: 2c → 4c -->
+      <line x1="160" y1="145" x2="220" y2="95" stroke="#c1272d" stroke-width="3"/>
+      <!-- G2 + Prophase I + Métaphase I + Anaphase I: 4c -->
+      <line x1="220" y1="95" x2="400" y2="95" stroke="#c1272d" stroke-width="3"/>
+      <!-- Fin Méiose I: 4c → 2c (chute) -->
+      <line x1="400" y1="95" x2="420" y2="145" stroke="#c1272d" stroke-width="3"/>
+      <!-- Méiose II avant anaphase: 2c -->
+      <line x1="420" y1="145" x2="540" y2="145" stroke="#c1272d" stroke-width="3"/>
+      <!-- Fin Méiose II: 2c → 1c -->
+      <line x1="540" y1="145" x2="560" y2="195" stroke="#c1272d" stroke-width="3"/>
+      <!-- Gamètes: 1c -->
+      <line x1="560" y1="195" x2="680" y2="195" stroke="#c1272d" stroke-width="3"/>
+
+      <!-- X-axis labels -->
+      <text x="105" y="258" text-anchor="middle" font-family="Georgia" font-size="11">G1</text>
+      <text x="190" y="258" text-anchor="middle" font-family="Georgia" font-size="11">S</text>
+      <text x="310" y="258" text-anchor="middle" font-family="Georgia" font-size="11">Pro I → Méta I → Ana I</text>
+      <text x="410" y="275" text-anchor="middle" font-family="Georgia" font-size="10" font-style="italic" fill="#c1272d">Télo I (÷2)</text>
+      <text x="480" y="258" text-anchor="middle" font-family="Georgia" font-size="11">Méiose II (avant ana)</text>
+      <text x="550" y="275" text-anchor="middle" font-family="Georgia" font-size="10" font-style="italic" fill="#c1272d">Télo II (÷2)</text>
+      <text x="620" y="258" text-anchor="middle" font-family="Georgia" font-size="11">Gamètes</text>
+
+      <!-- Highlight points -->
+      <circle cx="220" cy="95" r="4" fill="#c1272d"/>
+      <circle cx="400" cy="95" r="4" fill="#c1272d"/>
+      <circle cx="420" cy="145" r="4" fill="#c1272d"/>
+      <circle cx="560" cy="195" r="4" fill="#c1272d"/>
+
+      <!-- Title -->
+      <text x="375" y="22" text-anchor="middle" font-family="Georgia" font-size="14" font-weight="bold">Quantité d'ADN au fil de la méiose</text>
+    </svg>
+    <p class="schema-caption">Deux « chutes » d'ADN : à la fin de méiose I (4c → 2c) et à la fin de méiose II (2c → 1c). Une seule réplication (en S, avant méiose I).</p>
+  </div>
+
+  <div class="piege">
+    <span class="label">⚠️ Piège classique</span>
+    Confusion entre « <strong>nombre de chromosomes</strong> » et « <strong>nombre de chromatides</strong> ». Un chromosome à 2 chromatides ne « pèse » qu'un chromosome dans le caryotype, mais 2 unités d'ADN. À chaque exercice, demande-toi : combien de chromosomes ? combien de chromatides ? Les deux nombres sont rarement identiques en méiose.
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 4. BRASSAGES                                                 -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 4 · La diversité génétique</div>
+  <h2 class="section-title">Les deux brassages</h2>
+
+  <p>Le brassage génétique est <strong>la</strong> raison pour laquelle deux frères et sœurs ne sont pas identiques (sauf jumeaux monozygotes). Deux mécanismes complémentaires opèrent en méiose I, aucun en méiose II.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th></th>
+        <th>Brassage <strong>intra</strong>chromosomique</th>
+        <th>Brassage <strong>inter</strong>chromosomique</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Mécanisme</strong></td>
+        <td>Crossing-over (= enjambement) : échange de fragments entre <strong>chromatides non-sœurs</strong> de chromosomes <strong>homologues</strong> à des <strong>positions équivalentes</strong>.</td>
+        <td>Orientation <strong>aléatoire</strong> des bivalents en métaphase I → ségrégation indépendante des homologues paternels/maternels en anaphase I.</td>
+      </tr>
+      <tr>
+        <td><strong>Phase</strong></td>
+        <td><strong>Prophase I</strong> (sous-stade pachytène)</td>
+        <td><strong>Métaphase I → Anaphase I</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Effet</strong></td>
+        <td>Recombine les allèles d'un même chromosome (gènes liés).</td>
+        <td>Combine de manière indépendante les chromosomes paternels et maternels dans chaque gamète.</td>
+      </tr>
+      <tr>
+        <td><strong>Diversité produite</strong></td>
+        <td>Théoriquement infinie (selon nb crossing-over).</td>
+        <td>2<sup>n</sup> combinaisons (n = nb de paires d'homologues) → 2<sup>23</sup> ≈ <strong>8,4 millions</strong> chez l'humain.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 class="subsection-title">Crossing-over en image</h3>
+
+  <div class="schema-wrap">
+    <svg viewBox="0 0 700 230" xmlns="http://www.w3.org/2000/svg" style="max-width:100%; height:auto;">
+      <!-- AVANT -->
+      <text x="120" y="25" text-anchor="middle" font-family="Georgia" font-size="13" font-weight="bold">Avant crossing-over</text>
+
+      <!-- Chromosome paternel (rouge) - 2 chromatides -->
+      <rect x="60" y="50" width="14" height="120" fill="#c1272d" stroke="#1a1a1a"/>
+      <rect x="80" y="50" width="14" height="120" fill="#c1272d" stroke="#1a1a1a"/>
+      <text x="77" y="195" text-anchor="middle" font-family="Georgia" font-size="11" fill="#c1272d">paternel</text>
+
+      <!-- Chromosome maternel (bleu) - 2 chromatides -->
+      <rect x="140" y="50" width="14" height="120" fill="#2c5282" stroke="#1a1a1a"/>
+      <rect x="160" y="50" width="14" height="120" fill="#2c5282" stroke="#1a1a1a"/>
+      <text x="157" y="195" text-anchor="middle" font-family="Georgia" font-size="11" fill="#2c5282">maternel</text>
+
+      <text x="115" y="215" text-anchor="middle" font-family="Georgia" font-size="11" font-style="italic" fill="#6b6b6b">paire d'homologues, 4 chromatides</text>
+
+      <!-- Flèche -->
+      <path d="M 230 110 L 290 110" stroke="#1a1a1a" stroke-width="2" fill="none" marker-end="url(#arrow1)"/>
+      <text x="260" y="100" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="bold">crossing-over</text>
+      <text x="260" y="125" text-anchor="middle" font-family="Georgia" font-size="10" font-style="italic">prophase I</text>
+
+      <!-- APRÈS -->
+      <text x="450" y="25" text-anchor="middle" font-family="Georgia" font-size="13" font-weight="bold">Après crossing-over</text>
+
+      <!-- Chromosome paternel : 1 normale + 1 recombinée -->
+      <rect x="380" y="50" width="14" height="120" fill="#c1272d" stroke="#1a1a1a"/>
+      <!-- chromatide recombinée : rouge + segment bleu -->
+      <rect x="400" y="50" width="14" height="60" fill="#c1272d" stroke="#1a1a1a"/>
+      <rect x="400" y="110" width="14" height="20" fill="#2c5282" stroke="#1a1a1a"/>
+      <rect x="400" y="130" width="14" height="40" fill="#c1272d" stroke="#1a1a1a"/>
+      <text x="397" y="195" text-anchor="middle" font-family="Georgia" font-size="11" fill="#c1272d">paternel*</text>
+
+      <!-- Chromosome maternel : 1 normale + 1 recombinée -->
+      <rect x="460" y="50" width="14" height="60" fill="#2c5282" stroke="#1a1a1a"/>
+      <rect x="460" y="110" width="14" height="20" fill="#c1272d" stroke="#1a1a1a"/>
+      <rect x="460" y="130" width="14" height="40" fill="#2c5282" stroke="#1a1a1a"/>
+      <rect x="480" y="50" width="14" height="120" fill="#2c5282" stroke="#1a1a1a"/>
+      <text x="477" y="195" text-anchor="middle" font-family="Georgia" font-size="11" fill="#2c5282">maternel*</text>
+
+      <text x="437" y="215" text-anchor="middle" font-family="Georgia" font-size="11" font-style="italic" fill="#6b6b6b">2 chromatides recombinées (chimères)</text>
+
+      <!-- Indicateur de l'échange -->
+      <circle cx="407" cy="120" r="3" fill="#1a1a1a"/>
+      <circle cx="467" cy="120" r="3" fill="#1a1a1a"/>
+
+      <defs>
+        <marker id="arrow1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+          <polygon points="0 0, 8 4, 0 8" fill="#1a1a1a"/>
+        </marker>
+      </defs>
+    </svg>
+    <p class="schema-caption">L'échange a lieu <strong>entre chromatides non-sœurs</strong> de chromosomes homologues. Sur le schéma : la chromatide intérieure du paternel (rouge) échange un fragment avec la chromatide intérieure du maternel (bleu) → 2 chromatides « chimères » + 2 chromatides intactes par paire d'homologues.</p>
+  </div>
+
+  <div class="mnemo">
+    <span class="label">🧠 Mnémo crossing-over (Q27-2022)</span>
+    <strong>« HOMOLOGUES + NON-SŒURS + POSITIONS ÉQUIVALENTES »</strong> — les 3 conditions à vérifier sur un schéma. Si l'une manque, ce n'est pas un crossing-over (entre chromatides sœurs = inutile, identique ; entre paires différentes = translocation pathologique).
+  </div>
+
+  <h3 class="subsection-title">Calcul du nombre de gamètes différents</h3>
+
+  <p>Sans crossing-over, le nombre de gamètes génétiquement différents qu'un individu peut produire est <strong>2<sup>n</sup></strong>, où <strong>n = nombre de paires d'homologues</strong> portant des allèles <em>hétérozygotes</em>.</p>
+
+  <ul>
+    <li>Chez l'humain (n = 23) : 2<sup>23</sup> = <strong>8 388 608</strong> gamètes différents possibles (sans crossing-over).</li>
+    <li>Avec crossing-over : la diversité devient pratiquement infinie.</li>
+    <li>À la fécondation, on multiplie : 2<sup>23</sup> × 2<sup>23</sup> ≈ <strong>70 trillions</strong> de zygotes possibles, +crossing-over.</li>
+  </ul>
+
+  <div class="piege">
+    <span class="label">⚠️ Piège (Q10-2022)</span>
+    Pour le calcul 2<sup>n</sup>, on compte uniquement les gènes <strong>hétérozygotes</strong>. Un gène homozygote (Aa = a, ou AA, ou aa identiques) ne crée aucune diversité dans les gamètes. <em>Exemple :</em> un individu Aa Bb CC produit 2<sup>2</sup> = 4 gamètes différents (pas 2<sup>3</sup>), car le gène C est homozygote.
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 5. SPERMATOGENÈSE vs OVOGENÈSE                              -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 5 · Gamétogenèse chez l'humain</div>
+  <h2 class="section-title">Spermatogenèse vs ovogenèse</h2>
+
+  <p>Une <strong>cellule germinale 2n</strong> (spermatogonie ou ovogonie) entre en méiose pour produire des gamètes. Les <em>règles biologiques</em> de la méiose sont identiques chez l'homme et la femme, mais la <em>chronologie</em> et le <em>rendement</em> diffèrent fortement.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th></th>
+        <th>♂ Spermatogenèse</th>
+        <th>♀ Ovogenèse</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Lieu</strong></td>
+        <td>Tubules séminifères des testicules</td>
+        <td>Ovaires (follicules)</td>
+      </tr>
+      <tr>
+        <td><strong>Début de la méiose</strong></td>
+        <td>À la <strong>puberté</strong></td>
+        <td>Pendant la <strong>vie fœtale</strong> (mais blocage)</td>
+      </tr>
+      <tr>
+        <td><strong>Blocage en prophase I</strong></td>
+        <td>Aucun</td>
+        <td><strong>Oui</strong>, jusqu'à l'ovulation (parfois 40–50 ans plus tard)</td>
+      </tr>
+      <tr>
+        <td><strong>Production</strong></td>
+        <td>Continue, de la puberté jusqu'à la mort</td>
+        <td>Stock fixé à la naissance (~1 M ovocytes I), épuisé à la <strong>ménopause</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Durée d'un cycle</strong></td>
+        <td>~ 72 jours</td>
+        <td>1 ovule par cycle de 28 jours</td>
+      </tr>
+      <tr>
+        <td><strong>Produits par méiose</strong></td>
+        <td><strong>4 spermatozoïdes</strong> fonctionnels</td>
+        <td><strong>1 ovule</strong> + <strong>3 globules polaires</strong> (qui dégénèrent)</td>
+      </tr>
+      <tr>
+        <td><strong>Cytoplasme</strong></td>
+        <td>Réparti équitablement (4 cellules ~ identiques)</td>
+        <td>Très inégal : tout le cytoplasme va à l'ovule</td>
+      </tr>
+      <tr>
+        <td><strong>Méiose II terminée…</strong></td>
+        <td>Avant éjaculation</td>
+        <td>Seulement <strong>après fécondation</strong> (sinon arrêt en métaphase II)</td>
+      </tr>
+      <tr>
+        <td><strong>Durée de vie du gamète</strong></td>
+        <td>~ 3 jours (in vivo)</td>
+        <td>~ 24 h après ovulation</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 class="subsection-title">Pourquoi 1 seul ovule pour 4 spermatozoïdes ?</h3>
+
+  <p>Lors de l'ovogenèse, les divisions méiotiques sont <strong>très inégales</strong> : presque tout le cytoplasme reste dans une seule cellule fille à chaque division. Les 3 « petites » cellules formées sont les <strong>globules polaires</strong> (1 issu de méiose I, 2 issus de méiose II) qui dégénèrent et ne participent pas à la reproduction.</p>
+
+  <p>Conséquence évolutive : l'ovule est une cellule géante, riche en réserves nutritives nécessaires aux premiers jours du développement embryonnaire avant l'implantation utérine.</p>
+
+  <div class="piege">
+    <span class="label">⚠️ Piège (Q10-2024)</span>
+    Le <strong>1<sup>er</sup> globule polaire</strong> (issu de méiose I chez la femme) est haploïde (n = 23 chromosomes) MAIS chaque chromosome est encore à <strong>2 chromatides</strong> → il contient donc 46 unités d'ADN. C'est exactement <strong>2× moins</strong> qu'une cellule somatique en G2 (92 unités), mais <strong>2× plus</strong> qu'un spermatozoïde mature (23 unités).
+  </div>
+
+  <div class="mnemo">
+    <span class="label">🧠 Mnémo chronologie</span>
+    <strong>« Spermatogenèse : Puberté à mort, 4 spz. »</strong><br>
+    <strong>« Ovogenèse : Vie fœtale à ménopause, 1 ovule + 3 GP. »</strong>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 6. CONSÉQUENCES PATHOLOGIQUES                                -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 6 · Application clinique</div>
+  <h2 class="section-title">Anomalies de méiose</h2>
+
+  <p>Les anomalies de méiose causent des <strong>aneuploïdies</strong> (nombre anormal de chromosomes). Le mécanisme principal est la <strong>non-disjonction</strong> : deux chromosomes (anaphase I) ou deux chromatides (anaphase II) ne se séparent pas correctement et migrent ensemble vers un même pôle.</p>
+
+  <ul>
+    <li><strong>Trisomie 21</strong> (syndrome de Down) — non-disjonction d'origine majoritairement <em>maternelle</em> (~ 90 %), liée au blocage prolongé en prophase I qui fragilise la machinerie cellulaire. Le risque augmente fortement avec l'âge maternel (1/350 à 35 ans, 1/100 à 40 ans).</li>
+    <li><strong>Syndrome de Klinefelter</strong> (XXY) — non-disjonction de la paire sexuelle.</li>
+    <li><strong>Syndrome de Turner</strong> (X0) — perte d'un chromosome sexuel.</li>
+  </ul>
+
+  <p>Une non-disjonction en <strong>anaphase I</strong> donne 4 gamètes anormaux (2 avec n+1, 2 avec n–1). En <strong>anaphase II</strong>, seulement 2 gamètes sont anormaux (les 2 autres restent normaux).</p>
+
+  <p style="font-size:13px; color:var(--muted);"><em>Sources cliniques : INSERM (fiches santé sur la trisomie), Institut Pasteur.</em></p>
+</section>
+
+<!-- ============================================================ -->
+<!-- 7. SYNTHÈSE                                                  -->
+<!-- ============================================================ -->
+<div class="synthese">
+  <h4>📌 Synthèse — Les 10 points à retenir</h4>
+  <ul>
+    <li><strong>Méiose</strong> = 2 divisions, 1 réplication, <strong>1 cellule 2n → 4 cellules n</strong>.</li>
+    <li><strong>Méiose I</strong> = réductionnelle (sépare les <strong>homologues</strong>). <strong>Méiose II</strong> = équationnelle (sépare les <strong>chromatides sœurs</strong>).</li>
+    <li><strong>Brassage intrachromosomique</strong> = crossing-over en <strong>prophase I</strong> (pachytène). Conditions : homologues + non-sœurs + positions équivalentes.</li>
+    <li><strong>Brassage interchromosomique</strong> = orientation aléatoire des bivalents → <strong>anaphase I</strong>. 2<sup>n</sup> combinaisons (≈ 8,4 M chez l'humain).</li>
+    <li><strong>Quantité d'ADN</strong> : 2c (G1) → 4c (G2 → fin métaphase I) → 2c (fin méiose I) → 1c (gamètes).</li>
+    <li>Sur un schéma : <strong>chr. en X = anaphase I</strong> (homologues), <strong>chr. simples = anaphase II</strong> (chromatides).</li>
+    <li><strong>2n est toujours pair</strong>. Une cellule <strong>n ne peut pas faire de méiose</strong>.</li>
+    <li><strong>Spermatogenèse</strong> : puberté → mort, 4 spz, 72 jours. <strong>Ovogenèse</strong> : vie fœtale → ménopause, 1 ovule + 3 GP, blocage prolongé en prophase I.</li>
+    <li><strong>Globule polaire</strong> = haploïde, mais à 2 chromatides après méiose I.</li>
+    <li><strong>Non-disjonction</strong> → aneuploïdies (trisomie 21 = origine maternelle ++ liée à l'âge).</li>
+  </ul>
+</div>
+
+<!-- ============================================================ -->
+<!-- 8. QCM                                                       -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 8 · Validation</div>
+  <h2 class="section-title">QCM d'application</h2>
+
+  <h3 class="subsection-title">Questions ARES de référence (à refaire impérativement)</h3>
+  <div>
+    <span class="qcm-pill">Q10-2022 (gamètes différents)</span>
+    <span class="qcm-pill">Q12-2022 (anaphase II)</span>
+    <span class="qcm-pill">Q18-2022 (spermatozoïde)</span>
+    <span class="qcm-pill">Q27-2022 (crossing-over)</span>
+    <span class="qcm-pill">Q28-2022 (méiose impossible si n)</span>
+    <span class="qcm-pill">Q4-2023 (méiose 4 cell.)</span>
+    <span class="qcm-pill">Q10-2024 (globule polaire)</span>
+    <span class="qcm-pill">Q2-2025 (brassage)</span>
+  </div>
+  <p style="margin-top:12px; font-size:14px;">→ Tu peux me demander la correction détaillée d'une question précise (ex : « explique-moi Q12-2022 »).</p>
+
+  <h3 class="subsection-title">QCM nouveaux (rédigés sur le modèle ARES)</h3>
+
+  <!-- QCM 1 -->
+  <div class="qcm">
+    <div class="qcm-header">QCM A4-N1 · ⭐⭐⭐</div>
+    <p class="qcm-question">Une cellule somatique humaine (2n = 46) entre en méiose. Au début de la prophase I, juste après la réplication, combien la cellule contient-elle de chromatides au total ?</p>
+    <ol class="qcm-options">
+      <li>23</li>
+      <li>46</li>
+      <li>92</li>
+      <li>184</li>
+    </ol>
+    <div class="qcm-answer">
+      <strong>Réponse : C — 92.</strong> En G2 / début prophase I, après la réplication S, chaque chromosome est doublé (2 chromatides sœurs identiques). 46 chromosomes × 2 chromatides = 92 chromatides. <em>Piège classique : confondre nombre de chromosomes (46) et nombre de chromatides (92).</em>
+    </div>
+  </div>
+
+  <!-- QCM 2 -->
+  <div class="qcm">
+    <div class="qcm-header">QCM A4-N2 · ⭐⭐⭐⭐</div>
+    <p class="qcm-question">Concernant les brassages génétiques, laquelle de ces affirmations est correcte ?</p>
+    <ol class="qcm-options">
+      <li>Le crossing-over a lieu en métaphase I, entre les deux chromatides sœurs d'un même chromosome.</li>
+      <li>Le brassage interchromosomique est lié à l'orientation aléatoire des bivalents en métaphase I et à leur séparation en anaphase I.</li>
+      <li>Les brassages intra- et interchromosomiques ont tous deux lieu en méiose II.</li>
+      <li>Sans crossing-over, un individu humain peut produire 2<sup>46</sup> gamètes génétiquement différents.</li>
+    </ol>
+    <div class="qcm-answer">
+      <strong>Réponse : B.</strong>
+      A faux : crossing-over = en <em>prophase I</em>, entre chromatides <em>non-sœurs</em> de chromosomes <em>homologues</em>.
+      C faux : aucun brassage en méiose II.
+      D faux : 2<sup>n</sup> où n = 23 paires (pas 46 chromosomes), donc 2<sup>23</sup> ≈ 8,4 M.
+      <em>Piège : « 46 » comme distracteur en D pour piéger ceux qui confondent paires et chromosomes individuels.</em>
+    </div>
+  </div>
+
+  <!-- QCM 3 -->
+  <div class="qcm">
+    <div class="qcm-header">QCM A4-N3 · ⭐⭐⭐⭐</div>
+    <p class="qcm-question">Une femme porte un ovocyte II en métaphase II. Combien cet ovocyte contient-il de chromosomes et de chromatides ?</p>
+    <ol class="qcm-options">
+      <li>23 chromosomes, 23 chromatides</li>
+      <li>23 chromosomes, 46 chromatides</li>
+      <li>46 chromosomes, 46 chromatides</li>
+      <li>46 chromosomes, 92 chromatides</li>
+    </ol>
+    <div class="qcm-answer">
+      <strong>Réponse : B — 23 chromosomes, 46 chromatides.</strong>
+      L'ovocyte II est issu de la méiose I (donc haploïde, n = 23). Comme il n'y a <em>pas de réplication</em> entre méiose I et II, les chromosomes sont encore à 2 chromatides. Donc 23 chr × 2 chromatides = 46 chromatides.
+      <em>Piège classique : oublier que les chromosomes sont doubles en méiose II avant l'anaphase II.</em>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 9. POUR ALLER PLUS LOIN                                      -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 9 · Approfondissement</div>
+  <h2 class="section-title">Pour aller plus loin</h2>
+
+  <div class="ressources">
+    <strong>Vidéos (compatibles style visuel)</strong>
+    • <strong>Hans Bio</strong> — vidéos « Méiose détaillée : I vs II » et « Brassage génétique » (excellent visuel des phases).<br>
+    • <strong>Khan Academy</strong> — section « Meiosis », avec exercices interactifs.<br>
+    • <strong>HHMI BioInteractive</strong> — animation « Meiosis » (anglais, très haute qualité).<br>
+  </div>
+
+  <div class="ressources" style="margin-top:14px;">
+    <strong>Lectures et fiches</strong>
+    • PDF UCL Bio Module A — chapitre 3 « La mitose et la méiose » (référence officielle).<br>
+    • <strong>INSERM</strong> — fiche santé « Trisomie 21 » (mécanismes de non-disjonction).<br>
+    • <strong>Institut Pasteur</strong> — pages génétique et reproduction.
+  </div>
+
+  <div class="ressources" style="margin-top:14px;">
+    <strong>Stratégie de révision A4 recommandée</strong>
+    • <strong>Séance 1 (90 min)</strong> — lire ce cours + visionner Hans Bio. Refaire le tableau ADN/chromosomes/chromatides à la main, sans regarder.<br>
+    • <strong>Séance 2 (90 min)</strong> — refaire les 8 QCM ARES de référence + les 3 QCM nouveaux ci-dessus, chronométrés (90 s/Q max).<br>
+    • <strong>Révision J+10</strong> — reproduire le schéma de la méiose de tête et expliquer chaque phase à voix haute.<br>
+  </div>
+</section>
+
+<hr class="fancy">
+
+<p style="text-align:center; color:var(--muted); font-size:13px; margin-top:30px;">
+  <em>Cours A4 · Méiose et gamétogenèse — Coach pédagogique ARES Bio 2026<br>
+  Sources : PDFs UCL Bio Module A, rapport stratégique 2022–2025, BDD QCM ARES.</em>
+</p>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>D2 — Dilution &amp; mélanges de solutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..900,0..100&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAF6F0; --bg-card:#F4EEE3; --bg-elevated:#FFFCF7; --bg-warm:#EFE6D6;
+  --ink:#1A1612; --ink-soft:#3D3833; --ink-muted:#7A736B; --ink-faint:#B5AEA4;
+  --accent:#1B3A4B; --accent-soft:#2D5366; --accent-tint:#E0E8EC;
+  --warn:#B14E3A; --warn-soft:#D17A66; --warn-tint:#F5E2DC;
+  --valid:#4F6E55; --valid-soft:#7A9180; --valid-tint:#E3EBE2;
+  --gold:#A68B3F; --gold-tint:#F2E9CC; --crit:#8B2F1E; --crit-tint:#F0D9D2;
+  --rule:rgba(26,22,18,0.10); --rule-soft:rgba(26,22,18,0.04);
+  --shadow:0 1px 2px rgba(26,22,18,0.04),0 4px 16px rgba(26,22,18,0.04);
+  --shadow-lg:0 4px 12px rgba(26,22,18,0.06),0 24px 48px rgba(26,22,18,0.08);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',system-ui,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(circle at 18% 4%,rgba(139,47,30,0.04) 0%,transparent 42%),radial-gradient(circle at 88% 96%,rgba(166,139,63,0.04) 0%,transparent 50%);min-height:100vh}
+.container{max-width:880px;margin:0 auto;padding:0 clamp(1.1rem,4vw,2rem)}
+.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:.72rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-muted)}
+.mono{font-family:'IBM Plex Mono',monospace;font-size:.88em;background:var(--bg-warm);padding:.08em .38em;border-radius:3px;color:var(--accent)}
+sub,sup{font-size:.72em}
+
+.chero{padding:clamp(2rem,5vw,3.4rem) 0 1.5rem;border-bottom:1px solid var(--rule);position:relative}
+.chero::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--crit),transparent)}
+.crumb{display:flex;align-items:center;gap:.5rem;font-family:'IBM Plex Mono',monospace;font-size:.72rem;color:var(--ink-muted);margin-bottom:1rem;flex-wrap:wrap}
+.crumb a{color:var(--accent);text-decoration:none}.crumb a:hover{text-decoration:underline}
+.chero h1{font-family:'Fraunces',Georgia,serif;font-weight:300;font-variation-settings:"opsz" 144,"SOFT" 30;font-size:clamp(2.1rem,5vw,3.4rem);line-height:1;letter-spacing:-.025em;margin:.3rem 0 .9rem}
+.chero h1 em{font-style:italic;color:var(--accent)}
+.chero .sub{font-family:'Fraunces',Georgia,serif;font-weight:300;font-style:italic;font-size:1.1rem;color:var(--ink-soft);max-width:600px}
+.badge{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:.66rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;padding:.3rem .6rem;border-radius:4px;white-space:nowrap}
+.badge-crit{background:var(--crit-tint);color:var(--crit)}
+.chero-tags{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem;align-items:center}
+.chero-tags .annales{font-family:'IBM Plex Mono',monospace;font-size:.7rem;color:var(--ink-muted)}
+
+.tabbar{position:sticky;top:0;z-index:40;background:rgba(250,246,240,0.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.tabbar-inner{max-width:880px;margin:0 auto;padding:0 clamp(1.1rem,4vw,2rem);display:flex;gap:.25rem;overflow-x:auto;scrollbar-width:none}
+.tabbar-inner::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;background:none;border:none;cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:.76rem;letter-spacing:.04em;color:var(--ink-muted);padding:.95rem .85rem;border-bottom:2px solid transparent;transition:color .15s ease,border-color .15s ease;white-space:nowrap}
+.tab:hover{color:var(--ink)}
+.tab.active{color:var(--accent);border-bottom-color:var(--accent);font-weight:500}
+.tab .tnum{color:var(--ink-faint);margin-right:.3rem}
+.tab.active .tnum{color:var(--accent)}
+
+.panel{display:none;padding:clamp(1.8rem,4vw,2.8rem) 0 3rem;animation:fade .35s ease}
+.panel.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+h2.dh{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.12;letter-spacing:-.015em;margin:0 0 .4rem}
+h3.sh{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:1.28rem;line-height:1.2;margin:2.2rem 0 .8rem;color:var(--ink);padding-bottom:.4rem;border-bottom:1px solid var(--rule)}
+h4.mh{font-family:'IBM Plex Sans',sans-serif;font-weight:600;font-size:1.02rem;color:var(--accent);margin:1.4rem 0 .5rem}
+p{margin-bottom:1rem;color:var(--ink-soft)}
+.panel-lede{font-family:'Fraunces',Georgia,serif;font-weight:300;font-size:1.15rem;line-height:1.5;color:var(--ink-soft);margin-bottom:1.5rem}
+strong{color:var(--ink);font-weight:600}
+em.hl{color:var(--accent-soft);font-style:italic;font-weight:500}
+ul.clean{margin:1rem 0 1.2rem;padding-left:0;list-style:none}
+ul.clean li{position:relative;padding-left:1.4rem;margin-bottom:.5rem;color:var(--ink-soft)}
+ul.clean li::before{content:"";position:absolute;left:0;top:.65em;width:.5rem;height:1px;background:var(--accent)}
+ol.num{margin:1rem 0 1.2rem;padding-left:1.4rem;color:var(--ink-soft)}
+ol.num li{margin-bottom:.45rem}
+
+.table-wrap{overflow-x:auto;margin:1.5rem 0;border-radius:8px;background:var(--bg-elevated);border:1px solid var(--rule);box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+thead{background:var(--accent);color:#FAF6F0}
+th{padding:.8rem .9rem;text-align:left;font-family:'IBM Plex Mono',monospace;font-size:.68rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+td{padding:.75rem .9rem;border-bottom:1px solid var(--rule-soft);color:var(--ink-soft);vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:var(--bg-warm)}
+
+.fbox{background:var(--ink);color:#E8E2D6;border-radius:10px;padding:1.4rem 1.6rem;margin:1.4rem 0;box-shadow:var(--shadow-lg);position:relative;overflow:hidden}
+.fbox::before{content:"";position:absolute;top:0;left:0;width:54px;height:54px;background:linear-gradient(135deg,var(--accent) 0%,transparent 70%);opacity:.35}
+.fbox .ftag{font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:.7rem}
+.fbox .formula{font-family:'IBM Plex Mono',monospace;font-size:clamp(1.05rem,2.6vw,1.4rem);font-weight:500;color:#FFFCF7;line-height:1.5;letter-spacing:.01em}
+.fbox .formula .op{color:var(--warn-soft)}
+.fbox .units{margin-top:.85rem;padding-top:.7rem;border-top:1px solid rgba(232,226,214,.16);font-family:'IBM Plex Mono',monospace;font-size:.78rem;line-height:1.7;color:#BDB5A6}
+.fbox .units b{color:#F2E9CC;font-weight:500}
+.fbox.critbox::before{background:linear-gradient(135deg,var(--crit) 0%,transparent 70%);opacity:.55}
+
+.callout{padding:1.1rem 1.4rem;border-radius:0 8px 8px 0;margin:1.4rem 0}
+.callout p{margin:0;font-size:.95rem}
+.callout.accent{background:var(--accent-tint);border-left:4px solid var(--accent)}
+.callout.accent p{color:var(--accent-soft)}.callout.accent strong{color:var(--accent)}
+.callout.warn{background:var(--warn-tint);border-left:4px solid var(--warn)}
+.callout.warn p{color:#7A3325}.callout.warn strong{color:var(--warn)}
+.callout.valid{background:var(--valid-tint);border-left:4px solid var(--valid)}
+.callout.valid p{color:#3A5240}.callout.valid strong{color:var(--valid)}
+.callout.gold{background:var(--gold-tint);border-left:4px solid var(--gold)}
+.callout.gold p{color:#6E5A1C}.callout.gold strong{color:#7A6420}
+.callout.crit{background:var(--crit-tint);border-left:4px solid var(--crit)}
+.callout.crit p{color:#6E2517}.callout.crit strong{color:var(--crit)}
+
+.ex{background:var(--bg-elevated);border:1px solid var(--rule);border-radius:10px;padding:1.5rem 1.6rem;margin:1.4rem 0;box-shadow:var(--shadow)}
+.ex-head{display:flex;align-items:baseline;gap:.7rem;margin-bottom:.9rem;padding-bottom:.6rem;border-bottom:1px solid var(--rule)}
+.ex-num{font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;background:var(--accent);color:#FAF6F0;padding:.25rem .55rem;border-radius:4px;font-weight:500}
+.ex-title{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:1.08rem;color:var(--ink)}
+.ex-q{font-style:italic;color:var(--ink-soft);margin-bottom:.9rem}
+.ex-sol{font-size:.95rem}
+.ex-sol .step{margin-bottom:.7rem;padding-left:1.1rem;position:relative}
+.ex-sol .step::before{content:"›";position:absolute;left:0;color:var(--accent);font-weight:700}
+.ex-res{margin-top:.9rem;background:var(--valid-tint);border-left:3px solid var(--valid);padding:.7rem 1rem;border-radius:0 6px 6px 0;font-weight:500;color:#3A5240}
+.calc{font-family:'IBM Plex Mono',monospace;font-size:.86rem;background:var(--bg-warm);padding:.5rem .75rem;border-radius:5px;margin:.4rem 0;color:var(--ink-soft);display:block;overflow-x:auto;white-space:nowrap}
+
+.exo{background:var(--bg-elevated);border:1px solid var(--rule);border-radius:10px;margin:1rem 0;box-shadow:var(--shadow);overflow:hidden}
+.exo-q{padding:1.2rem 1.5rem}
+.exo-q .lab{font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--crit);font-weight:500;margin-bottom:.5rem;display:block}
+.exo-q p{margin:0;color:var(--ink)}
+details{border-top:1px solid var(--rule)}
+summary{cursor:pointer;padding:.85rem 1.5rem;font-family:'IBM Plex Mono',monospace;font-size:.78rem;letter-spacing:.05em;color:var(--accent);background:var(--bg-warm);list-style:none;transition:background .15s ease;user-select:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸ ";color:var(--accent)}
+details[open] summary::before{content:"▾ "}
+summary:hover{background:var(--accent-tint)}
+.exo-sol{padding:1.2rem 1.5rem;font-size:.93rem;color:var(--ink-soft)}
+.exo-sol .ex-res{margin-top:.8rem}
+
+.qcm{background:var(--bg-elevated);border:1px solid var(--rule);border-radius:10px;padding:1.4rem 1.5rem;margin:1.1rem 0;box-shadow:var(--shadow)}
+.qcm-q{font-weight:600;color:var(--ink);margin-bottom:.5rem;display:flex;gap:.6rem;align-items:baseline}
+.qcm-q .qn{font-family:'IBM Plex Mono',monospace;font-size:.74rem;color:var(--accent);background:var(--accent-tint);padding:.18rem .5rem;border-radius:4px;flex:0 0 auto}
+.qcm-src{font-family:'IBM Plex Mono',monospace;font-size:.68rem;color:var(--ink-faint);margin-bottom:.9rem;margin-left:2.4rem}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);border:1px solid var(--rule);border-radius:7px;padding:.7rem .9rem;margin-bottom:.5rem;cursor:pointer;font-family:inherit;font-size:.92rem;color:var(--ink-soft);transition:all .14s ease}
+.opt:hover{border-color:var(--accent);background:var(--accent-tint)}
+.opt .ol{font-family:'IBM Plex Mono',monospace;font-weight:500;color:var(--accent);margin-right:.5rem}
+.opt.correct{background:var(--valid-tint);border-color:var(--valid);color:#3A5240}
+.opt.correct .ol{color:var(--valid)}
+.opt.wrong{background:var(--warn-tint);border-color:var(--warn);color:#7A3325}
+.opt.wrong .ol{color:var(--warn)}
+.opt.dim{opacity:.5}
+.opt:disabled{cursor:default}
+.qcm-exp{margin-top:.6rem;padding:.85rem 1.1rem;border-radius:7px;font-size:.9rem;display:none;line-height:1.55}
+.qcm-exp.show{display:block}
+.qcm-exp.ok{background:var(--valid-tint);color:#3A5240;border-left:3px solid var(--valid)}
+.qcm-exp.no{background:var(--warn-tint);color:#7A3325;border-left:3px solid var(--warn)}
+
+.tip{display:grid;grid-template-columns:auto 1fr;gap:1.1rem;background:var(--bg-elevated);border:1px solid var(--rule);border-radius:10px;padding:1.3rem 1.5rem;margin:1rem 0;box-shadow:var(--shadow)}
+.tip-ic{font-family:'Fraunces',Georgia,serif;font-size:1.6rem;color:var(--gold);line-height:1}
+.tip h4{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:1.08rem;margin-bottom:.35rem;color:var(--ink)}
+.tip p{margin:0;font-size:.93rem}
+.mnemo{font-family:'IBM Plex Mono',monospace;background:var(--ink);color:#F2E9CC;padding:.55rem .8rem;border-radius:6px;font-size:.82rem;margin-top:.5rem;display:inline-block}
+
+.chap-nav{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin:2.5rem 0 0;padding-top:1.5rem;border-top:1px solid var(--rule)}
+.chap-nav a{font-family:'IBM Plex Mono',monospace;font-size:.78rem;text-decoration:none;color:var(--accent);border:1px solid var(--rule);padding:.6rem 1rem;border-radius:7px;transition:all .15s ease}
+.chap-nav a:hover{background:var(--accent);color:#FAF6F0;border-color:var(--accent)}
+.chap-nav a.dis{opacity:.4;pointer-events:none}
+
+footer{padding:2.2rem 0 3rem;background:var(--ink);color:#A8A095;text-align:center;margin-top:2rem}
+footer p{font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;margin:0}
+footer p+p{margin-top:.4rem;color:#7A736B}
+</style>
+</head>
+<body>
+<style>
+.ares-nav{position:static;background:#FFFCF7;border-bottom:1px solid rgba(26,22,18,0.10);font-family:'IBM Plex Sans',system-ui,sans-serif;}
+.ares-nav-inner{max-width:1080px;margin:0 auto;padding:9px clamp(1rem,4vw,2rem);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+.ares-nav-home{font-weight:600;font-size:14.5px;color:#1A1612;text-decoration:none;letter-spacing:-0.01em;display:flex;align-items:center;gap:7px;}
+.ares-nav-links{display:flex;gap:3px;flex-wrap:wrap;align-items:center;}
+.ares-nav-links .sep{color:#B5AEA4;font-size:12px;padding:0 3px;}
+.ares-nav-links a{font-size:13px;font-weight:600;color:#3D3833;text-decoration:none;padding:5px 11px;border-radius:999px;transition:background .15s ease,color .15s ease;line-height:1.1;}
+.ares-nav-links a:hover{background:#EFE6D6;color:#1A1612;}
+.ares-nav-links a.active{background:#1B3A4B;color:#FFFCF7;}
+.ares-nav-links a.ares-home-link{color:#1B3A4B;}
+@media (max-width:640px){.ares-nav-inner{padding:8px 14px;gap:8px;}.ares-nav-home{font-size:13.5px;}.ares-nav-links a{padding:5px 9px;font-size:12.5px;}}
+</style>
+
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="../index.html">⚗️ Chimie · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <span class="sep">·</span>
+    <a class="ares-home-link" href="../index.html">Accueil</a>
+    <span class="sep">·</span>
+    <a href="../Module%20A/Module_A_index.html" title="Module A — Fondamentaux & grandeurs">A</a>
+    <a href="../Module%20B/Module_B_index.html" title="Module B — Structure de la matière">B</a>
+    <a href="../Module%20C/Module_C_index.html" title="Module C — États de la matière & gaz">C</a>
+    <a href="Module_D_index.html" class="active" title="Module D — Solutions & électrolytes">D</a>
+    <a href="../Module%20E/Module_E_index.html" title="Module E — Nomenclature & fonctions chimiques">E</a>
+    <a href="../Module%20F/Module_F_index.html" title="Module F — Réaction chimique — aspect qualitatif">F</a>
+    <a href="../Module%20G/Module_G_index.html" title="Module G — Réaction chimique — aspect quantitatif">G</a>
+    <a href="../Module%20H/module-H-index.html" title="Module H — Équilibre chimique">H</a>
+  </div>
+</div></nav>
+
+
+<header class="chero">
+  <div class="container">
+    <div class="crumb"><a href="Module_D_index.html">Module D</a><span>›</span><span>Chapitre 2</span></div>
+    <span class="badge badge-crit">Criticité critique</span>
+    <h1>D2 · Dilution <em>&amp; mélanges</em></h1>
+    <p class="sub">Le chapitre le plus rentable du module : une formule, un principe (la conservation des moles), et beaucoup de points aux annales.</p>
+    <div class="chero-tags">
+      <span class="annales">Annales liées : notion n°6 — 2017-Q3, 2022-Q16/Q29, 2023-Q4 (dilution &amp; mélanges)</span>
+    </div>
+  </div>
+</header>
+
+<nav class="tabbar">
+  <div class="tabbar-inner">
+    <button class="tab active" data-tab="cours"><span class="tnum">01</span>Cours</button>
+    <button class="tab" data-tab="form"><span class="tnum">02</span>Formules</button>
+    <button class="tab" data-tab="ex"><span class="tnum">03</span>Exemples résolus</button>
+    <button class="tab" data-tab="exo"><span class="tnum">04</span>Exercices</button>
+    <button class="tab" data-tab="qcm"><span class="tnum">05</span>QCM</button>
+    <button class="tab" data-tab="tips"><span class="tnum">06</span>Astuces &amp; mnémo</button>
+  </div>
+</nav>
+
+<div class="container">
+
+<!-- ===== 01 COURS ===== -->
+<section class="panel active" id="cours">
+  <h2 class="dh">Diluer, c'est conserver la matière</h2>
+  <p class="panel-lede">Une dilution, c'est ajouter du solvant à une solution. Le nombre de moles de soluté <em class="hl">ne change pas</em> — on ne fait qu'étaler la même quantité dans un volume plus grand. De ce seul principe découle toute la formule C₁V₁ = C₂V₂.</p>
+
+  <h3 class="sh">1 · Le principe : la quantité de soluté se conserve</h3>
+  <p>Quand on ajoute de l'eau à une solution, on n'ajoute <strong>aucun soluté</strong>. Donc le nombre de moles de soluté avant (n₁) est égal à celui après (n₂) :</p>
+  <p style="text-align:center"><span class="mono" style="font-size:1.05em">n₁ = n₂</span>, or <span class="mono" style="font-size:1.05em">n = C × V</span>, d'où <span class="mono" style="font-size:1.05em">C₁V₁ = C₂V₂</span>.</p>
+  <div class="fbox critbox">
+    <div class="ftag">★ Formule de la dilution</div>
+    <div class="formula">C<sub>1</sub> <span class="op">×</span> V<sub>1</sub> <span class="op">=</span> C<sub>2</sub> <span class="op">×</span> V<sub>2</sub></div>
+    <div class="units"><b>indice 1</b> = solution mère (concentrée, avant) &nbsp;·&nbsp; <b>indice 2</b> = solution fille (diluée, après)<br><b>C</b> en mol/L &nbsp;·&nbsp; <b>V</b> en L (ou mL, du moment que les deux côtés ont la même unité)</div>
+  </div>
+  <div class="callout valid"><p><strong>Astuce d'unité.</strong> Comme V apparaît des deux côtés, tu peux laisser les volumes en mL (pas besoin de convertir), tant que tu utilises <em>la même unité</em> à gauche et à droite. C'est l'une des rares formules où le mL est toléré.</p></div>
+
+  <h3 class="sh">2 · Les deux questions types</h3>
+  <p>La formule C₁V₁ = C₂V₂ se réarrange selon l'inconnue cherchée. Deux scénarios reviennent sans arrêt :</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>On cherche…</th><th>Formule</th><th>Question typique</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Le volume de mère à prélever</strong></td><td><span class="mono">V₁ = C₂V₂ / C₁</span></td><td>« Quel volume de la solution concentrée faut-il prélever ? »</td></tr>
+        <tr><td><strong>La concentration finale</strong></td><td><span class="mono">C₂ = C₁V₁ / V₂</span></td><td>« On dilue X mL jusqu'à Y mL : quelle concentration ? »</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout warn"><p><strong>Piège du « volume d'eau à ajouter ».</strong> V₁ est le volume de mère à <em>prélever</em>, V₂ le volume final <em>total</em>. Le volume d'eau ajouté vaut <span class="mono">V<sub>eau</sub> ≈ V₂ − V₁</span> — pas V₂. Lis bien si on demande « combien prélever » ou « combien d'eau ajouter ».</p></div>
+
+  <h3 class="sh">3 · Le facteur de dilution</h3>
+  <p>Le facteur de dilution <span class="mono">F</span> dit <em class="hl">combien de fois</em> on a dilué. C'est un nombre <strong>sans unité, toujours &gt; 1</strong>.</p>
+  <div class="fbox">
+    <div class="ftag">Facteur de dilution</div>
+    <div class="formula">F <span class="op">=</span> C<sub>1</sub> / C<sub>2</sub> <span class="op">=</span> V<sub>2</sub> / V<sub>1</sub></div>
+    <div class="units"><b>F</b> sans unité &nbsp;·&nbsp; « dilution au 1/10 » ⇔ <b>F = 10</b> (la concentration est divisée par 10)</div>
+  </div>
+  <p>Exemple : prélever 1 mL et compléter à 10 mL donne F = 10/1 = 10. La concentration finale est 10 fois plus petite.</p>
+
+  <h3 class="sh">4 · La dilution en série (cascade)</h3>
+  <p>Pour atteindre une très faible concentration, on dilue par étapes. Les facteurs se <strong>multiplient</strong> :</p>
+  <div class="fbox">
+    <div class="ftag">Dilutions successives</div>
+    <div class="formula">F<sub>total</sub> <span class="op">=</span> F<sub>1</sub> <span class="op">×</span> F<sub>2</sub> <span class="op">×</span> …</div>
+    <div class="units">Deux dilutions au 1/10 enchaînées donnent F = 10 × 10 = <b>100</b> (et non 20 !).</div>
+  </div>
+
+  <h3 class="sh">5 · Mélanger plusieurs solutions du même soluté</h3>
+  <p>Quand on mélange des solutions contenant <strong>le même soluté</strong>, on additionne les moles de soluté, puis on divise par le volume total. C'est la même logique de conservation.</p>
+  <div class="fbox">
+    <div class="ftag">★ Mélange de solutions (même soluté)</div>
+    <div class="formula">C<sub>f</sub> <span class="op">=</span> (n<sub>1</sub>+n<sub>2</sub>+…) / V<sub>total</sub> <span class="op">=</span> (C<sub>1</sub>V<sub>1</sub>+C<sub>2</sub>V<sub>2</sub>+…) / (V<sub>1</sub>+V<sub>2</sub>+…)</div>
+    <div class="units"><b>C<sub>f</sub></b> concentration finale (mol/L) &nbsp;·&nbsp; on somme les <b>C<sub>i</sub>V<sub>i</sub></b> (= les moles) au numérateur, les volumes au dénominateur</div>
+  </div>
+
+  <h3 class="sh">6 · Mélanges avec ion commun</h3>
+  <p>Si on mélange deux sels qui libèrent <strong>le même ion</strong>, il faut additionner toutes les moles de cet ion, quelle que soit leur origine. Exemple : NaCl et CaCl₂ apportent tous deux des Cl⁻. On compte le total des Cl⁻, puis on divise par le volume total. (Le comptage des ions par formule est détaillé en D4.)</p>
+  <div class="callout crit"><p><strong>Le réflexe gagnant.</strong> Devant tout mélange : ne raisonne <em>jamais</em> directement sur les concentrations, mais sur les <strong>moles</strong>. Additionne les moles de l'espèce voulue, puis divise par le volume total. Cette méthode ne trompe jamais.</p></div>
+
+  <h3 class="sh">7 · Le piège physique : V₁ + V₂ ≠ V exact</h3>
+  <p>Lors d'un mélange, le volume total n'est <strong>pas rigoureusement</strong> la somme des volumes (les molécules peuvent se réorganiser). En pratique, au concours, on suppose <strong>l'additivité des volumes</strong> (V = V₁ + V₂) sauf indication contraire. C'est pourquoi, au labo, on complète à la fiole jaugée plutôt que d'ajouter un volume mesuré de solvant.</p>
+
+  <div class="callout gold"><p><strong>Synthèse.</strong> Dilution = on conserve les moles, on agrandit le volume → C₁V₁ = C₂V₂. Mélange = on somme les moles, on somme les volumes → C<sub>f</sub> = Σ(C<sub>i</sub>V<sub>i</sub>)/ΣV<sub>i</sub>. Dans les deux cas, le héros invisible est <em>la mole</em>.</p></div>
+</section>
+
+<!-- ===== 02 FORMULES ===== -->
+<section class="panel" id="form">
+  <h2 class="dh">Formulaire — dilution &amp; mélanges</h2>
+  <p class="panel-lede">Cinq encadrés. Les deux premiers sont les plus rentables de tout le module D.</p>
+
+  <div class="fbox critbox">
+    <div class="ftag">★ Dilution</div>
+    <div class="formula">C<sub>1</sub>V<sub>1</sub> <span class="op">=</span> C<sub>2</sub>V<sub>2</sub></div>
+    <div class="units">mère (1) → fille (2) &nbsp;·&nbsp; V même unité des deux côtés &nbsp;·&nbsp; <b>V₁ = C₂V₂/C₁</b> &nbsp;|&nbsp; <b>C₂ = C₁V₁/V₂</b></div>
+  </div>
+
+  <div class="fbox critbox">
+    <div class="ftag">★ Mélange (même soluté)</div>
+    <div class="formula">C<sub>f</sub> <span class="op">=</span> ΣC<sub>i</sub>V<sub>i</sub> / ΣV<sub>i</sub></div>
+    <div class="units">numérateur = somme des moles &nbsp;·&nbsp; dénominateur = volume total &nbsp;·&nbsp; C en mol/L, V en L</div>
+  </div>
+
+  <div class="fbox">
+    <div class="ftag">Facteur de dilution</div>
+    <div class="formula">F <span class="op">=</span> C<sub>1</sub>/C<sub>2</sub> <span class="op">=</span> V<sub>2</sub>/V<sub>1</sub></div>
+    <div class="units">sans unité, &gt; 1 &nbsp;·&nbsp; « au 1/F » ⇔ concentration divisée par F</div>
+  </div>
+
+  <div class="fbox">
+    <div class="ftag">Volume de solvant à ajouter</div>
+    <div class="formula">V<sub>solvant</sub> <span class="op">≈</span> V<sub>2</sub> <span class="op">−</span> V<sub>1</sub></div>
+    <div class="units">V₂ = volume final total &nbsp;·&nbsp; V₁ = volume de mère prélevé (additivité supposée)</div>
+  </div>
+
+  <div class="fbox">
+    <div class="ftag">Dilutions en série</div>
+    <div class="formula">F<sub>total</sub> <span class="op">=</span> F<sub>1</sub> <span class="op">×</span> F<sub>2</sub> <span class="op">×</span> …</div>
+    <div class="units">les facteurs se multiplient (jamais s'additionnent)</div>
+  </div>
+
+  <div class="callout gold"><p><strong>Pont avec D3.</strong> Souvent, la « solution mère » est une solution commerciale donnée en <strong>% massique + densité</strong>. On calcule alors d'abord sa concentration molaire C₁ (chapitre D3 : C = %·ρ·10/M), <em>puis</em> on applique C₁V₁ = C₂V₂. La dilution et le % massique forment un duo classique aux annales.</p></div>
+</section>
+
+<!-- ===== 03 EXEMPLES ===== -->
+<section class="panel" id="ex">
+  <h2 class="dh">Exemples résolus</h2>
+  <p class="panel-lede">Six exemples couvrant les deux questions types, le facteur de dilution, le mélange, l'ion commun et la cascade.</p>
+
+  <div class="ex">
+    <div class="ex-head"><span class="ex-num">Exemple 1</span><span class="ex-title">Quel volume de mère prélever ?</span></div>
+    <p class="ex-q">On veut préparer 500 mL d'une solution à 0,20 mol/L à partir d'une solution mère à 2,0 mol/L. Quel volume de mère faut-il prélever ?</p>
+    <div class="ex-sol">
+      <div class="step">On cherche V₁ : <span class="calc">V₁ = C₂V₂ / C₁ = (0,20 × 500) / 2,0 = 50 mL</span></div>
+      <div class="step">(Volumes en mL des deux côtés : aucune conversion nécessaire.)</div>
+      <div class="ex-res">Prélever 50 mL de mère, puis compléter à 500 mL avec de l'eau.</div>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-head"><span class="ex-num">Exemple 2</span><span class="ex-title">Concentration après dilution</span></div>
+    <p class="ex-q">On prélève 25 mL d'une solution à 0,80 mol/L et on complète à 200 mL. Quelle est la concentration finale ?</p>
+    <div class="ex-sol">
+      <div class="step">On cherche C₂ : <span class="calc">C₂ = C₁V₁ / V₂ = (0,80 × 25) / 200 = 0,10 mol/L</span></div>
+      <div class="step">Vérification par le facteur : F = V₂/V₁ = 200/25 = 8 → C₂ = 0,80/8 = 0,10 ✓</div>
+      <div class="ex-res">C₂ = 0,10 mol/L</div>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-head"><span class="ex-num">Exemple 3</span><span class="ex-title">Facteur de dilution &amp; volume d'eau</span></div>
+    <p class="ex-q">On dilue 10 mL d'une solution jusqu'à 250 mL. Quel est le facteur de dilution, et quel volume d'eau a-t-on ajouté ?</p>
+    <div class="ex-sol">
+      <div class="step">Facteur : <span class="calc">F = V₂/V₁ = 250/10 = 25</span></div>
+      <div class="step">Volume d'eau ajouté : <span class="calc">V<sub>eau</sub> = V₂ − V₁ = 250 − 10 = 240 mL</span></div>
+      <div class="ex-res">F = 25 ; on a ajouté ≈ 240 mL d'eau (et non 250 mL).</div>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-head"><span class="ex-num">Exemple 4</span><span class="ex-title">Mélange de deux solutions du même soluté</span></div>
+    <p class="ex-q">On mélange 500 mL d'acide sulfurique à 1,0 mol/L et 350 mL d'acide sulfurique à 0,45 mol/L. Quelle est la concentration finale ?</p>
+    <div class="ex-sol">
+      <div class="step">Moles dans chaque solution : <span class="calc">n₁ = 0,500 × 1,0 = 0,500 mol ; n₂ = 0,350 × 0,45 = 0,158 mol</span></div>
+      <div class="step">Volume total : <span class="calc">V = 500 + 350 = 850 mL = 0,850 L</span></div>
+      <div class="step">Concentration finale : <span class="calc">C<sub>f</sub> = (0,500 + 0,158) / 0,850 = 0,658 / 0,850 = 0,77 mol/L</span></div>
+      <div class="ex-res">C<sub>f</sub> ≈ 0,77 mol/L (intermédiaire entre 0,45 et 1,0, ce qui est cohérent).</div>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-head"><span class="ex-num">Exemple 5</span><span class="ex-title">Mélange avec ion commun</span></div>
+    <p class="ex-q">On mélange 100 mL de NaCl à 0,30 mol/L et 100 mL de MgCl₂ à 0,20 mol/L. Quelle est la concentration totale en ions chlorure Cl⁻ ?</p>
+    <div class="ex-sol">
+      <div class="step">Cl⁻ venant de NaCl (1 Cl par formule) : <span class="calc">n = 0,100 × 0,30 × 1 = 0,030 mol</span></div>
+      <div class="step">Cl⁻ venant de MgCl₂ (2 Cl par formule) : <span class="calc">n = 0,100 × 0,20 × 2 = 0,040 mol</span></div>
+      <div class="step">Total et volume : <span class="calc">n(Cl⁻) = 0,030 + 0,040 = 0,070 mol ; V = 0,200 L</span></div>
+      <div class="step">Concentration : <span class="calc">[Cl⁻] = 0,070 / 0,200 = 0,35 mol/L</span></div>
+      <div class="ex-res">[Cl⁻] = 0,35 mol/L. Le piège : oublier que MgCl₂ apporte 2 Cl⁻ par formule.</div>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-head"><span class="ex-num">Exemple 6</span><span class="ex-title">Dilution en série</span></div>
+    <p class="ex-q">À partir d'une solution à 1,0 mol/L, on réalise une dilution au 1/100 puis une dilution au 1/10. Quelle est la concentration finale ?</p>
+    <div class="ex-sol">
+      <div class="step">Facteur total : <span class="calc">F = 100 × 10 = 1000</span></div>
+      <div class="step">Concentration finale : <span class="calc">C = 1,0 / 1000 = 1,0 × 10⁻³ mol/L</span></div>
+      <div class="ex-res">C = 1,0 × 10⁻³ mol/L. Les facteurs se multiplient (1000), ils ne s'additionnent pas (110).</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 04 EXERCICES ===== -->
+<section class="panel" id="exo">
+  <h2 class="dh">Exercices</h2>
+  <p class="panel-lede">Huit exercices calés sur le style et la difficulté des annales ARES (notion n°6). Cherche, puis déplie.</p>
+
+  <div class="exo">
+    <div class="exo-q"><span class="lab">Exercice 1 · échauffement</span><p>On veut 1,0 L d'une solution à 0,050 mol/L à partir d'une mère à 1,0 mol/L. Quel volume de mère prélever ?</p></div>
+    <details><summary>Voir la correction</summary><div class="exo-sol">
+      <span class="calc">V₁ = C₂V₂/C₁ = (0,050 × 1000) / 1,0 = 50 mL</span>
+      <div class="ex-res">50 mL (puis compléter à 1,0 L).</div>
+    </div></details>
+  </div>
+
+  <div class="exo">
+    <div class="exo-q"><span class="lab">Exercice 2</span><p>On dilue 40 mL d'une solution à 0,75 mol/L jusqu'à un volume final de 300 mL. Quelle est la concentration finale ?</p></div>
+    <details><summary>Voir la correction</summary><div class="exo-sol">
+      <span class="calc">C₂ = C₁V₁/V₂ = (0,75 × 40)/300 = 30/300 = 0,10 mol/L</span>
+      <div class="ex-res">C₂ = 0,10 mol/L</div>
+    </div></details>
+  </div>
+
+  <div class="exo">
+    <div class="exo-q"><span class="lab">Exercice 3 · facteur</span><p>Une solution à 0,60 mol/L est diluée d'un facteur 4. Quelle est sa nouvelle concentration ? Et si on l'avait ensuite encore diluée au 1/5 ?</p></div>
+    <details><summary>Voir la correction</summary><div class="exo-sol">
+      <span class="calc">Après F = 4 : C = 0,60/4 = 0,15 mol/L</span>
+      <span class="calc">Puis F = 5 : C = 0,15/5 = 0,030 mol/L (ou F total = 4×5 = 20 → 0,60/20 = 0,030)</span>
+      <div class="ex-res">0,15 mol/L, puis 0,030 mol/L.</div>
+    </div></details>
+  </div>
+
+  <div class="exo">
+    <div class="exo-q"><span class="lab">Exercice 4 · mélange</span><p>On mélange 200 mL de KNO₃ à 0,10 mol/L et 300 mL de KNO₃ à 0,40 mol/L. Quelle est la concentration finale en KNO₃ ?</p></div>
+    <details><summary>Voir la correction</summary><div class="exo-sol">
+      <span class="calc">n = (0,200×0,10) + (0,300×0,40) = 0,020 + 0,120 = 0,140 mol</span>
+      <span class="calc">V = 0,500 L → C = 0,140/0,500 = 0,28 mol/L</span>
+      <div class="ex-res">C<sub>f</sub> = 0,28 mol/L</div>
+    </div></details>
+  </div>
+
+  <div class="exo">
+    <div class="exo-q"><span class="lab">Exercice 5 · ion commun</span><p>On mélange 250 mL de Na₂SO₄ à 0,10 mol/L et 250 mL de K₂SO₄ à 0,30 mol/L. Quelle est la concentration totale en ions sulfate SO₄²⁻ ?</p></div>
+    <details><summary>Voir la correction</summary><div class="exo-sol">
+      Chaque sel libère 1 SO₄²⁻ par formule.
+      <span class="calc">n(SO₄²⁻) = (0,250×0,10×1) + (0,250×0,30×1) = 0,025 + 0,075 = 0,100 mol</span>
+      <span class="calc">V = 0,500 L → [SO₄²⁻] = 0,100/0,500 = 0,20 mol/L</span>
+      <div class="ex-res">[SO₄²⁻] = 0,20 mol/L</div>
+    </div></details>
+  </div>
+
+  <div class="exo">
+    <div class="exo-q"><span class="lab">Exercice 6 · ion commun + indices</span><p>On mélange 100 mL de CaCl₂ à 0,20 mol/L et 100 mL de AlCl₃ à 0,10 mol/L. Quelle est la concentration totale en Cl⁻ ?</p></div>
+    <details><summary>Voir la correction</summary><div class="exo-sol">
+      CaCl₂ → 2 Cl⁻ ; AlCl₃ → 3 Cl⁻.
+      <span class="calc">n(Cl⁻) = (0,100×0,20×2) + (0,100×0,10×3) = 0,040 + 0,030 = 0,070 mol</span>
+      <span class="calc">V = 0,200 L → [Cl⁻] = 0,070/0,200 = 0,35 mol/L</span>
+      <div class="ex-res">[Cl⁻] = 0,35 mol/L. Le double piège : indices 2 et 3 à ne pas oublier.</div>
+    </div></details>
+  </div>
+
+  <div class="exo">
+    <div class="exo-q"><span class="lab">Exercice 7 · piège « volume d'eau »</span><p>On dispose de 60 mL d'une solution à 0,50 mol/L. On veut la ramener à 0,15 mol/L. Quel volume final faut-il atteindre, et quel volume d'eau ajouter ?</p></div>
+    <details><summary>Voir la correction</summary><div class="exo-sol">
+      <span class="calc">V₂ = C₁V₁/C₂ = (0,50 × 60)/0,15 = 30/0,15 = 200 mL</span>
+      <span class="calc">V<sub>eau</sub> = V₂ − V₁ = 200 − 60 = 140 mL</span>
+      <div class="ex-res">Volume final = 200 mL ; ajouter ≈ 140 mL d'eau (pas 200 !).</div>
+    </div></details>
+  </div>
+
+  <div class="exo">
+    <div class="exo-q"><span class="lab">Exercice 8 · pont avec D3 (solution commerciale)</span><p>Une solution commerciale de HCl a une concentration de 12 mol/L. On veut préparer 250 mL de HCl à 0,10 mol/L. Quel volume de solution commerciale prélever ?</p></div>
+    <details><summary>Voir la correction</summary><div class="exo-sol">
+      La mère est ici la solution commerciale (C₁ = 12 mol/L).
+      <span class="calc">V₁ = C₂V₂/C₁ = (0,10 × 250)/12 = 25/12 ≈ 2,1 mL</span>
+      <div class="ex-res">≈ 2,1 mL de solution commerciale, à compléter à 250 mL. (En D3, on verra comment retrouver C₁ = 12 mol/L à partir du % massique et de la densité de l'acide commercial.)</div>
+    </div></details>
+  </div>
+</section>
+
+<!-- ===== 05 QCM ===== -->
+<section class="panel" id="qcm">
+  <h2 class="dh">QCM — entraînement</h2>
+  <p class="panel-lede">Sept questions calées sur la notion la plus testée du module (n°6). Clique : correction et explication immédiates, score automatique en bas.</p>
+
+  <div class="qcm" data-correct="A">
+    <div class="qcm-q"><span class="qn">Q1</span><span>On veut 250 mL d'une solution à 0,10 mol/L à partir d'une mère à 2,0 mol/L. Le volume de mère à prélever est :</span></div>
+    <div class="qcm-src">Style ARES · notion dilution (2017-Q3)</div>
+    <button class="opt" data-opt="A"><span class="ol">A.</span>12,5 mL</button>
+    <button class="opt" data-opt="B"><span class="ol">B.</span>5,0 mL</button>
+    <button class="opt" data-opt="C"><span class="ol">C.</span>50 mL</button>
+    <button class="opt" data-opt="D"><span class="ol">D.</span>25 mL</button>
+    <div class="qcm-exp"></div>
+  </div>
+
+  <div class="qcm" data-correct="A">
+    <div class="qcm-q"><span class="qn">Q2</span><span>On dilue 20 mL de solution mère jusqu'à un volume final de 500 mL. Le facteur de dilution est :</span></div>
+    <div class="qcm-src">Style ARES · facteur de dilution</div>
+    <button class="opt" data-opt="A"><span class="ol">A.</span>25</button>
+    <button class="opt" data-opt="B"><span class="ol">B.</span>0,04</button>
+    <button class="opt" data-opt="C"><span class="ol">C.</span>20</button>
+    <button class="opt" data-opt="D"><span class="ol">D.</span>480</button>
+    <div class="qcm-exp"></div>
+  </div>
+
+  <div class="qcm" data-correct="B">
+    <div class="qcm-q"><span class="qn">Q3</span><span>Une solution à 0,60 mol/L est diluée d'un facteur 3. Sa nouvelle concentration est :</span></div>
+    <div class="qcm-src">Style ARES · facteur ↔ concentration</div>
+    <button class="opt" data-opt="A"><span class="ol">A.</span>1,8 mol/L</button>
+    <button class="opt" data-opt="B"><span class="ol">B.</span>0,20 mol/L</button>
+    <button class="opt" data-opt="C"><span class="ol">C.</span>0,30 mol/L</button>
+    <button class="opt" data-opt="D"><span class="ol">D.</span>0,57 mol/L</button>
+    <div class="qcm-exp"></div>
+  </div>
+
+  <div class="qcm" data-correct="C">
+    <div class="qcm-q"><span class="qn">Q4</span><span>On mélange 100 mL de NaCl à 0,20 mol/L et 300 mL de NaCl à 0,60 mol/L. La concentration finale en NaCl est :</span></div>
+    <div class="qcm-src">Style ARES · mélange (2022-Q16)</div>
+    <button class="opt" data-opt="A"><span class="ol">A.</span>0,40 mol/L</button>
+    <button class="opt" data-opt="B"><span class="ol">B.</span>0,80 mol/L</button>
+    <button class="opt" data-opt="C"><span class="ol">C.</span>0,50 mol/L</button>
+    <button class="opt" data-opt="D"><span class="ol">D.</span>0,20 mol/L</button>
+    <div class="qcm-exp"></div>
+  </div>
+
+  <div class="qcm" data-correct="B">
+    <div class="qcm-q"><span class="qn">Q5</span><span>On veut diluer 50 mL d'une solution pour atteindre 200 mL final. Le volume d'eau à ajouter est environ :</span></div>
+    <div class="qcm-src">Style ARES · piège « volume d'eau »</div>
+    <button class="opt" data-opt="A"><span class="ol">A.</span>200 mL</button>
+    <button class="opt" data-opt="B"><span class="ol">B.</span>150 mL</button>
+    <button class="opt" data-opt="C"><span class="ol">C.</span>250 mL</button>
+    <button class="opt" data-opt="D"><span class="ol">D.</span>50 mL</button>
+    <div class="qcm-exp"></div>
+  </div>
+
+  <div class="qcm" data-correct="B">
+    <div class="qcm-q"><span class="qn">Q6</span><span>On mélange 200 mL de NaCl à 0,10 mol/L et 200 mL de CaCl₂ à 0,10 mol/L. La concentration totale en ions Cl⁻ est :</span></div>
+    <div class="qcm-src">Style ARES · ion commun (2022-Q29)</div>
+    <button class="opt" data-opt="A"><span class="ol">A.</span>0,10 mol/L</button>
+    <button class="opt" data-opt="B"><span class="ol">B.</span>0,15 mol/L</button>
+    <button class="opt" data-opt="C"><span class="ol">C.</span>0,20 mol/L</button>
+    <button class="opt" data-opt="D"><span class="ol">D.</span>0,05 mol/L</button>
+    <div class="qcm-exp"></div>
+  </div>
+
+  <div class="qcm" data-correct="C">
+    <div class="qcm-q"><span class="qn">Q7</span><span>Parmi ces affirmations sur la dilution, laquelle est correcte ?</span></div>
+    <div class="qcm-src">Style ARES · conceptuel (2023-Q4)</div>
+    <button class="opt" data-opt="A"><span class="ol">A.</span>La quantité de soluté (en moles) diminue lors d'une dilution</button>
+    <button class="opt" data-opt="B"><span class="ol">B.</span>Le facteur de dilution est toujours inférieur à 1</button>
+    <button class="opt" data-opt="C"><span class="ol">C.</span>La concentration diminue mais le nombre de moles de soluté reste constant</button>
+    <button class="opt" data-opt="D"><span class="ol">D.</span>Le volume final est exactement la somme des deux volumes mélangés</button>
+    <div class="qcm-exp"></div>
+  </div>
+
+  <div id="score" style="margin-top:1.5rem;padding:1.1rem 1.4rem;background:var(--accent);color:#FAF6F0;border-radius:9px;font-family:'IBM Plex Mono',monospace;font-size:.9rem;display:none">
+    Score : <span id="score-val">0</span> / 7
+  </div>
+</section>
+
+<!-- ===== 06 ASTUCES ===== -->
+<section class="panel" id="tips">
+  <h2 class="dh">Astuces &amp; moyens mnémotechniques</h2>
+  <p class="panel-lede">Les réflexes qui font gagner du temps et évitent les pièges classiques de la notion n°6.</p>
+
+  <div class="tip">
+    <div class="tip-ic">①</div>
+    <div><h4>« Mère grande, fille petite »</h4>
+      <p>Dans C₁V₁ = C₂V₂, l'indice 1 est toujours la solution <strong>mère</strong> (la plus concentrée). Si tu trouves C₂ &gt; C₁, tu as inversé : une dilution ne peut que <em>diminuer</em> la concentration.</p>
+    </div>
+  </div>
+
+  <div class="tip">
+    <div class="tip-ic">②</div>
+    <div><h4>Le mL est toléré pour la dilution</h4>
+      <p>C₁V₁ = C₂V₂ est la seule formule du module où tu peux garder les volumes en mL (V des deux côtés). Mais dès qu'un calcul de moles intervient (mélange), repasse en litres.</p>
+      <span class="mnemo">dilution → mL OK · mélange (n = C×V) → litres obligatoires</span>
+    </div>
+  </div>
+
+  <div class="tip">
+    <div class="tip-ic">③</div>
+    <div><h4>Prélever ≠ ajouter</h4>
+      <p>V₁ = volume de mère à <strong>prélever</strong>. V₂ − V₁ = volume d'eau à <strong>ajouter</strong>. Souligne dans l'énoncé le verbe : « prélever », « ajouter », « compléter à ».</p>
+    </div>
+  </div>
+
+  <div class="tip">
+    <div class="tip-ic">④</div>
+    <div><h4>Les facteurs se multiplient</h4>
+      <p>Deux dilutions successives → on multiplie les facteurs, on ne les additionne jamais.</p>
+      <span class="mnemo">1/10 puis 1/10 = 1/100 (et non 1/20)</span>
+    </div>
+  </div>
+
+  <div class="tip">
+    <div class="tip-ic">⑤</div>
+    <div><h4>Pour tout mélange : passe par les moles</h4>
+      <p>Ne moyenne jamais des concentrations « à vue ». Calcule chaque n = C×V, additionne, puis divise par le volume total. La concentration finale est toujours <em>entre</em> les deux valeurs de départ — un bon contrôle de cohérence.</p>
+      <span class="mnemo">C_f = Σ(C·V) / ΣV — additionne les moles, pas les concentrations</span>
+    </div>
+  </div>
+
+  <div class="tip">
+    <div class="tip-ic">⑥</div>
+    <div><h4>Ion commun : n'oublie pas les indices</h4>
+      <p>CaCl₂ apporte 2 Cl⁻, AlCl₃ en apporte 3. Multiplie toujours par l'indice de l'ion dans la formule avant d'additionner. (Mécanisme détaillé en D4.)</p>
+    </div>
+  </div>
+
+  <div class="chap-nav">
+    <a href="Module_D_Chapitre_1.html">← Chapitre D1</a>
+    <a href="Module_D_index.html">Index du module D</a>
+    <a href="Module_D_Chapitre_3.html">Chapitre D3 : % massique →</a>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <p>Chimie ARES · Module D · Chapitre D2 — Dilution &amp; mélanges</p>
+  <p>Préparation au Concours d'entrée en Médecine 2026</p>
+</footer>
+
+<script>
+const tabs=document.querySelectorAll('.tab');
+const panels=document.querySelectorAll('.panel');
+tabs.forEach(t=>t.addEventListener('click',()=>{
+  tabs.forEach(x=>x.classList.remove('active'));
+  panels.forEach(p=>p.classList.remove('active'));
+  t.classList.add('active');
+  document.getElementById(t.dataset.tab).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}));
+
+const explanations={
+  Q1:"V₁ = C₂V₂/C₁ = (0,10 × 250)/2,0 = 25/2,0 = 12,5 mL. On prélève 12,5 mL de mère et on complète à 250 mL.",
+  Q2:"F = V₂/V₁ = 500/20 = 25. La réponse 0,04 (= 20/500) est l'inverse : le facteur de dilution est toujours supérieur à 1.",
+  Q3:"C₂ = C₁/F = 0,60/3 = 0,20 mol/L. Diviser (et non multiplier) par le facteur : diluer réduit la concentration.",
+  Q4:"On passe par les moles : n = (0,100×0,20) + (0,300×0,60) = 0,020 + 0,180 = 0,200 mol ; V = 0,400 L ; C = 0,200/0,400 = 0,50 mol/L. La réponse 0,40 (moyenne simple) est fausse car les volumes diffèrent.",
+  Q5:"V_eau = V₂ − V₁ = 200 − 50 = 150 mL. La réponse 200 mL (le volume final total) est le piège classique : on ne part pas de zéro, on a déjà 50 mL.",
+  Q6:"Cl⁻ de NaCl : 0,200×0,10×1 = 0,020 mol. Cl⁻ de CaCl₂ : 0,200×0,10×2 = 0,040 mol. Total = 0,060 mol ; V = 0,400 L ; [Cl⁻] = 0,060/0,400 = 0,15 mol/L. Oublier le « ×2 » de CaCl₂ donnerait 0,10 (réponse A, fausse).",
+  Q7:"La dilution conserve la quantité de soluté (n constant) : seul le volume augmente, donc la concentration baisse. A est faux (n se conserve), B est faux (F > 1), D est faux (l'additivité n'est qu'approximative)."
+};
+let correct=0;
+document.querySelectorAll('.qcm').forEach(q=>{
+  const right=q.dataset.correct;
+  const exp=q.querySelector('.qcm-exp');
+  const qn=q.querySelector('.qn').textContent.trim();
+  q.querySelectorAll('.opt').forEach(opt=>{
+    opt.addEventListener('click',()=>{
+      if(q.dataset.done)return;
+      q.dataset.done="1";
+      const ok=opt.dataset.opt===right;
+      if(ok)correct++;
+      q.querySelectorAll('.opt').forEach(o=>{
+        o.disabled=true;
+        if(o.dataset.opt===right)o.classList.add('correct');
+        else if(o===opt)o.classList.add('wrong');
+        else o.classList.add('dim');
+      });
+      exp.innerHTML=(ok?"<strong>✓ Correct.</strong> ":"<strong>✗ Incorrect.</strong> ")+explanations[qn];
+      exp.classList.add('show',ok?'ok':'no');
+      const sc=document.getElementById('score');
+      sc.style.display='block';
+      document.getElementById('score-val').textContent=correct;
+    });
+  });
+});
+</script>
+</body>
+</html>

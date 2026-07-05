@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module F · QCM général — Chimie ARES 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..900,0..100&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAF6F0; --bg-card:#F4EEE3; --bg-elevated:#FFFCF7; --bg-warm:#EFE6D6;
+  --ink:#1A1612; --ink-soft:#3D3833; --ink-muted:#7A736B; --ink-faint:#B5AEA4;
+  --accent:#1B3A4B; --accent-soft:#2D5366; --accent-tint:#E0E8EC;
+  --warn:#B14E3A; --warn-soft:#D17A66; --warn-tint:#F5E2DC;
+  --valid:#4F6E55; --valid-soft:#7A9180; --valid-tint:#E3EBE2;
+  --gold:#A68B3F; --gold-deep:#7d6726; --gold-tint:#F2E9CC;
+  --crit:#8B2F1E; --crit-tint:#F0DAD4;
+  --rule:rgba(26,22,18,0.10); --rule-soft:rgba(26,22,18,0.04);
+  --shadow:0 1px 2px rgba(26,22,18,0.04),0 4px 16px rgba(26,22,18,0.04);
+  --shadow-lg:0 4px 12px rgba(26,22,18,0.06),0 24px 48px rgba(26,22,18,0.08);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:'IBM Plex Sans',system-ui,sans-serif;line-height:1.6;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  background-image:
+    radial-gradient(circle at 15% 6%,rgba(27,58,75,0.05) 0%,transparent 46%),
+    radial-gradient(circle at 88% 94%,rgba(177,78,58,0.04) 0%,transparent 50%);
+  min-height:100vh;
+}
+.container{max-width:920px;margin:0 auto;padding:0 clamp(1.2rem,4vw,2.5rem)}
+.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:0.74rem;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:var(--ink-muted)}
+
+.crumb{display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;margin-bottom:1.2rem}
+.crumb a{font-family:'IBM Plex Mono',monospace;font-size:0.74rem;color:var(--ink-muted);text-decoration:none;letter-spacing:0.04em}
+.crumb a:hover{color:var(--accent)}
+.crumb span{color:var(--ink-faint);font-size:0.74rem}
+
+.head{padding:clamp(2.4rem,6vw,4rem) 0 1.6rem;border-bottom:1px solid var(--rule);position:relative;overflow:hidden}
+.head::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent)}
+.head h1{font-family:'Fraunces',Georgia,serif;font-weight:400;font-variation-settings:"opsz" 96;font-size:clamp(2rem,5vw,3.2rem);letter-spacing:-0.02em;line-height:1.05;margin:0.6rem 0 0.7rem}
+.head h1 em{font-style:italic;font-weight:300;color:var(--accent)}
+.head p{font-family:'Fraunces',Georgia,serif;font-weight:300;font-style:italic;font-size:1.1rem;color:var(--ink-soft);max-width:620px}
+
+/* sticky progress */
+.progress-sticky{position:sticky;top:0;z-index:30;background:rgba(250,246,240,0.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule);padding:0.9rem 0}
+.pbar-track{height:9px;background:var(--bg-warm);border-radius:99px;overflow:hidden}
+.pbar-fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-soft));border-radius:99px;transition:width .4s ease}
+.pmeta{display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:0.76rem;color:var(--ink-muted);margin-top:0.5rem}
+.pmeta strong{color:var(--accent)}
+
+.intro{padding:1.8rem 0 0.5rem}
+.intro p{color:var(--ink-soft)}
+.callout{background:var(--accent-tint);border-left:4px solid var(--accent);padding:1rem 1.25rem;border-radius:0 6px 6px 0;margin:1.2rem 0}
+.callout p{margin:0;color:var(--accent-soft);font-size:0.94rem}
+.callout p strong{color:var(--accent)}
+.mono{font-family:'IBM Plex Mono',monospace;font-size:0.86em;background:var(--bg-warm);padding:0.08em 0.4em;border-radius:3px;color:var(--accent)}
+sub,sup{line-height:0}
+
+.q{background:var(--bg-elevated);border:1px solid var(--rule);border-radius:8px;padding:1.3rem 1.4rem;margin-bottom:1.1rem;box-shadow:var(--shadow)}
+.q-meta{display:flex;justify-content:space-between;align-items:center;font-family:'IBM Plex Mono',monospace;font-size:0.66rem;letter-spacing:0.08em;color:var(--ink-faint);text-transform:uppercase;margin-bottom:0.55rem}
+.q-chap{font-weight:600;padding:0.18rem 0.5rem;border-radius:3px}
+.chap-F1{background:var(--warn-tint);color:var(--warn)}
+.chap-F2,.chap-F3{background:var(--crit-tint);color:var(--crit)}
+.chap-F4{background:var(--warn-tint);color:var(--warn)}
+.chap-F5{background:var(--gold-tint);color:var(--gold-deep)}
+.q-text{font-size:1rem;color:var(--ink);margin-bottom:0.9rem;font-weight:500}
+.q-text .mono{font-weight:400}
+.opt{display:block;width:100%;text-align:left;background:var(--bg-card);border:1px solid var(--rule);border-radius:6px;padding:0.7rem 0.95rem;margin-bottom:0.55rem;cursor:pointer;font-family:'IBM Plex Sans';font-size:0.94rem;color:var(--ink-soft);transition:background .15s,border-color .15s;line-height:1.5}
+.opt:hover:not(:disabled){background:var(--bg-warm);border-color:var(--accent-soft)}
+.opt:disabled{cursor:default}
+.opt .ol{font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--accent);margin-right:0.55rem}
+.opt.correct{background:var(--valid-tint);border-color:var(--valid)}
+.opt.correct .ol{color:var(--valid)}
+.opt.wrong{background:var(--warn-tint);border-color:var(--warn)}
+.opt.wrong .ol{color:var(--warn)}
+.q-exp{display:none;margin-top:0.7rem;padding:0.8rem 1rem;background:var(--accent-tint);border-left:3px solid var(--accent);border-radius:0 5px 5px 0;font-size:0.9rem;color:var(--accent-soft)}
+.q-exp.show{display:block}
+.q-exp strong{color:var(--accent)}
+
+/* final report */
+.report{display:none;margin:2rem 0;border-radius:10px;background:var(--ink);color:#E8E2D6;padding:2rem 1.8rem;box-shadow:var(--shadow-lg)}
+.report.show{display:block;animation:fadeUp .5s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.report .verdict{font-family:'Fraunces',Georgia,serif;font-size:clamp(1.8rem,4vw,2.6rem);color:#FAF6F0;line-height:1.05;margin-bottom:0.3rem}
+.report .vscore{font-family:'IBM Plex Mono',monospace;font-size:0.9rem;color:var(--gold);margin-bottom:0.4rem}
+.report .vsub{font-family:'IBM Plex Sans';font-size:0.95rem;color:#B9B1A2;margin-bottom:1.6rem;line-height:1.5}
+.bilan-title{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem}
+.brow{margin-bottom:1rem}
+.brow-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:0.35rem}
+.brow-name{font-family:'IBM Plex Sans';font-size:0.88rem;color:#E8E2D6;font-weight:500}
+.brow-score{font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:#B9B1A2}
+.btrack{height:8px;background:rgba(232,226,214,0.12);border-radius:99px;overflow:hidden}
+.bfill{height:100%;width:0;border-radius:99px;transition:width .8s ease}
+.bf-F1,.bf-F4{background:var(--warn-soft)}
+.bf-F2,.bf-F3{background:#C76B57}
+.bf-F5{background:var(--gold)}
+.report .reco{margin-top:1.6rem;padding-top:1.2rem;border-top:1px solid rgba(232,226,214,0.15);font-family:'IBM Plex Sans';font-size:0.9rem;color:#B9B1A2;line-height:1.6}
+.report .reco strong{color:#F2E9CC}
+.btns{display:flex;gap:0.8rem;flex-wrap:wrap;margin-top:1.6rem}
+.rbtn{text-decoration:none;font-family:'IBM Plex Mono',monospace;font-size:0.78rem;padding:0.7rem 1.1rem;border-radius:6px;font-weight:500;transition:transform .15s}
+.rbtn:hover{transform:translateY(-2px)}
+.rbtn-gold{background:var(--gold);color:#1A1612}
+.rbtn-ghost{background:transparent;color:#E8E2D6;border:1px solid rgba(232,226,214,0.3)}
+
+.chap-nav{display:flex;justify-content:flex-start;gap:1rem;flex-wrap:wrap;margin:2rem 0 1rem;padding-top:1.6rem;border-top:1px solid var(--rule)}
+.navbtn{text-decoration:none;background:var(--bg-elevated);border:1px solid var(--rule);border-radius:8px;padding:0.9rem 1.2rem;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow)}
+.navbtn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.navbtn .nd{font-family:'IBM Plex Mono',monospace;font-size:0.66rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-muted)}
+.navbtn .nt{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:1rem;color:var(--ink);margin-top:0.2rem}
+footer{padding:2.5rem 0 3.5rem;text-align:center}
+footer p{font-family:'IBM Plex Mono',monospace;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-faint);margin:0}
+footer p+p{margin-top:0.4rem}
+</style>
+</head>
+<body>
+<style>
+.ares-nav{position:static;background:#FFFCF7;border-bottom:1px solid rgba(26,22,18,0.10);font-family:'IBM Plex Sans',system-ui,sans-serif;}
+.ares-nav-inner{max-width:1080px;margin:0 auto;padding:9px clamp(1rem,4vw,2rem);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+.ares-nav-home{font-weight:600;font-size:14.5px;color:#1A1612;text-decoration:none;letter-spacing:-0.01em;display:flex;align-items:center;gap:7px;}
+.ares-nav-links{display:flex;gap:3px;flex-wrap:wrap;align-items:center;}
+.ares-nav-links .sep{color:#B5AEA4;font-size:12px;padding:0 3px;}
+.ares-nav-links a{font-size:13px;font-weight:600;color:#3D3833;text-decoration:none;padding:5px 11px;border-radius:999px;transition:background .15s ease,color .15s ease;line-height:1.1;}
+.ares-nav-links a:hover{background:#EFE6D6;color:#1A1612;}
+.ares-nav-links a.active{background:#1B3A4B;color:#FFFCF7;}
+.ares-nav-links a.ares-home-link{color:#1B3A4B;}
+@media (max-width:640px){.ares-nav-inner{padding:8px 14px;gap:8px;}.ares-nav-home{font-size:13.5px;}.ares-nav-links a{padding:5px 9px;font-size:12.5px;}}
+</style>
+
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="../index.html">⚗️ Chimie · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <span class="sep">·</span>
+    <a class="ares-home-link" href="../index.html">Accueil</a>
+    <span class="sep">·</span>
+    <a href="../Module%20A/Module_A_index.html" title="Module A — Fondamentaux & grandeurs">A</a>
+    <a href="../Module%20B/Module_B_index.html" title="Module B — Structure de la matière">B</a>
+    <a href="../Module%20C/Module_C_index.html" title="Module C — États de la matière & gaz">C</a>
+    <a href="../Module%20D/Module_D_index.html" title="Module D — Solutions & électrolytes">D</a>
+    <a href="../Module%20E/Module_E_index.html" title="Module E — Nomenclature & fonctions chimiques">E</a>
+    <a href="Module_F_index.html" class="active" title="Module F — Réaction chimique — aspect qualitatif">F</a>
+    <a href="../Module%20G/Module_G_index.html" title="Module G — Réaction chimique — aspect quantitatif">G</a>
+    <a href="../Module%20H/module-H-index.html" title="Module H — Équilibre chimique">H</a>
+  </div>
+</div></nav>
+
+
+<div class="container">
+  <div class="head">
+    <nav class="crumb"><a href="Module_F_index.html">Module F</a><span>/</span><a href="Module_F_QCM_general.html">QCM général</a></nav>
+    <div class="eyebrow">Module F · Clôture transversale</div>
+    <h1>QCM <em>général</em></h1>
+    <p>Vingt questions qui balaient les cinq chapitres. Score automatique, et un bilan par chapitre pour cibler tes révisions.</p>
+  </div>
+</div>
+
+<div class="progress-sticky">
+  <div class="container">
+    <div class="pbar-track"><div class="pbar-fill" id="barFill"></div></div>
+    <div class="pmeta"><span id="scoreTxt">0 / 20 répondues</span><span>Score : <strong id="scoreNum">0</strong> / 20</span></div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="intro">
+    <p>Conditions « concours » : pas de calculatrice, tu disposes mentalement du tableau périodique et des tables (pKa, E°, Kₚₛ). Réponds à tout, puis lis le bilan par chapitre en bas.</p>
+    <div class="callout"><p><strong>Rappel.</strong> Ces questions sont <em>inspirées du style ARES</em> et non reproduites à l'identique des annales. Elles ciblent les notions et pièges les plus fréquents du module.</p></div>
+  </div>
+
+  <div id="qcm">
+
+    <!-- ===== F1 ===== -->
+    <div class="q" data-chap="F1" data-correct="2">
+      <div class="q-meta"><span>Question 1</span><span class="q-chap chap-F1">F1 · Type de réaction</span></div>
+      <div class="q-text">La signature infaillible d'une réaction d'oxydoréduction est :</div>
+      <button class="opt"><span class="ol">A</span>la formation d'un précipité.</button>
+      <button class="opt"><span class="ol">B</span>le transfert d'un proton H⁺.</button>
+      <button class="opt"><span class="ol">C</span>le changement d'au moins un étage d'oxydation.</button>
+      <button class="opt"><span class="ol">D</span>la production d'eau.</button>
+      <div class="q-exp"><strong>C.</strong> Redox = transfert d'électrons ⟹ un EO change. C'est le critère qu'on teste en premier (arbre R·A·P).</div>
+    </div>
+
+    <div class="q" data-chap="F1" data-correct="3">
+      <div class="q-meta"><span>Question 2</span><span class="q-chap chap-F1">F1 · Type de réaction</span></div>
+      <div class="q-text">La réaction <span class="mono">Cu + 2 AgNO₃ → Cu(NO₃)₂ + 2 Ag</span> est :</div>
+      <button class="opt"><span class="ol">A</span>une précipitation (de l'argent solide se forme).</button>
+      <button class="opt"><span class="ol">B</span>un acide-base.</button>
+      <button class="opt"><span class="ol">C</span>une simple dissolution.</button>
+      <button class="opt"><span class="ol">D</span>un redox de déplacement.</button>
+      <div class="q-exp"><strong>D.</strong> EO(Cu) 0→+II et EO(Ag) +I→0 : les EO changent. Le solide formé est un métal issu d'un ion ⟹ redox, pas précipitation.</div>
+    </div>
+
+    <div class="q" data-chap="F1" data-correct="0">
+      <div class="q-meta"><span>Question 3</span><span class="q-chap chap-F1">F1 · Type de réaction</span></div>
+      <div class="q-text">Équation ionique nette de <span class="mono">AgNO₃ + NaCl → AgCl↓ + NaNO₃</span> :</div>
+      <button class="opt"><span class="ol">A</span><span class="mono">Ag⁺ + Cl⁻ → AgCl↓</span></button>
+      <button class="opt"><span class="ol">B</span><span class="mono">Na⁺ + NO₃⁻ → NaNO₃</span></button>
+      <button class="opt"><span class="ol">C</span><span class="mono">Ag⁺ + NO₃⁻ → AgNO₃</span></button>
+      <button class="opt"><span class="ol">D</span>pas d'équation nette</button>
+      <div class="q-exp"><strong>A.</strong> Na⁺ et NO₃⁻ sont spectateurs. Reste l'assemblage du précipité : Ag⁺ + Cl⁻ → AgCl↓.</div>
+    </div>
+
+    <div class="q" data-chap="F1" data-correct="2">
+      <div class="q-meta"><span>Question 4</span><span class="q-chap chap-F1">F1 · Type de réaction</span></div>
+      <div class="q-text">L'étage d'oxydation du soufre dans l'ion sulfate <span class="mono">SO₄²⁻</span> est :</div>
+      <button class="opt"><span class="ol">A</span>+II</button>
+      <button class="opt"><span class="ol">B</span>+IV</button>
+      <button class="opt"><span class="ol">C</span>+VI</button>
+      <button class="opt"><span class="ol">D</span>−II</button>
+      <div class="q-exp"><strong>C.</strong> O = −II : EO(S) + 4(−2) = −2 ⟹ EO(S) = +6 = +VI.</div>
+    </div>
+
+    <!-- ===== F2 ===== -->
+    <div class="q" data-chap="F2" data-correct="3">
+      <div class="q-meta"><span>Question 5</span><span class="q-chap chap-F2">F2 · Acide-base</span></div>
+      <div class="q-text">Laquelle de ces paires n'est <em>pas</em> un couple acide/base conjugué ?</div>
+      <button class="opt"><span class="ol">A</span>HCl / Cl⁻</button>
+      <button class="opt"><span class="ol">B</span>NH₄⁺ / NH₃</button>
+      <button class="opt"><span class="ol">C</span>H₂O / OH⁻</button>
+      <button class="opt"><span class="ol">D</span>H₃O⁺ / OH⁻</button>
+      <div class="q-exp"><strong>D.</strong> H₃O⁺ et OH⁻ diffèrent de 2 H⁺ : ce n'est pas un couple. Un couple = différence d'exactement 1 H⁺.</div>
+    </div>
+
+    <div class="q" data-chap="F2" data-correct="1">
+      <div class="q-meta"><span>Question 6</span><span class="q-chap chap-F2">F2 · Acide-base</span></div>
+      <div class="q-text">De deux acides faibles, le plus fort est celui qui possède :</div>
+      <button class="opt"><span class="ol">A</span>le pKa le plus grand.</button>
+      <button class="opt"><span class="ol">B</span>le pKa le plus petit.</button>
+      <button class="opt"><span class="ol">C</span>la base conjuguée la plus forte.</button>
+      <button class="opt"><span class="ol">D</span>la concentration la plus faible.</button>
+      <div class="q-exp"><strong>B.</strong> pKa petit ⟺ Ka grand ⟺ acide fort. Sa base conjuguée est alors la plus faible.</div>
+    </div>
+
+    <div class="q" data-chap="F2" data-correct="2">
+      <div class="q-meta"><span>Question 7</span><span class="q-chap chap-F2">F2 · Acide-base</span></div>
+      <div class="q-text">Pour <span class="mono">CH₃COOH + NH₃ ⇌ CH₃COO⁻ + NH₄⁺</span> (pKa : 4,8 et 9,2), la réaction est :</div>
+      <button class="opt"><span class="ol">A</span>favorisée vers la gauche.</button>
+      <button class="opt"><span class="ol">B</span>sans sens privilégié (K = 1).</button>
+      <button class="opt"><span class="ol">C</span>quasi-totale vers la droite.</button>
+      <button class="opt"><span class="ol">D</span>impossible.</button>
+      <div class="q-exp"><strong>C.</strong> ΔpKa = 9,2 − 4,8 = +4,4 &gt; 3 ⟹ K = 10^4,4 ≫ 1. L'acide le plus fort (acétique) réagit : quasi-total vers la droite.</div>
+    </div>
+
+    <div class="q" data-chap="F2" data-correct="3">
+      <div class="q-meta"><span>Question 8</span><span class="q-chap chap-F2">F2 · Acide-base</span></div>
+      <div class="q-text">Combien d'ions OH⁻ faut-il pour neutraliser totalement une molécule de <span class="mono">H₃PO₄</span> ?</div>
+      <button class="opt"><span class="ol">A</span>1</button>
+      <button class="opt"><span class="ol">B</span>aucun (c'est une base)</button>
+      <button class="opt"><span class="ol">C</span>2</button>
+      <button class="opt"><span class="ol">D</span>3</button>
+      <div class="q-exp"><strong>D.</strong> H₃PO₄ possède 3 H acides : H₃PO₄ + 3 OH⁻ → PO₄³⁻ + 3 H₂O.</div>
+    </div>
+
+    <!-- ===== F3 ===== -->
+    <div class="q" data-chap="F3" data-correct="0">
+      <div class="q-meta"><span>Question 9</span><span class="q-chap chap-F3">F3 · Équilibrage rédox</span></div>
+      <div class="q-text">Combien d'électrons l'ion MnO₄⁻ capte-t-il pour devenir Mn²⁺ ?</div>
+      <button class="opt"><span class="ol">A</span>5</button>
+      <button class="opt"><span class="ol">B</span>2</button>
+      <button class="opt"><span class="ol">C</span>7</button>
+      <button class="opt"><span class="ol">D</span>3</button>
+      <div class="q-exp"><strong>A.</strong> Mn : +VII → +II, soit 5 électrons. MnO₄⁻ + 8 H⁺ + 5 e⁻ → Mn²⁺ + 4 H₂O.</div>
+    </div>
+
+    <div class="q" data-chap="F3" data-correct="2">
+      <div class="q-meta"><span>Question 10</span><span class="q-chap chap-F3">F3 · Équilibrage rédox</span></div>
+      <div class="q-text">Dans une demi-équation en milieu acide, on équilibre les atomes d'oxygène avec :</div>
+      <button class="opt"><span class="ol">A</span>des ions H⁺.</button>
+      <button class="opt"><span class="ol">B</span>des électrons.</button>
+      <button class="opt"><span class="ol">C</span>des molécules d'eau H₂O.</button>
+      <button class="opt"><span class="ol">D</span>des ions O²⁻.</button>
+      <div class="q-exp"><strong>C.</strong> Ordre : atomes principaux → O avec H₂O → H avec H⁺ → charges avec e⁻ (« O-H-é »).</div>
+    </div>
+
+    <div class="q" data-chap="F3" data-correct="3">
+      <div class="q-meta"><span>Question 11</span><span class="q-chap chap-F3">F3 · Équilibrage rédox</span></div>
+      <div class="q-text">Dans <span class="mono">Cr₂O₇²⁻ + Fe²⁺ → Cr³⁺ + Fe³⁺</span> équilibré, le coefficient de Fe²⁺ est :</div>
+      <button class="opt"><span class="ol">A</span>1</button>
+      <button class="opt"><span class="ol">B</span>2</button>
+      <button class="opt"><span class="ol">C</span>3</button>
+      <button class="opt"><span class="ol">D</span>6</button>
+      <div class="q-exp"><strong>D.</strong> Cr₂O₇²⁻ échange 6 e⁻, Fe²⁺ n'en cède qu'1 : il en faut 6. Cr₂O₇²⁻ + 14 H⁺ + 6 Fe²⁺ → 2 Cr³⁺ + 7 H₂O + 6 Fe³⁺.</div>
+    </div>
+
+    <div class="q" data-chap="F3" data-correct="1">
+      <div class="q-meta"><span>Question 12</span><span class="q-chap chap-F3">F3 · Équilibrage rédox</span></div>
+      <div class="q-text">Un oxydant est une espèce qui :</div>
+      <button class="opt"><span class="ol">A</span>perd des électrons et s'oxyde.</button>
+      <button class="opt"><span class="ol">B</span>gagne des électrons et se réduit.</button>
+      <button class="opt"><span class="ol">C</span>cède un proton.</button>
+      <button class="opt"><span class="ol">D</span>voit son étage d'oxydation augmenter.</button>
+      <div class="q-exp"><strong>B.</strong> L'oxydant capte les e⁻ (se fait réduire), son EO diminue. Le réducteur, lui, perd des e⁻ et voit son EO augmenter.</div>
+    </div>
+
+    <!-- ===== F4 ===== -->
+    <div class="q" data-chap="F4" data-correct="0">
+      <div class="q-meta"><span>Question 13</span><span class="q-chap chap-F4">F4 · E° &amp; piles</span></div>
+      <div class="q-text">Un couple dont le potentiel E° est très élevé (positif) contient :</div>
+      <button class="opt"><span class="ol">A</span>un oxydant fort.</button>
+      <button class="opt"><span class="ol">B</span>un réducteur fort.</button>
+      <button class="opt"><span class="ol">C</span>un acide fort.</button>
+      <button class="opt"><span class="ol">D</span>une base forte.</button>
+      <div class="q-exp"><strong>A.</strong> E° élevé = grand pouvoir oxydant. Un E° bas (négatif) caractérise un réducteur fort.</div>
+    </div>
+
+    <div class="q" data-chap="F4" data-correct="2">
+      <div class="q-meta"><span>Question 14</span><span class="q-chap chap-F4">F4 · E° &amp; piles</span></div>
+      <div class="q-text">fem d'une pile Daniell ? (Cu²⁺/Cu = +0,34 V ; Zn²⁺/Zn = −0,76 V)</div>
+      <button class="opt"><span class="ol">A</span>0,42 V</button>
+      <button class="opt"><span class="ol">B</span>−1,10 V</button>
+      <button class="opt"><span class="ol">C</span>1,10 V</button>
+      <button class="opt"><span class="ol">D</span>0,34 V</button>
+      <div class="q-exp"><strong>C.</strong> fem = E°(cathode) − E°(anode) = 0,34 − (−0,76) = +1,10 V. Cu est la cathode (E° haut), Zn l'anode.</div>
+    </div>
+
+    <div class="q" data-chap="F4" data-correct="1">
+      <div class="q-meta"><span>Question 15</span><span class="q-chap chap-F4">F4 · E° &amp; piles</span></div>
+      <div class="q-text">Dans le fil externe d'une pile, les électrons circulent :</div>
+      <button class="opt"><span class="ol">A</span>de la cathode vers l'anode.</button>
+      <button class="opt"><span class="ol">B</span>de l'anode (⊖) vers la cathode (⊕).</button>
+      <button class="opt"><span class="ol">C</span>dans le même sens que le courant conventionnel.</button>
+      <button class="opt"><span class="ol">D</span>uniquement dans le pont salin.</button>
+      <div class="q-exp"><strong>B.</strong> Les e⁻ vont du pôle qui s'oxyde (anode ⊖) vers celui qui se réduit (cathode ⊕). Le courant conventionnel va à l'inverse.</div>
+    </div>
+
+    <div class="q" data-chap="F4" data-correct="0">
+      <div class="q-meta"><span>Question 16</span><span class="q-chap chap-F4">F4 · E° &amp; piles</span></div>
+      <div class="q-text">Dans une pile (réaction spontanée), l'anode est :</div>
+      <button class="opt"><span class="ol">A</span>le pôle négatif (⊖), siège de l'oxydation.</button>
+      <button class="opt"><span class="ol">B</span>le pôle positif (⊕), siège de l'oxydation.</button>
+      <button class="opt"><span class="ol">C</span>le pôle négatif (⊖), siège de la réduction.</button>
+      <button class="opt"><span class="ol">D</span>le pôle positif (⊕), siège de la réduction.</button>
+      <div class="q-exp"><strong>A.</strong> « AN OX » : anode = oxydation, et c'est le pôle négatif dans une pile. La cathode (réduction) est le pôle positif.</div>
+    </div>
+
+    <!-- ===== F5 ===== -->
+    <div class="q" data-chap="F5" data-correct="0">
+      <div class="q-meta"><span>Question 17</span><span class="q-chap chap-F5">F5 · pH &amp; Kₚₛ</span></div>
+      <div class="q-text">pH d'une solution de HCl (acide fort) à 10⁻³ mol/L :</div>
+      <button class="opt"><span class="ol">A</span>3</button>
+      <button class="opt"><span class="ol">B</span>11</button>
+      <button class="opt"><span class="ol">C</span>7</button>
+      <button class="opt"><span class="ol">D</span>−3</button>
+      <div class="q-exp"><strong>A.</strong> [H₃O⁺] = C = 10⁻³ ⟹ pH = −log(10⁻³) = 3.</div>
+    </div>
+
+    <div class="q" data-chap="F5" data-correct="3">
+      <div class="q-meta"><span>Question 18</span><span class="q-chap chap-F5">F5 · pH &amp; Kₚₛ</span></div>
+      <div class="q-text">pH d'une solution de NaOH à 10⁻² mol/L :</div>
+      <button class="opt"><span class="ol">A</span>2</button>
+      <button class="opt"><span class="ol">B</span>7</button>
+      <button class="opt"><span class="ol">C</span>10</button>
+      <button class="opt"><span class="ol">D</span>12</button>
+      <div class="q-exp"><strong>D.</strong> [OH⁻] = 10⁻² → pOH = 2 → pH = 14 − 2 = 12.</div>
+    </div>
+
+    <div class="q" data-chap="F5" data-correct="1">
+      <div class="q-meta"><span>Question 19</span><span class="q-chap chap-F5">F5 · pH &amp; Kₚₛ</span></div>
+      <div class="q-text">Pour <span class="mono">Ag₂CrO₄ ⇌ 2 Ag⁺ + CrO₄²⁻</span>, l'expression de Kₚₛ est :</div>
+      <button class="opt"><span class="ol">A</span>[Ag⁺]·[CrO₄²⁻]</button>
+      <button class="opt"><span class="ol">B</span>[Ag⁺]²·[CrO₄²⁻]</button>
+      <button class="opt"><span class="ol">C</span>[Ag⁺]²·[CrO₄²⁻] / [Ag₂CrO₄]</button>
+      <button class="opt"><span class="ol">D</span>2[Ag⁺]·[CrO₄²⁻]</button>
+      <div class="q-exp"><strong>B.</strong> Chaque ion à sa puissance (Ag⁺ au carré). Le solide n'apparaît pas (activité = 1).</div>
+    </div>
+
+    <div class="q" data-chap="F5" data-correct="2">
+      <div class="q-meta"><span>Question 20</span><span class="q-chap chap-F5">F5 · pH &amp; Kₚₛ</span></div>
+      <div class="q-text">On mélange [Ag⁺] = 10⁻⁴ et [Cl⁻] = 10⁻⁴ mol/L ; Kₚₛ(AgCl) = 10⁻¹⁰. Que se passe-t-il ?</div>
+      <button class="opt"><span class="ol">A</span>rien, tout reste dissous.</button>
+      <button class="opt"><span class="ol">B</span>impossible à déterminer.</button>
+      <button class="opt"><span class="ol">C</span>AgCl précipite (Q &gt; Kₚₛ).</button>
+      <button class="opt"><span class="ol">D</span>la solution devient acide.</button>
+      <div class="q-exp"><strong>C.</strong> Q = [Ag⁺][Cl⁻] = 10⁻⁸ &gt; Kₚₛ = 10⁻¹⁰ ⟹ il y a précipitation jusqu'à Q = Kₚₛ.</div>
+    </div>
+
+  </div>
+
+  <!-- REPORT -->
+  <div class="report" id="report">
+    <div class="vscore" id="vscore"></div>
+    <div class="verdict" id="verdict"></div>
+    <div class="vsub" id="vsub"></div>
+    <div class="bilan-title">Bilan par chapitre</div>
+    <div id="bilan"></div>
+    <div class="reco" id="reco"></div>
+    <div class="btns">
+      <a class="rbtn rbtn-gold" href="Module_F_QCM_general.html">↻ Refaire le QCM</a>
+      <a class="rbtn rbtn-ghost" href="Module_F_index.html">Retour à l'index du module</a>
+    </div>
+  </div>
+
+  <nav class="chap-nav">
+    <a class="navbtn" href="Module_F_index.html"><div class="nd">◂ Module F</div><div class="nt">Index &amp; chapitres</div></a>
+    <a class="navbtn" href="Module_F_Chapitre_5.html"><div class="nd">◂ Dernier chapitre</div><div class="nt">F5 · pH, titrage &amp; Kₚₛ</div></a>
+  </nav>
+</div>
+
+<footer>
+  <p>Module F · QCM général transversal</p>
+  <p>Préparation Concours ARES Médecine 2026 · Chimie</p>
+</footer>
+
+<script>
+const chapMeta={
+  F1:{name:"F1 · Identifier le type de réaction",file:"Module_F_Chapitre_1.html"},
+  F2:{name:"F2 · Acide-base : couples, pKa & sens",file:"Module_F_Chapitre_2.html"},
+  F3:{name:"F3 · Équilibrage rédox",file:"Module_F_Chapitre_3.html"},
+  F4:{name:"F4 · Potentiels E° & piles",file:"Module_F_Chapitre_4.html"},
+  F5:{name:"F5 · pH, titrage & précipitation",file:"Module_F_Chapitre_5.html"}
+};
+
+const qs=document.querySelectorAll('#qcm .q');
+const total=qs.length;
+let answered=0,correct=0;
+const perChap={};
+qs.forEach(q=>{const c=q.dataset.chap;if(!perChap[c])perChap[c]={ok:0,tot:0};perChap[c].tot++;});
+
+const barFill=document.getElementById('barFill');
+const scoreTxt=document.getElementById('scoreTxt');
+const scoreNum=document.getElementById('scoreNum');
+const report=document.getElementById('report');
+
+qs.forEach(q=>{
+  const goodIdx=parseInt(q.dataset.correct,10);
+  const chap=q.dataset.chap;
+  const opts=q.querySelectorAll('.opt');
+  const exp=q.querySelector('.q-exp');
+  opts.forEach((opt,i)=>{
+    opt.addEventListener('click',()=>{
+      if(q.dataset.done)return;
+      q.dataset.done="1";
+      answered++;
+      if(i===goodIdx){opt.classList.add('correct');correct++;perChap[chap].ok++;}
+      else{opt.classList.add('wrong');opts[goodIdx].classList.add('correct');}
+      opts.forEach(o=>o.disabled=true);
+      exp.classList.add('show');
+      update();
+    });
+  });
+});
+
+function update(){
+  barFill.style.width=Math.round(answered/total*100)+'%';
+  scoreTxt.textContent=answered+' / '+total+' répondues';
+  scoreNum.textContent=correct;
+  if(answered===total)finish();
+}
+
+function finish(){
+  const r=Math.round(correct/total*100);
+  document.getElementById('vscore').textContent=correct+' / '+total+'  ·  '+r+'%';
+  let v,s;
+  if(r===100){v="Parfait.";s="Le Module F est solide d'un bout à l'autre. Tu peux passer au module suivant en confiance.";}
+  else if(r>=80){v="Très bon niveau.";s="La maîtrise transversale est là. Cible les rares chapitres en retrait ci-dessous.";}
+  else if(r>=60){v="En bonne voie.";s="Les bases sont posées ; il reste à automatiser. Reprends les chapitres les plus faibles ci-dessous.";}
+  else{v="À retravailler.";s="Reprends méthodiquement chaque chapitre faible, refais les exemples et exercices, puis ce QCM.";}
+  document.getElementById('verdict').textContent=v;
+  document.getElementById('vsub').textContent=s;
+
+  // bilan par chapitre
+  const bilan=document.getElementById('bilan');
+  bilan.innerHTML='';
+  let weakest=null,weakestPct=101;
+  Object.keys(chapMeta).forEach(c=>{
+    const d=perChap[c];const pct=Math.round(d.ok/d.tot*100);
+    if(pct<weakestPct){weakestPct=pct;weakest=c;}
+    const row=document.createElement('div');row.className='brow';
+    row.innerHTML=
+      '<div class="brow-head"><span class="brow-name">'+chapMeta[c].name+'</span>'+
+      '<span class="brow-score">'+d.ok+' / '+d.tot+'</span></div>'+
+      '<div class="btrack"><div class="bfill bf-'+c+'" style="width:0"></div></div>';
+    bilan.appendChild(row);
+    setTimeout(()=>{row.querySelector('.bfill').style.width=pct+'%';},120);
+  });
+
+  // reco ciblée
+  const reco=document.getElementById('reco');
+  if(weakestPct>=80){
+    reco.innerHTML='<strong>Conseil.</strong> Aucun chapitre n\'est vraiment en retrait — entretiens cet acquis par des QCM réguliers en conditions.';
+  }else{
+    reco.innerHTML='<strong>Priorité de révision :</strong> ton point le plus faible est <strong>'+chapMeta[weakest].name+'</strong> ('+weakestPct+'%). '+
+      'Reprends son onglet Cours et refais ses exercices avant ton prochain passage. '+
+      '<a href="'+chapMeta[weakest].file+'" style="color:#A68B3F">Rouvrir ce chapitre ▸</a>';
+  }
+
+  report.classList.add('show');
+  report.scrollIntoView({behavior:'smooth',block:'start'});
+}
+</script>
+</body>
+</html>

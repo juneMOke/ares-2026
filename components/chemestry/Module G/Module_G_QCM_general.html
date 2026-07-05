@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module G — QCM général transversal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..900,0..100&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAF6F0;--bg-card:#F4EEE3;--bg-elevated:#FFFCF7;--bg-warm:#EFE6D6;
+  --ink:#1A1612;--ink-soft:#3D3833;--ink-muted:#7A736B;--ink-faint:#B5AEA4;
+  --accent:#1B3A4B;--accent-soft:#2D5366;--accent-tint:#E0E8EC;
+  --warn:#B14E3A;--warn-soft:#D17A66;--warn-tint:#F5E2DC;
+  --valid:#4F6E55;--valid-soft:#7A9180;--valid-tint:#E3EBE2;
+  --gold:#A68B3F;--gold-deep:#7d6726;--gold-tint:#F2E9CC;
+  --crit:#8B2F1E;--crit-tint:#F0DAD4;
+  --rule:rgba(26,22,18,0.10);--rule-soft:rgba(26,22,18,0.04);
+  --shadow:0 1px 2px rgba(26,22,18,0.04),0 4px 16px rgba(26,22,18,0.04);
+  --shadow-lg:0 4px 12px rgba(26,22,18,0.06),0 24px 48px rgba(26,22,18,0.08);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(circle at 18% 6%,rgba(27,58,75,0.05) 0%,transparent 50%),radial-gradient(circle at 85% 95%,rgba(139,47,30,0.04) 0%,transparent 50%);min-height:100vh}
+.container{max-width:920px;margin:0 auto;padding:0 clamp(1.2rem,4vw,2.5rem)}
+.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:0.74rem;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:var(--ink-muted)}
+.display-lg{font-family:'Fraunces',Georgia,serif;font-weight:400;font-variation-settings:"opsz" 96;font-size:clamp(2rem,4.5vw,3.25rem);line-height:1.05;letter-spacing:-0.02em}
+.display-lg em{font-style:italic;color:var(--accent)}
+
+.qhead{padding:clamp(2.5rem,5vw,4rem) 0 1.75rem;border-bottom:1px solid var(--rule);position:relative}
+.qhead::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent)}
+.crumb{display:flex;align-items:center;gap:0.6rem;font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:var(--ink-muted);margin-bottom:1.25rem;flex-wrap:wrap}
+.crumb a{color:var(--accent);text-decoration:none}.crumb a:hover{text-decoration:underline}.crumb span{color:var(--ink-faint)}
+.qhead-sub{font-family:'Fraunces',Georgia,serif;font-weight:300;font-style:italic;font-size:clamp(1rem,1.8vw,1.25rem);color:var(--ink-soft);margin-top:0.75rem;max-width:600px}
+
+.intro-card{background:var(--bg-card);border:1px solid var(--rule);border-radius:8px;padding:1.3rem 1.6rem;margin:2rem 0 2.5rem}
+.intro-card p{margin:0;font-size:0.95rem;color:var(--ink-soft)}
+.intro-card strong{color:var(--ink)}
+
+.q{background:var(--bg-elevated);border:1px solid var(--rule);border-radius:8px;padding:1.4rem 1.6rem;margin-bottom:1.1rem;box-shadow:var(--shadow)}
+.q-head{display:flex;gap:0.7rem;margin-bottom:1rem;align-items:flex-start}
+.q-n{font-family:'IBM Plex Mono',monospace;font-size:0.78rem;font-weight:600;color:#FAF6F0;background:var(--accent);width:1.7rem;height:1.7rem;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.q-text{font-size:0.97rem;color:var(--ink);font-weight:500;flex:1}
+.q-chap{font-family:'IBM Plex Mono',monospace;font-size:0.66rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-muted);background:var(--bg-warm);padding:0.25rem 0.55rem;border-radius:4px;white-space:nowrap;align-self:flex-start}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:0.7rem 1rem;margin-bottom:0.55rem;font-size:0.93rem;color:var(--ink-soft);cursor:pointer;font-family:inherit;transition:all 0.15s ease;display:flex;gap:0.6rem;align-items:flex-start}
+.opt:hover{border-color:var(--accent-soft);background:var(--bg-warm)}
+.opt .ltr{font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--accent);flex-shrink:0}
+.opt.correct{background:var(--valid-tint);border-color:var(--valid);color:#3c553f}.opt.correct .ltr{color:var(--valid)}
+.opt.wrong{background:var(--warn-tint);border-color:var(--warn);color:var(--warn)}.opt.wrong .ltr{color:var(--warn)}
+.opt.disabled{cursor:default;pointer-events:none;opacity:0.65}.opt.disabled.correct,.opt.disabled.wrong{opacity:1}
+.q-exp{margin-top:0.8rem;padding:0.85rem 1.1rem;background:var(--accent-tint);border-left:3px solid var(--accent);border-radius:0 5px 5px 0;font-size:0.9rem;color:var(--accent-soft);display:none}
+.q-exp.show{display:block;animation:fade 0.3s ease}.q-exp strong{color:var(--accent)}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* SCOREBAR */
+.scorebar{position:sticky;bottom:0;background:rgba(250,246,240,0.96);backdrop-filter:blur(10px);border-top:1px solid var(--rule);padding:1rem 0;margin-top:1.5rem;z-index:30}
+.scorebar-inner{display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap}
+.score-txt{font-family:'IBM Plex Mono',monospace;font-size:0.85rem;color:var(--ink);font-weight:500}.score-txt b{color:var(--accent);font-size:1.1rem}
+.progress{flex:1;min-width:140px;height:9px;background:var(--bg-warm);border-radius:99px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--valid));border-radius:99px;transition:width 0.4s ease}
+.btn-reset{font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:var(--accent);background:none;border:1px solid var(--accent);border-radius:5px;padding:0.45rem 0.85rem;cursor:pointer;transition:all 0.15s}
+.btn-reset:hover{background:var(--accent);color:#FAF6F0}
+
+/* BILAN PAR CHAPITRE */
+.bilan-sec{margin:3rem 0 2rem}
+.bilan-sec h2{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:1.6rem;margin-bottom:0.4rem;letter-spacing:-0.01em}
+.bilan-sec .hint{font-family:'IBM Plex Mono',monospace;font-size:0.74rem;color:var(--ink-muted);margin-bottom:1.5rem}
+.cbar{margin-bottom:1.1rem}
+.cbar-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:0.4rem;gap:1rem}
+.cbar-name{font-size:0.92rem;color:var(--ink);font-weight:500}
+.cbar-name a{color:var(--accent);text-decoration:none}.cbar-name a:hover{text-decoration:underline}
+.cbar-name .badge{font-family:'IBM Plex Mono',monospace;font-size:0.6rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;padding:0.18rem 0.45rem;border-radius:3px;margin-left:0.5rem;vertical-align:middle}
+.badge-moy{background:var(--gold-tint);color:var(--gold-deep)}.badge-ele{background:var(--warn-tint);color:var(--warn)}.badge-crit{background:var(--crit-tint);color:var(--crit)}
+.cbar-score{font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink-muted);white-space:nowrap}
+.cbar-track{height:10px;background:var(--bg-warm);border-radius:99px;overflow:hidden}
+.cbar-fill{height:100%;width:0;border-radius:99px;transition:width 0.5s ease;background:var(--valid)}
+.cbar-fill.low{background:var(--warn)}.cbar-fill.mid{background:var(--gold)}.cbar-fill.high{background:var(--valid)}
+
+/* VERDICT */
+.verdict{display:none;background:var(--ink);color:#E8E2D6;border-radius:12px;padding:2rem 2.2rem;margin-top:2rem;box-shadow:var(--shadow-lg);position:relative;overflow:hidden}
+.verdict.show{display:block;animation:fade 0.5s ease}
+.verdict::before{content:"";position:absolute;top:0;right:0;width:160px;height:160px;background:radial-gradient(circle at top right,rgba(166,139,63,0.3),transparent 70%)}
+.verdict-grade{font-family:'Fraunces',Georgia,serif;font-weight:300;font-variation-settings:"opsz" 144;font-size:clamp(2.5rem,6vw,3.5rem);line-height:1;color:#FAF6F0;letter-spacing:-0.02em}
+.verdict-label{font-family:'IBM Plex Mono',monospace;font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:0.6rem}
+.verdict-msg{font-size:0.98rem;color:#D4CDBC;margin:1rem 0 0;line-height:1.6}
+.verdict-msg strong{color:#F2E9CC}
+.verdict-reco{margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid rgba(232,226,214,0.18);font-size:0.95rem;color:#D4CDBC}
+.verdict-reco a{color:var(--gold);text-decoration:none;font-weight:600}.verdict-reco a:hover{text-decoration:underline}
+
+.qnav{display:flex;justify-content:space-between;gap:1rem;padding:2rem 0;border-top:1px solid var(--rule);margin-top:1rem;flex-wrap:wrap}
+.qnav a{font-family:'IBM Plex Mono',monospace;font-size:0.8rem;color:var(--accent);text-decoration:none;padding:0.7rem 1.1rem;border:1px solid var(--rule);border-radius:6px;transition:all 0.15s;background:var(--bg-elevated)}
+.qnav a:hover{background:var(--accent);color:#FAF6F0;border-color:var(--accent)}
+
+footer{padding:2.5rem 0 3.5rem;text-align:center;border-top:1px solid var(--rule)}
+footer p{font-family:'IBM Plex Mono',monospace;font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-muted);margin:0}
+@media print{.scorebar{display:none}}
+</style>
+</head>
+<body>
+<style>
+.ares-nav{position:static;background:#FFFCF7;border-bottom:1px solid rgba(26,22,18,0.10);font-family:'IBM Plex Sans',system-ui,sans-serif;}
+.ares-nav-inner{max-width:1080px;margin:0 auto;padding:9px clamp(1rem,4vw,2rem);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+.ares-nav-home{font-weight:600;font-size:14.5px;color:#1A1612;text-decoration:none;letter-spacing:-0.01em;display:flex;align-items:center;gap:7px;}
+.ares-nav-links{display:flex;gap:3px;flex-wrap:wrap;align-items:center;}
+.ares-nav-links .sep{color:#B5AEA4;font-size:12px;padding:0 3px;}
+.ares-nav-links a{font-size:13px;font-weight:600;color:#3D3833;text-decoration:none;padding:5px 11px;border-radius:999px;transition:background .15s ease,color .15s ease;line-height:1.1;}
+.ares-nav-links a:hover{background:#EFE6D6;color:#1A1612;}
+.ares-nav-links a.active{background:#1B3A4B;color:#FFFCF7;}
+.ares-nav-links a.ares-home-link{color:#1B3A4B;}
+@media (max-width:640px){.ares-nav-inner{padding:8px 14px;gap:8px;}.ares-nav-home{font-size:13.5px;}.ares-nav-links a{padding:5px 9px;font-size:12.5px;}}
+</style>
+
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="../index.html">⚗️ Chimie · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <span class="sep">·</span>
+    <a class="ares-home-link" href="../index.html">Accueil</a>
+    <span class="sep">·</span>
+    <a href="../Module%20A/Module_A_index.html" title="Module A — Fondamentaux & grandeurs">A</a>
+    <a href="../Module%20B/Module_B_index.html" title="Module B — Structure de la matière">B</a>
+    <a href="../Module%20C/Module_C_index.html" title="Module C — États de la matière & gaz">C</a>
+    <a href="../Module%20D/Module_D_index.html" title="Module D — Solutions & électrolytes">D</a>
+    <a href="../Module%20E/Module_E_index.html" title="Module E — Nomenclature & fonctions chimiques">E</a>
+    <a href="../Module%20F/Module_F_index.html" title="Module F — Réaction chimique — aspect qualitatif">F</a>
+    <a href="Module_G_index.html" class="active" title="Module G — Réaction chimique — aspect quantitatif">G</a>
+    <a href="../Module%20H/module-H-index.html" title="Module H — Équilibre chimique">H</a>
+  </div>
+</div></nav>
+
+
+<header class="qhead">
+  <div class="container">
+    <div class="crumb"><a href="Module_G_index.html">Module G · Réaction quantitative</a><span>›</span><span>QCM général</span></div>
+    <div class="eyebrow">Évaluation transversale · Conditions concours</div>
+    <h1 class="display-lg" style="margin-top:0.4rem">QCM <em>général</em></h1>
+    <p class="qhead-sub">15 questions sur les 5 chapitres. Réponds sans calculatrice, comme le jour J — puis consulte ton bilan par chapitre.</p>
+  </div>
+</header>
+
+<div class="container">
+
+  <div class="intro-card">
+    <p><strong>Mode d'emploi.</strong> Une seule bonne réponse par question. Le clic affiche aussitôt la correction et l'explication. En bas : ton score global et une barre de progression. Plus bas : le <strong>bilan par chapitre</strong> qui se remplit au fur et à mesure, et un verdict final qui pointe ton chapitre le plus fragile.</p>
+  </div>
+
+  <div id="quiz">
+
+    <!-- ===== G1 — Bilan (3) ===== -->
+    <div class="q" data-chap="1" data-correct="b">
+      <div class="q-head"><span class="q-n">1</span><div class="q-text">Combien de moles dans 36 g d'eau ? (M(H₂O) = 18)</div><span class="q-chap">Ch.1</span></div>
+      <button class="opt" data-o="a"><span class="ltr">A</span><span>1 mol</span></button>
+      <button class="opt" data-o="b"><span class="ltr">B</span><span>2 mol</span></button>
+      <button class="opt" data-o="c"><span class="ltr">C</span><span>0,5 mol</span></button>
+      <button class="opt" data-o="d"><span class="ltr">D</span><span>18 mol</span></button>
+      <div class="q-exp"><strong>B.</strong> n = m/M = 36/18 = 2 mol.</div>
+    </div>
+
+    <div class="q" data-chap="1" data-correct="d">
+      <div class="q-head"><span class="q-n">2</span><div class="q-text">N₂ + 3 H₂ → 2 NH₃. À partir de 1 mol de N₂ (H₂ en excès), combien de mol de NH₃ ?</div><span class="q-chap">Ch.1</span></div>
+      <button class="opt" data-o="a"><span class="ltr">A</span><span>1 mol</span></button>
+      <button class="opt" data-o="b"><span class="ltr">B</span><span>3 mol</span></button>
+      <button class="opt" data-o="c"><span class="ltr">C</span><span>0,5 mol</span></button>
+      <button class="opt" data-o="d"><span class="ltr">D</span><span>2 mol</span></button>
+      <div class="q-exp"><strong>D.</strong> Rapport NH₃/N₂ = 2/1 → n(NH₃) = 2 × 1 = 2 mol.</div>
+    </div>
+
+    <div class="q" data-chap="1" data-correct="a">
+      <div class="q-head"><span class="q-n">3</span><div class="q-text">Masse molaire de Ca(OH)₂ ? (Ca=40, O=16, H=1)</div><span class="q-chap">Ch.1</span></div>
+      <button class="opt" data-o="a"><span class="ltr">A</span><span>74 g/mol</span></button>
+      <button class="opt" data-o="b"><span class="ltr">B</span><span>57 g/mol</span></button>
+      <button class="opt" data-o="c"><span class="ltr">C</span><span>58 g/mol</span></button>
+      <button class="opt" data-o="d"><span class="ltr">D</span><span>40 g/mol</span></button>
+      <div class="q-exp"><strong>A.</strong> 40 + 2×(16+1) = 40 + 34 = 74 g/mol. Le piège B (57) ne compte qu'un seul OH.</div>
+    </div>
+
+    <!-- ===== G2 — Limitant (4) ===== -->
+    <div class="q" data-chap="2" data-correct="a">
+      <div class="q-head"><span class="q-n">4</span><div class="q-text">2 H₂ + O₂ → 2 H₂O, avec 0,6 mol de H₂ et 0,4 mol de O₂. Limitant ?</div><span class="q-chap">Ch.2</span></div>
+      <button class="opt" data-o="a"><span class="ltr">A</span><span>H₂ (0,6/2 = 0,3)</span></button>
+      <button class="opt" data-o="b"><span class="ltr">B</span><span>O₂ (0,4/1 = 0,4)</span></button>
+      <button class="opt" data-o="c"><span class="ltr">C</span><span>aucun</span></button>
+      <button class="opt" data-o="d"><span class="ltr">D</span><span>H₂O</span></button>
+      <div class="q-exp"><strong>A.</strong> H₂ : 0,6/2 = 0,3 &lt; O₂ : 0,4/1 = 0,4. Le plus petit rapport (H₂) limite.</div>
+    </div>
+
+    <div class="q" data-chap="2" data-correct="c">
+      <div class="q-head"><span class="q-n">5</span><div class="q-text">N₂ + 3 H₂ → 2 NH₃, avec 1 mol de N₂ et 3 mol de H₂. Quel réactif limite ?<span class="q-chap" style="display:none"></span></div><span class="q-chap">Ch.2</span></div>
+      <button class="opt" data-o="a"><span class="ltr">A</span><span>N₂</span></button>
+      <button class="opt" data-o="b"><span class="ltr">B</span><span>H₂</span></button>
+      <button class="opt" data-o="c"><span class="ltr">C</span><span>Aucun : proportions exactement stœchiométriques</span></button>
+      <button class="opt" data-o="d"><span class="ltr">D</span><span>Les deux sont en excès</span></button>
+      <div class="q-exp"><strong>C.</strong> N₂ : 1/1 = 1 ; H₂ : 3/3 = 1. Égalité → aucun limitant (piège 2025-Q1).</div>
+    </div>
+
+    <div class="q" data-chap="2" data-correct="b">
+      <div class="q-head"><span class="q-n">6</span><div class="q-text">CaCO₃ + 2 HCl → CaCl₂ + H₂O + CO₂, avec 0,10 mol de CaCO₃ et 0,10 mol de HCl. Combien de mol de CO₂ ?</div><span class="q-chap">Ch.2</span></div>
+      <button class="opt" data-o="a"><span class="ltr">A</span><span>0,10 mol</span></button>
+      <button class="opt" data-o="b"><span class="ltr">B</span><span>0,050 mol</span></button>
+      <button class="opt" data-o="c"><span class="ltr">C</span><span>0,20 mol</span></button>
+      <button class="opt" data-o="d"><span class="ltr">D</span><span>0,025 mol</span></button>
+      <div class="q-exp"><strong>B.</strong> HCl : 0,10/2 = 0,05 &lt; CaCO₃ : 0,10/1 = 0,10 → HCl limitant. n(CO₂) = (1/2)×0,10 = 0,05 mol. Le piège A oublie le coefficient 2 du HCl.</div>
+    </div>
+
+    <div class="q" data-chap="2" data-correct="b">
+      <div class="q-head"><span class="q-n">7</span><div class="q-text">Mg + 2 HCl → MgCl₂ + H₂, avec 0,10 mol de Mg et 0,10 mol de HCl. Limitant ?</div><span class="q-chap">Ch.2</span></div>
+      <button class="opt" data-o="a"><span class="ltr">A</span><span>Mg</span></button>
+      <button class="opt" data-o="b"><span class="ltr">B</span><span>HCl</span></button>
+      <button class="opt" data-o="c"><span class="ltr">C</span><span>aucun (mêmes moles)</span></button>
+      <button class="opt" data-o="d"><span class="ltr">D</span><span>H₂</span></button>
+      <div class="q-exp"><strong>B.</strong> Mg : 0,10/1 = 0,10 ; HCl : 0,10/2 = 0,05. HCl limite. Mêmes moles ≠ même rapport : le coefficient 2 fait la différence.</div>
+    </div>
+
+    <!-- ===== G3 — Rendement/conversion (3) ===== -->
+    <div class="q" data-chap="3" data-correct="c">
+      <div class="q-head"><span class="q-n">8</span><div class="q-text">Une réaction donne en théorie 40 g de produit ; on en récupère 30 g. Rendement ?</div><span class="q-chap">Ch.3</span></div>
+      <button class="opt" data-o="a"><span class="ltr">A</span><span>133 %</span></button>
+      <button class="opt" data-o="b"><span class="ltr">B</span><span>70 %</span></button>
+      <button class="opt" data-o="c"><span class="ltr">C</span><span>75 %</span></button>
+      <button class="opt" data-o="d"><span class="ltr">D</span><span>40 %</span></button>
+      <div class="q-exp"><strong>C.</strong> η = 30/40 × 100 = 75 %. Le piège A inverse réel/théorique (&gt; 100 %, impossible).</div>
+    </div>
+
+    <div class="q" data-chap="3" data-correct="b">
+      <div class="q-head"><span class="q-n">9</span><div class="q-text">Un réactif passe de 0,50 mol à 0,20 mol. Taux de conversion ?</div><span class="q-chap">Ch.3</span></div>
+      <button class="opt" data-o="a"><span class="ltr">A</span><span>40 %</span></button>
+      <button class="opt" data-o="b"><span class="ltr">B</span><span>60 %</span></button>
+      <button class="opt" data-o="c"><span class="ltr">C</span><span>20 %</span></button>
+      <button class="opt" data-o="d"><span class="ltr">D</span><span>30 %</span></button>
+      <div class="q-exp"><strong>B.</strong> τ = (0,50 − 0,20)/0,50 × 100 = 0,30/0,50 = 60 %. Le piège A calcule n<sub>f</sub>/n<sub>i</sub> (le non-converti).</div>
+    </div>
+
+    <div class="q" data-chap="3" data-correct="d">
+      <div class="q-head"><span class="q-n">10</span><div class="q-text">On veut 24 g de produit réel avec un rendement de 80 %. Masse théorique à viser ?</div><span class="q-chap">Ch.3</span></div>
+      <button class="opt" data-o="a"><span class="ltr">A</span><span>19,2 g</span></button>
+      <button class="opt" data-o="b"><span class="ltr">B</span><span>24 g</span></button>
+      <button class="opt" data-o="c"><span class="ltr">C</span><span>48 g</span></button>
+      <button class="opt" data-o="d"><span class="ltr">D</span><span>30 g</span></button>
+      <div class="q-exp"><strong>D.</strong> m<sub>théo</sub> = 24 ÷ 0,80 = 30 g. On <em>divise</em> par le rendement. Le piège A multiplie (24 × 0,80 = 19,2).</div>
+    </div>
+
+    <!-- ===== G4 — Titrages (3) ===== -->
+    <div class="q" data-chap="4" data-correct="a">
+      <div class="q-head"><span class="q-n">11</span><div class="q-text">On titre 20 mL de HCl par 40 mL de NaOH 0,10 M (1:1). Concentration du HCl ?</div><span class="q-chap">Ch.4</span></div>
+      <button class="opt" data-o="a"><span class="ltr">A</span><span>0,20 M</span></button>
+      <button class="opt" data-o="b"><span class="ltr">B</span><span>0,05 M</span></button>
+      <button class="opt" data-o="c"><span class="ltr">C</span><span>0,10 M</span></button>
+      <button class="opt" data-o="d"><span class="ltr">D</span><span>0,40 M</span></button>
+      <div class="q-exp"><strong>A.</strong> C<sub>A</sub>V<sub>A</sub> = C<sub>B</sub>V<sub>B</sub> → C<sub>A</sub> = 0,10×40/20 = 0,20 M.</div>
+    </div>
+
+    <div class="q" data-chap="4" data-correct="c">
+      <div class="q-head"><span class="q-n">12</span><div class="q-text">Pour neutraliser totalement H₂SO₄, combien de mol de NaOH par mol d'acide ?</div><span class="q-chap">Ch.4</span></div>
+      <button class="opt" data-o="a"><span class="ltr">A</span><span>1</span></button>
+      <button class="opt" data-o="b"><span class="ltr">B</span><span>0,5</span></button>
+      <button class="opt" data-o="c"><span class="ltr">C</span><span>2</span></button>
+      <button class="opt" data-o="d"><span class="ltr">D</span><span>3</span></button>
+      <div class="q-exp"><strong>C.</strong> H₂SO₄ + 2 NaOH → … : le diacide libère 2 H⁺ → 2 mol de NaOH par mol d'acide (facteur z = 2).</div>
+    </div>
+
+    <div class="q" data-chap="4" data-correct="b">
+      <div class="q-head"><span class="q-n">13</span><div class="q-text">Titrage rédox MnO₄⁻ + 5 Fe²⁺ + 8 H⁺ → … Pour 2·10⁻³ mol de MnO₄⁻ à l'équivalence, combien de mol de Fe²⁺ ?</div><span class="q-chap">Ch.4</span></div>
+      <button class="opt" data-o="a"><span class="ltr">A</span><span>2·10⁻³ mol</span></button>
+      <button class="opt" data-o="b"><span class="ltr">B</span><span>1·10⁻² mol</span></button>
+      <button class="opt" data-o="c"><span class="ltr">C</span><span>4·10⁻⁴ mol</span></button>
+      <button class="opt" data-o="d"><span class="ltr">D</span><span>8·10⁻³ mol</span></button>
+      <div class="q-exp"><strong>B.</strong> Rapport 1:5 → n(Fe²⁺) = 5 × 2·10⁻³ = 1·10⁻² mol. Le titrage rédox se traite comme un acide-base, avec le rapport issu de l'équilibrage.</div>
+    </div>
+
+    <!-- ===== G5 — Pièges (2) ===== -->
+    <div class="q" data-chap="5" data-correct="c">
+      <div class="q-head"><span class="q-n">14</span><div class="q-text">Masse molaire de Na₂CO₃·10H₂O ? (Na=23, C=12, O=16, H=1)</div><span class="q-chap">Ch.5</span></div>
+      <button class="opt" data-o="a"><span class="ltr">A</span><span>106 g/mol</span></button>
+      <button class="opt" data-o="b"><span class="ltr">B</span><span>180 g/mol</span></button>
+      <button class="opt" data-o="c"><span class="ltr">C</span><span>286 g/mol</span></button>
+      <button class="opt" data-o="d"><span class="ltr">D</span><span>196 g/mol</span></button>
+      <div class="q-exp"><strong>C.</strong> M(Na₂CO₃) = 106 ; + 10×18 = 180 ; total = 286 g/mol. Le piège A (106) oublie l'eau de cristallisation (2022-Q24).</div>
+    </div>
+
+    <div class="q" data-chap="5" data-correct="d">
+      <div class="q-head"><span class="q-n">15</span><div class="q-text">On dissout 0,20 mol de Sr(IO₃)₂. Combien de mol d'ions au total en solution ?</div><span class="q-chap">Ch.5</span></div>
+      <button class="opt" data-o="a"><span class="ltr">A</span><span>0,20 mol</span></button>
+      <button class="opt" data-o="b"><span class="ltr">B</span><span>0,40 mol</span></button>
+      <button class="opt" data-o="c"><span class="ltr">C</span><span>0,50 mol</span></button>
+      <button class="opt" data-o="d"><span class="ltr">D</span><span>0,60 mol</span></button>
+      <div class="q-exp"><strong>D.</strong> Sr(IO₃)₂ → Sr²⁺ + 2 IO₃⁻ : 0,20 mol de Sr²⁺ + 0,40 mol de IO₃⁻ = 0,60 mol d'ions (2022-Q1/Q29).</div>
+    </div>
+
+  </div>
+
+  <!-- BILAN PAR CHAPITRE -->
+  <div class="bilan-sec">
+    <h2>Bilan par chapitre</h2>
+    <p class="hint">Une barre par chapitre · se remplit à mesure que tu réponds</p>
+    <div id="chapBars"></div>
+  </div>
+
+  <!-- VERDICT -->
+  <div class="verdict" id="verdict">
+    <div class="verdict-label">Verdict final</div>
+    <div class="verdict-grade"><span id="vGrade">0</span> / 15</div>
+    <p class="verdict-msg" id="vMsg"></p>
+    <div class="verdict-reco" id="vReco"></div>
+  </div>
+
+  <div class="qnav">
+    <a href="Module_G_Chapitre_5.html">← Chapitre 5</a>
+    <a href="Module_G_index.html">↑ Index du module</a>
+  </div>
+
+</div>
+
+<div class="scorebar">
+  <div class="container">
+    <div class="scorebar-inner">
+      <span class="score-txt">Score : <b id="sc">0</b> / <span id="tot">15</span></span>
+      <div class="progress"><div class="progress-fill" id="pf"></div></div>
+      <button class="btn-reset" id="rs">Réinitialiser</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>Module G · QCM général transversal · Concours ARES Médecine 2026</p>
+</footer>
+
+<script>
+(function(){
+  const chapMeta={
+    "1":{name:"Bilan stœchiométrique",link:"Module_G_Chapitre_1.html",badge:"ele",lab:"Élevée"},
+    "2":{name:"Réactif limitant & excès",link:"Module_G_Chapitre_2.html",badge:"crit",lab:"Critique"},
+    "3":{name:"Rendement & conversion",link:"Module_G_Chapitre_3.html",badge:"crit",lab:"Critique"},
+    "4":{name:"Titrages & équivalence",link:"Module_G_Chapitre_4.html",badge:"ele",lab:"Élevée"},
+    "5":{name:"Pièges & cas particuliers",link:"Module_G_Chapitre_5.html",badge:"moy",lab:"Moyenne"}
+  };
+  const questions=[...document.querySelectorAll('#quiz .q')];
+  const total=questions.length;
+  document.getElementById('tot').textContent=total;
+
+  // init chapter tallies
+  const chap={};
+  Object.keys(chapMeta).forEach(k=>chap[k]={correct:0,answered:0,total:0});
+  questions.forEach(q=>chap[q.dataset.chap].total++);
+
+  // build chapter bars
+  const barsWrap=document.getElementById('chapBars');
+  Object.keys(chapMeta).forEach(k=>{
+    const m=chapMeta[k];
+    const el=document.createElement('div');
+    el.className='cbar';
+    el.innerHTML=`<div class="cbar-top">
+      <span class="cbar-name"><a href="${m.link}">${k}. ${m.name}</a><span class="badge badge-${m.badge}">${m.lab}</span></span>
+      <span class="cbar-score" id="cs-${k}">0 / ${chap[k].total}</span>
+    </div><div class="cbar-track"><div class="cbar-fill" id="cf-${k}"></div></div>`;
+    barsWrap.appendChild(el);
+  });
+
+  const answered={};
+
+  function update(){
+    const sc=Object.values(answered).filter(v=>v).length;
+    const done=Object.keys(answered).length;
+    document.getElementById('sc').textContent=sc;
+    document.getElementById('pf').style.width=(done/total*100)+'%';
+    // chapter bars
+    Object.keys(chapMeta).forEach(k=>{
+      const c=chap[k];
+      document.getElementById('cs-'+k).textContent=c.correct+' / '+c.total;
+      const ratio=c.answered?c.correct/c.total:0;
+      const fill=document.getElementById('cf-'+k);
+      fill.style.width=(c.correct/c.total*100)+'%';
+      fill.className='cbar-fill '+(ratio>=0.7?'high':ratio>=0.4?'mid':'low');
+    });
+    if(done===total)showVerdict(sc);
+  }
+
+  function showVerdict(sc){
+    const v=document.getElementById('verdict');
+    document.getElementById('vGrade').textContent=sc;
+    let msg;
+    const pct=sc/total*100;
+    if(pct>=87)msg="<strong>Excellent.</strong> Le module est maîtrisé, y compris les pièges. Garde ce niveau en t'entraînant en conditions chronométrées.";
+    else if(pct>=67)msg="<strong>Bon niveau.</strong> Les bases sont solides ; cible les chapitres ci-dessous où tu as perdu des points pour viser le sans-faute.";
+    else if(pct>=47)msg="<strong>À consolider.</strong> La méthode est là mais les automatismes manquent. Reprends les chapitres les plus faibles et refais leurs exercices.";
+    else msg="<strong>À retravailler en profondeur.</strong> Reprends le module depuis le chapitre 1 (le tableau de bilan) avant de réessayer ce QCM.";
+    document.getElementById('vMsg').innerHTML=msg;
+    // weakest chapter(s)
+    let worst=null,worstRatio=2;
+    Object.keys(chapMeta).forEach(k=>{
+      const r=chap[k].correct/chap[k].total;
+      if(r<worstRatio){worstRatio=r;worst=k;}
+    });
+    const m=chapMeta[worst];
+    let reco;
+    if(worstRatio>=1)reco=`Aucun point faible : tous les chapitres sont au vert. 👏`;
+    else reco=`<strong>Priorité de révision :</strong> chapitre ${worst} — <a href="${m.link}">${m.name}</a> (${chap[worst].correct}/${chap[worst].total}). Reprends son cours et ses exercices avant le prochain essai.`;
+    document.getElementById('vReco').innerHTML=reco;
+    v.classList.add('show');
+    v.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+
+  questions.forEach((q,i)=>{
+    const correct=q.dataset.correct;const k=q.dataset.chap;
+    q.querySelectorAll('.opt').forEach(opt=>{
+      opt.addEventListener('click',()=>{
+        if(answered[i]!==undefined)return;
+        const ok=opt.dataset.o===correct;
+        answered[i]=ok;
+        chap[k].answered++;
+        if(ok)chap[k].correct++;
+        q.querySelectorAll('.opt').forEach(o=>{
+          o.classList.add('disabled');
+          if(o.dataset.o===correct)o.classList.add('correct');
+          else if(o===opt)o.classList.add('wrong');
+        });
+        q.querySelector('.q-exp').classList.add('show');
+        update();
+      });
+    });
+  });
+
+  document.getElementById('rs').addEventListener('click',()=>{
+    for(const key in answered)delete answered[key];
+    Object.keys(chapMeta).forEach(k=>{chap[k].correct=0;chap[k].answered=0;});
+    document.querySelectorAll('#quiz .opt').forEach(o=>o.classList.remove('disabled','correct','wrong'));
+    document.querySelectorAll('#quiz .q-exp').forEach(e=>e.classList.remove('show'));
+    document.getElementById('verdict').classList.remove('show');
+    update();
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  update();
+})();
+</script>
+</body>
+</html>

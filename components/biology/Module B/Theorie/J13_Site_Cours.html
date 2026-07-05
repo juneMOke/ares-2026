@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>J13 — Lois de Mendel et dihybridisme | ARES 2026</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #FAFAF7; --bg-card: #FFFFFF; --bg-soft: #F1EFE8;
+    --ink: #1F1F1D; --ink-soft: #4A4A47; --muted: #8A8A85;
+    --line: rgba(0,0,0,0.08); --line-strong: rgba(0,0,0,0.18);
+    --primary: #2E75B6; --primary-soft: #E6F1FB;
+    --accent: #0F6E56; --accent-soft: #E1F5EE;
+    --warn: #BA7517; --warn-soft: #FAEEDA;
+    --danger: #A32D2D; --danger-soft: #FCEBEB;
+    --mnemo: #534AB7; --mnemo-soft: #EEEDFE;
+    --font-display: Georgia, 'Times New Roman', serif;
+    --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    --font-mono: 'SF Mono', Menlo, Consolas, monospace;
+    --radius: 12px; --radius-sm: 8px;
+    --shadow-soft: 0 1px 3px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.04);
+    --shadow-card: 0 2px 8px rgba(0,0,0,0.06), 0 12px 32px rgba(0,0,0,0.06);
+  }
+  body { font-family: var(--font-body); color: var(--ink); background: var(--bg); line-height: 1.65; font-size: 16px; min-height: 100vh; }
+  .hero { background: linear-gradient(135deg, #BA7517 0%, #A32D2D 100%); color: white; padding: 48px 32px 80px; position: relative; overflow: hidden; }
+  .hero::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(circle at 20% 30%, rgba(255,255,255,0.08) 0%, transparent 40%), radial-gradient(circle at 80% 70%, rgba(255,255,255,0.06) 0%, transparent 35%); pointer-events: none; }
+  .hero-inner { max-width: 1100px; margin: 0 auto; position: relative; }
+  .hero-eyebrow { font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.85; margin-bottom: 14px; font-weight: 500; }
+  .hero h1 { font-family: var(--font-display); font-size: clamp(34px, 5vw, 52px); font-weight: 700; line-height: 1.1; margin-bottom: 16px; letter-spacing: -0.02em; }
+  .hero p { font-size: 18px; opacity: 0.92; max-width: 680px; }
+  .hero-meta { display: flex; gap: 24px; flex-wrap: wrap; margin-top: 28px; font-size: 14px; opacity: 0.85; }
+  .hero-meta span::before { content: "→ "; opacity: 0.6; margin-right: 4px; }
+  .tabs-wrap { max-width: 1100px; margin: -40px auto 0; padding: 0 32px; position: relative; z-index: 2; }
+  .tabs { background: var(--bg-card); border-radius: var(--radius); box-shadow: var(--shadow-card); display: flex; gap: 0; padding: 6px; overflow-x: auto; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab-btn { flex: 1 1 auto; min-width: 130px; padding: 14px 18px; border: none; background: transparent; cursor: pointer; border-radius: var(--radius-sm); font-family: var(--font-body); font-size: 14px; font-weight: 500; color: var(--ink-soft); transition: all 0.2s ease; white-space: nowrap; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .tab-btn:hover { background: var(--bg-soft); color: var(--ink); }
+  .tab-btn.active { background: var(--ink); color: white; }
+  main { max-width: 1100px; margin: 32px auto 80px; padding: 0 32px; }
+  .panel { display: none; animation: fadeIn 0.35s ease; }
+  .panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  .panel h2 { font-family: var(--font-display); font-size: 32px; font-weight: 700; color: var(--ink); margin: 32px 0 12px; letter-spacing: -0.01em; }
+  .panel h2:first-child { margin-top: 0; }
+  .panel h3 { font-family: var(--font-display); font-size: 22px; font-weight: 600; color: var(--ink); margin: 28px 0 10px; }
+  .panel h4 { font-size: 16px; font-weight: 600; color: var(--ink); margin: 20px 0 8px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .panel p { margin-bottom: 14px; color: var(--ink-soft); }
+  .panel p strong, .panel li strong { color: var(--ink); font-weight: 600; }
+  .lead { font-size: 18px; color: var(--ink); margin-bottom: 24px; line-height: 1.55; }
+  .card { background: var(--bg-card); border-radius: var(--radius); padding: 28px; margin: 20px 0; box-shadow: var(--shadow-soft); border: 1px solid var(--line); }
+  .callout { border-radius: var(--radius); padding: 20px 24px; margin: 20px 0; border-left: 4px solid; }
+  .callout-title { font-weight: 600; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; font-size: 15px; }
+  .callout-title .icon { font-size: 20px; }
+  .callout p { margin-bottom: 6px; color: inherit; }
+  .callout ul { margin-left: 18px; }
+  .callout li { margin-bottom: 4px; }
+  .callout-warn { background: var(--warn-soft); border-color: var(--warn); color: #5C3909; }
+  .callout-info { background: var(--primary-soft); border-color: var(--primary); color: #0C447C; }
+  .callout-success { background: var(--accent-soft); border-color: var(--accent); color: #04342C; }
+  .callout-danger { background: var(--danger-soft); border-color: var(--danger); color: #501313; }
+  .callout-mnemo { background: var(--mnemo-soft); border-color: var(--mnemo); color: #26215C; }
+  .table-wrap { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--line); margin: 20px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  thead { background: var(--ink); color: white; }
+  th { text-align: left; padding: 14px 16px; font-weight: 500; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; }
+  td { padding: 14px 16px; border-top: 1px solid var(--line); vertical-align: top; }
+  tbody tr:nth-child(even) { background: #FAFAF7; }
+  tbody tr:hover { background: #F1EFE8; }
+  .schema { background: white; border-radius: var(--radius); padding: 24px; margin: 24px 0; box-shadow: var(--shadow-soft); border: 1px solid var(--line); }
+  .schema img { width: 100%; height: auto; display: block; border-radius: var(--radius-sm); }
+  .schema-caption { font-size: 13px; color: var(--muted); text-align: center; margin-top: 12px; font-style: italic; }
+  .mnemo-big { background: linear-gradient(135deg, var(--mnemo-soft) 0%, #F4F2FE 100%); border-radius: var(--radius); padding: 32px; margin: 20px 0; text-align: center; border: 2px solid var(--mnemo); }
+  .mnemo-big .label { font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--mnemo); font-weight: 600; margin-bottom: 12px; }
+  .mnemo-big .formula { font-family: var(--font-display); font-size: 38px; font-weight: 700; color: var(--mnemo); margin-bottom: 16px; letter-spacing: 0.02em; }
+  .mnemo-big .detail { color: #3C3489; font-size: 15px; line-height: 1.6; }
+  .flashcard-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin: 24px 0; }
+  .flashcard { perspective: 1000px; height: 200px; cursor: pointer; }
+  .flashcard-inner { position: relative; width: 100%; height: 100%; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); transform-style: preserve-3d; }
+  .flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+  .flashcard-face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: var(--radius); padding: 20px; display: flex; align-items: center; justify-content: center; text-align: center; box-shadow: var(--shadow-soft); }
+  .flashcard-front { background: var(--bg-card); border: 2px solid var(--line); color: var(--ink); font-weight: 500; font-size: 15px; }
+  .flashcard-back { background: var(--mnemo); color: white; transform: rotateY(180deg); font-size: 14px; line-height: 1.5; }
+  .flashcard-hint { position: absolute; top: 8px; right: 12px; font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.5; }
+  .blocs { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin: 24px 0; }
+  .bloc { border-radius: var(--radius); padding: 24px; border-top: 4px solid; }
+  .bloc h3 { margin: 0 0 12px 0; font-size: 18px; }
+  .bloc-time { font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px; font-weight: 600; }
+  .bloc ul { list-style: none; padding: 0; margin-top: 12px; }
+  .bloc li { padding: 6px 0; font-size: 14px; border-bottom: 1px solid rgba(0,0,0,0.06); }
+  .bloc li::before { content: "✓ "; margin-right: 6px; font-weight: bold; }
+  .bloc-a { background: var(--primary-soft); border-color: var(--primary); color: #0C447C; }
+  .bloc-b { background: var(--accent-soft); border-color: var(--accent); color: #04342C; }
+  .bloc-c { background: var(--warn-soft); border-color: var(--warn); color: #5C3909; }
+  .pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--bg-soft); color: var(--ink); }
+  .pill-success { background: var(--accent-soft); color: var(--accent); }
+  .pill-warn { background: var(--warn-soft); color: var(--warn); }
+  .pill-danger { background: var(--danger-soft); color: var(--danger); }
+  .pill-info { background: var(--primary-soft); color: var(--primary); }
+  ul.clean { list-style: none; padding-left: 0; }
+  ul.clean li { padding: 8px 0; border-bottom: 1px solid var(--line); }
+  ul.clean li:last-child { border: none; }
+  ul.clean li::before { content: "▸ "; color: var(--mnemo); font-weight: bold; margin-right: 6px; }
+  .video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 20px 0; }
+  .video-card { background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; text-decoration: none; color: inherit; transition: all 0.2s; display: flex; gap: 14px; align-items: flex-start; }
+  .video-card:hover { border-color: var(--mnemo); transform: translateY(-2px); box-shadow: var(--shadow-card); }
+  .video-thumb { width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, #FF0000, #CC0000); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: white; font-size: 20px; }
+  .video-title { font-weight: 600; font-size: 14px; margin-bottom: 4px; line-height: 1.3; }
+  .video-meta { font-size: 12px; color: var(--muted); }
+  .law-card { background: var(--bg-card); border-radius: var(--radius); padding: 24px; margin: 20px 0; box-shadow: var(--shadow-soft); border-left: 6px solid; }
+  .law-card h3 { margin-top: 0; font-family: var(--font-display); }
+  .law-1 { border-left-color: #534AB7; background: #EEEDFE; }
+  .law-1 h3 { color: #26215C; }
+  .law-2 { border-left-color: #BA7517; background: #FAEEDA; }
+  .law-2 h3 { color: #5C3909; }
+  .vs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
+  .vs-card { padding: 20px; border-radius: var(--radius); border: 2px solid; }
+  .vs-card h4 { font-size: 16px; margin-bottom: 10px; text-transform: none; letter-spacing: 0; }
+  .vs-card.left { background: var(--accent-soft); border-color: var(--accent); }
+  .vs-card.left h4 { color: var(--accent); }
+  .vs-card.right { background: var(--warn-soft); border-color: var(--warn); }
+  .vs-card.right h4 { color: var(--warn); }
+  @media (max-width: 600px) { .vs-grid { grid-template-columns: 1fr; } }
+  .equation { background: var(--mnemo-soft); border: 2px solid var(--mnemo); border-radius: var(--radius); padding: 20px; text-align: center; font-family: var(--font-display); font-size: 18px; color: #26215C; margin: 16px 0; }
+  .equation strong { color: var(--mnemo); font-size: 22px; }
+  .ratio-pill { display: inline-block; padding: 6px 16px; border-radius: 999px; font-weight: 700; font-size: 18px; font-family: var(--font-display); background: var(--danger-soft); color: var(--danger); margin: 4px; }
+  .ratio-pill.geno { background: var(--accent-soft); color: var(--accent); }
+  /* Mini Punnett pour les exercices */
+  .punnett-mini { display: inline-grid; gap: 0; margin: 16px 0; border: 2px solid var(--ink); border-radius: 8px; overflow: hidden; }
+  .punnett-mini > div { padding: 12px 16px; text-align: center; font-weight: 500; border: 1px solid rgba(0,0,0,0.1); min-width: 60px; font-family: var(--font-mono); font-size: 16px; }
+  .punnett-mini .header { background: var(--ink); color: white; font-weight: 700; }
+  .punnett-mini .corner { background: var(--bg-soft); }
+  .punnett-mini .yellow { background: #FFF3D0; color: #5C3909; }
+  .punnett-mini .green { background: #E8F5DD; color: #27500A; }
+  .punnett-mini .pink { background: #FCEBEB; color: #501313; }
+  /* Tutoriel pas-à-pas */
+  .step { display: flex; gap: 16px; margin: 16px 0; padding: 16px; background: var(--bg-card); border-radius: 8px; border-left: 3px solid var(--primary); }
+  .step-num { background: var(--primary); color: white; width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+  .step-body { flex: 1; }
+  .step-body h4 { margin: 0 0 6px 0; font-size: 15px; text-transform: none; letter-spacing: 0; color: var(--ink); }
+  footer { text-align: center; padding: 40px 20px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); margin-top: 60px; }
+  @media (max-width: 640px) {
+    .hero { padding: 32px 20px 60px; }
+    .hero h1 { font-size: 28px; }
+    .tabs-wrap, main { padding: 0 16px; }
+    .tab-btn { min-width: 100px; padding: 10px 12px; font-size: 13px; }
+    .card { padding: 20px; }
+    .panel h2 { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+<style>
+.ares-nav{position:sticky;top:0;z-index:99999;background:rgba(255,255,255,0.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,0,0,0.09);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;}
+.ares-nav-inner{max-width:1100px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.ares-nav-home{font-weight:700;font-size:15px;color:#1F1F1D;text-decoration:none;letter-spacing:-0.01em;}
+.ares-nav-links{display:flex;gap:4px;flex-wrap:wrap;}
+.ares-nav-links a{font-size:13.5px;font-weight:600;color:#4A4A47;text-decoration:none;padding:6px 14px;border-radius:999px;transition:all .15s ease;}
+.ares-nav-links a:hover{background:rgba(0,0,0,0.06);color:#1F1F1D;}
+.ares-nav-links a.active{background:#1F1F1D;color:#fff;}
+@media (max-width:600px){.ares-nav-inner{padding:8px 16px;}.ares-nav-home{font-size:14px;}.ares-nav-links a{padding:5px 10px;font-size:12.5px;}}
+</style>
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="../../index.html">🧬 Biologie · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../../../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <a href="../../index.html">Accueil</a>
+    <a href="../../Module%20A/Th%C3%A9orie/index/Index.html">Module A</a>
+    <a href="index.html" class="active">Module B</a>
+    <a href="../../Module%20C/Theory/index.html">Module C</a>
+  </div>
+</div></nav>
+
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Module B · Génétique · J13</div>
+    <h1>Lois de Mendel & dihybridisme</h1>
+    <p>Tes premiers échiquiers de Punnett. Tu vas apprendre à prédire les proportions phénotypiques d'une descendance à partir des génotypes parentaux. C'est LE chapitre le plus calculatoire du Module B.</p>
+    <div class="hero-meta">
+      <span>Durée estimée : 5–6 h</span>
+      <span>Méthode 3R</span>
+      <span>Cœur du Module B ⭐⭐</span>
+    </div>
+  </div>
+</header>
+
+<div class="tabs-wrap">
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="cours" role="tab"><span>📖</span>Cours</button>
+    <button class="tab-btn" data-tab="schemas" role="tab"><span>🎨</span>Schémas</button>
+    <button class="tab-btn" data-tab="mnemos" role="tab"><span>🧠</span>Mnémos</button>
+    <button class="tab-btn" data-tab="exercices" role="tab"><span>🧮</span>Exercices</button>
+    <button class="tab-btn" data-tab="flashcards" role="tab"><span>🃏</span>Flashcards</button>
+    <button class="tab-btn" data-tab="plan" role="tab"><span>🎯</span>Plan du jour</button>
+  </nav>
+</div>
+
+<main>
+
+<!-- ============ COURS ============ -->
+<section class="panel active" id="cours" role="tabpanel">
+
+<h2>1. Le contexte historique</h2>
+<p class="lead">Gregor <strong>Mendel</strong>, moine autrichien, réalise entre <strong>1856 et 1865</strong> des milliers de croisements sur des <strong>petits pois</strong>. Il établit les premières lois de la transmission héréditaire — sans même connaître l'ADN ni les chromosomes.</p>
+
+<div class="callout callout-info">
+  <div class="callout-title"><span class="icon">📌</span>Pourquoi le pois ?</div>
+  <ul>
+    <li>Cycle court (1 génération par an)</li>
+    <li>Caractères <strong>discrets et faciles à observer</strong> (jaune/vert, lisse/ridé)</li>
+    <li>Possibilité d'<strong>autofécondation</strong> ET de <strong>fécondation croisée</strong> contrôlée</li>
+    <li>Existence de <strong>lignées pures</strong> stables</li>
+  </ul>
+</div>
+
+<h3>Vocabulaire essentiel</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Terme</th><th>Définition</th></tr></thead>
+<tbody>
+<tr><td><strong>Lignée pure</strong></td><td>Ensemble d'individus d'une même espèce donnant naissance à des descendants <strong>identiques à eux-mêmes</strong> pour un caractère. Génétiquement = <strong>homozygotes</strong> (JJ ou jj).</td></tr>
+<tr><td><strong>Hybride</strong></td><td>Individu <strong>hétérozygote</strong> (Jj) issu du croisement de 2 lignées pures.</td></tr>
+<tr><td><strong>Génération P</strong></td><td>Parents (les lignées pures de départ).</td></tr>
+<tr><td><strong>Génération F1</strong></td><td>Première génération issue du croisement P × P. <em>F = filial</em>.</td></tr>
+<tr><td><strong>Génération F2</strong></td><td>Deuxième génération, issue du croisement F1 × F1 (autofécondation).</td></tr>
+<tr><td><strong>Monohybridisme</strong></td><td>Croisement portant sur <strong>1 seul caractère</strong> (ex : couleur seule).</td></tr>
+<tr><td><strong>Dihybridisme</strong></td><td>Croisement portant sur <strong>2 caractères</strong> simultanément (couleur + forme).</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>2. Les 2 lois de Mendel</h2>
+<p class="lead">À connaître <strong>par cœur</strong> avec leur énoncé exact — c'est une question de cours classique au concours.</p>
+
+<div class="law-card law-1">
+  <h3>1ʳᵉ loi : Loi de ségrégation (= pureté des gamètes)</h3>
+  <p style="color:#26215C; font-size:16px;"><strong>Énoncé :</strong> Lors de la formation des gamètes, les <strong>2 allèles</strong> d'un même gène <strong>se séparent</strong> (ségrégation) et chaque gamète ne porte donc qu'<strong>UN SEUL allèle</strong>.</p>
+  <p style="color:#26215C;"><strong>Pourquoi ?</strong> Parce qu'à la <strong>méiose I</strong>, les chromosomes homologues se séparent (un dans chaque cellule fille). Chaque gamète reçoit donc UN chromosome de chaque paire → UN allèle de chaque gène.</p>
+  <p style="color:#26215C;"><strong>Conséquence pratique :</strong> un hétérozygote Jj produit <strong>50% de gamètes J</strong> et <strong>50% de gamètes j</strong>.</p>
+</div>
+
+<div class="law-card law-2">
+  <h3>2ᵉ loi : Loi d'assortiment indépendant des caractères</h3>
+  <p style="color:#5C3909; font-size:16px;"><strong>Énoncé :</strong> Les allèles d'un caractère se séparent et se réassortissent <strong>indépendamment</strong> de ceux d'un autre caractère, lors de la formation des gamètes.</p>
+  <p style="color:#5C3909;"><strong>Condition de validité :</strong> les 2 gènes doivent être sur des <strong>chromosomes différents</strong> (ou très éloignés sur le même chromosome). <em>Voir Morgan au J18.</em></p>
+  <p style="color:#5C3909;"><strong>Conséquence pratique :</strong> un individu JjRr produit <strong>4 types de gamètes équiprobables</strong> : JR, Jr, jR, jr (chacun à 25%).</p>
+</div>
+
+<div class="callout callout-warn">
+  <div class="callout-title"><span class="icon">⚠️</span>Loi corollaire : loi d'uniformité de la F1</div>
+  <p>Quand on croise <strong>2 lignées pures différentes</strong> (JJ × jj), la F1 est <strong>100% hétérozygote (Jj)</strong>, donc <strong>tous au phénotype dominant</strong>. C'est UNIFORME.</p>
+</div>
+
+<h2>3. Le monohybridisme : 1 seul caractère étudié</h2>
+
+<p>Mendel croise une lignée pure de pois <strong>jaune (JJ)</strong> avec une lignée pure de pois <strong>vert (jj)</strong>.</p>
+
+<div class="card">
+<h3>Étape 1 : Génération P → F1</h3>
+<div class="equation">
+  P : JJ × jj<br>
+  Gamètes : 100% J × 100% j<br>
+  <strong>F1 : 100% Jj</strong> (tous hétérozygotes, tous jaunes)
+</div>
+<p>C'est la <strong>loi d'uniformité</strong>. Tous les pois F1 sont jaunes parce que J domine j.</p>
+</div>
+
+<div class="card">
+<h3>Étape 2 : Génération F1 × F1 → F2</h3>
+<p>Mendel laisse les pois F1 s'autoféconder. Chaque F1 (Jj) produit 50% de gamètes J et 50% de gamètes j (1ʳᵉ loi).</p>
+
+<p>On dresse l'<strong>échiquier de Punnett</strong> :</p>
+
+<div style="overflow-x:auto;">
+<div class="punnett-mini" style="grid-template-columns: 80px 80px 80px;">
+  <div class="corner"></div>
+  <div class="header">J</div>
+  <div class="header">j</div>
+  <div class="header">J</div>
+  <div class="yellow"><strong>JJ</strong><br><em style="font-size:12px;">jaune</em></div>
+  <div class="yellow"><strong>Jj</strong><br><em style="font-size:12px;">jaune</em></div>
+  <div class="header">j</div>
+  <div class="yellow"><strong>Jj</strong><br><em style="font-size:12px;">jaune</em></div>
+  <div class="green"><strong>jj</strong><br><em style="font-size:12px;">vert</em></div>
+</div>
+</div>
+
+<h4>Résultats F2</h4>
+<p><strong>Proportions phénotypiques :</strong> <span class="ratio-pill">3 jaunes : 1 vert</span> (ratio 3:1)</p>
+<ul style="margin-left:20px;">
+  <li>3/4 jaunes (75%) = JJ + Jj + Jj</li>
+  <li>1/4 verts (25%) = jj uniquement</li>
+</ul>
+
+<p><strong>Proportions génotypiques :</strong> <span class="ratio-pill geno">1 JJ : 2 Jj : 1 jj</span> (ratio 1:2:1)</p>
+<ul style="margin-left:20px;">
+  <li>1/4 JJ (homozygote dominant)</li>
+  <li>2/4 Jj (hétérozygote)</li>
+  <li>1/4 jj (homozygote récessif)</li>
+</ul>
+</div>
+
+<div class="callout callout-danger">
+  <div class="callout-title"><span class="icon">⚠️</span>Probabilités, pas certitudes !</div>
+  <p>Ces ratios <strong>3:1</strong> et <strong>1:2:1</strong> sont des <strong>probabilités</strong>, valables sur un grand nombre d'individus (loi des grands nombres). Sur 4 graines, tu n'auras pas forcément exactement 3 jaunes et 1 verte.</p>
+</div>
+
+<h2>4. Les croisements types à reconnaître</h2>
+
+<p>Au concours, on te demandera souvent de prédire la descendance d'un croisement précis. Voici les 3 cas classiques à <strong>connaître par cœur</strong> :</p>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Type de croisement</th><th>Génotypes</th><th>Phénotypes F1</th><th>Génotypes F1</th></tr></thead>
+<tbody>
+<tr><td><strong>Lignées pures</strong></td><td>JJ × jj</td><td>100% [J]</td><td>100% Jj</td></tr>
+<tr><td><strong>F1 × F1 (hybride × hybride)</strong></td><td>Jj × Jj</td><td>3:1 ([J]:[j])</td><td>1:2:1</td></tr>
+<tr><td><strong>Test-cross</strong></td><td>Jj × jj</td><td>1:1 ([J]:[j])</td><td>1:1 (Jj:jj)</td></tr>
+<tr><td><strong>Homo dom × hétéro</strong></td><td>JJ × Jj</td><td>100% [J]</td><td>1:1 (JJ:Jj)</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>5. Le test-cross — l'outil pour identifier un génotype</h2>
+
+<div class="callout callout-info">
+  <div class="callout-title"><span class="icon">🔍</span>Définition</div>
+  <p>Un <strong>test-cross</strong> est un croisement entre un individu de phénotype dominant <strong>de génotype inconnu</strong> et un individu <strong>homozygote récessif</strong> (jj) qu'on appelle « testeur ».</p>
+</div>
+
+<p>Tu te souviens du J12 : un phénotype dominant [J] cache <strong>2 génotypes possibles</strong> (JJ ou Jj). Le test-cross permet de trancher.</p>
+
+<div class="vs-grid">
+  <div class="vs-card left">
+    <h4>Si la plante mystère est JJ</h4>
+    <p style="color:#04342C;">Croisement : JJ × jj</p>
+    <p style="color:#04342C;">Gamètes JJ : 100% J<br>Gamètes jj : 100% j</p>
+    <p style="color:#04342C;"><strong>Descendance : 100% Jj → tous jaunes</strong></p>
+    <p style="color:#04342C;"><em>Aucun vert n'apparaît</em></p>
+  </div>
+  <div class="vs-card right">
+    <h4>Si la plante mystère est Jj</h4>
+    <p style="color:#5C3909;">Croisement : Jj × jj</p>
+    <p style="color:#5C3909;">Gamètes Jj : 50% J / 50% j<br>Gamètes jj : 100% j</p>
+    <p style="color:#5C3909;"><strong>Descendance : 50% Jj (jaune) + 50% jj (vert)</strong></p>
+    <p style="color:#5C3909;"><em>Apparition de verts !</em></p>
+  </div>
+</div>
+
+<div class="callout callout-success">
+  <div class="callout-title"><span class="icon">💡</span>Règle d'interprétation</div>
+  <ul>
+    <li>Si la descendance est <strong>100% phénotype dominant</strong> → la plante mystère est <strong>JJ</strong> (homozygote dominant)</li>
+    <li>Si la descendance contient <strong>des phénotypes récessifs</strong> (~50%) → la plante mystère est <strong>Jj</strong> (hétérozygote)</li>
+  </ul>
+</div>
+
+<h2>6. Méthode universelle : comment construire un échiquier de Punnett</h2>
+
+<div class="step">
+  <div class="step-num">1</div>
+  <div class="step-body">
+    <h4>Identifier le génotype des parents</h4>
+    <p>À partir des phénotypes et des indices de l'énoncé. Si phénotype dominant ambigu, l'énoncé doit te le dire (ou utiliser un test-cross).</p>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-num">2</div>
+  <div class="step-body">
+    <h4>Lister les gamètes possibles de chaque parent</h4>
+    <p>Application de la 1ʳᵉ loi de Mendel : chaque gamète ne porte qu'UN seul allèle. Un homozygote produit 1 type de gamète (100%). Un hétérozygote produit 2 types (50/50).</p>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-num">3</div>
+  <div class="step-body">
+    <h4>Construire le tableau (Punnett)</h4>
+    <p>Mettre les gamètes du père en haut (colonnes), de la mère à gauche (lignes). Combiner dans chaque case.</p>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-num">4</div>
+  <div class="step-body">
+    <h4>Compter les phénotypes (regrouper les génotypes équivalents)</h4>
+    <p>Plusieurs génotypes peuvent donner le même phénotype (ex : JJ et Jj donnent tous deux jaune). Les regrouper.</p>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-num">5</div>
+  <div class="step-body">
+    <h4>Exprimer les proportions (fractions ou %)</h4>
+    <p>Compter les cases sur le total. Pour un Punnett 2×2 = 4 cases. Pour 4×4 (dihybridisme) = 16 cases.</p>
+  </div>
+</div>
+
+<h2>7. Le dihybridisme : 2 caractères en même temps</h2>
+
+<p class="lead">On suit maintenant 2 gènes simultanément. C'est ici que la <strong>2ᵉ loi de Mendel</strong> entre en jeu.</p>
+
+<p>Exemple Mendel : couleur (J jaune > j vert) <strong>ET</strong> forme (R lisse > r ridée). On suppose les 2 gènes <strong>sur des chromosomes différents</strong> (sinon → liaison génétique, voir J18).</p>
+
+<div class="card">
+<h3>Croisement de lignées pures</h3>
+<div class="equation">
+  P : JJRR (jaune lisse) × jjrr (vert ridé)<br>
+  <strong>F1 : 100% JjRr</strong> (jaunes lisses, hétérozygotes pour les 2 gènes)
+</div>
+
+<h3>F1 × F1</h3>
+<p>Chaque F1 (JjRr) produit <strong>4 types de gamètes équiprobables</strong> : <code>JR</code>, <code>Jr</code>, <code>jR</code>, <code>jr</code> (chacun à 1/4).</p>
+
+<p>On construit donc un <strong>Punnett 4 × 4 = 16 cases</strong>.</p>
+</div>
+
+<div class="callout callout-success">
+  <div class="callout-title"><span class="icon">✨</span>La signature du dihybridisme : ratio 9 : 3 : 3 : 1</div>
+  <p>En F2, les <strong>4 phénotypes possibles</strong> apparaissent dans la proportion :</p>
+  <ul>
+    <li><strong>9/16</strong> : double dominant (jaune lisse) — [J,R]</li>
+    <li><strong>3/16</strong> : dominant 1, récessif 2 (jaune ridé) — [J,r]</li>
+    <li><strong>3/16</strong> : récessif 1, dominant 2 (vert lisse) — [j,R]</li>
+    <li><strong>1/16</strong> : double récessif (vert ridé) — [j,r]</li>
+  </ul>
+  <p style="margin-top:10px; text-align:center;"><span class="ratio-pill" style="font-size:22px;">9 : 3 : 3 : 1</span></p>
+</div>
+
+<div class="callout callout-mnemo">
+  <div class="callout-title"><span class="icon">⚡</span>Astuce de calcul rapide</div>
+  <p>Le ratio 9:3:3:1 vient simplement de la <strong>multiplication des 2 ratios 3:1 indépendants</strong> :</p>
+  <p style="text-align:center; font-size:18px; font-family:Georgia,serif;">(3 : 1) × (3 : 1) = 9 : 3 : 3 : 1</p>
+  <p>Chaque caractère a son propre 3:1. Si les gènes sont indépendants, on multiplie les probabilités. C'est plus rapide que de compter les 16 cases !</p>
+</div>
+
+<h2>8. Synthèse — ce que tu dois savoir avant J15</h2>
+
+<div class="callout callout-mnemo">
+  <div class="callout-title"><span class="icon">🎯</span>Les 5 trucs à retenir absolument</div>
+  <ol style="margin-left:20px; margin-top:8px;">
+    <li><strong>1ʳᵉ loi</strong> = ségrégation/pureté des gamètes (1 allèle par gamète)</li>
+    <li><strong>2ᵉ loi</strong> = assortiment indépendant (si gènes sur chromosomes différents)</li>
+    <li><strong>F1 lignées pures = 100% hétérozygotes</strong> (loi d'uniformité)</li>
+    <li><strong>F2 monohybridisme</strong> = ratio phéno <strong>3:1</strong>, ratio géno <strong>1:2:1</strong></li>
+    <li><strong>F2 dihybridisme</strong> = ratio phéno <strong>9:3:3:1</strong> (= 3:1 × 3:1)</li>
+  </ol>
+</div>
+
+<div class="callout callout-info">
+  <div class="callout-title"><span class="icon">▶️</span>Préparation au J15</div>
+  <p>Demain (J15), on s'attaque aux <strong>cas plus complexes</strong> : <strong>codominance</strong> (les 2 allèles s'expriment) et <strong>dominance incomplète</strong> (phénotype intermédiaire). Le ratio <strong>3:1</strong> ne marche plus — il faut comprendre pourquoi.</p>
+</div>
+
+</section>
+
+<!-- ============ SCHEMAS ============ -->
+<section class="panel" id="schemas" role="tabpanel">
+  <h2>Schémas visuels</h2>
+  <p class="lead">4 schémas-clés du J13 — entraîne-toi à les redessiner de mémoire dans ton cahier, surtout le Punnett 4×4 du dihybridisme.</p>
+
+  <div class="schema">
+    <h3 style="margin-top:0; text-align:center;">1. Monohybridisme : le cycle complet P → F1 → F2</h3>
+    <img src="schema1_monohybridisme.png" alt="Monohybridisme P F1 F2 avec Punnett">
+    <p class="schema-caption">Croisement Mendel classique : JJ × jj → 100% Jj en F1 → 3:1 en F2</p>
+  </div>
+
+  <div class="schema">
+    <h3 style="margin-top:0; text-align:center;">2. Croisements types : reconnaître le bon en 1 coup d'œil</h3>
+    <img src="schema2_testcross.png" alt="Test-cross et croisements types">
+    <p class="schema-caption">Test-cross, F1×F1, homo dom × hétéro — avec démonstration du test-cross</p>
+  </div>
+
+  <div class="schema">
+    <h3 style="margin-top:0; text-align:center;">3. Les 2 lois de Mendel</h3>
+    <img src="schema3_lois_mendel.png" alt="Les 2 lois de Mendel">
+    <p class="schema-caption">Loi de ségrégation + loi d'assortiment indépendant + application au 9:3:3:1</p>
+  </div>
+
+  <div class="schema">
+    <h3 style="margin-top:0; text-align:center;">4. Dihybridisme : Punnett 4 × 4 et ratio 9:3:3:1</h3>
+    <img src="schema4_dihybridisme.png" alt="Dihybridisme Punnett 16 cases">
+    <p class="schema-caption">Croisement JjRr × JjRr — 16 cases, 4 phénotypes — la signature du dihybridisme</p>
+  </div>
+</section>
+
+<!-- ============ MNEMOS ============ -->
+<section class="panel" id="mnemos" role="tabpanel">
+  <h2>Astuces mnémotechniques</h2>
+  <p class="lead">6 mnémos pour rendre le calcul des proportions automatique.</p>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 1 — Les 2 lois (par cœur)</div>
+    <div class="formula">Ségrégation · Assortiment</div>
+    <div class="detail">
+      <strong>1ʳᵉ loi</strong> : <strong>S</strong>égrégation = <strong>S</strong>éparation (des allèles)<br>
+      <strong>2ᵉ loi</strong> : <strong>A</strong>ssortiment = <strong>A</strong>léatoire (entre 2 caractères)<br>
+      <small>Pour le concours : retiens « ségrégation » et « assortiment indépendant »</small>
+    </div>
+  </div>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 2 — Les ratios à graver</div>
+    <div class="formula">3:1 · 1:2:1 · 9:3:3:1 · 1:1</div>
+    <div class="detail">
+      <strong>3:1</strong> = phéno F2 monohybride<br>
+      <strong>1:2:1</strong> = géno F2 monohybride<br>
+      <strong>9:3:3:1</strong> = phéno F2 dihybride<br>
+      <strong>1:1</strong> = test-cross d'un hétérozygote
+    </div>
+  </div>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 3 — Le calcul rapide du dihybridisme</div>
+    <div class="formula">(3:1) × (3:1) = 9:3:3:1</div>
+    <div class="detail">
+      Tu n'as pas besoin de remplir 16 cases !<br>
+      Multiplie les probabilités de chaque caractère séparément.<br>
+      <small>Ex : P(jaune ET lisse) = 3/4 × 3/4 = 9/16 ✓</small>
+    </div>
+  </div>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 4 — Le test-cross</div>
+    <div class="formula">Test-cross = croiser avec jj</div>
+    <div class="detail">
+      Pour identifier un génotype <strong>dominant ambigu</strong> (JJ ou Jj ?),<br>
+      croise-le avec un <strong>homozygote récessif (jj)</strong>.<br>
+      <strong>Apparition de récessifs ?</strong> → l'inconnu est Jj<br>
+      <strong>Tous dominants ?</strong> → l'inconnu est JJ
+    </div>
+  </div>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 5 — Nombre de gamètes possibles</div>
+    <div class="formula">2ⁿ types de gamètes</div>
+    <div class="detail">
+      Où <strong>n</strong> = nombre de gènes hétérozygotes<br>
+      Jj : n=1 → <strong>2¹ = 2 gamètes</strong> (J, j)<br>
+      JjRr : n=2 → <strong>2² = 4 gamètes</strong> (JR, Jr, jR, jr)<br>
+      JjRrTt : n=3 → <strong>2³ = 8 gamètes</strong>
+    </div>
+  </div>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 6 — La règle d'or</div>
+    <div class="formula">Probabilité ≠ Certitude</div>
+    <div class="detail">
+      Les ratios sont des <strong>probabilités sur grand nombre</strong>.<br>
+      Sur 4 enfants, tu n'auras pas forcément 3 + 1.<br>
+      <small>Cf. loi des grands nombres — Mendel a fait des MILLIERS de croisements</small>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXERCICES ============ -->
+<section class="panel" id="exercices" role="tabpanel">
+  <h2>Exercices types résolus</h2>
+  <p class="lead">5 exercices d'application avec démarche détaillée. Fais-les <strong>seul</strong> avant la correction !</p>
+
+  <div class="card">
+    <h3>Exercice 1 — Croisement F1 × F1 (monohybridisme)</h3>
+    <p><strong>Énoncé :</strong> Chez la souris, l'allèle N (poil noir) domine n (poil blanc). On croise 2 souris F1 hétérozygotes (Nn × Nn). Quelles sont les proportions phéno et géno de la descendance ?</p>
+
+    <h4>Démarche pas à pas</h4>
+    <ol style="margin-left:20px;">
+      <li><strong>Identifier les gamètes :</strong> chaque parent Nn → 50% N + 50% n</li>
+      <li><strong>Construire le Punnett 2×2</strong> :</li>
+    </ol>
+
+    <div class="punnett-mini" style="grid-template-columns: 60px 60px 60px;">
+      <div class="corner"></div>
+      <div class="header">N</div>
+      <div class="header">n</div>
+      <div class="header">N</div>
+      <div class="yellow"><strong>NN</strong></div>
+      <div class="yellow"><strong>Nn</strong></div>
+      <div class="header">n</div>
+      <div class="yellow"><strong>Nn</strong></div>
+      <div class="green"><strong>nn</strong></div>
+    </div>
+
+    <ol style="margin-left:20px;" start="3">
+      <li><strong>Compter les phénotypes :</strong> 3 cases noires (NN, Nn, Nn) + 1 case blanche (nn)</li>
+      <li><strong>Exprimer en proportions</strong></li>
+    </ol>
+
+    <div class="callout callout-success">
+      <div class="callout-title"><span class="icon">✅</span>Réponse</div>
+      <p><strong>Phénotypes :</strong> 3/4 noirs, 1/4 blancs (ratio 3:1)</p>
+      <p><strong>Génotypes :</strong> 1/4 NN, 2/4 Nn, 1/4 nn (ratio 1:2:1)</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Exercice 2 — Test-cross : identifier un génotype</h3>
+    <p><strong>Énoncé :</strong> Une plante à fleurs rouges (R domine r) est croisée avec une plante à fleurs blanches. La descendance comprend 124 plantes rouges et 119 plantes blanches. Quel était le génotype de la plante rouge ?</p>
+
+    <h4>Démarche pas à pas</h4>
+    <ol style="margin-left:20px;">
+      <li><strong>Repérer le test-cross :</strong> rouge × blanche → blanche est forcément rr (récessif). C'est un test-cross !</li>
+      <li><strong>Analyser la descendance :</strong> ratio observé ≈ 124/119 ≈ <strong>1:1</strong></li>
+      <li><strong>Conclure :</strong> apparition de blanches (~50%) → la plante rouge mystère est <strong>hétérozygote</strong></li>
+    </ol>
+
+    <div class="callout callout-success">
+      <div class="callout-title"><span class="icon">✅</span>Réponse : Rr (hétérozygote)</div>
+      <p>Si elle avait été RR, la descendance aurait été 100% rouge. La présence de blanches (≈50%) prouve qu'elle est Rr.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Exercice 3 — Calcul rapide du dihybridisme</h3>
+    <p><strong>Énoncé :</strong> Croisement JjRr × JjRr (J jaune > j vert ; R lisse > r ridé, gènes indépendants). Quelle est la probabilité d'obtenir une graine <strong>verte ET lisse</strong> ?</p>
+
+    <h4>Démarche rapide (sans Punnett 4×4)</h4>
+    <ol style="margin-left:20px;">
+      <li><strong>Probabilité d'être vert</strong> (jj) en croisement Jj × Jj : <strong>1/4</strong></li>
+      <li><strong>Probabilité d'être lisse</strong> ([R]) en croisement Rr × Rr : <strong>3/4</strong></li>
+      <li><strong>Gènes indépendants</strong> → on multiplie : <strong>1/4 × 3/4 = 3/16</strong></li>
+    </ol>
+
+    <div class="callout callout-success">
+      <div class="callout-title"><span class="icon">✅</span>Réponse : 3/16 (≈ 18,75%)</div>
+      <p>Cohérent avec le ratio 9:3:3:1 — le 3/16 correspond bien à la catégorie [j,R] (vert lisse).</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Exercice 4 — Trouver les génotypes parentaux à partir de la descendance</h3>
+    <p><strong>Énoncé :</strong> Le croisement de 2 plantes donne une descendance constituée de 100% de plantes au phénotype dominant. Que peut-on conclure sur les parents ?</p>
+
+    <h4>Démarche pas à pas</h4>
+    <ol style="margin-left:20px;">
+      <li><strong>Aucun récessif n'apparaît</strong> → impossible que <strong>les 2</strong> parents soient hétérozygotes (sinon Jj × Jj donnerait 1/4 jj)</li>
+      <li><strong>Plusieurs cas possibles :</strong>
+        <ul style="margin-left:20px; margin-top:6px;">
+          <li>JJ × JJ → 100% JJ ✓</li>
+          <li>JJ × Jj → 100% phénotype dominant (50% JJ + 50% Jj) ✓</li>
+          <li>JJ × jj → 100% Jj ✓</li>
+        </ul>
+      </li>
+      <li><strong>Au moins UN parent est homozygote dominant</strong> (JJ).</li>
+    </ol>
+
+    <div class="callout callout-success">
+      <div class="callout-title"><span class="icon">✅</span>Réponse</div>
+      <p>Au moins l'un des 2 parents est <strong>homozygote dominant (JJ)</strong>. L'autre peut être JJ, Jj ou jj.</p>
+    </div>
+    <div class="callout callout-warn">
+      <div class="callout-title"><span class="icon">⚠️</span>Piège ARES classique</div>
+      <p>Tentation : conclure « les 2 parents sont JJ ». FAUX. Lis bien — il n'y a aucune information qui exclut JJ × Jj ou JJ × jj.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Exercice 5 — Lire un dihybridisme partiel</h3>
+    <p><strong>Énoncé :</strong> Croisement JjRr × jjrr (test-cross dihybride). Quelles sont les proportions phénotypiques ?</p>
+
+    <h4>Démarche</h4>
+    <ol style="margin-left:20px;">
+      <li><strong>Gamètes JjRr :</strong> JR, Jr, jR, jr (4 types, chacun 1/4)</li>
+      <li><strong>Gamètes jjrr :</strong> jr uniquement (100%)</li>
+      <li><strong>Combinaisons</strong> :
+        <ul style="margin-left:20px; margin-top:6px;">
+          <li>JR × jr → JjRr → [J,R] jaune-lisse — 1/4</li>
+          <li>Jr × jr → Jjrr → [J,r] jaune-ridé — 1/4</li>
+          <li>jR × jr → jjRr → [j,R] vert-lisse — 1/4</li>
+          <li>jr × jr → jjrr → [j,r] vert-ridé — 1/4</li>
+        </ul>
+      </li>
+    </ol>
+
+    <div class="callout callout-success">
+      <div class="callout-title"><span class="icon">✅</span>Réponse : ratio 1:1:1:1</div>
+      <p>Le test-cross dihybride donne <strong>4 phénotypes en proportions égales</strong> (25% chacun). C'est une <strong>signature</strong> du test-cross sur 2 gènes indépendants.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FLASHCARDS ============ -->
+<section class="panel" id="flashcards" role="tabpanel">
+  <h2>Flashcards interactives</h2>
+  <p class="lead">Clique sur une carte pour révéler la réponse.</p>
+  <div class="flashcard-grid" id="flashcardGrid"></div>
+</section>
+
+<!-- ============ PLAN ============ -->
+<section class="panel" id="plan" role="tabpanel">
+  <h2>Plan de ta journée — méthode 3R</h2>
+
+  <div class="blocs">
+    <div class="bloc bloc-a">
+      <div class="bloc-time">2 heures</div>
+      <h3>Bloc A — Découverte</h3>
+      <ul>
+        <li>Lire le cours en entier</li>
+        <li>Étudier les 4 schémas</li>
+        <li>Noter les 6 mnémos</li>
+        <li>Regarder 1-2 vidéos YouTube</li>
+        <li>Recopier le schéma 1 (Punnett P→F1→F2)</li>
+      </ul>
+    </div>
+    <div class="bloc bloc-b">
+      <div class="bloc-time">1h30</div>
+      <h3>Bloc B — Mémorisation</h3>
+      <ul>
+        <li>Importer les flashcards Anki</li>
+        <li>Réécrire les 2 lois par cœur</li>
+        <li>Réciter les 4 ratios clés</li>
+        <li>Faire les 5 exercices SANS regarder</li>
+      </ul>
+    </div>
+    <div class="bloc bloc-c">
+      <div class="bloc-time">1–2 heures</div>
+      <h3>Bloc C — Application</h3>
+      <ul>
+        <li>15 QCM (chrono 25 min — c'est long)</li>
+        <li>Corriger avec corrigé détaillé</li>
+        <li>Refaire le Punnett 4×4 du dihybridisme</li>
+        <li>Refaire les QCM ratés</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 style="margin-top:32px;">📺 Vidéos YouTube recommandées</h3>
+  <div class="video-grid">
+    <a href="https://www.youtube.com/results?search_query=lois+de+Mendel+pois+monohybridisme" target="_blank" class="video-card">
+      <div class="video-thumb">▶</div>
+      <div>
+        <div class="video-title">Recherche : « lois de Mendel monohybridisme »</div>
+        <div class="video-meta">Démonstrations P → F1 → F2</div>
+      </div>
+    </a>
+    <a href="https://www.youtube.com/results?search_query=%C3%A9chiquier+de+Punnett+exercice" target="_blank" class="video-card">
+      <div class="video-thumb">▶</div>
+      <div>
+        <div class="video-title">Recherche : « échiquier de Punnett exercice »</div>
+        <div class="video-meta">Tutoriels avec exercices résolus</div>
+      </div>
+    </a>
+    <a href="https://www.youtube.com/results?search_query=dihybridisme+9+3+3+1" target="_blank" class="video-card">
+      <div class="video-thumb">▶</div>
+      <div>
+        <div class="video-title">Recherche : « dihybridisme 9 3 3 1 »</div>
+        <div class="video-meta">Punnett 4×4 expliqué étape par étape</div>
+      </div>
+    </a>
+  </div>
+
+  <div class="callout callout-danger" style="margin-top:24px;">
+    <div class="callout-title"><span class="icon">⚡</span>Stratégie ARES (-0,33 par mauvaise réponse)</div>
+    <ul>
+      <li>Pour les questions de calcul : <strong>fais le Punnett mental ou écrit</strong> avant de répondre</li>
+      <li>Pour le dihybridisme : utilise <strong>(3:1) × (3:1)</strong> pour aller plus vite que le tableau 4×4</li>
+      <li>Méfie-toi : « 100% phénotype dominant » ne veut PAS dire « 100% génotype dominant »</li>
+      <li>Connais les 4 ratios par cœur : <strong>3:1, 1:2:1, 9:3:3:1, 1:1</strong></li>
+    </ul>
+  </div>
+
+  <div style="text-align:center; margin-top:40px;">
+    <a href="J13_QCM_Interactif.html" style="display:inline-block; padding:14px 28px; background:var(--mnemo); color:white; text-decoration:none; border-radius:var(--radius-sm); font-weight:600;">🎯 Lancer le QCM →</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  J13 — Lois de Mendel et dihybridisme · Module B · Concours ARES Médecine/Dentisterie 2026
+</footer>
+
+<script>
+const tabBtns = document.querySelectorAll('.tab-btn');
+const panels = document.querySelectorAll('.panel');
+tabBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const target = btn.dataset.tab;
+    tabBtns.forEach(b => b.classList.toggle('active', b === btn));
+    panels.forEach(p => p.classList.toggle('active', p.id === target));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+
+const flashcards = [
+  ["1ère loi de Mendel — nom et énoncé", "Loi de ségrégation (= pureté des gamètes) : les 2 allèles d'un gène se séparent à la méiose, chaque gamète ne porte qu'UN allèle"],
+  ["2e loi de Mendel — nom et énoncé", "Loi d'assortiment indépendant : les allèles de 2 gènes différents se réassortissent indépendamment lors de la formation des gamètes"],
+  ["Condition de validité de la 2e loi", "Les 2 gènes doivent être sur des chromosomes différents (ou très éloignés sur le même chromosome)"],
+  ["Loi d'uniformité de la F1", "Si on croise 2 lignées pures différentes (JJ × jj), tous les descendants F1 sont identiques (100% Jj, hétérozygotes)"],
+  ["Définition d'une lignée pure", "Ensemble d'individus donnant des descendants identiques à eux-mêmes pour un caractère = homozygotes (JJ ou jj)"],
+  ["Définition d'un hybride", "Individu hétérozygote (Jj) issu du croisement de 2 lignées pures différentes"],
+  ["Génération P, F1, F2", "P = parents (lignées pures). F1 = 1ère génération filiale. F2 = F1 × F1"],
+  ["Différence mono/dihybridisme", "Mono = 1 caractère étudié (ex : couleur). Di = 2 caractères en même temps (ex : couleur ET forme)"],
+  ["Ratio phéno F2 monohybridisme", "3:1 (3/4 dominant, 1/4 récessif)"],
+  ["Ratio géno F2 monohybridisme", "1:2:1 (1/4 homo dom, 2/4 hétéro, 1/4 homo réc)"],
+  ["Ratio phéno F2 dihybridisme", "9:3:3:1"],
+  ["Ratio phéno test-cross hétérozygote", "1:1 (50% dominant, 50% récessif)"],
+  ["Ratio phéno test-cross dihybride (JjRr × jjrr)", "1:1:1:1 (4 phénotypes équiprobables)"],
+  ["Définition test-cross", "Croisement entre un individu de phénotype dominant (génotype inconnu) et un homozygote récessif (jj). Permet d'identifier le génotype"],
+  ["Comment interpréter un test-cross", "Si descendance 100% dominant → testé est JJ. Si apparition de récessifs (~50%) → testé est Jj"],
+  ["Nombre de gamètes d'un hétérozygote multiple", "2^n où n = nombre de gènes hétérozygotes. Ex : JjRr → 2² = 4 gamètes (JR, Jr, jR, jr)"],
+  ["Calcul rapide du dihybridisme", "(3:1) × (3:1) = 9:3:3:1. On multiplie les probabilités si gènes indépendants"],
+  ["Combien de cases pour un Punnett dihybride", "4 × 4 = 16 cases (chaque parent JjRr a 4 types de gamètes)"],
+  ["Probabilité d'avoir le génotype JJRR en F2", "1/4 × 1/4 = 1/16 (chaque allèle dominant a une chance sur 2 d'être transmis)"],
+  ["Croisement JJ × jj — résultat F1", "100% Jj — tous hétérozygotes — phénotype dominant uniforme"],
+  ["Croisement Jj × Jj — résultat F2", "Phéno 3:1 / Géno 1:2:1 (Punnett 2×2 standard)"],
+  ["Croisement JJ × Jj — résultat", "100% phénotype dominant (50% JJ + 50% Jj)"],
+  ["Pourquoi les ratios sont des probabilités", "Loi des grands nombres : valables sur de nombreux individus, pas garantis sur 4 enfants. Mendel a fait des milliers de croisements"],
+  ["Si descendance = 100% dominant — que peut-on conclure ?", "Au moins UN parent est homozygote dominant (JJ). Cas possibles : JJ×JJ, JJ×Jj, JJ×jj"],
+  ["Pourquoi Mendel a-t-il choisi le pois ?", "Cycle court, caractères discrets, autofécondation possible, lignées pures stables"]
+];
+
+const grid = document.getElementById('flashcardGrid');
+flashcards.forEach(([front, back]) => {
+  const card = document.createElement('div');
+  card.className = 'flashcard';
+  card.innerHTML = `
+    <div class="flashcard-inner">
+      <div class="flashcard-face flashcard-front"><span class="flashcard-hint">Clic pour retourner</span>${front}</div>
+      <div class="flashcard-face flashcard-back">${back}</div>
+    </div>`;
+  card.addEventListener('click', () => card.classList.toggle('flipped'));
+  grid.appendChild(card);
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C1 — États de la matière, corps purs &amp; mélanges</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..900,0..100&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAF6F0; --bg-card:#F4EEE3; --bg-elevated:#FFFCF7; --bg-warm:#EFE6D6;
+  --ink:#1A1612; --ink-soft:#3D3833; --ink-muted:#7A736B; --ink-faint:#B5AEA4;
+  --accent:#1B3A4B; --accent-soft:#2D5366; --accent-tint:#E0E8EC;
+  --warn:#B14E3A; --warn-soft:#D17A66; --warn-tint:#F5E2DC;
+  --valid:#4F6E55; --valid-soft:#7A9180; --valid-tint:#E3EBE2;
+  --gold:#A68B3F; --gold-tint:#F2E9CC; --crit:#8B2F1E; --crit-tint:#F0D9D2;
+  --rule:rgba(26,22,18,0.10); --rule-soft:rgba(26,22,18,0.04);
+  --shadow:0 1px 2px rgba(26,22,18,0.04),0 4px 16px rgba(26,22,18,0.04);
+  --shadow-lg:0 4px 12px rgba(26,22,18,0.06),0 24px 48px rgba(26,22,18,0.08);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',system-ui,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(circle at 18% 6%,rgba(27,58,75,0.04) 0%,transparent 45%),radial-gradient(circle at 85% 95%,rgba(166,139,63,0.04) 0%,transparent 50%);min-height:100vh}
+.container{max-width:880px;margin:0 auto;padding:0 clamp(1.1rem,4vw,2rem)}
+.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:.72rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-muted)}
+.mono{font-family:'IBM Plex Mono',monospace;font-size:.88em;background:var(--bg-warm);padding:.08em .38em;border-radius:3px;color:var(--accent)}
+h2.dh{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:clamp(1.5rem,3vw,2rem);line-height:1.15;letter-spacing:-.015em;margin:0 0 1rem}
+h3.sh{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:1.3rem;margin:2.2rem 0 .9rem;color:var(--ink);letter-spacing:-.01em}
+h4.mh{font-family:'IBM Plex Sans',sans-serif;font-weight:600;font-size:1.02rem;margin:1.4rem 0 .5rem;color:var(--accent-soft)}
+p{margin-bottom:1.1rem;color:var(--ink-soft)}
+strong{color:var(--ink);font-weight:600} em{color:var(--accent-soft);font-style:italic}
+
+/* HERO */
+.chero{padding:clamp(2rem,5vw,3.5rem) 0 1.5rem;border-bottom:1px solid var(--rule);position:relative;overflow:hidden}
+.chero::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.crumb{display:flex;gap:.5rem;align-items:center;font-family:'IBM Plex Mono',monospace;font-size:.74rem;color:var(--ink-muted);margin-bottom:1.1rem;flex-wrap:wrap}
+.crumb a{color:var(--accent);text-decoration:none}
+.chero-id{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:.8rem}
+.chero-num{font-family:'IBM Plex Mono',monospace;font-size:.82rem;font-weight:500;color:var(--accent);background:var(--accent-tint);padding:.28rem .65rem;border-radius:5px}
+.badge{font-family:'IBM Plex Mono',monospace;font-size:.66rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;padding:.3rem .6rem;border-radius:4px}
+.badge.gold{background:var(--gold-tint);color:var(--gold)}
+.chero h1{font-family:'Fraunces',Georgia,serif;font-weight:300;font-variation-settings:"opsz" 144,"SOFT" 30;font-size:clamp(2.1rem,5.5vw,3.5rem);line-height:1.02;letter-spacing:-.025em}
+.chero h1 em{font-style:italic;color:var(--accent);font-variation-settings:"opsz" 144,"SOFT" 100}
+.chero-sub{font-family:'Fraunces',Georgia,serif;font-weight:300;font-style:italic;font-size:1.1rem;color:var(--ink-soft);max-width:600px;margin-top:.7rem}
+
+/* TABS */
+.tabs{position:sticky;top:0;z-index:40;background:rgba(250,246,240,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--rule);margin-bottom:2rem}
+.tabs-inner{max-width:880px;margin:0 auto;padding:0 clamp(1.1rem,4vw,2rem);display:flex;gap:.3rem;overflow-x:auto;scrollbar-width:none}
+.tabs-inner::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;background:none;border:none;cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:.76rem;font-weight:500;letter-spacing:.04em;color:var(--ink-muted);padding:1rem .85rem;border-bottom:2px solid transparent;transition:color .15s,border-color .15s;white-space:nowrap}
+.tab:hover{color:var(--ink)}
+.tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.tab .tn{color:var(--ink-faint);margin-right:.35rem}
+.tab.active .tn{color:var(--accent)}
+
+.panel{display:none;animation:fadeUp .4s ease-out both;padding-bottom:3rem}
+.panel.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* BOX / TABLES */
+ul.clean{list-style:none;padding:0;margin:1rem 0}
+ul.clean li{position:relative;padding-left:1.4rem;margin-bottom:.55rem;color:var(--ink-soft);line-height:1.55}
+ul.clean li::before{content:"";position:absolute;left:0;top:.7em;width:.55rem;height:1px;background:var(--accent)}
+.table-wrap{overflow-x:auto;margin:1.5rem 0;border-radius:8px;background:var(--bg-elevated);border:1px solid var(--rule);box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+thead{background:var(--accent);color:#FAF6F0}
+th{padding:.8rem .85rem;text-align:left;font-family:'IBM Plex Mono',monospace;font-size:.68rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase}
+td{padding:.75rem .85rem;border-bottom:1px solid var(--rule-soft);color:var(--ink-soft);vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:var(--bg-warm)}
+tbody td:first-child{font-weight:500;color:var(--ink)}
+
+.callout{background:var(--accent-tint);border-left:4px solid var(--accent);padding:1.1rem 1.3rem;border-radius:0 8px 8px 0;margin:1.5rem 0}
+.callout p{margin:0;color:var(--accent-soft);font-size:.94rem}
+.callout strong{color:var(--accent)}
+.warnbox{background:var(--warn-tint);border-left:4px solid var(--warn);padding:1.1rem 1.3rem;border-radius:0 8px 8px 0;margin:1.5rem 0}
+.warnbox p{margin:0;color:var(--ink-soft);font-size:.94rem}
+.warnbox strong{color:var(--warn)}
+.advbox{background:var(--gold-tint);border-left:4px solid var(--gold);padding:1.1rem 1.3rem;border-radius:0 8px 8px 0;margin:1.5rem 0}
+.advbox p{margin:0;color:var(--ink-soft);font-size:.93rem}
+.advbox strong{color:var(--gold)}
+.advbox .lab{font-family:'IBM Plex Mono',monospace;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:.4rem}
+
+/* CYCLE DIAGRAM */
+.cycle{display:grid;grid-template-columns:1fr;gap:.7rem;margin:1.5rem 0}
+@media(min-width:560px){.cycle{grid-template-columns:1fr 1fr}}
+.cyc{background:var(--bg-elevated);border:1px solid var(--rule);border-radius:8px;padding:1rem 1.15rem;box-shadow:var(--shadow)}
+.cyc .tr{font-family:'IBM Plex Mono',monospace;font-size:.84rem;color:var(--accent);font-weight:500;margin-bottom:.25rem}
+.cyc .nm{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:1.05rem;color:var(--ink)}
+.cyc .en{font-family:'IBM Plex Mono',monospace;font-size:.72rem;margin-top:.3rem;display:inline-block;padding:.15rem .5rem;border-radius:3px}
+.en.endo{background:var(--warn-tint);color:var(--warn)} .en.exo{background:var(--valid-tint);color:var(--valid)}
+
+/* FORMULA BOX */
+.formula{background:var(--ink);color:#E8E2D6;border-radius:10px;padding:1.5rem 1.6rem;margin:1.4rem 0;box-shadow:var(--shadow-lg);position:relative;overflow:hidden}
+.formula::before{content:"";position:absolute;top:0;left:0;width:60px;height:60px;background:linear-gradient(135deg,var(--accent) 0%,transparent 70%);opacity:.35}
+.formula .flab{font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:.7rem}
+.formula .feq{font-family:'IBM Plex Mono',monospace;font-size:1.25rem;color:#FAF6F0;font-weight:500;line-height:1.5;letter-spacing:.01em}
+.formula .feq small{font-size:.62em;color:#C9C1B4}
+.formula .fnote{margin-top:.8rem;font-size:.85rem;color:#C9C1B4;line-height:1.6}
+.formula .fnote strong{color:#F2E9CC}
+.units{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.9rem}
+.unit{font-family:'IBM Plex Mono',monospace;font-size:.74rem;background:rgba(232,226,214,.1);border:1px solid rgba(232,226,214,.16);color:#D4CDBC;padding:.3rem .6rem;border-radius:4px}
+.unit b{color:#F2E9CC;font-weight:600}
+
+/* EXAMPLES */
+.ex{background:var(--bg-elevated);border:1px solid var(--rule);border-radius:10px;padding:1.4rem 1.5rem;margin-bottom:1.3rem;box-shadow:var(--shadow)}
+.ex-head{display:flex;align-items:baseline;gap:.7rem;margin-bottom:.8rem;padding-bottom:.6rem;border-bottom:1px solid var(--rule)}
+.ex-num{font-family:'IBM Plex Mono',monospace;font-size:.72rem;font-weight:500;color:#FAF6F0;background:var(--accent);padding:.2rem .55rem;border-radius:4px}
+.ex-title{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:1.08rem;color:var(--ink)}
+.ex-q{color:var(--ink-soft);margin-bottom:.9rem}
+.ex-sol{background:var(--bg-warm);border-radius:7px;padding:.9rem 1.1rem}
+.ex-sol .sl{font-family:'IBM Plex Mono',monospace;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--valid);margin-bottom:.5rem}
+.ex-sol p{margin-bottom:.6rem;font-size:.93rem}.ex-sol p:last-child{margin-bottom:0}
+.step{font-family:'IBM Plex Mono',monospace;font-size:.84rem;color:var(--ink-soft);line-height:1.8}
+
+/* EXERCISES */
+details.exo{background:var(--bg-elevated);border:1px solid var(--rule);border-radius:9px;margin-bottom:.9rem;box-shadow:var(--shadow);overflow:hidden}
+details.exo summary{cursor:pointer;padding:1.1rem 1.3rem;font-weight:500;color:var(--ink);list-style:none;display:flex;gap:.7rem;align-items:flex-start;transition:background .15s}
+details.exo summary:hover{background:var(--bg-warm)}
+details.exo summary::-webkit-details-marker{display:none}
+.exo-n{font-family:'IBM Plex Mono',monospace;font-size:.72rem;font-weight:500;color:#FAF6F0;background:var(--gold);padding:.2rem .5rem;border-radius:4px;flex:0 0 auto;margin-top:.1rem}
+.exo-q{flex:1}
+.exo-toggle{font-family:'IBM Plex Mono',monospace;font-size:.7rem;color:var(--accent);flex:0 0 auto;margin-top:.15rem}
+details.exo[open] .exo-toggle::after{content:"−"} details.exo .exo-toggle::after{content:"+"}
+.exo-sol{padding:0 1.3rem 1.2rem;border-top:1px solid var(--rule-soft)}
+.exo-sol .sl{font-family:'IBM Plex Mono',monospace;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--valid);margin:1rem 0 .5rem}
+.exo-sol p{font-size:.92rem;margin-bottom:.6rem}
+.exo-sol .step{font-size:.83rem}
+
+/* QCM */
+.qcm{background:var(--bg-elevated);border:1px solid var(--rule);border-radius:10px;padding:1.3rem 1.4rem;margin-bottom:1.2rem;box-shadow:var(--shadow)}
+.qcm-meta{font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:.5rem}
+.qcm-q{font-weight:500;color:var(--ink);margin-bottom:.9rem;font-size:1rem}
+.opt{display:flex;gap:.7rem;align-items:flex-start;padding:.7rem .9rem;border:1px solid var(--rule);border-radius:7px;margin-bottom:.5rem;cursor:pointer;transition:background .15s,border-color .15s;background:var(--bg)}
+.opt:hover{background:var(--bg-warm)}
+.opt .lt{font-family:'IBM Plex Mono',monospace;font-size:.8rem;font-weight:500;color:var(--accent);flex:0 0 auto}
+.opt .ot{font-size:.93rem;color:var(--ink-soft)}
+.qcm.answered .opt{cursor:default}
+.opt.correct{background:var(--valid-tint);border-color:var(--valid)}
+.opt.correct .lt{color:var(--valid)}
+.opt.wrong{background:var(--warn-tint);border-color:var(--warn)}
+.opt.wrong .lt{color:var(--warn)}
+.qcm-exp{display:none;margin-top:.8rem;padding:.9rem 1.1rem;background:var(--accent-tint);border-left:3px solid var(--accent);border-radius:0 6px 6px 0;font-size:.9rem;color:var(--accent-soft)}
+.qcm.answered .qcm-exp{display:block}
+.qcm-exp strong{color:var(--accent)}
+
+footer{padding:2.5rem 0 3.5rem;background:var(--ink);color:#A8A095;text-align:center;margin-top:1rem}
+footer p{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;margin:0}
+footer a{color:var(--gold);text-decoration:none}
+footer p+p{margin-top:.4rem;color:#7A736B}
+.navfoot{display:flex;justify-content:space-between;gap:1rem;margin:2rem 0 0;flex-wrap:wrap}
+.navfoot a{font-family:'IBM Plex Mono',monospace;font-size:.8rem;color:var(--accent);text-decoration:none;border:1px solid var(--rule);padding:.6rem 1rem;border-radius:6px;transition:background .15s}
+.navfoot a:hover{background:var(--bg-warm)}
+</style>
+</head>
+<body>
+<style>
+.ares-nav{position:static;background:#FFFCF7;border-bottom:1px solid rgba(26,22,18,0.10);font-family:'IBM Plex Sans',system-ui,sans-serif;}
+.ares-nav-inner{max-width:1080px;margin:0 auto;padding:9px clamp(1rem,4vw,2rem);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+.ares-nav-home{font-weight:600;font-size:14.5px;color:#1A1612;text-decoration:none;letter-spacing:-0.01em;display:flex;align-items:center;gap:7px;}
+.ares-nav-links{display:flex;gap:3px;flex-wrap:wrap;align-items:center;}
+.ares-nav-links .sep{color:#B5AEA4;font-size:12px;padding:0 3px;}
+.ares-nav-links a{font-size:13px;font-weight:600;color:#3D3833;text-decoration:none;padding:5px 11px;border-radius:999px;transition:background .15s ease,color .15s ease;line-height:1.1;}
+.ares-nav-links a:hover{background:#EFE6D6;color:#1A1612;}
+.ares-nav-links a.active{background:#1B3A4B;color:#FFFCF7;}
+.ares-nav-links a.ares-home-link{color:#1B3A4B;}
+@media (max-width:640px){.ares-nav-inner{padding:8px 14px;gap:8px;}.ares-nav-home{font-size:13.5px;}.ares-nav-links a{padding:5px 9px;font-size:12.5px;}}
+</style>
+
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="../index.html">⚗️ Chimie · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <span class="sep">·</span>
+    <a class="ares-home-link" href="../index.html">Accueil</a>
+    <span class="sep">·</span>
+    <a href="../Module%20A/Module_A_index.html" title="Module A — Fondamentaux & grandeurs">A</a>
+    <a href="../Module%20B/Module_B_index.html" title="Module B — Structure de la matière">B</a>
+    <a href="Module_C_index.html" class="active" title="Module C — États de la matière & gaz">C</a>
+    <a href="../Module%20D/Module_D_index.html" title="Module D — Solutions & électrolytes">D</a>
+    <a href="../Module%20E/Module_E_index.html" title="Module E — Nomenclature & fonctions chimiques">E</a>
+    <a href="../Module%20F/Module_F_index.html" title="Module F — Réaction chimique — aspect qualitatif">F</a>
+    <a href="../Module%20G/Module_G_index.html" title="Module G — Réaction chimique — aspect quantitatif">G</a>
+    <a href="../Module%20H/module-H-index.html" title="Module H — Équilibre chimique">H</a>
+  </div>
+</div></nav>
+
+
+<header class="chero">
+  <div class="container">
+    <div class="crumb"><a href="Module_C_index.html">Module C</a> <span>›</span> <strong>Chapitre 1</strong></div>
+    <div class="chero-id">
+      <span class="chero-num">C1</span>
+      <span class="badge gold">Criticité moyenne</span>
+    </div>
+    <h1>États de la matière, corps purs &amp; <em>mélanges</em></h1>
+    <p class="chero-sub">Le socle conceptuel du module : reconnaître un état, un changement d'état, distinguer un corps pur d'un mélange — des notions de vocabulaire qui se glissent dans les QCM.</p>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="tabs-inner">
+    <button class="tab active" data-p="cours"><span class="tn">01</span>Cours</button>
+    <button class="tab" data-p="formules"><span class="tn">02</span>Repères</button>
+    <button class="tab" data-p="exemples"><span class="tn">03</span>Exemples résolus</button>
+    <button class="tab" data-p="exos"><span class="tn">04</span>Exercices</button>
+    <button class="tab" data-p="qcm"><span class="tn">05</span>QCM</button>
+    <button class="tab" data-p="astuces"><span class="tn">06</span>Astuces &amp; mnémo</button>
+  </div>
+</nav>
+
+<main class="container">
+
+<!-- ════════ 01 COURS ════════ -->
+<section class="panel active" id="cours">
+
+  <h2 class="dh">1. Les trois états physiques de la matière</h2>
+  <p>Une même substance peut exister sous trois états : <strong>solide</strong>, <strong>liquide</strong> et <strong>gazeux</strong>. Ce qui les distingue n'est pas la nature des particules (atomes, molécules ou ions identiques) mais leur <em>arrangement</em> et leur <em>liberté de mouvement</em>. Le <strong>modèle cinétique</strong> relie ces différences à un seul paramètre : la température, qui mesure l'agitation thermique des particules.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Propriété</th><th>Solide</th><th>Liquide</th><th>Gaz</th></tr></thead>
+      <tbody>
+        <tr><td>Forme</td><td>Propre (fixe)</td><td>Celle du récipient</td><td>Celle du récipient</td></tr>
+        <tr><td>Volume</td><td>Propre (fixe)</td><td>Propre (fixe)</td><td>Celui du récipient</td></tr>
+        <tr><td>Compressibilité</td><td>Quasi nulle</td><td>Très faible</td><td>Forte</td></tr>
+        <tr><td>Arrangement</td><td>Ordonné, compact</td><td>Désordonné, au contact</td><td>Désordonné, très espacé</td></tr>
+        <tr><td>Mouvement</td><td>Vibrations sur place</td><td>Glissement, déplacement</td><td>Mouvement libre, rapide</td></tr>
+        <tr><td>Masse volumique</td><td>Élevée</td><td>Élevée (≈ solide)</td><td>Très faible (≈ 1000× moins)</td></tr>
+        <tr><td>Distance entre particules</td><td>Très faible</td><td>Faible</td><td>Très grande</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout">
+    <p><strong>Clé de raisonnement.</strong> « Forme propre » et « volume propre » suffisent à classer les trois états : solide = les deux ; liquide = volume seulement ; gaz = ni l'un ni l'autre. La <em>compressibilité</em> du gaz vient directement du vide entre les particules.</p>
+  </div>
+
+  <h3 class="sh">2. Les changements d'état</h3>
+  <p>Le passage d'un état à un autre porte un nom précis. Il faut connaître les six transitions et savoir si elles <strong>absorbent</strong> de l'énergie (endothermiques, vers plus de désordre) ou en <strong>libèrent</strong> (exothermiques, vers plus d'ordre).</p>
+
+  <div class="cycle">
+    <div class="cyc"><div class="tr">Solide → Liquide</div><div class="nm">Fusion</div><span class="en endo">Endothermique</span></div>
+    <div class="cyc"><div class="tr">Liquide → Solide</div><div class="nm">Solidification</div><span class="en exo">Exothermique</span></div>
+    <div class="cyc"><div class="tr">Liquide → Gaz</div><div class="nm">Vaporisation</div><span class="en endo">Endothermique</span></div>
+    <div class="cyc"><div class="tr">Gaz → Liquide</div><div class="nm">Liquéfaction (condensation)</div><span class="en exo">Exothermique</span></div>
+    <div class="cyc"><div class="tr">Solide → Gaz</div><div class="nm">Sublimation</div><span class="en endo">Endothermique</span></div>
+    <div class="cyc"><div class="tr">Gaz → Solide</div><div class="nm">Condensation solide (déposition)</div><span class="en exo">Exothermique</span></div>
+  </div>
+
+  <div class="callout">
+    <p><strong>Règle directionnelle.</strong> Tout passage qui <em>augmente le désordre</em> (vers le gaz, ou solide → liquide) <strong>absorbe</strong> de l'énergie → endothermique. Tout passage inverse (vers plus d'ordre) en <strong>libère</strong> → exothermique. Inutile de mémoriser les six : il suffit de connaître le sens.</p>
+  </div>
+
+  <h4 class="mh">Vaporisation : évaporation vs ébullition</h4>
+  <ul class="clean">
+    <li><strong>Évaporation</strong> — en surface, à toute température, lente.</li>
+    <li><strong>Ébullition</strong> — dans toute la masse du liquide, à une température précise (T d'ébullition), avec formation de bulles.</li>
+  </ul>
+
+  <h4 class="mh">Le palier de température</h4>
+  <p>Pendant un changement d'état d'un <strong>corps pur</strong>, la température reste <em>constante</em> tant que les deux phases coexistent : l'énergie apportée sert à rompre les liaisons, pas à chauffer. Sur une courbe de chauffage, ce <strong>palier horizontal</strong> est la signature d'un corps pur. Un mélange, lui, change d'état sur un <em>intervalle</em> de température (pas de palier net).</p>
+
+  <h3 class="sh">3. Corps purs et mélanges</h3>
+  <p>Un <strong>corps pur</strong> est constitué d'une seule espèce chimique. On distingue :</p>
+  <ul class="clean">
+    <li><strong>Corps pur simple</strong> — un seul élément : O₂, N₂, Fe, He, S₈.</li>
+    <li><strong>Corps pur composé</strong> — plusieurs éléments combinés en une seule espèce : H₂O, CO₂, NaCl, C₆H₁₂O₆.</li>
+  </ul>
+  <p>Un <strong>mélange</strong> contient au moins deux espèces différentes. On le classe selon le <strong>nombre de phases</strong> visibles :</p>
+  <ul class="clean">
+    <li><strong>Mélange homogène</strong> — une seule phase, aspect uniforme : air, eau salée, alliages (bronze, acier), vin, eau sucrée. Une <em>solution</em> est un mélange homogène (→ Module D).</li>
+    <li><strong>Mélange hétérogène</strong> — plusieurs phases distinctes : eau + huile, granit, brouillard, sang, jus avec pulpe.</li>
+  </ul>
+
+  <div class="callout">
+    <p><strong>Notion de phase.</strong> Une phase est une région de composition et de propriétés <em>uniformes</em>, séparée des autres par une frontière nette. Eau + glace = un seul corps pur (H₂O) mais <strong>deux phases</strong>. Air = plusieurs gaz mais <strong>une seule phase</strong> (donc homogène).</p>
+  </div>
+
+  <h4 class="mh">Reconnaître un corps pur par ses propriétés caractéristiques</h4>
+  <p>Un corps pur possède des <strong>propriétés caractéristiques</strong> fixes sous une pression donnée : température de fusion, température d'ébullition, masse volumique. Elles permettent de l'<em>identifier</em>. Un mélange n'a pas de T de changement d'état nette : la présence d'un palier net trahit donc un corps pur.</p>
+
+  <h4 class="mh">Séparer un mélange</h4>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Technique</th><th>Sépare…</th><th>Principe</th></tr></thead>
+      <tbody>
+        <tr><td>Décantation</td><td>Liquides non miscibles / solide + liquide</td><td>Différence de masse volumique (par gravité)</td></tr>
+        <tr><td>Filtration</td><td>Solide insoluble + liquide</td><td>Taille des particules (filtre)</td></tr>
+        <tr><td>Évaporation</td><td>Solide dissous + solvant</td><td>Vaporisation du solvant</td></tr>
+        <tr><td>Distillation</td><td>Liquides miscibles</td><td>Différence de T d'ébullition</td></tr>
+        <tr><td>Chromatographie</td><td>Espèces dissoutes (colorants…)</td><td>Différence de vitesse d'entraînement</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="advbox">
+    <span class="lab">Niveau avancé · optionnel</span>
+    <p><strong>Diagramme d'état (P, T).</strong> Il délimite les domaines solide / liquide / gaz d'un corps pur. Les courbes sont les frontières (équilibres entre deux phases), leur intersection est le <strong>point triple</strong> (les trois phases coexistent). Cas particulier de l'eau : la frontière solide/liquide a une pente <em>négative</em> (la glace est moins dense que l'eau liquide). Rarement testé tel quel à l'ARES, mais utile à comprendre.</p>
+  </div>
+
+</section>
+
+<!-- ════════ 02 REPÈRES ════════ -->
+<section class="panel" id="formules">
+  <h2 class="dh">Repères &amp; relations à encadrer</h2>
+  <p>Ce chapitre est surtout conceptuel : peu de formules, mais des <em>critères de classement</em> et une <em>règle énergétique</em> à manier comme des automatismes.</p>
+
+  <div class="formula">
+    <div class="flab">Critère de classement d'un état</div>
+    <div class="feq">Forme propre + Volume propre → SOLIDE<br>Volume propre seul → LIQUIDE<br>Ni l'un ni l'autre → GAZ</div>
+    <div class="fnote">La <strong>compressibilité</strong> suit l'inverse : nulle (solide) → forte (gaz), car elle dépend du vide inter-particulaire.</div>
+  </div>
+
+  <div class="formula">
+    <div class="flab">Règle énergétique des changements d'état</div>
+    <div class="feq">Vers plus de désordre → ENDOthermique (absorbe)<br>Vers plus d'ordre → EXOthermique (libère)</div>
+    <div class="fnote"><strong>Endo :</strong> fusion, vaporisation, sublimation. <strong>Exo :</strong> solidification, liquéfaction, condensation solide.</div>
+  </div>
+
+  <div class="formula">
+    <div class="flab">Signature d'un corps pur</div>
+    <div class="feq">Changement d'état à T <strong>constante</strong> → palier horizontal</div>
+    <div class="fnote">Un <strong>mélange</strong> change d'état sur un <em>intervalle</em> de T (pas de palier net). Les T de fusion / ébullition et la masse volumique sont des <strong>propriétés caractéristiques</strong> identifiantes.</div>
+  </div>
+
+  <div class="formula">
+    <div class="flab">Classement matière (arbre de décision)</div>
+    <div class="feq">1 seule espèce ? → CORPS PUR<br>&nbsp;&nbsp;• 1 élément → simple &nbsp;|&nbsp; ≥2 éléments → composé<br>≥ 2 espèces ? → MÉLANGE<br>&nbsp;&nbsp;• 1 phase → homogène &nbsp;|&nbsp; ≥2 phases → hétérogène</div>
+    <div class="fnote">Compter d'abord les <strong>espèces</strong> (pur/mélange), puis les <strong>phases</strong> (homogène/hétérogène).</div>
+  </div>
+
+  <div class="warnbox">
+    <p><strong>Attention au vocabulaire.</strong> « Condensation » peut désigner gaz → liquide (liquéfaction) <em>ou</em> gaz → solide selon les sources. À l'écrit, préférer <strong>liquéfaction</strong> (G→L) et <strong>condensation solide / déposition</strong> (G→S) pour lever toute ambiguïté.</p>
+  </div>
+</section>
+
+<!-- ════════ 03 EXEMPLES ════════ -->
+<section class="panel" id="exemples">
+  <h2 class="dh">Exemples résolus</h2>
+
+  <div class="ex">
+    <div class="ex-head"><span class="ex-num">EX 1</span><span class="ex-title">Classer des substances</span></div>
+    <p class="ex-q">Classe chacune des substances suivantes en corps pur simple, corps pur composé, mélange homogène ou hétérogène : (a) dioxygène O₂ — (b) eau salée — (c) granit — (d) sucre C₁₂H₂₂O₁₁ — (e) air — (f) eau + huile.</p>
+    <div class="ex-sol">
+      <div class="sl">Solution</div>
+      <p class="step">(a) O₂ → 1 seule espèce, 1 élément → <strong>corps pur simple</strong>.
+(b) Eau salée → eau + NaCl dissous, 1 phase → <strong>mélange homogène</strong>.
+(c) Granit → cristaux visibles (quartz, mica…) → <strong>mélange hétérogène</strong>.
+(d) Sucre → 1 espèce, 3 éléments → <strong>corps pur composé</strong>.
+(e) Air → N₂ + O₂ + … en 1 phase → <strong>mélange homogène</strong>.
+(f) Eau + huile → 2 phases non miscibles → <strong>mélange hétérogène</strong>.</p>
+      <p>Méthode : d'abord <em>une ou plusieurs espèces</em> (pur/mélange), puis <em>une ou plusieurs phases</em> (homogène/hétérogène).</p>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-head"><span class="ex-num">EX 2</span><span class="ex-title">Lire une courbe de chauffage</span></div>
+    <p class="ex-q">On chauffe régulièrement un échantillon. Sa température monte, puis stagne à 0 °C pendant un moment, remonte, puis stagne à 100 °C. S'agit-il d'un corps pur ou d'un mélange ? Que se passe-t-il à chaque palier ?</p>
+    <div class="ex-sol">
+      <div class="sl">Solution</div>
+      <p class="step">Deux <strong>paliers nets</strong> à T constante → c'est un <strong>corps pur</strong> (ici l'eau).
+• Palier à 0 °C → <strong>fusion</strong> (solide → liquide).
+• Palier à 100 °C → <strong>ébullition</strong> (liquide → gaz), sous 1 atm.</p>
+      <p>Pendant un palier, l'énergie apportée sert à changer d'état, pas à élever la température. Un mélange n'aurait pas de palier horizontal net.</p>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-head"><span class="ex-num">EX 3</span><span class="ex-title">Nommer un changement d'état et son bilan énergétique</span></div>
+    <p class="ex-q">Le givre se forme directement à partir de la vapeur d'eau de l'air, sans passer par l'eau liquide. Nomme ce changement d'état et indique s'il est endo- ou exothermique.</p>
+    <div class="ex-sol">
+      <div class="sl">Solution</div>
+      <p class="step">Gaz (vapeur) → Solide (givre) = <strong>condensation solide</strong> (ou déposition).
+Sens : vers <em>plus d'ordre</em> → le système <strong>libère</strong> de l'énergie → <strong>exothermique</strong>.</p>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-head"><span class="ex-num">EX 4</span><span class="ex-title">Choisir une technique de séparation</span></div>
+    <p class="ex-q">Comment récupérer séparément : (a) du sel dissous dans de l'eau — (b) de l'eau et de l'éthanol mélangés — (c) du sable dans de l'eau ?</p>
+    <div class="ex-sol">
+      <div class="sl">Solution</div>
+      <p class="step">(a) Sel dissous → <strong>évaporation</strong> du solvant (le sel reste).
+(b) Eau (100 °C) / éthanol (78 °C) miscibles → <strong>distillation</strong> (T d'ébullition différentes).
+(c) Sable insoluble → <strong>filtration</strong> (ou décantation puis filtration).</p>
+      <p>Le bon critère : miscibilité et différence de masse volumique ou de T d'ébullition.</p>
+    </div>
+  </div>
+
+</section>
+
+<!-- ════════ 04 EXERCICES ════════ -->
+<section class="panel" id="exos">
+  <h2 class="dh">Exercices</h2>
+  <p>Corrigés dépliables : cherche d'abord, puis vérifie.</p>
+
+  <details class="exo">
+    <summary><span class="exo-n">EX 1</span><span class="exo-q">Classe : (a) fer métallique, (b) eau gazeuse (eau + CO₂ dissous), (c) bronze, (d) ozone O₃, (e) vinaigrette secouée.</span><span class="exo-toggle"></span></summary>
+    <div class="exo-sol"><div class="sl">Correction</div>
+      <p class="step">(a) Fer → corps pur simple.
+(b) Eau gazeuse → mélange homogène (CO₂ dissous, 1 phase).
+(c) Bronze (alliage Cu-Sn) → mélange homogène.
+(d) O₃ → corps pur simple (1 élément, mais molécule à 3 atomes).
+(e) Vinaigrette → mélange hétérogène (huile + vinaigre se reséparent).</p></div>
+  </details>
+
+  <details class="exo">
+    <summary><span class="exo-n">EX 2</span><span class="exo-q">Complète : « Le passage liquide → gaz s'appelle la ____ ; il est ____thermique car il va vers plus de ____. »</span><span class="exo-toggle"></span></summary>
+    <div class="exo-sol"><div class="sl">Correction</div>
+      <p class="step">La <strong>vaporisation</strong> ; <strong>endo</strong>thermique ; vers plus de <strong>désordre</strong> (le gaz est plus désordonné que le liquide → absorbe de l'énergie).</p></div>
+  </details>
+
+  <details class="exo">
+    <summary><span class="exo-n">EX 3</span><span class="exo-q">On observe qu'un échantillon fond sur un intervalle de 5 °C (de 52 à 57 °C) au lieu d'un palier net. Que peut-on conclure ?</span><span class="exo-toggle"></span></summary>
+    <div class="exo-sol"><div class="sl">Correction</div>
+      <p class="step">L'absence de palier net (changement d'état sur un <em>intervalle</em>) indique qu'il ne s'agit <strong>pas d'un corps pur</strong> : c'est un <strong>mélange</strong> (ou un produit impur). Un corps pur fondrait à température constante.</p></div>
+  </details>
+
+  <details class="exo">
+    <summary><span class="exo-n">EX 4</span><span class="exo-q">Eau + glace dans un verre : combien d'espèces chimiques ? combien de phases ? est-ce un corps pur ou un mélange ?</span><span class="exo-toggle"></span></summary>
+    <div class="exo-sol"><div class="sl">Correction</div>
+      <p class="step"><strong>1 seule espèce</strong> (H₂O) → c'est un <strong>corps pur</strong>. Mais <strong>2 phases</strong> (solide + liquide) coexistent. Piège classique : « plusieurs phases » ≠ « mélange ». Pur/mélange se décide sur les <em>espèces</em>, pas sur les phases.</p></div>
+  </details>
+
+  <details class="exo">
+    <summary><span class="exo-n">EX 5</span><span class="exo-q">Classe ces propositions en VRAI / FAUX : (a) un gaz a un volume propre ; (b) un liquide est très compressible ; (c) la masse volumique d'un gaz est ~1000× plus faible que celle du liquide correspondant ; (d) un solide a une forme propre.</span><span class="exo-toggle"></span></summary>
+    <div class="exo-sol"><div class="sl">Correction</div>
+      <p class="step">(a) <strong>FAUX</strong> — le gaz occupe tout le récipient (pas de volume propre).
+(b) <strong>FAUX</strong> — le liquide est quasi incompressible.
+(c) <strong>VRAI</strong> — ordre de grandeur correct (vide inter-particulaire).
+(d) <strong>VRAI</strong>.</p></div>
+  </details>
+
+  <details class="exo">
+    <summary><span class="exo-n">EX 6</span><span class="exo-q">Pour séparer un mélange de limaille de fer et de sel de cuisine, propose une démarche complète.</span><span class="exo-toggle"></span></summary>
+    <div class="exo-sol"><div class="sl">Correction</div>
+      <p class="step">1) <strong>Aimant</strong> → le fer (ferromagnétique) est attiré, le sel non : on extrait le fer.
+2) Pour vérifier / récupérer le sel restant : dissoudre dans l'eau, puis <strong>filtrer</strong> (retire un éventuel résidu insoluble) et <strong>évaporer</strong> l'eau pour récupérer le sel cristallisé.
+On exploite ici une <em>propriété physique distinctive</em> (magnétisme) puis la solubilité.</p></div>
+  </details>
+
+</section>
+
+<!-- ════════ 05 QCM ════════ -->
+<section class="panel" id="qcm">
+  <h2 class="dh">QCM interactif</h2>
+  <p>Clique sur une réponse : la correction et l'explication apparaissent. Style ARES (une seule bonne réponse, sauf indication).</p>
+
+  <div class="qcm">
+    <div class="qcm-meta">Question 1 · style annales</div>
+    <div class="qcm-q">Parmi ces substances, laquelle est un <strong>corps pur composé</strong> ?</div>
+    <div class="opt" data-c="0"><span class="lt">A</span><span class="ot">Le dioxygène O₂</span></div>
+    <div class="opt" data-c="0"><span class="lt">B</span><span class="ot">L'air</span></div>
+    <div class="opt" data-c="1"><span class="lt">C</span><span class="ot">Le dioxyde de carbone CO₂</span></div>
+    <div class="opt" data-c="0"><span class="lt">D</span><span class="ot">L'eau salée</span></div>
+    <div class="qcm-exp"><strong>Réponse : C.</strong> CO₂ est une seule espèce formée de 2 éléments → corps pur composé. O₂ est un corps pur <em>simple</em> ; l'air et l'eau salée sont des mélanges homogènes.</div>
+  </div>
+
+  <div class="qcm">
+    <div class="qcm-meta">Question 2</div>
+    <div class="qcm-q">Un verre contient de l'eau liquide et des glaçons. Quelle affirmation est <strong>correcte</strong> ?</div>
+    <div class="opt" data-c="0"><span class="lt">A</span><span class="ot">C'est un mélange, car il y a deux phases</span></div>
+    <div class="opt" data-c="1"><span class="lt">B</span><span class="ot">C'est un corps pur présent sous deux phases</span></div>
+    <div class="opt" data-c="0"><span class="lt">C</span><span class="ot">C'est un mélange homogène</span></div>
+    <div class="opt" data-c="0"><span class="lt">D</span><span class="ot">C'est un corps pur sous une seule phase</span></div>
+    <div class="qcm-exp"><strong>Réponse : B.</strong> Une seule espèce chimique (H₂O) → corps pur ; mais solide + liquide coexistent → deux phases. Pur/mélange se décide sur les <em>espèces</em>, pas sur le nombre de phases.</div>
+  </div>
+
+  <div class="qcm">
+    <div class="qcm-meta">Question 3</div>
+    <div class="qcm-q">Le passage de l'état solide directement à l'état gazeux s'appelle :</div>
+    <div class="opt" data-c="0"><span class="lt">A</span><span class="ot">La fusion</span></div>
+    <div class="opt" data-c="0"><span class="lt">B</span><span class="ot">La vaporisation</span></div>
+    <div class="opt" data-c="1"><span class="lt">C</span><span class="ot">La sublimation</span></div>
+    <div class="opt" data-c="0"><span class="lt">D</span><span class="ot">La condensation solide</span></div>
+    <div class="qcm-exp"><strong>Réponse : C.</strong> Solide → gaz = sublimation (ex. : la glace carbonique CO₂, le givre qui disparaît sans fondre). Le passage inverse gaz → solide est la condensation solide / déposition.</div>
+  </div>
+
+  <div class="qcm">
+    <div class="qcm-meta">Question 4 · raisonnement énergétique</div>
+    <div class="qcm-q">Lequel de ces changements d'état est <strong>exothermique</strong> (libère de l'énergie) ?</div>
+    <div class="opt" data-c="0"><span class="lt">A</span><span class="ot">Fusion</span></div>
+    <div class="opt" data-c="1"><span class="lt">B</span><span class="ot">Liquéfaction</span></div>
+    <div class="opt" data-c="0"><span class="lt">C</span><span class="ot">Vaporisation</span></div>
+    <div class="opt" data-c="0"><span class="lt">D</span><span class="ot">Sublimation</span></div>
+    <div class="qcm-exp"><strong>Réponse : B.</strong> Liquéfaction = gaz → liquide, vers plus d'ordre → libère de l'énergie → exothermique. Les trois autres vont vers plus de désordre → endothermiques.</div>
+  </div>
+
+  <div class="qcm">
+    <div class="qcm-meta">Question 5 · « toutes fausses » possible</div>
+    <div class="qcm-q">À propos des trois états de la matière, quelle proposition est <strong>vraie</strong> ?</div>
+    <div class="opt" data-c="0"><span class="lt">A</span><span class="ot">Un gaz possède un volume propre mais pas de forme propre</span></div>
+    <div class="opt" data-c="0"><span class="lt">B</span><span class="ot">Un liquide est aussi compressible qu'un gaz</span></div>
+    <div class="opt" data-c="1"><span class="lt">C</span><span class="ot">Un solide possède à la fois une forme et un volume propres</span></div>
+    <div class="opt" data-c="0"><span class="lt">D</span><span class="ot">Toutes les propositions ci-dessus sont fausses</span></div>
+    <div class="qcm-exp"><strong>Réponse : C.</strong> A est faux (le gaz n'a pas de volume propre), B est faux (le liquide est quasi incompressible), donc C est la seule vraie — et D devient automatiquement faux. Toujours vérifier chaque proposition avant d'éliminer le « toutes fausses ».</div>
+  </div>
+
+  <div class="qcm">
+    <div class="qcm-meta">Question 6</div>
+    <div class="qcm-q">Pour séparer deux liquides miscibles ayant des températures d'ébullition différentes, on utilise :</div>
+    <div class="opt" data-c="0"><span class="lt">A</span><span class="ot">La décantation</span></div>
+    <div class="opt" data-c="0"><span class="lt">B</span><span class="ot">La filtration</span></div>
+    <div class="opt" data-c="1"><span class="lt">C</span><span class="ot">La distillation</span></div>
+    <div class="opt" data-c="0"><span class="lt">D</span><span class="ot">La chromatographie</span></div>
+    <div class="qcm-exp"><strong>Réponse : C.</strong> La distillation exploite la différence de T d'ébullition. La décantation sépare des liquides <em>non</em> miscibles ; la filtration sépare un solide d'un liquide.</div>
+  </div>
+
+</section>
+
+<!-- ════════ 06 ASTUCES ════════ -->
+<section class="panel" id="astuces">
+  <h2 class="dh">Astuces &amp; moyens mnémotechniques</h2>
+
+  <h3 class="sh">Les 6 changements d'état sans les confondre</h3>
+  <div class="callout">
+    <p>Ne mémorise <strong>pas</strong> les six noms isolément. Retiens deux choses :<br>
+    ① Le <strong>sens énergétique</strong> : « <em>vers le gaz, on absorbe</em> » (endo) ; « <em>vers le solide, on libère</em> » (exo).<br>
+    ② Les <strong>trois préfixes faciles</strong> : <em>fusion</em> (fondre, S→L), <em>vaporisation</em> (devenir vapeur, L→G), <em>sublimation</em> (S→G direct). Les trois inverses se déduisent.</p>
+  </div>
+
+  <h3 class="sh">Pur vs mélange : compter en deux temps</h3>
+  <div class="callout">
+    <p><strong>Étape 1 — combien d'espèces ?</strong> Une → corps pur. Plusieurs → mélange.<br>
+    <strong>Étape 2 — combien de phases ?</strong> (seulement si mélange) Une → homogène. Plusieurs → hétérogène.<br>
+    Le piège « eau + glace » se désamorce ainsi : 1 espèce → pur, peu importe les 2 phases.</p>
+  </div>
+
+  <h3 class="sh">Le palier = carte d'identité du corps pur</h3>
+  <div class="warnbox">
+    <p><strong>Palier horizontal net</strong> sur une courbe de chauffage → <strong>corps pur</strong>. <strong>Pente / intervalle</strong> de fusion → <strong>mélange ou impureté</strong>. C'est le test le plus rapide pour trancher dans un QCM.</p>
+  </div>
+
+  <h3 class="sh">Homogène ≠ « un seul ingrédient »</h3>
+  <div class="callout">
+    <p>L'air, l'eau salée, le bronze sont <em>homogènes</em> alors qu'ils contiennent plusieurs espèces : « homogène » veut dire <strong>une seule phase visible</strong>, pas « pur ». Ne jamais confondre <em>homogène</em> (1 phase) et <em>corps pur</em> (1 espèce).</p>
+  </div>
+
+  <h3 class="sh">Solide / liquide / gaz en un coup d'œil</h3>
+  <div class="advbox">
+    <span class="lab">Réflexe</span>
+    <p><strong>Forme + volume</strong> propres = solide. <strong>Volume</strong> propre seul = liquide. <strong>Ni l'un ni l'autre</strong> = gaz. Et la compressibilité augmente du solide vers le gaz, à mesure que le vide entre particules grandit.</p>
+  </div>
+
+  <div class="navfoot">
+    <a href="Module_C_index.html">← Index du module</a>
+    <a href="Module_C_Chapitre_2.html">C2 · Le gaz parfait →</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>Chapitre C1 · États de la matière, corps purs &amp; mélanges</p>
+  <p><a href="Module_C_index.html">Retour à l'index du Module C</a></p>
+</footer>
+
+<script>
+// --- Onglets ---
+const tabs=document.querySelectorAll('.tab');
+const panels=document.querySelectorAll('.panel');
+tabs.forEach(t=>t.addEventListener('click',()=>{
+  tabs.forEach(x=>x.classList.remove('active'));
+  panels.forEach(p=>p.classList.remove('active'));
+  t.classList.add('active');
+  document.getElementById(t.dataset.p).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}));
+// --- Moteur QCM ---
+document.querySelectorAll('.qcm').forEach(q=>{
+  const opts=q.querySelectorAll('.opt');
+  opts.forEach(o=>o.addEventListener('click',()=>{
+    if(q.classList.contains('answered'))return;
+    q.classList.add('answered');
+    opts.forEach(x=>{
+      if(x.dataset.c==='1')x.classList.add('correct');
+    });
+    if(o.dataset.c!=='1')o.classList.add('wrong');
+  }));
+});
+</script>
+</body>
+</html>

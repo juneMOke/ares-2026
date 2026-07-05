@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module G · Chapitre 4 — Titrages &amp; équivalence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..900,0..100&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAF6F0;--bg-card:#F4EEE3;--bg-elevated:#FFFCF7;--bg-warm:#EFE6D6;
+  --ink:#1A1612;--ink-soft:#3D3833;--ink-muted:#7A736B;--ink-faint:#B5AEA4;
+  --accent:#1B3A4B;--accent-soft:#2D5366;--accent-tint:#E0E8EC;
+  --warn:#B14E3A;--warn-soft:#D17A66;--warn-tint:#F5E2DC;
+  --valid:#4F6E55;--valid-soft:#7A9180;--valid-tint:#E3EBE2;
+  --gold:#A68B3F;--gold-deep:#7d6726;--gold-tint:#F2E9CC;
+  --crit:#8B2F1E;--crit-tint:#F0DAD4;
+  --rule:rgba(26,22,18,0.10);--rule-soft:rgba(26,22,18,0.04);
+  --shadow:0 1px 2px rgba(26,22,18,0.04),0 4px 16px rgba(26,22,18,0.04);
+  --shadow-lg:0 4px 12px rgba(26,22,18,0.06),0 24px 48px rgba(26,22,18,0.08);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(circle at 15% 5%,rgba(177,78,58,0.04) 0%,transparent 45%),radial-gradient(circle at 85% 95%,rgba(27,58,75,0.04) 0%,transparent 45%);min-height:100vh}
+.display-lg{font-family:'Fraunces',Georgia,serif;font-weight:400;font-variation-settings:"opsz" 96;font-size:clamp(2rem,4.5vw,3.25rem);line-height:1.05;letter-spacing:-0.02em}
+.display-md{font-family:'Fraunces',Georgia,serif;font-weight:500;font-variation-settings:"opsz" 48;font-size:clamp(1.5rem,2.8vw,2.1rem);line-height:1.15;letter-spacing:-0.015em}
+.display-sm{font-family:'Fraunces',Georgia,serif;font-weight:500;font-variation-settings:"opsz" 24;font-size:1.35rem;line-height:1.2}
+.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:0.72rem;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:var(--ink-muted)}
+h3.sub{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:1.5rem;margin:2.5rem 0 1rem;color:var(--ink);letter-spacing:-0.01em}
+h4.sub{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:1.15rem;margin:1.75rem 0 0.75rem;color:var(--accent)}
+p{margin-bottom:1.1rem;color:var(--ink-soft)}
+strong{color:var(--ink);font-weight:600}em{color:var(--accent-soft);font-style:italic}
+.mono{font-family:'IBM Plex Mono',monospace;font-size:0.85em;background:var(--bg-warm);padding:0.1em 0.4em;border-radius:3px;color:var(--accent)}
+.lede{font-family:'Fraunces',serif;font-weight:300;font-size:1.2rem;color:var(--ink-soft)}
+.container{max-width:1080px;margin:0 auto;padding:0 clamp(1.2rem,4vw,2.5rem)}
+.chap-head{padding:clamp(2rem,5vw,3.5rem) 0 1.5rem;border-bottom:1px solid var(--rule);position:relative}
+.chap-head::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--warn),transparent)}
+.crumb{display:flex;align-items:center;gap:0.6rem;font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:var(--ink-muted);margin-bottom:1.25rem;flex-wrap:wrap}
+.crumb a{color:var(--accent);text-decoration:none}.crumb a:hover{text-decoration:underline}.crumb span{color:var(--ink-faint)}
+.head-row{display:flex;align-items:flex-start;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
+.badge{font-family:'IBM Plex Mono',monospace;font-size:0.7rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;padding:0.4rem 0.8rem;border-radius:4px;white-space:nowrap;display:inline-block}
+.badge-moy{background:var(--gold-tint);color:var(--gold-deep);border:1px solid var(--gold)}
+.badge-ele{background:var(--warn-tint);color:var(--warn);border:1px solid var(--warn-soft)}
+.badge-crit{background:var(--crit-tint);color:var(--crit);border:1px solid var(--crit)}
+.chap-sub{font-family:'Fraunces',Georgia,serif;font-weight:300;font-style:italic;font-size:clamp(1rem,1.8vw,1.25rem);color:var(--ink-soft);margin-top:0.75rem;max-width:640px}
+.tabbar{position:sticky;top:0;z-index:40;background:rgba(250,246,240,0.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule);margin-bottom:2.5rem}
+.tabs{display:flex;gap:0.25rem;overflow-x:auto;padding:0.5rem 0;scrollbar-width:thin}
+.tab{font-family:'IBM Plex Mono',monospace;font-size:0.78rem;font-weight:500;letter-spacing:0.04em;color:var(--ink-muted);background:none;border:none;padding:0.6rem 0.9rem;border-radius:5px;cursor:pointer;white-space:nowrap;transition:all 0.15s ease;display:flex;align-items:center;gap:0.45rem}
+.tab:hover{background:var(--bg-warm);color:var(--ink-soft)}.tab.active{background:var(--accent);color:#FAF6F0}
+.tab-n{font-size:0.68rem;opacity:0.6}.tab.active .tab-n{opacity:0.85}
+.panel{display:none;animation:fade 0.4s ease}.panel.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.panel-pad{padding-bottom:4rem}
+.callout{background:var(--accent-tint);border-left:4px solid var(--accent);padding:1.1rem 1.4rem;border-radius:0 6px 6px 0;margin:1.5rem 0}
+.callout p{margin:0;color:var(--accent-soft);font-size:0.95rem}.callout p strong{color:var(--accent)}
+.callout.warn{background:var(--warn-tint);border-left-color:var(--warn)}.callout.warn p{color:var(--warn)}.callout.warn p strong{color:var(--warn)}
+.callout.gold{background:var(--gold-tint);border-left-color:var(--gold)}.callout.gold p{color:var(--gold-deep)}.callout.gold p strong{color:var(--gold-deep)}
+.callout.valid{background:var(--valid-tint);border-left-color:var(--valid)}.callout.valid p{color:var(--valid)}.callout.valid p strong{color:#3c553f}
+ul.clean,ol.clean{padding-left:0;margin:1rem 0;list-style:none}
+ul.clean li{position:relative;padding-left:1.5rem;margin-bottom:0.6rem;color:var(--ink-soft)}
+ul.clean li::before{content:"";position:absolute;left:0;top:0.65em;width:0.55rem;height:1px;background:var(--accent)}
+ol.steps{counter-reset:st;padding-left:0;margin:1.25rem 0;list-style:none}
+ol.steps li{position:relative;padding-left:2.6rem;margin-bottom:0.85rem;color:var(--ink-soft);min-height:1.8rem}
+ol.steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:-0.05em;width:1.8rem;height:1.8rem;background:var(--accent);color:#FAF6F0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:0.85rem;font-weight:600}
+.fbox{background:var(--ink);color:#E8E2D6;border-radius:8px;padding:1.5rem 1.6rem;margin:1.5rem 0;box-shadow:var(--shadow-lg);position:relative;overflow:hidden}
+.fbox::before{content:"";position:absolute;top:0;left:0;width:70px;height:70px;background:linear-gradient(135deg,var(--accent) 0%,transparent 70%);opacity:0.35}
+.fbox-label{font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:0.85rem;position:relative}
+.fbox-eq{font-family:'IBM Plex Mono',monospace;font-size:1.1rem;color:#FAF6F0;line-height:1.9;font-weight:500}
+.fbox-eq .big{font-size:1.3rem}
+.fbox-frac{display:inline-block;text-align:center;vertical-align:middle;margin:0 0.3rem}
+.fbox-frac .num{display:block;border-bottom:1.5px solid #B9B1A2;padding:0 0.5rem 0.15rem}
+.fbox-frac .den{display:block;padding:0.15rem 0.5rem 0}
+.fbox-note{font-family:'IBM Plex Mono',monospace;font-size:0.8rem;color:#B9B1A2;margin-top:0.85rem;line-height:1.6}
+.fbox-note em{color:var(--warn-soft);font-style:normal;font-weight:500}
+.fbox-grid{display:grid;gap:0.6rem;margin-top:0.5rem}.unit{color:var(--gold);font-size:0.82rem}
+.table-wrap{overflow-x:auto;margin:1.5rem 0;border-radius:6px;background:var(--bg-elevated);border:1px solid var(--rule);box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;font-size:0.9rem}
+thead{background:var(--accent);color:#FAF6F0}
+th{padding:0.8rem 0.95rem;text-align:left;font-family:'IBM Plex Mono',monospace;font-size:0.68rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;white-space:nowrap}
+td{padding:0.75rem 0.95rem;border-bottom:1px solid var(--rule-soft);color:var(--ink-soft);vertical-align:top}
+tbody tr:last-child td{border-bottom:none}tbody tr:hover{background:var(--bg-warm)}
+td.mono,th.mono{font-family:'IBM Plex Mono',monospace}
+.bilan-wrap{overflow-x:auto;margin:1.5rem 0;border-radius:8px;border:1px solid var(--accent);box-shadow:var(--shadow-lg)}
+table.bilan{width:100%;border-collapse:collapse;font-family:'IBM Plex Mono',monospace;font-size:0.88rem;background:var(--bg-elevated)}
+table.bilan th{background:var(--accent);color:#FAF6F0;text-align:center;padding:0.7rem 0.85rem;font-size:0.82rem;letter-spacing:0.02em;text-transform:none}
+table.bilan th.rowlab{background:var(--accent-soft);text-align:left}
+table.bilan td{text-align:center;padding:0.7rem 0.85rem;border-bottom:1px solid var(--rule);border-left:1px solid var(--rule-soft);font-weight:500;color:var(--ink)}
+table.bilan td.rowlab{text-align:left;background:var(--bg-warm);color:var(--ink-soft);font-weight:500;white-space:nowrap;border-left:none}
+table.bilan tr:last-child td{border-bottom:none}
+.bilan .lim{background:var(--crit-tint);color:var(--crit);font-weight:600}.bilan .exc{background:var(--gold-tint);color:var(--gold-deep);font-weight:600}
+.ex{background:var(--bg-elevated);border:1px solid var(--rule);border-radius:8px;padding:1.5rem 1.6rem;margin-bottom:1.4rem;box-shadow:var(--shadow)}
+.ex-head{display:flex;align-items:baseline;gap:0.8rem;margin-bottom:0.9rem;padding-bottom:0.7rem;border-bottom:1px solid var(--rule)}
+.ex-n{font-family:'Fraunces',Georgia,serif;font-weight:300;font-variation-settings:"opsz" 72;font-size:1.9rem;line-height:1;color:var(--accent);font-feature-settings:"lnum" 1}
+.ex-title{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:1.12rem;color:var(--ink);flex:1}
+.ex-statement{background:var(--bg-warm);border-radius:5px;padding:0.9rem 1.1rem;margin-bottom:1rem;font-size:0.96rem;color:var(--ink-soft)}
+.ex-statement strong{color:var(--ink)}
+.ex-sol{font-size:0.95rem}
+.ex-sol h5{font-family:'IBM Plex Mono',monospace;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);margin:1.1rem 0 0.5rem;font-weight:600}
+.calc{font-family:'IBM Plex Mono',monospace;font-size:0.9rem;background:var(--bg-card);border-left:3px solid var(--accent-soft);padding:0.7rem 1rem;margin:0.6rem 0;border-radius:0 4px 4px 0;line-height:1.8;color:var(--ink-soft);overflow-x:auto}
+.calc .res{color:var(--valid);font-weight:600}.calc .lim{color:var(--crit);font-weight:600}
+.ex-answer{background:var(--valid-tint);border-left:4px solid var(--valid);padding:0.8rem 1.1rem;border-radius:0 5px 5px 0;margin-top:1rem;font-size:0.95rem;color:#3c553f}
+.ex-answer strong{color:#2f432f}
+.exo{background:var(--bg-elevated);border:1px solid var(--rule);border-radius:8px;margin-bottom:1rem;box-shadow:var(--shadow);overflow:hidden}
+.exo summary{padding:1.1rem 1.4rem;cursor:pointer;font-size:0.97rem;color:var(--ink);list-style:none;display:flex;align-items:flex-start;gap:0.8rem;transition:background 0.15s ease}
+.exo summary:hover{background:var(--bg-warm)}.exo summary::-webkit-details-marker{display:none}
+.exo-tag{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;font-weight:600;color:#FAF6F0;background:var(--accent);padding:0.25rem 0.55rem;border-radius:4px;white-space:nowrap;flex-shrink:0}
+.exo-q{flex:1}.exo-q .src{font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:var(--ink-muted);display:block;margin-top:0.3rem}
+.exo summary::after{content:"+";font-family:'IBM Plex Mono',monospace;font-size:1.2rem;color:var(--accent);flex-shrink:0;transition:transform 0.2s}
+.exo[open] summary::after{content:"−"}
+.exo-body{padding:0 1.4rem 1.3rem;border-top:1px solid var(--rule);font-size:0.93rem}
+.exo-body h5{font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--valid);margin:1rem 0 0.5rem;font-weight:600}
+.qcm-intro{background:var(--bg-card);border-radius:8px;padding:1.3rem 1.5rem;margin-bottom:1.75rem;border:1px solid var(--rule)}
+.q{background:var(--bg-elevated);border:1px solid var(--rule);border-radius:8px;padding:1.4rem 1.5rem;margin-bottom:1.1rem;box-shadow:var(--shadow)}
+.q-head{display:flex;gap:0.7rem;margin-bottom:1rem}
+.q-n{font-family:'IBM Plex Mono',monospace;font-size:0.78rem;font-weight:600;color:#FAF6F0;background:var(--accent);width:1.7rem;height:1.7rem;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.q-text{font-size:0.97rem;color:var(--ink);font-weight:500;flex:1}
+.q-text .src{font-family:'IBM Plex Mono',monospace;font-size:0.7rem;color:var(--ink-muted);font-weight:400;display:block;margin-top:0.3rem}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:0.7rem 1rem;margin-bottom:0.55rem;font-size:0.93rem;color:var(--ink-soft);cursor:pointer;font-family:inherit;transition:all 0.15s ease;display:flex;gap:0.6rem;align-items:flex-start}
+.opt:hover{border-color:var(--accent-soft);background:var(--bg-warm)}
+.opt .ltr{font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--accent);flex-shrink:0}
+.opt.correct{background:var(--valid-tint);border-color:var(--valid);color:#3c553f}.opt.correct .ltr{color:var(--valid)}
+.opt.wrong{background:var(--warn-tint);border-color:var(--warn);color:var(--warn)}.opt.wrong .ltr{color:var(--warn)}
+.opt.disabled{cursor:default;pointer-events:none;opacity:0.65}.opt.disabled.correct,.opt.disabled.wrong{opacity:1}
+.q-exp{margin-top:0.8rem;padding:0.85rem 1.1rem;background:var(--accent-tint);border-left:3px solid var(--accent);border-radius:0 5px 5px 0;font-size:0.9rem;color:var(--accent-soft);display:none}
+.q-exp.show{display:block;animation:fade 0.3s ease}.q-exp strong{color:var(--accent)}
+.scorebar{position:sticky;bottom:0;background:rgba(250,246,240,0.95);backdrop-filter:blur(10px);border-top:1px solid var(--rule);padding:1rem 0;margin-top:2rem}
+.scorebar-inner{display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap}
+.score-txt{font-family:'IBM Plex Mono',monospace;font-size:0.85rem;color:var(--ink);font-weight:500}.score-txt b{color:var(--accent);font-size:1.05rem}
+.progress{flex:1;min-width:140px;height:8px;background:var(--bg-warm);border-radius:99px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--valid));border-radius:99px;transition:width 0.4s ease}
+.btn-reset{font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:var(--accent);background:none;border:1px solid var(--accent);border-radius:5px;padding:0.4rem 0.8rem;cursor:pointer;transition:all 0.15s}
+.btn-reset:hover{background:var(--accent);color:#FAF6F0}
+.mnemo{background:var(--bg-elevated);border:1px solid var(--rule);border-radius:8px;padding:1.4rem 1.6rem;margin-bottom:1.2rem;box-shadow:var(--shadow)}
+.mnemo-h{display:flex;align-items:center;gap:0.7rem;margin-bottom:0.8rem}
+.mnemo-ic{width:2.1rem;height:2.1rem;background:var(--gold-tint);border:1px solid var(--gold);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.mnemo-t{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:1.1rem;color:var(--ink)}
+.mnemo p{margin-bottom:0.6rem}.mnemo p:last-child{margin-bottom:0}
+.burette{display:flex;justify-content:center;margin:1.5rem 0}
+.chap-nav{display:flex;justify-content:space-between;gap:1rem;padding:2rem 0 1rem;border-top:1px solid var(--rule);margin-top:1rem;flex-wrap:wrap}
+.chap-nav a{font-family:'IBM Plex Mono',monospace;font-size:0.8rem;color:var(--accent);text-decoration:none;padding:0.7rem 1.1rem;border:1px solid var(--rule);border-radius:6px;transition:all 0.15s;background:var(--bg-elevated)}
+.chap-nav a:hover{background:var(--accent);color:#FAF6F0;border-color:var(--accent)}.chap-nav a.next{margin-left:auto}
+footer{padding:2.5rem 0 3rem;text-align:center;border-top:1px solid var(--rule)}
+footer p{font-family:'IBM Plex Mono',monospace;font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-muted);margin:0}
+@media print{.tabbar,.scorebar,.chap-nav{display:none}.panel{display:block!important}}
+</style>
+</head>
+<body>
+<style>
+.ares-nav{position:static;background:#FFFCF7;border-bottom:1px solid rgba(26,22,18,0.10);font-family:'IBM Plex Sans',system-ui,sans-serif;}
+.ares-nav-inner{max-width:1080px;margin:0 auto;padding:9px clamp(1rem,4vw,2rem);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+.ares-nav-home{font-weight:600;font-size:14.5px;color:#1A1612;text-decoration:none;letter-spacing:-0.01em;display:flex;align-items:center;gap:7px;}
+.ares-nav-links{display:flex;gap:3px;flex-wrap:wrap;align-items:center;}
+.ares-nav-links .sep{color:#B5AEA4;font-size:12px;padding:0 3px;}
+.ares-nav-links a{font-size:13px;font-weight:600;color:#3D3833;text-decoration:none;padding:5px 11px;border-radius:999px;transition:background .15s ease,color .15s ease;line-height:1.1;}
+.ares-nav-links a:hover{background:#EFE6D6;color:#1A1612;}
+.ares-nav-links a.active{background:#1B3A4B;color:#FFFCF7;}
+.ares-nav-links a.ares-home-link{color:#1B3A4B;}
+@media (max-width:640px){.ares-nav-inner{padding:8px 14px;gap:8px;}.ares-nav-home{font-size:13.5px;}.ares-nav-links a{padding:5px 9px;font-size:12.5px;}}
+</style>
+
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="../index.html">⚗️ Chimie · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <span class="sep">·</span>
+    <a class="ares-home-link" href="../index.html">Accueil</a>
+    <span class="sep">·</span>
+    <a href="../Module%20A/Module_A_index.html" title="Module A — Fondamentaux & grandeurs">A</a>
+    <a href="../Module%20B/Module_B_index.html" title="Module B — Structure de la matière">B</a>
+    <a href="../Module%20C/Module_C_index.html" title="Module C — États de la matière & gaz">C</a>
+    <a href="../Module%20D/Module_D_index.html" title="Module D — Solutions & électrolytes">D</a>
+    <a href="../Module%20E/Module_E_index.html" title="Module E — Nomenclature & fonctions chimiques">E</a>
+    <a href="../Module%20F/Module_F_index.html" title="Module F — Réaction chimique — aspect qualitatif">F</a>
+    <a href="Module_G_index.html" class="active" title="Module G — Réaction chimique — aspect quantitatif">G</a>
+    <a href="../Module%20H/module-H-index.html" title="Module H — Équilibre chimique">H</a>
+  </div>
+</div></nav>
+
+
+<header class="chap-head">
+  <div class="container">
+    <div class="crumb"><a href="Module_G_index.html">Module G · Réaction quantitative</a><span>›</span><span>Chapitre 4</span></div>
+    <div class="head-row">
+      <div>
+        <div class="eyebrow">Chapitre 4 · Stœchiométrie appliquée</div>
+        <h1 class="display-lg" style="margin-top:0.4rem">Titrages &amp; équivalence</h1>
+        <p class="chap-sub">Un cas particulier du bilan stœchiométrique : <em>déterminer une concentration inconnue</em> par réaction exacte avec une solution connue.</p>
+      </div>
+      <span class="badge badge-ele">Criticité élevée</span>
+    </div>
+  </div>
+</header>
+
+<div class="tabbar">
+  <div class="container">
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-p="cours"><span class="tab-n">01</span>Cours</button>
+      <button class="tab" data-p="formules"><span class="tab-n">02</span>Formules &amp; repères</button>
+      <button class="tab" data-p="exemples"><span class="tab-n">03</span>Exemples résolus</button>
+      <button class="tab" data-p="exos"><span class="tab-n">04</span>Exercices</button>
+      <button class="tab" data-p="qcm"><span class="tab-n">05</span>QCM</button>
+      <button class="tab" data-p="mnemo"><span class="tab-n">06</span>Astuces &amp; mnémo</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- ════════ 01 COURS ════════ -->
+<section class="panel active panel-pad" id="cours">
+
+  <p class="lede" style="margin-bottom:1.5rem">Titrer une solution, c'est <strong>déterminer sa concentration inconnue</strong> en la faisant réagir exactement avec une solution de concentration connue. C'est un <em>problème stœchiométrique déguisé</em> — le même tableau qu'aux chapitres précédents.</p>
+
+  <h3 class="sub">1 · Le vocabulaire (UNamur)</h3>
+  <ul class="clean">
+    <li><strong>Solution titrée</strong> — celle dont on cherche la concentration <span class="mono">C<sub>titrée</sub></span> (volume connu <span class="mono">V<sub>titré</sub></span>).</li>
+    <li><strong>Titrant</strong> — la solution de concentration <em>connue</em> <span class="mono">C<sub>titrant</sub></span> qu'on ajoute progressivement.</li>
+    <li><strong>Équivalence</strong> — l'instant où le titrant a réagi <em>exactement</em> avec toute la quantité présente dans la solution titrée. On mesure alors le volume de titrant versé <span class="mono">V<sub>titrant</sub></span>.</li>
+  </ul>
+  <div class="callout">
+    <p><strong>Idée-clé.</strong> À l'équivalence, ni excès ni défaut : les deux réactifs sont en proportions <em>exactement stœchiométriques</em>. C'est ce point précis qui permet de remonter à l'inconnue.</p>
+  </div>
+
+  <h3 class="sub">2 · La méthode en 3 étapes (syllabus)</h3>
+  <p>Identique à la stœchiométrie générale, appliquée à l'équivalence :</p>
+  <ol class="steps">
+    <li><strong>Quantité de titrant</strong> versée à l'équivalence : <span class="mono">n<sub>titrant</sub> = C<sub>titrant</sub> · V<sub>titrant</sub></span>.</li>
+    <li><strong>Lire les coefficients</strong> de l'équation pondérée pour passer à la quantité dans la solution titrée : <span class="mono">n<sub>titrée</sub></span> via <span class="mono">n<sub>B</sub>/n<sub>A</sub> = b/a</span>.</li>
+    <li><strong>Concentration cherchée</strong> : <span class="mono">C<sub>titrée</sub> = n<sub>titrée</sub> / V<sub>titré</sub></span>.</li>
+  </ol>
+  <div class="callout gold">
+    <p><strong>Avant tout :</strong> écrire et <em>pondérer</em> l'équation de la réaction (acide-base ou rédox). C'est elle qui fournit le rapport b/a de l'étape 2 — l'âme du titrage.</p>
+  </div>
+
+  <h3 class="sub">3 · Le piège-roi : les polyacides et polybases (facteur z)</h3>
+  <p>Un <strong>diacide</strong> (H₂SO₄) libère <em>2</em> H⁺ ; il consomme donc <em>2 fois plus</em> de base qu'un monoacide. C'est le piège n°1 des titrages, présent dans l'exemple même du syllabus :</p>
+  <div class="fbox">
+    <div class="fbox-label">Exemple du syllabus — diacide</div>
+    <div class="fbox-eq">H₂SO₄ + <span style="color:#d99">2</span> NaOH → Na₂SO₄ + 2 H₂O</div>
+    <div class="fbox-note">1 mole de H₂SO₄ réagit avec <em>2 moles</em> de NaOH.<br>→ n(H₂SO₄) = n(NaOH) / 2  (et non = n(NaOH) !)</div>
+  </div>
+  <p>On appelle <span class="mono">z</span> le <strong>nombre de H⁺ (acide) ou OH⁻ (base)</strong> mis en jeu par molécule. Il pilote le rapport stœchiométrique. Exemples : HCl → z = 1 ; H₂SO₄ → z = 2 ; H₃PO₄ → z = 3 ; NaOH → z = 1 ; Ca(OH)₂ → z = 2.</p>
+
+  <h3 class="sub">4 · La formule-éclair des titrages acide-base</h3>
+  <p>À l'équivalence d'un titrage acide-base, la quantité de H⁺ apportée par l'acide égale la quantité de OH⁻ apportée par la base :</p>
+  <div class="fbox">
+    <div class="fbox-label">Relation d'équivalence acide-base</div>
+    <div class="fbox-eq big">z<sub>A</sub> · C<sub>A</sub> · V<sub>A</sub> = z<sub>B</sub> · C<sub>B</sub> · V<sub>B</sub></div>
+    <div class="fbox-note">z = nombre de H⁺ (acide) ou OH⁻ (base) par molécule.<br>Pour un monoacide + monobase (z = 1 partout) : C<sub>A</sub>V<sub>A</sub> = C<sub>B</sub>V<sub>B</sub>.<br><em>Ne pas oublier les z pour les polyacides/polybases !</em></div>
+  </div>
+  <div class="callout warn">
+    <p><strong>Attention.</strong> La formule simplifiée <span class="mono">C<sub>A</sub>V<sub>A</sub> = C<sub>B</sub>V<sub>B</sub></span> n'est valable que si z = 1 des deux côtés. Avec H₂SO₄, oublier le z<sub>A</sub> = 2 fausse le résultat d'un facteur 2. En cas de doute, repasser par la méthode en 3 étapes (toujours juste).</p>
+  </div>
+
+  <h3 class="sub">5 · Les titrages rédox</h3>
+  <p>Le principe est identique, mais la réaction est une oxydoréduction : le z devient le <strong>nombre d'électrons échangés</strong> par chaque espèce (cf. Module F, équilibrage rédox). À l'équivalence, le nombre d'électrons cédés = nombre d'électrons captés.</p>
+  <p>Exemple classique : titrage du fer(II) par le permanganate en milieu acide :</p>
+  <div class="fbox">
+    <div class="fbox-label">Titrage rédox — permanganate / fer(II)</div>
+    <div class="fbox-eq" style="font-size:0.98rem">MnO₄⁻ + 5 Fe²⁺ + 8 H⁺ → Mn²⁺ + 5 Fe³⁺ + 4 H₂O</div>
+    <div class="fbox-note">Rapport-clé : 1 MnO₄⁻ pour <em>5</em> Fe²⁺.<br>→ n(Fe²⁺) = 5 × n(MnO₄⁻) à l'équivalence.</div>
+  </div>
+  <div class="callout">
+    <p><strong>Lecture de la table.</strong> Pour un titrage rédox, l'équation pondérée (et donc le rapport) vient de l'équilibrage des demi-réactions à partir des potentiels E° fournis (Module F). Le calcul stœchiométrique, lui, est identique à un titrage acide-base.</p>
+  </div>
+
+</section>
+
+<!-- ════════ 02 FORMULES ════════ -->
+<section class="panel panel-pad" id="formules">
+  <h3 class="sub" style="margin-top:0.5rem">La chaîne de résolution</h3>
+  <div class="fbox">
+    <div class="fbox-label">Étape 1 — quantité de titrant à l'équivalence</div>
+    <div class="fbox-eq big">n<sub>titrant</sub> = C<sub>titrant</sub> · V<sub>titrant</sub></div>
+    <div class="fbox-note">C <span class="unit">[mol/L]</span> · V <span class="unit">[L]</span> → n <span class="unit">[mol]</span> · <em>convertir mL → L</em></div>
+  </div>
+  <div class="fbox">
+    <div class="fbox-label">Étape 2 — passer à la solution titrée (rapport b/a)</div>
+    <div class="fbox-eq big">n<sub>titrée</sub> = (coeff<sub>titrée</sub> / coeff<sub>titrant</sub>) × n<sub>titrant</sub></div>
+    <div class="fbox-note">Lu sur l'équation pondérée. C'est ici que se joue le facteur z des polyacides.</div>
+  </div>
+  <div class="fbox">
+    <div class="fbox-label">Étape 3 — concentration cherchée</div>
+    <div class="fbox-eq big">C<sub>titrée</sub> =
+      <span class="fbox-frac"><span class="num">n<sub>titrée</sub></span><span class="den">V<sub>titré</sub></span></span></div>
+  </div>
+
+  <h3 class="sub">La formule-éclair (acide-base)</h3>
+  <div class="fbox">
+    <div class="fbox-label">À l'équivalence</div>
+    <div class="fbox-eq big">z<sub>A</sub> · C<sub>A</sub> · V<sub>A</sub> = z<sub>B</sub> · C<sub>B</sub> · V<sub>B</sub></div>
+    <div class="fbox-note">z = H⁺ par acide / OH⁻ par base. Monoacide+monobase → C<sub>A</sub>V<sub>A</sub> = C<sub>B</sub>V<sub>B</sub>.</div>
+  </div>
+
+  <h3 class="sub">Le facteur z des espèces courantes</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Espèce</th><th>Type</th><th>z (H⁺ ou OH⁻)</th></tr></thead>
+      <tbody>
+        <tr><td>HCl, HNO₃</td><td>monoacide</td><td class="mono">1</td></tr>
+        <tr><td>H₂SO₄</td><td>diacide</td><td class="mono">2</td></tr>
+        <tr><td>H₃PO₄</td><td>triacide</td><td class="mono">3</td></tr>
+        <tr><td>NaOH, KOH</td><td>monobase</td><td class="mono">1</td></tr>
+        <tr><td>Ca(OH)₂, Mg(OH)₂</td><td>dibase</td><td class="mono">2</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout valid">
+    <p><strong>Repère.</strong> Le volume à l'équivalence d'un diacide est <em>la moitié</em> de celui d'un monoacide à concentration égale (il faut 2× plus de base, mais on en cherche la quantité). En cas de doute sur le sens : la méthode en 3 étapes ne ment jamais.</p>
+  </div>
+</section>
+
+<!-- ════════ 03 EXEMPLES ════════ -->
+<section class="panel panel-pad" id="exemples">
+  <p style="margin-bottom:1.5rem">Six exemples : monoacide simple, diacide du syllabus, dibase, formule-éclair, titrage rédox, et calcul du volume à l'équivalence.</p>
+
+  <!-- EX 1 -->
+  <div class="ex">
+    <div class="ex-head"><span class="ex-n">1</span><span class="ex-title">Titrage monoacide — HCl par NaOH</span></div>
+    <div class="ex-statement">On titre <strong>25,0 mL de HCl</strong> de concentration inconnue. L'équivalence est atteinte après ajout de <strong>20,0 mL de NaOH 0,100 M</strong>. HCl + NaOH → NaCl + H₂O. Concentration du HCl ?</div>
+    <div class="ex-sol">
+      <h5>Étape 1 — n(titrant)</h5>
+      <div class="calc">n(NaOH) = 0,100 × 20,0·10⁻³ = 2,00·10⁻³ mol</div>
+      <h5>Étape 2 — rapport 1:1</h5>
+      <div class="calc">n(HCl) = n(NaOH) = 2,00·10⁻³ mol</div>
+      <h5>Étape 3 — concentration</h5>
+      <div class="calc">C(HCl) = 2,00·10⁻³ / 25,0·10⁻³ = <span class="res">0,080 M</span></div>
+      <div class="ex-answer"><strong>C(HCl) = 0,080 M.</strong> Vérif éclair : C<sub>A</sub>V<sub>A</sub> = C<sub>B</sub>V<sub>B</sub> → C<sub>A</sub> = 0,100×20/25 = 0,080 M ✓.</div>
+    </div>
+  </div>
+
+  <!-- EX 2 -->
+  <div class="ex">
+    <div class="ex-head"><span class="ex-n">2</span><span class="ex-title">Diacide — exemple exact du syllabus</span></div>
+    <div class="ex-statement">Pour neutraliser complètement <strong>10,0 mL d'acide sulfurique</strong>, il faut <strong>12,8 mL de NaOH 0,520 M</strong>. H₂SO₄ + 2 NaOH → Na₂SO₄ + 2 H₂O. Concentration de l'acide ?</div>
+    <div class="ex-sol">
+      <h5>Étape 1 — n(NaOH)</h5>
+      <div class="calc">n(NaOH) = 0,520 × 12,8·10⁻³ = 6,66·10⁻³ mol</div>
+      <h5>Étape 2 — rapport 1:2 (le piège du facteur 2 !)</h5>
+      <div class="calc">n(H₂SO₄) = n(NaOH) / 2 = 6,66·10⁻³ / 2 = 3,33·10⁻³ mol</div>
+      <h5>Étape 3 — concentration</h5>
+      <div class="calc">C(H₂SO₄) = 3,33·10⁻³ / 10,0·10⁻³ = <span class="res">0,333 M</span></div>
+      <div class="ex-answer"><strong>C(H₂SO₄) = 0,333 M</strong> (identique au syllabus). Si on avait oublié le « ÷2 », on aurait trouvé 0,666 M — exactement le double : c'est LE piège du diacide.</div>
+    </div>
+  </div>
+
+  <!-- EX 3 -->
+  <div class="ex">
+    <div class="ex-head"><span class="ex-n">3</span><span class="ex-title">Dibase — Ca(OH)₂ par HCl</span></div>
+    <div class="ex-statement">On titre <strong>25,0 mL de Ca(OH)₂</strong> inconnu par <strong>50,0 mL de HCl 0,200 M</strong>. Ca(OH)₂ + 2 HCl → CaCl₂ + 2 H₂O. Concentration de la base ?</div>
+    <div class="ex-sol">
+      <h5>Étape 1 — n(HCl)</h5>
+      <div class="calc">n(HCl) = 0,200 × 50,0·10⁻³ = 1,00·10⁻² mol</div>
+      <h5>Étape 2 — rapport 1:2 (dibase !)</h5>
+      <div class="calc">n(Ca(OH)₂) = n(HCl) / 2 = 1,00·10⁻² / 2 = 5,00·10⁻³ mol</div>
+      <h5>Étape 3</h5>
+      <div class="calc">C(Ca(OH)₂) = 5,00·10⁻³ / 25,0·10⁻³ = <span class="res">0,200 M</span></div>
+      <div class="ex-answer"><strong>C(Ca(OH)₂) = 0,200 M.</strong> Le facteur 2 joue ici côté base : une dibase consomme 2 acides par molécule.</div>
+    </div>
+  </div>
+
+  <!-- EX 4 -->
+  <div class="ex">
+    <div class="ex-head"><span class="ex-n">4</span><span class="ex-title">Formule-éclair sur un diacide</span></div>
+    <div class="ex-statement">On titre <strong>20,0 mL de H₂SO₄</strong> par <strong>40,0 mL de NaOH 0,50 M</strong>. Trouver C(H₂SO₄) via z·C·V.</div>
+    <div class="ex-sol">
+      <h5>Relation d'équivalence</h5>
+      <div class="calc">z<sub>A</sub>·C<sub>A</sub>·V<sub>A</sub> = z<sub>B</sub>·C<sub>B</sub>·V<sub>B</sub>
+2 · C<sub>A</sub> · 20,0 = 1 · 0,50 · 40,0
+40 · C<sub>A</sub> = 20  →  C<sub>A</sub> = <span class="res">0,50 M</span></div>
+      <div class="ex-answer"><strong>C(H₂SO₄) = 0,50 M.</strong> Le z<sub>A</sub> = 2 est crucial : sans lui, on trouverait 1,0 M (faux). La formule-éclair est rapide mais exige de ne PAS oublier les z.</div>
+    </div>
+  </div>
+
+  <!-- EX 5 -->
+  <div class="ex">
+    <div class="ex-head"><span class="ex-n">5</span><span class="ex-title">Titrage rédox — fer(II) par permanganate</span></div>
+    <div class="ex-statement">On titre <strong>10,0 mL d'une solution de Fe²⁺</strong> par du permanganate. L'équivalence est atteinte avec <strong>20,0 mL de KMnO₄ 0,020 M</strong>. MnO₄⁻ + 5 Fe²⁺ + 8 H⁺ → Mn²⁺ + 5 Fe³⁺ + 4 H₂O. Concentration en Fe²⁺ ?</div>
+    <div class="ex-sol">
+      <h5>Étape 1 — n(MnO₄⁻)</h5>
+      <div class="calc">n(MnO₄⁻) = 0,020 × 20,0·10⁻³ = 4,0·10⁻⁴ mol</div>
+      <h5>Étape 2 — rapport 1:5</h5>
+      <div class="calc">n(Fe²⁺) = 5 × n(MnO₄⁻) = 5 × 4,0·10⁻⁴ = 2,0·10⁻³ mol</div>
+      <h5>Étape 3</h5>
+      <div class="calc">C(Fe²⁺) = 2,0·10⁻³ / 10,0·10⁻³ = <span class="res">0,20 M</span></div>
+      <div class="ex-answer"><strong>C(Fe²⁺) = 0,20 M.</strong> Même méthode qu'un titrage acide-base ; seul le rapport (1:5, issu de l'équilibrage rédox) change.</div>
+    </div>
+  </div>
+
+  <!-- EX 6 -->
+  <div class="ex">
+    <div class="ex-head"><span class="ex-n">6</span><span class="ex-title">À rebours — volume à l'équivalence</span></div>
+    <div class="ex-statement">Quel volume de <strong>NaOH 0,20 M</strong> faut-il pour atteindre l'équivalence en titrant <strong>25,0 mL de HCl 0,10 M</strong> ?</div>
+    <div class="ex-sol">
+      <h5>Quantité de HCl à neutraliser</h5>
+      <div class="calc">n(HCl) = 0,10 × 25,0·10⁻³ = 2,5·10⁻³ mol</div>
+      <h5>Rapport 1:1 → n(NaOH), puis V</h5>
+      <div class="calc">n(NaOH) = 2,5·10⁻³ mol
+V(NaOH) = n / C = 2,5·10⁻³ / 0,20 = 1,25·10⁻² L = <span class="res">12,5 mL</span></div>
+      <div class="ex-answer"><strong>12,5 mL de NaOH.</strong> Le titrant étant deux fois plus concentré, il en faut deux fois moins que le volume d'acide.</div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ════════ 04 EXERCICES ════════ -->
+<section class="panel panel-pad" id="exos">
+  <p style="margin-bottom:1.5rem">Sept exercices — le facteur z et les deux types de titrages y sont travaillés en boucle.</p>
+
+  <details class="exo">
+    <summary><span class="exo-tag">EX 1</span><span class="exo-q">25 mL de HNO₃ inconnu sont neutralisés par 30 mL de KOH 0,10 M (1:1). Concentration du HNO₃ ?</span></summary>
+    <div class="exo-body"><h5>Corrigé</h5><div class="calc">n(KOH)=0,10×0,030=3,0·10⁻³ mol = n(HNO₃)
+C = 3,0·10⁻³/0,025 = <span class="res">0,12 M</span></div></div>
+  </details>
+
+  <details class="exo">
+    <summary><span class="exo-tag">EX 2</span><span class="exo-q">20 mL de H₂SO₄ inconnu nécessitent 25 mL de NaOH 0,40 M. Concentration de l'acide ?</span></summary>
+    <div class="exo-body"><h5>Corrigé</h5><div class="calc">n(NaOH)=0,40×0,025=1,0·10⁻² mol
+n(H₂SO₄)=1,0·10⁻²/<span class="lim">2</span>=5,0·10⁻³ mol  (diacide !)
+C=5,0·10⁻³/0,020 = <span class="res">0,25 M</span></div></div>
+  </details>
+
+  <details class="exo">
+    <summary><span class="exo-tag">EX 3</span><span class="exo-q">Quel volume de NaOH 0,50 M faut-il pour titrer 40 mL de HCl 0,25 M (1:1) ?</span></summary>
+    <div class="exo-body"><h5>Corrigé</h5><div class="calc">n(HCl)=0,25×0,040=1,0·10⁻² mol = n(NaOH)
+V=1,0·10⁻²/0,50=0,020 L = <span class="res">20 mL</span></div></div>
+  </details>
+
+  <details class="exo">
+    <summary><span class="exo-tag">EX 4</span><span class="exo-q">On titre 10 mL de Ca(OH)₂ par 20 mL de HCl 0,10 M. Ca(OH)₂ + 2 HCl → CaCl₂ + 2 H₂O. Concentration de la base ?</span></summary>
+    <div class="exo-body"><h5>Corrigé</h5><div class="calc">n(HCl)=0,10×0,020=2,0·10⁻³ mol
+n(Ca(OH)₂)=2,0·10⁻³/<span class="lim">2</span>=1,0·10⁻³ mol  (dibase !)
+C=1,0·10⁻³/0,010 = <span class="res">0,10 M</span></div></div>
+  </details>
+
+  <details class="exo">
+    <summary><span class="exo-tag">EX 5</span><span class="exo-q">Via z·C·V : 15 mL de H₃PO₄ inconnu titrés par 45 mL de NaOH 0,30 M (neutralisation totale, z=3 pour H₃PO₄). Concentration de l'acide ?</span></summary>
+    <div class="exo-body"><h5>Corrigé</h5><div class="calc">z<sub>A</sub>·C<sub>A</sub>·V<sub>A</sub> = z<sub>B</sub>·C<sub>B</sub>·V<sub>B</sub>
+3·C<sub>A</sub>·15 = 1·0,30·45
+45·C<sub>A</sub> = 13,5 → C<sub>A</sub> = <span class="res">0,30 M</span></div>
+      <p>Triacide → z = 3. Sans le z, on trouverait 0,90 M (×3 d'erreur).</p>
+    </div>
+  </details>
+
+  <details class="exo">
+    <summary><span class="exo-tag">EX 6</span><span class="exo-q">Titrage rédox : 25 mL de Fe²⁺ titrés par 10 mL de KMnO₄ 0,050 M. MnO₄⁻ + 5 Fe²⁺ + 8 H⁺ → Mn²⁺ + 5 Fe³⁺ + 4 H₂O. Concentration en Fe²⁺ ?</span></summary>
+    <div class="exo-body"><h5>Corrigé</h5><div class="calc">n(MnO₄⁻)=0,050×0,010=5,0·10⁻⁴ mol
+n(Fe²⁺)=5×5,0·10⁻⁴=2,5·10⁻³ mol
+C=2,5·10⁻³/0,025 = <span class="res">0,10 M</span></div></div>
+  </details>
+
+  <details class="exo">
+    <summary><span class="exo-tag">EX 7</span><span class="exo-q">On dispose de 30 mL de H₂SO₄ 0,20 M. Quel volume de NaOH 0,30 M faut-il pour l'équivalence ?</span></summary>
+    <div class="exo-body"><h5>Corrigé</h5><div class="calc">n(H₂SO₄)=0,20×0,030=6,0·10⁻³ mol
+n(NaOH)=<span class="lim">2</span>×6,0·10⁻³=1,2·10⁻² mol  (diacide → 2× plus de base)
+V=1,2·10⁻²/0,30=0,040 L = <span class="res">40 mL</span></div>
+      <p>Sens inverse du piège : ici le diacide demande <em>plus</em> de base.</p>
+    </div>
+  </details>
+
+</section>
+
+<!-- ════════ 05 QCM ════════ -->
+<section class="panel panel-pad" id="qcm">
+  <div class="qcm-intro"><p style="margin:0"><strong>7 questions</strong> sur les titrages, le facteur z et l'équivalence.</p></div>
+  <div id="quiz">
+
+    <div class="q" data-correct="b">
+      <div class="q-head"><span class="q-n">1</span><div class="q-text">À l'équivalence d'un titrage, les réactifs sont :</div></div>
+      <button class="opt" data-o="a"><span class="ltr">A</span><span>en excès de titrant</span></button>
+      <button class="opt" data-o="b"><span class="ltr">B</span><span>en proportions exactement stœchiométriques</span></button>
+      <button class="opt" data-o="c"><span class="ltr">C</span><span>en excès de solution titrée</span></button>
+      <button class="opt" data-o="d"><span class="ltr">D</span><span>sans relation définie</span></button>
+      <div class="q-exp"><strong>B.</strong> L'équivalence = le titrant a réagi exactement avec toute la quantité de la solution titrée (ni excès, ni défaut).</div>
+    </div>
+
+    <div class="q" data-correct="c">
+      <div class="q-head"><span class="q-n">2</span><div class="q-text">10 mL de H₂SO₄ neutralisés par 12,8 mL de NaOH 0,520 M. C(H₂SO₄) ?<span class="src">Syllabus UNamur</span></div></div>
+      <button class="opt" data-o="a"><span class="ltr">A</span><span>0,666 M</span></button>
+      <button class="opt" data-o="b"><span class="ltr">B</span><span>0,520 M</span></button>
+      <button class="opt" data-o="c"><span class="ltr">C</span><span>0,333 M</span></button>
+      <button class="opt" data-o="d"><span class="ltr">D</span><span>0,128 M</span></button>
+      <div class="q-exp"><strong>C.</strong> n(NaOH)=6,66·10⁻³ ; n(H₂SO₄)=6,66·10⁻³/2=3,33·10⁻³ ; C=3,33·10⁻³/0,010=0,333 M. Le piège A (0,666) oublie le ÷2 du diacide.</div>
+    </div>
+
+    <div class="q" data-correct="d">
+      <div class="q-head"><span class="q-n">3</span><div class="q-text">Quel est le facteur z de H₃PO₄ (neutralisation totale) ?</div></div>
+      <button class="opt" data-o="a"><span class="ltr">A</span><span>1</span></button>
+      <button class="opt" data-o="b"><span class="ltr">B</span><span>0</span></button>
+      <button class="opt" data-o="c"><span class="ltr">C</span><span>2</span></button>
+      <button class="opt" data-o="d"><span class="ltr">D</span><span>3</span></button>
+      <div class="q-exp"><strong>D.</strong> H₃PO₄ libère 3 H⁺ → z = 3. Il consomme 3 fois plus de base qu'un monoacide.</div>
+    </div>
+
+    <div class="q" data-correct="a">
+      <div class="q-head"><span class="q-n">4</span><div class="q-text">Monoacide + monobase : 20 mL d'acide titrés par 30 mL de base 0,10 M. C(acide) ?</div></div>
+      <button class="opt" data-o="a"><span class="ltr">A</span><span>0,15 M</span></button>
+      <button class="opt" data-o="b"><span class="ltr">B</span><span>0,067 M</span></button>
+      <button class="opt" data-o="c"><span class="ltr">C</span><span>0,30 M</span></button>
+      <button class="opt" data-o="d"><span class="ltr">D</span><span>0,10 M</span></button>
+      <div class="q-exp"><strong>A.</strong> C<sub>A</sub>V<sub>A</sub>=C<sub>B</sub>V<sub>B</sub> → C<sub>A</sub>=0,10×30/20=0,15 M. Le piège B inverse le rapport des volumes.</div>
+    </div>
+
+    <div class="q" data-correct="b">
+      <div class="q-head"><span class="q-n">5</span><div class="q-text">Dans le titrage rédox MnO₄⁻ + 5 Fe²⁺ + 8 H⁺ → …, combien de mol de Fe²⁺ pour 1 mol de MnO₄⁻ à l'équivalence ?</div></div>
+      <button class="opt" data-o="a"><span class="ltr">A</span><span>1 mol</span></button>
+      <button class="opt" data-o="b"><span class="ltr">B</span><span>5 mol</span></button>
+      <button class="opt" data-o="c"><span class="ltr">C</span><span>8 mol</span></button>
+      <button class="opt" data-o="d"><span class="ltr">D</span><span>0,2 mol</span></button>
+      <div class="q-exp"><strong>B.</strong> Le rapport stœchiométrique est 1 MnO₄⁻ pour 5 Fe²⁺. Le titrage rédox se traite comme un titrage acide-base, avec ce rapport.</div>
+    </div>
+
+    <div class="q" data-correct="c">
+      <div class="q-head"><span class="q-n">6</span><div class="q-text">À concentration égale, le volume de base à l'équivalence pour un diacide, comparé à un monoacide, est :</div></div>
+      <button class="opt" data-o="a"><span class="ltr">A</span><span>le même</span></button>
+      <button class="opt" data-o="b"><span class="ltr">B</span><span>la moitié</span></button>
+      <button class="opt" data-o="c"><span class="ltr">C</span><span>le double</span></button>
+      <button class="opt" data-o="d"><span class="ltr">D</span><span>le quadruple</span></button>
+      <div class="q-exp"><strong>C.</strong> Un diacide libère 2 H⁺ → il consomme 2× plus de base → il faut 2× plus de volume de titrant (à C égale).</div>
+    </div>
+
+    <div class="q" data-correct="b">
+      <div class="q-head"><span class="q-n">7</span><div class="q-text">Pourquoi pondérer l'équation est-il indispensable avant un titrage ?</div></div>
+      <button class="opt" data-o="a"><span class="ltr">A</span><span>Pour connaître les masses molaires.</span></button>
+      <button class="opt" data-o="b"><span class="ltr">B</span><span>Parce qu'elle fournit le rapport b/a (facteur z) reliant titrant et titré.</span></button>
+      <button class="opt" data-o="c"><span class="ltr">C</span><span>Pour convertir les mL en L.</span></button>
+      <button class="opt" data-o="d"><span class="ltr">D</span><span>Ce n'est pas utile en titrage.</span></button>
+      <div class="q-exp"><strong>B.</strong> Le rapport stœchiométrique (donc le facteur z des polyacides) se lit sur l'équation pondérée : c'est l'étape 2 de la méthode. Sans elle, le facteur 2 du diacide passe à la trappe.</div>
+    </div>
+
+  </div>
+
+  <div class="scorebar"><div class="container"><div class="scorebar-inner">
+    <span class="score-txt">Score : <b id="sc">0</b> / <span id="tot">7</span></span>
+    <div class="progress"><div class="progress-fill" id="pf"></div></div>
+    <button class="btn-reset" id="rs">Réinitialiser</button>
+  </div></div></div>
+</section>
+
+<!-- ════════ 06 MNEMO ════════ -->
+<section class="panel panel-pad" id="mnemo">
+  <p style="margin-bottom:1.5rem">Le titrage, c'est de la stœchiométrie en solution. Ces réflexes verrouillent le piège du facteur z.</p>
+
+  <div class="mnemo">
+    <div class="mnemo-h"><span class="mnemo-ic">🎯</span><span class="mnemo-t">« Connu → équivalence → inconnu »</span></div>
+    <p>Le chemin est toujours le même : on part du <strong>titrant connu</strong> (n = C·V), on traverse l'<strong>équivalence</strong> (rapport b/a de l'équation), on arrive à l'<strong>inconnu</strong> (C = n/V). Trois étapes, jamais une de plus.</p>
+  </div>
+
+  <div class="mnemo">
+    <div class="mnemo-h"><span class="mnemo-ic">⚠️</span><span class="mnemo-t">« Compte les H (et les OH) »</span></div>
+    <p>Avant tout calcul, repère le nombre de H⁺ de l'acide et de OH⁻ de la base. H₂SO₄ → 2, H₃PO₄ → 3, Ca(OH)₂ → 2. C'est le facteur z, et c'est <strong>le seul endroit où l'examen piège</strong>. Un indice « 2 » ou « 3 » dans la formule = un facteur à ne pas oublier.</p>
+  </div>
+
+  <div class="mnemo">
+    <div class="mnemo-h"><span class="mnemo-ic">⚡</span><span class="mnemo-t">La formule-éclair z·C·V = z·C·V</span></div>
+    <p>Pour aller vite en acide-base : <span class="mono">z<sub>A</sub>C<sub>A</sub>V<sub>A</sub> = z<sub>B</sub>C<sub>B</sub>V<sub>B</sub></span>. Mais elle ne pardonne pas l'oubli d'un z. <strong>En cas de doute, repasse par les 3 étapes</strong> : plus lent, toujours juste.</p>
+  </div>
+
+  <div class="mnemo">
+    <div class="mnemo-h"><span class="mnemo-ic">🔁</span><span class="mnemo-t">Rédox = même méthode, autre rapport</span></div>
+    <p>Un titrage rédox se résout <em>exactement</em> comme un acide-base. Seule différence : le rapport stœchiométrique (ex. 1:5 pour MnO₄⁻/Fe²⁺) vient de l'équilibrage rédox via les E° (Module F), pas du nombre de H⁺. Ne change rien à la mécanique en 3 étapes.</p>
+  </div>
+
+  <div class="mnemo">
+    <div class="mnemo-h"><span class="mnemo-ic">📐</span><span class="mnemo-t">Le test de plausibilité</span></div>
+    <p>Avant de cocher : un diacide demande <em>plus</em> de base (ou se révèle <em>moins</em> concentré pour un même volume de titrant). Si ton résultat va dans l'autre sens, tu as inversé le facteur z. Ordre de grandeur d'abord, chiffre ensuite.</p>
+  </div>
+
+</section>
+
+<div class="chap-nav">
+  <a href="Module_G_Chapitre_3.html">← Chapitre 3 · Rendement</a>
+  <a class="next" href="Module_G_Chapitre_5.html">Chapitre 5 · Pièges &amp; cas particuliers →</a>
+</div>
+
+<footer><p>Module G · Chapitre 4 — Titrages &amp; équivalence · Concours ARES Médecine 2026</p></footer>
+
+</div>
+
+<script>
+document.querySelectorAll('.tab').forEach(t=>{t.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
+  t.classList.add('active');document.getElementById(t.dataset.p).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});});});
+(function(){
+  const answered={};const total=document.querySelectorAll('#quiz .q').length;
+  document.getElementById('tot').textContent=total;
+  function update(){const sc=Object.values(answered).filter(v=>v).length;const done=Object.keys(answered).length;
+    document.getElementById('sc').textContent=sc;document.getElementById('pf').style.width=(done/total*100)+'%';}
+  document.querySelectorAll('#quiz .q').forEach((q,i)=>{const correct=q.dataset.correct;
+    q.querySelectorAll('.opt').forEach(opt=>{opt.addEventListener('click',()=>{
+      if(answered[i]!==undefined)return;const ok=opt.dataset.o===correct;answered[i]=ok;
+      q.querySelectorAll('.opt').forEach(o=>{o.classList.add('disabled');
+        if(o.dataset.o===correct)o.classList.add('correct');else if(o===opt)o.classList.add('wrong');});
+      q.querySelector('.q-exp').classList.add('show');update();});});});
+  document.getElementById('rs').addEventListener('click',()=>{for(const k in answered)delete answered[k];
+    document.querySelectorAll('#quiz .opt').forEach(o=>o.classList.remove('disabled','correct','wrong'));
+    document.querySelectorAll('#quiz .q-exp').forEach(e=>e.classList.remove('show'));update();});
+})();
+</script>
+</body>
+</html>

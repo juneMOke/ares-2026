@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>J12 — Vocabulaire de la génétique | ARES 2026</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #FAFAF7; --bg-card: #FFFFFF; --bg-soft: #F1EFE8;
+    --ink: #1F1F1D; --ink-soft: #4A4A47; --muted: #8A8A85;
+    --line: rgba(0,0,0,0.08); --line-strong: rgba(0,0,0,0.18);
+    --primary: #2E75B6; --primary-soft: #E6F1FB;
+    --accent: #0F6E56; --accent-soft: #E1F5EE;
+    --warn: #BA7517; --warn-soft: #FAEEDA;
+    --danger: #A32D2D; --danger-soft: #FCEBEB;
+    --mnemo: #534AB7; --mnemo-soft: #EEEDFE;
+    --font-display: Georgia, 'Times New Roman', serif;
+    --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    --font-mono: 'SF Mono', Menlo, Consolas, monospace;
+    --radius: 12px; --radius-sm: 8px;
+    --shadow-soft: 0 1px 3px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.04);
+    --shadow-card: 0 2px 8px rgba(0,0,0,0.06), 0 12px 32px rgba(0,0,0,0.06);
+  }
+  body { font-family: var(--font-body); color: var(--ink); background: var(--bg); line-height: 1.65; font-size: 16px; min-height: 100vh; }
+  .hero { background: linear-gradient(135deg, #0F6E56 0%, #185FA5 100%); color: white; padding: 48px 32px 80px; position: relative; overflow: hidden; }
+  .hero::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(circle at 20% 30%, rgba(255,255,255,0.08) 0%, transparent 40%), radial-gradient(circle at 80% 70%, rgba(255,255,255,0.06) 0%, transparent 35%); pointer-events: none; }
+  .hero-inner { max-width: 1100px; margin: 0 auto; position: relative; }
+  .hero-eyebrow { font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.85; margin-bottom: 14px; font-weight: 500; }
+  .hero h1 { font-family: var(--font-display); font-size: clamp(34px, 5vw, 52px); font-weight: 700; line-height: 1.1; margin-bottom: 16px; letter-spacing: -0.02em; }
+  .hero p { font-size: 18px; opacity: 0.92; max-width: 680px; }
+  .hero-meta { display: flex; gap: 24px; flex-wrap: wrap; margin-top: 28px; font-size: 14px; opacity: 0.85; }
+  .hero-meta span::before { content: "→ "; opacity: 0.6; margin-right: 4px; }
+  .tabs-wrap { max-width: 1100px; margin: -40px auto 0; padding: 0 32px; position: relative; z-index: 2; }
+  .tabs { background: var(--bg-card); border-radius: var(--radius); box-shadow: var(--shadow-card); display: flex; gap: 0; padding: 6px; overflow-x: auto; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab-btn { flex: 1 1 auto; min-width: 130px; padding: 14px 18px; border: none; background: transparent; cursor: pointer; border-radius: var(--radius-sm); font-family: var(--font-body); font-size: 14px; font-weight: 500; color: var(--ink-soft); transition: all 0.2s ease; white-space: nowrap; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .tab-btn:hover { background: var(--bg-soft); color: var(--ink); }
+  .tab-btn.active { background: var(--ink); color: white; }
+  main { max-width: 1100px; margin: 32px auto 80px; padding: 0 32px; }
+  .panel { display: none; animation: fadeIn 0.35s ease; }
+  .panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  .panel h2 { font-family: var(--font-display); font-size: 32px; font-weight: 700; color: var(--ink); margin: 32px 0 12px; letter-spacing: -0.01em; }
+  .panel h2:first-child { margin-top: 0; }
+  .panel h3 { font-family: var(--font-display); font-size: 22px; font-weight: 600; color: var(--ink); margin: 28px 0 10px; }
+  .panel h4 { font-size: 16px; font-weight: 600; color: var(--ink); margin: 20px 0 8px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .panel p { margin-bottom: 14px; color: var(--ink-soft); }
+  .panel p strong, .panel li strong { color: var(--ink); font-weight: 600; }
+  .lead { font-size: 18px; color: var(--ink); margin-bottom: 24px; line-height: 1.55; }
+  .card { background: var(--bg-card); border-radius: var(--radius); padding: 28px; margin: 20px 0; box-shadow: var(--shadow-soft); border: 1px solid var(--line); }
+  .callout { border-radius: var(--radius); padding: 20px 24px; margin: 20px 0; border-left: 4px solid; }
+  .callout-title { font-weight: 600; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; font-size: 15px; }
+  .callout-title .icon { font-size: 20px; }
+  .callout p { margin-bottom: 6px; color: inherit; }
+  .callout ul { margin-left: 18px; }
+  .callout li { margin-bottom: 4px; }
+  .callout-warn { background: var(--warn-soft); border-color: var(--warn); color: #5C3909; }
+  .callout-info { background: var(--primary-soft); border-color: var(--primary); color: #0C447C; }
+  .callout-success { background: var(--accent-soft); border-color: var(--accent); color: #04342C; }
+  .callout-danger { background: var(--danger-soft); border-color: var(--danger); color: #501313; }
+  .callout-mnemo { background: var(--mnemo-soft); border-color: var(--mnemo); color: #26215C; }
+  .table-wrap { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--line); margin: 20px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  thead { background: var(--ink); color: white; }
+  th { text-align: left; padding: 14px 16px; font-weight: 500; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; }
+  td { padding: 14px 16px; border-top: 1px solid var(--line); vertical-align: top; }
+  tbody tr:nth-child(even) { background: #FAFAF7; }
+  tbody tr:hover { background: #F1EFE8; }
+  .schema { background: white; border-radius: var(--radius); padding: 24px; margin: 24px 0; box-shadow: var(--shadow-soft); border: 1px solid var(--line); }
+  .schema img { width: 100%; height: auto; display: block; border-radius: var(--radius-sm); }
+  .schema-caption { font-size: 13px; color: var(--muted); text-align: center; margin-top: 12px; font-style: italic; }
+  .mnemo-big { background: linear-gradient(135deg, var(--mnemo-soft) 0%, #F4F2FE 100%); border-radius: var(--radius); padding: 32px; margin: 20px 0; text-align: center; border: 2px solid var(--mnemo); }
+  .mnemo-big .label { font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--mnemo); font-weight: 600; margin-bottom: 12px; }
+  .mnemo-big .formula { font-family: var(--font-display); font-size: 38px; font-weight: 700; color: var(--mnemo); margin-bottom: 16px; letter-spacing: 0.02em; }
+  .mnemo-big .detail { color: #3C3489; font-size: 15px; line-height: 1.6; }
+  .flashcard-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin: 24px 0; }
+  .flashcard { perspective: 1000px; height: 200px; cursor: pointer; }
+  .flashcard-inner { position: relative; width: 100%; height: 100%; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); transform-style: preserve-3d; }
+  .flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+  .flashcard-face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: var(--radius); padding: 20px; display: flex; align-items: center; justify-content: center; text-align: center; box-shadow: var(--shadow-soft); }
+  .flashcard-front { background: var(--bg-card); border: 2px solid var(--line); color: var(--ink); font-weight: 500; font-size: 15px; }
+  .flashcard-back { background: var(--mnemo); color: white; transform: rotateY(180deg); font-size: 14px; line-height: 1.5; }
+  .flashcard-hint { position: absolute; top: 8px; right: 12px; font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.5; }
+  .blocs { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin: 24px 0; }
+  .bloc { border-radius: var(--radius); padding: 24px; border-top: 4px solid; }
+  .bloc h3 { margin: 0 0 12px 0; font-size: 18px; }
+  .bloc-time { font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px; font-weight: 600; }
+  .bloc ul { list-style: none; padding: 0; margin-top: 12px; }
+  .bloc li { padding: 6px 0; font-size: 14px; border-bottom: 1px solid rgba(0,0,0,0.06); }
+  .bloc li::before { content: "✓ "; margin-right: 6px; font-weight: bold; }
+  .bloc-a { background: var(--primary-soft); border-color: var(--primary); color: #0C447C; }
+  .bloc-b { background: var(--accent-soft); border-color: var(--accent); color: #04342C; }
+  .bloc-c { background: var(--warn-soft); border-color: var(--warn); color: #5C3909; }
+  .pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--bg-soft); color: var(--ink); }
+  .pill-success { background: var(--accent-soft); color: var(--accent); }
+  .pill-warn { background: var(--warn-soft); color: var(--warn); }
+  .pill-danger { background: var(--danger-soft); color: var(--danger); }
+  .pill-info { background: var(--primary-soft); color: var(--primary); }
+  ul.clean { list-style: none; padding-left: 0; }
+  ul.clean li { padding: 8px 0; border-bottom: 1px solid var(--line); }
+  ul.clean li:last-child { border: none; }
+  ul.clean li::before { content: "▸ "; color: var(--mnemo); font-weight: bold; margin-right: 6px; }
+  .video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 20px 0; }
+  .video-card { background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; text-decoration: none; color: inherit; transition: all 0.2s; display: flex; gap: 14px; align-items: flex-start; }
+  .video-card:hover { border-color: var(--mnemo); transform: translateY(-2px); box-shadow: var(--shadow-card); }
+  .video-thumb { width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, #FF0000, #CC0000); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: white; font-size: 20px; }
+  .video-title { font-weight: 600; font-size: 14px; margin-bottom: 4px; line-height: 1.3; }
+  .video-meta { font-size: 12px; color: var(--muted); }
+  .concept-card { background: var(--bg-card); border-radius: var(--radius); padding: 24px; margin: 20px 0; box-shadow: var(--shadow-soft); border-left: 6px solid; }
+  .concept-card h3 { margin-top: 0; font-family: var(--font-display); }
+  .concept-gene { border-left-color: #185FA5; background: #EEF4FB; }
+  .concept-gene h3 { color: #0C447C; }
+  .concept-allele { border-left-color: #BA7517; background: #FAEEDA; }
+  .concept-allele h3 { color: #5C3909; }
+  .concept-genotype { border-left-color: #0F6E56; background: #E1F5EE; }
+  .concept-genotype h3 { color: #04342C; }
+  .concept-phenotype { border-left-color: #A32D2D; background: #FCEBEB; }
+  .concept-phenotype h3 { color: #501313; }
+  .concept-caryotype { border-left-color: #534AB7; background: #EEEDFE; }
+  .concept-caryotype h3 { color: #26215C; }
+  .vs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
+  .vs-card { padding: 20px; border-radius: var(--radius); border: 2px solid; }
+  .vs-card h4 { font-size: 16px; margin-bottom: 10px; text-transform: none; letter-spacing: 0; }
+  .vs-card.left { background: var(--accent-soft); border-color: var(--accent); }
+  .vs-card.left h4 { color: var(--accent); }
+  .vs-card.right { background: var(--warn-soft); border-color: var(--warn); }
+  .vs-card.right h4 { color: var(--warn); }
+  @media (max-width: 600px) { .vs-grid { grid-template-columns: 1fr; } }
+  .equation { background: var(--mnemo-soft); border: 2px solid var(--mnemo); border-radius: var(--radius); padding: 20px; text-align: center; font-family: var(--font-display); font-size: 18px; color: #26215C; margin: 16px 0; }
+  .equation strong { color: var(--mnemo); font-size: 22px; }
+  footer { text-align: center; padding: 40px 20px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); margin-top: 60px; }
+  @media (max-width: 640px) {
+    .hero { padding: 32px 20px 60px; }
+    .hero h1 { font-size: 28px; }
+    .tabs-wrap, main { padding: 0 16px; }
+    .tab-btn { min-width: 100px; padding: 10px 12px; font-size: 13px; }
+    .card { padding: 20px; }
+    .panel h2 { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+<style>
+.ares-nav{position:sticky;top:0;z-index:99999;background:rgba(255,255,255,0.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,0,0,0.09);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;}
+.ares-nav-inner{max-width:1100px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.ares-nav-home{font-weight:700;font-size:15px;color:#1F1F1D;text-decoration:none;letter-spacing:-0.01em;}
+.ares-nav-links{display:flex;gap:4px;flex-wrap:wrap;}
+.ares-nav-links a{font-size:13.5px;font-weight:600;color:#4A4A47;text-decoration:none;padding:6px 14px;border-radius:999px;transition:all .15s ease;}
+.ares-nav-links a:hover{background:rgba(0,0,0,0.06);color:#1F1F1D;}
+.ares-nav-links a.active{background:#1F1F1D;color:#fff;}
+@media (max-width:600px){.ares-nav-inner{padding:8px 16px;}.ares-nav-home{font-size:14px;}.ares-nav-links a{padding:5px 10px;font-size:12.5px;}}
+</style>
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="../../index.html">🧬 Biologie · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../../../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <a href="../../index.html">Accueil</a>
+    <a href="../../Module%20A/Th%C3%A9orie/index/Index.html">Module A</a>
+    <a href="index.html" class="active">Module B</a>
+    <a href="../../Module%20C/Theory/index.html">Module C</a>
+  </div>
+</div></nav>
+
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Module B · Génétique · J12</div>
+    <h1>Vocabulaire de la génétique</h1>
+    <p>Gène, allèle, génotype, phénotype, caryotype : les briques fondamentales de la génétique. Sans ce vocabulaire béton, les lois de Mendel et les groupes sanguins deviennent flous.</p>
+    <div class="hero-meta">
+      <span>Durée estimée : 5–6 h</span>
+      <span>Méthode 3R</span>
+      <span>Fondations du Module B ⭐</span>
+    </div>
+  </div>
+</header>
+
+<div class="tabs-wrap">
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="cours" role="tab"><span>📖</span>Cours</button>
+    <button class="tab-btn" data-tab="schemas" role="tab"><span>🎨</span>Schémas</button>
+    <button class="tab-btn" data-tab="mnemos" role="tab"><span>🧠</span>Mnémos</button>
+    <button class="tab-btn" data-tab="exercices" role="tab"><span>🧮</span>Exercices</button>
+    <button class="tab-btn" data-tab="flashcards" role="tab"><span>🃏</span>Flashcards</button>
+    <button class="tab-btn" data-tab="plan" role="tab"><span>🎯</span>Plan du jour</button>
+  </nav>
+</div>
+
+<main>
+
+<!-- ============ COURS ============ -->
+<section class="panel active" id="cours" role="tabpanel">
+
+<h2>1. Espèce et variabilité intraspécifique</h2>
+<p class="lead">Avant de parler de génétique, il faut comprendre <strong>pourquoi</strong> les individus d'une même espèce ne sont pas identiques entre eux.</p>
+
+<div class="callout callout-info">
+  <div class="callout-title"><span class="icon">📌</span>Définition de l'espèce</div>
+  <p>Une <strong>espèce</strong> est un ensemble d'individus pouvant se reproduire entre eux <strong>ET</strong> dont la descendance est elle-même féconde.</p>
+  <p><strong>Les 2 critères sont indispensables.</strong> Le mulet (cheval × âne) est viable mais stérile → cheval et âne sont donc <strong>2 espèces différentes</strong>.</p>
+</div>
+
+<p>Au sein d'une même espèce, les individus présentent des différences de caractères : c'est la <strong>variabilité intraspécifique</strong>. Cette variabilité s'analyse selon <strong>2 dimensions</strong> que tu dois savoir distinguer :</p>
+
+<h3>1.1 — Origine du caractère : inné ou acquis ?</h3>
+
+<div class="vs-grid">
+  <div class="vs-card left">
+    <h4>INNÉ (héréditaire)</h4>
+    <p style="color:#04342C;">Transmis par les <strong>gènes</strong> des parents</p>
+    <ul style="color:#04342C; margin-top:8px;">
+      <li>Groupe sanguin (ABO, Rhésus)</li>
+      <li>Couleur naturelle des yeux/cheveux</li>
+      <li>Forme du lobe d'oreille</li>
+      <li>Hémophilie, mucoviscidose</li>
+    </ul>
+  </div>
+  <div class="vs-card right">
+    <h4>ACQUIS (non héréditaire)</h4>
+    <p style="color:#5C3909;">Dépend de l'<strong>environnement</strong></p>
+    <ul style="color:#5C3909; margin-top:8px;">
+      <li>Bronzage estival</li>
+      <li>Musculature (sport)</li>
+      <li>Cicatrices</li>
+      <li>Maladies non héréditaires</li>
+    </ul>
+  </div>
+</div>
+
+<h3>1.2 — Mode de variation : qualitatif ou quantitatif ?</h3>
+
+<div class="vs-grid">
+  <div class="vs-card" style="background:var(--primary-soft); border-color:var(--primary);">
+    <h4 style="color:#0C447C;">QUALITATIF (discontinu)</h4>
+    <p style="color:#0C447C;">Classes nettes, pas d'intermédiaire</p>
+    <ul style="color:#0C447C; margin-top:8px;">
+      <li>Groupe sanguin (A, B, AB ou O — pas de "presque A")</li>
+      <li>Sexe biologique</li>
+      <li>Présence d'une mutation génétique</li>
+    </ul>
+  </div>
+  <div class="vs-card" style="background:var(--danger-soft); border-color:var(--danger);">
+    <h4 style="color:#501313;">QUANTITATIF (continu)</h4>
+    <p style="color:#501313;">Continuum, toutes les valeurs possibles</p>
+    <ul style="color:#501313; margin-top:8px;">
+      <li>Taille (1m70, 1m71, 1m72...)</li>
+      <li>Poids</li>
+      <li>Pression artérielle</li>
+    </ul>
+  </div>
+</div>
+
+<div class="callout callout-warn">
+  <div class="callout-title"><span class="icon">⚠️</span>Piège ARES</div>
+  <p>Un caractère peut être <strong>inné ET qualitatif</strong> (groupe sanguin), <strong>inné ET quantitatif</strong> (taille — partie héréditaire), <strong>acquis ET qualitatif</strong> (langue parlée), <strong>acquis ET quantitatif</strong> (musculature). Les 2 dimensions sont <strong>indépendantes</strong>.</p>
+</div>
+
+<h2>2. Le gène et l'allèle</h2>
+
+<div class="concept-card concept-gene">
+  <h3>Gène</h3>
+  <p style="color:#0C447C;">Un <strong>gène</strong> est une portion d'ADN qui code pour un caractère donné (ex : gène de la couleur des fleurs, gène du groupe sanguin).</p>
+</div>
+
+<div class="concept-card concept-allele">
+  <h3>Allèle</h3>
+  <p style="color:#5C3909;">Un <strong>allèle</strong> est une <strong>version</strong> d'un gène. Pour un même gène, il peut exister 2, 3 ou plus d'allèles dans la population.</p>
+  <p style="color:#5C3909;"><strong>Image mentale :</strong> un gène, c'est la catégorie "couleur des yeux" sur un formulaire. Un allèle, c'est la réponse cochée : bleu, vert, marron...</p>
+</div>
+
+<div class="callout callout-mnemo">
+  <div class="callout-title"><span class="icon">✏️</span>Notation officielle (à respecter au concours)</div>
+  <ul>
+    <li>Allèle <strong>dominant</strong> → <strong>MAJUSCULE</strong></li>
+    <li>Allèle <strong>récessif</strong> → <strong>minuscule</strong></li>
+    <li>On utilise la <strong>1ʳᵉ lettre du caractère DOMINANT</strong></li>
+  </ul>
+  <p style="margin-top:10px;"><strong>Exemple Mendel :</strong> Jaune > vert chez le pois → on note <code style="background:white; padding:2px 6px; border-radius:4px;">J</code> et <code style="background:white; padding:2px 6px; border-radius:4px;">j</code>, jamais V/v.</p>
+</div>
+
+<h2>3. Les chromosomes : où vivent les allèles</h2>
+
+<p>Les allèles ne flottent pas dans la cellule : ils sont portés par les <strong>chromosomes</strong>.</p>
+
+<div class="callout callout-info">
+  <div class="callout-title"><span class="icon">🔢</span>Caryotype humain — chiffres clés</div>
+  <ul>
+    <li><strong>2n = 46 chromosomes</strong> par cellule somatique</li>
+    <li>Organisés en <strong>23 paires</strong></li>
+    <li><strong>22 paires d'autosomes</strong> (chromosomes non sexuels, paires 1 à 22)</li>
+    <li><strong>1 paire de gonosomes</strong> = <strong>hétérosomes</strong> (paire 23) : XX = ♀, XY = ♂</li>
+  </ul>
+</div>
+
+<h3>Chromosomes homologues — le concept-clé</h3>
+<p>Les <strong>chromosomes homologues</strong> sont les 2 chromosomes d'une même paire. Ils portent <strong>les mêmes gènes au même endroit (locus)</strong>, mais possiblement avec des <strong>allèles différents</strong>.</p>
+
+<div class="callout callout-success">
+  <div class="callout-title"><span class="icon">💡</span>Image mentale</div>
+  <p>Imagine 2 livres identiques (même titre, même nombre de pages, mêmes chapitres). À la <strong>page 47, ligne 12</strong> (= un locus), le livre du papa dit "<strong>Jaune</strong>", le livre de la maman dit "<strong>vert</strong>". Mêmes gènes au même endroit, mais 2 allèles différents → l'enfant est <strong>Jj</strong>.</p>
+</div>
+
+<div class="vs-grid">
+  <div class="vs-card left">
+    <h4>Cellule diploïde (2n)</h4>
+    <p style="color:#04342C;"><strong>2 jeux</strong> de chromosomes homologues</p>
+    <p style="color:#04342C;">→ <strong>2 allèles</strong> par gène</p>
+    <p style="color:#04342C;">Chez l'humain : <strong>46</strong> chromosomes</p>
+    <p style="color:#04342C;"><em>= toutes les cellules somatiques (du corps)</em></p>
+  </div>
+  <div class="vs-card right">
+    <h4>Cellule haploïde (n)</h4>
+    <p style="color:#5C3909;"><strong>1 seul exemplaire</strong> de chaque chromosome</p>
+    <p style="color:#5C3909;">→ <strong>1 seul allèle</strong> par gène</p>
+    <p style="color:#5C3909;">Chez l'humain : <strong>23</strong> chromosomes</p>
+    <p style="color:#5C3909;"><em>= les gamètes (spz, ovule)</em></p>
+  </div>
+</div>
+
+<h2>4. Génotype vs Phénotype — LA distinction fondamentale</h2>
+
+<p class="lead">C'est <strong>la</strong> distinction à maîtriser pour tout le Module B. Si elle n'est pas claire, retourne au début du chapitre.</p>
+
+<div class="concept-card concept-genotype">
+  <h3>Génotype</h3>
+  <p style="color:#04342C;">La <strong>combinaison allélique</strong> d'un individu pour un gène donné. Ce qu'il y a "écrit" sur ses chromosomes.</p>
+  <p style="color:#04342C;"><strong>Notation :</strong> avec les lettres des allèles → <code style="background:white; padding:2px 6px; border-radius:4px;">JJ</code>, <code style="background:white; padding:2px 6px; border-radius:4px;">Jj</code>, <code style="background:white; padding:2px 6px; border-radius:4px;">jj</code></p>
+</div>
+
+<div class="concept-card concept-phenotype">
+  <h3>Phénotype</h3>
+  <p style="color:#501313;">L'ensemble des <strong>caractères observables</strong> (directement à l'œil ou indirectement via test).</p>
+  <p style="color:#501313;"><strong>Notation :</strong> entre crochets ou en mots → <code style="background:white; padding:2px 6px; border-radius:4px;">[J]</code> = "jaune", <code style="background:white; padding:2px 6px; border-radius:4px;">[j]</code> = "vert"</p>
+</div>
+
+<div class="equation">
+  Le génotype <strong>détermine</strong> le phénotype<br>
+  <span style="font-size:14px; color:#666;">… mais le phénotype ne révèle pas toujours le génotype !</span>
+</div>
+
+<h3>4.1 — Homozygote vs Hétérozygote</h3>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Terme</th><th>Génotype</th><th>Sens</th><th>Phénotype</th></tr></thead>
+<tbody>
+<tr><td><strong>Homozygote dominant</strong></td><td><code>JJ</code></td><td>2 allèles dominants identiques — "pure race" dominante</td><td><span class="pill pill-warn">[J]</span></td></tr>
+<tr><td><strong>Hétérozygote</strong></td><td><code>Jj</code></td><td>2 allèles différents — le dominant masque le récessif</td><td><span class="pill pill-warn">[J]</span></td></tr>
+<tr><td><strong>Homozygote récessif</strong></td><td><code>jj</code></td><td>2 allèles récessifs identiques — seul génotype qui exprime [j]</td><td><span class="pill pill-success">[j]</span></td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="callout callout-info">
+  <div class="callout-title"><span class="icon">🆕</span>Hémizygote (cas particulier)</div>
+  <p>Terme spécial pour un gène présent en <strong>un seul exemplaire</strong>. Cas typique : un homme XY pour un gène porté par X (ex : daltonisme). Il n'est ni homo, ni hétéro → il est <strong>hémizygote</strong>. <em>Plus de détails au J17 (hérédité liée au sexe).</em></p>
+</div>
+
+<h3>4.2 — Le piège du phénotype dominant</h3>
+
+<div class="callout callout-danger">
+  <div class="callout-title"><span class="icon">⚠️</span>Règle d'or à ne JAMAIS oublier</div>
+  <ul>
+    <li><strong>Phénotype récessif [j]</strong> → 1 SEUL génotype possible : <code>jj</code></li>
+    <li><strong>Phénotype dominant [J]</strong> → 2 génotypes possibles : <code>JJ</code> OU <code>Jj</code></li>
+  </ul>
+  <p style="margin-top:10px;">Pour lever l'ambiguïté du phénotype dominant, on fait un <strong>test-cross</strong> (croisement avec un homozygote récessif). <em>Détaillé au J18.</em></p>
+</div>
+
+<h2>5. Dominance et récessivité</h2>
+
+<div class="vs-grid">
+  <div class="vs-card left">
+    <h4>Allèle DOMINANT</h4>
+    <p style="color:#04342C;">S'exprime dans le phénotype <strong>même s'il n'est présent qu'en un seul exemplaire</strong> (chez l'hétérozygote Jj).</p>
+    <p style="color:#04342C;"><strong>Notation :</strong> majuscule (J)</p>
+  </div>
+  <div class="vs-card right">
+    <h4>Allèle RÉCESSIF</h4>
+    <p style="color:#5C3909;">Ne s'exprime que s'il est <strong>en double</strong> (homozygote récessif jj). Sinon, il est masqué.</p>
+    <p style="color:#5C3909;"><strong>Notation :</strong> minuscule (j)</p>
+  </div>
+</div>
+
+<div class="callout callout-success">
+  <div class="callout-title"><span class="icon">💡</span>Image mentale "qui crie le plus fort"</div>
+  <p>Imagine que les 2 allèles d'un individu votent pour la couleur de la fleur :</p>
+  <ul>
+    <li><strong>J</strong> crie fort (dominant) → on l'entend toujours</li>
+    <li><strong>j</strong> chuchote (récessif) → couvert par J</li>
+    <li>Chez Jj, on entend J → fleur jaune</li>
+    <li>Chez jj, plus personne pour couvrir j → fleur verte</li>
+  </ul>
+</div>
+
+<h2>6. Le caryotype</h2>
+
+<div class="concept-card concept-caryotype">
+  <h3>Caryotype</h3>
+  <p style="color:#26215C;"><strong>Classement artificiel</strong> (= fait au labo) des chromosomes selon leur <strong>taille, leur forme</strong> et leurs <strong>caractéristiques</strong> (bandes après coloration).</p>
+</div>
+
+<h3>Quand peut-on faire un caryotype ?</h3>
+<p>Quand les chromosomes sont <strong>visibles et condensés</strong> au microscope optique : en <strong>prophase</strong> ou (idéalement) en <strong>métaphase</strong> de la mitose. <em>Lien direct avec ton J5 !</em></p>
+
+<div class="callout callout-warn">
+  <div class="callout-title"><span class="icon">🔬</span>Pourquoi pas en interphase ?</div>
+  <p>En interphase, l'ADN est sous forme de <strong>chromatine décondensée</strong> → invisible au microscope optique. C'est en métaphase que les chromosomes sont à leur condensation maximale et alignés à l'équateur.</p>
+</div>
+
+<h3>À quoi sert un caryotype ?</h3>
+<ul class="clean">
+  <li>Identifier le <strong>sexe</strong> de l'individu (XX ou XY)</li>
+  <li>Détecter des <strong>anomalies génomiques</strong> (mutations du nombre de chromosomes)</li>
+</ul>
+
+<h3>Anomalies fréquentes à connaître</h3>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Nom</th><th>Caryotype</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><strong>Trisomie 21</strong> (Down)</td><td><code>47, XX/XY, +21</code></td><td>3 chromosomes 21 au lieu de 2</td></tr>
+<tr><td><strong>Trisomie 18</strong> (Edwards)</td><td><code>47, XX/XY, +18</code></td><td>3 chromosomes 18</td></tr>
+<tr><td><strong>Trisomie 13</strong> (Patau)</td><td><code>47, XX/XY, +13</code></td><td>3 chromosomes 13</td></tr>
+<tr><td><strong>Klinefelter</strong></td><td><code>47, XXY</code></td><td>Homme avec X surnuméraire</td></tr>
+<tr><td><strong>Turner</strong></td><td><code>45, X0</code></td><td>Femme avec un seul X</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>7. Synthèse — ce que tu dois savoir avant J13</h2>
+
+<div class="callout callout-mnemo">
+  <div class="callout-title"><span class="icon">🎯</span>Les 5 trucs à retenir absolument</div>
+  <ol style="margin-left:20px; margin-top:8px;">
+    <li><strong>Génotype</strong> = ce qui est écrit (Jj). <strong>Phénotype</strong> = ce qu'on voit ([J]).</li>
+    <li><strong>Phénotype récessif → 1 seul génotype</strong> (jj). <strong>Phénotype dominant → 2 génotypes</strong> (JJ ou Jj).</li>
+    <li><strong>Notation :</strong> 1ʳᵉ lettre du DOMINANT, MAJ = dominant, min = récessif.</li>
+    <li><strong>2n = 46</strong> chez l'humain : 22 paires d'autosomes + 1 paire de gonosomes (XX ♀ / XY ♂).</li>
+    <li><strong>Caryotype</strong> en <strong>métaphase</strong> (chromosomes condensés visibles).</li>
+  </ol>
+</div>
+
+<div class="callout callout-info">
+  <div class="callout-title"><span class="icon">▶️</span>Préparation au J13</div>
+  <p>Demain (J13), on attaque les <strong>lois de Mendel</strong> et les premiers <strong>échiquiers de Punnett</strong>. Tu vas faire des croisements pour calculer les proportions phénotypiques attendues. Sans le vocabulaire d'aujourd'hui (génotype, hétérozygote, homozygote), tu seras perdu — assure-toi que tout est solide.</p>
+</div>
+
+</section>
+
+<!-- ============ SCHEMAS ============ -->
+<section class="panel" id="schemas" role="tabpanel">
+  <h2>Schémas visuels</h2>
+  <p class="lead">4 schémas-clés du J12 — étudie-les jusqu'à pouvoir les reproduire de mémoire dans ton cahier.</p>
+
+  <div class="schema">
+    <h3 style="margin-top:0; text-align:center;">1. Du chromosome au phénotype</h3>
+    <img src="schema1_vocabulaire.png" alt="Du chromosome au phénotype">
+    <p class="schema-caption">Synthèse du vocabulaire : chromosomes homologues → allèles → génotype → phénotype</p>
+  </div>
+
+  <div class="schema">
+    <h3 style="margin-top:0; text-align:center;">2. Génotype ↔ Phénotype : les 3 cas possibles</h3>
+    <img src="schema2_genotype_phenotype.png" alt="Génotype et phénotype">
+    <p class="schema-caption">JJ, Jj et jj — avec le piège classique de l'ambiguïté du phénotype dominant</p>
+  </div>
+
+  <div class="schema">
+    <h3 style="margin-top:0; text-align:center;">3. Le caryotype humain</h3>
+    <img src="schema3_caryotype.png" alt="Le caryotype humain">
+    <p class="schema-caption">22 paires d'autosomes + 1 paire de gonosomes = 46 chromosomes (2n) + anomalies courantes</p>
+  </div>
+
+  <div class="schema">
+    <h3 style="margin-top:0; text-align:center;">4. Variabilité intraspécifique : 2 dimensions</h3>
+    <img src="schema4_variabilite.png" alt="Variabilité intraspécifique">
+    <p class="schema-caption">Inné/Acquis (origine) × Qualitatif/Quantitatif (mode de variation)</p>
+  </div>
+</section>
+
+<!-- ============ MNEMOS ============ -->
+<section class="panel" id="mnemos" role="tabpanel">
+  <h2>Astuces mnémotechniques</h2>
+  <p class="lead">5 mnémos pour ancrer le vocabulaire — le premier est le plus utile dans la vie de tous les jours du concours.</p>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 1 — Génotype vs Phénotype</div>
+    <div class="formula">GénoCarte / PhénoSelfie</div>
+    <div class="detail">
+      <strong>Géno</strong>type = ta <strong>carte d'identité génétique</strong> (caché, écrit : JJ, Jj, jj)<br>
+      <strong>Phéno</strong>type = ton <strong>selfie</strong> (visible : jaune ou vert)<br>
+      <small>Le génotype détermine le phénotype, pas l'inverse !</small>
+    </div>
+  </div>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 2 — Homo vs Hétéro</div>
+    <div class="formula">Homo = pareil · Hétéro = différent</div>
+    <div class="detail">
+      Du grec : <strong>homós</strong> = semblable, <strong>héteros</strong> = autre<br>
+      <strong>Homo</strong>zygote → 2 allèles <strong>identiques</strong> (JJ ou jj)<br>
+      <strong>Hétéro</strong>zygote → 2 allèles <strong>différents</strong> (Jj)
+    </div>
+  </div>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 3 — Dominant vs Récessif</div>
+    <div class="formula">Dominant DOMINE en MAJUSCULE</div>
+    <div class="detail">
+      <strong>Dominant</strong> = il <strong>dom-ine</strong>, s'impose en MAJUSCULE<br>
+      <strong>récessif</strong> = il se <strong>cache</strong> (re-cessif → recule), en minuscule<br>
+      <small>Le récessif a besoin d'être en double (jj) pour se faire entendre</small>
+    </div>
+  </div>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 4 — Caryotype : quand le faire</div>
+    <div class="formula">CaryoMéta</div>
+    <div class="detail">
+      <strong>Cary</strong>otype en <strong>Méta</strong>phase<br>
+      → chromosomes condensés et alignés au centre, parfaitement visibles<br>
+      <small>En interphase, ADN décondensé (chromatine) = invisible</small>
+    </div>
+  </div>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 5 — Autosomes vs Gonosomes</div>
+    <div class="formula">22 + 1 = 23 paires</div>
+    <div class="detail">
+      <strong>22 paires d'autosomes</strong> (auto = soi, le corps)<br>
+      <strong>+ 1 paire de gonosomes</strong> (gono = sexe, comme dans gonades)<br>
+      <strong>= 23 paires = 46 chromosomes (2n)</strong><br>
+      <small>XX = ♀ (deux courbes), XY = ♂ (Y plus petit)</small>
+    </div>
+  </div>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 6 — Le piège du phénotype dominant</div>
+    <div class="formula">Récessif = sûr · Dominant = ambigu</div>
+    <div class="detail">
+      Phénotype <strong>récessif</strong> [j] → <strong>1 seul génotype</strong> possible (jj)<br>
+      Phénotype <strong>dominant</strong> [J] → <strong>2 génotypes</strong> possibles (JJ ou Jj)<br>
+      <small>Pour lever l'ambiguïté → test-cross (J18)</small>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXERCICES ============ -->
+<section class="panel" id="exercices" role="tabpanel">
+  <h2>Exercices types résolus</h2>
+  <p class="lead">4 exercices d'application — prends le temps de les faire <strong>seul</strong> avant de regarder la correction.</p>
+
+  <div class="card">
+    <h3>Exercice 1 — Identifier le génotype d'après le phénotype récessif</h3>
+    <p><strong>Énoncé :</strong> Chez le pois, l'allèle <code>J</code> (graines jaunes) domine <code>j</code> (graines vertes). Un pois a des graines <strong>vertes</strong>. Quel(s) génotype(s) possible(s) ?</p>
+    <h4>Démarche pas à pas</h4>
+    <ol style="margin-left:20px;">
+      <li>Phénotype = vert = caractère <strong>récessif</strong> (puisque vert &lt; jaune)</li>
+      <li>Pour qu'un caractère récessif s'exprime, il faut être <strong>homozygote récessif</strong></li>
+      <li>Donc le seul génotype possible est <code>jj</code></li>
+    </ol>
+    <div class="callout callout-success" style="margin-top:14px;">
+      <div class="callout-title"><span class="icon">✅</span>Réponse : jj (un seul génotype possible)</div>
+      <p><strong>Leçon :</strong> un phénotype récessif révèle TOUJOURS le génotype sans ambiguïté.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Exercice 2 — L'autre sens : phénotype dominant</h3>
+    <p><strong>Énoncé :</strong> Même couple d'allèles. Un pois a des graines <strong>jaunes</strong>. Quel(s) génotype(s) possible(s) ?</p>
+    <h4>Démarche pas à pas</h4>
+    <ol style="margin-left:20px;">
+      <li>Phénotype jaune = caractère <strong>dominant</strong> présent</li>
+      <li>Il suffit d'<strong>au moins un J</strong> pour exprimer jaune</li>
+      <li>Génotypes possibles : <code>JJ</code> OU <code>Jj</code></li>
+    </ol>
+    <div class="callout callout-warn" style="margin-top:14px;">
+      <div class="callout-title"><span class="icon">⚠️</span>Réponse : JJ ou Jj (ambiguïté !)</div>
+      <p><strong>Leçon :</strong> un phénotype dominant cache 2 génotypes possibles → on aura besoin du <strong>test-cross</strong> (croisement avec jj) pour trancher. <em>Voir J18.</em></p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Exercice 3 — Lire un caryotype</h3>
+    <p><strong>Énoncé :</strong> On observe un caryotype humain avec <strong>47 chromosomes</strong>, dont 3 chromosomes 21. Le caryotype indique XY. De quelle anomalie s'agit-il ? Quel est le sexe ?</p>
+    <h4>Démarche pas à pas</h4>
+    <ol style="margin-left:20px;">
+      <li>Humain normal = <strong>2n = 46</strong>. Ici 47 → un chromosome en trop</li>
+      <li>Le surnombre concerne la <strong>paire 21</strong> → <strong>trisomie 21</strong> (syndrome de Down)</li>
+      <li>Gonosomes XY → individu <strong>masculin</strong></li>
+    </ol>
+    <div class="callout callout-success" style="margin-top:14px;">
+      <div class="callout-title"><span class="icon">✅</span>Réponse</div>
+      <p>Garçon atteint de trisomie 21. <strong>Notation officielle : 47, XY, +21</strong></p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Exercice 4 — Différencier les concepts (rapide-fire)</h3>
+    <p><strong>Énoncé :</strong> Pour chaque proposition, dis si on parle du <strong>génotype</strong> ou du <strong>phénotype</strong> :</p>
+    <ul class="clean">
+      <li>a) « Marie a les yeux marron »</li>
+      <li>b) « Marie possède les allèles Mm pour la couleur des yeux »</li>
+      <li>c) « Marie est hétérozygote »</li>
+      <li>d) « Le groupe sanguin de Marie est A »</li>
+    </ul>
+    <h4>Réponses</h4>
+    <ul style="margin-left:20px;">
+      <li><strong>a) Phénotype</strong> (observable directement)</li>
+      <li><strong>b) Génotype</strong> (combinaison allélique)</li>
+      <li><strong>c) Génotype</strong> (description du génotype)</li>
+      <li><strong>d) Phénotype</strong> (caractère mesurable par test sanguin)</li>
+    </ul>
+    <div class="callout callout-warn" style="margin-top:14px;">
+      <div class="callout-title"><span class="icon">⚠️</span>Piège classique</div>
+      <p>« Groupe sanguin A » = phénotype. Le génotype peut être Iᴬ Iᴬ <strong>OU</strong> Iᴬ i (on verra ça au J16).</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FLASHCARDS ============ -->
+<section class="panel" id="flashcards" role="tabpanel">
+  <h2>Flashcards interactives</h2>
+  <p class="lead">Clique sur une carte pour révéler la réponse.</p>
+  <div class="flashcard-grid" id="flashcardGrid"></div>
+</section>
+
+<!-- ============ PLAN ============ -->
+<section class="panel" id="plan" role="tabpanel">
+  <h2>Plan de ta journée — méthode 3R</h2>
+
+  <div class="blocs">
+    <div class="bloc bloc-a">
+      <div class="bloc-time">2 heures</div>
+      <h3>Bloc A — Découverte</h3>
+      <ul>
+        <li>Lire le cours en entier</li>
+        <li>Étudier les 4 schémas</li>
+        <li>Noter les 6 mnémos</li>
+        <li>Regarder 1-2 vidéos YouTube</li>
+        <li>Recopier le schéma 1 dans ton cahier</li>
+      </ul>
+    </div>
+    <div class="bloc bloc-b">
+      <div class="bloc-time">1h30</div>
+      <h3>Bloc B — Mémorisation</h3>
+      <ul>
+        <li>Importer les flashcards Anki</li>
+        <li>Réécrire les 6 mnémos</li>
+        <li>Récit à voix haute génotype/phénotype</li>
+        <li>Faire les 4 exercices SANS regarder</li>
+      </ul>
+    </div>
+    <div class="bloc bloc-c">
+      <div class="bloc-time">1–2 heures</div>
+      <h3>Bloc C — Application</h3>
+      <ul>
+        <li>15 QCM (chrono 20 min)</li>
+        <li>Corriger avec corrigé détaillé</li>
+        <li>Noter tes pièges personnels</li>
+        <li>Refaire les QCM ratés</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 style="margin-top:32px;">📺 Vidéos YouTube recommandées</h3>
+  <div class="video-grid">
+    <a href="https://www.youtube.com/results?search_query=g%C3%A9notype+ph%C3%A9notype+all%C3%A8le+lyc%C3%A9e" target="_blank" class="video-card">
+      <div class="video-thumb">▶</div>
+      <div>
+        <div class="video-title">Recherche : « génotype phénotype allèle lycée »</div>
+        <div class="video-meta">Vidéos lycée/prépa · plusieurs choix</div>
+      </div>
+    </a>
+    <a href="https://www.youtube.com/results?search_query=caryotype+humain+animation" target="_blank" class="video-card">
+      <div class="video-thumb">▶</div>
+      <div>
+        <div class="video-title">Recherche : « caryotype humain animation »</div>
+        <div class="video-meta">Animations + anomalies chromosomiques</div>
+      </div>
+    </a>
+    <a href="https://www.youtube.com/results?search_query=Mendel+vocabulaire+g%C3%A9n%C3%A9tique" target="_blank" class="video-card">
+      <div class="video-thumb">▶</div>
+      <div>
+        <div class="video-title">Recherche : « Mendel vocabulaire génétique »</div>
+        <div class="video-meta">Préparer le J13 (Mendel)</div>
+      </div>
+    </a>
+  </div>
+
+  <div class="callout callout-danger" style="margin-top:24px;">
+    <div class="callout-title"><span class="icon">⚡</span>Stratégie ARES (-0,33 par mauvaise réponse)</div>
+    <ul>
+      <li>Hésitation pure ? <strong>Ne réponds pas</strong> (espérance = 0)</li>
+      <li>Tu peux éliminer 2 propositions ? <strong>Réponds</strong> (espérance = +0,33)</li>
+      <li>Pour ce chapitre : <strong>maîtrise la distinction génotype/phénotype par cœur</strong></li>
+      <li>Méfie-toi des inversions homo/hétéro, dominant/récessif, autosome/gonosome</li>
+    </ul>
+  </div>
+
+  <div style="text-align:center; margin-top:40px;">
+    <a href="J12_QCM_Interactif.html" style="display:inline-block; padding:14px 28px; background:var(--mnemo); color:white; text-decoration:none; border-radius:var(--radius-sm); font-weight:600;">🎯 Lancer le QCM →</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  J12 — Vocabulaire de la génétique · Module B · Concours ARES Médecine/Dentisterie 2026
+</footer>
+
+<script>
+const tabBtns = document.querySelectorAll('.tab-btn');
+const panels = document.querySelectorAll('.panel');
+tabBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const target = btn.dataset.tab;
+    tabBtns.forEach(b => b.classList.toggle('active', b === btn));
+    panels.forEach(p => p.classList.toggle('active', p.id === target));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+
+const flashcards = [
+  ["Définition d'une espèce", "Ensemble d'individus pouvant se reproduire entre eux ET dont la descendance est elle-même féconde (les 2 critères)"],
+  ["Caractère inné", "Caractère héréditaire transmis par les gènes. Ex : groupe sanguin, couleur naturelle des cheveux"],
+  ["Caractère acquis", "Caractère non héréditaire dépendant de l'environnement. Ex : bronzage, musculature"],
+  ["Caractère qualitatif", "Variation DISCONTINUE en classes nettes. Ex : groupe sanguin, sexe"],
+  ["Caractère quantitatif", "Variation CONTINUE sur un continuum. Ex : taille, poids"],
+  ["Définition d'un gène", "Portion d'ADN codant pour un caractère donné"],
+  ["Définition d'un allèle", "Une version d'un gène (un même gène peut avoir plusieurs allèles)"],
+  ["Notation des allèles", "1ère lettre du caractère DOMINANT. Majuscule = dominant, minuscule = récessif"],
+  ["Définition du génotype", "Combinaison allélique d'un individu (ex: JJ, Jj, jj)"],
+  ["Définition du phénotype", "Ensemble des caractères observables directement ou indirectement"],
+  ["Homozygote", "Individu avec 2 allèles IDENTIQUES (JJ ou jj)"],
+  ["Hétérozygote", "Individu avec 2 allèles DIFFÉRENTS (Jj)"],
+  ["Hémizygote", "Individu possédant un gène en UN SEUL exemplaire (ex : homme XY pour gène lié à X)"],
+  ["Allèle dominant", "S'exprime même chez l'hétérozygote (en présence d'un autre allèle)"],
+  ["Allèle récessif", "Ne s'exprime que chez l'homozygote récessif (en double exemplaire)"],
+  ["Génotypes possibles pour phénotype récessif [j]", "Un seul : jj (homozygote récessif)"],
+  ["Génotypes possibles pour phénotype dominant [J]", "Deux : JJ (homozygote dominant) OU Jj (hétérozygote)"],
+  ["Définition d'un caryotype", "Classement artificiel des chromosomes par taille, forme et caractéristiques"],
+  ["Quand réaliser un caryotype", "En prophase ou métaphase (chromosomes condensés et visibles)"],
+  ["Pourquoi pas en interphase", "ADN sous forme de chromatine décondensée → invisible au microscope optique"],
+  ["Utilité d'un caryotype", "Identifier le sexe + détecter des anomalies chromosomiques (trisomies, monosomies)"],
+  ["Nombre de chromosomes humains", "2n = 46 (22 paires d'autosomes + 1 paire de gonosomes)"],
+  ["Autosomes", "Chromosomes non sexuels, paires 1 à 22 (44 au total chez l'humain)"],
+  ["Gonosomes (= hétérosomes)", "Chromosomes sexuels, paire 23 : XX = femme, XY = homme"],
+  ["Chromosomes homologues", "2 chromosomes d'une même paire portant les mêmes gènes au même locus (allèles potentiellement différents)"],
+  ["Cellule diploïde (2n)", "Cellule à 2 jeux de chromosomes homologues. Chez l'humain : 46 chromosomes (cellules somatiques)"],
+  ["Cellule haploïde (n)", "Cellule à 1 seul exemplaire de chaque chromosome. Chez l'humain : 23 chromosomes (gamètes)"],
+  ["Trisomie 21", "Syndrome de Down. Caryotype : 47, XX/XY, +21"],
+  ["Syndrome de Klinefelter", "Caryotype 47, XXY (homme avec X surnuméraire)"],
+  ["Syndrome de Turner", "Caryotype 45, X0 (femme avec un seul X)"]
+];
+
+const grid = document.getElementById('flashcardGrid');
+flashcards.forEach(([front, back]) => {
+  const card = document.createElement('div');
+  card.className = 'flashcard';
+  card.innerHTML = `
+    <div class="flashcard-inner">
+      <div class="flashcard-face flashcard-front"><span class="flashcard-hint">Clic pour retourner</span>${front}</div>
+      <div class="flashcard-face flashcard-back">${back}</div>
+    </div>`;
+  card.addEventListener('click', () => card.classList.toggle('flipped'));
+  grid.appendChild(card);
+});
+</script>
+
+</body>
+</html>

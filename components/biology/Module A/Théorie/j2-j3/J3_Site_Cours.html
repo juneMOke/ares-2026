@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>J3 — Protéines & Acides nucléiques | ARES 2026</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #FAFAF7; --bg-card: #FFFFFF; --bg-soft: #F1EFE8;
+    --ink: #1F1F1D; --ink-soft: #4A4A47; --muted: #8A8A85;
+    --line: rgba(0,0,0,0.08); --line-strong: rgba(0,0,0,0.18);
+    --primary: #2E75B6; --primary-soft: #E6F1FB;
+    --accent: #0F6E56; --accent-soft: #E1F5EE;
+    --warn: #BA7517; --warn-soft: #FAEEDA;
+    --danger: #A32D2D; --danger-soft: #FCEBEB;
+    --mnemo: #534AB7; --mnemo-soft: #EEEDFE;
+    --font-display: Georgia, 'Times New Roman', serif;
+    --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    --font-mono: 'SF Mono', Menlo, Consolas, monospace;
+    --radius: 12px; --radius-sm: 8px;
+    --shadow-soft: 0 1px 3px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.04);
+    --shadow-card: 0 2px 8px rgba(0,0,0,0.06), 0 12px 32px rgba(0,0,0,0.06);
+  }
+  body { font-family: var(--font-body); color: var(--ink); background: var(--bg); line-height: 1.65; font-size: 16px; min-height: 100vh; }
+  .hero { background: linear-gradient(135deg, #534AB7 0%, #2E75B6 100%); color: white; padding: 48px 32px 80px; position: relative; overflow: hidden; }
+  .hero::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(circle at 20% 30%, rgba(255,255,255,0.08) 0%, transparent 40%), radial-gradient(circle at 80% 70%, rgba(255,255,255,0.06) 0%, transparent 35%); pointer-events: none; }
+  .hero-inner { max-width: 1100px; margin: 0 auto; position: relative; }
+  .hero-eyebrow { font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.85; margin-bottom: 14px; font-weight: 500; }
+  .hero h1 { font-family: var(--font-display); font-size: clamp(34px, 5vw, 52px); font-weight: 700; line-height: 1.1; margin-bottom: 16px; letter-spacing: -0.02em; }
+  .hero p { font-size: 18px; opacity: 0.92; max-width: 640px; }
+  .hero-meta { display: flex; gap: 24px; flex-wrap: wrap; margin-top: 28px; font-size: 14px; opacity: 0.85; }
+  .hero-meta span::before { content: "→ "; opacity: 0.6; margin-right: 4px; }
+  .tabs-wrap { max-width: 1100px; margin: -40px auto 0; padding: 0 32px; position: relative; z-index: 2; }
+  .tabs { background: var(--bg-card); border-radius: var(--radius); box-shadow: var(--shadow-card); display: flex; gap: 0; padding: 6px; overflow-x: auto; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab-btn { flex: 1 1 auto; min-width: 130px; padding: 14px 18px; border: none; background: transparent; cursor: pointer; border-radius: var(--radius-sm); font-family: var(--font-body); font-size: 14px; font-weight: 500; color: var(--ink-soft); transition: all 0.2s ease; white-space: nowrap; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .tab-btn:hover { background: var(--bg-soft); color: var(--ink); }
+  .tab-btn.active { background: var(--ink); color: white; }
+  main { max-width: 1100px; margin: 32px auto 80px; padding: 0 32px; }
+  .panel { display: none; animation: fadeIn 0.35s ease; }
+  .panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  .panel h2 { font-family: var(--font-display); font-size: 32px; font-weight: 700; color: var(--ink); margin: 32px 0 12px; letter-spacing: -0.01em; }
+  .panel h2:first-child { margin-top: 0; }
+  .panel h3 { font-family: var(--font-display); font-size: 22px; font-weight: 600; color: var(--ink); margin: 28px 0 10px; }
+  .panel h4 { font-size: 16px; font-weight: 600; color: var(--ink); margin: 20px 0 8px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .panel p { margin-bottom: 14px; color: var(--ink-soft); }
+  .panel p strong, .panel li strong { color: var(--ink); font-weight: 600; }
+  .lead { font-size: 18px; color: var(--ink); margin-bottom: 24px; line-height: 1.55; }
+  .card { background: var(--bg-card); border-radius: var(--radius); padding: 28px; margin: 20px 0; box-shadow: var(--shadow-soft); border: 1px solid var(--line); }
+  .callout { border-radius: var(--radius); padding: 20px 24px; margin: 20px 0; border-left: 4px solid; }
+  .callout-title { font-weight: 600; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; font-size: 15px; }
+  .callout-title .icon { font-size: 20px; }
+  .callout p { margin-bottom: 6px; color: inherit; }
+  .callout ul { margin-left: 18px; }
+  .callout li { margin-bottom: 4px; }
+  .callout-warn { background: var(--warn-soft); border-color: var(--warn); color: #5C3909; }
+  .callout-info { background: var(--primary-soft); border-color: var(--primary); color: #0C447C; }
+  .callout-success { background: var(--accent-soft); border-color: var(--accent); color: #04342C; }
+  .callout-danger { background: var(--danger-soft); border-color: var(--danger); color: #501313; }
+  .callout-mnemo { background: var(--mnemo-soft); border-color: var(--mnemo); color: #26215C; }
+  .table-wrap { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--line); margin: 20px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  thead { background: var(--ink); color: white; }
+  th { text-align: left; padding: 14px 16px; font-weight: 500; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; }
+  td { padding: 14px 16px; border-top: 1px solid var(--line); vertical-align: top; }
+  tbody tr:nth-child(even) { background: #FAFAF7; }
+  tbody tr:hover { background: #F1EFE8; }
+  .schema { background: white; border-radius: var(--radius); padding: 24px; margin: 24px 0; box-shadow: var(--shadow-soft); border: 1px solid var(--line); }
+  .schema img { width: 100%; height: auto; display: block; border-radius: var(--radius-sm); }
+  .schema-caption { font-size: 13px; color: var(--muted); text-align: center; margin-top: 12px; font-style: italic; }
+  .mnemo-big { background: linear-gradient(135deg, var(--mnemo-soft) 0%, #F4F2FE 100%); border-radius: var(--radius); padding: 32px; margin: 20px 0; text-align: center; border: 2px solid var(--mnemo); }
+  .mnemo-big .label { font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--mnemo); font-weight: 600; margin-bottom: 12px; }
+  .mnemo-big .formula { font-family: var(--font-display); font-size: 38px; font-weight: 700; color: var(--mnemo); margin-bottom: 16px; letter-spacing: 0.02em; }
+  .mnemo-big .detail { color: #3C3489; font-size: 15px; line-height: 1.6; }
+  .flashcard-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin: 24px 0; }
+  .flashcard { perspective: 1000px; height: 200px; cursor: pointer; }
+  .flashcard-inner { position: relative; width: 100%; height: 100%; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); transform-style: preserve-3d; }
+  .flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+  .flashcard-face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: var(--radius); padding: 20px; display: flex; align-items: center; justify-content: center; text-align: center; box-shadow: var(--shadow-soft); }
+  .flashcard-front { background: var(--bg-card); border: 2px solid var(--line); color: var(--ink); font-weight: 500; font-size: 15px; }
+  .flashcard-back { background: var(--mnemo); color: white; transform: rotateY(180deg); font-size: 14px; line-height: 1.5; }
+  .flashcard-hint { position: absolute; top: 8px; right: 12px; font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.5; }
+  .blocs { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin: 24px 0; }
+  .bloc { border-radius: var(--radius); padding: 24px; border-top: 4px solid; }
+  .bloc h3 { margin: 0 0 12px 0; font-size: 18px; }
+  .bloc-time { font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px; font-weight: 600; }
+  .bloc ul { list-style: none; padding: 0; margin-top: 12px; }
+  .bloc li { padding: 6px 0; font-size: 14px; border-bottom: 1px solid rgba(0,0,0,0.06); }
+  .bloc li::before { content: "✓ "; margin-right: 6px; font-weight: bold; }
+  .bloc-a { background: var(--primary-soft); border-color: var(--primary); color: #0C447C; }
+  .bloc-b { background: var(--accent-soft); border-color: var(--accent); color: #04342C; }
+  .bloc-c { background: var(--warn-soft); border-color: var(--warn); color: #5C3909; }
+  .pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--bg-soft); color: var(--ink); }
+  .pill-success { background: var(--accent-soft); color: var(--accent); }
+  .pill-warn { background: var(--warn-soft); color: var(--warn); }
+  .pill-danger { background: var(--danger-soft); color: var(--danger); }
+  .pill-info { background: var(--primary-soft); color: var(--primary); }
+  ul.clean { list-style: none; padding-left: 0; }
+  ul.clean li { padding: 8px 0; border-bottom: 1px solid var(--line); }
+  ul.clean li:last-child { border: none; }
+  ul.clean li::before { content: "▸ "; color: var(--mnemo); font-weight: bold; margin-right: 6px; }
+  .video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 20px 0; }
+  .video-card { background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; text-decoration: none; color: inherit; transition: all 0.2s; display: flex; gap: 14px; align-items: flex-start; }
+  .video-card:hover { border-color: var(--mnemo); transform: translateY(-2px); box-shadow: var(--shadow-card); }
+  .video-thumb { width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, #FF0000, #CC0000); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: white; font-size: 20px; }
+  .video-title { font-weight: 600; font-size: 14px; margin-bottom: 4px; line-height: 1.3; }
+  .video-meta { font-size: 12px; color: var(--muted); }
+  footer { text-align: center; padding: 40px 20px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); margin-top: 60px; }
+  @media (max-width: 640px) {
+    .hero { padding: 32px 20px 60px; }
+    .hero h1 { font-size: 28px; }
+    .tabs-wrap, main { padding: 0 16px; }
+    .tab-btn { min-width: 100px; padding: 10px 12px; font-size: 13px; }
+    .card { padding: 20px; }
+    .panel h2 { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+<style>
+.ares-nav{position:sticky;top:0;z-index:99999;background:rgba(255,255,255,0.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,0,0,0.09);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;}
+.ares-nav-inner{max-width:1100px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.ares-nav-home{font-weight:700;font-size:15px;color:#1F1F1D;text-decoration:none;letter-spacing:-0.01em;}
+.ares-nav-links{display:flex;gap:4px;flex-wrap:wrap;}
+.ares-nav-links a{font-size:13.5px;font-weight:600;color:#4A4A47;text-decoration:none;padding:6px 14px;border-radius:999px;transition:all .15s ease;}
+.ares-nav-links a:hover{background:rgba(0,0,0,0.06);color:#1F1F1D;}
+.ares-nav-links a.active{background:#1F1F1D;color:#fff;}
+@media (max-width:600px){.ares-nav-inner{padding:8px 16px;}.ares-nav-home{font-size:14px;}.ares-nav-links a{padding:5px 10px;font-size:12.5px;}}
+</style>
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="../../../index.html">🧬 Biologie · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../../../../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <a href="../../../index.html">Accueil</a>
+    <a href="../index/Index.html" class="active">Module A</a>
+    <a href="../../../Module%20B/Theorie/index.html">Module B</a>
+    <a href="../../../Module%20C/Theory/index.html">Module C</a>
+  </div>
+</div></nav>
+
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Module A · Biologie cellulaire · J3</div>
+    <h1>Protéines & Acides nucléiques</h1>
+    <p>Les molécules-clés de la cellule : les protéines (50% du poids sec) et l'ADN/ARN, support universel de l'information génétique.</p>
+    <div class="hero-meta">
+      <span>Durée estimée : 5–6 h</span>
+      <span>Méthode 3R</span>
+      <span>Chapitre clé ⭐</span>
+    </div>
+  </div>
+</header>
+
+<div class="tabs-wrap">
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="cours" role="tab"><span>📖</span>Cours</button>
+    <button class="tab-btn" data-tab="schemas" role="tab"><span>🎨</span>Schémas</button>
+    <button class="tab-btn" data-tab="mnemos" role="tab"><span>🧠</span>Mnémos</button>
+    <button class="tab-btn" data-tab="flashcards" role="tab"><span>🃏</span>Flashcards</button>
+    <button class="tab-btn" data-tab="plan" role="tab"><span>🎯</span>Plan du jour</button>
+  </nav>
+</div>
+
+<main>
+
+<!-- ============ COURS ============ -->
+<section class="panel active" id="cours" role="tabpanel">
+
+<h2>1. Les protéines</h2>
+<p class="lead">Les protéines sont les <strong>molécules les plus polyvalentes du vivant</strong> : elles représentent <strong>50% de notre poids sec</strong>, et il existe environ <strong>10 000 types différents</strong> dans une seule cellule.</p>
+
+<h3>1.1 — Composition</h3>
+<p>Une protéine est une <strong>chaîne polypeptidique</strong> = une suite d'acides aminés (a.a.) liés entre eux. Il n'existe que <strong>20 acides aminés différents</strong> dans tout le vivant, mais leur ordre et leur nombre permettent une diversité quasi-infinie de protéines.</p>
+
+<h3>1.2 — Structure d'un acide aminé</h3>
+<p>Chaque acide aminé possède un <strong>carbone central (Cα)</strong> auquel sont attachés 4 groupes :</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Groupe</th><th>Formule</th><th>Rôle</th></tr></thead>
+<tbody>
+<tr><td><strong>Fonction amine</strong></td><td>—NH₂</td><td>Côté basique (donne le N de la liaison peptidique)</td></tr>
+<tr><td><strong>Fonction acide carboxylique</strong></td><td>—COOH</td><td>Côté acide (donne le C de la liaison peptidique)</td></tr>
+<tr><td><strong>Atome d'hydrogène</strong></td><td>—H</td><td>Présent sur tous les a.a.</td></tr>
+<tr><td><strong>Radical R</strong></td><td>variable</td><td>C'est ce qui distingue les 20 a.a. entre eux !</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>1.3 — La liaison peptidique</h3>
+<p>Pour relier 2 acides aminés, le <strong>—COOH de l'un</strong> réagit avec le <strong>—NH₂ de l'autre</strong>, en libérant <strong>une molécule d'eau (H₂O)</strong>. Cette liaison covalente s'appelle la <strong>liaison peptidique (—CO—NH—)</strong>.</p>
+
+<div class="callout callout-warn">
+  <div class="callout-title"><span class="icon">⚠️</span>Point clé QCM ARES</div>
+  <p>La chaîne polypeptidique <strong>s'allonge par le côté ACIDE CARBOXYLIQUE (—COOH)</strong> — c'est le côté C-terminal. Le côté amine (NH₂) reste libre = N-terminal.</p>
+  <p>Question piège : « Par quel côté la chaîne s'allonge-t-elle ? » → réponse : <strong>par le côté acide carboxylique</strong>.</p>
+</div>
+
+<h3>1.4 — Les 4 niveaux de structure d'une protéine</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Niveau</th><th>Description</th><th>Liaisons impliquées</th></tr></thead>
+<tbody>
+<tr><td><strong>Primaire (I)</strong></td><td>Séquence linéaire des acides aminés</td><td>Liaisons peptidiques</td></tr>
+<tr><td><strong>Secondaire (II)</strong></td><td>Repliement local : hélice α ou feuillet β</td><td>Liaisons hydrogène</td></tr>
+<tr><td><strong>Tertiaire (III)</strong></td><td>Repliement global 3D — la protéine devient FONCTIONNELLE</td><td>H, ioniques, disulfures, hydrophobes</td></tr>
+<tr><td><strong>Quaternaire (IV)</strong></td><td>Assemblage de plusieurs chaînes (ex : hémoglobine = 4 chaînes)</td><td>Identiques à la tertiaire</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="callout callout-info">
+  <div class="callout-title"><span class="icon">💡</span>À retenir absolument</div>
+  <ul>
+    <li>Une <strong>chaîne polypeptidique linéaire n'est PAS encore fonctionnelle</strong> !</li>
+    <li>C'est la <strong>structure 3D (tertiaire)</strong> qui rend la protéine active</li>
+    <li>Si la protéine se déplie (= dénaturation, ex: cuisson de l'œuf), elle perd sa fonction</li>
+  </ul>
+</div>
+
+<h3>1.5 — Rôles des protéines (extrême diversité !)</h3>
+<ul class="clean">
+  <li><strong>Enzymes</strong> — catalyseurs biologiques (cata- et anabolisme)</li>
+  <li><strong>Protéines de structure</strong> — kératine (cheveux, ongles), collagène</li>
+  <li><strong>Protéines du cytosquelette</strong> — actine, tubuline (charpente cellulaire)</li>
+  <li><strong>Neurotransmetteurs</strong> — communication neuronale</li>
+  <li><strong>Anticorps</strong> — défense immunitaire (produits par les lymphocytes B)</li>
+  <li><strong>Toxines</strong> — venin de serpent, toxine botulique</li>
+  <li><strong>Hormones</strong> — insuline, glucagon (messagers chimiques)</li>
+  <li><strong>Récepteurs membranaires</strong> — détection de signaux extérieurs</li>
+  <li><strong>Transporteurs</strong> — canaux ioniques, aquaporines</li>
+  <li><strong>Réserve d'a.a.</strong> — par exemple dans le blanc d'œuf</li>
+</ul>
+
+<h2>2. Les acides nucléiques</h2>
+<p class="lead">L'ADN et l'ARN sont des polymères de nucléotides, <strong>communs à tout le vivant</strong>. Ils stockent et transmettent l'information génétique, et interviennent dans la synthèse des protéines.</p>
+
+<h3>2.1 — Structure d'un nucléotide</h3>
+<p>Un <strong>nucléotide</strong> est composé de 3 éléments :</p>
+<ol style="margin-left:20px; margin-top:10px;">
+  <li><strong>Une base azotée</strong> (5 possibles : A, T, C, G, U)</li>
+  <li><strong>Un sucre</strong> (pentose à 5 carbones : désoxyribose pour ADN, ribose pour ARN)</li>
+  <li><strong>Un groupement phosphate</strong></li>
+</ol>
+
+<div class="callout callout-mnemo">
+  <div class="callout-title"><span class="icon">🧠</span>Distinction nucléoside / nucléotide</div>
+  <p><strong>Nucléoside</strong> = base + sucre (sans phosphate)</p>
+  <p><strong>Nucléotide</strong> = base + sucre + <strong>phosphate</strong></p>
+  <p style="margin-top:8px;">Astuce : « nucléo<strong>T</strong>ide » → le <strong>T</strong> = phospha<strong>T</strong>e en plus</p>
+</div>
+
+<h3>2.2 — Les 5 bases azotées</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Famille</th><th>Cycles</th><th>Bases</th><th>Présence</th></tr></thead>
+<tbody>
+<tr><td><strong>Purines</strong></td><td>2 cycles (gros)</td><td>Adénine (A), Guanine (G)</td><td>ADN et ARN</td></tr>
+<tr><td rowspan="3"><strong>Pyrimidines</strong></td><td rowspan="3">1 cycle (petit)</td><td>Cytosine (C)</td><td>ADN et ARN</td></tr>
+<tr><td>Thymine (T)</td><td>ADN uniquement</td></tr>
+<tr><td>Uracile (U)</td><td>ARN uniquement</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>2.3 — ADN : la double hélice</h3>
+<ul class="clean">
+  <li><strong>Acide DésoxyriboNucléique</strong> — sucre = désoxyribose</li>
+  <li><strong>Double hélice / double brin</strong> (bicaténaire)</li>
+  <li>4 bases : <strong>A, C, G, T</strong></li>
+  <li>Brins liés par des <strong>liaisons hydrogène</strong> entre bases complémentaires</li>
+  <li>Brins <strong>antiparallèles</strong> (5'→3' face à 3'→5')</li>
+</ul>
+
+<div class="callout callout-success">
+  <div class="callout-title"><span class="icon">🔗</span>Règle de complémentarité (Chargaff)</div>
+  <p><strong>A — T</strong> : 2 liaisons hydrogène</p>
+  <p><strong>G ≡ C</strong> : 3 liaisons hydrogène (donc plus fort !)</p>
+  <p style="margin-top:8px;">Mnémo officiel UCL : « <strong>AThée — ClerGé</strong> » (A-T / C-G)</p>
+</div>
+
+<h3>2.4 — ARN : simple brin</h3>
+<ul class="clean">
+  <li><strong>Acide RiboNucléique</strong> — sucre = ribose (avec un OH en plus que le désoxyribose en 2')</li>
+  <li><strong>Simple brin</strong> (monocaténaire)</li>
+  <li>4 bases : <strong>A, C, G, U</strong> (l'<strong>Uracile remplace la Thymine</strong>)</li>
+  <li>Plusieurs types : ARNm (messager), ARNt (transfert), ARNr (ribosomique)</li>
+</ul>
+
+<h3>2.5 — Comparatif ADN vs ARN</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Critère</th><th>ADN</th><th>ARN</th></tr></thead>
+<tbody>
+<tr><td>Structure</td><td><span class="pill pill-info">Double brin</span></td><td><span class="pill pill-warn">Simple brin</span></td></tr>
+<tr><td>Sucre</td><td>Désoxyribose</td><td>Ribose</td></tr>
+<tr><td>Bases</td><td>A, C, G, <strong>T</strong></td><td>A, C, G, <strong>U</strong></td></tr>
+<tr><td>Localisation</td><td>Noyau (+mito, chloropl.)</td><td>Noyau + cytoplasme</td></tr>
+<tr><td>Stabilité</td><td><span class="pill pill-success">Très stable</span></td><td><span class="pill pill-danger">Peu stable</span></td></tr>
+<tr><td>Rôle</td><td>Stockage information</td><td>Synthèse protéines</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>2.6 — Capacité de stockage de l'ADN</h3>
+<div class="callout callout-info">
+  <div class="callout-title"><span class="icon">📊</span>Chiffres-clés ARES</div>
+  <ul>
+    <li><strong>Nos 46 chromosomes</strong> = environ <strong>3,3 milliards de paires de nucléotides</strong></li>
+    <li>Renferment environ <strong>25 000 gènes</strong></li>
+    <li>L'ADN est <strong>universel</strong> dans le vivant — seul l'ordre des bases varie</li>
+    <li>Le message génétique est <strong>codé</strong> par la séquence des 4 bases</li>
+  </ul>
+</div>
+
+</section>
+
+<!-- ============ SCHEMAS ============ -->
+<section class="panel" id="schemas" role="tabpanel">
+  <h2>Schémas visuels</h2>
+  <p class="lead">Trois schémas-clés à mémoriser. Mémorise particulièrement le schéma 1 (acide aminé + liaison peptidique) qui tombe régulièrement.</p>
+
+  <div class="schema">
+    <h3 style="margin-top:0; text-align:center;">1. Acide aminé et liaison peptidique</h3>
+    <img src="schema1_proteines.png" alt="Structure acide aminé">
+    <p class="schema-caption">Carbone central + 4 groupes (NH₂, COOH, H, R) — la chaîne s'allonge par le côté COOH</p>
+  </div>
+
+  <div class="schema">
+    <h3 style="margin-top:0; text-align:center;">2. Les 8 rôles principaux des protéines</h3>
+    <img src="schema2_roles_proteines.png" alt="Rôles des protéines">
+    <p class="schema-caption">50% du poids sec, 10 000 types par cellule — fonction = structure 3D</p>
+  </div>
+
+  <div class="schema">
+    <h3 style="margin-top:0; text-align:center;">3. ADN vs ARN : les acides nucléiques</h3>
+    <img src="schema3_adn_arn.png" alt="ADN et ARN">
+    <p class="schema-caption">A-T (2H) · G-C (3H) · ADN double brin avec T · ARN simple brin avec U</p>
+  </div>
+</section>
+
+<!-- ============ MNEMOS ============ -->
+<section class="panel" id="mnemos" role="tabpanel">
+  <h2>Astuces mnémotechniques</h2>
+  <p class="lead">5 mnémos puissants pour le J3. Réécris-les chaque matin pendant 1 semaine.</p>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 1 — Complémentarité des bases</div>
+    <div class="formula">AThée — ClerGé</div>
+    <div class="detail">A se lie à T (2 liaisons H)<br>C se lie à G (3 liaisons H)<br><small>Mnémo officiel UCL — incontournable au QCM</small></div>
+  </div>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 2 — Purines vs Pyrimidines</div>
+    <div class="formula">PuR-AG / PyR-CTU</div>
+    <div class="detail"><strong>Purines</strong> (2 cycles) = <strong>A</strong>dénine + <strong>G</strong>uanine<br><strong>Pyrimidines</strong> (1 cycle) = <strong>C</strong>ytosine + <strong>T</strong>hymine + <strong>U</strong>racile<br><small>Astuce : Pyrimidine = "petit" mot → 1 cycle</small></div>
+  </div>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 3 — ADN vs ARN</div>
+    <div class="formula">D-D-T / R-R-U</div>
+    <div class="detail">A<strong>D</strong>N → <strong>D</strong>ésoxyribose · <strong>D</strong>ouble brin · <strong>T</strong>hymine<br>A<strong>R</strong>N → <strong>R</strong>ibose · simple b<strong>R</strong>in · <strong>U</strong>racile</div>
+  </div>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 4 — Sens d'allongement de la chaîne peptidique</div>
+    <div class="formula">COOH-Croissance</div>
+    <div class="detail">La chaîne polypeptidique s'allonge par le côté <strong>COOH (acide carboxylique)</strong><br><small>= côté C-terminal — le côté NH₂ (N-terminal) reste libre au début</small></div>
+  </div>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 5 — Les 4 niveaux de structure protéique</div>
+    <div class="formula">PSTQ → 1234</div>
+    <div class="detail"><strong>P</strong>rimaire (séquence) · <strong>S</strong>econdaire (hélice/feuillet)<br><strong>T</strong>ertiaire (3D = fonctionnelle) · <strong>Q</strong>uaternaire (assemblage)<br><small>Seul le niveau III rend la protéine fonctionnelle !</small></div>
+  </div>
+</section>
+
+<!-- ============ FLASHCARDS ============ -->
+<section class="panel" id="flashcards" role="tabpanel">
+  <h2>Flashcards interactives</h2>
+  <p class="lead">Clique sur une carte pour révéler la réponse.</p>
+  <div class="flashcard-grid" id="flashcardGrid"></div>
+</section>
+
+<!-- ============ PLAN ============ -->
+<section class="panel" id="plan" role="tabpanel">
+  <h2>Plan de ta journée — méthode 3R</h2>
+
+  <div class="blocs">
+    <div class="bloc bloc-a">
+      <div class="bloc-time">2 heures</div>
+      <h3>Bloc A — Découverte</h3>
+      <ul>
+        <li>Lire le cours en entier</li>
+        <li>Étudier les 3 schémas</li>
+        <li>Noter les 5 mnémos</li>
+        <li>Regarder 1-2 vidéos YouTube</li>
+      </ul>
+    </div>
+    <div class="bloc bloc-b">
+      <div class="bloc-time">1h30</div>
+      <h3>Bloc B — Mémorisation</h3>
+      <ul>
+        <li>Importer flashcards Anki</li>
+        <li>2 passes complètes</li>
+        <li>Réécrire AThée-ClerGé, PuR-AG, D-D-T</li>
+        <li>Réciter les 4 niveaux protéiques</li>
+      </ul>
+    </div>
+    <div class="bloc bloc-c">
+      <div class="bloc-time">1–2 heures</div>
+      <h3>Bloc C — Application</h3>
+      <ul>
+        <li>15 QCM sans le cours (chrono 20 min)</li>
+        <li>Corriger avec corrigé détaillé</li>
+        <li>Noter les pièges</li>
+        <li>Refaire les QCM ratés</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 style="margin-top:32px;">📺 Vidéos YouTube recommandées (2025)</h3>
+  <div class="video-grid">
+    <a href="https://www.youtube.com/watch?v=u5773D4rDJk" target="_blank" class="video-card">
+      <div class="video-thumb">▶</div>
+      <div>
+        <div class="video-title">Acides nucléiques : Introduction et structure</div>
+        <div class="video-meta">Biochimie Facile · ~12 min</div>
+      </div>
+    </a>
+    <a href="https://www.youtube.com/results?search_query=protéines+structure+primaire+secondaire+tertiaire+quaternaire" target="_blank" class="video-card">
+      <div class="video-thumb">▶</div>
+      <div>
+        <div class="video-title">Les 4 niveaux de structure des protéines</div>
+        <div class="video-meta">Recherche YouTube · cours lycée/L1</div>
+      </div>
+    </a>
+    <a href="https://www.youtube.com/results?search_query=ADN+ARN+différences+cours+terminale" target="_blank" class="video-card">
+      <div class="video-thumb">▶</div>
+      <div>
+        <div class="video-title">ADN vs ARN — différences essentielles</div>
+        <div class="video-meta">Recherche YouTube · cours niveau ARES</div>
+      </div>
+    </a>
+  </div>
+
+  <div class="callout callout-danger" style="margin-top:24px;">
+    <div class="callout-title"><span class="icon">⚡</span>Stratégie ARES (-0,33 par mauvaise réponse)</div>
+    <ul>
+      <li>Hésitation pure ? <strong>Ne réponds pas</strong> (espérance = 0)</li>
+      <li>Tu peux éliminer 2 propositions ? <strong>Réponds</strong> (espérance = +0,33)</li>
+      <li>Pour ce chapitre : méfie-toi des chiffres (3,3 milliards, 25 000 gènes, 50%, 20 a.a.)</li>
+      <li>Méfie-toi des inversions A-T/G-C, ribose/désoxyribose, NH₂/COOH</li>
+    </ul>
+  </div>
+
+  <div style="text-align:center; margin-top:40px;">
+    <a href="J3_QCM_Interactif.html" style="display:inline-block; padding:14px 28px; background:var(--mnemo); color:white; text-decoration:none; border-radius:var(--radius-sm); font-weight:600;">🎯 Lancer le QCM →</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  J3 — Protéines & Acides nucléiques · Module A · Concours ARES Médecine/Dentisterie 2026
+</footer>
+
+<script>
+const tabBtns = document.querySelectorAll('.tab-btn');
+const panels = document.querySelectorAll('.panel');
+tabBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const target = btn.dataset.tab;
+    tabBtns.forEach(b => b.classList.toggle('active', b === btn));
+    panels.forEach(p => p.classList.toggle('active', p.id === target));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+
+const flashcards = [
+  ["Combien d'acides aminés différents dans le vivant ?", "20 acides aminés (communs à TOUT le vivant)"],
+  ["Composition d'un acide aminé", "Carbone central + NH₂ + COOH + H + radical R (variable)"],
+  ["Pourcentage de protéines dans notre poids sec", "50% — environ 10 000 types différents par cellule"],
+  ["Liaison entre 2 acides aminés ?", "Liaison peptidique (—CO—NH—) avec libération de H₂O"],
+  ["Par quel côté la chaîne peptidique s'allonge-t-elle ?", "Par le côté ACIDE CARBOXYLIQUE (—COOH) = C-terminal"],
+  ["Les 4 niveaux de structure protéique", "I Primaire (séquence) · II Secondaire (hélice/feuillet) · III Tertiaire (3D = fonctionnelle) · IV Quaternaire (multi-chaînes)"],
+  ["Niveau qui rend la protéine fonctionnelle", "Tertiaire (III) — repliement 3D"],
+  ["Les 3 composants d'un nucléotide", "Base azotée + sucre (pentose) + groupement phosphate"],
+  ["Différence nucléoside / nucléotide", "Nucléoside = base + sucre · Nucléotide = base + sucre + phosphate"],
+  ["Les 5 bases azotées", "A (Adénine), C (Cytosine), G (Guanine), T (Thymine), U (Uracile)"],
+  ["Bases purines (2 cycles)", "Adénine (A) et Guanine (G)"],
+  ["Bases pyrimidines (1 cycle)", "Cytosine (C), Thymine (T), Uracile (U)"],
+  ["Mnémo complémentarité des bases", "AThée — ClerGé : A-T (2 liaisons H), C-G (3 liaisons H)"],
+  ["Sucre de l'ADN", "Désoxyribose (pentose)"],
+  ["Sucre de l'ARN", "Ribose (pentose avec un OH en plus en position 2')"],
+  ["Structure de l'ADN", "Double hélice, double brin (bicaténaire), antiparallèle"],
+  ["Structure de l'ARN", "Simple brin (monocaténaire)"],
+  ["4 bases de l'ADN", "A, C, G, T (Thymine)"],
+  ["4 bases de l'ARN", "A, C, G, U (Uracile remplace Thymine)"],
+  ["Combien de paires de bases dans l'ADN humain ?", "Environ 3,3 milliards de paires (46 chromosomes)"],
+  ["Combien de gènes dans le génome humain ?", "Environ 25 000 gènes"],
+  ["Liaisons entre les bases complémentaires", "Liaisons hydrogène (faibles individuellement, fortes collectivement)"]
+];
+
+const grid = document.getElementById('flashcardGrid');
+flashcards.forEach(([front, back]) => {
+  const card = document.createElement('div');
+  card.className = 'flashcard';
+  card.innerHTML = `
+    <div class="flashcard-inner">
+      <div class="flashcard-face flashcard-front"><span class="flashcard-hint">Clic pour retourner</span>${front}</div>
+      <div class="flashcard-face flashcard-back">${back}</div>
+    </div>`;
+  card.addEventListener('click', () => card.classList.toggle('flipped'));
+  grid.appendChild(card);
+});
+</script>
+
+</body>
+</html>

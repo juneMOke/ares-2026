@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" font-family="-apple-system, 'Segoe UI', sans-serif">
+  <style>
+    .title { font-size: 26px; font-weight: 700; fill: #1F1F1D; }
+    .subtitle { font-size: 14px; fill: #8A8A85; }
+    .col-title { font-size: 18px; font-weight: 700; }
+    .label { font-size: 11px; fill: #4A4A47; }
+    .step-label { font-size: 12px; font-weight: 700; }
+  </style>
+
+  <text x="600" y="40" text-anchor="middle" class="title">Dérive génétique — modification ALÉATOIRE des fréquences alléliques</text>
+  <text x="600" y="62" text-anchor="middle" class="subtitle">Le hasard prend le dessus quand la population est petite — 2 mécanismes types</text>
+
+  <!-- Définition centrale -->
+  <g transform="translate(60,90)">
+    <rect width="1080" height="80" rx="10" fill="#FAFAF7" stroke="#1F1F1D" stroke-width="1.5"/>
+    <text x="540" y="32" text-anchor="middle" font-size="14" font-weight="700" fill="#1F1F1D">📌 DÉFINITION</text>
+    <foreignObject x="20" y="40" width="1040" height="40">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:13px; color:#1F1F1D; line-height:1.5; text-align:center;">
+        La <b>dérive génétique</b> est une modification <b>ALÉATOIRE (= due au hasard)</b> de la fréquence allélique d'une population, sans rapport avec la valeur sélective des allèles. Elle est d'autant plus forte que la population est <b>petite</b>.
+      </div>
+    </foreignObject>
+  </g>
+
+  <!-- ===== EFFET D'ÉTRANGLEMENT ===== -->
+  <g transform="translate(60,200)">
+    <rect width="540" height="540" rx="14" fill="#FCEBEB" stroke="#A32D2D" stroke-width="2"/>
+    <rect width="540" height="50" rx="14" fill="#A32D2D"/>
+    <text x="270" y="32" text-anchor="middle" fill="white" class="col-title">⚠ EFFET D'ÉTRANGLEMENT (Bottleneck)</text>
+
+    <text x="270" y="78" text-anchor="middle" font-size="13" fill="#501313">
+      <tspan font-weight="700">Cause :</tspan> réduction <tspan font-weight="700">brutale et massive</tspan> de la population
+    </text>
+    <text x="270" y="96" text-anchor="middle" font-size="11" fill="#501313" font-style="italic">(catastrophe naturelle, chasse, épidémie, modification de l'environnement)</text>
+
+    <!-- ÉTAPE 1 : grande population -->
+    <g transform="translate(40,120)">
+      <text x="0" y="0" class="step-label" fill="#501313">1️⃣ Grande population initiale (diversité ↑)</text>
+      <ellipse cx="225" cy="45" rx="220" ry="40" fill="#FCEBEB" stroke="#A32D2D"/>
+      <!-- Ronds de couleurs variées -->
+      <g>
+        <circle cx="40"  cy="35" r="6" fill="#A32D2D"/>
+        <circle cx="65"  cy="55" r="6" fill="#0F6E56"/>
+        <circle cx="90"  cy="35" r="6" fill="#2E75B6"/>
+        <circle cx="115" cy="55" r="6" fill="#BA7517"/>
+        <circle cx="140" cy="35" r="6" fill="#534AB7"/>
+        <circle cx="165" cy="55" r="6" fill="#A32D2D"/>
+        <circle cx="190" cy="35" r="6" fill="#0F6E56"/>
+        <circle cx="215" cy="55" r="6" fill="#2E75B6"/>
+        <circle cx="240" cy="35" r="6" fill="#534AB7"/>
+        <circle cx="265" cy="55" r="6" fill="#BA7517"/>
+        <circle cx="290" cy="35" r="6" fill="#A32D2D"/>
+        <circle cx="315" cy="55" r="6" fill="#2E75B6"/>
+        <circle cx="340" cy="35" r="6" fill="#0F6E56"/>
+        <circle cx="365" cy="55" r="6" fill="#534AB7"/>
+        <circle cx="390" cy="35" r="6" fill="#BA7517"/>
+        <circle cx="415" cy="55" r="6" fill="#A32D2D"/>
+      </g>
+    </g>
+
+    <!-- Goulot -->
+    <g transform="translate(140,225)">
+      <text x="125" y="0" text-anchor="middle" font-size="13" font-weight="700" fill="#501313">⚡ CATASTROPHE</text>
+      <path d="M 0,10 L 100,40 L 100,80 L 150,80 L 150,40 L 250,10 L 250,90 L 0,90 Z" fill="#A32D2D" fill-opacity="0.3" stroke="#A32D2D" stroke-width="1.5"/>
+      <text x="125" y="60" text-anchor="middle" font-size="11" fill="#501313" font-style="italic">goulot d'étranglement</text>
+    </g>
+
+    <!-- ÉTAPE 2 : petite population aléatoire -->
+    <g transform="translate(40,335)">
+      <text x="0" y="0" class="step-label" fill="#501313">2️⃣ Survivants tirés au hasard (diversité ↓)</text>
+      <ellipse cx="225" cy="45" rx="100" ry="35" fill="#FCEBEB" stroke="#A32D2D"/>
+      <!-- Quelques ronds, peu variés (hasard) -->
+      <circle cx="170" cy="40" r="6" fill="#A32D2D"/>
+      <circle cx="195" cy="50" r="6" fill="#A32D2D"/>
+      <circle cx="220" cy="35" r="6" fill="#534AB7"/>
+      <circle cx="245" cy="55" r="6" fill="#A32D2D"/>
+      <circle cx="270" cy="40" r="6" fill="#A32D2D"/>
+      <text x="225" y="100" text-anchor="middle" font-size="11" fill="#501313" font-style="italic">→ certains allèles ont disparu par hasard</text>
+    </g>
+
+    <!-- Exemple concret -->
+    <g transform="translate(40,460)">
+      <rect width="460" height="60" rx="8" fill="white" stroke="#A32D2D"/>
+      <text x="14" y="22" font-size="13" font-weight="700" fill="#501313">🐆 EXEMPLE — Le guépard</text>
+      <foreignObject x="14" y="28" width="436" height="40">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:11.5px; color:#501313; line-height:1.4;">
+          Il y a ~10 000 ans, la population de guépards a chuté drastiquement. Aujourd'hui, leur diversité génétique est si faible que tous les individus se ressemblent quasi génétiquement.
+        </div>
+      </foreignObject>
+    </g>
+  </g>
+
+  <!-- ===== EFFET FONDATEUR ===== -->
+  <g transform="translate(620,200)">
+    <rect width="520" height="540" rx="14" fill="#EEEDFE" stroke="#534AB7" stroke-width="2"/>
+    <rect width="520" height="50" rx="14" fill="#534AB7"/>
+    <text x="260" y="32" text-anchor="middle" fill="white" class="col-title">🏝 EFFET FONDATEUR (Founder)</text>
+
+    <text x="260" y="78" text-anchor="middle" font-size="13" fill="#26215C">
+      <tspan font-weight="700">Cause :</tspan> <tspan font-weight="700">colonisation</tspan> d'une nouvelle région par un petit groupe
+    </text>
+    <text x="260" y="96" text-anchor="middle" font-size="11" fill="#26215C" font-style="italic">(île, région isolée, communauté religieuse fermée)</text>
+
+    <!-- ÉTAPE 1 : population mère -->
+    <g transform="translate(40,120)">
+      <text x="0" y="0" class="step-label" fill="#26215C">1️⃣ Population MÈRE (continent)</text>
+      <ellipse cx="220" cy="45" rx="215" ry="40" fill="#EEEDFE" stroke="#534AB7"/>
+      <!-- Ronds variés -->
+      <g>
+        <circle cx="40"  cy="35" r="6" fill="#A32D2D"/>
+        <circle cx="65"  cy="55" r="6" fill="#0F6E56"/>
+        <circle cx="90"  cy="35" r="6" fill="#2E75B6"/>
+        <circle cx="115" cy="55" r="6" fill="#BA7517"/>
+        <circle cx="140" cy="35" r="6" fill="#534AB7"/>
+        <circle cx="165" cy="55" r="6" fill="#A32D2D"/>
+        <circle cx="190" cy="35" r="6" fill="#0F6E56"/>
+        <circle cx="215" cy="55" r="6" fill="#2E75B6"/>
+        <circle cx="240" cy="35" r="6" fill="#534AB7"/>
+        <circle cx="265" cy="55" r="6" fill="#BA7517"/>
+        <circle cx="290" cy="35" r="6" fill="#A32D2D"/>
+        <circle cx="315" cy="55" r="6" fill="#2E75B6"/>
+        <circle cx="340" cy="35" r="6" fill="#0F6E56"/>
+        <circle cx="365" cy="55" r="6" fill="#534AB7"/>
+        <circle cx="390" cy="35" r="6" fill="#BA7517"/>
+        <!-- 1 allele rare entouré -->
+        <circle cx="100" cy="55" r="8" fill="#FFD700" stroke="#1F1F1D" stroke-width="2"/>
+        <text x="100" y="58" text-anchor="middle" font-size="9" font-weight="700">!</text>
+      </g>
+      <text x="100" y="85" text-anchor="middle" font-size="10" fill="#501313" font-style="italic">allèle rare</text>
+    </g>
+
+    <!-- Flèche colonisation -->
+    <g transform="translate(150,225)">
+      <text x="110" y="0" text-anchor="middle" font-size="13" font-weight="700" fill="#26215C">🏝 COLONISATION</text>
+      <path d="M 60,30 Q 100,10 160,30 L 160,70 Q 100,50 60,70 Z" fill="#534AB7" fill-opacity="0.3" stroke="#534AB7" stroke-width="1.5"/>
+      <text x="110" y="55" text-anchor="middle" font-size="11" fill="#26215C" font-style="italic">petit groupe, dont le porteur</text>
+      <text x="110" y="68" text-anchor="middle" font-size="11" fill="#26215C" font-style="italic">de l'allèle rare !</text>
+    </g>
+
+    <!-- ÉTAPE 2 : nouvelle pop -->
+    <g transform="translate(40,335)">
+      <text x="0" y="0" class="step-label" fill="#26215C">2️⃣ Nouvelle population isolée (allèle rare ↑↑)</text>
+      <ellipse cx="220" cy="45" rx="100" ry="35" fill="#EEEDFE" stroke="#534AB7"/>
+      <circle cx="170" cy="40" r="6" fill="#0F6E56"/>
+      <circle cx="195" cy="50" r="8" fill="#FFD700" stroke="#1F1F1D" stroke-width="2"/>
+      <text x="195" y="53" text-anchor="middle" font-size="9" font-weight="700">!</text>
+      <circle cx="220" cy="35" r="6" fill="#534AB7"/>
+      <circle cx="245" cy="55" r="6" fill="#0F6E56"/>
+      <circle cx="270" cy="40" r="8" fill="#FFD700" stroke="#1F1F1D" stroke-width="2"/>
+      <text x="270" y="43" text-anchor="middle" font-size="9" font-weight="700">!</text>
+      <text x="220" y="100" text-anchor="middle" font-size="11" fill="#26215C" font-style="italic">→ allèle rare devient majoritaire par hasard</text>
+    </g>
+
+    <!-- Exemple concret -->
+    <g transform="translate(40,460)">
+      <rect width="440" height="60" rx="8" fill="white" stroke="#534AB7"/>
+      <text x="14" y="22" font-size="13" font-weight="700" fill="#26215C">👨‍👩 EXEMPLE — Les Amish &amp; syndrome d'Ellis-van Creveld</text>
+      <foreignObject x="14" y="28" width="416" height="40">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:11.5px; color:#26215C; line-height:1.4;">
+          La communauté amish de Pennsylvanie descend d'un petit groupe de fondateurs. L'un d'eux portait un allèle rare → fréquence de la maladie y est ~50× plus élevée qu'ailleurs.
+        </div>
+      </foreignObject>
+    </g>
+  </g>
+</svg>

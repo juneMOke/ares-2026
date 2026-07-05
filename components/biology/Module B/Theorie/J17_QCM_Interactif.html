@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QCM J17 — Hérédité liée au sexe | ARES 2026</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #FAFAF7; --bg-card: #FFFFFF; --bg-soft: #F1EFE8;
+    --ink: #1F1F1D; --ink-soft: #4A4A47; --muted: #8A8A85;
+    --line: rgba(0,0,0,0.08);
+    --primary: #2E75B6; --primary-soft: #E6F1FB;
+    --success: #1D9E75; --success-bg: #E1F5EE; --success-deep: #04342C;
+    --error: #D14545; --error-bg: #FCEBEB; --error-deep: #501313;
+    --warn: #BA7517; --warn-bg: #FAEEDA;
+    --mnemo: #534AB7; --mnemo-bg: #EEEDFE;
+    --font-display: Georgia, 'Times New Roman', serif;
+    --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    --radius: 12px; --radius-sm: 8px;
+    --shadow: 0 2px 8px rgba(0,0,0,0.06), 0 12px 32px rgba(0,0,0,0.06);
+  }
+  body { font-family: var(--font-body); color: var(--ink); background: var(--bg); line-height: 1.6; min-height: 100vh; }
+  header { background: linear-gradient(135deg, #993556 0%, #2E75B6 100%); color: white; padding: 36px 24px; text-align: center; }
+  header h1 { font-family: var(--font-display); font-size: clamp(28px, 4vw, 40px); font-weight: 700; }
+  header .subtitle { opacity: 0.85; margin-top: 6px; font-size: 15px; }
+  main { max-width: 820px; margin: 0 auto; padding: 32px 20px 80px; }
+  .progress-wrap { background: var(--bg-card); border-radius: var(--radius); padding: 20px 24px; margin-bottom: 24px; box-shadow: var(--shadow); position: sticky; top: 16px; z-index: 10; }
+  .progress-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .progress-label { font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); font-weight: 600; }
+  .progress-stats { display: flex; gap: 16px; font-size: 14px; font-weight: 500; }
+  .stat-good { color: var(--success); }
+  .stat-bad { color: var(--error); }
+  .stat-skip { color: var(--muted); }
+  .progress-bar { height: 6px; background: var(--bg-soft); border-radius: 3px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--mnemo), var(--success)); transition: width 0.4s ease; width: 0%; }
+  .question { background: var(--bg-card); border-radius: var(--radius); padding: 28px 32px; margin-bottom: 24px; box-shadow: var(--shadow); border-left: 4px solid var(--ink); transition: border-color 0.3s; }
+  .question.answered-correct { border-left-color: var(--success); }
+  .question.answered-wrong { border-left-color: var(--error); }
+  .question.answered-skipped { border-left-color: var(--warn); }
+  .q-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; gap: 12px; }
+  .q-number { background: var(--ink); color: white; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; flex-shrink: 0; font-size: 14px; }
+  .q-text { font-size: 17px; font-weight: 500; color: var(--ink); line-height: 1.5; }
+  .q-text code { background: var(--bg-soft); padding: 2px 6px; border-radius: 4px; font-size: 15px; font-family: monospace; }
+  .options { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+  .option { display: flex; align-items: flex-start; gap: 14px; padding: 14px 18px; border: 2px solid var(--line); border-radius: var(--radius-sm); background: var(--bg-card); cursor: pointer; transition: all 0.15s ease; font-size: 15px; color: var(--ink-soft); }
+  .option:hover:not(.disabled) { border-color: var(--mnemo); background: var(--mnemo-bg); color: var(--ink); }
+  .option.disabled { cursor: not-allowed; pointer-events: none; }
+  .option-letter { width: 28px; height: 28px; border-radius: 50%; background: var(--bg-soft); color: var(--ink); display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 13px; flex-shrink: 0; }
+  .option-text { flex: 1; line-height: 1.45; }
+  .option-text code { background: rgba(0,0,0,0.05); padding: 1px 5px; border-radius: 3px; font-family: monospace; }
+  .option.correct { border-color: var(--success); background: var(--success-bg); color: var(--success-deep); }
+  .option.correct .option-letter { background: var(--success); color: white; }
+  .option.wrong { border-color: var(--error); background: var(--error-bg); color: var(--error-deep); }
+  .option.wrong .option-letter { background: var(--error); color: white; }
+  .actions { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+  .btn { padding: 10px 18px; border: none; border-radius: var(--radius-sm); font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer; transition: all 0.15s; }
+  .btn-skip { background: var(--bg-soft); color: var(--ink-soft); }
+  .btn-skip:hover { background: var(--warn-bg); color: var(--warn); }
+  .btn-skip:disabled { opacity: 0.4; cursor: not-allowed; }
+  .feedback { margin-top: 18px; padding: 18px 22px; border-radius: var(--radius-sm); border-left: 4px solid; font-size: 14.5px; line-height: 1.6; display: none; animation: slideIn 0.3s ease; }
+  .feedback.show { display: block; }
+  @keyframes slideIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+  .feedback-header { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; margin-bottom: 10px; }
+  .feedback-correct { background: var(--success-bg); border-color: var(--success); color: var(--success-deep); }
+  .feedback-wrong { background: var(--error-bg); border-color: var(--error); color: var(--error-deep); }
+  .feedback-skip { background: var(--warn-bg); border-color: var(--warn); color: #5C3909; }
+  .feedback-trap { background: rgba(255,255,255,0.6); padding: 10px 14px; border-radius: 6px; margin-top: 12px; font-size: 13.5px; border-left: 3px solid var(--mnemo); }
+  .feedback-trap::before { content: "🪤 Piège : "; font-weight: 600; color: var(--mnemo); }
+  .breakdown { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(0,0,0,0.1); }
+  .breakdown-title { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: inherit; opacity: 0.7; margin-bottom: 10px; font-weight: 600; }
+  .breakdown-item { display: flex; gap: 10px; padding: 8px 0; font-size: 13.5px; line-height: 1.5; }
+  .breakdown-letter { font-weight: 700; flex-shrink: 0; width: 22px; }
+  .final-card { background: var(--bg-card); border-radius: var(--radius); padding: 40px; box-shadow: var(--shadow); text-align: center; display: none; margin-top: 32px; }
+  .final-card.show { display: block; }
+  .final-card h2 { font-family: var(--font-display); font-size: 32px; margin-bottom: 12px; }
+  .score-big { font-family: var(--font-display); font-size: 72px; font-weight: 700; margin: 20px 0; line-height: 1; }
+  .score-out-of { font-size: 24px; color: var(--muted); font-weight: 400; }
+  .score-points { font-size: 16px; color: var(--ink-soft); margin-bottom: 24px; }
+  .score-points strong { font-size: 22px; color: var(--ink); }
+  .verdict { display: inline-block; padding: 8px 20px; border-radius: 999px; font-weight: 600; margin-bottom: 24px; }
+  .verdict-excellent { background: var(--success-bg); color: var(--success-deep); }
+  .verdict-good { background: var(--primary-soft); color: #0C447C; }
+  .verdict-medium { background: var(--warn-bg); color: #5C3909; }
+  .verdict-low { background: var(--error-bg); color: var(--error-deep); }
+  .breakdown-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 14px; margin: 28px 0; }
+  .stat-card { padding: 16px; border-radius: var(--radius-sm); background: var(--bg-soft); }
+  .stat-num { font-size: 32px; font-weight: 700; line-height: 1; }
+  .stat-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-top: 4px; font-weight: 600; }
+  .restart-btn { background: var(--ink); color: white; padding: 14px 32px; font-size: 15px; font-weight: 600; border-radius: var(--radius-sm); border: none; cursor: pointer; margin-top: 12px; }
+  .intro { background: var(--bg-card); border-radius: var(--radius); padding: 28px 32px; margin-bottom: 24px; box-shadow: var(--shadow); border-left: 4px solid var(--mnemo); }
+  .intro h2 { font-family: var(--font-display); font-size: 22px; margin-bottom: 12px; }
+  .intro ul { margin-left: 20px; margin-top: 8px; }
+  .intro li { margin: 4px 0; font-size: 14.5px; }
+  .intro strong { color: var(--mnemo); }
+  @media (max-width: 600px) {
+    .question { padding: 22px 20px; }
+    .option { padding: 12px 14px; font-size: 14px; }
+    .score-big { font-size: 56px; }
+  }
+</style>
+</head>
+<body>
+<style>
+.ares-nav{position:sticky;top:0;z-index:99999;background:rgba(255,255,255,0.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,0,0,0.09);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;}
+.ares-nav-inner{max-width:1100px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.ares-nav-home{font-weight:700;font-size:15px;color:#1F1F1D;text-decoration:none;letter-spacing:-0.01em;}
+.ares-nav-links{display:flex;gap:4px;flex-wrap:wrap;}
+.ares-nav-links a{font-size:13.5px;font-weight:600;color:#4A4A47;text-decoration:none;padding:6px 14px;border-radius:999px;transition:all .15s ease;}
+.ares-nav-links a:hover{background:rgba(0,0,0,0.06);color:#1F1F1D;}
+.ares-nav-links a.active{background:#1F1F1D;color:#fff;}
+@media (max-width:600px){.ares-nav-inner{padding:8px 16px;}.ares-nav-home{font-size:14px;}.ares-nav-links a{padding:5px 10px;font-size:12.5px;}}
+</style>
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="../../index.html">🧬 Biologie · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../../../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <a href="../../index.html">Accueil</a>
+    <a href="../../Module%20A/Th%C3%A9orie/index/Index.html">Module A</a>
+    <a href="index.html" class="active">Module B</a>
+    <a href="../../Module%20C/Theory/index.html">Module C</a>
+  </div>
+</div></nav>
+
+
+<header>
+  <h1>QCM J17 — Hérédité liée au sexe</h1>
+  <div class="subtitle">15 questions style ARES · Module B · Concours 2026</div>
+</header>
+
+<main>
+
+<div class="intro">
+  <h2>📌 Avant de commencer</h2>
+  <p><strong>Format ARES :</strong> 1 seule bonne réponse par question.</p>
+  <p><strong>Barème :</strong> +1 point bonne réponse · −0,33 mauvaise réponse · 0 sans réponse</p>
+  <ul>
+    <li>Lis ATTENTIVEMENT : « parmi tous les enfants » vs « parmi les garçons » (×2 !)</li>
+    <li>Distingue bien <strong>hémizygote</strong>, <strong>hétérozygote</strong>, <strong>homozygote</strong></li>
+    <li>Règle d'or : si une fille est malade → le père est forcément malade</li>
+    <li>Règle d'or : si un père est malade → toutes ses filles sont au moins porteuses</li>
+  </ul>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-top">
+    <span class="progress-label">Progression</span>
+    <div class="progress-stats">
+      <span class="stat-good">✓ <span id="countGood">0</span></span>
+      <span class="stat-bad">✗ <span id="countBad">0</span></span>
+      <span class="stat-skip">– <span id="countSkip">0</span></span>
+    </div>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+</div>
+
+<div id="questions"></div>
+
+<div class="final-card" id="finalCard">
+  <h2>🎯 Résultats</h2>
+  <div class="verdict" id="verdict"></div>
+  <div class="score-big"><span id="scoreGood">0</span><span class="score-out-of">/15</span></div>
+  <div class="score-points">Score ARES : <strong id="scorePoints">0</strong> points</div>
+  <div class="breakdown-stats">
+    <div class="stat-card"><div class="stat-num" style="color:var(--success);" id="finalGood">0</div><div class="stat-label">Bonnes</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:var(--error);" id="finalBad">0</div><div class="stat-label">Mauvaises</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:var(--muted);" id="finalSkip">0</div><div class="stat-label">Passées</div></div>
+  </div>
+  <p id="advice" style="color:var(--ink-soft); font-size:15px; max-width:520px; margin:0 auto;"></p>
+  <button class="restart-btn" onclick="location.reload()">🔄 Refaire le QCM</button>
+</div>
+
+</main>
+
+<script>
+const QUESTIONS = [
+  {
+    q: "Un individu est dit <strong>hémizygote</strong> quand :",
+    options: [
+      "Il porte 2 allèles identiques pour un gène",
+      "Il porte 2 allèles différents pour un gène",
+      "Il ne porte qu'UN SEUL allèle pour un gène (cas de l'homme XY pour les gènes liés à X)",
+      "Il porte une mutation rare"
+    ],
+    correct: 2,
+    explain: {
+      correct: "C'est exact. L'homme (XY) ne possède qu'un seul allèle pour la majorité des gènes du X (car le Y n'a pas d'équivalent). C'est l'état HÉMIZYGOTE.",
+      a: "Faux : c'est la définition d'un homozygote (homo = identique).",
+      b: "Faux : c'est la définition d'un hétérozygote (hétéro = différent).",
+      d: "Faux : aucun rapport avec une mutation."
+    },
+    trap: "L'hémizygote n'est ni homo ni hétéro — c'est un état SPÉCIFIQUE de l'hérédité liée à X chez l'homme."
+  },
+  {
+    q: "Pourquoi les hommes sont-ils plus touchés par les maladies récessives liées à X ?",
+    options: [
+      "Les hommes ont un système immunitaire plus faible",
+      "Le chromosome Y porte plus d'allèles malades que le X",
+      "L'homme étant hémizygote, son seul allèle (sain ou malade) s'exprime directement, sans masquage possible",
+      "C'est dû à des facteurs hormonaux"
+    ],
+    correct: 2,
+    explain: {
+      correct: "Exact. L'homme n'a qu'un X — donc qu'un allèle. Si cet allèle est malade, il est exprimé direct (pas de second allèle pour compenser). La femme, elle, peut être porteuse saine.",
+      a: "Faux : aucun rapport avec l'immunité.",
+      b: "Faux : le Y porte BEAUCOUP MOINS de gènes que le X. Il ne porte donc pas \"plus d'allèles malades\".",
+      d: "Faux : c'est purement génétique, pas hormonal."
+    },
+    trap: "Le concept-clé est l'hémizygotie : pas de second allèle pour masquer l'allèle malade chez l'homme."
+  },
+  {
+    q: "Quel est le génotype d'une femme PORTEUSE SAINE pour le daltonisme (D dominant sain, d récessif malade) ?",
+    options: [
+      "X^D X^D",
+      "X^D X^d",
+      "X^d X^d",
+      "X^d Y"
+    ],
+    correct: 1,
+    explain: {
+      correct: "Porteuse saine = hétérozygote. Elle a un allèle sain (X^D) qui domine et masque l'allèle malade (X^d). Elle est donc saine mais peut transmettre la maladie.",
+      a: "Faux : X^D X^D = femme saine HOMOZYGOTE (pas porteuse, ne transmet pas la maladie).",
+      c: "Faux : X^d X^d = femme MALADE (homozygote récessive).",
+      d: "Faux : X^d Y = c'est un HOMME (XY), pas une femme."
+    },
+    trap: "Porteuse = hétérozygote = X^D X^d. Distingue bien des autres génotypes féminins."
+  },
+  {
+    q: "Une femme daltonienne est croisée avec un homme à vision normale. Quels sont les phénotypes des enfants ?",
+    options: [
+      "100% sains",
+      "Toutes les filles porteuses saines, tous les garçons daltoniens",
+      "Tous daltoniens",
+      "50% sains, 50% daltoniens"
+    ],
+    correct: 1,
+    explain: {
+      correct: "Mère X^d X^d (ne transmet que X^d) × Père X^D Y. Filles : X^D X^d (porteuses). Garçons : X^d Y (daltoniens, recoivent X^d de la mère).",
+      a: "Faux : tous les fils auront X^d (de leur mère) → daltoniens.",
+      c: "Faux : les filles sont saines (X^D du père domine X^d de la mère).",
+      d: "Faux : la répartition n'est pas 50/50, elle dépend du sexe."
+    },
+    trap: "Une mère malade transmet TOUJOURS l'allèle malade à TOUS ses enfants. Mais les filles seront saines (le père sain leur donne son X^D), tandis que les fils seront tous malades (ils ne reçoivent que Y du père)."
+  },
+  {
+    q: "Si une fille est <strong>daltonienne</strong> (X^d X^d), que peut-on conclure sur son père ?",
+    options: [
+      "Le père est forcément daltonien (X^d Y)",
+      "Le père est forcément porteur sain",
+      "Le père peut être sain ou malade",
+      "Aucune information sur le père"
+    ],
+    correct: 0,
+    explain: {
+      correct: "Pour être X^d X^d, la fille doit recevoir X^d de SES DEUX parents. Donc le père doit lui avoir transmis X^d. Comme l'homme est hémizygote, son génotype est forcément X^d Y → daltonien.",
+      b: "Faux : un homme ne peut PAS être porteur sain (pas de second allèle pour masquer).",
+      c: "Faux : si le père était sain, il aurait donné X^D à sa fille → elle ne serait pas X^d X^d.",
+      d: "Faux : on a au contraire une info forte (le père est forcément malade)."
+    },
+    trap: "RÈGLE D'OR : si une fille est malade pour une maladie récessive liée à X, le père est forcément malade. Question type ARES."
+  },
+  {
+    q: "Un homme daltonien (X^d Y) a 3 filles et 2 fils avec une femme saine homozygote (X^D X^D). Que sait-on des enfants ?",
+    options: [
+      "Toutes les filles sont daltoniennes, tous les fils sains",
+      "Toutes les filles sont porteuses, tous les fils sains",
+      "Tous les enfants sont sains et non porteurs",
+      "Tous les enfants sont daltoniens"
+    ],
+    correct: 1,
+    explain: {
+      correct: "Père donne X^d à toutes ses filles (qui combinent avec X^D de la mère = X^D X^d porteuses) et Y à tous ses fils (qui combinent avec X^D de la mère = X^D Y sains).",
+      a: "Faux : les filles ne sont pas daltoniennes (X^D de la mère masque X^d du père).",
+      c: "Faux : les filles sont porteuses (pas non porteuses) — elles ont un X^d.",
+      d: "Faux : aucun enfant n'est daltonien dans ce croisement."
+    },
+    trap: "Un père malade transmet à TOUTES ses filles l'allèle malade (qui sont au moins porteuses). Aucun fils ne sera malade dans ce cas (il leur donne le Y)."
+  },
+  {
+    q: "Couple : madame est porteuse du daltonisme (X^D X^d), monsieur a une vision normale (X^D Y). Quelle est la probabilité que leur prochain enfant soit un GARÇON DALTONIEN, sur le total ?",
+    options: [
+      "1/2 (50%)",
+      "1/4 (25%)",
+      "1/8 (12,5%)",
+      "0 (impossible)"
+    ],
+    correct: 1,
+    explain: {
+      correct: "Punnett 2×2 : 4 cases possibles. Garçon daltonien = X^d Y → 1 case sur 4 = 25%. Sur le total des enfants !",
+      a: "Faux : 50% c'est sur les GARÇONS uniquement (pas sur le total).",
+      c: "Faux : pas la bonne fraction.",
+      d: "Faux : tout à fait possible (la mère porteuse peut transmettre X^d)."
+    },
+    trap: "Lis bien : 'sur le total' = 25% (1/4). 'parmi les fils' = 50% (1/2). Question piège fréquente à l'ARES !"
+  },
+  {
+    q: "Même couple (porteuse × homme sain). Quelle proportion des FILLES sera porteuse ?",
+    options: [
+      "0%",
+      "25%",
+      "50%",
+      "100%"
+    ],
+    correct: 2,
+    explain: {
+      correct: "Punnett : sur 4 cases, 2 sont des filles : X^D X^D (saine) et X^D X^d (porteuse). Donc 1/2 des filles est porteuse = 50%.",
+      a: "Faux : il y a forcément des porteuses (mère est porteuse).",
+      b: "Faux : 25% c'est sur le total des enfants, pas sur les filles uniquement.",
+      d: "Faux : seules les filles ayant reçu X^d de la mère sont porteuses (l'autre moitié reçoit X^D)."
+    },
+    trap: "Si la mère est porteuse hétérozygote, 50% de ses gamètes portent X^D (vers fille saine) et 50% X^d (vers fille porteuse). Toujours 50/50 chez ses filles."
+  },
+  {
+    q: "Lequel des génotypes suivants est <strong>impossible</strong> chez un être humain ?",
+    options: [
+      "X^D X^d (femme porteuse)",
+      "X^d Y (homme daltonien)",
+      "X^D Y^D (homme avec un D sur le Y)",
+      "X^d X^d (femme daltonienne)"
+    ],
+    correct: 2,
+    explain: {
+      correct: "Le Y n'a pas d'équivalent du gène du daltonisme. Donc on ne peut JAMAIS écrire un allèle en exposant du Y pour ce gène. Y reste seul.",
+      a: "Faux : c'est exactement le génotype d'une femme porteuse (très commun).",
+      b: "Faux : c'est le génotype d'un homme daltonien (très commun, 8% des hommes).",
+      d: "Faux : c'est le génotype d'une femme daltonienne (rare mais possible)."
+    },
+    trap: "RÈGLE DE NOTATION : le Y reste TOUJOURS seul (sans exposant) pour les gènes liés à X. Si on voit Y^D ou Y^d, c'est faux."
+  },
+  {
+    q: "Une maladie touche presque exclusivement les femmes dans une famille (filles plus que fils). De quel mode de transmission s'agit-il probablement ?",
+    options: [
+      "Récessif lié à X",
+      "Dominant lié à X",
+      "Lié à Y",
+      "Récessif autosomique"
+    ],
+    correct: 1,
+    explain: {
+      correct: "Les maladies dominantes liées à X touchent plus les filles que les fils. Exemple type : rachitisme vitamino-résistant.",
+      a: "Faux : récessif lié à X = fils plus touchés (cas inverse).",
+      c: "Faux : lié à Y = uniquement les hommes (pas les femmes).",
+      d: "Faux : récessif autosomique → pas de différence entre les sexes."
+    },
+    trap: "Mnémo : récessif lié à X → fils ++ (cas fréquent). Dominant lié à X → filles ++ (cas rare). Y → hommes uniquement."
+  },
+  {
+    q: "Un homme atteint d'une maladie liée à Y (par exemple hypertrichose auriculaire) a quelle proportion de fils malades ?",
+    options: [
+      "0%",
+      "25%",
+      "50%",
+      "100%"
+    ],
+    correct: 3,
+    explain: {
+      correct: "Le père malade ne peut transmettre que son Y porteur de la maladie à tous ses fils (qui reçoivent obligatoirement Y). Donc 100% des fils sont malades.",
+      a: "Faux : il transmet forcément son Y (porteur de la maladie) à tous ses fils.",
+      b: "Faux : aucune raison d'avoir 25%.",
+      c: "Faux : c'est 100% (pas 50%) car le père n'a qu'un seul Y, qu'il donne à tous ses fils."
+    },
+    trap: "Pour les maladies liées à Y, c'est BINAIRE : tous les fils malades, AUCUNE fille (qui n'ont pas de Y)."
+  },
+  {
+    q: "Une femme saine (vision normale) a un père daltonien et une mère saine homozygote. Quelle est la probabilité qu'elle ait un fils daltonien si elle se marie avec un homme à vision normale ?",
+    options: [
+      "0% (la maladie ne peut pas se transmettre)",
+      "25% (1 enfant sur 4 sera un garçon daltonien)",
+      "50% (1 fils sur 2)",
+      "100% (tous les fils seront daltoniens)"
+    ],
+    correct: 1,
+    explain: {
+      correct: "La mère a forcément hérité de X^d de son père (qui est daltonien). Elle est donc X^D X^d (porteuse). Mariée avec X^D Y → 1/4 des enfants sera un garçon daltonien (= 50% des fils).",
+      a: "Faux : elle est porteuse même si elle ne le sait pas.",
+      c: "Faux : 50% c'est sur les fils. La question demande sur le total.",
+      d: "Faux : il y a aussi 1/4 de garçons sains."
+    },
+    trap: "Question subtile : on doit déduire le génotype de la mère à partir de son père. Père daltonien → toutes ses filles porteuses. Donc cette femme est forcément X^D X^d."
+  },
+  {
+    q: "Combien d'allèles maximum un homme peut-il avoir pour le gène du daltonisme (gène lié à X) ?",
+    options: [
+      "1",
+      "2",
+      "3",
+      "Cela dépend de son père"
+    ],
+    correct: 0,
+    explain: {
+      correct: "L'homme est hémizygote pour les gènes liés à X. Il n'a qu'UN seul X, donc UN seul allèle pour ce gène. Le Y n'a pas l'équivalent.",
+      b: "Faux : 2 allèles c'est seulement pour les autosomes ou pour les femmes (XX).",
+      c: "Faux : impossible (jamais plus de 2 allèles pour un gène, et là c'est limité à 1).",
+      d: "Faux : c'est strictement 1 quel que soit le père."
+    },
+    trap: "Distinction polyallélisme (allèles dans la POPULATION) vs allèles chez l'INDIVIDU : ici 1 allèle max chez l'homme pour les gènes liés à X."
+  },
+  {
+    q: "Un couple (femme porteuse de l'hémophilie, mari sain) a déjà eu 3 fils sains. Quelle est la probabilité que leur 4ᵉ enfant, s'il est un garçon, soit hémophile ?",
+    options: [
+      "0% — les 3 fils sains \"ont consommé\" le risque",
+      "25%",
+      "50%",
+      "100%"
+    ],
+    correct: 2,
+    explain: {
+      correct: "Chaque grossesse est INDÉPENDANTE des précédentes (loi de Mendel + statistique). Si le 4ᵉ enfant est un garçon, il a 1 chance sur 2 d'être X^d Y (malade). Donc 50%.",
+      a: "Faux : aucune mémoire des grossesses précédentes (chaque tirage est indépendant).",
+      b: "Faux : 25% c'est sur le total des enfants (pas conditionné au sexe).",
+      d: "Faux : pas garanti d'être malade."
+    },
+    trap: "Les probabilités génétiques sont INDÉPENDANTES d'une grossesse à l'autre. Le \"hasard ne se souvient pas\" des résultats précédents."
+  },
+  {
+    q: "Quelle est la différence essentielle entre <strong>hétérozygote</strong> et <strong>hémizygote</strong> ?",
+    options: [
+      "Aucune, ce sont des synonymes",
+      "Hétérozygote = 2 allèles différents · Hémizygote = UN SEUL allèle (pas de paire)",
+      "Hémizygote = 2 allèles identiques · Hétérozygote = 1 allèle",
+      "L'hémizygote concerne uniquement les autosomes"
+    ],
+    correct: 1,
+    explain: {
+      correct: "Définitions précises : hétérozygote a une PAIRE d'allèles différents (Aa, X^D X^d). Hémizygote a un seul allèle, sans paire (X^D Y où le gène est lié à X).",
+      a: "Faux : ce sont 2 concepts complètement différents.",
+      c: "Faux : c'est l'inverse de la définition d'homozygote (qui a 2 allèles identiques).",
+      d: "Faux : l'hémizygote concerne SURTOUT les gènes liés à X chez l'homme (donc gonosomes, pas autosomes)."
+    },
+    trap: "Bien distinguer les 3 termes : HOMO (2 identiques) / HÉTÉRO (2 différents) / HÉMI (un seul). C'est une question de vocabulaire ARES classique."
+  }
+];
+
+const questionsContainer = document.getElementById('questions');
+const finalCard = document.getElementById('finalCard');
+const progressFill = document.getElementById('progressFill');
+const countGood = document.getElementById('countGood');
+const countBad = document.getElementById('countBad');
+const countSkip = document.getElementById('countSkip');
+
+let stats = { good: 0, bad: 0, skip: 0 };
+
+QUESTIONS.forEach((q, i) => {
+  const div = document.createElement('div');
+  div.className = 'question';
+  div.id = `q-${i}`;
+  const letters = ['A', 'B', 'C', 'D'];
+  div.innerHTML = `
+    <div class="q-header">
+      <div class="q-number">${i+1}</div>
+      <div class="q-text">${q.q}</div>
+    </div>
+    <div class="options">
+      ${q.options.map((opt, j) => `
+        <div class="option" data-q="${i}" data-idx="${j}">
+          <div class="option-letter">${letters[j]}</div>
+          <div class="option-text">${opt}</div>
+        </div>
+      `).join('')}
+    </div>
+    <div class="actions">
+      <button class="btn btn-skip" onclick="skipQuestion(${i})">Passer (0 point)</button>
+    </div>
+    <div class="feedback" id="fb-${i}"></div>
+  `;
+  questionsContainer.appendChild(div);
+});
+
+document.querySelectorAll('.option').forEach(opt => {
+  opt.addEventListener('click', () => {
+    const qi = parseInt(opt.dataset.q);
+    const idx = parseInt(opt.dataset.idx);
+    answerQuestion(qi, idx);
+  });
+});
+
+function answerQuestion(qi, idx) {
+  const q = QUESTIONS[qi];
+  const qDiv = document.getElementById(`q-${qi}`);
+  const opts = qDiv.querySelectorAll('.option');
+  opts.forEach(o => o.classList.add('disabled'));
+  qDiv.querySelector('.btn-skip').disabled = true;
+
+  const isCorrect = idx === q.correct;
+  opts[idx].classList.add(isCorrect ? 'correct' : 'wrong');
+  if (!isCorrect) opts[q.correct].classList.add('correct');
+
+  qDiv.classList.add(isCorrect ? 'answered-correct' : 'answered-wrong');
+
+  const fb = document.getElementById(`fb-${qi}`);
+  const letters = ['A', 'B', 'C', 'D'];
+  const explainKeys = ['a', 'b', 'c', 'd'];
+
+  let breakdownHTML = '<div class="breakdown"><div class="breakdown-title">Détail des propositions</div>';
+  q.options.forEach((_, j) => {
+    if (j === q.correct) {
+      breakdownHTML += `<div class="breakdown-item"><span class="breakdown-letter">${letters[j]}.</span><span><strong>VRAI :</strong> ${q.explain.correct}</span></div>`;
+    } else {
+      breakdownHTML += `<div class="breakdown-item"><span class="breakdown-letter">${letters[j]}.</span><span>${q.explain[explainKeys[j]]}</span></div>`;
+    }
+  });
+  breakdownHTML += '</div>';
+
+  if (isCorrect) {
+    fb.className = 'feedback feedback-correct show';
+    fb.innerHTML = `
+      <div class="feedback-header">✅ Bonne réponse — +1 point</div>
+      <p>${q.explain.correct}</p>
+      ${q.trap ? `<div class="feedback-trap">${q.trap}</div>` : ''}
+      ${breakdownHTML}
+    `;
+    stats.good++;
+  } else {
+    fb.className = 'feedback feedback-wrong show';
+    fb.innerHTML = `
+      <div class="feedback-header">❌ Mauvaise réponse — −0,33 point · La bonne réponse était ${letters[q.correct]}</div>
+      <p><strong>Pourquoi ${letters[q.correct]} :</strong> ${q.explain.correct}</p>
+      ${q.trap ? `<div class="feedback-trap">${q.trap}</div>` : ''}
+      ${breakdownHTML}
+    `;
+    stats.bad++;
+  }
+
+  updateStats();
+  checkComplete();
+}
+
+function skipQuestion(qi) {
+  const q = QUESTIONS[qi];
+  const qDiv = document.getElementById(`q-${qi}`);
+  const opts = qDiv.querySelectorAll('.option');
+  opts.forEach(o => o.classList.add('disabled'));
+  opts[q.correct].classList.add('correct');
+  qDiv.querySelector('.btn-skip').disabled = true;
+  qDiv.classList.add('answered-skipped');
+
+  const fb = document.getElementById(`fb-${qi}`);
+  const letters = ['A', 'B', 'C', 'D'];
+  fb.className = 'feedback feedback-skip show';
+  fb.innerHTML = `
+    <div class="feedback-header">⏭️ Question passée — 0 point</div>
+    <p><strong>La bonne réponse était ${letters[q.correct]} :</strong> ${q.explain.correct}</p>
+    ${q.trap ? `<div class="feedback-trap">${q.trap}</div>` : ''}
+  `;
+  stats.skip++;
+  updateStats();
+  checkComplete();
+}
+
+function updateStats() {
+  countGood.textContent = stats.good;
+  countBad.textContent = stats.bad;
+  countSkip.textContent = stats.skip;
+  const total = stats.good + stats.bad + stats.skip;
+  progressFill.style.width = `${(total / QUESTIONS.length) * 100}%`;
+}
+
+function checkComplete() {
+  const total = stats.good + stats.bad + stats.skip;
+  if (total === QUESTIONS.length) {
+    setTimeout(showFinalCard, 600);
+  }
+}
+
+function showFinalCard() {
+  const score = stats.good - 0.33 * stats.bad;
+  const scoreRound = Math.round(score * 100) / 100;
+  document.getElementById('scoreGood').textContent = stats.good;
+  document.getElementById('scorePoints').textContent = scoreRound;
+  document.getElementById('finalGood').textContent = stats.good;
+  document.getElementById('finalBad').textContent = stats.bad;
+  document.getElementById('finalSkip').textContent = stats.skip;
+
+  const verdict = document.getElementById('verdict');
+  const advice = document.getElementById('advice');
+  const pct = (stats.good / QUESTIONS.length) * 100;
+  if (pct >= 85) {
+    verdict.className = 'verdict verdict-excellent';
+    verdict.textContent = '🌟 Excellent !';
+    advice.textContent = "Tu maîtrises l'hérédité liée au sexe. Tu peux passer au J18 (Morgan, gènes liés et arbres généalogiques) avec confiance.";
+  } else if (pct >= 70) {
+    verdict.className = 'verdict verdict-good';
+    verdict.textContent = '👍 Bon niveau';
+    advice.textContent = "Bon travail. Refais une session demain matin pour bien consolider — surtout les questions de calcul (parmi les fils vs sur total).";
+  } else if (pct >= 50) {
+    verdict.className = 'verdict verdict-medium';
+    verdict.textContent = '⚠️ À consolider';
+    advice.textContent = "Reprends les schémas 1 et 3, refais les 5 exercices, puis ce QCM. Le J18 réutilisera tout ça pour les arbres généalogiques.";
+  } else {
+    verdict.className = 'verdict verdict-low';
+    verdict.textContent = '🔁 À retravailler';
+    advice.textContent = "Le J18 (arbres généalogiques) repose entièrement sur ce chapitre. Il est CRITIQUE de bien comprendre l'hémizygotie et les règles de transmission. Reprends tout depuis le début.";
+  }
+  finalCard.classList.add('show');
+  finalCard.scrollIntoView({ behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>

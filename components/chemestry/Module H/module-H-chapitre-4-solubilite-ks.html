@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module H · Ch.4 — Équilibres de solubilité (Ks) | ARES Chimie 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<style>
+:root{
+  --bg:#FAF6F0; --bg-card:#F4EEE3; --bg-elevated:#FFFCF7; --bg-warm:#EFE6D6;
+  --ink:#1A1612; --ink-soft:#3D3833; --ink-muted:#7A736B; --ink-faint:#B5AEA4;
+  --accent:#1B3A4B; --accent-soft:#2D5366; --accent-tint:#E0E8EC;
+  --warn:#B14E3A; --warn-tint:#F5E2DC;
+  --valid:#4F6E55; --valid-tint:#E3EBE2;
+  --gold:#A68B3F; --gold-tint:#F2E9CC;
+  --radius:12px; --radius-sm:8px; --radius-lg:18px;
+  --shadow-sm:0 1px 3px rgba(26,22,18,.06);
+  --shadow-md:0 4px 14px rgba(26,22,18,.08);
+  --shadow-lg:0 12px 30px rgba(26,22,18,.10);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'IBM Plex Sans',sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;font-weight:400;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,h5{font-family:'Fraunces',serif;font-weight:600;line-height:1.2;color:var(--accent)}
+code,.mono{font-family:'IBM Plex Mono',monospace}
+.chap-header{position:relative;overflow:hidden;background:linear-gradient(135deg,#1B3A4B 0%,#2D5366 100%);color:#FAF6F0;padding:54px 24px 46px}
+.chap-header .bigletter{position:absolute;right:-20px;top:-60px;font-family:'Fraunces',serif;font-weight:700;font-size:340px;line-height:1;color:rgba(255,255,255,.05);pointer-events:none;user-select:none}
+.chap-header .inner{max-width:920px;margin:0 auto;position:relative;z-index:2}
+.chap-header .crumb{font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:#A9C2CE;font-weight:500;margin-bottom:14px}
+.chap-header h1{color:#FFFCF7;font-size:2.5rem;margin-bottom:12px;font-weight:700}
+.chap-header .lede{font-size:1.12rem;color:#D8E5EA;max-width:680px;font-weight:300}
+.chap-header .badges{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap}
+.badge{font-size:.78rem;font-weight:600;padding:5px 13px;border-radius:30px;letter-spacing:.02em}
+.badge.crit{background:rgba(177,78,58,.92);color:#fff}
+.badge.tab5{background:rgba(255,255,255,.14);color:#EAF1F4}
+.badge.pond{background:rgba(166,139,63,.92);color:#241d08}
+.tabs{position:sticky;top:0;z-index:50;background:rgba(250,246,240,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--bg-warm);display:flex;gap:4px;padding:8px max(16px,calc((100% - 920px)/2));overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab-btn{flex:0 0 auto;border:none;background:transparent;font-family:'IBM Plex Sans',sans-serif;font-size:.92rem;font-weight:600;color:var(--ink-muted);padding:10px 16px;border-radius:var(--radius-sm);cursor:pointer;transition:all .18s;display:flex;align-items:center;gap:7px;white-space:nowrap}
+.tab-btn:hover{background:var(--bg-card);color:var(--ink-soft)}
+.tab-btn.active{background:var(--accent);color:#FFFCF7}
+.tab-btn .ic{font-size:1.05rem}
+main{max-width:920px;margin:0 auto;padding:34px 24px 60px}
+.tab-pane{display:none;animation:fade .35s ease}
+.tab-pane.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.theory-section{margin-bottom:42px}
+.theory-section>h2{font-size:1.55rem;padding-bottom:10px;margin-bottom:18px;border-bottom:2px solid var(--gold);display:flex;align-items:baseline;gap:12px}
+.theory-section>h2 .num{font-size:1.05rem;color:var(--gold);font-weight:700;font-family:'IBM Plex Mono',monospace}
+.theory-section h3{font-size:1.16rem;margin:22px 0 10px;color:var(--accent-soft)}
+.theory-section p{margin-bottom:13px;color:var(--ink-soft)}
+.theory-section ul,.theory-section ol{margin:0 0 14px 24px;color:var(--ink-soft)}
+.theory-section li{margin-bottom:7px}
+strong{color:var(--ink);font-weight:600}
+.hl{background:linear-gradient(transparent 60%,var(--gold-tint) 60%);padding:0 2px;font-weight:500}
+.formula-box{background:var(--gold-tint);border:1px solid #E0CE97;border-radius:var(--radius);padding:18px 20px;margin:18px 0;text-align:center;box-shadow:var(--shadow-sm)}
+.formula-box .lbl{font-size:.74rem;text-transform:uppercase;letter-spacing:.08em;color:#8a722f;font-weight:600;margin-bottom:8px}
+.formula-box.pivot{background:var(--accent-tint);border-color:#B9CDD6;position:relative}
+.formula-box.pivot::before{content:"★";position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--accent);color:#fff;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.8rem}
+.formula-box.pivot .lbl{color:var(--accent-soft)}
+.example-box{background:var(--valid-tint);border-left:4px solid var(--valid);border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:15px 18px;margin:16px 0}
+.example-box .lbl{font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;color:var(--valid);font-weight:700;margin-bottom:7px}
+.callout{background:var(--bg-elevated);border:1px solid var(--accent-tint);border-radius:var(--radius);padding:17px 20px;margin:18px 0;box-shadow:var(--shadow-sm)}
+.callout .lbl{font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);font-weight:700;margin-bottom:9px;display:flex;align-items:center;gap:7px}
+.callout ul{margin-bottom:0}
+.trap-box{background:var(--warn-tint);border-left:4px solid var(--warn);border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:14px 18px;margin:16px 0}
+.trap-box .lbl{font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;color:var(--warn);font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.trap-box .lbl::before{content:"⚠";font-size:1rem}
+.med-context{background:repeating-linear-gradient(45deg,#FFFCF7,#FFFCF7 12px,#FBF7EF 12px,#FBF7EF 24px);border:1.5px dashed var(--accent-soft);border-radius:var(--radius);padding:16px 19px;margin:18px 0}
+.med-context .lbl{font-size:.76rem;text-transform:uppercase;letter-spacing:.05em;color:var(--accent-soft);font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.med-context .lbl::before{content:"🩺";font-size:1.05rem}
+.med-context p{margin-bottom:8px;font-size:.96rem}
+.data-table{width:100%;border-collapse:collapse;margin:16px 0;font-size:.94rem;background:var(--bg-elevated);border-radius:var(--radius-sm);overflow:hidden;box-shadow:var(--shadow-sm)}
+.data-table th{background:var(--accent);color:#FFFCF7;padding:10px 13px;text-align:left;font-weight:600;font-size:.88rem}
+.data-table td{padding:9px 13px;border-top:1px solid var(--bg-warm);color:var(--ink-soft)}
+.data-table tr:nth-child(even) td{background:var(--bg-card)}
+.schema-block{margin-bottom:34px}
+.schema-title{font-size:1.12rem;color:var(--accent);margin-bottom:6px;font-weight:600}
+.schema-svg{background:var(--bg-elevated);border:1px solid var(--bg-warm);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow-sm);overflow-x:auto}
+.schema-svg svg{display:block;margin:0 auto;max-width:100%;height:auto}
+.schema-caption{font-style:italic;color:var(--ink-muted);font-size:.9rem;margin-top:9px;padding-left:4px}
+.exo-card{background:var(--bg-elevated);border:1px solid var(--bg-warm);border-radius:var(--radius);padding:20px 22px;margin-bottom:22px;box-shadow:var(--shadow-sm)}
+.exo-header{display:flex;align-items:center;gap:11px;margin-bottom:13px;flex-wrap:wrap}
+.exo-num{font-family:'Fraunces',serif;font-weight:700;font-size:1.2rem;color:var(--accent);background:var(--accent-tint);width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center}
+.exo-stars{color:var(--gold);font-size:.95rem;letter-spacing:1px}
+.exo-tag{font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em;padding:3px 10px;border-radius:20px;background:var(--bg-warm);color:var(--ink-muted)}
+.exo-tag.med{background:var(--accent);color:#fff}
+.exo-statement{color:var(--ink-soft);margin-bottom:8px}
+.exo-statement p{margin-bottom:9px}
+details{margin-top:13px;border-top:1px dashed var(--ink-faint);padding-top:12px}
+summary{cursor:pointer;font-weight:600;color:var(--valid);font-size:.94rem;list-style:none;display:flex;align-items:center;gap:8px;user-select:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▶";font-size:.7rem;transition:transform .2s;color:var(--valid)}
+details[open] summary::before{transform:rotate(90deg)}
+.solution{margin-top:14px;padding:15px 17px;background:var(--valid-tint);border-radius:var(--radius-sm);font-size:.95rem}
+.solution h5{color:var(--valid);font-size:.92rem;margin:13px 0 6px;text-transform:uppercase;letter-spacing:.04em;font-weight:700}
+.solution h5:first-child{margin-top:0}
+.solution p{margin-bottom:9px;color:var(--ink-soft)}
+.qcm-intro{background:var(--accent-tint);border-radius:var(--radius);padding:15px 19px;margin-bottom:24px;font-size:.95rem;color:var(--accent-soft)}
+.qcm-card{background:var(--bg-elevated);border:1px solid var(--bg-warm);border-radius:var(--radius);padding:19px 21px;margin-bottom:18px;box-shadow:var(--shadow-sm)}
+.qcm-q{font-weight:600;color:var(--ink);margin-bottom:14px;display:flex;gap:10px}
+.qcm-q .qn{color:var(--gold);font-family:'IBM Plex Mono',monospace;font-weight:700;flex:0 0 auto}
+.qcm-opts{display:flex;flex-direction:column;gap:9px}
+.qcm-opt{display:flex;align-items:flex-start;gap:11px;padding:11px 14px;border:1.5px solid var(--bg-warm);border-radius:var(--radius-sm);cursor:pointer;transition:all .15s;background:var(--bg);font-size:.95rem;color:var(--ink-soft)}
+.qcm-opt:hover{border-color:var(--accent-soft);background:var(--bg-card)}
+.qcm-opt .key{font-weight:700;font-family:'IBM Plex Mono',monospace;color:var(--accent);flex:0 0 auto}
+.qcm-opt.correct{background:var(--valid-tint);border-color:var(--valid)}
+.qcm-opt.wrong{background:var(--warn-tint);border-color:var(--warn)}
+.qcm-opt.locked{cursor:default;opacity:.92}
+.qcm-feedback{margin-top:13px;padding:13px 16px;border-radius:var(--radius-sm);font-size:.92rem;display:none}
+.qcm-feedback.show{display:block}
+.qcm-feedback.ok{background:var(--valid-tint);border-left:3px solid var(--valid);color:var(--ink-soft)}
+.qcm-feedback.ko{background:var(--warn-tint);border-left:3px solid var(--warn);color:var(--ink-soft)}
+.qcm-feedback strong{color:var(--accent)}
+.qcm-reset{margin-top:8px;background:var(--accent);color:#fff;border:none;padding:11px 22px;border-radius:var(--radius-sm);font-family:'IBM Plex Sans',sans-serif;font-weight:600;font-size:.92rem;cursor:pointer;transition:background .18s}
+.qcm-reset:hover{background:var(--accent-soft)}
+.mnemo-card{border-radius:var(--radius);padding:18px 20px;margin-bottom:18px;box-shadow:var(--shadow-sm);border-left:5px solid}
+.mnemo-card.classique{background:var(--gold-tint);border-color:var(--gold)}
+.mnemo-card.reflexe{background:var(--warn-tint);border-color:var(--warn)}
+.mnemo-card.essentiel{background:var(--valid-tint);border-color:var(--valid)}
+.mnemo-card .mtag{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.mnemo-card.classique .mtag{color:#8a722f}
+.mnemo-card.reflexe .mtag{color:var(--warn)}
+.mnemo-card.essentiel .mtag{color:var(--valid)}
+.mnemo-card h4{font-size:1.1rem;margin-bottom:8px}
+.mnemo-card p{color:var(--ink-soft);font-size:.96rem;margin-bottom:7px}
+.recap-title{font-size:1.3rem;margin:34px 0 18px;padding-bottom:8px;border-bottom:2px solid var(--warn)}
+.trap-num{counter-reset:trap}
+.trap-num .trap-box{position:relative;padding-left:46px}
+.trap-num .trap-box::after{counter-increment:trap;content:counter(trap);position:absolute;left:14px;top:14px;background:var(--warn);color:#fff;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:700;font-family:'IBM Plex Mono',monospace}
+.chap-footer{max-width:920px;margin:0 auto;padding:24px;display:flex;justify-content:space-between;gap:14px;border-top:1px solid var(--bg-warm)}
+.nav-link{flex:1;text-decoration:none;padding:15px 18px;border-radius:var(--radius);background:var(--bg-elevated);border:1px solid var(--bg-warm);transition:all .18s;box-shadow:var(--shadow-sm)}
+.nav-link:hover{box-shadow:var(--shadow-md);transform:translateY(-1px)}
+.nav-link .dir{font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-muted);font-weight:600}
+.nav-link .ti{color:var(--accent);font-weight:600;margin-top:3px;font-size:.95rem}
+.nav-link.next{text-align:right}
+.nav-link.disabled{opacity:.4;pointer-events:none}
+.katex{font-size:1.04em}
+@media(max-width:640px){.chap-header h1{font-size:1.9rem}.chap-header .bigletter{font-size:220px}main{padding:26px 16px 50px}.theory-section>h2{font-size:1.3rem}}
+</style>
+</head>
+<body>
+<style>
+.ares-nav{position:static;background:#FFFCF7;border-bottom:1px solid rgba(26,22,18,0.10);font-family:'IBM Plex Sans',system-ui,sans-serif;}
+.ares-nav-inner{max-width:1080px;margin:0 auto;padding:9px clamp(1rem,4vw,2rem);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+.ares-nav-home{font-weight:600;font-size:14.5px;color:#1A1612;text-decoration:none;letter-spacing:-0.01em;display:flex;align-items:center;gap:7px;}
+.ares-nav-links{display:flex;gap:3px;flex-wrap:wrap;align-items:center;}
+.ares-nav-links .sep{color:#B5AEA4;font-size:12px;padding:0 3px;}
+.ares-nav-links a{font-size:13px;font-weight:600;color:#3D3833;text-decoration:none;padding:5px 11px;border-radius:999px;transition:background .15s ease,color .15s ease;line-height:1.1;}
+.ares-nav-links a:hover{background:#EFE6D6;color:#1A1612;}
+.ares-nav-links a.active{background:#1B3A4B;color:#FFFCF7;}
+.ares-nav-links a.ares-home-link{color:#1B3A4B;}
+@media (max-width:640px){.ares-nav-inner{padding:8px 14px;gap:8px;}.ares-nav-home{font-size:13.5px;}.ares-nav-links a{padding:5px 9px;font-size:12.5px;}}
+</style>
+
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="../index.html">⚗️ Chimie · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <span class="sep">·</span>
+    <a class="ares-home-link" href="../index.html">Accueil</a>
+    <span class="sep">·</span>
+    <a href="../Module%20A/Module_A_index.html" title="Module A — Fondamentaux & grandeurs">A</a>
+    <a href="../Module%20B/Module_B_index.html" title="Module B — Structure de la matière">B</a>
+    <a href="../Module%20C/Module_C_index.html" title="Module C — États de la matière & gaz">C</a>
+    <a href="../Module%20D/Module_D_index.html" title="Module D — Solutions & électrolytes">D</a>
+    <a href="../Module%20E/Module_E_index.html" title="Module E — Nomenclature & fonctions chimiques">E</a>
+    <a href="../Module%20F/Module_F_index.html" title="Module F — Réaction chimique — aspect qualitatif">F</a>
+    <a href="../Module%20G/Module_G_index.html" title="Module G — Réaction chimique — aspect quantitatif">G</a>
+    <a href="module-H-index.html" class="active" title="Module H — Équilibre chimique">H</a>
+  </div>
+</div></nav>
+
+<header class="chap-header">
+  <div class="bigletter">H</div>
+  <div class="inner">
+    <div class="crumb">Module H · Équilibre chimique — Chapitre 4</div>
+    <h1>Équilibres de solubilité (Ks)</h1>
+    <p class="lede">Dissolution des sels peu solubles, produit de solubilité, effet d'ion commun et condition de précipitation — l'extension naturelle des constantes d'équilibre.</p>
+    <div class="badges">
+      <span class="badge pond">Complément · hors-programme strict ARES</span>
+      <span class="badge tab5">5 onglets · 3 exos · 7 QCM</span>
+    </div>
+  </div>
+</header>
+<nav class="tabs" id="tabs">
+  <button class="tab-btn active" data-tab="theorie"><span class="ic">📖</span>Théorie</button>
+  <button class="tab-btn" data-tab="schemas"><span class="ic">📐</span>Schémas</button>
+  <button class="tab-btn" data-tab="exercices"><span class="ic">✏️</span>Exercices</button>
+  <button class="tab-btn" data-tab="qcm"><span class="ic">✓</span>QCM</button>
+  <button class="tab-btn" data-tab="mnemo"><span class="ic">🧠</span>Mnémo</button>
+</nav>
+<main>
+  <div class="tab-pane active" id="theorie">
+    <div class="callout" style="border-color:var(--warn);background:var(--warn-tint)">
+      <div class="lbl" style="color:var(--warn)">⚠ À lire avant de commencer</div>
+      <p>Le programme officiel ARES mentionne l'équilibre chimique (notion, Le Chatelier, constante) <strong>sans citer explicitement les équilibres de solubilité</strong> ($K_s$). Ce chapitre est donc un <strong>complément hors-programme strict</strong> : tu n'es pas tenu de le maîtriser pour le concours. Il est inclus parce qu'il applique <em>exactement</em> la même logique que les Ch.1-2-3 (constante d'équilibre, $Q$ vs $K$, Le Chatelier) à un nouveau cas — un excellent entraînement de consolidation. Si ton temps de révision est compté, traite d'abord les Ch.1-2-3 en priorité absolue.</p>
+    </div>
+
+    <section class="theory-section">
+      <h2><span class="num">§1</span>Solubilité et équilibre de dissolution</h2>
+      <p>Un sel « peu soluble » plongé dans l'eau se dissout partiellement jusqu'à <strong>saturation</strong> : il s'établit alors un <span class="hl">équilibre hétérogène</span> entre le solide non dissous et ses ions en solution.</p>
+      <p style="text-align:center">$\text{A}_x\text{B}_{y\,(s)} \rightleftharpoons x\,\text{A}^{+}_{(aq)} + y\,\text{B}^{-}_{(aq)}$</p>
+      <p>La <strong>solubilité</strong> $s$ est la quantité maximale de solide qui se dissout par litre de solution saturée (en mol/L, parfois en g/L). C'est une grandeur qui dépend de la température.</p>
+      <div class="med-context">
+        <div class="lbl">Ancrage médical — les calculs rénaux</div>
+        <p>La plupart des calculs rénaux sont des cristaux d'<strong>oxalate de calcium</strong> (CaC₂O₄), un sel très peu soluble. Quand l'urine est trop concentrée en calcium ou en oxalate, la solution devient sursaturée et le sel précipite, formant des cristaux puis des calculs. La prévention repose en partie sur une bonne hydratation (diluer = baisser les concentrations).</p>
+      </div>
+    </section>
+
+    <section class="theory-section">
+      <h2><span class="num">§2</span>Le produit de solubilité $K_s$</h2>
+      <p>La constante d'équilibre de la dissolution s'appelle le <strong>produit de solubilité</strong>. Comme pour tout équilibre hétérogène (Ch.1), <span class="hl">le solide pur est exclu</span> :</p>
+      <div class="formula-box pivot">
+        <div class="lbl">Produit de solubilité</div>
+        <p style="font-size:1.2rem">$$K_s = [\text{A}^{+}]^x\,[\text{B}^{-}]^y \qquad \text{p}K_s = -\log K_s$$</p>
+      </div>
+      <div class="example-box">
+        <div class="lbl">Exemples</div>
+        <p>AgCl : $\text{AgCl}_{(s)} \rightleftharpoons \text{Ag}^+ + \text{Cl}^-$ → $K_s = [\text{Ag}^+][\text{Cl}^-]$. <br>CaF₂ : $\text{CaF}_{2(s)} \rightleftharpoons \text{Ca}^{2+} + 2\,\text{F}^-$ → $K_s = [\text{Ca}^{2+}][\text{F}^-]^2$.</p>
+      </div>
+      <div class="trap-box">
+        <div class="lbl">Piège</div>
+        <p>Comme pour $K_a$, chaque ion est élevé à la puissance de son <strong>coefficient</strong>. Pour CaF₂, c'est $[\text{F}^-]^2$, pas $[\text{F}^-]$. Et plus $K_s$ est petit (à stœchiométrie comparable), moins le sel est soluble.</p>
+      </div>
+    </section>
+
+    <section class="theory-section">
+      <h2><span class="num">§3</span>Relation entre solubilité $s$ et $K_s$</h2>
+      <p>On exprime les concentrations des ions à saturation en fonction de $s$ (via un mini-tableau d'avancement), puis on substitue dans $K_s$.</p>
+      <table class="data-table">
+        <tr><th>Type de sel</th><th>Exemple</th><th>Ions</th><th>Relation</th></tr>
+        <tr><td>1:1</td><td>AgCl</td><td>$[\text{Ag}^+]=s,\ [\text{Cl}^-]=s$</td><td>$K_s = s^2 \Rightarrow s = \sqrt{K_s}$</td></tr>
+        <tr><td>1:2 (ou 2:1)</td><td>Mg(OH)₂, CaF₂</td><td>$[\text{Mg}^{2+}]=s,\ [\text{OH}^-]=2s$</td><td>$K_s = s(2s)^2 = 4s^3$</td></tr>
+      </table>
+      <div class="example-box">
+        <div class="lbl">Exemple — AgCl</div>
+        <p>$K_s = 1{,}8\times10^{-10}$ → $s = \sqrt{1{,}8\times10^{-10}} \approx 1{,}3\times10^{-5}$ mol/L.</p>
+      </div>
+      <div class="trap-box">
+        <div class="lbl">Piège majeur</div>
+        <p>La relation $K_s = s^2$ n'est valable que pour les sels <strong>1:1</strong>. Pour un sel 1:2, c'est $K_s = 4s^3$ (ne pas oublier le facteur 4 ni l'exposant 3 !).</p>
+      </div>
+    </section>
+
+    <section class="theory-section">
+      <h2><span class="num">§4</span>L'effet d'ion commun (Le Chatelier appliqué)</h2>
+      <p>Si on ajoute à une solution saturée un <strong>ion déjà présent</strong> dans l'équilibre (ion commun), le principe de Le Chatelier (Ch.2) prévoit un déplacement vers le solide → la <span class="hl">solubilité diminue</span>.</p>
+      <div class="example-box">
+        <div class="lbl">Exemple</div>
+        <p>Dans une solution saturée de AgCl, ajouter du NaCl (donc des ions Cl⁻) augmente $[\text{Cl}^-]$. L'équilibre $\text{AgCl}_{(s)} \rightleftharpoons \text{Ag}^+ + \text{Cl}^-$ se déplace vers la gauche (formation de solide) → moins d'AgCl reste dissous. C'est l'effet d'ion commun.</p>
+      </div>
+      <div class="callout">
+        <div class="lbl">🔗 Continuité Ch.2</div>
+        <p>C'est exactement « ajouter un produit déplace l'équilibre dans le sens inverse ». Les ions sont les produits de la dissolution ; en ajouter pousse vers le solide.</p>
+      </div>
+    </section>
+
+    <section class="theory-section">
+      <h2><span class="num">§5</span>Condition de précipitation ($Q$ vs $K_s$)</h2>
+      <p>Pour savoir si un précipité va se former quand on mélange des solutions, on calcule le <strong>produit ionique</strong> $Q$ (même expression que $K_s$, mais avec les concentrations <em>réelles</em> de l'instant) et on le compare à $K_s$ — exactement le critère $Q$ vs $K$ du Ch.1 :</p>
+      <div class="formula-box pivot">
+        <div class="lbl">Critère de précipitation</div>
+        <p style="font-size:1.1rem">$Q < K_s$ : tout dissous · $\quad Q = K_s$ : saturation · $\quad Q > K_s$ : <strong>précipitation</strong></p>
+      </div>
+      <div class="med-context">
+        <div class="lbl">Ancrage médical — fluor et émail dentaire</div>
+        <p>L'émail est constitué d'hydroxyapatite. Le fluor (dentifrice, eau fluorée) la transforme en <strong>fluoroapatite</strong>, dont le $K_s$ est plus petit (moins soluble) : l'émail résiste donc mieux à la dissolution par les acides bactériens, ce qui réduit le risque de caries. C'est une application directe de « $K_s$ plus petit = moins soluble ».</p>
+      </div>
+      <div class="callout">
+        <div class="lbl">✅ Auto-test — sais-tu…</div>
+        <ul>
+          <li>…écrire $K_s$ pour un sel donné (avec les bons exposants) ?</li>
+          <li>…relier $s$ et $K_s$ pour un sel 1:1 et 1:2 ?</li>
+          <li>…prévoir l'effet d'un ion commun sur la solubilité ?</li>
+          <li>…comparer $Q$ et $K_s$ pour prédire une précipitation ?</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+  <div class="tab-pane" id="schemas">
+    <div class="schema-block">
+      <div class="schema-title">① L'équilibre de dissolution d'un sel peu soluble</div>
+      <div class="schema-svg">
+        <svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" font-family="'IBM Plex Sans',sans-serif">
+          <!-- beaker -->
+          <path d="M180,60 L180,250 Q180,270 200,270 L520,270 Q540,270 540,250 L540,60" fill="#E0E8EC" stroke="#1B3A4B" stroke-width="2"/>
+          <line x1="180" y1="100" x2="540" y2="100" stroke="#2D5366" stroke-width="1.5" stroke-dasharray="6 4"/>
+          <text x="552" y="104" font-size="12" fill="#2D5366">solution saturée</text>
+          <!-- solid at bottom -->
+          <rect x="300" y="240" width="120" height="28" rx="4" fill="#7A736B"/>
+          <text x="360" y="290" font-size="12" fill="#3D3833" text-anchor="middle" font-weight="600">solide non dissous (AgCl)</text>
+          <!-- ions in solution -->
+          <g font-size="13" font-weight="600">
+            <circle cx="250" cy="150" r="14" fill="#B14E3A"/><text x="250" y="155" fill="#fff" text-anchor="middle">+</text>
+            <circle cx="330" cy="180" r="14" fill="#1B3A4B"/><text x="330" y="185" fill="#fff" text-anchor="middle">−</text>
+            <circle cx="430" cy="140" r="14" fill="#B14E3A"/><text x="430" y="145" fill="#fff" text-anchor="middle">+</text>
+            <circle cx="470" cy="200" r="14" fill="#1B3A4B"/><text x="470" y="205" fill="#fff" text-anchor="middle">−</text>
+          </g>
+          <!-- equilibrium arrows -->
+          <text x="360" y="160" font-size="22" fill="#4F6E55" text-anchor="middle">⇌</text>
+          <text x="80" y="150" font-size="14" fill="#3D3833">dissolution</text>
+          <text x="80" y="170" font-size="14" fill="#3D3833">↕</text>
+          <text x="80" y="190" font-size="14" fill="#3D3833">précipitation</text>
+        </svg>
+      </div>
+      <div class="schema-caption">À saturation, la vitesse de dissolution égale la vitesse de précipitation : équilibre dynamique entre le solide et ses ions. La solubilité s est la concentration dissoute à cet équilibre.</div>
+    </div>
+
+    <div class="schema-block">
+      <div class="schema-title">② Effet d'ion commun : la solubilité chute</div>
+      <div class="schema-svg">
+        <svg viewBox="0 0 720 260" xmlns="http://www.w3.org/2000/svg" font-family="'IBM Plex Sans',sans-serif">
+          <!-- before -->
+          <rect x="90" y="60" width="160" height="150" rx="8" fill="#E0E8EC" stroke="#1B3A4B" stroke-width="1.5"/>
+          <text x="170" y="50" font-size="13" fill="#1B3A4B" text-anchor="middle" font-weight="600">AgCl dans l'eau pure</text>
+          <circle cx="140" cy="110" r="11" fill="#B14E3A"/><circle cx="200" cy="130" r="11" fill="#1B3A4B"/>
+          <circle cx="150" cy="170" r="11" fill="#B14E3A"/><circle cx="205" cy="180" r="11" fill="#1B3A4B"/>
+          <text x="170" y="232" font-size="12" fill="#4F6E55" text-anchor="middle" font-weight="600">solubilité élevée</text>
+          <!-- arrow + NaCl -->
+          <line x1="280" y1="135" x2="380" y2="135" stroke="#B14E3A" stroke-width="3"/>
+          <polygon points="380,135 368,129 368,141" fill="#B14E3A"/>
+          <text x="330" y="125" font-size="12" fill="#B14E3A" text-anchor="middle" font-weight="600">+ NaCl (Cl⁻)</text>
+          <!-- after -->
+          <rect x="410" y="60" width="160" height="150" rx="8" fill="#E0E8EC" stroke="#1B3A4B" stroke-width="1.5"/>
+          <text x="490" y="50" font-size="13" fill="#1B3A4B" text-anchor="middle" font-weight="600">avec ion commun Cl⁻</text>
+          <rect x="445" y="185" width="90" height="18" rx="3" fill="#7A736B"/>
+          <circle cx="450" cy="100" r="11" fill="#1B3A4B"/><circle cx="500" cy="120" r="11" fill="#1B3A4B"/><circle cx="540" cy="105" r="11" fill="#1B3A4B"/>
+          <text x="490" y="232" font-size="12" fill="#B14E3A" text-anchor="middle" font-weight="600">solubilité réduite (+ de solide)</text>
+        </svg>
+      </div>
+      <div class="schema-caption">Ajouter un ion déjà présent (ici Cl⁻) déplace l'équilibre vers le solide (Le Chatelier) : une partie de l'AgCl dissous reprécipite, donc la solubilité diminue.</div>
+    </div>
+
+    <div class="schema-block">
+      <div class="schema-title">③ Échelle Q vs Ks : précipite-t-on ?</div>
+      <div class="schema-svg">
+        <svg viewBox="0 0 720 220" xmlns="http://www.w3.org/2000/svg" font-family="'IBM Plex Sans',sans-serif">
+          <line x1="80" y1="120" x2="640" y2="120" stroke="#3D3833" stroke-width="2.5"/>
+          <text x="650" y="125" font-size="14" fill="#3D3833">Q</text>
+          <line x1="360" y1="90" x2="360" y2="150" stroke="#A68B3F" stroke-width="3"/>
+          <circle cx="360" cy="120" r="6" fill="#A68B3F"/>
+          <text x="360" y="80" font-size="14" fill="#A68B3F" font-weight="700" text-anchor="middle">Q = Ks</text>
+          <text x="360" y="172" font-size="12" fill="#A68B3F" text-anchor="middle">saturation (équilibre)</text>
+          <rect x="110" y="105" width="190" height="30" rx="6" fill="#E3EBE2"/>
+          <text x="205" y="125" font-size="13" fill="#4F6E55" font-weight="600" text-anchor="middle">Q &lt; Ks</text>
+          <text x="205" y="80" font-size="12" fill="#4F6E55" text-anchor="middle">tout reste dissous</text>
+          <rect x="420" y="105" width="190" height="30" rx="6" fill="#F5E2DC"/>
+          <text x="515" y="125" font-size="13" fill="#B14E3A" font-weight="600" text-anchor="middle">Q &gt; Ks</text>
+          <text x="515" y="80" font-size="12" fill="#B14E3A" text-anchor="middle">précipitation !</text>
+        </svg>
+      </div>
+      <div class="schema-caption">Même logique que le Q vs K du Ch.1 : si le produit ionique dépasse Ks, la solution est sursaturée et le sel précipite. C'est le principe de formation des calculs rénaux.</div>
+    </div>
+  </div>
+  <div class="tab-pane" id="exercices">
+    <div class="exo-card">
+      <div class="exo-header">
+        <span class="exo-num">1</span>
+        <span class="exo-stars">★★★☆☆</span>
+        <span class="exo-tag">Sel 1:1 — Ks ↔ s</span>
+      </div>
+      <div class="exo-statement">
+        <p>Le chlorure d'argent AgCl a un produit de solubilité $K_s = 1{,}8\times10^{-10}$ à 25 °C.</p>
+        <p>(a) Écris $K_s$. (b) Calcule la solubilité $s$ en mol/L. (c) Convertis-la en g/L ($M_{\text{AgCl}} = 143{,}5$ g/mol).</p>
+      </div>
+      <details>
+        <summary>Voir la solution</summary>
+        <div class="solution">
+          <h5>(a) expression</h5>
+          <p>$\text{AgCl}_{(s)} \rightleftharpoons \text{Ag}^+ + \text{Cl}^-$ → $K_s = [\text{Ag}^+][\text{Cl}^-]$.</p>
+          <h5>(b) solubilité (mol/L)</h5>
+          <p>À saturation, $[\text{Ag}^+] = [\text{Cl}^-] = s$, donc $K_s = s^2$ → $s = \sqrt{K_s} = \sqrt{1{,}8\times10^{-10}} \approx \mathbf{1{,}34\times10^{-5}}$ mol/L.</p>
+          <h5>(c) solubilité (g/L)</h5>
+          <p>$s = 1{,}34\times10^{-5} \times 143{,}5 \approx 1{,}9\times10^{-3}$ g/L (soit ≈ 1,9 mg/L). AgCl est bien très peu soluble.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="exo-card">
+      <div class="exo-header">
+        <span class="exo-num">2</span>
+        <span class="exo-stars">★★★★☆</span>
+        <span class="exo-tag">Sel 1:2 — Ks = 4s³</span>
+      </div>
+      <div class="exo-statement">
+        <p>L'hydroxyde de magnésium Mg(OH)₂ (le « lait de magnésie », un antiacide) a $K_s = 5{,}6\times10^{-12}$.</p>
+        <p>(a) Écris $K_s$ en fonction de $s$. (b) Calcule la solubilité $s$.</p>
+      </div>
+      <details>
+        <summary>Voir la solution</summary>
+        <div class="solution">
+          <h5>(a) relation Ks(s)</h5>
+          <p>$\text{Mg(OH)}_{2(s)} \rightleftharpoons \text{Mg}^{2+} + 2\,\text{OH}^-$. À saturation : $[\text{Mg}^{2+}] = s$ et $[\text{OH}^-] = 2s$.</p>
+          <p>$K_s = [\text{Mg}^{2+}][\text{OH}^-]^2 = s \cdot (2s)^2 = 4s^3$.</p>
+          <h5>(b) solubilité</h5>
+          <p>$s^3 = \dfrac{K_s}{4} = \dfrac{5{,}6\times10^{-12}}{4} = 1{,}4\times10^{-12}$ → $s = (1{,}4\times10^{-12})^{1/3} \approx \mathbf{1{,}1\times10^{-4}}$ mol/L.</p>
+          <h5>Piège évité</h5>
+          <p>Ne pas écrire $K_s = s^2$ (valable seulement pour un 1:1). Ici le facteur 4 et l'exposant 3 sont essentiels.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="exo-card">
+      <div class="exo-header">
+        <span class="exo-num">3</span>
+        <span class="exo-stars">★★★★★</span>
+        <span class="exo-tag med">Dimension médicale</span>
+      </div>
+      <div class="exo-statement">
+        <p>Les calculs rénaux les plus fréquents sont en oxalate de calcium : $\text{CaC}_2\text{O}_{4(s)} \rightleftharpoons \text{Ca}^{2+} + \text{C}_2\text{O}_4^{2-}$, avec $K_s = 2{,}3\times10^{-9}$.</p>
+        <p>Chez un patient, l'urine contient $[\text{Ca}^{2+}] = 5{,}0\times10^{-3}$ mol/L et $[\text{C}_2\text{O}_4^{2-}] = 1{,}0\times10^{-4}$ mol/L.</p>
+        <p>(1) Calcule le produit ionique $Q$. (2) Un calcul va-t-il se former ? (3) En dessous de quelle concentration d'oxalate éviterait-on la précipitation (à $[\text{Ca}^{2+}]$ constant) ?</p>
+      </div>
+      <details>
+        <summary>Voir la solution</summary>
+        <div class="solution">
+          <h5>(1) produit ionique Q</h5>
+          <p>$Q = [\text{Ca}^{2+}][\text{C}_2\text{O}_4^{2-}] = (5{,}0\times10^{-3})(1{,}0\times10^{-4}) = 5{,}0\times10^{-7}$.</p>
+          <h5>(2) précipitation ?</h5>
+          <p>$Q = 5{,}0\times10^{-7}$ vs $K_s = 2{,}3\times10^{-9}$ → $Q > K_s$ (environ 200 fois plus grand) → la solution est <strong>sursaturée</strong> : un précipité (calcul rénal) <strong>se forme</strong>.</p>
+          <h5>(3) seuil de précipitation</h5>
+          <p>On évite la précipitation tant que $Q < K_s$, soit $[\text{C}_2\text{O}_4^{2-}] < \dfrac{K_s}{[\text{Ca}^{2+}]} = \dfrac{2{,}3\times10^{-9}}{5{,}0\times10^{-3}} = 4{,}6\times10^{-7}$ mol/L.</p>
+          <p>Il faudrait donc abaisser l'oxalate d'un facteur ~200 — d'où l'intérêt clinique de <strong>limiter les apports en oxalates</strong> (épinards, rhubarbe…) et surtout de <strong>diluer l'urine</strong> en buvant beaucoup, ce qui réduit simultanément les deux concentrations et fait chuter $Q$.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+  <div class="tab-pane" id="qcm">
+    <div class="qcm-intro"><strong>7 questions niveau ARES.</strong> Réponds, verrouille, lis le feedback. Tes réponses sont sauvegardées automatiquement. Dernière question = type « toutes vraies ».</div>
+    <div id="qcm-list">
+      <div class="qcm-card" data-q="q1" data-correct="A">
+        <div class="qcm-q"><span class="qn">Q1</span><span>Le produit de solubilité $K_s$ d'un sel peu soluble est :</span></div>
+        <div class="qcm-opts">
+          <div class="qcm-opt" data-key="A"><span class="key">A</span><span>la constante d'équilibre de sa dissolution (le solide étant exclu).</span></div>
+          <div class="qcm-opt" data-key="B"><span class="key">B</span><span>la masse maximale de sel dissoute par litre.</span></div>
+          <div class="qcm-opt" data-key="C"><span class="key">C</span><span>toujours égal à la solubilité $s$.</span></div>
+          <div class="qcm-opt" data-key="D"><span class="key">D</span><span>indépendant de la température.</span></div>
+        </div>
+        <div class="qcm-feedback"><strong>Réponse : A.</strong> $K_s$ est la constante d'équilibre de la dissolution ; comme tout équilibre hétérogène, le solide pur n'y figure pas. (Il dépend de T, comme toute constante d'équilibre.)</div>
+      </div>
+
+      <div class="qcm-card" data-q="q2" data-correct="B">
+        <div class="qcm-q"><span class="qn">Q2</span><span>Pour $\text{CaF}_{2(s)} \rightleftharpoons \text{Ca}^{2+} + 2\,\text{F}^-$, l'expression de $K_s$ est :</span></div>
+        <div class="qcm-opts">
+          <div class="qcm-opt" data-key="A"><span class="key">A</span><span>$[\text{Ca}^{2+}][\text{F}^-]$</span></div>
+          <div class="qcm-opt" data-key="B"><span class="key">B</span><span>$[\text{Ca}^{2+}][\text{F}^-]^2$</span></div>
+          <div class="qcm-opt" data-key="C"><span class="key">C</span><span>$[\text{Ca}^{2+}]^2[\text{F}^-]$</span></div>
+          <div class="qcm-opt" data-key="D"><span class="key">D</span><span>$[\text{Ca}^{2+}][\text{F}^-]^2 / [\text{CaF}_2]$</span></div>
+        </div>
+        <div class="qcm-feedback"><strong>Réponse : B.</strong> Chaque ion à la puissance de son coefficient : F⁻ à la puissance 2. Le solide CaF₂ est exclu (D est donc fausse).</div>
+      </div>
+
+      <div class="qcm-card" data-q="q3" data-correct="C">
+        <div class="qcm-q"><span class="qn">Q3</span><span>Pour un sel de type 1:1 (ex. AgCl), la relation entre solubilité $s$ et $K_s$ est :</span></div>
+        <div class="qcm-opts">
+          <div class="qcm-opt" data-key="A"><span class="key">A</span><span>$K_s = 4s^3$</span></div>
+          <div class="qcm-opt" data-key="B"><span class="key">B</span><span>$K_s = 2s$</span></div>
+          <div class="qcm-opt" data-key="C"><span class="key">C</span><span>$K_s = s^2$, donc $s = \sqrt{K_s}$</span></div>
+          <div class="qcm-opt" data-key="D"><span class="key">D</span><span>$K_s = s$</span></div>
+        </div>
+        <div class="qcm-feedback"><strong>Réponse : C.</strong> Pour un sel 1:1, les deux ions valent $s$ → $K_s = s\cdot s = s^2$.</div>
+      </div>
+
+      <div class="qcm-card" data-q="q4" data-correct="A">
+        <div class="qcm-q"><span class="qn">Q4</span><span>Pour un sel de type 1:2 (ex. Mg(OH)₂), la relation entre $s$ et $K_s$ est :</span></div>
+        <div class="qcm-opts">
+          <div class="qcm-opt" data-key="A"><span class="key">A</span><span>$K_s = 4s^3$</span></div>
+          <div class="qcm-opt" data-key="B"><span class="key">B</span><span>$K_s = s^2$</span></div>
+          <div class="qcm-opt" data-key="C"><span class="key">C</span><span>$K_s = 2s^2$</span></div>
+          <div class="qcm-opt" data-key="D"><span class="key">D</span><span>$K_s = s^3$</span></div>
+        </div>
+        <div class="qcm-feedback"><strong>Réponse : A.</strong> $[\text{Mg}^{2+}] = s$, $[\text{OH}^-] = 2s$ → $K_s = s(2s)^2 = 4s^3$. Ne pas oublier le facteur 4.</div>
+      </div>
+      <div class="qcm-card" data-q="q5" data-correct="B">
+        <div class="qcm-q"><span class="qn">Q5</span><span>On ajoute du NaCl (ions Cl⁻) à une solution saturée de AgCl. La solubilité de AgCl :</span></div>
+        <div class="qcm-opts">
+          <div class="qcm-opt" data-key="A"><span class="key">A</span><span>augmente.</span></div>
+          <div class="qcm-opt" data-key="B"><span class="key">B</span><span>diminue (effet d'ion commun).</span></div>
+          <div class="qcm-opt" data-key="C"><span class="key">C</span><span>ne change pas.</span></div>
+          <div class="qcm-opt" data-key="D"><span class="key">D</span><span>devient nulle instantanément.</span></div>
+        </div>
+        <div class="qcm-feedback"><strong>Réponse : B.</strong> L'ajout d'un ion commun (Cl⁻) déplace l'équilibre vers le solide (Le Chatelier) → la solubilité diminue.</div>
+      </div>
+
+      <div class="qcm-card" data-q="q6" data-correct="C">
+        <div class="qcm-q"><span class="qn">Q6</span><span>En comparant le produit ionique $Q$ et $K_s$, il y a <strong>précipitation</strong> lorsque :</span></div>
+        <div class="qcm-opts">
+          <div class="qcm-opt" data-key="A"><span class="key">A</span><span>$Q < K_s$</span></div>
+          <div class="qcm-opt" data-key="B"><span class="key">B</span><span>$Q = K_s$</span></div>
+          <div class="qcm-opt" data-key="C"><span class="key">C</span><span>$Q > K_s$</span></div>
+          <div class="qcm-opt" data-key="D"><span class="key">D</span><span>$Q = 0$</span></div>
+        </div>
+        <div class="qcm-feedback"><strong>Réponse : C.</strong> $Q > K_s$ → solution sursaturée → précipitation. ($Q = K_s$ : saturation ; $Q < K_s$ : tout reste dissous.) Même logique que $Q$ vs $K$ au Ch.1.</div>
+      </div>
+
+      <div class="qcm-card" data-q="q7" data-correct="D">
+        <div class="qcm-q"><span class="qn">Q7</span><span>Parmi les affirmations suivantes, lesquelles sont <strong>correctes</strong> ?<br>(i) Le solide pur n'apparaît pas dans l'expression de $K_s$.<br>(ii) Ajouter un ion commun diminue la solubilité.<br>(iii) Si $Q > K_s$, il y a précipitation.<br>(iv) À stœchiométrie comparable, plus $K_s$ est petit, moins le sel est soluble.</span></div>
+        <div class="qcm-opts">
+          <div class="qcm-opt" data-key="A"><span class="key">A</span><span>(i) et (ii) seulement</span></div>
+          <div class="qcm-opt" data-key="B"><span class="key">B</span><span>(ii) et (iii) seulement</span></div>
+          <div class="qcm-opt" data-key="C"><span class="key">C</span><span>(i), (iii) et (iv) seulement</span></div>
+          <div class="qcm-opt" data-key="D"><span class="key">D</span><span>Les quatre affirmations sont correctes</span></div>
+        </div>
+        <div class="qcm-feedback"><strong>Réponse : D.</strong> Les quatre sont vraies : (i) équilibre hétérogène ; (ii) effet d'ion commun ; (iii) critère de précipitation ; (iv) un $K_s$ plus petit traduit une moindre solubilité (à stœchiométrie identique). Méfie-toi du piège « toutes vraies ».</div>
+      </div>
+    </div>
+    <button class="qcm-reset" id="qcm-reset">↺ Réinitialiser mes réponses</button>
+  </div>
+  <div class="tab-pane" id="mnemo">
+    <div class="mnemo-card classique">
+      <div class="mtag">🎴 Mnémo classique — écrire Ks et relier à s</div>
+      <h4>« Produit des ions, exposants = coefficients, solide exclu »</h4>
+      <p>$K_s = [\text{cation}]^x[\text{anion}]^y$ (jamais le solide).</p>
+      <p>Relation $s \leftrightarrow K_s$ :<br>• sel <strong>1:1</strong> → $K_s = s^2$ → $s = \sqrt{K_s}$<br>• sel <strong>1:2</strong> → $K_s = 4s^3$ → $s = \sqrt[3]{K_s/4}$</p>
+    </div>
+
+    <div class="mnemo-card reflexe">
+      <div class="mtag">⚡ Mnémo réflexe — précipitation</div>
+      <h4>« Q dépasse Ks → ça précipite »</h4>
+      <p>On calcule le produit ionique $Q$ avec les concentrations réelles, on compare à $K_s$ :<br>$Q > K_s$ → <strong>précipité</strong> · $Q = K_s$ → saturation · $Q < K_s$ → tout dissous.</p>
+      <p>C'est strictement le critère $Q$ vs $K$ du Ch.1, appliqué à la solubilité.</p>
+    </div>
+
+    <div class="mnemo-card essentiel">
+      <div class="mtag">🎯 Mnémo essentiel — effet d'ion commun</div>
+      <h4>« Ion commun → solubilité ↓ »</h4>
+      <p>Ajouter un ion déjà présent dans l'équilibre = ajouter un « produit » → l'équilibre recule vers le solide (Le Chatelier, Ch.2) → le sel est <strong>moins soluble</strong>.</p>
+      <p>Et : à stœchiométrie comparable, <strong>$K_s$ petit = sel peu soluble</strong>.</p>
+    </div>
+
+    <h3 class="recap-title">Récapitulatif — pièges du chapitre</h3>
+    <div class="trap-num">
+      <div class="trap-box"><div class="lbl">Exposant oublié dans Ks</div><p>Chaque ion est élevé à son coefficient : pour CaF₂, c'est $[\text{F}^-]^2$. Erreur la plus fréquente.</p></div>
+      <div class="trap-box"><div class="lbl">Confondre les relations s ↔ Ks</div><p>$K_s = s^2$ uniquement pour un 1:1. Pour un 1:2, c'est $K_s = 4s^3$ (facteur 4 + exposant 3).</p></div>
+      <div class="trap-box"><div class="lbl">Inclure le solide dans Ks</div><p>Le solide pur est exclu de l'expression, exactement comme pour tout équilibre hétérogène (Ch.1).</p></div>
+      <div class="trap-box"><div class="lbl">Inverser le critère Q vs Ks</div><p>Précipitation si $Q > K_s$ (et non l'inverse). Sursaturation = trop d'ions par rapport à l'équilibre.</p></div>
+      <div class="trap-box"><div class="lbl">Croire qu'un ion commun augmente la solubilité</div><p>C'est l'inverse : l'ion commun <strong>diminue</strong> la solubilité (déplacement vers le solide).</p></div>
+    </div>
+
+    <div class="callout">
+      <div class="lbl">💡 Notion-clé du chapitre</div>
+      <p>Le produit de solubilité $K_s$ n'est rien d'autre qu'une <strong>constante d'équilibre</strong> appliquée à la dissolution. Tout ce que tu connais déjà s'y applique : exclusion du solide (Ch.1), critère $Q$ vs $K$ pour prédire la précipitation (Ch.1), effet d'ion commun via Le Chatelier (Ch.2). Rappel : ce chapitre est <strong>hors-programme strict ARES</strong> — il consolide ta maîtrise des équilibres sans être exigible au concours.</p>
+    </div>
+  </div>
+</main>
+<footer class="chap-footer">
+  <a class="nav-link" href="module-H-chapitre-3-equilibres-acide-base.html"><span class="dir">← Précédent</span><div class="ti">Ch.3 — Équilibres acide-base</div></a>
+  <a class="nav-link next" href="module-H-qcm-final.html"><span class="dir">Suivant →</span><div class="ti">QCM final du module</div></a>
+</footer>
+<script>
+const MODKEY='ares-modH-ch4';
+const tabs=document.querySelectorAll('.tab-btn');
+const panes=document.querySelectorAll('.tab-pane');
+function activateTab(name){
+  tabs.forEach(b=>b.classList.toggle('active',b.dataset.tab===name));
+  panes.forEach(p=>p.classList.toggle('active',p.id===name));
+  try{localStorage.setItem(MODKEY+'-tab',name);}catch(e){}
+}
+tabs.forEach(b=>b.addEventListener('click',()=>activateTab(b.dataset.tab)));
+try{const t=localStorage.getItem(MODKEY+'-tab');if(t)activateTab(t);}catch(e){}
+function loadAnswers(){try{return JSON.parse(localStorage.getItem(MODKEY+'-qcm')||'{}');}catch(e){return{};}}
+function saveAnswers(a){try{localStorage.setItem(MODKEY+'-qcm',JSON.stringify(a));}catch(e){}}
+let answers=loadAnswers();
+function lockCard(card,chosen){
+  const correct=card.dataset.correct;
+  card.querySelectorAll('.qcm-opt').forEach(o=>{
+    o.classList.add('locked');
+    const k=o.dataset.key;
+    if(k===correct)o.classList.add('correct');
+    else if(k===chosen)o.classList.add('wrong');
+  });
+  const fb=card.querySelector('.qcm-feedback');
+  if(fb){fb.classList.add('show');fb.classList.add(chosen===correct?'ok':'ko');}
+}
+document.querySelectorAll('.qcm-card').forEach(card=>{
+  const id=card.dataset.q;
+  card.querySelectorAll('.qcm-opt').forEach(opt=>{
+    opt.addEventListener('click',()=>{
+      if(card.querySelector('.qcm-opt.locked'))return;
+      const chosen=opt.dataset.key;
+      answers[id]=chosen;saveAnswers(answers);
+      lockCard(card,chosen);
+    });
+  });
+  if(answers[id])lockCard(card,answers[id]);
+});
+document.getElementById('qcm-reset').addEventListener('click',()=>{
+  if(!confirm('Réinitialiser toutes tes réponses du QCM de ce chapitre ?'))return;
+  answers={};saveAnswers(answers);
+  try{localStorage.removeItem(MODKEY+'-qcm');}catch(e){}
+  location.reload();
+});
+document.addEventListener('DOMContentLoaded',()=>{
+  if(window.renderMathInElement){
+    renderMathInElement(document.body,{delimiters:[
+      {left:'$$',right:'$$',display:true},
+      {left:'$',right:'$',display:false}
+    ],throwOnError:false});
+  }
+});
+</script>
+</body>
+</html>

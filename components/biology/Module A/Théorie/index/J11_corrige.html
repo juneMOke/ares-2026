@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>J11 — Corrigé QCM Blanc Module A | ARES 2026</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #FAFAF7;
+    --bg-card: #FFFFFF;
+    --bg-soft: #F1EFE8;
+    --ink: #1F1F1D;
+    --ink-soft: #4A4A47;
+    --muted: #8A8A85;
+    --line: rgba(0,0,0,0.08);
+
+    --success: #1D9E75;
+    --success-bg: #E1F5EE;
+    --success-deep: #04342C;
+    --error: #D14545;
+    --error-bg: #FCEBEB;
+    --error-deep: #501313;
+    --primary: #2E75B6;
+    --primary-soft: #E6F1FB;
+    --warn: #BA7517;
+    --warn-bg: #FAEEDA;
+    --mnemo: #534AB7;
+    --mnemo-bg: #EEEDFE;
+    --gold: #B8860B;
+    --gold-soft: #FBF3E0;
+
+    --font-display: Georgia, 'Times New Roman', serif;
+    --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    --font-mono: 'SF Mono', Menlo, Consolas, monospace;
+
+    --radius: 12px;
+    --radius-sm: 8px;
+    --shadow: 0 2px 8px rgba(0,0,0,0.06), 0 12px 32px rgba(0,0,0,0.06);
+  }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  header {
+    background: linear-gradient(135deg, #1F1F1D 0%, #3D3D3A 100%);
+    color: white;
+    padding: 36px 24px;
+    text-align: center;
+    position: relative;
+  }
+  header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(184,134,11,0.15) 0%, transparent 40%);
+    pointer-events: none;
+  }
+  header h1 {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 700;
+    position: relative;
+  }
+  header .subtitle {
+    opacity: 0.85;
+    margin-top: 6px;
+    font-size: 15px;
+    position: relative;
+  }
+  header .badge {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 6px 16px;
+    background: var(--gold);
+    color: white;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    position: relative;
+  }
+
+  main {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 32px 20px 80px;
+  }
+
+  /* INTRO */
+  .intro {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    padding: 28px 32px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--gold);
+  }
+  .intro h2 {
+    font-family: var(--font-display);
+    font-size: 24px;
+    margin-bottom: 14px;
+  }
+  .intro p { margin-bottom: 10px; color: var(--ink-soft); }
+
+  /* TOC / NAVIGATION */
+  .toc {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 16px;
+    z-index: 10;
+  }
+  .toc h3 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-bottom: 12px;
+    font-weight: 700;
+  }
+  .toc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 8px;
+  }
+  .toc-link {
+    text-decoration: none;
+    background: var(--bg-soft);
+    color: var(--ink);
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 500;
+    text-align: center;
+    transition: all 0.15s;
+  }
+  .toc-link:hover {
+    background: var(--primary);
+    color: white;
+  }
+
+  /* SECTION HEADER */
+  .section-header {
+    background: linear-gradient(135deg, var(--ink) 0%, #3D3D3A 100%);
+    color: white;
+    padding: 20px 28px;
+    border-radius: var(--radius);
+    margin: 32px 0 18px;
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 700;
+  }
+
+  /* CORRIGÉ ITEM */
+  .corrige-item {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    padding: 26px 32px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--success);
+  }
+
+  .ci-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .ci-num {
+    background: var(--ink);
+    color: white;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    flex-shrink: 0;
+    font-size: 15px;
+  }
+  .ci-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+  }
+  .ci-tag {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    background: var(--bg-soft);
+    color: var(--muted);
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-weight: 600;
+    align-self: flex-start;
+  }
+  .ci-question {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+
+  .ci-answer {
+    background: var(--success-bg);
+    border-left: 4px solid var(--success);
+    padding: 14px 18px;
+    border-radius: var(--radius-sm);
+    margin: 14px 0;
+    color: var(--success-deep);
+  }
+  .ci-answer-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--success);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .ci-answer-letter {
+    display: inline-block;
+    background: var(--success);
+    color: white;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 28px;
+    font-weight: 700;
+    margin-right: 10px;
+  }
+  .ci-answer-text { font-weight: 600; }
+
+  .ci-explain {
+    color: var(--ink-soft);
+    margin-bottom: 14px;
+    font-size: 14.5px;
+    line-height: 1.6;
+  }
+  .ci-explain strong { color: var(--ink); }
+
+  .ci-breakdown {
+    background: var(--bg-soft);
+    padding: 16px 20px;
+    border-radius: var(--radius-sm);
+    margin: 14px 0;
+  }
+  .ci-breakdown-title {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 10px;
+    font-weight: 700;
+  }
+  .ci-option-row {
+    display: flex;
+    gap: 10px;
+    padding: 8px 0;
+    font-size: 13.5px;
+    line-height: 1.5;
+    border-bottom: 1px solid var(--line);
+  }
+  .ci-option-row:last-child { border: none; }
+  .ci-option-letter {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    flex-shrink: 0;
+    width: 22px;
+  }
+  .ci-option-text { flex: 1; }
+  .ci-option-good { color: var(--success-deep); }
+  .ci-option-good .ci-option-letter { color: var(--success); }
+  .ci-option-bad { color: var(--error-deep); }
+  .ci-option-bad .ci-option-letter { color: var(--error); }
+
+  .ci-trap {
+    background: var(--mnemo-bg);
+    border-left: 3px solid var(--mnemo);
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    margin: 14px 0;
+    font-size: 14px;
+    color: #26215C;
+  }
+  .ci-trap-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--mnemo);
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .ci-link {
+    display: inline-block;
+    background: var(--gold-soft);
+    color: var(--warn);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 8px;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--muted);
+    font-size: 13px;
+    border-top: 1px solid var(--line);
+    margin-top: 60px;
+  }
+
+  /* FINAL TIPS */
+  .final-tips {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    padding: 32px 36px;
+    margin-top: 40px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--gold);
+  }
+  .final-tips h2 {
+    font-family: var(--font-display);
+    font-size: 26px;
+    margin-bottom: 16px;
+    color: var(--gold);
+  }
+  .final-tips ul { margin-left: 24px; margin-top: 10px; }
+  .final-tips li { margin: 8px 0; color: var(--ink-soft); }
+  .final-tips strong { color: var(--ink); }
+
+  @media (max-width: 600px) {
+    .corrige-item { padding: 22px 20px; }
+    .section-header { font-size: 18px; padding: 16px 20px; }
+    .toc-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>
+</head>
+<body>
+<style>
+.ares-nav{position:sticky;top:0;z-index:99999;background:rgba(255,255,255,0.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,0,0,0.09);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;}
+.ares-nav-inner{max-width:1100px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.ares-nav-home{font-weight:700;font-size:15px;color:#1F1F1D;text-decoration:none;letter-spacing:-0.01em;}
+.ares-nav-links{display:flex;gap:4px;flex-wrap:wrap;}
+.ares-nav-links a{font-size:13.5px;font-weight:600;color:#4A4A47;text-decoration:none;padding:6px 14px;border-radius:999px;transition:all .15s ease;}
+.ares-nav-links a:hover{background:rgba(0,0,0,0.06);color:#1F1F1D;}
+.ares-nav-links a.active{background:#1F1F1D;color:#fff;}
+@media (max-width:600px){.ares-nav-inner{padding:8px 16px;}.ares-nav-home{font-size:14px;}.ares-nav-links a{padding:5px 10px;font-size:12.5px;}}
+</style>
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="../../../index.html">🧬 Biologie · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../../../../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <a href="../../../index.html">Accueil</a>
+    <a href="Index.html" class="active">Module A</a>
+    <a href="../../../Module%20B/Theorie/index.html">Module B</a>
+    <a href="../../../Module%20C/Theory/index.html">Module C</a>
+  </div>
+</div></nav>
+
+
+<header>
+  <h1>📖 Corrigé du QCM Blanc</h1>
+  <div class="subtitle">Module A complet · Concours ARES 2026</div>
+  <div class="badge">📋 50 questions corrigées</div>
+</header>
+
+<main>
+
+<div class="intro">
+  <h2>📌 Comment utiliser ce corrigé</h2>
+  <p>Tu viens de terminer le QCM blanc (J11_questions.html). Ce corrigé détaille chaque question avec :</p>
+  <ul style="margin-left:20px; margin-top:8px; color:var(--ink-soft);">
+    <li>✅ <strong>La bonne réponse</strong> + l'explication complète</li>
+    <li>📝 <strong>L'analyse des 4 propositions</strong> (pourquoi les autres sont fausses)</li>
+    <li>🪤 <strong>Le piège à retenir</strong> pour ne plus jamais te tromper</li>
+    <li>🔗 <strong>Le jour de cours concerné</strong> (pour aller revoir si besoin)</li>
+  </ul>
+  <p style="margin-top:14px;"><strong>Conseil méthode</strong> : ne te contente pas de lire — pour chaque question ratée, écris dans ton cahier la <em>règle</em> ou le <em>piège</em> que tu n'avais pas vu. Au bout de 2-3 simulations, tu auras un « livret personnel des pièges ARES » qui vaut de l'or.</p>
+</div>
+
+<div class="toc">
+  <h3>🧭 Navigation rapide</h3>
+  <div class="toc-grid">
+    <a href="#j1" class="toc-link">J1 · Vivant</a>
+    <a href="#j2" class="toc-link">J2 · Molécules</a>
+    <a href="#j3" class="toc-link">J3 · Mitose</a>
+    <a href="#j6" class="toc-link">J6 · Méiose</a>
+    <a href="#j8" class="toc-link">J8 · Organites</a>
+    <a href="#j9" class="toc-link">J9 · Transports</a>
+    <a href="#j10" class="toc-link">J10 · Métabo+Synth</a>
+    <a href="#integ" class="toc-link">Intégratif</a>
+  </div>
+</div>
+
+<!-- ============ J1 ============ -->
+<div class="section-header" id="j1">📚 Section J1 — Le vivant (Q1 → Q5)</div>
+
+<div class="corrige-item">
+  <div class="ci-header">
+    <div class="ci-num">1</div>
+    <div class="ci-meta">
+      <span class="ci-tag">J1 · Le vivant</span>
+      <div class="ci-question">Lequel de ces critères ne fait pas partie des caractéristiques du vivant ?</div>
+    </div>
+  </div>
+  <div class="ci-answer">
+    <div class="ci-answer-label">Bonne réponse</div>
+    <span class="ci-answer-letter">C</span><span class="ci-answer-text">Cristallisation</span>
+  </div>
+  <div class="ci-explain">Les caractéristiques du vivant sont : organisation cellulaire, métabolisme, croissance, reproduction, évolution, homéostasie, réaction aux stimuli. La cristallisation est un phénomène physique inerte (cristaux de sel), pas une caractéristique du vivant.</div>
+  <div class="ci-breakdown">
+    <div class="ci-breakdown-title">Analyse des 4 propositions</div>
+    <div class="ci-option-row ci-option-bad"><span class="ci-option-letter">A</span><span class="ci-option-text">Métabolisme = ensemble des réactions chimiques de la cellule. ✓ Caractéristique du vivant.</span></div>
+    <div class="ci-option-row ci-option-bad"><span class="ci-option-letter">B</span><span class="ci-option-text">Reproduction = capacité à transmettre l'information génétique. ✓ Caractéristique du vivant.</span></div>
+    <div class="ci-option-row ci-option-good"><span class="ci-option-letter">C</span><span class="ci-option-text">Cristallisation = phénomène physique inerte. ✗ N'est PAS une caractéristique du vivant.</span></div>
+    <div class="ci-option-row ci-option-bad"><span class="ci-option-letter">D</span><span class="ci-option-text">Homéostasie = maintien d'un équilibre interne stable malgré les variations externes. ✓ Caractéristique du vivant.</span></div>
+  </div>
+  <div class="ci-trap">
+    <div class="ci-trap-label">🪤 Piège à retenir</div>
+    Cristallisation et croissance se ressemblent, mais la croissance du vivant implique du métabolisme et est régulée. Un cristal grossit par addition mécanique de molécules, sans organisation interne.
+  </div>
+  <span class="ci-link">→ Revoir J1 · Le vivant</span>
+</div>
+
+<div class="corrige-item">
+  <div class="ci-header">
+    <div class="ci-num">2</div>
+    <div class="ci-meta">
+      <span class="ci-tag">J1 · Le vivant</span>
+      <div class="ci-question">Quelle classification est correcte du général au particulier ?</div>
+    </div>
+  </div>
+  <div class="ci-answer">
+    <div class="ci-answer-label">Bonne réponse</div>
+    <span class="ci-answer-letter">B</span><span class="ci-answer-text">Règne → Embranchement → Classe → Ordre → Famille → Genre → Espèce</span>
+  </div>
+  <div class="ci-explain">Hiérarchie classique de Linné, du plus large au plus précis. Le règne regroupe le plus grand nombre d'espèces (ex : règne animal), l'espèce est le rang le plus précis.</div>
+  <div class="ci-trap">
+    <div class="ci-trap-label">🪤 Mnémo</div>
+    « <strong>R</strong>oi <strong>E</strong>n <strong>C</strong>arrosse <strong>O</strong>btient <strong>F</strong>ièrement <strong>G</strong>rande <strong>E</strong>scorte » (Règne, Embranchement, Classe, Ordre, Famille, Genre, Espèce).
+  </div>
+  <span class="ci-link">→ Revoir J1 · Le vivant</span>
+</div>
+
+<div class="corrige-item">
+  <div class="ci-header">
+    <div class="ci-num">3</div>
+    <div class="ci-meta">
+      <span class="ci-tag">J1 · Le vivant</span>
+      <div class="ci-question">Quelle proposition concernant les cellules procaryotes est FAUSSE ?</div>
+    </div>
+  </div>
+  <div class="ci-answer">
+    <div class="ci-answer-label">Bonne réponse</div>
+    <span class="ci-answer-letter">C</span><span class="ci-answer-text">Elles possèdent des mitochondries</span>
+  </div>
+  <div class="ci-explain">Les cellules procaryotes (bactéries, archées) <strong>n'ont AUCUN organite délimité par une membrane</strong>, donc ni noyau, ni mitochondrie, ni chloroplaste, ni RE, ni Golgi. La respiration cellulaire procaryote se fait au niveau de la membrane plasmique.</div>
+  <div class="ci-breakdown">
+    <div class="ci-breakdown-title">Analyse des 4 propositions</div>
+    <div class="ci-option-row ci-option-bad"><span class="ci-option-letter">A</span><span class="ci-option-text">Pas de noyau délimité par une membrane. ✓ VRAI (caractéristique principale).</span></div>
+    <div class="ci-option-row ci-option-bad"><span class="ci-option-letter">B</span><span class="ci-option-text">Possèdent des ribosomes. ✓ VRAI (les bactéries fabriquent des protéines).</span></div>
+    <div class="ci-option-row ci-option-good"><span class="ci-option-letter">C</span><span class="ci-option-text">✗ FAUX. Pas de mitochondries chez les procaryotes.</span></div>
+    <div class="ci-option-row ci-option-bad"><span class="ci-option-letter">D</span><span class="ci-option-text">ADN libre dans le cytoplasme (zone nucléoïde). ✓ VRAI.</span></div>
+  </div>
+  <div class="ci-trap">
+    <div class="ci-trap-label">🪤 Piège</div>
+    Mnémo « <strong>PRO = pas d'organite</strong> » : procaryote = pas d'organite délimité par membrane. Les ribosomes existent (mais ne sont pas membranaires).
+  </div>
+  <span class="ci-link">→ Revoir J1 · Le vivant</span>
+</div>
+
+<div class="corrige-item">
+  <div class="ci-header">
+    <div class="ci-num">4</div>
+    <div class="ci-meta">
+      <span class="ci-tag">J1 · Le vivant</span>
+      <div class="ci-question">Comment doit s'écrire correctement le nom scientifique de l'espèce humaine selon Linné ?</div>
+    </div>
+  </div>
+  <div class="ci-answer">
+    <div class="ci-answer-label">Bonne réponse</div>
+    <span class="ci-answer-letter">C</span><span class="ci-answer-text"><em>Homo sapiens</em></span>
+  </div>
+  <div class="ci-explain">Règles de la nomenclature binomiale de Linné : <strong>Genre</strong> avec une majuscule + <strong>espèce</strong> tout en minuscules, le tout en italique (ou souligné si manuscrit).</div>
+  <div class="ci-trap">
+    <div class="ci-trap-label">🪤 Règles à retenir</div>
+    1) Italique obligatoire · 2) Genre avec majuscule (Homo) · 3) Espèce avec minuscule (sapiens) · 4) En français on peut abréger en « H. sapiens » après la première mention.
+  </div>
+  <span class="ci-link">→ Revoir J1 · Le vivant</span>
+</div>
+
+<div class="corrige-item">
+  <div class="ci-header">
+    <div class="ci-num">5</div>
+    <div class="ci-meta">
+      <span class="ci-tag">J1 · Le vivant</span>
+      <div class="ci-question">Les virus sont :</div>
+    </div>
+  </div>
+  <div class="ci-answer">
+    <div class="ci-answer-label">Bonne réponse</div>
+    <span class="ci-answer-letter">C</span><span class="ci-answer-text">Des particules acellulaires, parasites obligatoires d'une cellule vivante pour se reproduire</span>
+  </div>
+  <div class="ci-explain">Les virus n'ont pas de structure cellulaire, pas de métabolisme propre, et ne peuvent se multiplier qu'en infectant une cellule hôte qu'ils détournent. Ils ne sont donc pas considérés comme « vivants » au sens strict, mais à la frontière du vivant.</div>
+  <div class="ci-trap">
+    <div class="ci-trap-label">🪤 Piège classique</div>
+    Les virus ont de l'ADN (ou de l'ARN) et une coque de protéines, mais pas de cellule. Ils ne respirent pas, ne se nourrissent pas. Sans hôte, ils sont inertes comme un cristal.
+  </div>
+  <span class="ci-link">→ Revoir J1 · Le vivant</span>
+</div>
+
+<!-- ============ J2 ============ -->
+<div class="section-header" id="j2">🧬 Section J2 — Molécules du vivant (Q6 → Q10)</div>
+
+<div class="corrige-item">
+  <div class="ci-header">
+    <div class="ci-num">6</div>
+    <div class="ci-meta">
+      <span class="ci-tag">J2 · Molécules</span>
+      <div class="ci-question">Les 4 grandes familles de biomolécules sont :</div>
+    </div>
+  </div>
+  <div class="ci-answer">
+    <div class="ci-answer-label">Bonne réponse</div>
+    <span class="ci-answer-letter">B</span><span class="ci-answer-text">Glucides, lipides, protéines, acides nucléiques</span>
+  </div>
+  <div class="ci-explain">Les 4 grandes familles : <strong>GLUCIDES</strong> (sucres, énergie rapide) · <strong>LIPIDES</strong> (graisses, membranes, énergie de réserve) · <strong>PROTÉINES</strong> (structure, enzymes, transport) · <strong>ACIDES NUCLÉIQUES</strong> (ADN, ARN — information génétique).</div>
+  <div class="ci-trap">
+    <div class="ci-trap-label">🪤 Mnémo</div>
+    « <strong>GLAP</strong> » : <strong>G</strong>lucides, <strong>L</strong>ipides, <strong>A</strong>cides nucléiques, <strong>P</strong>rotéines. Les vitamines, l'ATP, l'ARN sont des sous-catégories ou cas particuliers.
+  </div>
+  <span class="ci-link">→ Revoir J2 · Molécules du vivant</span>
+</div>
+
+<div class="corrige-item">
+  <div class="ci-header">
+    <div class="ci-num">7</div>
+    <div class="ci-meta">
+      <span class="ci-tag">J2 · Molécules</span>
+      <div class="ci-question">Concernant l'ADN, quelle proposition est correcte ?</div>
+    </div>
+  </div>
+  <div class="ci-answer">
+    <div class="ci-answer-label">Bonne réponse</div>
+    <span class="ci-answer-letter">C</span><span class="ci-answer-text">C'est une double hélice où A s'apparie avec T et G avec C</span>
+  </div>
+  <div class="ci-explain">L'ADN est une <strong>double hélice antiparallèle</strong>. Les bases s'apparient par complémentarité : <strong>A — T</strong> (2 liaisons hydrogène) et <strong>G — C</strong> (3 liaisons hydrogène). C'est cette complémentarité qui permet la réplication fidèle.</div>
+  <div class="ci-breakdown">
+    <div class="ci-breakdown-title">Analyse des 4 propositions</div>
+    <div class="ci-option-row ci-option-bad"><span class="ci-option-letter">A</span><span class="ci-option-text">Une seule chaîne. ✗ FAUX (c'est l'ARN). L'ADN a 2 brins.</span></div>
+    <div class="ci-option-row ci-option-bad"><span class="ci-option-letter">B</span><span class="ci-option-text">A s'apparie avec G. ✗ FAUX. A s'apparie avec T (et G avec C).</span></div>
+    <div class="ci-option-row ci-option-good"><span class="ci-option-letter">C</span><span class="ci-option-text">A — T et G — C. ✓ CORRECT.</span></div>
+    <div class="ci-option-row ci-option-bad"><span class="ci-option-letter">D</span><span class="ci-option-text">U à la place de T. ✗ FAUX (c'est dans l'ARN, pas l'ADN).</span></div>
+  </div>
+  <div class="ci-trap">
+    <div class="ci-trap-label">🪤 Mnémo bases</div>
+    « <strong>A T tend</strong> 2 mains » (2 liaisons H), « <strong>G C cogite</strong> à 3 » (3 liaisons H). Et : ADN = T (Thymine), ARN = U (Uracile).
+  </div>
+  <span class="ci-link">→ Revoir J2 · Molécules du vivant</span>
+</div>
+
+<div class="corrige-item">
+  <div class="ci-header">
+    <div class="ci-num">8</div>
+    <div class="ci-meta">
+      <span class="ci-tag">J2 · Molécules</span>
+      <div class="ci-question">Un acide aminé est composé de :</div>
+    </div>
+  </div>
+  <div class="ci-answer">
+    <div class="ci-answer-label">Bonne réponse</div>
+    <span class="ci-answer-letter">A</span><span class="ci-answer-text">Un groupe amine (NH₂), un groupe carboxyle (COOH), un atome d'hydrogène et un radical R variable, tous liés à un carbone alpha (Cα)</span>
+  </div>
+  <div class="ci-explain">Tous les a.a partagent la même structure de base autour du <strong>carbone alpha (Cα)</strong>. Seul le <strong>radical R</strong> varie d'un acide aminé à l'autre — c'est lui qui détermine les propriétés chimiques de chaque a.a (polaire, apolaire, acide, basique).</div>
+  <span class="ci-link">→ Revoir J2 · Molécules du vivant</span>
+</div>
+
+<div class="corrige-item">
+  <div class="ci-header">
+    <div class="ci-num">9</div>
+    <div class="ci-meta">
+      <span class="ci-tag">J2 · Molécules</span>
+      <div class="ci-question">Combien d'acides aminés différents existent dans le vivant ?</div>
+    </div>
+  </div>
+  <div class="ci-answer">
+    <div class="ci-answer-label">Bonne réponse</div>
+    <span class="ci-answer-letter">B</span><span class="ci-answer-text">20</span>
+  </div>
+  <div class="ci-explain"><strong>20 acides aminés</strong> sont utilisés par les ribosomes pour fabriquer toutes les protéines du vivant. Avec ces 20 « lettres », des chaînes de centaines/milliers d'a.a forment des protéines de toutes formes et fonctions.</div>
+  <div class="ci-trap">
+    <div class="ci-trap-label">🪤 Confusion fréquente</div>
+    Ne pas confondre : <strong>4</strong> bases azotées (A, T, G, C dans l'ADN) · <strong>20</strong> acides aminés · <strong>64</strong> codons possibles (4³).
+  </div>
+  <span class="ci-link">→ Revoir J2 · Molécules du vivant</span>
+</div>
+
+<div class="corrige-item">
+  <div class="ci-header">
+    <div class="ci-num">10</div>
+    <div class="ci-meta">
+      <span class="ci-tag">J2 · Molécules</span>
+      <div class="ci-question">Quelle proposition concernant les liaisons dans l'ADN est correcte ?</div>
+    </div>
+  </div>
+  <div class="ci-answer">
+    <div class="ci-answer-label">Bonne réponse</div>
+    <span class="ci-answer-letter">C</span><span class="ci-answer-text">A et T sont liés par 2 liaisons hydrogène, G et C par 3 liaisons hydrogène</span>
+  </div>
+  <div class="ci-explain">Les liaisons entre bases azotées sont des <strong>liaisons hydrogène</strong> (faibles, réversibles). A=T fait 2 liaisons H, G≡C fait 3 liaisons H. C'est pourquoi les régions riches en G-C sont plus stables (plus difficiles à séparer).</div>
+  <div class="ci-trap">
+    <div class="ci-trap-label">🪤 Application</div>
+    Les régions riches en G-C résistent mieux à la chaleur. C'est utilisé en PCR pour identifier les zones difficiles à dénaturer. Plus d'AT = plus facile à séparer.
+  </div>
+  <span class="ci-link">→ Revoir J2 · Molécules du vivant</span>
+</div>
+
+<!-- ============ J3 ============ -->
+<div class="section-header" id="j3">🔬 Section J3 — Mitose (Q11 → Q15)</div>
+
+<div class="corrige-item">
+  <div class="ci-header">
+    <div class="ci-num">11</div>
+    <div class="ci-meta">
+      <span class="ci-tag">J3 · Mitose</span>
+      <div class="ci-question">L'ordre correct des phases du cycle cellulaire est :</div>
+    </div>
+  </div>
+  <div class="ci-answer">
+    <div class="ci-answer-label">Bonne réponse</div>
+    <span class="ci-answer-letter">A</span><span class="ci-answer-text">G1 → S → G2 → M</span>
+  </div>
+  <div class="ci-explain">Cycle cellulaire : <strong>Interphase</strong> (G1 + S + G2) puis <strong>Mitose</strong> (M).<br>G1 = croissance cellulaire · S = réplication de l'ADN · G2 = préparation à la division · M = mitose.</div>
+  <div class="ci-trap">
+    <div class="ci-trap-label">🪤 Mnémo</div>
+    « <strong>1 · S · 2 · M</strong> » comme une suite logique. La phase S (Synthèse de l'ADN) est ENTRE G1 et G2, pas avant.
+  </div>
+  <span class="ci-link">→ Revoir J3 · Mitose</span>
+</div>
+
+<div class="corrige-item">
+  <div class="ci-header">
+    <div class="ci-num">12</div>
+    <div class="ci-meta">
+      <span class="ci-tag">J3 · Mitose</span>
+      <div class="ci-question">À quelle phase de la mitose les chromosomes sont-ils alignés sur la plaque équatoriale ?</div>
+    </div>
+  </div>
+  <div class="ci-answer">
+    <div class="ci-answer-label">Bonne réponse</div>
+    <span class="ci-answer-letter">B</span><span class="ci-answer-text">Métaphase</span>
+  </div>
+  <div class="ci-explain"><strong>MÉTAPHASE</strong> = chromosomes alignés au milieu de la cellule (plaque équatoriale ou métaphasique), accrochés au fuseau mitotique par leurs centromères.</div>
+  <div class="ci-trap">
+    <div class="ci-trap-label">🪤 Mnémo PMAT</div>
+    <strong>P</strong>rophase (préparation, condensation) · <strong>M</strong>étaphase (milieu, alignement) · <strong>A</strong>naphase (séparation des chromatides) · <strong>T</strong>élophase (terminaison, deux noyaux).<br>« <strong>M</strong>étaphase = <strong>M</strong>ilieu » : le mot le rappelle.
+  </div>
+  <span class="ci-link">→ Revoir J3 · Mitose</span>
+</div>
+
+<div class="corrige-item">
+  <div class="ci-header">
+    <div class="ci-num">13</div>
+    <div class="ci-meta">
+      <span class="ci-tag">J3 · Mitose</span>
+      <div class="ci-question">À l'anaphase de la mitose :</div>
+    </div>
+  </div>
+  <div class="ci-answer">
+    <div class="ci-answer-label">Bonne réponse</div>
+    <span class="ci-answer-letter">B</span><span class="ci-answer-text">Les chromatides sœurs se séparent et migrent vers les pôles opposés</span>
+  </div>
+  <div class="ci-explain">À l'anaphase de mitose, les <strong>chromatides sœurs</strong> de chaque chromosome se séparent (clivage du centromère) et chaque chromatide migre vers un pôle opposé de la cellule.</div>
+  <div class="ci-trap">
+    <div class="ci-trap-label">🪤 Comparaison clé J3 ↔ J6</div>
+    Anaphase de <strong>MITOSE</strong> = chromatides sœurs séparées.<br>Anaphase <strong>I</strong> de <strong>MÉIOSE</strong> = chromosomes homologues séparés (mais chromatides encore unies).<br>Anaphase <strong>II</strong> de méiose = chromatides séparées (comme la mitose).
+  </div>
+  <span class="ci-link">→ Revoir J3 · Mitose</span>
+</div>
+
+<div class="corrige-item">
+  <div class="ci-header">
+    <div class="ci-num">14</div>
+    <div class="ci-meta">
+      <span class="ci-tag">J3 · Mitose</span>
+      <div class="ci-question">Le résultat d'une mitose à partir d'une cellule à 2n = 46 chromosomes est :</div>
+    </div>
+  </div>
+  <div class="ci-answer">
+    <div class="ci-answer-label">Bonne réponse</div>
+    <span class="ci-answer-letter">C</span><span class="ci-answer-text">2 cellules à 2n = 46 chromosomes (génétiquement identiques)</span>
+  </div>
+  <div class="ci-explain">La mitose donne 2 cellules-filles <strong>diploïdes</strong>, génétiquement <strong>IDENTIQUES</strong> à la cellule mère. C'est le principe de la croissance et du renouvellement tissulaire.</div>
+  <div class="ci-trap">
+    <div class="ci-trap-label">🪤 Mitose vs Méiose</div>
+    <strong>MITOSE</strong> : 2n → 2 cellules 2n identiques (clones).<br><strong>MÉIOSE</strong> : 2n → 4 cellules n différentes (gamètes).
+  </div>
+  <span class="ci-link">→ Revoir J3 · Mitose</span>
+</div>
+
+<div class="corrige-item">
+  <div class="ci-header">
+    <div class="ci-num">15</div>
+    <div class="ci-meta">
+      <span class="ci-tag">J3 · Mitose</span>
+      <div class="ci-question">La réplication de l'ADN a lieu :</div>
+    </div>
+  </div>
+  <div class="ci-answer">
+    <div class="ci-answer-label">Bonne réponse</div>
+    <span class="ci-answer-letter">B</span><span class="ci-answer-text">Pendant la phase S</span>
+  </div>
+  <div class="ci-explain">La phase <strong>S (Synthèse)</strong> de l'interphase = c'est ICI que l'ADN est dupliqué. Avant S : 2n chromatides (1 chromatide par chromosome). Après S : 2n chromosomes mais chacun avec 2 chromatides sœurs identiques.</div>
+  <span class="ci-link">→ Revoir J3 · Mitose</span>
+</div>
+
+<!-- ============ J6 ============ -->
+<div class="section-header" id="j6">🌸 Section J6 — Méiose (Q16 → Q20)</div>
+
+<div class="corrige-item">
+  <div class="ci-header">
+    <div class="ci-num">16</div>
+    <div class="ci-meta">
+      <span class="ci-tag">J6 · Méiose</span>
+      <div class="ci-question">La méiose comprend :</div>
+    </div>
+  </div>
+  <div class="ci-answer">
+    <div class="ci-answer-label">Bonne réponse</div>
+    <span class="ci-answer-letter">B</span><span class="ci-answer-text">2 divisions successives aboutissant à 4 cellules haploïdes</span>
+  </div>
+  <div class="ci-explain"><strong>Méiose = 1 réplication d'ADN + 2 divisions</strong> (méiose I + méiose II) → 4 cellules-filles <strong>haploïdes</strong> (n) à partir d'une cellule mère diploïde (2n). C'est le principe de la formation des gamètes.</div>
+  <div class="ci-trap">
+    <div class="ci-trap-label">🪤 Mnémo</div>
+    « <strong>Mé2ose</strong> » : la méiose, c'est 2 divisions et donne 4 cellules.
+  </div>
+  <span class="ci-link">→ Revoir J6 · Méiose</span>
+</div>
+
+<div class="corrige-item">
+  <div class="ci-header">
+    <div class="ci-num">17</div>
+    <div class="ci-meta">
+      <span class="ci-tag">J6 · Méiose</span>
+      <div class="ci-question">Le crossing-over (enjambement) a lieu :</div>
+    </div>
+  </div>
+  <div class="ci-answer">
+    <div class="ci-answer-label">Bonne réponse</div>
+    <span class="ci-answer-letter">B</span><span class="ci-answer-text">En prophase I, plus précisément au stade pachytène</span>
+  </div>
+  <div class="ci-explain">Le <strong>crossing-over</strong> (échange de fragments entre chromosomes homologues) se produit en <strong>prophase I de méiose</strong>, au stade <strong>PACHYTÈNE</strong>. C'est la principale source de variabilité génétique chez l'homme (avec le brassage interchromosomique).</div>
+  <div class="ci-trap">
+    <div class="ci-trap-label">🪤 Mnémo</div>
+    « <strong>Le ZiZi du Pachyderme est de Dimension Diabolique</strong> » → <strong>L</strong>eptotène, <strong>Z</strong>ygotène, <strong>P</strong>achytène, <strong>D</strong>iplotène, <strong>D</strong>iacinèse. Le crossing-over a lieu au PACHYTÈNE.
+  </div>
+  <span class="ci-link">→ Revoir J6 · Méiose</span>
+</div>
+
+<div class="corrige-item">
+  <div class="ci-header">
+    <div class="ci-num">18</div>
+    <div class="ci-meta">
+      <span class="ci-tag">J6 · Méiose</span>
+      <div class="ci-question">Quel est l'ordre correct des sous-stades de la prophase I ?</div>
+    </div>
+  </div>
+  <div class="ci-answer">
+    <div class="ci-answer-label">Bonne réponse</div>
+    <span class="ci-answer-letter">A</span><span class="ci-answer-text">Leptotène → Zygotène → Pachytène → Diplotène → Diacinèse</span>
+  </div>
+  <div class="ci-explain">Ordre à connaître par cœur. Chaque stade correspond à une étape précise : leptotène (condensation initiale) · zygotène (appariement des homologues) · pachytène (crossing-over) · diplotène (chiasmas visibles) · diacinèse (condensation maximale).</div>
+  <span class="ci-link">→ Revoir J6 · Méiose</span>
+</div>
+
+<div class="corrige-item">
+  <div class="ci-header">
+    <div class="ci-num">19</div>
+    <div class="ci-meta">
+      <span class="ci-tag">J6 · Méiose</span>
+      <div class="ci-question">À quelle étape les chromosomes homologues se séparent-ils ?</div>
+    </div>
+  </div>
+  <div class="ci-answer">
+    <div class="ci-answer-label">Bonne réponse</div>
+    <span class="ci-answer-letter">B</span><span class="ci-answer-text">Anaphase I de méiose</span>
+  </div>
+  <div class="ci-explain">À l'<strong>anaphase I de méiose</strong>, les <strong>chromosomes homologues</strong> se séparent (= se déplacent vers les pôles opposés), mais les chromatides sœurs restent unies. C'est CETTE séparation qui réduit la ploïdie de 2n à n.</div>
+  <div class="ci-trap">
+    <div class="ci-trap-label">🪤 Confusion classique</div>
+    Ne pas confondre :<br>· Mitose anaphase = chromatides séparées<br>· Méiose anaphase I = HOMOLOGUES séparés (chromatides toujours unies)<br>· Méiose anaphase II = chromatides séparées (comme la mitose)
+  </div>
+  <span class="ci-link">→ Revoir J6 · Méiose</span>
+</div>
+
+<div class="corrige-item">
+  <div class="ci-header">
+    <div class="ci-num">20</div>
+    <div class="ci-meta">
+      <span class="ci-tag">J6 · Méiose</span>
+      <div class="ci-question">La trisomie 21 est causée par :</div>
+    </div>
+  </div>
+  <div class="ci-answer">
+    <div class="ci-answer-label">Bonne réponse</div>
+    <span class="ci-answer-letter">B</span><span class="ci-answer-text">Une non-disjonction lors de la méiose, aboutissant à un gamète avec 2 chromosomes 21 au lieu d'un</span>
+  </div>
+  <div class="ci-explain">La <strong>non-disjonction</strong> est l'absence de séparation des chromosomes homologues (méiose I) ou des chromatides sœurs (méiose II). Conséquence : un gamète avec 2 chr 21, qui après fécondation donne un zygote 47, XX,+21 (ou XY,+21) → trisomie 21.</div>
+  <div class="ci-trap">
+    <div class="ci-trap-label">🪤 Lien clinique</div>
+    La trisomie 21 (syndrome de Down) est la mutation chromosomique la plus fréquente. Elle augmente avec l'âge maternel (parce que les ovocytes sont en pause méiotique depuis la naissance — plus l'âge avance, plus le risque d'erreur monte).
+  </div>
+  <span class="ci-link">→ Revoir J6 · Méiose</span>
+</div>
+
+<!-- ============ J8 ============ -->
+<div class="section-header" id="j8">🏛️ Section J8 — Organites cellulaires (Q21 → Q28)</div>
+
+<div class="corrige-item">
+  <div class="ci-header">
+    <div class="ci-num">21</div>
+    <div class="ci-meta">
+      <span class="ci-tag">J8 · Organites</span>
+      <div class="ci-question">Quels organites sont entourés d'une double membrane ?</div>
+    </div>
+  </div>
+  <div class="ci-answer">
+    <div class="ci-answer-label">Bonne réponse</div>
+    <span class="ci-answer-letter">B</span><span class="ci-answer-text">Noyau, mitochondrie, chloroplaste</span>
+  </div>
+  <div class="ci-explain">Les organites à <strong>2 membranes</strong> : <strong>NOYAU</strong> (enveloppe nucléaire), <strong>MITOCHONDRIE</strong>, <strong>CHLOROPLASTE</strong>. Pour les 2 derniers, ça soutient la théorie endosymbiotique (ils étaient anciennement des bactéries indépendantes).</div>
+  <div class="ci-trap">
+    <div class="ci-trap-label">🪤 Mnémo "2 = NoMiCh"</div>
+    Membranes par organite : <strong>0</strong> = ribosome, centrosome, cytosquelette · <strong>1</strong> = RE, Golgi, lysosome, vésicules, peroxysome · <strong>2</strong> = <strong>NoMiCh</strong> (Noyau, Mitochondrie, Chloroplaste).
+  </div>
+  <span class="ci-link">→ Revoir J8 · Organites</span>
+</div>
+
+<div class="corrige-item">
+  <div class="ci-header">
+    <div class="ci-num">22</div>
+    <div class="ci-meta">
+      <span class="ci-tag">J8 · Organites</span>
+      <div class="ci-question">Le réticulum endoplasmique rugueux (RER) est caractérisé par :</div>
+    </div>
+  </div>
+  <div class="ci-answer">
+    <div class="ci-answer-label">Bonne réponse</div>
+    <span class="ci-answer-letter">A</span><span class="ci-answer-text">La présence de ribosomes sur sa face cytoplasmique → synthèse des protéines</span>
+  </div>
+  <div class="ci-explain">RER = « Rugueux » à cause des ribosomes accrochés à sa face cytoplasmique. Ces ribosomes synthétisent des protéines qui entrent directement dans la lumière du RER → maturation initiale, puis vésicules vers le Golgi.</div>
+  <div class="ci-trap">
+    <div class="ci-trap-label">🪤 Mnémo</div>
+    <strong>R</strong>ER → p<strong>R</strong>otéines · <strong>L</strong>isse (REL) → <strong>L</strong>ipides (synthèse des lipides, détoxification, réserves de Ca²⁺).
+  </div>
+  <span class="ci-link">→ Revoir J8 · Organites</span>
+</div>
+
+<div class="corrige-item">
+  <div class="ci-header">
+    <div class="ci-num">23</div>
+    <div class="ci-meta">
+      <span class="ci-tag">J8 · Organites</span>
+      <div class="ci-question">L'appareil de Golgi sert principalement à :</div>
+    </div>
+  </div>
+  <div class="ci-answer">
+    <div class="ci-answer-label">Bonne réponse</div>
+    <span class="ci-answer-letter">C</span><span class="ci-answer-text">Modifier, trier et expédier les protéines et lipides venus du RE</span>
+  </div>
+  <div class="ci-explain">Le Golgi est le « <strong>centre de tri postal</strong> » de la cellule. Il reçoit les protéines/lipides du RE (face cis), les modifie (glycosylation, phosphorylation), les trie selon leur destination, et les expédie en vésicules (face trans) vers le lysosome, la membrane, ou l'extérieur (exocytose).</div>
+  <span class="ci-link">→ Revoir J8 · Organites</span>
+</div>
+
+<div class="corrige-item">
+  <div class="ci-header">
+    <div class="ci-num">24</div>
+    <div class="ci-meta">
+      <span class="ci-tag">J8 · Organites</span>
+      <div class="ci-question">Les lysosomes contiennent :</div>
+    </div>
+  </div>
+  <div class="ci-answer">
+    <div class="ci-answer-label">Bonne réponse</div>
+    <span class="ci-answer-letter">A</span><span class="ci-answer-text">Des enzymes hydrolytiques pour digérer les macromolécules</span>
+  </div>
+  <div class="ci-explain">Les <strong>lysosomes</strong> sont les « <strong>estomacs</strong> » de la cellule. Ils contiennent des enzymes hydrolytiques actives à pH acide (~ 5) qui digèrent : déchets cellulaires (autophagie), microbes capturés par phagocytose, organites usés. Les <strong>maladies lysosomales</strong> (Tay-Sachs, Gaucher, Pompe, Fabry) résultent du déficit d'une enzyme spécifique.</div>
+  <span class="ci-link">→ Revoir J8 · Organites</span>
+</div>
+
+<div class="corrige-item">
+  <div class="ci-header">
+    <div class="ci-num">25</div>
+    <div class="ci-meta">
+      <span class="ci-tag">J8 · Organites</span>
+      <div class="ci-question">Selon la théorie endosymbiotique de Lynn Margulis (1967), les mitochondries proviennent :</div>
+    </div>
+  </div>
+  <div class="ci-answer">
+    <div class="ci-answer-label">Bonne réponse</div>
+    <span class="ci-answer-letter">B</span><span class="ci-answer-text">D'une bactérie ancestrale aérobie phagocytée par une cellule eucaryote primitive</span>
+  </div>
+  <div class="ci-explain">Théorie d'endosymbiose (Lynn Margulis, 1967) : les mitochondries (et chloroplastes) descendent de bactéries libres qui ont été <strong>phagocytées</strong> par une cellule ancestrale, sans être digérées, et ont évolué en symbiose. <strong>Preuves</strong> : double membrane, ADN circulaire propre, ribosomes de type bactérien, division par fission binaire.</div>
+  <span class="ci-link">→ Revoir J8 · Organites</span>
+</div>
+
+<div class="corrige-item">
+  <div class="ci-header">
+    <div class="ci-num">26</div>
+    <div class="ci-meta">
+      <span class="ci-tag">J8 · Organites</span>
+      <div class="ci-question">Quel organite est uniquement présent chez les cellules animales ?</div>
+    </div>
+  </div>
+  <div class="ci-answer">
+    <div class="ci-answer-label">Bonne réponse</div>
+    <span class="ci-answer-letter">C</span><span class="ci-answer-text">Centrosome</span>
+  </div>
+  <div class="ci-explain">Le <strong>centrosome</strong> (constitué de 2 centrioles) est l'organisateur des microtubules dans les cellules animales. Il participe à la formation du fuseau mitotique. Chez les cellules végétales, ce rôle est joué par les <strong>calottes polaires</strong> (sans centrioles).</div>
+  <div class="ci-trap">
+    <div class="ci-trap-label">🪤 À retenir</div>
+    Cellule animale exclusif : <strong>CENTROSOME</strong>.<br>Cellule végétale exclusif : <strong>CHLOROPLASTE</strong>, <strong>VACUOLE</strong> (grosse), <strong>PAROI cellulosique</strong>.
+  </div>
+  <span class="ci-link">→ Revoir J8 · Organites</span>
+</div>
+
+<div class="corrige-item">
+  <div class="ci-header">
+    <div class="ci-num">27</div>
+    <div class="ci-meta">
+      <span class="ci-tag">J8 · Organites</span>
+      <div class="ci-question">Les chloroplastes :</div>
+    </div>
+  </div>
+  <div class="ci-answer">
+    <div class="ci-answer-label">Bonne réponse</div>
+    <span class="ci-answer-letter">C</span><span class="ci-answer-text">Contiennent de la chlorophylle et réalisent la photosynthèse</span>
+  </div>
+  <div class="ci-explain">Les <strong>chloroplastes</strong> sont des organites des cellules végétales (et de certains protistes). Ils contiennent la <strong>chlorophylle</strong> (pigment vert qui capte la lumière), une <strong>double membrane</strong>, leur propre ADN circulaire, et des thylakoïdes empilés en grana.</div>
+  <span class="ci-link">→ Revoir J8 · Organites</span>
+</div>
+
+<div class="corrige-item">
+  <div class="ci-header">
+    <div class="ci-num">28</div>
+    <div class="ci-meta">
+      <span class="ci-tag">J8 · Organites</span>
+      <div class="ci-question">La voie de sécrétion d'une protéine destinée à l'extérieur de la cellule est :</div>
+    </div>
+  </div>
+  <div class="ci-answer">
+    <div class="ci-answer-label">Bonne réponse</div>
+    <span class="ci-answer-letter">C</span><span class="ci-answer-text">Ribosome attaché au RER → vésicule → Golgi → vésicule de sécrétion → exocytose</span>
+  </div>
+  <div class="ci-explain">Voie classique des protéines sécrétées : synthèse par un ribosome <strong>ATTACHÉ AU RER</strong> (pas un ribosome libre !) → maturation dans le RER → bourgeonnement de vésicules → fusion avec le Golgi (modifications) → vésicule de sécrétion → fusion avec la membrane plasmique = <strong>exocytose</strong>.</div>
+  <div class="ci-trap">
+    <div class="ci-trap-label">🪤 Distinction clé</div>
+    Ribosome <strong>libre</strong> (cytoplasme) → protéines pour la cellule elle-même.<br>Ribosome <strong>attaché au RER</strong> → protéines à exporter ou destinées aux organites/membranes.
+  </div>
+  <span class="ci-link">→ Revoir J8 · Organites</span>
+</div>
+
+<!-- ============ J9 ============ -->
+<div class="section-header" id="j9">🌊 Section J9 — Transports membranaires (Q29 → Q34)</div>
+
+<div class="corrige-item">
+  <div class="ci-header">
+    <div class="ci-num">29</div>
+    <div class="ci-meta">
+      <span class="ci-tag">J9 · Transports</span>
+      <div class="ci-question">L'osmose correspond au passage :</div>
+    </div>
+  </div>
+  <div class="ci-answer">
+    <div class="ci-answer-label">Bonne réponse</div>
+    <span class="ci-answer-letter">C</span><span class="ci-answer-text">D'eau à travers une membrane semi-perméable, du milieu hypotonique vers le milieu hypertonique</span>
+  </div>
+  <div class="ci-explain">Osmose = diffusion de l'<strong>EAU</strong> (pas de soluté !) à travers une membrane semi-perméable, de la zone <strong>HYPOTONIQUE</strong> (peu concentrée en soluté) vers la zone <strong>HYPERTONIQUE</strong> (très concentrée), pour égaliser les concentrations.</div>
+  <div class="ci-trap">
+    <div class="ci-trap-label">🪤 Mnémo</div>
+    « <strong>Hyper attire, Hypo lâche</strong> ». L'eau « visite » la zone qui en a le moins (= la plus concentrée en soluté).
+  </div>
+  <span class="ci-link">→ Revoir J9 · Transports</span>
+</div>
+
+<div class="corrige-item">
+  <div class="ci-header">
+    <div class="ci-num">30</div>
+    <div class="ci-meta">
+      <span class="ci-tag">J9 · Transports</span>
+      <div class="ci-question">Concernant la pompe Na⁺/K⁺ ATPase, le bilan par cycle est :</div>
+    </div>
+  </div>
+  <div class="ci-answer">
+    <div class="ci-answer-label">Bonne réponse</div>
+    <span class="ci-answer-letter">B</span><span class="ci-answer-text">3 Na⁺ sortent, 2 K⁺ entrent, avec hydrolyse de 1 ATP</span>
+  </div>
+  <div class="ci-explain">Pompe <strong>Na⁺/K⁺ ATPase</strong> : à chaque cycle, 3 Na⁺ sortent et 2 K⁺ entrent contre leur gradient, en utilisant 1 ATP. Bilan : 3 charges + sortent vs 2 charges + qui entrent → intérieur cellulaire électronégatif → potentiel de membrane → indispensable pour l'influx nerveux et la contraction musculaire.</div>
+  <div class="ci-trap">
+    <div class="ci-trap-label">🪤 Mnémo</div>
+    « <strong>3 Na sortent · 2 K entrent · 1 ATP</strong> ». Cette pompe consomme jusqu'à 25 % de toute ton énergie au repos !
+  </div>
+  <span class="ci-link">→ Revoir J9 · Transports</span>
+</div>
+
+<div class="corrige-item">
+  <div class="ci-header">
+    <div class="ci-num">31</div>
+    <div class="ci-meta">
+      <span class="ci-tag">J9 · Transports</span>
+      <div class="ci-question">Un globule rouge placé en milieu hypotonique :</div>
+    </div>
+  </div>
+  <div class="ci-answer">
+    <div class="ci-answer-label">Bonne réponse</div>
+    <span class="ci-answer-letter">C</span><span class="ci-answer-text">Gonfle d'eau et peut éclater (hémolyse)</span>
+  </div>
+  <div class="ci-explain">En milieu hypotonique (extérieur peu concentré), l'intérieur du globule rouge est relativement plus concentré → l'eau ENTRE pour égaliser → le globule gonfle → comme il n'a pas de paroi rigide, il finit par éclater = <strong>HÉMOLYSE</strong>.</div>
+  <span class="ci-link">→ Revoir J9 · Transports</span>
+</div>
+
+<div class="corrige-item">
+  <div class="ci-header">
+    <div class="ci-num">32</div>
+    <div class="ci-meta">
+      <span class="ci-tag">J9 · Transports</span>
+      <div class="ci-question">Quelle proposition concernant la diffusion facilitée est FAUSSE ?</div>
+    </div>
+  </div>
+  <div class="ci-answer">
+    <div class="ci-answer-label">Bonne réponse</div>
+    <span class="ci-answer-letter">C</span><span class="ci-answer-text">Elle nécessite de l'ATP</span>
+  </div>
+  <div class="ci-explain">FAUX : la diffusion facilitée est <strong>PASSIVE</strong>, donc <strong>PAS d'ATP</strong>. Elle utilise des protéines (canaux, transporteurs) pour AIDER le passage des molécules hydrosolubles, mais sans énergie. Si la protéine consomme de l'ATP → c'est une POMPE (transport actif), pas de la diffusion.</div>
+  <span class="ci-link">→ Revoir J9 · Transports</span>
+</div>
+
+<div class="corrige-item">
+  <div class="ci-header">
+    <div class="ci-num">33</div>
+    <div class="ci-meta">
+      <span class="ci-tag">J9 · Transports</span>
+      <div class="ci-question">Le sérum physiologique utilisé en perfusion contient :</div>
+    </div>
+  </div>
+  <div class="ci-answer">
+    <div class="ci-answer-label">Bonne réponse</div>
+    <span class="ci-answer-letter">C</span><span class="ci-answer-text">Du NaCl à 0,9 %, soit ~ 308 mOsm/L (isotonique au plasma)</span>
+  </div>
+  <div class="ci-explain">Sérum physiologique = NaCl 0,9 % (9 g/L) = 308 mOsm/L = isotonique au plasma sanguin (~ 310 mOsm/L). Permet de perfuser sans détruire les globules rouges. <strong>0,9 % ≠ 9 %</strong> ! Confusion classique.</div>
+  <span class="ci-link">→ Revoir J9 · Transports</span>
+</div>
+
+<div class="corrige-item">
+  <div class="ci-header">
+    <div class="ci-num">34</div>
+    <div class="ci-meta">
+      <span class="ci-tag">J9 · Transports</span>
+      <div class="ci-question">La phagocytose est :</div>
+    </div>
+  </div>
+  <div class="ci-answer">
+    <div class="ci-answer-label">Bonne réponse</div>
+    <span class="ci-answer-letter">A</span><span class="ci-answer-text">Une forme d'endocytose pour les grosses particules solides (ex : macrophage qui ingère une bactérie)</span>
+  </div>
+  <div class="ci-explain"><strong>Phagocytose</strong> = forme d'endocytose pour les grosses particules solides. Macrophage = « gros mangeur » = cellule immunitaire. La proie capturée est dirigée vers les lysosomes pour digestion. Lien J8 + J9 + immunité.</div>
+  <span class="ci-link">→ Revoir J9 · Transports</span>
+</div>
+
+<!-- ============ J10 ============ -->
+<div class="section-header" id="j10">⚙️ Section J10 — Métabolisme &amp; Synthèse des protéines (Q35 → Q44)</div>
+
+<div class="corrige-item">
+  <div class="ci-header">
+    <div class="ci-num">35</div>
+    <div class="ci-meta">
+      <span class="ci-tag">J10 · Métabolisme</span>
+      <div class="ci-question">Le catabolisme est :</div>
+    </div>
+  </div>
+  <div class="ci-answer">
+    <div class="ci-answer-label">Bonne réponse</div>
+    <span class="ci-answer-letter">B</span><span class="ci-answer-text">La dégradation de molécules en libérant de l'énergie</span>
+  </div>
+  <div class="ci-explain">Catabolisme = casser, exergonique (libère de l'énergie). Anabolisme = assembler, endergonique (consomme de l'énergie). Mnémo : « <strong>CATA = casser, ANA = assembler</strong> ».</div>
+  <span class="ci-link">→ Revoir J10 · Métabolisme</span>
+</div>
+
+<div class="corrige-item">
+  <div class="ci-header">
+    <div class="ci-num">36</div>
+    <div class="ci-meta">
+      <span class="ci-tag">J10 · Métabolisme</span>
+      <div class="ci-question">L'équation de la respiration cellulaire est :</div>
+    </div>
+  </div>
+  <div class="ci-answer">
+    <div class="ci-answer-label">Bonne réponse</div>
+    <span class="ci-answer-letter">A</span><span class="ci-answer-text">C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O + 38 ATP</span>
+  </div>
+  <div class="ci-explain">Glucose + O₂ → CO₂ + H₂O + ATP. C'est l'INVERSE de la photosynthèse. À connaître par cœur.</div>
+  <span class="ci-link">→ Revoir J10 · Métabolisme</span>
+</div>
+
+<div class="corrige-item">
+  <div class="ci-header">
+    <div class="ci-num">37</div>
+    <div class="ci-meta">
+      <span class="ci-tag">J10 · Métabolisme</span>
+      <div class="ci-question">Le cycle de Krebs a lieu dans :</div>
+    </div>
+  </div>
+  <div class="ci-answer">
+    <div class="ci-answer-label">Bonne réponse</div>
+    <span class="ci-answer-letter">B</span><span class="ci-answer-text">La matrice mitochondriale</span>
+  </div>
+  <div class="ci-explain">Cycle de Krebs (= acide citrique) → matrice de la mitochondrie. Produit 2 ATP + NADH/FADH₂ pour la phosphorylation oxydative.</div>
+  <span class="ci-link">→ Revoir J10 · Métabolisme</span>
+</div>
+
+<div class="corrige-item">
+  <div class="ci-header">
+    <div class="ci-num">38</div>
+    <div class="ci-meta">
+      <span class="ci-tag">J10 · Métabolisme</span>
+      <div class="ci-question">La phosphorylation oxydative se déroule :</div>
+    </div>
+  </div>
+  <div class="ci-answer">
+    <div class="ci-answer-label">Bonne réponse</div>
+    <span class="ci-answer-letter">C</span><span class="ci-answer-text">Sur les crêtes mitochondriales (membrane interne) et produit 32-34 ATP</span>
+  </div>
+  <div class="ci-explain">3ᵉ étape de la respiration : sur les <strong>crêtes</strong> de la mitochondrie (membrane interne), les électrons portés par NADH/FADH₂ traversent la chaîne respiratoire. O₂ = accepteur final. Bilan : 32-34 ATP — la grosse majorité de la production énergétique.</div>
+  <div class="ci-trap">
+    <div class="ci-trap-label">🪤 Localisations</div>
+    Glycolyse → cytosol · Krebs → matrice · Phospho. oxyd. → crêtes (membrane interne).
+  </div>
+  <span class="ci-link">→ Revoir J10 · Métabolisme</span>
+</div>
+
+<div class="corrige-item">
+  <div class="ci-header">
+    <div class="ci-num">39</div>
+    <div class="ci-meta">
+      <span class="ci-tag">J10 · Métabolisme</span>
+      <div class="ci-question">La photosynthèse :</div>
+    </div>
+  </div>
+  <div class="ci-answer">
+    <div class="ci-answer-label">Bonne réponse</div>
+    <span class="ci-answer-letter">C</span><span class="ci-answer-text">Transforme du minéral en organique, uniquement le jour, dans les chloroplastes</span>
+  </div>
+  <div class="ci-explain">Photosynthèse : 6 CO₂ + 6 H₂O + lumière → glucose + 6 O₂. Lieu : chloroplastes. Uniquement le jour (besoin de lumière). <strong>0 ATP libéré pour la cellule entière</strong> (l'énergie est stockée sous forme de glucose, qui sera utilisé par la respiration).</div>
+  <span class="ci-link">→ Revoir J10 · Métabolisme</span>
+</div>
+
+<div class="corrige-item">
+  <div class="ci-header">
+    <div class="ci-num">40</div>
+    <div class="ci-meta">
+      <span class="ci-tag">J10 · Synthèse</span>
+      <div class="ci-question">Lors de la transcription :</div>
+    </div>
+  </div>
+  <div class="ci-answer">
+    <div class="ci-answer-label">Bonne réponse</div>
+    <span class="ci-answer-letter">B</span><span class="ci-answer-text">L'ADN est lu de 3' → 5' et l'ARNm est synthétisé de 5' → 3'</span>
+  </div>
+  <div class="ci-explain">Mnémo « <strong>3 lit, 5 écrit</strong> ». L'ADN est lu de 3'→5' par l'ARN polymérase, l'ARNm est écrit de 5'→3' (à cause de l'orientation antiparallèle).</div>
+  <span class="ci-link">→ Revoir J10 · Synthèse</span>
+</div>
+
+<div class="corrige-item">
+  <div class="ci-header">
+    <div class="ci-num">41</div>
+    <div class="ci-meta">
+      <span class="ci-tag">J10 · Synthèse</span>
+      <div class="ci-question">Le code génétique est :</div>
+    </div>
+  </div>
+  <div class="ci-answer">
+    <div class="ci-answer-label">Bonne réponse</div>
+    <span class="ci-answer-letter">C</span><span class="ci-answer-text">Universel et redondant : 64 codons codent pour 20 acides aminés</span>
+  </div>
+  <div class="ci-explain"><strong>Universel</strong> = même chez tous les êtres vivants (permet la transgenèse). <strong>Redondant</strong> = 4³ = 64 codons pour 20 a.a → plusieurs codons codent le même a.a.</div>
+  <span class="ci-link">→ Revoir J10 · Synthèse</span>
+</div>
+
+<div class="corrige-item">
+  <div class="ci-header">
+    <div class="ci-num">42</div>
+    <div class="ci-meta">
+      <span class="ci-tag">J10 · Synthèse</span>
+      <div class="ci-question">Une mutation silencieuse :</div>
+    </div>
+  </div>
+  <div class="ci-answer">
+    <div class="ci-answer-label">Bonne réponse</div>
+    <span class="ci-answer-letter">C</span><span class="ci-answer-text">Ne modifie pas l'acide aminé codé (grâce à la redondance du code)</span>
+  </div>
+  <div class="ci-explain">SI · FAUX · NON : <strong>SI</strong>lencieuse (rien) · <strong>FAUX</strong>-sens (1 a.a différent) · <strong>NON</strong>-sens (STOP prématuré).</div>
+  <span class="ci-link">→ Revoir J10 · Synthèse</span>
+</div>
+
+<div class="corrige-item">
+  <div class="ci-header">
+    <div class="ci-num">43</div>
+    <div class="ci-meta">
+      <span class="ci-tag">J10 · Synthèse</span>
+      <div class="ci-question">La drépanocytose est causée par :</div>
+    </div>
+  </div>
+  <div class="ci-answer">
+    <div class="ci-answer-label">Bonne réponse</div>
+    <span class="ci-answer-letter">B</span><span class="ci-answer-text">Une mutation faux-sens sur la chaîne β de l'hémoglobine (Glu → Val au codon 6)</span>
+  </div>
+  <div class="ci-explain">Mutation ponctuelle GAG → GTG sur le gène de la chaîne β de l'hémoglobine (chromosome 11, codon 6). Effet : acide glutamique remplacé par valine → Hb anormale (HbS) → globules rouges en faucille → crises douloureuses. Maladie autosomique récessive.</div>
+  <span class="ci-link">→ Revoir J10 · Synthèse</span>
+</div>
+
+<div class="corrige-item">
+  <div class="ci-header">
+    <div class="ci-num">44</div>
+    <div class="ci-meta">
+      <span class="ci-tag">J10 · Synthèse</span>
+      <div class="ci-question">Une mutation par délétion d'un nucléotide :</div>
+    </div>
+  </div>
+  <div class="ci-answer">
+    <div class="ci-answer-label">Bonne réponse</div>
+    <span class="ci-answer-letter">C</span><span class="ci-answer-text">Décale le cadre de lecture, modifiant tous les codons en aval</span>
+  </div>
+  <div class="ci-explain">Mutation de phase (= décalage du cadre). Comme l'ARNm est lu par triplets, retirer 1 nucléotide décale TOUS les codons suivants. Les a.a en aval sont donc tous changés. Souvent dévastateur.</div>
+  <span class="ci-link">→ Revoir J10 · Synthèse</span>
+</div>
+
+<!-- ============ INTÉGRATIF ============ -->
+<div class="section-header" id="integ">🔗 Section Intégrative (Q45 → Q50)</div>
+
+<div class="corrige-item">
+  <div class="ci-header">
+    <div class="ci-num">45</div>
+    <div class="ci-meta">
+      <span class="ci-tag">Intégratif</span>
+      <div class="ci-question">Quelle proposition relie correctement organite et fonction ?</div>
+    </div>
+  </div>
+  <div class="ci-answer">
+    <div class="ci-answer-label">Bonne réponse</div>
+    <span class="ci-answer-letter">D</span><span class="ci-answer-text">Mitochondrie → respiration cellulaire (production d'ATP)</span>
+  </div>
+  <div class="ci-explain">La mitochondrie est la centrale énergétique : elle réalise le cycle de Krebs (matrice) et la phosphorylation oxydative (crêtes). Bilan : 36-38 ATP par glucose.</div>
+  <span class="ci-link">→ Revoir J8 + J10</span>
+</div>
+
+<div class="corrige-item">
+  <div class="ci-header">
+    <div class="ci-num">46</div>
+    <div class="ci-meta">
+      <span class="ci-tag">Intégratif</span>
+      <div class="ci-question">Pour qu'une cellule humaine produise une protéine d'export, l'ordre correct est :</div>
+    </div>
+  </div>
+  <div class="ci-answer">
+    <div class="ci-answer-label">Bonne réponse</div>
+    <span class="ci-answer-letter">C</span><span class="ci-answer-text">Noyau (transcription) → ARNm sort par pore nucléaire → ribosome attaché au RER (traduction) → Golgi (modifications) → vésicules → exocytose</span>
+  </div>
+  <div class="ci-explain">Question intégrative qui combine J8 (organites), J9 (transports/exocytose) et J10 (synthèse). Maîtrise cette voie et tu sécurises 30 % des QCM ARES sur la cellule.</div>
+  <span class="ci-link">→ Revoir J8 + J9 + J10</span>
+</div>
+
+<div class="corrige-item">
+  <div class="ci-header">
+    <div class="ci-num">47</div>
+    <div class="ci-meta">
+      <span class="ci-tag">Intégratif</span>
+      <div class="ci-question">Les mutations chromosomiques surviennent principalement lors de :</div>
+    </div>
+  </div>
+  <div class="ci-answer">
+    <div class="ci-answer-label">Bonne réponse</div>
+    <span class="ci-answer-letter">D</span><span class="ci-answer-text">La division cellulaire (méiose surtout, parfois mitose)</span>
+  </div>
+  <div class="ci-explain">Mutations <strong>chromosomiques</strong> (nombre/structure des chromosomes anormaux) → division (méiose surtout). Mutations <strong>ponctuelles</strong> (1-2 nucléotides) → réplication de l'ADN. Distinction CRUCIALE pour le concours.</div>
+  <span class="ci-link">→ Revoir J6 + J10</span>
+</div>
+
+<div class="corrige-item">
+  <div class="ci-header">
+    <div class="ci-num">48</div>
+    <div class="ci-meta">
+      <span class="ci-tag">Intégratif</span>
+      <div class="ci-question">Lequel de ces transports NE nécessite PAS d'ATP ?</div>
+    </div>
+  </div>
+  <div class="ci-answer">
+    <div class="ci-answer-label">Bonne réponse</div>
+    <span class="ci-answer-letter">C</span><span class="ci-answer-text">Diffusion simple de l'O₂ vers l'intérieur de la cellule</span>
+  </div>
+  <div class="ci-explain">L'O₂ est petit et liposoluble → diffusion simple à travers la bicouche → passif. Pompe Na⁺/K⁺, exocytose et phagocytose nécessitent toutes de l'ATP.</div>
+  <span class="ci-link">→ Revoir J9</span>
+</div>
+
+<div class="corrige-item">
+  <div class="ci-header">
+    <div class="ci-num">49</div>
+    <div class="ci-meta">
+      <span class="ci-tag">Intégratif</span>
+      <div class="ci-question">Le potentiel de membrane des cellules nerveuses est principalement maintenu par :</div>
+    </div>
+  </div>
+  <div class="ci-answer">
+    <div class="ci-answer-label">Bonne réponse</div>
+    <span class="ci-answer-letter">D</span><span class="ci-answer-text">La pompe Na⁺/K⁺ ATPase, qui rend l'intérieur cellulaire électronégatif</span>
+  </div>
+  <div class="ci-explain">3 charges + sortent vs 2 charges + qui entrent → asymétrie → intérieur cellulaire électronégatif → potentiel de membrane → indispensable pour l'influx nerveux et la contraction musculaire.</div>
+  <span class="ci-link">→ Revoir J9</span>
+</div>
+
+<div class="corrige-item">
+  <div class="ci-header">
+    <div class="ci-num">50</div>
+    <div class="ci-meta">
+      <span class="ci-tag">Intégratif</span>
+      <div class="ci-question">Une cellule eucaryote animale type contient TOUS les éléments suivants SAUF :</div>
+    </div>
+  </div>
+  <div class="ci-answer">
+    <div class="ci-answer-label">Bonne réponse</div>
+    <span class="ci-answer-letter">C</span><span class="ci-answer-text">Chloroplastes pour la photosynthèse</span>
+  </div>
+  <div class="ci-explain">Les <strong>chloroplastes</strong> sont exclusifs aux cellules <strong>végétales</strong> (et certains protistes). Une cellule animale possède noyau, mitochondries, RE, Golgi, lysosomes, peroxysomes, ribosomes, centrosome — mais PAS de chloroplastes ni de paroi cellulosique.</div>
+  <span class="ci-link">→ Revoir J8</span>
+</div>
+
+<!-- ============ FINAL TIPS ============ -->
+<div class="final-tips">
+  <h2>🎯 Et maintenant ?</h2>
+  <p><strong>Si tu as ≥ 42/50 :</strong> Excellent ! Le Module A est bien maîtrisé. Tu peux attaquer le <strong>Module B (Génétique)</strong> en confiance. Continue à entretenir tes connaissances avec Anki (15 min/jour).</p>
+  <p><strong>Si tu as 32-41/50 :</strong> Bon niveau, mais quelques points à consolider. Pour chaque thème où tu es < 70 % :</p>
+  <ul>
+    <li>Refais le QCM individuel du jour concerné (J1, J2, etc.)</li>
+    <li>Réécris à la main le schéma-clé du jour</li>
+    <li>Ajoute les flashcards ratées à un paquet « Module A à revoir »</li>
+  </ul>
+  <p><strong>Si tu as 22-31/50 :</strong> Niveau intermédiaire — il y a des trous. Avant de passer au Module B :</p>
+  <ul>
+    <li>Reprends les fiches de cours des jours faibles (1 jour par semaine)</li>
+    <li>Refais TOUS les QCM individuels une 2ᵉ fois</li>
+    <li>Refais cette simulation J11 dans 1 semaine, vise 35+/50</li>
+  </ul>
+  <p><strong>Si tu as &lt; 22/50 :</strong> Le module n'est pas solide. Reprends-le entièrement avant le Module B. Ne te décourage pas — c'est le but de cette simulation : <em>identifier les trous AVANT le concours</em>.</p>
+
+  <p style="margin-top:24px; padding:16px; background:var(--gold-soft); border-radius:var(--radius-sm); border-left:3px solid var(--gold);"><strong>📅 Plan suggéré post-J11 :</strong></p>
+  <ul style="margin-left:24px;">
+    <li><strong>J12-J13</strong> : repos actif (relecture des mnémos, flashcards Anki, vidéos YouTube récap')</li>
+    <li><strong>J14</strong> : démarrage du <strong>Module B — Génétique</strong> (lois de Mendel, hérédité, arbres généalogiques)</li>
+    <li><strong>J35-J40</strong> : nouvelle simulation Module A (vise 90 %+) AVANT le concours du 27 août 2026</li>
+    <li><strong>J50</strong> : dernière simulation grandeur nature (Module A + B + C)</li>
+  </ul>
+
+  <p style="margin-top:24px; font-style:italic; color:var(--ink-soft); text-align:center;">💪 Tu viens de boucler le premier des trois modules majeurs. Bravo. La régularité et la révision active sont tes meilleurs alliés jusqu'au concours.</p>
+</div>
+
+</main>
+
+<footer>
+  J11 — Corrigé QCM Blanc Module A · Concours ARES Médecine/Dentisterie · 27 août 2026
+</footer>
+
+</body>
+</html>

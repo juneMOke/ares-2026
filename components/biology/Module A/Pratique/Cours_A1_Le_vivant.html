@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cours A1 · Le vivant</title>
+<style>
+  :root {
+    --bg: #fafaf7;
+    --text: #1a1a1a;
+    --muted: #6b6b6b;
+    --accent: #c1272d;
+    --accent-2: #2c5282;
+    --accent-3: #2f7a3f;
+    --warn: #b7791f;
+    --light: #f0ede4;
+    --code-bg: #f5f3ec;
+    --border: #d8d4c7;
+    --module-A: #c1272d;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Charter', 'Iowan Old Style', Georgia, serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    font-size: 16px;
+  }
+  .page-wrap {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 56px 40px 80px;
+  }
+
+  /* HEADER */
+  .cover {
+    border-top: 4px solid var(--accent);
+    border-bottom: 1px solid var(--border);
+    padding: 32px 0 28px;
+    margin-bottom: 40px;
+  }
+  .cover-meta {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', 'SF Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 18px;
+  }
+  .cover h1 {
+    font-size: 42px;
+    line-height: 1.1;
+    margin: 0 0 8px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .cover h1 em { color: var(--accent); font-style: italic; }
+  .cover-sub {
+    font-size: 17px;
+    color: var(--muted);
+    font-style: italic;
+    margin: 8px 0 18px;
+  }
+  .tag {
+    display: inline-block;
+    padding: 3px 10px;
+    background: var(--module-A);
+    color: white;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: 3px;
+    margin-right: 8px;
+  }
+  .tag.priority { background: #b7791f; }
+
+  /* SECTIONS */
+  section { margin-bottom: 48px; }
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  h2.section-title {
+    font-size: 28px;
+    font-weight: 600;
+    margin: 0 0 20px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+  h3.subsection-title {
+    font-size: 19px;
+    font-weight: 600;
+    margin: 28px 0 12px;
+    color: var(--accent-2);
+  }
+  h4.minor-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 20px 0 10px;
+  }
+
+  p { margin: 0 0 14px; }
+  ul, ol { padding-left: 22px; margin: 0 0 16px; }
+  li { margin-bottom: 6px; }
+  strong { font-weight: 600; }
+
+  .objectifs, .prerequis {
+    background: var(--light);
+    padding: 18px 24px;
+    border-radius: 6px;
+    margin-bottom: 28px;
+  }
+  .objectifs h4, .prerequis h4 {
+    margin-top: 0;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .objectifs ol { margin-bottom: 0; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0 24px;
+    font-size: 14.5px;
+  }
+  th, td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th {
+    background: var(--code-bg);
+    font-weight: 600;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  tr:hover td { background: rgba(193, 39, 45, 0.03); }
+  td.center, th.center { text-align: center; }
+  td.num { font-family: 'JetBrains Mono', monospace; font-weight: 600; }
+
+  .mnemo {
+    border-left: 4px solid var(--accent-3);
+    background: rgba(47, 122, 63, 0.06);
+    padding: 14px 20px;
+    margin: 20px 0;
+    border-radius: 0 4px 4px 0;
+  }
+  .mnemo .label {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent-3);
+    margin-bottom: 6px;
+  }
+  .mnemo strong { color: var(--accent-3); }
+
+  .piege {
+    border-left: 4px solid var(--warn);
+    background: rgba(183, 121, 31, 0.06);
+    padding: 14px 20px;
+    margin: 20px 0;
+    border-radius: 0 4px 4px 0;
+  }
+  .piege .label {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--warn);
+    margin-bottom: 6px;
+  }
+
+  .synthese {
+    background: #1a1a1a;
+    color: #f0ede4;
+    padding: 24px 28px;
+    border-radius: 6px;
+    margin: 30px 0;
+  }
+  .synthese h4 {
+    color: #f0ede4;
+    margin-top: 0;
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    font-family: 'JetBrains Mono', monospace;
+    border-bottom: 1px solid #444;
+    padding-bottom: 8px;
+  }
+  .synthese ul { padding-left: 20px; }
+  .synthese li { margin-bottom: 8px; }
+  .synthese strong { color: #ffb05a; }
+
+  .qcm {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 18px 22px;
+    margin: 18px 0;
+  }
+  .qcm-header {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .qcm-question { font-weight: 600; margin-bottom: 12px; }
+  .qcm-options { list-style: upper-alpha; padding-left: 28px; }
+  .qcm-options li { margin-bottom: 4px; }
+  .qcm-answer {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border);
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .qcm-answer strong { color: var(--accent-3); }
+
+  .qcm-pill {
+    display: inline-block;
+    padding: 4px 11px;
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    margin: 3px 4px 3px 0;
+  }
+
+  .schema-wrap {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 20px;
+    margin: 20px 0;
+    text-align: center;
+  }
+  .schema-caption {
+    font-size: 13px;
+    color: var(--muted);
+    font-style: italic;
+    margin-top: 10px;
+  }
+
+  .auto-quiz {
+    background: rgba(44, 82, 130, 0.05);
+    border: 1px dashed var(--accent-2);
+    padding: 14px 20px;
+    border-radius: 4px;
+    margin: 18px 0;
+    font-style: italic;
+  }
+  .auto-quiz strong {
+    font-style: normal;
+    color: var(--accent-2);
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .ressources {
+    background: var(--code-bg);
+    padding: 18px 24px;
+    border-radius: 6px;
+    font-size: 14.5px;
+  }
+  .ressources strong {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    color: var(--muted);
+  }
+
+  hr.fancy {
+    border: none;
+    text-align: center;
+    margin: 50px 0;
+    color: var(--muted);
+  }
+  hr.fancy::before { content: "❦"; font-size: 22px; }
+
+  @media (max-width: 640px) {
+    .page-wrap { padding: 32px 20px 60px; }
+    .cover h1 { font-size: 30px; }
+    h2.section-title { font-size: 22px; }
+    table { font-size: 13px; }
+    th, td { padding: 8px 6px; }
+  }
+</style>
+</head>
+<body>
+<style>
+.ares-nav{position:sticky;top:0;z-index:99999;background:rgba(255,255,255,0.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,0,0,0.09);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;}
+.ares-nav-inner{max-width:1100px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.ares-nav-home{font-weight:700;font-size:15px;color:#1F1F1D;text-decoration:none;letter-spacing:-0.01em;}
+.ares-nav-links{display:flex;gap:4px;flex-wrap:wrap;}
+.ares-nav-links a{font-size:13.5px;font-weight:600;color:#4A4A47;text-decoration:none;padding:6px 14px;border-radius:999px;transition:all .15s ease;}
+.ares-nav-links a:hover{background:rgba(0,0,0,0.06);color:#1F1F1D;}
+.ares-nav-links a.active{background:#1F1F1D;color:#fff;}
+@media (max-width:600px){.ares-nav-inner{padding:8px 16px;}.ares-nav-home{font-size:14px;}.ares-nav-links a{padding:5px 10px;font-size:12.5px;}}
+</style>
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="../../index.html">🧬 Biologie · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../../../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <a href="../../index.html">Accueil</a>
+    <a href="../Th%C3%A9orie/index/Index.html" class="active">Module A</a>
+    <a href="../../Module%20B/Theorie/index.html">Module B</a>
+    <a href="../../Module%20C/Theory/index.html">Module C</a>
+  </div>
+</div></nav>
+
+<div class="page-wrap">
+
+<!-- COUVERTURE -->
+<header class="cover">
+  <div class="cover-meta">
+    <span>Cours · Module A · Sous-thème A1</span>
+    <span>Coach ARES · Bio 2026</span>
+  </div>
+  <h1><em>Le vivant</em></h1>
+  <p class="cover-sub">
+    Fondations du Module A : ce qu'est un être vivant, comment on le classe, et comment on distingue procaryotes, eucaryotes et virus. 3 occurrences sur 4 ans.
+  </p>
+  <div>
+    <span class="tag">Module A1</span>
+    <span class="tag priority">Priorité haute</span>
+  </div>
+</header>
+
+<div class="objectifs">
+  <h4>🎯 Objectifs du cours</h4>
+  <ol>
+    <li>Identifier les <strong>caractéristiques universelles du vivant</strong> et savoir si un objet biologique (virus, prion, cristal) est vivant ou non.</li>
+    <li>Réciter les <strong>niveaux d'organisation du vivant</strong> (atomes → organisme).</li>
+    <li>Différencier <strong>procaryote, eucaryote et virus</strong> à partir de critères structuraux.</li>
+    <li>Comparer <strong>cellules animales vs végétales</strong> (organites distinctifs).</li>
+    <li>Connaître les <strong>3 domaines + 6 règnes</strong> et leurs caractéristiques.</li>
+  </ol>
+</div>
+
+<div class="prerequis">
+  <h4>📚 Pré-requis</h4>
+  <ul style="margin-bottom:0;">
+    <li>Aucun pré-requis biologique fort. Vocabulaire de base : cellule, organite, métabolisme.</li>
+    <li>Notions d'ordre de grandeur : nanomètre (nm = 10⁻⁹ m), micromètre (µm = 10⁻⁶ m).</li>
+  </ul>
+</div>
+
+<!-- ============================================================ -->
+<!-- 1. QU'EST-CE QU'UN ÊTRE VIVANT                              -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 1 · Définition</div>
+  <h2 class="section-title">Qu'est-ce qu'un être vivant ?</h2>
+
+  <p>Un être vivant n'est pas défini par <em>un</em> critère, mais par un <strong>ensemble</strong> de caractéristiques qui doivent toutes être présentes :</p>
+
+  <ul>
+    <li><strong>Constitué d'au moins une cellule</strong> — la cellule est l'<em>unité fondamentale du vivant</em>. C'est la première règle, et elle a une conséquence : les <strong>virus, qui sont acellulaires, ne sont pas considérés comme vivants</strong> au sens strict.</li>
+    <li><strong>Métabolisme</strong> — capacité à transformer la matière et l'énergie (anabolisme : synthèse ; catabolisme : dégradation). La glycolyse est une voie métabolique <em>universelle</em> à toutes les cellules vivantes.</li>
+    <li><strong>Capacité à se reproduire</strong> — par division cellulaire (mitose chez les eucaryotes, scissiparité chez les procaryotes) et/ou reproduction sexuée.</li>
+    <li><strong>Croissance et développement</strong> — augmentation de la taille et différenciation au cours du temps.</li>
+    <li><strong>Réponse aux stimuli</strong> — réactivité à l'environnement (lumière, chaleur, nourriture).</li>
+    <li><strong>Homéostasie</strong> — maintien d'un milieu intérieur constant (température, pH, concentrations).</li>
+    <li><strong>Information génétique</strong> — sous forme d'ADN (ou d'ARN chez certains virus, mais cf. supra).</li>
+    <li><strong>Évolution</strong> — capacité d'adaptation des populations sur les générations.</li>
+  </ul>
+
+  <p>Le terme « <strong>organisme</strong> » désigne un être vivant complet, qu'il soit unicellulaire (bactérie, paramécie) ou pluricellulaires (un humain compte ~ 100 000 milliards de cellules).</p>
+
+  <div class="piege">
+    <span class="label">⚠️ Piège classique</span>
+    Les <strong>virus ne sont pas considérés comme vivants</strong> par la majorité des biologistes : ils sont acellulaires, ne possèdent pas leur propre métabolisme et ne peuvent se reproduire qu'en parasitant une cellule hôte. Ils sont à la <em>frontière</em> du vivant. Le PDF UCL pose explicitement la question : « Vivant ou non vivant ? » sans trancher (organisation acellulaire = pas une « organisme » mais une « organisation »).
+  </div>
+
+  <div class="mnemo">
+    <span class="label">🧠 Mnémo</span>
+    <strong>« CELLULE = TICKET D'ENTRÉE DU VIVANT »</strong>. Pas de cellule = pas vivant. C'est pour cela que les virus sont exclus.
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 2. NIVEAUX D'ORGANISATION                                   -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 2 · Hiérarchie</div>
+  <h2 class="section-title">Niveaux d'organisation du vivant</h2>
+
+  <p>Le vivant s'organise selon un modèle de <strong>poupées russes</strong> : chaque niveau est constitué du précédent et constitue le suivant.</p>
+
+  <div class="schema-wrap">
+    <svg viewBox="0 0 720 220" xmlns="http://www.w3.org/2000/svg" style="max-width:100%; height:auto;">
+      <!-- Boîtes successives en cascade -->
+      <g font-family="Georgia" font-size="13">
+        <rect x="20" y="80" width="70" height="50" fill="#fef0f1" stroke="#c1272d" stroke-width="1.5" rx="3"/>
+        <text x="55" y="100" text-anchor="middle" font-weight="bold">Atomes</text>
+        <text x="55" y="118" text-anchor="middle" font-size="10" fill="#6b6b6b">C, H, O, N…</text>
+
+        <path d="M 92 105 L 110 105" stroke="#1a1a1a" marker-end="url(#a)"/>
+
+        <rect x="110" y="80" width="80" height="50" fill="#fef0f1" stroke="#c1272d" stroke-width="1.5" rx="3"/>
+        <text x="150" y="100" text-anchor="middle" font-weight="bold">Molécules</text>
+        <text x="150" y="118" text-anchor="middle" font-size="10" fill="#6b6b6b">ADN, prot.</text>
+
+        <path d="M 192 105 L 210 105" stroke="#1a1a1a" marker-end="url(#a)"/>
+
+        <rect x="210" y="80" width="80" height="50" fill="#e8f0fa" stroke="#2c5282" stroke-width="1.5" rx="3"/>
+        <text x="250" y="100" text-anchor="middle" font-weight="bold">Organites</text>
+        <text x="250" y="118" text-anchor="middle" font-size="10" fill="#6b6b6b">noyau…</text>
+
+        <path d="M 292 105 L 310 105" stroke="#1a1a1a" marker-end="url(#a)"/>
+
+        <rect x="310" y="75" width="90" height="60" fill="#e8f0fa" stroke="#2c5282" stroke-width="2" rx="3"/>
+        <text x="355" y="98" text-anchor="middle" font-weight="bold">Cellule</text>
+        <text x="355" y="115" text-anchor="middle" font-size="10" fill="#6b6b6b">unité du</text>
+        <text x="355" y="127" text-anchor="middle" font-size="10" fill="#6b6b6b">vivant</text>
+
+        <path d="M 402 105 L 420 105" stroke="#1a1a1a" marker-end="url(#a)"/>
+
+        <rect x="420" y="80" width="70" height="50" fill="#eaf3ec" stroke="#2f7a3f" stroke-width="1.5" rx="3"/>
+        <text x="455" y="100" text-anchor="middle" font-weight="bold">Tissu</text>
+        <text x="455" y="118" text-anchor="middle" font-size="10" fill="#6b6b6b">muscul.</text>
+
+        <path d="M 492 105 L 510 105" stroke="#1a1a1a" marker-end="url(#a)"/>
+
+        <rect x="510" y="80" width="70" height="50" fill="#eaf3ec" stroke="#2f7a3f" stroke-width="1.5" rx="3"/>
+        <text x="545" y="100" text-anchor="middle" font-weight="bold">Organe</text>
+        <text x="545" y="118" text-anchor="middle" font-size="10" fill="#6b6b6b">cœur…</text>
+
+        <path d="M 582 105 L 600 105" stroke="#1a1a1a" marker-end="url(#a)"/>
+
+        <rect x="600" y="80" width="100" height="50" fill="#eaf3ec" stroke="#2f7a3f" stroke-width="2" rx="3"/>
+        <text x="650" y="100" text-anchor="middle" font-weight="bold">Organisme</text>
+        <text x="650" y="118" text-anchor="middle" font-size="10" fill="#6b6b6b">être vivant</text>
+      </g>
+
+      <!-- Flèches en bas indiquant complexité -->
+      <text x="360" y="180" text-anchor="middle" font-family="Georgia" font-size="12" font-style="italic" fill="#6b6b6b">↑ Complexité croissante ↑</text>
+      <text x="55" y="55" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#6b6b6b">non-vivant</text>
+      <text x="355" y="55" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#2c5282">⬇ unité du vivant ⬇</text>
+
+      <defs>
+        <marker id="a" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+          <polygon points="0 0, 6 3, 0 6" fill="#1a1a1a"/>
+        </marker>
+      </defs>
+    </svg>
+    <p class="schema-caption">L'<strong>organite</strong> et la <strong>molécule</strong> ne sont pas vivants, mais la <strong>cellule</strong> oui. C'est elle qui marque le seuil du vivant.</p>
+  </div>
+
+  <p>Niveau intermédiaires souvent oubliés mais utiles à connaître :</p>
+  <ul>
+    <li><strong>Tissus</strong> — il en existe 4 grandes familles : <em>épithélial</em> (revêtements), <em>conjonctif</em> (soutien : os, sang, graisse), <em>musculaire</em>, <em>nerveux</em>.</li>
+    <li><strong>Système / appareil</strong> — ensemble d'organes assurant une fonction. Le corps humain en compte ~ 12 (cardiovasculaire, respiratoire, digestif, nerveux, endocrinien, musculaire, osseux, urinaire, reproducteur, lymphatique/immunitaire, tégumentaire, sensoriel).</li>
+  </ul>
+
+  <p>Au-delà de l'organisme, on continue avec les niveaux <strong>écologiques</strong> (étudiés en Module C2) : population → communauté → écosystème → biome → biosphère.</p>
+</section>
+
+<!-- ============================================================ -->
+<!-- 3. PROCARYOTES vs EUCARYOTES                                -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 3 · Les deux grands types de cellules</div>
+  <h2 class="section-title">Procaryotes vs eucaryotes</h2>
+
+  <p>Toutes les cellules se rangent dans l'une des deux grandes familles :</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th></th>
+        <th>Procaryotes</th>
+        <th>Eucaryotes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Noyau</strong></td>
+        <td>❌ <strong>Absent</strong> — ADN libre dans le cytoplasme (zone appelée nucléoïde)</td>
+        <td>✅ <strong>Présent</strong> — ADN entouré d'une enveloppe nucléaire</td>
+      </tr>
+      <tr>
+        <td><strong>Organites à membrane</strong></td>
+        <td>❌ Absents (ni mitochondries, ni RE, ni Golgi)</td>
+        <td>✅ Nombreux (mitochondries, RE, Golgi, lysosomes…)</td>
+      </tr>
+      <tr>
+        <td><strong>Forme de l'ADN</strong></td>
+        <td>Circulaire, sans histones</td>
+        <td>Linéaire, organisé en chromatine (avec histones)</td>
+      </tr>
+      <tr>
+        <td><strong>Ribosomes</strong></td>
+        <td>Plus petits, type <strong>70S</strong></td>
+        <td>Plus gros, type <strong>80S</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Paroi</strong></td>
+        <td>Présente (peptidoglycane chez bactéries)</td>
+        <td>Absente chez animaux ; cellulose chez végétaux ; chitine chez champignons</td>
+      </tr>
+      <tr>
+        <td><strong>Reproduction</strong></td>
+        <td>Asexuée par <strong>scissiparité</strong> (= fission binaire)</td>
+        <td>Mitose (cellules somatiques) + méiose (gamètes)</td>
+      </tr>
+      <tr>
+        <td><strong>Taille</strong></td>
+        <td>~ 1 µm (petites)</td>
+        <td>~ 10–100 µm (grandes)</td>
+      </tr>
+      <tr>
+        <td><strong>Exemples</strong></td>
+        <td>Bactéries, archées</td>
+        <td>Animaux, végétaux, champignons, protistes</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="mnemo">
+    <span class="label">🧠 Mnémo étymologique</span>
+    <strong>« Pro-caryote = AVANT le noyau »</strong> (pro- = avant, en grec).<br>
+    <strong>« Eu-caryote = VRAI noyau »</strong> (eu- = vrai, bon).
+  </div>
+
+  <h3 class="subsection-title">Une nuance importante : tous les unicellulaires ne sont pas des procaryotes</h3>
+
+  <p>C'est une confusion fréquente :</p>
+  <ul>
+    <li><strong>Tous les procaryotes sont unicellulaires</strong> ✓</li>
+    <li>Mais <strong>tous les unicellulaires ne sont pas procaryotes</strong> ✗ — exemple : la <em>paramécie</em> est unicellulaire mais eucaryote (elle a un noyau).</li>
+    <li><strong>Les eucaryotes peuvent être unicellulaires (paramécie) ou pluricellulaires (humain).</strong></li>
+  </ul>
+
+  <p style="background:var(--code-bg); padding:12px 18px; border-radius:4px; font-size:14.5px;">
+    💡 <strong>Application clinique</strong> : beaucoup d'antibiotiques exploitent les différences procaryotes/eucaryotes. Les antibiotiques qui ciblent les ribosomes 70S (aminosides, macrolides, tétracyclines) tuent les bactéries sans toucher nos cellules (ribosomes 80S). Les β-lactamines (pénicilline) ciblent le peptidoglycane, absent chez l'humain.
+  </p>
+</section>
+
+<!-- ============================================================ -->
+<!-- 4. CELLULES ANIMALES vs VÉGÉTALES                           -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 4 · Au sein des eucaryotes</div>
+  <h2 class="section-title">Cellules animales vs cellules végétales</h2>
+
+  <p>Animaux et végétaux sont tous deux eucaryotes, mais leurs cellules diffèrent par plusieurs organites :</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Caractéristique</th>
+        <th>Cellule animale</th>
+        <th>Cellule végétale</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Paroi</strong></td>
+        <td>❌ Absente (juste membrane plasmique)</td>
+        <td>✅ <strong>Paroi cellulosique</strong> rigide → forme géométrique</td>
+      </tr>
+      <tr>
+        <td><strong>Centrosome / centrioles</strong></td>
+        <td>✅ Présents (2 centrioles perpendiculaires)</td>
+        <td>❌ Absents → remplacés par des <strong>calottes polaires</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Vacuole</strong></td>
+        <td>Petites vacuoles éventuelles</td>
+        <td>✅ Grande <strong>vacuole centrale</strong> (eau, ions, toxiques)</td>
+      </tr>
+      <tr>
+        <td><strong>Chloroplastes</strong></td>
+        <td>❌ Absents</td>
+        <td>✅ Présents → <strong>photosynthèse</strong> grâce à la chlorophylle</td>
+      </tr>
+      <tr>
+        <td><strong>Mode de nutrition</strong></td>
+        <td><strong>Hétérotrophe</strong> par ingestion (carbone organique)</td>
+        <td><strong>Autotrophe</strong> par photosynthèse (CO₂ atmosphérique)</td>
+      </tr>
+      <tr>
+        <td><strong>Cytocinèse en mitose</strong></td>
+        <td>Sillon de division (étranglement)</td>
+        <td>Plaque cellulaire (formation centrifuge)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="mnemo">
+    <span class="label">🧠 Mnémo végétaux</span>
+    <strong>« Les 3 P du végétal : Paroi, Plaste, Plaque cellulaire »</strong> (+ vacuole géante). Les animaux n'ont aucun des 3.
+  </div>
+
+  <p style="font-size:14.5px;"><strong>Détail à retenir</strong> : les <strong>chloroplastes et mitochondries possèdent leur propre ADN circulaire et leurs propres ribosomes 70S</strong>. C'est l'une des preuves de la <em>théorie endosymbiotique</em> : ces organites dérivent de bactéries ancestrales englouties par une cellule hôte.</p>
+
+  <p>Les chloroplastes appartiennent à la famille des <strong>plastes</strong>, qui inclut aussi :</p>
+  <ul>
+    <li><strong>Chromoplastes</strong> — pigmentés (oranges, rouges) → couleur des fleurs et fruits.</li>
+    <li><strong>Amyloplastes</strong> — stockage d'amidon (réserve glucidique des plantes).</li>
+  </ul>
+</section>
+
+<!-- ============================================================ -->
+<!-- 5. CLASSIFICATION                                            -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 5 · Domaines et règnes</div>
+  <h2 class="section-title">Classification du vivant</h2>
+
+  <p>La classification moderne (et non définitive) répartit le vivant en <strong>3 domaines</strong> qui se subdivisent en <strong>6 règnes</strong> :</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Domaine</th>
+        <th>Règne</th>
+        <th>Caractéristiques</th>
+        <th>Exemples</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td rowspan="2"><strong>Bactéries</strong> (monères)</td>
+        <td>Bactéries</td>
+        <td>Procaryotes unicellulaires, partout</td>
+        <td>E. coli, Lactobacillus</td>
+      </tr>
+      <tr>
+        <td>Archées</td>
+        <td>Procaryotes <strong>extrêmophiles</strong> (chaleur, sel, acidité)</td>
+        <td>Archées des sources hydrothermales</td>
+      </tr>
+      <tr>
+        <td rowspan="4"><strong>Eucaryotes</strong></td>
+        <td>Protistes</td>
+        <td>Eucaryotes uni- ou pluricellulaires « simples ». Catégorie « fourre-tout ». Auto- ou hétérotrophes.</td>
+        <td>Algues, paramécie, amibe</td>
+      </tr>
+      <tr>
+        <td>Eumycètes (champignons)</td>
+        <td>Eucaryotes pluricellulaires hétérotrophes par <strong>absorption</strong> (saprophytes décomposeurs)</td>
+        <td>Bolet, levure, champignon de Paris</td>
+      </tr>
+      <tr>
+        <td>Végétaux</td>
+        <td>Pluricellulaires eucaryotes <strong>autotrophes</strong> photosynthétiques</td>
+        <td>Géranium, chêne, mousse</td>
+      </tr>
+      <tr>
+        <td>Animaux (métazoaires)</td>
+        <td>Pluricellulaires eucaryotes <strong>hétérotrophes par ingestion</strong></td>
+        <td>Escargot, gorille, humain</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 class="subsection-title">Modes de nutrition (à connaître par cœur)</h3>
+
+  <ul>
+    <li><strong>Autotrophe</strong> — fabrique sa matière organique à partir de CO₂ (atmosphérique) + lumière (photoautotrophe : plantes) ou + énergie chimique (chimioautotrophe : certaines bactéries).</li>
+    <li><strong>Hétérotrophe</strong> — consomme la matière organique préexistante. Trois sous-types :
+      <ul>
+        <li><strong>Hétérotrophe par ingestion</strong> — animaux (avalent puis digèrent à l'intérieur).</li>
+        <li><strong>Hétérotrophe par absorption / saprophyte</strong> — champignons (digèrent à l'extérieur, absorbent les molécules simples).</li>
+        <li><strong>Parasite</strong> — consomme un hôte vivant.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <div class="piege">
+    <span class="label">⚠️ Piège (Q13-2022)</span>
+    <strong>Saprophyte</strong> (du grec <em>sapros</em> = pourri) = se nourrit de matière <strong>morte</strong> en décomposition (champignons décomposeurs). À ne pas confondre avec <strong>parasite</strong> = se nourrit aux dépens d'un hôte <strong>vivant</strong>.
+  </div>
+
+  <div class="piege">
+    <span class="label">⚠️ Piège (Q7-2022, Q22-2022)</span>
+    La <strong>fixation de l'azote atmosphérique</strong> (N₂ → NH₃) est l'apanage <strong>exclusif de certaines bactéries</strong> (Rhizobium, cyanobactéries) qui possèdent l'enzyme <em>nitrogénase</em>. Ni les plantes ni les animaux ne peuvent fixer l'azote. Les plantes <em>assimilent</em> les nitrates déjà formés dans le sol (souvent grâce à des bactéries symbiotiques sur leurs racines, comme dans les nodosités des légumineuses).
+  </div>
+
+  <div class="mnemo">
+    <span class="label">🧠 Mnémo</span>
+    <strong>« AZOTE = AFFAIRE DE BACTÉRIES »</strong> — seules elles ont la nitrogénase pour transformer N₂ atmosphérique.
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 6. VIRUS — CAS À PART                                        -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 6 · Le cas frontière</div>
+  <h2 class="section-title">Les virus</h2>
+
+  <p>Les virus posent un problème de classification : ils ne sont <em>ni</em> procaryotes <em>ni</em> eucaryotes, ils sont <strong>acellulaires</strong>. Le PDF UCL parle d'« <em>organisation</em> » et non d'« <em>organisme</em> ».</p>
+
+  <h3 class="subsection-title">Composition d'un virus</h3>
+
+  <ul>
+    <li><strong>Génome</strong> — ADN <em>ou</em> ARN, simple ou double brin, mais <strong>jamais les deux à la fois</strong>.</li>
+    <li><strong>Capside</strong> — coque protéique qui protège le génome.</li>
+    <li><strong>Enveloppe</strong> (parfois) — membrane lipidique dérivée de la cellule hôte (virus dits « enveloppés », comme le VIH ou la grippe).</li>
+    <li><strong>Quelques enzymes</strong> (parfois) — par exemple la transcriptase inverse du VIH, qui transforme l'ARN viral en ADN.</li>
+  </ul>
+
+  <h3 class="subsection-title">Ce qu'un virus N'A PAS</h3>
+
+  <ul>
+    <li>Pas de cellule (pas de membrane plasmique propre, pas de cytoplasme).</li>
+    <li><strong>Pas de ribosomes</strong> ⭐ — c'est <em>la</em> différence-clé avec les procaryotes.</li>
+    <li>Pas de métabolisme propre (ne produit ni ATP ni protéines tout seul).</li>
+    <li>Pas de système de division indépendant.</li>
+  </ul>
+
+  <p>Conséquence : le virus est un <strong>parasite intracellulaire obligatoire</strong>. Il doit infecter une cellule pour utiliser ses ribosomes et fabriquer ses protéines virales.</p>
+
+  <div class="mnemo">
+    <span class="label">🧠 Mnémo virus (Q8-2022)</span>
+    <strong>« VIRUS = PARASITE de RIBOSOMES »</strong> — pas de ribosomes propres, dépend totalement de l'hôte. C'est <em>la</em> différence essentielle avec les procaryotes (qui ont leurs ribosomes 70S).
+  </div>
+
+  <h3 class="subsection-title">Spectre d'hôte et exemples</h3>
+
+  <p>Chaque virus est <strong>spécifique de certains types de cellules</strong> (un ou plusieurs) — c'est le <em>spectre d'hôte</em>. Cette spécificité dépend de la reconnaissance entre les protéines de surface du virus et les récepteurs membranaires de la cellule cible.</p>
+
+  <ul>
+    <li><strong>VIH</strong> → s'attaque aux lymphocytes T4 via le récepteur CD4.</li>
+    <li><strong>SARS-CoV-2</strong> → cellules respiratoires via le récepteur ACE2.</li>
+    <li><strong>Bactériophages</strong> → bactéries (utiles en thérapie comme alternative aux antibiotiques).</li>
+  </ul>
+
+  <p style="background:var(--code-bg); padding:12px 18px; border-radius:4px; font-size:14.5px;">
+    💡 <strong>Application clinique</strong> : <strong>les antibiotiques sont inefficaces contre les virus</strong>. Ils ciblent des structures bactériennes (paroi, ribosomes 70S) que les virus n'ont pas. Contre les virus, on utilise des <em>antiviraux</em> qui ciblent les enzymes virales (ex : inhibiteurs de protéase pour le VIH). C'est pourquoi un médecin ne prescrit pas d'antibiotiques contre une grippe.
+  </p>
+</section>
+
+<!-- ============================================================ -->
+<!-- 7. ÉCHELLES                                                  -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 7 · Ordres de grandeur</div>
+  <h2 class="section-title">Échelles biologiques (à mémoriser)</h2>
+
+  <p>Une question récurrente porte sur les ordres de grandeur. Confondre nm (nanomètre) et µm (micromètre) → erreur d'un <strong>facteur 1000</strong> (Q2-2023). Voici l'ordre à connaître :</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Objet</th>
+        <th class="center">Taille typique</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Acide aminé</td><td class="num center">~ 1 nm</td></tr>
+      <tr><td>Enzyme (protéine moyenne)</td><td class="num center">~ 10 nm</td></tr>
+      <tr><td>Ribosome</td><td class="num center">~ 25 nm</td></tr>
+      <tr><td><strong>Virus</strong></td><td class="num center">~ 100 nm (= 0,1 µm)</td></tr>
+      <tr><td><strong>Bactérie</strong> / mitochondrie</td><td class="num center">~ 1 µm</td></tr>
+      <tr><td>Cellule animale moyenne</td><td class="num center">~ 10 µm</td></tr>
+      <tr><td>Ovocyte humain</td><td class="num center">~ 100 µm (visible à l'œil nu !)</td></tr>
+    </tbody>
+  </table>
+
+  <div class="mnemo">
+    <span class="label">🧠 Mnémo échelles</span>
+    <strong>« VIRUS = nm (nano) ; BACTÉRIE = µm (micro) ; CELLULE = 10 µm »</strong>. Une bactérie est ~ 10× plus grosse qu'un virus, une cellule animale ~ 10× plus grosse qu'une bactérie.
+  </div>
+
+  <div class="auto-quiz">
+    <strong>Auto-quiz §7</strong> · 1) Qu'est-ce qui distingue essentiellement un virus d'un procaryote ? — 2) Quel groupe peut fixer l'azote atmosphérique ? — 3) Quelle est la différence entre saprophyte et parasite ? — 4) Une bactérie de 2 µm — combien de fois plus grosse qu'un virus de 100 nm ?
+    <br><em>Réponses : 1) absence de ribosomes — 2) seules certaines bactéries (Rhizobium, cyanobactéries) — 3) saprophyte = matière morte / parasite = hôte vivant — 4) 2 µm = 2000 nm → 20× plus grosse.</em>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SYNTHÈSE                                                     -->
+<!-- ============================================================ -->
+<div class="synthese">
+  <h4>📌 Synthèse — Les 10 points à retenir</h4>
+  <ul>
+    <li><strong>Vivant</strong> = au moins une cellule + métabolisme + reproduction + ADN. <strong>Virus = non vivant</strong> (acellulaire).</li>
+    <li><strong>Niveaux d'organisation</strong> (poupées russes) : atomes → molécules → organites → <strong>cellule</strong> → tissu → organe → système → organisme.</li>
+    <li><strong>Procaryote</strong> = sans noyau, ADN circulaire, ribosomes 70S, paroi en peptidoglycane (bactéries), unicellulaire, scissiparité.</li>
+    <li><strong>Eucaryote</strong> = avec noyau, organites à membrane, ADN linéaire, ribosomes 80S, mitose/méiose. Uni- ou pluricellulaire.</li>
+    <li><strong>Tous les procaryotes sont unicellulaires, mais pas l'inverse</strong> (paramécie = unicellulaire eucaryote).</li>
+    <li><strong>Virus</strong> = acellulaire, ADN <em>ou</em> ARN, capside ± enveloppe, <strong>pas de ribosomes</strong> = parasite obligatoire. Antibiotiques inefficaces.</li>
+    <li><strong>Animal</strong> : sans paroi, centrioles, hétérotrophe par ingestion. <strong>Végétal</strong> : paroi cellulosique, calottes polaires, chloroplastes, vacuole, autotrophe.</li>
+    <li><strong>3 domaines / 6 règnes</strong> : Bactéries · Archées · Protistes · Eumycètes · Végétaux · Animaux.</li>
+    <li><strong>Saprophyte</strong> (matière morte) ≠ <strong>parasite</strong> (hôte vivant). <strong>Fixation N₂</strong> = bactéries seulement.</li>
+    <li><strong>Échelles</strong> : virus ~ 100 nm, bactérie ~ 1 µm, cellule animale ~ 10 µm. Différence nm/µm = ×1000.</li>
+  </ul>
+</div>
+
+<!-- ============================================================ -->
+<!-- QCM                                                          -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 8 · Validation</div>
+  <h2 class="section-title">QCM d'application</h2>
+
+  <h3 class="subsection-title">Questions ARES de référence</h3>
+  <div>
+    <span class="qcm-pill">Q7-2022 (azote)</span>
+    <span class="qcm-pill">Q8-2022 (virus vs procaryote)</span>
+    <span class="qcm-pill">Q13-2022 (saprophyte)</span>
+    <span class="qcm-pill">Q22-2022 (azote bis)</span>
+    <span class="qcm-pill">Q2-2023 (échelles)</span>
+  </div>
+  <p style="margin-top:12px; font-size:14px;">→ Demande-moi la correction de n'importe laquelle.</p>
+
+  <h3 class="subsection-title">QCM nouveaux (rédigés sur le modèle ARES)</h3>
+
+  <!-- QCM 1 -->
+  <div class="qcm">
+    <div class="qcm-header">QCM A1-N1 · ⭐⭐</div>
+    <p class="qcm-question">Parmi les propositions suivantes, laquelle est <strong>fausse</strong> ?</p>
+    <ol class="qcm-options">
+      <li>Tous les procaryotes sont unicellulaires.</li>
+      <li>Toutes les cellules eucaryotes possèdent un noyau.</li>
+      <li>Tous les unicellulaires sont des procaryotes.</li>
+      <li>Tous les virus sont des parasites obligatoires.</li>
+    </ol>
+    <div class="qcm-answer">
+      <strong>Réponse : C — fausse.</strong>
+      Les unicellulaires peuvent être procaryotes (bactéries) <em>ou</em> eucaryotes (paramécie, levure, amibe). Le piège est classique : la phrase « tous les procaryotes sont unicellulaires » est vraie, mais sa réciproque est fausse.
+      A : vrai (les procaryotes connus sont tous unicellulaires).
+      B : vrai (par définition d'eucaryote = « vrai noyau »).
+      D : vrai (les virus n'ont pas de métabolisme propre).
+    </div>
+  </div>
+
+  <!-- QCM 2 -->
+  <div class="qcm">
+    <div class="qcm-header">QCM A1-N2 · ⭐⭐⭐</div>
+    <p class="qcm-question">Une cellule possède une paroi de cellulose, une grande vacuole centrale, des chloroplastes mais pas de centrioles. À quelle catégorie appartient-elle ?</p>
+    <ol class="qcm-options">
+      <li>Cellule bactérienne</li>
+      <li>Cellule animale</li>
+      <li>Cellule fongique (champignon)</li>
+      <li>Cellule végétale</li>
+    </ol>
+    <div class="qcm-answer">
+      <strong>Réponse : D — cellule végétale.</strong>
+      Les 4 caractéristiques cumulées sont la signature d'une cellule végétale eucaryote. Les bactéries ont bien une paroi (en peptidoglycane, pas en cellulose) mais pas de chloroplaste ni de noyau. Les champignons ont une paroi en chitine (pas cellulose) et pas de chloroplaste.
+      <em>Piège : la « paroi » seule ne suffit pas à identifier une cellule végétale, il faut combiner les indices.</em>
+    </div>
+  </div>
+
+  <!-- QCM 3 -->
+  <div class="qcm">
+    <div class="qcm-header">QCM A1-N3 · ⭐⭐⭐</div>
+    <p class="qcm-question">Une infirmière prescrit des antibiotiques à un patient atteint d'un rhume viral. Quelle réflexion physiopathologique justifie pourquoi ce traitement est inadapté ?</p>
+    <ol class="qcm-options">
+      <li>Les virus possèdent leurs propres ribosomes 70S, identiques à ceux des bactéries, et sont donc résistants aux antibiotiques.</li>
+      <li>Les virus n'ont pas de structures ciblées par les antibiotiques (pas de paroi, pas de ribosomes propres).</li>
+      <li>Les antibiotiques détruisent l'ADN viral mais pas l'ARN viral.</li>
+      <li>Les virus se multiplient hors des cellules, là où les antibiotiques ne pénètrent pas.</li>
+    </ol>
+    <div class="qcm-answer">
+      <strong>Réponse : B.</strong>
+      Les antibiotiques ciblent des structures bactériennes spécifiques (peptidoglycane de la paroi, ribosomes 70S, ADN gyrase…). Les virus n'ont <em>aucune</em> de ces structures : pas de paroi, pas de ribosomes propres, pas d'ADN gyrase. Donc les antibiotiques sont mécaniquement inefficaces.
+      A : faux (les virus n'ont pas de ribosomes du tout).
+      C : faux (les antibiotiques ne détruisent pas l'ADN viral).
+      D : faux (les virus se multiplient à l'<em>intérieur</em> des cellules).
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- POUR ALLER PLUS LOIN                                         -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 9 · Approfondissement</div>
+  <h2 class="section-title">Pour aller plus loin</h2>
+
+  <div class="ressources">
+    <strong>Vidéos et animations</strong>
+    • <strong>Hans Bio</strong> — « Virus vs Bactéries : différences essentielles » (~8 min).<br>
+    • <strong>Khan Academy</strong> — section « Comparaison cellules procaryotes / eucaryotes » + « Structure des virus ».<br>
+    • <strong>Institut Pasteur</strong> — pages microbiologie et virologie (très complètes pour la culture générale médicale).<br>
+  </div>
+
+  <div class="ressources" style="margin-top:14px;">
+    <strong>Lectures</strong>
+    • PDF UCL Bio Module A — chapitre 1 « Le vivant ».<br>
+    • <strong>MNHN</strong> — pages sur la classification du vivant (3 domaines, règnes).<br>
+  </div>
+
+  <div class="ressources" style="margin-top:14px;">
+    <strong>Stratégie de révision A1 (60 min)</strong>
+    • Lecture du cours + Hans Bio sur les virus (15 min).<br>
+    • Reproduction du tableau procaryote/eucaryote et animal/végétal à la main (20 min).<br>
+    • Refaire les 5 QCM ARES + 3 nouveaux (25 min, chronométrés à 60 s par question).<br>
+    • <strong>Pont vers A2</strong> : tu vas pouvoir attaquer la structure de l'ADN avec des fondations claires.
+  </div>
+</section>
+
+<hr class="fancy">
+
+<p style="text-align:center; color:var(--muted); font-size:13px; margin-top:30px;">
+  <em>Cours A1 · Le vivant — Coach pédagogique ARES Bio 2026<br>
+  Sources : PDFs UCL Bio Module A, rapport stratégique 2022–2025, BDD QCM ARES.</em>
+</p>
+
+</div>
+</body>
+</html>

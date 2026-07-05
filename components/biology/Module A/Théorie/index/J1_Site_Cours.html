@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>J1 — Le Vivant & Classification | ARES 2026</title>
+<style>
+  /* ========== RESET & BASE ========== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  :root {
+    --bg: #FAFAF7;
+    --bg-card: #FFFFFF;
+    --bg-soft: #F1EFE8;
+    --ink: #1F1F1D;
+    --ink-soft: #4A4A47;
+    --muted: #8A8A85;
+    --line: rgba(0,0,0,0.08);
+    --line-strong: rgba(0,0,0,0.18);
+    
+    --primary: #2E75B6;
+    --primary-soft: #E6F1FB;
+    --accent: #0F6E56;
+    --accent-soft: #E1F5EE;
+    --warn: #BA7517;
+    --warn-soft: #FAEEDA;
+    --danger: #A32D2D;
+    --danger-soft: #FCEBEB;
+    --mnemo: #534AB7;
+    --mnemo-soft: #EEEDFE;
+    
+    --font-display: Georgia, 'Times New Roman', serif;
+    --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    --font-mono: 'SF Mono', Menlo, Consolas, monospace;
+    
+    --radius: 12px;
+    --radius-sm: 8px;
+    --shadow-soft: 0 1px 3px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.04);
+    --shadow-card: 0 2px 8px rgba(0,0,0,0.06), 0 12px 32px rgba(0,0,0,0.06);
+  }
+  
+  body {
+    font-family: var(--font-body);
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.65;
+    font-size: 16px;
+    min-height: 100vh;
+  }
+  
+  /* ========== HEADER ========== */
+  .hero {
+    background: linear-gradient(135deg, #2E75B6 0%, #0F6E56 100%);
+    color: white;
+    padding: 48px 32px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(255,255,255,0.08) 0%, transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(255,255,255,0.06) 0%, transparent 35%);
+    pointer-events: none;
+  }
+  .hero-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .hero-eyebrow {
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    opacity: 0.85;
+    margin-bottom: 14px;
+    font-weight: 500;
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(34px, 5vw, 52px);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+  }
+  .hero p {
+    font-size: 18px;
+    opacity: 0.92;
+    max-width: 640px;
+  }
+  .hero-meta {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-top: 28px;
+    font-size: 14px;
+    opacity: 0.85;
+  }
+  .hero-meta span::before {
+    content: "→ ";
+    opacity: 0.6;
+    margin-right: 4px;
+  }
+  
+  /* ========== TABS ========== */
+  .tabs-wrap {
+    max-width: 1100px;
+    margin: -40px auto 0;
+    padding: 0 32px;
+    position: relative;
+    z-index: 2;
+  }
+  .tabs {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
+    display: flex;
+    gap: 0;
+    padding: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex: 1 1 auto;
+    min-width: 130px;
+    padding: 14px 18px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink-soft);
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .tab-btn:hover {
+    background: var(--bg-soft);
+    color: var(--ink);
+  }
+  .tab-btn.active {
+    background: var(--ink);
+    color: white;
+  }
+  .tab-icon {
+    font-size: 16px;
+  }
+  
+  /* ========== MAIN ========== */
+  main {
+    max-width: 1100px;
+    margin: 32px auto 80px;
+    padding: 0 32px;
+  }
+  
+  .panel {
+    display: none;
+    animation: fadeIn 0.35s ease;
+  }
+  .panel.active {
+    display: block;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  /* ========== TYPOGRAPHY ========== */
+  .panel h2 {
+    font-family: var(--font-display);
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 32px 0 12px;
+    letter-spacing: -0.01em;
+  }
+  .panel h2:first-child { margin-top: 0; }
+  .panel h3 {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--ink);
+    margin: 28px 0 10px;
+  }
+  .panel h4 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ink);
+    margin: 20px 0 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .panel p { margin-bottom: 14px; color: var(--ink-soft); }
+  .panel p strong, .panel li strong { color: var(--ink); font-weight: 600; }
+  .lead {
+    font-size: 18px;
+    color: var(--ink);
+    margin-bottom: 24px;
+    line-height: 1.55;
+  }
+  
+  /* ========== CARD ========== */
+  .card {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    padding: 28px;
+    margin: 20px 0;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid var(--line);
+  }
+  
+  /* ========== CALLOUTS ========== */
+  .callout {
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin: 20px 0;
+    border-left: 4px solid;
+  }
+  .callout-title {
+    font-weight: 600;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+  }
+  .callout-title .icon { font-size: 20px; }
+  .callout p { margin-bottom: 6px; color: inherit; }
+  .callout ul { margin-left: 18px; }
+  .callout li { margin-bottom: 4px; }
+  
+  .callout-warn {
+    background: var(--warn-soft);
+    border-color: var(--warn);
+    color: #5C3909;
+  }
+  .callout-info {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: #0C447C;
+  }
+  .callout-success {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: #04342C;
+  }
+  .callout-danger {
+    background: var(--danger-soft);
+    border-color: var(--danger);
+    color: #501313;
+  }
+  .callout-mnemo {
+    background: var(--mnemo-soft);
+    border-color: var(--mnemo);
+    color: #26215C;
+  }
+  
+  /* ========== TABLE ========== */
+  .table-wrap {
+    overflow-x: auto;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    margin: 20px 0;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  thead {
+    background: var(--ink);
+    color: white;
+  }
+  th {
+    text-align: left;
+    padding: 14px 16px;
+    font-weight: 500;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  td {
+    padding: 14px 16px;
+    border-top: 1px solid var(--line);
+    vertical-align: top;
+  }
+  tbody tr:nth-child(even) { background: #FAFAF7; }
+  tbody tr:hover { background: #F1EFE8; }
+  
+  /* ========== SCHEMA ========== */
+  .schema {
+    background: white;
+    border-radius: var(--radius);
+    padding: 24px;
+    margin: 24px 0;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid var(--line);
+  }
+  .schema img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: var(--radius-sm);
+  }
+  .schema-caption {
+    font-size: 13px;
+    color: var(--muted);
+    text-align: center;
+    margin-top: 12px;
+    font-style: italic;
+  }
+  
+  /* ========== MNEMO BIG ========== */
+  .mnemo-big {
+    background: linear-gradient(135deg, var(--mnemo-soft) 0%, #F4F2FE 100%);
+    border-radius: var(--radius);
+    padding: 32px;
+    margin: 20px 0;
+    text-align: center;
+    border: 2px solid var(--mnemo);
+  }
+  .mnemo-big .label {
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--mnemo);
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .mnemo-big .formula {
+    font-family: var(--font-display);
+    font-size: 38px;
+    font-weight: 700;
+    color: var(--mnemo);
+    margin-bottom: 16px;
+    letter-spacing: 0.02em;
+  }
+  .mnemo-big .detail {
+    color: #3C3489;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  
+  /* ========== FLASHCARD ========== */
+  .flashcard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    margin: 24px 0;
+  }
+  .flashcard {
+    perspective: 1000px;
+    height: 200px;
+    cursor: pointer;
+  }
+  .flashcard-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-style: preserve-3d;
+  }
+  .flashcard.flipped .flashcard-inner {
+    transform: rotateY(180deg);
+  }
+  .flashcard-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    border-radius: var(--radius);
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-shadow: var(--shadow-soft);
+  }
+  .flashcard-front {
+    background: var(--bg-card);
+    border: 2px solid var(--line);
+    color: var(--ink);
+    font-weight: 500;
+    font-size: 15px;
+  }
+  .flashcard-back {
+    background: var(--accent);
+    color: white;
+    transform: rotateY(180deg);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .flashcard-hint {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    opacity: 0.5;
+  }
+  
+  /* ========== BLOCS PLAN ========== */
+  .blocs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin: 24px 0;
+  }
+  .bloc {
+    border-radius: var(--radius);
+    padding: 24px;
+    border-top: 4px solid;
+  }
+  .bloc h3 {
+    margin: 0 0 12px 0;
+    font-size: 18px;
+  }
+  .bloc-time {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  .bloc ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 12px;
+  }
+  .bloc li {
+    padding: 6px 0;
+    font-size: 14px;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+  }
+  .bloc li::before {
+    content: "✓ ";
+    margin-right: 6px;
+    font-weight: bold;
+  }
+  .bloc-a { background: var(--primary-soft); border-color: var(--primary); color: #0C447C; }
+  .bloc-b { background: var(--accent-soft); border-color: var(--accent); color: #04342C; }
+  .bloc-c { background: var(--warn-soft); border-color: var(--warn); color: #5C3909; }
+  
+  /* ========== HIGHLIGHT ========== */
+  .pill {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--bg-soft);
+    color: var(--ink);
+  }
+  .pill-success { background: var(--accent-soft); color: var(--accent); }
+  .pill-warn { background: var(--warn-soft); color: var(--warn); }
+  .pill-danger { background: var(--danger-soft); color: var(--danger); }
+  
+  ul.clean { list-style: none; padding-left: 0; }
+  ul.clean li {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  ul.clean li:last-child { border: none; }
+  ul.clean li::before {
+    content: "▸ ";
+    color: var(--primary);
+    font-weight: bold;
+    margin-right: 6px;
+  }
+  
+  /* ========== FOOTER ========== */
+  footer {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--muted);
+    font-size: 13px;
+    border-top: 1px solid var(--line);
+    margin-top: 60px;
+  }
+  
+  /* ========== RESPONSIVE ========== */
+  @media (max-width: 640px) {
+    .hero { padding: 32px 20px 60px; }
+    .hero h1 { font-size: 28px; }
+    .tabs-wrap, main { padding: 0 16px; }
+    .tab-btn { min-width: 100px; padding: 10px 12px; font-size: 13px; }
+    .card { padding: 20px; }
+    .panel h2 { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+<style>
+.ares-nav{position:sticky;top:0;z-index:99999;background:rgba(255,255,255,0.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,0,0,0.09);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;}
+.ares-nav-inner{max-width:1100px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.ares-nav-home{font-weight:700;font-size:15px;color:#1F1F1D;text-decoration:none;letter-spacing:-0.01em;}
+.ares-nav-links{display:flex;gap:4px;flex-wrap:wrap;}
+.ares-nav-links a{font-size:13.5px;font-weight:600;color:#4A4A47;text-decoration:none;padding:6px 14px;border-radius:999px;transition:all .15s ease;}
+.ares-nav-links a:hover{background:rgba(0,0,0,0.06);color:#1F1F1D;}
+.ares-nav-links a.active{background:#1F1F1D;color:#fff;}
+@media (max-width:600px){.ares-nav-inner{padding:8px 16px;}.ares-nav-home{font-size:14px;}.ares-nav-links a{padding:5px 10px;font-size:12.5px;}}
+</style>
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="../../../index.html">🧬 Biologie · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../../../../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <a href="../../../index.html">Accueil</a>
+    <a href="Index.html" class="active">Module A</a>
+    <a href="../../../Module%20B/Theorie/index.html">Module B</a>
+    <a href="../../../Module%20C/Theory/index.html">Module C</a>
+  </div>
+</div></nav>
+
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Module A · Biologie cellulaire · J1</div>
+    <h1>Le Vivant & Classification</h1>
+    <p>Tout ce qu'il faut maîtriser pour la première journée de ta préparation au concours ARES Médecine/Dentisterie.</p>
+    <div class="hero-meta">
+      <span>Durée estimée : 5–6 h</span>
+      <span>Méthode 3R</span>
+      <span>Niveau débutant</span>
+    </div>
+  </div>
+</header>
+
+<div class="tabs-wrap">
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="cours" role="tab"><span class="tab-icon">📖</span>Cours</button>
+    <button class="tab-btn" data-tab="schemas" role="tab"><span class="tab-icon">🎨</span>Schémas</button>
+    <button class="tab-btn" data-tab="mnemos" role="tab"><span class="tab-icon">🧠</span>Mnémos</button>
+    <button class="tab-btn" data-tab="flashcards" role="tab"><span class="tab-icon">🃏</span>Flashcards</button>
+    <button class="tab-btn" data-tab="plan" role="tab"><span class="tab-icon">🎯</span>Plan du jour</button>
+  </nav>
+</div>
+
+<main>
+
+<!-- ============ COURS ============ -->
+<section class="panel active" id="cours" role="tabpanel">
+
+<h2>1.1 — Définition et frontière du vivant</h2>
+<p class="lead">La <strong>biologie</strong> (du grec <em>bios</em> = vie, <em>logos</em> = science) étudie le vivant. Aucune définition unique ne suffit : on définit le vivant par <strong>un faisceau de propriétés</strong>.</p>
+
+<p>Une voiture consomme de l'énergie et bouge, mais elle ne se reproduit pas, ne maintient pas son homéostasie, n'évolue pas — elle n'est donc pas vivante.</p>
+
+<h2>1.2 — Les 8 propriétés du vivant</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>#</th><th>Propriété</th><th>Définition</th><th>Exemple</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><strong>Tendance vers l'ordre</strong></td><td>Cellules organisées</td><td>Tissus, organes</td></tr>
+<tr><td>2</td><td><strong>Utilisation d'énergie</strong></td><td>Réactions chimiques</td><td>Respiration, photosynthèse</td></tr>
+<tr><td>3</td><td><strong>Homéostasie</strong></td><td>Maintien des paramètres internes</td><td>Glycémie, T° corporelle</td></tr>
+<tr><td>4</td><td><strong>Croissance</strong></td><td>Pilotée génétiquement</td><td>Embryon → adulte</td></tr>
+<tr><td>5</td><td><strong>Reproduction</strong></td><td>Sexuée ou asexuée</td><td>Scissiparité, parthénogenèse</td></tr>
+<tr><td>6</td><td><strong>Évolution</strong></td><td>Adaptation sur les générations</td><td>Dérive génétique</td></tr>
+<tr><td>7</td><td><strong>Mouvement</strong></td><td>Actif ou passif</td><td>Cils, contraction</td></tr>
+<tr><td>8</td><td><strong>Réaction aux stimuli</strong></td><td>Réponse à l'environnement</td><td>Réflexe pupillaire</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="callout callout-warn">
+  <div class="callout-title"><span class="icon">⚠️</span>Piège ARES classique</div>
+  <p>Si <strong>une</strong> propriété manque, l'organisme peut <strong>rester vivant</strong> :</p>
+  <ul>
+    <li>Mulet stérile → pas de reproduction, mais bien vivant</li>
+    <li>Tardigrade en cryptobiose → pas d'utilisation d'énergie temporaire</li>
+    <li>Adulte qui ne grandit plus → pas de croissance</li>
+  </ul>
+  <p style="margin-top:10px;"><strong>3 fonctions essentielles à la survie immédiate :</strong> Nutrition · Respiration · Excrétion</p>
+</div>
+
+<h2>1.3 — Les niveaux d'organisation</h2>
+<p>Modèle des <strong>« poupées russes »</strong> : chaque niveau intègre les précédents.</p>
+<p style="font-size:15px; background:var(--bg-soft); padding:14px 18px; border-radius:var(--radius-sm); font-family:var(--font-mono);">
+  Atome → Molécule → Organite → <strong style="color:var(--accent);">Cellule</strong> → Tissu → Organe → Système → Organisme
+</p>
+
+<div class="callout callout-info">
+  <div class="callout-title"><span class="icon">💡</span>À retenir absolument</div>
+  <ul>
+    <li>La <strong>cellule</strong> est le plus petit niveau qui constitue déjà un être vivant</li>
+    <li>Un <strong>organite</strong> seul N'EST PAS vivant</li>
+    <li>Le corps humain compte <strong>12 systèmes</strong>/appareils</li>
+  </ul>
+</div>
+
+<h2>1.4 — La taxinomie : classer le vivant</h2>
+<p>La <strong>taxinomie</strong> classe les organismes en <strong>9 niveaux</strong> hiérarchiques :</p>
+
+<div class="card" style="text-align:center; font-family:var(--font-mono); font-size:15px;">
+  Domaine → Règne → Embranchement → Classe → Ordre → Famille → Genre → Espèce → Race/Variété
+</div>
+
+<div class="callout callout-mnemo">
+  <div class="callout-title"><span class="icon">🧠</span>Mnémo officiel UCL</div>
+  <p style="font-size:18px; font-weight:600; text-align:center;">« <span style="color:var(--mnemo);">Reste En Classe Ou Fais Grandes Études</span> »</p>
+  <p style="text-align:center; margin-top:8px;">R-E-C-O-F-G-E (Domaine sous-entendu en tête)</p>
+</div>
+
+<h4>Pièges importants</h4>
+<ul class="clean">
+  <li><strong>Race</strong> → animaux uniquement</li>
+  <li><strong>Variété</strong> → plantes uniquement</li>
+  <li><strong>Ethnies</strong> → humains (PAS de race chez l'Homme !)</li>
+</ul>
+<p>Exemple complet : Eucaryote → Animal → Cordé → Mammifère → Carnivore → Ursidé → <em>Ursus americanus</em> (ours noir)</p>
+
+<h2>1.5 — Les 3 domaines & 6 règnes</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Domaine</th><th>Règne(s)</th><th>Caractéristiques</th></tr></thead>
+<tbody>
+<tr><td><strong>Bactéries</strong></td><td>Bactéries</td><td>Procaryotes unicellulaires</td></tr>
+<tr><td><strong>Archéobactéries</strong></td><td>Archées</td><td>Procaryotes extrêmophiles</td></tr>
+<tr><td rowspan="4"><strong>Eucaryotes</strong></td><td>Animaux</td><td>Hétérotrophes par ingestion</td></tr>
+<tr><td>Végétaux</td><td>Autotrophes photosynthétiques</td></tr>
+<tr><td>Eumycètes</td><td>Saprophytes décomposeurs</td></tr>
+<tr><td>Protistes</td><td>Uni/pluricellulaires « fourre-tout »</td></tr>
+</tbody>
+</table>
+</div>
+
+<h4>Vocabulaire-clé</h4>
+<ul class="clean">
+  <li><strong>Monères</strong> = ancien terme = procaryotes (bactéries + archées)</li>
+  <li><strong>Procaryote</strong> = sans noyau ; <strong>Eucaryote</strong> = avec noyau</li>
+  <li><strong>Autotrophe</strong> = produit sa matière organique</li>
+  <li><strong>Hétérotrophe</strong> = la consomme</li>
+  <li><strong>Saprophyte</strong> = décompose la matière morte</li>
+</ul>
+
+<h2>1.6 — Cellule animale vs végétale</h2>
+<p>Les deux sont <strong>eucaryotes</strong>, mais la cellule végétale possède 3 spécificités :</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Caractéristique</th><th>Animale</th><th>Végétale</th></tr></thead>
+<tbody>
+<tr><td>Paroi cellulosique</td><td><span class="pill pill-danger">Absente</span></td><td><span class="pill pill-success">Rigide</span></td></tr>
+<tr><td>Vacuole large</td><td><span class="pill pill-danger">Absente</span></td><td><span class="pill pill-success">Stockage</span></td></tr>
+<tr><td>Chloroplastes</td><td><span class="pill pill-danger">Absents</span></td><td><span class="pill pill-success">Photosynthèse</span></td></tr>
+<tr><td>Centrosome (2 centrioles ⊥)</td><td><span class="pill pill-success">Présent</span></td><td><span class="pill pill-danger">Calottes polaires</span></td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="callout callout-mnemo">
+  <div class="callout-title"><span class="icon">🧠</span>Mnémo VPC</div>
+  <p>La <strong>Végétale</strong> a en <strong>Plus</strong> : <strong>V</strong>acuole, <strong>P</strong>aroi, <strong>C</strong>hloroplastes</p>
+</div>
+
+<h2>1.7 — Monères et virus</h2>
+
+<h3>Bactéries (procaryotes)</h3>
+<ul class="clean">
+  <li>Petite taille (~µm), forme variable</li>
+  <li><strong>ADN circulaire</strong> + plasmides</li>
+  <li><strong>Paroi</strong> présente (différente des végétaux !)</li>
+  <li>Capsule, flagelle, pili : <strong>pas toujours</strong> présents</li>
+</ul>
+
+<h3>Virus — point clé du concours</h3>
+<div class="callout callout-danger">
+  <div class="callout-title"><span class="icon">🦠</span>Caractéristiques essentielles</div>
+  <ul>
+    <li><strong>Acellulaire</strong> (organisation, pas organisme !)</li>
+    <li><strong>ADN OU ARN</strong>, jamais les deux (simple ou double brin)</li>
+    <li><strong>Parasites intracellulaires obligatoires</strong></li>
+    <li>Taille : 10–400 nm (microscope électronique)</li>
+    <li>2 états : <strong>virion</strong> (extracellulaire, capside) / <strong>virus</strong> (intracellulaire)</li>
+    <li>Spécifiques d'un type cellulaire = <strong>spectre d'hôte</strong></li>
+  </ul>
+</div>
+
+</section>
+
+<!-- ============ SCHEMAS ============ -->
+<section class="panel" id="schemas" role="tabpanel">
+  <h2>Schémas visuels</h2>
+  <p class="lead">Trois schémas-clés à mémoriser. Ferme les yeux après chaque visualisation et essaie de redessiner mentalement.</p>
+
+  <div class="schema">
+    <h3 style="margin-top:0; text-align:center;">1. Niveaux d'organisation du vivant</h3>
+    <img src="schema1_niveaux.png" alt="Niveaux d'organisation">
+    <p class="schema-caption">La cellule marque la frontière du vivant. Tout ce qui est en-dessous (atome, molécule, organite) n'est pas vivant.</p>
+  </div>
+
+  <div class="schema">
+    <h3 style="margin-top:0; text-align:center;">2. Trois domaines & six règnes</h3>
+    <img src="schema2_classification.png" alt="Classification du vivant">
+    <p class="schema-caption">Mnémo BAAVEP : Bactéries · Archées · Animaux · Végétaux · Eumycètes · Protistes</p>
+  </div>
+
+  <div class="schema">
+    <h3 style="margin-top:0; text-align:center;">3. Cellule animale vs végétale</h3>
+    <img src="schema3_cellules.png" alt="Comparaison cellules">
+    <p class="schema-caption">La végétale a en PLUS : Vacuole, Paroi, Chloroplastes (mnémo VPC)</p>
+  </div>
+</section>
+
+<!-- ============ MNÉMOS ============ -->
+<section class="panel" id="mnemos" role="tabpanel">
+  <h2>Astuces mnémotechniques</h2>
+  <p class="lead">5 mnémos puissants à graver dans ta tête. Réécris-les chaque matin pendant 1 semaine.</p>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 1 — Classification (9 niveaux)</div>
+    <div class="formula">RECOFGE</div>
+    <div class="detail">« <em>Reste En Classe Ou Fais Grandes Études</em> »<br>Règne · Embranchement · Classe · Ordre · Famille · Genre · Espèce<br><small>(Domaine sous-entendu en tête)</small></div>
+  </div>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 2 — 8 propriétés du vivant</div>
+    <div class="formula">HUTCRREM</div>
+    <div class="detail">Homéostasie · Utilisation d'énergie · Tendance à l'ordre · Croissance · Reproduction · Réaction aux stimuli · Évolution · Mouvement</div>
+  </div>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 3 — Les 6 règnes</div>
+    <div class="formula">BAAVEP</div>
+    <div class="detail"><strong>B</strong>actéries · <strong>A</strong>rchées · <strong>A</strong>nimaux · <strong>V</strong>égétaux · <strong>E</strong>umycètes · <strong>P</strong>rotistes</div>
+  </div>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 4 — Cellule végétale</div>
+    <div class="formula">VPC</div>
+    <div class="detail">Ce que la <strong>V</strong>égétale a en <strong>P</strong>lus :<br><strong>V</strong>acuole, <strong>P</strong>aroi, <strong>C</strong>hloroplastes</div>
+  </div>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 5 — Caractéristiques d'un virus</div>
+    <div class="formula">PARC-A</div>
+    <div class="detail"><strong>P</strong>arasite · <strong>A</strong>cellulaire · <strong>R</strong>éplication chez l'hôte · <strong>C</strong>apside · <strong>A</strong>DN OU ARN (jamais les 2)</div>
+  </div>
+</section>
+
+<!-- ============ FLASHCARDS ============ -->
+<section class="panel" id="flashcards" role="tabpanel">
+  <h2>Flashcards interactives</h2>
+  <p class="lead">Clique sur une carte pour révéler la réponse. Idéal pour réviser rapidement avant les QCM.</p>
+
+  <div class="flashcard-grid" id="flashcardGrid"></div>
+
+  <div class="callout callout-info" style="margin-top:32px;">
+    <div class="callout-title"><span class="icon">📥</span>Pour Anki</div>
+    <p>Le pack CSV est disponible dans le document Word d'archivage. Importe-le avec <code>;</code> comme séparateur, type « Basique », champs « Allow HTML ».</p>
+  </div>
+</section>
+
+<!-- ============ PLAN ============ -->
+<section class="panel" id="plan" role="tabpanel">
+  <h2>Plan de ta journée — méthode 3R</h2>
+  <p class="lead">5 à 6 heures de travail réparties en 3 blocs distincts. Respecte l'ordre : <strong>Découverte → Mémorisation → Application</strong>.</p>
+
+  <div class="blocs">
+    <div class="bloc bloc-a">
+      <div class="bloc-time">2 heures</div>
+      <h3>Bloc A — Découverte</h3>
+      <ul>
+        <li>Lire le cours en entier</li>
+        <li>Étudier les 3 schémas</li>
+        <li>Noter les 5 mnémos au cahier</li>
+        <li>Regarder 1 vidéo YouTube</li>
+      </ul>
+    </div>
+    <div class="bloc bloc-b">
+      <div class="bloc-time">1h30</div>
+      <h3>Bloc B — Mémorisation</h3>
+      <ul>
+        <li>Importer les flashcards Anki</li>
+        <li>2 passes complètes du paquet</li>
+        <li>Réécrire VPC, BAAVEP, RECOFGE</li>
+        <li>Réciter les 8 propriétés à voix haute</li>
+      </ul>
+    </div>
+    <div class="bloc bloc-c">
+      <div class="bloc-time">1–2 heures</div>
+      <h3>Bloc C — Application</h3>
+      <ul>
+        <li>15 QCM sans le cours (chrono 20 min)</li>
+        <li>Corriger avec le corrigé détaillé</li>
+        <li>Noter les pièges</li>
+        <li>Refaire les QCM ratés</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout callout-danger">
+    <div class="callout-title"><span class="icon">⚡</span>Stratégie ARES (-0,33 par mauvaise réponse)</div>
+    <ul>
+      <li><strong>Hésite entre 2 sans intuition ?</strong> Ne réponds pas (espérance = 0)</li>
+      <li><strong>Tu peux éliminer 2 propositions ?</strong> Réponds (espérance = +0,33)</li>
+      <li>Méfie-toi des mots absolus : « toujours », « jamais », « obligatoirement »</li>
+      <li>Lis chaque proposition jusqu'au bout avant de cocher</li>
+    </ul>
+  </div>
+
+  <div class="callout callout-info">
+    <div class="callout-title"><span class="icon">📺</span>Vidéos YouTube recommandées</div>
+    <ul>
+      <li><strong>« La classification du vivant »</strong> — SVT Easy (~10 min)</li>
+      <li><strong>« Cellule animale vs végétale »</strong> — Paul Olivier SVT (~8 min)</li>
+      <li><strong>« Les virus »</strong> — C'est Pas Sorcier (~15 min)</li>
+    </ul>
+  </div>
+
+  <div style="text-align:center; margin-top:40px;">
+    <p style="font-size:18px; color:var(--accent); font-weight:600;">💪 Quand tu as bouclé ton J1, ouvre le QCM interactif ci-dessous</p>
+    <a href="J1_QCM_Interactif.html" style="display:inline-block; margin-top:16px; padding:14px 28px; background:var(--accent); color:white; text-decoration:none; border-radius:var(--radius-sm); font-weight:600;">Lancer le QCM →</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  J1 — Le Vivant & Classification · Module A · Concours ARES Médecine/Dentisterie 2026
+</footer>
+
+<script>
+// === TABS ===
+const tabBtns = document.querySelectorAll('.tab-btn');
+const panels = document.querySelectorAll('.panel');
+
+tabBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const target = btn.dataset.tab;
+    tabBtns.forEach(b => b.classList.toggle('active', b === btn));
+    panels.forEach(p => p.classList.toggle('active', p.id === target));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+
+// === FLASHCARDS ===
+const flashcards = [
+  ["Définition de la biologie", "Science qui étudie le vivant (gr. bios = vie, logos = science)"],
+  ["Mnémo classification (9 niveaux)", "Reste En Classe Ou Fais Grandes Études — D, R, E, C, O, F, G, E, R/V"],
+  ["Les 3 domaines du vivant", "Bactéries · Archéobactéries · Eucaryotes"],
+  ["Les 6 règnes du vivant", "BAAVEP : Bactéries, Archées, Animaux, Végétaux, Eumycètes, Protistes"],
+  ["Définition d'un autotrophe", "Organisme qui produit sa propre matière organique (ex : végétaux)"],
+  ["Définition d'un hétérotrophe", "Organisme qui consomme la matière organique d'autres êtres"],
+  ["Définition d'un saprophyte", "Hétérotrophe par décomposition (ex : champignons/eumycètes)"],
+  ["Les 8 propriétés du vivant", "HUTCRREM : Homéostasie, Énergie, Tendance ordre, Croissance, Reproduction, Évolution, Mouvement, Réaction stimuli"],
+  ["3 fonctions essentielles à la survie", "Nutrition · Respiration · Excrétion"],
+  ["Niveaux d'organisation", "Atome → Molécule → Organite → Cellule → Tissu → Organe → Système → Organisme"],
+  ["Plus petit niveau du vivant", "La CELLULE (organite seul = pas vivant)"],
+  ["Nombre de systèmes humains", "12 systèmes/appareils"],
+  ["3 spécificités cellule végétale (VPC)", "Vacuole large · Paroi cellulosique · Chloroplastes"],
+  ["Spécificité cellule animale", "Centrosome avec 2 centrioles perpendiculaires"],
+  ["Définition d'un virus (PARC-A)", "Acellulaire, ADN OU ARN (jamais les 2), parasite intracellulaire obligatoire"],
+  ["Différence virion / virus", "Virion = extracellulaire (capside) · Virus = intracellulaire"],
+  ["Taille des virus", "10 à 400 nm (microscope électronique)"],
+  ["Caractéristiques bactéries", "Procaryotes, ADN circulaire + plasmides, paroi présente"],
+  ["Synonyme de monères", "Procaryotes (bactéries + archées) — terme ancien"],
+  ["Race vs variété vs ethnie", "Race = animaux · Variété = plantes · Ethnie = humains"],
+  ["Définition homéostasie", "Maintien constant des paramètres internes (T°, glycémie, pH, ions)"],
+  ["Spectre d'hôte d'un virus", "Type(s) de cellule(s) infectable(s) — ex : VIH → lymphocytes T"]
+];
+
+const grid = document.getElementById('flashcardGrid');
+flashcards.forEach(([front, back]) => {
+  const card = document.createElement('div');
+  card.className = 'flashcard';
+  card.innerHTML = `
+    <div class="flashcard-inner">
+      <div class="flashcard-face flashcard-front">
+        <span class="flashcard-hint">Clic pour retourner</span>
+        ${front}
+      </div>
+      <div class="flashcard-face flashcard-back">${back}</div>
+    </div>
+  `;
+  card.addEventListener('click', () => card.classList.toggle('flipped'));
+  grid.appendChild(card);
+});
+</script>
+
+</body>
+</html>

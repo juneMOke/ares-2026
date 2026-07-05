@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Concours ARES 2026 — Toutes les matières</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..900,0..100;1,9..144,300..900,0..100&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --bg:#FAF7F1; --card:#FFFFFF; --ink:#1A1712; --ink-soft:#3D3833; --muted:#7A736B; --faint:#B5AEA4;
+    --rule:rgba(26,22,18,0.10); --rule-soft:rgba(26,22,18,0.05);
+    --shadow:0 1px 2px rgba(26,22,18,.05),0 6px 20px rgba(26,22,18,.05);
+    --shadow-lg:0 6px 16px rgba(26,22,18,.08),0 28px 56px rgba(26,22,18,.10);
+    --bio:#1D9E75; --bio-2:#2E7D5B;
+    --chem:#1B3A4B; --chem-2:#2D5366;
+    --math:#B5862A; --math-2:#9A6E1E;
+    --serif:'Fraunces',Georgia,serif; --sans:'IBM Plex Sans',system-ui,sans-serif; --mono:'IBM Plex Mono',monospace;
+  }
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh;
+    background-image:radial-gradient(circle at 12% 6%,rgba(29,158,117,0.05) 0%,transparent 42%),radial-gradient(circle at 88% 12%,rgba(27,58,75,0.05) 0%,transparent 45%),radial-gradient(circle at 60% 96%,rgba(181,134,42,0.05) 0%,transparent 45%)}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 clamp(1.25rem,4vw,2.5rem)}
+
+  /* ===== HERO ===== */
+  header{padding:clamp(3.2rem,8vw,6rem) 0 2.8rem;position:relative}
+  header::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--bio),var(--chem),var(--math))}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
+  .countdown{display:inline-block;background:#fff;border:1px solid var(--rule);padding:7px 16px;border-radius:999px;font-size:13px;font-weight:600;margin-bottom:22px;box-shadow:var(--shadow)}
+  header h1{font-family:var(--serif);font-size:clamp(42px,7.5vw,80px);font-weight:600;line-height:1.0;letter-spacing:-0.025em;margin-bottom:20px}
+  header h1 em{font-style:italic;font-weight:300;color:var(--chem)}
+  .lede{font-size:19px;color:var(--ink-soft);max-width:680px;margin-bottom:30px}
+  .stats{display:flex;gap:36px;flex-wrap:wrap}
+  .stat b{font-family:var(--serif);font-size:36px;font-weight:600;line-height:1;display:block}
+  .stat small{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-top:6px;display:block}
+
+  /* ===== SUBJECT CARDS ===== */
+  main{padding:20px 0 70px}
+  .subjects{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+  .subj{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--rule);border-radius:18px;overflow:hidden;text-decoration:none;color:var(--ink);box-shadow:var(--shadow);transition:transform .22s cubic-bezier(.4,0,.2,1),box-shadow .22s ease}
+  .subj:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg)}
+  .subj-top{padding:30px 28px 24px;color:#fff;position:relative;overflow:hidden}
+  .subj-bio .subj-top{background:linear-gradient(140deg,var(--bio),var(--bio-2))}
+  .subj-chem .subj-top{background:linear-gradient(140deg,var(--chem),var(--chem-2))}
+  .subj-math .subj-top{background:linear-gradient(140deg,var(--math),var(--math-2))}
+  .subj-top::after{content:"";position:absolute;right:-30px;bottom:-30px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.10)}
+  .subj-icon{font-size:34px;line-height:1;margin-bottom:14px}
+  .subj-name{font-family:var(--serif);font-size:30px;font-weight:600;letter-spacing:-0.015em;line-height:1;margin-bottom:8px}
+  .subj-tag{font-size:14px;opacity:.92;position:relative;z-index:1}
+  .subj-body{padding:22px 28px 26px;display:flex;flex-direction:column;flex:1}
+  .subj-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+  .chip{font-family:var(--mono);font-size:11px;color:var(--ink-soft);background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:3px 9px}
+  .subj-meta{display:flex;gap:20px;margin-bottom:20px;padding-bottom:18px;border-bottom:1px solid var(--rule-soft)}
+  .subj-meta div{display:flex;flex-direction:column}
+  .subj-meta b{font-family:var(--serif);font-size:24px;font-weight:600;line-height:1}
+  .subj-meta small{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-top:4px}
+  .subj-cta{margin-top:auto;font-weight:600;font-size:14.5px;display:inline-flex;align-items:center;gap:7px}
+  .subj-bio .subj-cta{color:var(--bio-2)} .subj-chem .subj-cta{color:var(--chem)} .subj-math .subj-cta{color:var(--math-2)}
+  .subj-cta .arrow{transition:transform .2s ease;display:inline-block}
+  .subj:hover .subj-cta .arrow{transform:translateX(5px)}
+
+  footer{border-top:1px solid var(--rule);margin-top:52px;padding:34px 0 12px;text-align:center;color:var(--muted);font-size:13px}
+  footer p{margin-bottom:5px}
+  footer .ft{font-family:var(--serif);font-size:17px;color:var(--ink);font-weight:600}
+
+  @media (max-width:600px){.stats{gap:24px}.stat b{font-size:30px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Préparation au concours · Médecine &amp; Dentisterie · Belgique</div>
+    <span class="countdown">🎯 Concours ARES : jeudi 27 août 2026 · Brussels Expo</span>
+    <h1>Concours ARES 2026 —<br><em>toutes les matières</em></h1>
+    <p class="lede">Le portail unique de ta préparation. Trois cours complets, chacun avec ses modules, ses chapitres interactifs et ses QCM d'annales. Choisis une matière pour entrer.</p>
+    <div class="stats">
+      <div class="stat"><b>3</b><small>Matières</small></div>
+      <div class="stat"><b>14</b><small>Modules</small></div>
+      <div class="stat"><b>170+</b><small>Pages de cours</small></div>
+      <div class="stat"><b>1</b><small>Objectif : le 27/08</small></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="subjects">
+
+      <!-- BIOLOGIE -->
+      <a class="subj subj-bio" href="biology/index.html">
+        <div class="subj-top">
+          <div class="subj-icon">🧬</div>
+          <div class="subj-name">Biologie</div>
+          <div class="subj-tag">Du niveau cellulaire à l'évolution des populations</div>
+        </div>
+        <div class="subj-body">
+          <div class="subj-chips">
+            <span class="chip">A · Cellulaire</span>
+            <span class="chip">B · Génétique</span>
+            <span class="chip">C · Évolution</span>
+          </div>
+          <div class="subj-meta">
+            <div><b>3</b><small>Modules</small></div>
+            <div><b>Théorie</b><small>+ Pratique</small></div>
+            <div><b>QCM</b><small>+ Annales</small></div>
+          </div>
+          <span class="subj-cta">Entrer dans le cours <span class="arrow">→</span></span>
+        </div>
+      </a>
+
+      <!-- CHIMIE -->
+      <a class="subj subj-chem" href="chemestry/index.html">
+        <div class="subj-top">
+          <div class="subj-icon">⚗️</div>
+          <div class="subj-name">Chimie</div>
+          <div class="subj-tag">Des grandeurs fondamentales aux équilibres chimiques</div>
+        </div>
+        <div class="subj-body">
+          <div class="subj-chips">
+            <span class="chip">Structure</span>
+            <span class="chip">Solutions</span>
+            <span class="chip">Réactions</span>
+            <span class="chip">Équilibres</span>
+          </div>
+          <div class="subj-meta">
+            <div><b>8</b><small>Modules</small></div>
+            <div><b>35</b><small>Chapitres</small></div>
+            <div><b>Annales</b><small>+ Blanc</small></div>
+          </div>
+          <span class="subj-cta">Entrer dans le cours <span class="arrow">→</span></span>
+        </div>
+      </a>
+
+      <!-- MATHS -->
+      <a class="subj subj-math" href="Math/index.html">
+        <div class="subj-top">
+          <div class="subj-icon">📐</div>
+          <div class="subj-name">Mathématiques</div>
+          <div class="subj-tag">Le socle algébrique, la géométrie et la trigonométrie</div>
+        </div>
+        <div class="subj-body">
+          <div class="subj-chips">
+            <span class="chip">Algèbre</span>
+            <span class="chip">Géométrie</span>
+            <span class="chip">Trigonométrie</span>
+          </div>
+          <div class="subj-meta">
+            <div><b>3</b><small>Modules</small></div>
+            <div><b>21</b><small>Chapitres</small></div>
+            <div><b>QCM</b><small>d'annales</small></div>
+          </div>
+          <span class="subj-cta">Entrer dans le cours <span class="arrow">→</span></span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="ft">Préparation au concours ARES 2026</p>
+    <p>Médecine &amp; Dentisterie · Belgique · session du jeudi 27 août 2026</p>
+    <p style="margin-top:12px;color:var(--faint)">Portail des matières — conserve l'arborescence des dossiers intacte pour que tous les liens fonctionnent.</p>
+  </div>
+</footer>
+
+</body>
+</html>

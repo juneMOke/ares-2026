@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cours A5 · Organites cellulaires</title>
+<style>
+  :root {
+    --bg: #fafaf7;
+    --text: #1a1a1a;
+    --muted: #6b6b6b;
+    --accent: #c1272d;
+    --accent-2: #2c5282;
+    --accent-3: #2f7a3f;
+    --warn: #b7791f;
+    --light: #f0ede4;
+    --code-bg: #f5f3ec;
+    --border: #d8d4c7;
+    --module-A: #c1272d;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Charter', 'Iowan Old Style', Georgia, serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    font-size: 16px;
+  }
+  .page-wrap { max-width: 880px; margin: 0 auto; padding: 56px 40px 80px; }
+
+  .cover {
+    border-top: 4px solid var(--accent);
+    border-bottom: 1px solid var(--border);
+    padding: 32px 0 28px;
+    margin-bottom: 40px;
+  }
+  .cover-meta {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', 'SF Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 18px;
+  }
+  .cover h1 { font-size: 42px; line-height: 1.1; margin: 0 0 8px; font-weight: 600; letter-spacing: -0.02em; }
+  .cover h1 em { color: var(--accent); font-style: italic; }
+  .cover-sub { font-size: 17px; color: var(--muted); font-style: italic; margin: 8px 0 18px; }
+  .tag {
+    display: inline-block;
+    padding: 3px 10px;
+    background: var(--module-A);
+    color: white;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: 3px;
+    margin-right: 8px;
+  }
+  .tag.priority { background: #b7791f; }
+
+  section { margin-bottom: 48px; }
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  h2.section-title {
+    font-size: 28px;
+    font-weight: 600;
+    margin: 0 0 20px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+  h3.subsection-title { font-size: 19px; font-weight: 600; margin: 28px 0 12px; color: var(--accent-2); }
+  h4.minor-title { font-size: 16px; font-weight: 600; margin: 20px 0 10px; }
+
+  p { margin: 0 0 14px; }
+  ul, ol { padding-left: 22px; margin: 0 0 16px; }
+  li { margin-bottom: 6px; }
+  strong { font-weight: 600; }
+
+  .objectifs, .prerequis {
+    background: var(--light);
+    padding: 18px 24px;
+    border-radius: 6px;
+    margin-bottom: 28px;
+  }
+  .objectifs h4, .prerequis h4 {
+    margin-top: 0;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .objectifs ol { margin-bottom: 0; }
+
+  table { width: 100%; border-collapse: collapse; margin: 18px 0 24px; font-size: 14.5px; }
+  th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th {
+    background: var(--code-bg);
+    font-weight: 600;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  tr:hover td { background: rgba(193, 39, 45, 0.03); }
+  td.center, th.center { text-align: center; }
+  .double-mb { background: rgba(193, 39, 45, 0.05); }
+  .simple-mb { background: rgba(44, 82, 130, 0.05); }
+  .no-mb { background: rgba(47, 122, 63, 0.05); }
+
+  .mnemo {
+    border-left: 4px solid var(--accent-3);
+    background: rgba(47, 122, 63, 0.06);
+    padding: 14px 20px;
+    margin: 20px 0;
+    border-radius: 0 4px 4px 0;
+  }
+  .mnemo .label {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent-3);
+    margin-bottom: 6px;
+  }
+  .mnemo strong { color: var(--accent-3); }
+
+  .piege {
+    border-left: 4px solid var(--warn);
+    background: rgba(183, 121, 31, 0.06);
+    padding: 14px 20px;
+    margin: 20px 0;
+    border-radius: 0 4px 4px 0;
+  }
+  .piege .label {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--warn);
+    margin-bottom: 6px;
+  }
+
+  .pont {
+    background: linear-gradient(90deg, rgba(193,39,45,0.08), rgba(44,82,130,0.08));
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 14px 20px;
+    margin: 22px 0;
+    font-size: 14.5px;
+  }
+  .pont strong {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+
+  .synthese {
+    background: #1a1a1a;
+    color: #f0ede4;
+    padding: 24px 28px;
+    border-radius: 6px;
+    margin: 30px 0;
+  }
+  .synthese h4 {
+    color: #f0ede4;
+    margin-top: 0;
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    font-family: 'JetBrains Mono', monospace;
+    border-bottom: 1px solid #444;
+    padding-bottom: 8px;
+  }
+  .synthese ul { padding-left: 20px; }
+  .synthese li { margin-bottom: 8px; }
+  .synthese strong { color: #ffb05a; }
+
+  .qcm { background: white; border: 1px solid var(--border); border-radius: 6px; padding: 18px 22px; margin: 18px 0; }
+  .qcm-header { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+  .qcm-question { font-weight: 600; margin-bottom: 12px; }
+  .qcm-options { list-style: upper-alpha; padding-left: 28px; }
+  .qcm-options li { margin-bottom: 4px; }
+  .qcm-answer { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border); font-size: 14px; color: var(--muted); }
+  .qcm-answer strong { color: var(--accent-3); }
+
+  .qcm-pill {
+    display: inline-block;
+    padding: 4px 11px;
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    margin: 3px 4px 3px 0;
+  }
+
+  .schema-wrap { background: white; border: 1px solid var(--border); border-radius: 6px; padding: 20px; margin: 20px 0; text-align: center; }
+  .schema-caption { font-size: 13px; color: var(--muted); font-style: italic; margin-top: 10px; }
+
+  .auto-quiz {
+    background: rgba(44, 82, 130, 0.05);
+    border: 1px dashed var(--accent-2);
+    padding: 14px 20px;
+    border-radius: 4px;
+    margin: 18px 0;
+    font-style: italic;
+  }
+  .auto-quiz strong {
+    font-style: normal;
+    color: var(--accent-2);
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .ressources { background: var(--code-bg); padding: 18px 24px; border-radius: 6px; font-size: 14.5px; }
+  .ressources strong {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    color: var(--muted);
+  }
+
+  hr.fancy {
+    border: none;
+    text-align: center;
+    margin: 50px 0;
+    color: var(--muted);
+  }
+  hr.fancy::before { content: "❦"; font-size: 22px; }
+
+  @media (max-width: 640px) {
+    .page-wrap { padding: 32px 20px 60px; }
+    .cover h1 { font-size: 30px; }
+    h2.section-title { font-size: 22px; }
+    table { font-size: 13px; }
+    th, td { padding: 8px 6px; }
+  }
+</style>
+</head>
+<body>
+<style>
+.ares-nav{position:sticky;top:0;z-index:99999;background:rgba(255,255,255,0.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,0,0,0.09);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;}
+.ares-nav-inner{max-width:1100px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.ares-nav-home{font-weight:700;font-size:15px;color:#1F1F1D;text-decoration:none;letter-spacing:-0.01em;}
+.ares-nav-links{display:flex;gap:4px;flex-wrap:wrap;}
+.ares-nav-links a{font-size:13.5px;font-weight:600;color:#4A4A47;text-decoration:none;padding:6px 14px;border-radius:999px;transition:all .15s ease;}
+.ares-nav-links a:hover{background:rgba(0,0,0,0.06);color:#1F1F1D;}
+.ares-nav-links a.active{background:#1F1F1D;color:#fff;}
+@media (max-width:600px){.ares-nav-inner{padding:8px 16px;}.ares-nav-home{font-size:14px;}.ares-nav-links a{padding:5px 10px;font-size:12.5px;}}
+</style>
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="../../index.html">🧬 Biologie · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../../../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <a href="../../index.html">Accueil</a>
+    <a href="../Th%C3%A9orie/index/Index.html" class="active">Module A</a>
+    <a href="../../Module%20B/Theorie/index.html">Module B</a>
+    <a href="../../Module%20C/Theory/index.html">Module C</a>
+  </div>
+</div></nav>
+
+<div class="page-wrap">
+
+<header class="cover">
+  <div class="cover-meta">
+    <span>Cours · Module A · Sous-thème A5</span>
+    <span>Coach ARES · Bio 2026</span>
+  </div>
+  <h1><em>Organites</em><br>cellulaires</h1>
+  <p class="cover-sub">
+    Cartographie de la cellule eucaryote. 5 occurrences sur 4 ans. Pré-requis direct pour A8 (synthèse des protéines).
+  </p>
+  <div>
+    <span class="tag">Module A5</span>
+    <span class="tag priority">Priorité haute</span>
+  </div>
+</header>
+
+<div class="objectifs">
+  <h4>🎯 Objectifs du cours</h4>
+  <ol>
+    <li>Classer les organites selon leur <strong>nombre de membranes</strong> (sans, simple, double).</li>
+    <li>Identifier le rôle <strong>fonctionnel</strong> de chaque organite (où se passe quoi).</li>
+    <li>Maîtriser le <strong>système endomembranaire</strong> et le trajet des protéines exportées.</li>
+    <li>Expliquer la <strong>théorie endosymbiotique</strong> (mitochondries et chloroplastes).</li>
+    <li>Distinguer les organites présents dans procaryote / eucaryote / virus.</li>
+  </ol>
+</div>
+
+<div class="prerequis">
+  <h4>📚 Pré-requis</h4>
+  <ul style="margin-bottom:0;">
+    <li>Cours A1 (le vivant) — distinction procaryote / eucaryote / virus.</li>
+    <li>Cours A2 (molécules du vivant) — phospholipides (membranes), ADN, ARN, protéines.</li>
+    <li>Cours A3 (mitose) — vu en passant, la chromatine et le noyau.</li>
+  </ul>
+</div>
+
+<!-- ============================================================ -->
+<!-- 1. CLASSIFICATION                                            -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 1 · Vue d'ensemble</div>
+  <h2 class="section-title">Classer les organites par nombre de membranes</h2>
+
+  <p>La <strong>première chose à savoir faire</strong> sur un organite : combien a-t-il de membranes ? C'est testé directement (Q14-2022) et c'est aussi un raccourci pour identifier la nature de l'organite. Trois catégories :</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Catégorie</th>
+        <th>Organites</th>
+        <th>Indice mnémotechnique</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="double-mb">
+        <td><strong>Double membrane (2)</strong></td>
+        <td><strong>No</strong>yau · <strong>Mi</strong>tochondrie · <strong>Ch</strong>loroplaste</td>
+        <td><strong>« NoMiCh »</strong> (à mémoriser absolument)</td>
+      </tr>
+      <tr class="simple-mb">
+        <td><strong>Simple membrane (1)</strong></td>
+        <td>Réticulum endoplasmique · Appareil de Golgi · Lysosome · Peroxysome · Vacuole · Vésicules</td>
+        <td>« Tous les autres avec membrane »</td>
+      </tr>
+      <tr class="no-mb">
+        <td><strong>Sans membrane (0)</strong></td>
+        <td><strong>Ribosome</strong> · Centrosome · Cytosquelette · Nucléole</td>
+        <td>« Pas de membrane = pas un sac, juste des structures »</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="mnemo">
+    <span class="label">🧠 Mnémo CRITIQUE (Q14-2022)</span>
+    <strong>« NoMiCh = double membrane »</strong> — <strong>No</strong>yau, <strong>Mi</strong>tochondrie, <strong>Ch</strong>loroplaste. Tous les autres organites <em>avec</em> membrane n'en ont qu'une.
+  </div>
+
+  <div class="piege">
+    <span class="label">⚠️ Piège fréquent (Q14-2022)</span>
+    Le <strong>Golgi a une SIMPLE membrane</strong>, malgré son apparence de pile de saccules. Chaque saccule (citerne) est un compartiment à 1 membrane — il y a juste plusieurs saccules empilés. Beaucoup d'étudiants tombent dans le piège « ça ressemble à plusieurs membranes ».
+  </div>
+
+  <div class="piege">
+    <span class="label">⚠️ Distinction subtile</span>
+    « <strong>Sans membrane</strong> » (ribosome, centrosome) ≠ « <strong>simple membrane</strong> ». Ce ne sont pas des synonymes. Un ribosome n'est <em>pas</em> entouré d'une membrane, il flotte directement dans le cytoplasme ou s'attache à la face externe du RE.
+  </div>
+
+  <h3 class="subsection-title">Cellule eucaryote : carte mentale</h3>
+
+  <div class="schema-wrap">
+    <svg viewBox="0 0 700 380" xmlns="http://www.w3.org/2000/svg" style="max-width:100%; height:auto;">
+      <!-- Membrane plasmique -->
+      <ellipse cx="350" cy="190" rx="320" ry="170" fill="#fafaf7" stroke="#1a1a1a" stroke-width="2.5"/>
+      <text x="60" y="220" font-family="JetBrains Mono" font-size="10" fill="#6b6b6b">membrane plasmique</text>
+
+      <!-- Noyau (double membrane) -->
+      <ellipse cx="350" cy="180" rx="100" ry="70" fill="#fef0f1" stroke="#c1272d" stroke-width="2"/>
+      <ellipse cx="350" cy="180" rx="94" ry="64" fill="none" stroke="#c1272d" stroke-width="1.5"/>
+      <text x="350" y="170" text-anchor="middle" font-family="Georgia" font-size="14" font-weight="bold" fill="#c1272d">Noyau</text>
+      <text x="350" y="186" text-anchor="middle" font-family="Georgia" font-size="10" fill="#c1272d" font-style="italic">double membrane</text>
+      <!-- Nucléole -->
+      <circle cx="335" cy="200" r="14" fill="#c1272d" opacity="0.4"/>
+      <text x="335" y="204" text-anchor="middle" font-family="Georgia" font-size="9" fill="#fff">nucléole</text>
+
+      <!-- Mitochondrie -->
+      <ellipse cx="120" cy="120" rx="50" ry="22" fill="#fef0f1" stroke="#c1272d" stroke-width="2"/>
+      <ellipse cx="120" cy="120" rx="44" ry="16" fill="none" stroke="#c1272d" stroke-width="1.5"/>
+      <text x="120" y="124" text-anchor="middle" font-family="Georgia" font-size="11" font-weight="bold" fill="#c1272d">Mitochondrie</text>
+      <text x="120" y="155" text-anchor="middle" font-family="Georgia" font-size="9" fill="#c1272d" font-style="italic">ATP — double mb</text>
+
+      <!-- RER -->
+      <path d="M 470 140 Q 530 130 580 145 Q 540 165 470 160 Z" fill="#e8f0fa" stroke="#2c5282" stroke-width="2"/>
+      <circle cx="490" cy="148" r="3" fill="#2c5282"/>
+      <circle cx="510" cy="142" r="3" fill="#2c5282"/>
+      <circle cx="530" cy="148" r="3" fill="#2c5282"/>
+      <circle cx="555" cy="146" r="3" fill="#2c5282"/>
+      <text x="525" y="180" text-anchor="middle" font-family="Georgia" font-size="11" font-weight="bold" fill="#2c5282">RE rugueux</text>
+      <text x="525" y="194" text-anchor="middle" font-family="Georgia" font-size="9" fill="#2c5282" font-style="italic">protéines</text>
+
+      <!-- REL -->
+      <path d="M 560 240 Q 610 230 640 250 Q 600 270 560 265 Z" fill="#e8f0fa" stroke="#2c5282" stroke-width="2"/>
+      <text x="600" y="290" text-anchor="middle" font-family="Georgia" font-size="11" font-weight="bold" fill="#2c5282">RE lisse</text>
+      <text x="600" y="304" text-anchor="middle" font-family="Georgia" font-size="9" fill="#2c5282" font-style="italic">lipides</text>
+
+      <!-- Golgi -->
+      <g>
+        <path d="M 100 240 Q 165 235 200 245" fill="none" stroke="#2c5282" stroke-width="2.5"/>
+        <path d="M 100 252 Q 165 247 200 257" fill="none" stroke="#2c5282" stroke-width="2.5"/>
+        <path d="M 100 264 Q 165 259 200 269" fill="none" stroke="#2c5282" stroke-width="2.5"/>
+        <text x="150" y="290" text-anchor="middle" font-family="Georgia" font-size="11" font-weight="bold" fill="#2c5282">Golgi</text>
+        <text x="150" y="304" text-anchor="middle" font-family="Georgia" font-size="9" fill="#2c5282" font-style="italic">tri & expédition</text>
+      </g>
+
+      <!-- Lysosome -->
+      <circle cx="280" cy="290" r="14" fill="#e8f0fa" stroke="#2c5282" stroke-width="2"/>
+      <text x="280" y="294" text-anchor="middle" font-family="Georgia" font-size="9" fill="#2c5282">Lyso.</text>
+
+      <!-- Ribosomes libres -->
+      <circle cx="450" cy="290" r="3" fill="#2f7a3f"/>
+      <circle cx="465" cy="295" r="3" fill="#2f7a3f"/>
+      <circle cx="475" cy="285" r="3" fill="#2f7a3f"/>
+      <text x="475" y="315" text-anchor="middle" font-family="Georgia" font-size="10" fill="#2f7a3f">Ribosomes libres</text>
+
+      <!-- Centrosome -->
+      <g>
+        <line x1="200" y1="170" x2="220" y2="180" stroke="#2f7a3f" stroke-width="3"/>
+        <line x1="195" y1="180" x2="218" y2="170" stroke="#2f7a3f" stroke-width="3"/>
+        <text x="207" y="200" text-anchor="middle" font-family="Georgia" font-size="9" fill="#2f7a3f">Centrosome</text>
+      </g>
+
+      <!-- Légende -->
+      <g font-family="JetBrains Mono" font-size="11">
+        <rect x="20" y="345" width="14" height="14" fill="#fef0f1" stroke="#c1272d" stroke-width="1.5"/>
+        <text x="40" y="356">Double mb (NoMiCh)</text>
+
+        <rect x="225" y="345" width="14" height="14" fill="#e8f0fa" stroke="#2c5282" stroke-width="1.5"/>
+        <text x="245" y="356">Simple mb</text>
+
+        <circle cx="358" cy="352" r="6" fill="#2f7a3f"/>
+        <text x="375" y="356">Sans membrane</text>
+      </g>
+    </svg>
+    <p class="schema-caption">Vue schématique d'une cellule animale. Les couleurs codent le nombre de membranes : <strong>rouge = double, bleu = simple, vert = aucune</strong>.</p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 2. NOYAU                                                     -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 2 · Centre de commande</div>
+  <h2 class="section-title">Le noyau</h2>
+
+  <p>Le noyau est le <strong>plus gros organite</strong> de la cellule eucaryote. C'est lui qui définit l'<em>eucaryote</em> (« vrai noyau »).</p>
+
+  <ul>
+    <li><strong>Double membrane</strong> (= enveloppe nucléaire) percée de <strong>pores nucléaires</strong> qui contrôlent les échanges avec le cytoplasme (notamment la sortie des ARNm vers les ribosomes).</li>
+    <li>La <strong>membrane externe</strong> du noyau est en <strong>continuité directe</strong> avec le réticulum endoplasmique rugueux. C'est la seule continuité physique du système endomembranaire — tout le reste passe par vésicules.</li>
+    <li>Contient l'<strong>information génétique</strong> sous forme de chromatine (rappel A2/A3).</li>
+    <li><strong>Nucléoplasme</strong> = cytoplasme interne du noyau (où baigne la chromatine).</li>
+    <li><strong>Nucléotides</strong> libres présents pour la réplication.</li>
+  </ul>
+
+  <h3 class="subsection-title">Le nucléole : sous-compartiment du noyau</h3>
+
+  <p>Dans le noyau se trouve une (ou plusieurs) <strong>zone(s) plus dense(s)</strong> appelée(s) <strong>nucléole(s)</strong>. C'est là que :</p>
+
+  <ul>
+    <li>Sont synthétisés les <strong>ARNr</strong> (constituants des ribosomes).</li>
+    <li>S'assemblent les <strong>sous-unités ribosomales</strong> (qui sortent ensuite par les pores nucléaires).</li>
+    <li>Les ARNt sont également synthétisés dans le noyau.</li>
+  </ul>
+
+  <div class="pont">
+    <strong>📌 Pont vers A8</strong>
+    Le noyau est le <strong>lieu de la transcription</strong> (ADN → ARN). L'ARNm produit sort par les pores nucléaires vers le cytoplasme où aura lieu la traduction. Sans ces pores, pas de communication possible entre le génome et la machinerie de fabrication des protéines.
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 3. RIBOSOMES                                                 -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 3 · Usines à protéines</div>
+  <h2 class="section-title">Les ribosomes</h2>
+
+  <p>Le <strong>ribosome</strong> est l'organite de la <strong>traduction</strong> (synthèse des protéines à partir de l'ARNm). C'est un petit organite globuleux <strong>sans membrane</strong>, constitué de :</p>
+
+  <ul>
+    <li><strong>Une grande sous-unité</strong> + <strong>une petite sous-unité</strong> qui s'assemblent au moment de la traduction.</li>
+    <li>Composition : <strong>ARNr</strong> (~ 60 %) + <strong>protéines</strong> (~ 40 %).</li>
+  </ul>
+
+  <h3 class="subsection-title">Localisation des ribosomes</h3>
+
+  <ul>
+    <li><strong>Libres</strong> dans le cytoplasme — produisent des protéines destinées à <em>rester dans la cellule</em> (cytosol, noyau, mitochondries…).</li>
+    <li><strong>Liés au RER</strong> (face cytoplasmique) — produisent des protéines destinées à être <em>exportées</em> ou intégrées aux membranes.</li>
+    <li>Sur l'<strong>enveloppe nucléaire externe</strong> (continuité avec le RER).</li>
+    <li>À l'intérieur des <strong>mitochondries</strong> et <strong>chloroplastes</strong> (ribosomes 70S de type bactérien).</li>
+  </ul>
+
+  <h3 class="subsection-title">Tailles : 70S vs 80S (pré-requis A1, lien à A8)</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Ribosome</th>
+        <th>Taille</th>
+        <th>Localisation</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>70S</strong> (plus petit)</td>
+        <td>50S + 30S</td>
+        <td>Procaryotes (bactéries, archées) + mitochondries + chloroplastes</td>
+      </tr>
+      <tr>
+        <td><strong>80S</strong> (plus gros)</td>
+        <td>60S + 40S</td>
+        <td>Cytoplasme et RER des eucaryotes</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p style="background:var(--code-bg); padding:10px 16px; border-radius:4px; font-size:14.5px;">
+    💡 <strong>Application clinique</strong> : la différence 70S/80S est exploitée par de nombreux antibiotiques (aminosides, tétracyclines, macrolides) qui ciblent <em>spécifiquement</em> les ribosomes 70S des bactéries sans toucher nos 80S — ils sont efficaces et peu toxiques.
+  </p>
+
+  <div class="piege">
+    <span class="label">⚠️ Piège (Q8-2025)</span>
+    Les <strong>polysomes</strong> (= polyribosomes : plusieurs ribosomes traduisant simultanément un même ARNm) existent <strong>aussi bien chez procaryotes qu'eucaryotes</strong>. Ce ne sont pas des structures exclusives à un type cellulaire.
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 4. SYSTÈME ENDOMEMBRANAIRE                                  -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 4 · Réseau interne</div>
+  <h2 class="section-title">Le système endomembranaire</h2>
+
+  <p>Le système endomembranaire est l'<strong>ensemble interconnecté</strong> de compartiments à <strong>simple membrane</strong> qui assurent la synthèse, le tri, le transport et la dégradation des protéines et lipides. Il comprend : <strong>noyau</strong>, <strong>RE</strong>, <strong>Golgi</strong>, <strong>lysosomes</strong>, <strong>vésicules</strong>.</p>
+
+  <p style="font-size:14.5px; color:var(--muted); font-style:italic;">Note : les <em>mitochondries</em> et <em>chloroplastes</em> n'en font <strong>pas</strong> partie (origine endosymbiotique distincte — voir § 5).</p>
+
+  <h3 class="subsection-title">Le réticulum endoplasmique (RE)</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th></th>
+        <th>RE rugueux (RER)</th>
+        <th>RE lisse (REL)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Aspect</strong></td>
+        <td>Couvert de <strong>ribosomes</strong> sur sa face cytoplasmique → aspect granuleux</td>
+        <td>Pas de ribosomes → aspect lisse</td>
+      </tr>
+      <tr>
+        <td><strong>Fonction principale</strong></td>
+        <td><strong>Synthèse et maturation des protéines</strong> (notamment celles destinées à être exportées ou membranaires)</td>
+        <td><strong>Synthèse des lipides</strong> (phospholipides, stéroïdes), détoxification (foie), stockage de Ca²⁺ (muscle)</td>
+      </tr>
+      <tr>
+        <td><strong>Continuité avec le noyau</strong></td>
+        <td><strong>Oui</strong>, directe (membrane externe nucléaire = membrane du RER)</td>
+        <td>Indirecte (par continuité avec le RER)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 class="subsection-title">L'appareil de Golgi</h3>
+
+  <ul>
+    <li>Empilements de saccules aplatis (citernes) — <strong>chacun à simple membrane</strong>.</li>
+    <li>Reçoit les <strong>vésicules</strong> venant du RE, modifie leur contenu (glycosylations, phosphorylations), les trie, et les redistribue vers leur destination finale.</li>
+    <li><strong>Pas de continuité directe avec le RE</strong> — la communication se fait par <strong>bourgeonnement de vésicules</strong>.</li>
+    <li>Joue le rôle de « bureau de tri postal » de la cellule.</li>
+  </ul>
+
+  <div class="mnemo">
+    <span class="label">🧠 Mnémo Golgi</span>
+    <strong>« GOLGI = TRI DES PROTÉINES, PAS D'ARN »</strong> (Q20-2022). Le Golgi modifie et expédie les protéines mais ne contient ni ARN ni ribosomes (ni transcription ni traduction n'y ont lieu).
+  </div>
+
+  <div class="piege">
+    <span class="label">⚠️ Piège (Q3-2024)</span>
+    La <strong>continuité physique directe</strong> n'existe qu'entre <em>l'enveloppe nucléaire</em> et le <em>RER</em>. Tout le reste du système endomembranaire (RE → Golgi → lysosomes → membrane plasmique) communique par <strong>vésicules de transport</strong>, pas par continuité.
+  </div>
+
+  <h3 class="subsection-title">Lysosomes, peroxysomes, vacuoles</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Organite</th>
+        <th>Membrane</th>
+        <th>Fonction</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Lysosome</strong></td>
+        <td>Simple</td>
+        <td>« Estomac » de la cellule. Contient des <strong>enzymes hydrolytiques</strong> qui dégradent protéines, lipides, sucres, ADN. pH acide (~ 5).</td>
+      </tr>
+      <tr>
+        <td><strong>Peroxysome</strong></td>
+        <td>Simple</td>
+        <td>Métabolisation des <strong>acides gras</strong> et acides aminés. <strong>Élimination des radicaux libres</strong> (H₂O₂ neutralisé par la catalase).</td>
+      </tr>
+      <tr>
+        <td><strong>Vacuole</strong></td>
+        <td>Simple</td>
+        <td>Surtout chez les <strong>cellules végétales</strong> (vacuole centrale) : stockage d'eau, ions, pigments, déchets toxiques. Petites vacuoles temporaires possibles chez l'animal.</td>
+      </tr>
+      <tr>
+        <td><strong>Vésicules</strong></td>
+        <td>Simple</td>
+        <td>Sphérules de transport entre organites. Voiturettes du système endomembranaire.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 class="subsection-title">Le trajet d'une protéine exportée</h3>
+
+  <div class="schema-wrap">
+    <svg viewBox="0 0 720 200" xmlns="http://www.w3.org/2000/svg" style="max-width:100%; height:auto;">
+      <!-- Noyau -->
+      <rect x="20" y="60" width="100" height="80" fill="#fef0f1" stroke="#c1272d" stroke-width="2" rx="4"/>
+      <text x="70" y="95" text-anchor="middle" font-family="Georgia" font-size="13" font-weight="bold" fill="#c1272d">Noyau</text>
+      <text x="70" y="115" text-anchor="middle" font-family="Georgia" font-size="10" fill="#c1272d" font-style="italic">transcription</text>
+      <text x="70" y="128" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#c1272d">ADN → ARNm</text>
+
+      <!-- Flèche 1 -->
+      <path d="M 122 100 L 158 100" stroke="#1a1a1a" stroke-width="2" marker-end="url(#a)"/>
+      <text x="140" y="92" text-anchor="middle" font-family="JetBrains Mono" font-size="9">pore</text>
+
+      <!-- RER -->
+      <rect x="160" y="60" width="120" height="80" fill="#e8f0fa" stroke="#2c5282" stroke-width="2" rx="4"/>
+      <circle cx="175" cy="68" r="3" fill="#2f7a3f"/>
+      <circle cx="195" cy="68" r="3" fill="#2f7a3f"/>
+      <circle cx="215" cy="68" r="3" fill="#2f7a3f"/>
+      <circle cx="235" cy="68" r="3" fill="#2f7a3f"/>
+      <circle cx="255" cy="68" r="3" fill="#2f7a3f"/>
+      <text x="220" y="100" text-anchor="middle" font-family="Georgia" font-size="13" font-weight="bold" fill="#2c5282">RER</text>
+      <text x="220" y="120" text-anchor="middle" font-family="Georgia" font-size="10" fill="#2c5282" font-style="italic">traduction</text>
+      <text x="220" y="133" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#2c5282">ribosomes</text>
+
+      <!-- Vésicule 1 -->
+      <circle cx="305" cy="100" r="10" fill="#e8f0fa" stroke="#2c5282" stroke-width="1.5"/>
+      <text x="305" y="125" text-anchor="middle" font-family="JetBrains Mono" font-size="9">vésicule</text>
+
+      <!-- Flèche 2 -->
+      <path d="M 320 100 L 350 100" stroke="#1a1a1a" stroke-width="2" marker-end="url(#a)"/>
+
+      <!-- Golgi -->
+      <g>
+        <path d="M 360 80 Q 410 75 460 85" fill="none" stroke="#2c5282" stroke-width="2.5"/>
+        <path d="M 360 95 Q 410 90 460 100" fill="none" stroke="#2c5282" stroke-width="2.5"/>
+        <path d="M 360 110 Q 410 105 460 115" fill="none" stroke="#2c5282" stroke-width="2.5"/>
+        <text x="410" y="138" text-anchor="middle" font-family="Georgia" font-size="13" font-weight="bold" fill="#2c5282">Golgi</text>
+        <text x="410" y="155" text-anchor="middle" font-family="Georgia" font-size="10" fill="#2c5282" font-style="italic">tri & maturation</text>
+      </g>
+
+      <!-- Vésicule 2 -->
+      <circle cx="500" cy="100" r="10" fill="#e8f0fa" stroke="#2c5282" stroke-width="1.5"/>
+
+      <!-- Flèche 3 -->
+      <path d="M 515 100 L 550 100" stroke="#1a1a1a" stroke-width="2" marker-end="url(#a)"/>
+
+      <!-- Membrane plasmique + exocytose -->
+      <line x1="560" y1="40" x2="560" y2="160" stroke="#1a1a1a" stroke-width="2.5"/>
+      <text x="565" y="100" font-family="Georgia" font-size="13" font-weight="bold">Mb plasmique</text>
+      <text x="565" y="118" font-family="Georgia" font-size="10" fill="#6b6b6b" font-style="italic">exocytose</text>
+
+      <!-- Sortie -->
+      <path d="M 560 95 L 660 80" stroke="#2c5282" stroke-width="1" stroke-dasharray="3,3" marker-end="url(#a)"/>
+      <text x="640" y="75" font-family="JetBrains Mono" font-size="10" fill="#2c5282">protéine</text>
+      <text x="640" y="88" font-family="JetBrains Mono" font-size="10" fill="#2c5282">exportée</text>
+
+      <defs>
+        <marker id="a" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+          <polygon points="0 0, 6 3, 0 6" fill="#1a1a1a"/>
+        </marker>
+      </defs>
+    </svg>
+    <p class="schema-caption">Trajet d'une protéine destinée à l'exportation : <strong>Noyau (ARNm) → RER (synthèse) → vésicule → Golgi (tri) → vésicule → membrane plasmique (exocytose)</strong>.</p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 5. MITOCHONDRIES & CHLOROPLASTES                            -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 5 · Les ex-bactéries</div>
+  <h2 class="section-title">Mitochondries et chloroplastes</h2>
+
+  <p>Mitochondries et chloroplastes sont des organites <strong>très spéciaux</strong> : ils ont leur propre génome, se divisent indépendamment et présentent des caractéristiques bactériennes. Ils sont le résultat d'une <strong>endosymbiose</strong> ancienne.</p>
+
+  <h3 class="subsection-title">La mitochondrie</h3>
+
+  <ul>
+    <li><strong>Présente dans toutes les cellules eucaryotes</strong> (animales, végétales, fongiques). <strong>Absente chez les procaryotes et les virus.</strong></li>
+    <li><strong>Forme</strong> : ovoïde, ~ 1–2 µm.</li>
+    <li><strong>Double membrane</strong> :
+      <ul>
+        <li>Membrane externe lisse.</li>
+        <li>Membrane interne plissée en <strong>crêtes mitochondriales</strong> qui augmentent la surface d'échange.</li>
+      </ul>
+    </li>
+    <li><strong>Matrice</strong> = espace interne délimité par la membrane interne. Contient l'ADN mitochondrial et les ribosomes 70S.</li>
+    <li><strong>Fonction</strong> : <strong>respiration cellulaire</strong> et production d'<strong>ATP</strong> (phosphorylation oxydative, sur la membrane interne / crêtes).</li>
+    <li><strong>Génome propre</strong> : ADN circulaire (comme une bactérie !) qui code une partie des protéines mitochondriales.</li>
+    <li><strong>Ribosomes 70S</strong> propres → la mitochondrie peut fabriquer ses propres protéines.</li>
+    <li><strong>Division par scissiparité</strong> (comme une bactérie), indépendamment du cycle cellulaire.</li>
+  </ul>
+
+  <h3 class="subsection-title">Le chloroplaste</h3>
+
+  <ul>
+    <li><strong>Présent uniquement chez les cellules végétales</strong> photosynthétiques et algues.</li>
+    <li><strong>Double membrane</strong> + un 3<sup>e</sup> système membranaire interne : les <strong>thylakoïdes</strong> empilés en <strong>grana</strong>.</li>
+    <li><strong>Stroma</strong> = espace interne (analogue de la matrice mitochondriale).</li>
+    <li><strong>Fonction</strong> : <strong>photosynthèse</strong> (transformation de CO₂ + H₂O + lumière → glucose + O₂) grâce à la <strong>chlorophylle</strong>.</li>
+    <li>Comme la mitochondrie : ADN propre, ribosomes 70S, division autonome.</li>
+    <li>Famille des <strong>plastes</strong> (avec chromoplastes pigmentés et amyloplastes de réserve).</li>
+  </ul>
+
+  <h3 class="subsection-title">⭐ La théorie endosymbiotique (Lynn Margulis, 1967)</h3>
+
+  <p>Les mitochondries et chloroplastes <strong>descendent de bactéries phagocytées il y a environ 2 milliards d'années</strong> par une cellule eucaryote primitive. Au lieu d'être digérées, ces bactéries ont survécu et établi une relation symbiotique permanente, devenant des organites.</p>
+
+  <p><strong>Preuves de la théorie</strong> :</p>
+  <ol>
+    <li><strong>Double membrane</strong> — la membrane externe correspond à la vésicule de phagocytose, l'interne à la membrane bactérienne d'origine.</li>
+    <li><strong>ADN circulaire</strong> propre, semblable à celui des bactéries.</li>
+    <li><strong>Ribosomes 70S</strong> de type bactérien (et non 80S eucaryotes).</li>
+    <li><strong>Division par scissiparité</strong>, indépendante du cycle cellulaire de la cellule hôte.</li>
+    <li>Sensibilité à certains antibiotiques antibactériens (chloramphénicol, par exemple).</li>
+  </ol>
+
+  <div class="mnemo">
+    <span class="label">🧠 Mnémo endosymbiose</span>
+    <strong>« Mitochondrie + Chloroplaste = ex-bactéries »</strong>. Tout s'explique : double membrane, ADN circulaire, ribosomes 70S, division autonome. C'est <em>la</em> raison pour laquelle ils ne font pas partie du système endomembranaire.
+  </div>
+
+  <div class="piege">
+    <span class="label">⚠️ Piège (Q1-2024) — qui a des mitochondries ?</span>
+    <strong>Cellules avec mitochondries</strong> : neurones, ovocytes, hépatocytes, et toutes les cellules eucaryotes (animales, végétales, fongiques).<br>
+    <strong>Cellules SANS mitochondries</strong> : <em>pneumocoque</em> (bactérie = procaryote), <em>coronavirus</em> (virus = pas même une cellule), <em>globule rouge mature</em> (cellule eucaryote MAIS qui les a perdues à maturité — exception biologique).
+  </div>
+
+  <p style="background:var(--code-bg); padding:10px 16px; border-radius:4px; font-size:14.5px;">
+    💡 <strong>Application clinique</strong> : les <strong>maladies mitochondriales</strong> sont à transmission <em>maternelle exclusive</em> (les mitochondries du spermatozoïde sont éliminées à la fécondation). Exemples : neuropathie de Leber, syndrome MELAS, certaines myopathies. Cette particularité d'hérédité mitochondriale sera revue en B2.
+  </p>
+</section>
+
+<!-- ============================================================ -->
+<!-- 6. CYTOSQUELETTE & CENTROSOME                               -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 6 · Architecture interne</div>
+  <h2 class="section-title">Cytosquelette et centrosome</h2>
+
+  <h3 class="subsection-title">Le cytosquelette</h3>
+
+  <p>Réseau de <strong>filaments protéiques</strong> qui structure la cellule, lui donne sa forme et permet ses mouvements internes (déplacement d'organites, division cellulaire). Trois types :</p>
+
+  <ul>
+    <li><strong>Microfilaments d'actine</strong> (les plus fins, ~ 7 nm) — mouvements cellulaires, contraction, formation du sillon de division en mitose animale.</li>
+    <li><strong>Filaments intermédiaires</strong> (~ 10 nm) — soutien mécanique (kératine dans la peau, vimentine, etc.).</li>
+    <li><strong>Microtubules</strong> (les plus épais, ~ 25 nm) — formés de tubuline. Forment le <strong>fuseau mitotique</strong> et organisent les déplacements intracellulaires.</li>
+  </ul>
+
+  <h3 class="subsection-title">Le centrosome</h3>
+
+  <ul>
+    <li><strong>Sans membrane</strong>.</li>
+    <li>Présent dans les cellules <strong>animales</strong> (absent chez les végétaux qui ont des <em>calottes polaires</em>).</li>
+    <li>Constitué de <strong>2 centrioles</strong> perpendiculaires + un nuage de protéines (matériel péricentriolaire).</li>
+    <li><strong>Origine du fuseau mitotique</strong> en mitose et méiose (pré-requis A3).</li>
+    <li>Centre organisateur des microtubules, racine des cils et flagelles.</li>
+    <li>L'aster désigne la formation étoilée de microtubules rayonnant autour du centrosome.</li>
+  </ul>
+
+  <div class="auto-quiz">
+    <strong>Auto-quiz §1-6</strong> · 1) Quels sont les 3 organites à double membrane ? — 2) Combien de membranes a le Golgi ? — 3) Où se trouvent les ribosomes 70S dans une cellule humaine ? — 4) Pourquoi les maladies mitochondriales se transmettent-elles uniquement par la mère ?
+    <br><em>Réponses : 1) noyau, mitochondrie, chloroplaste (NoMiCh) — 2) une simple membrane par saccule — 3) dans les mitochondries (héritage bactérien) — 4) car les mitochondries du spermatozoïde sont éliminées à la fécondation.</em>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 7. PROCARYOTE vs EUCARYOTE vs VIRUS                         -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 7 · Tableau récapitulatif</div>
+  <h2 class="section-title">Qui a quoi ? Procaryote vs eucaryote vs virus</h2>
+
+  <p>Tableau crucial pour les questions de type « lequel des suivants n'a pas X » (Q1-2024) :</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Structure</th>
+        <th class="center">Eucaryote</th>
+        <th class="center">Procaryote</th>
+        <th class="center">Virus</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Cellule</strong> (membrane + cytoplasme)</td>
+        <td class="center">✅</td>
+        <td class="center">✅</td>
+        <td class="center">❌</td>
+      </tr>
+      <tr>
+        <td><strong>Noyau</strong></td>
+        <td class="center">✅</td>
+        <td class="center">❌ (ADN libre)</td>
+        <td class="center">❌</td>
+      </tr>
+      <tr>
+        <td><strong>Mitochondrie</strong></td>
+        <td class="center">✅</td>
+        <td class="center">❌</td>
+        <td class="center">❌</td>
+      </tr>
+      <tr>
+        <td><strong>Organites à membrane</strong> (RE, Golgi, etc.)</td>
+        <td class="center">✅</td>
+        <td class="center">❌</td>
+        <td class="center">❌</td>
+      </tr>
+      <tr>
+        <td><strong>Ribosomes</strong></td>
+        <td class="center">✅ (80S + 70S mito)</td>
+        <td class="center">✅ (70S)</td>
+        <td class="center">❌</td>
+      </tr>
+      <tr>
+        <td><strong>ADN</strong></td>
+        <td class="center">✅ (linéaire, noyau)</td>
+        <td class="center">✅ (circulaire, libre)</td>
+        <td class="center">✅ ou ARN, jamais les 2</td>
+      </tr>
+      <tr>
+        <td><strong>Paroi</strong></td>
+        <td class="center">Variable*</td>
+        <td class="center">✅ (peptidoglycane)</td>
+        <td class="center">❌</td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="font-size:13px; color:var(--muted);"><em>* Paroi : absente chez les animaux, cellulose chez les végétaux, chitine chez les champignons.</em></p>
+
+  <div class="mnemo">
+    <span class="label">🧠 Mnémo identification</span>
+    Pour identifier une « cellule » dans un QCM :<br>
+    • Si on parle de <strong>bactérie/pneumocoque/E. coli</strong> → procaryote, pas de mitochondrie, pas de noyau.<br>
+    • Si on parle de <strong>virus/coronavirus/VIH</strong> → ni cellule ni mitochondrie ni ribosomes.<br>
+    • Si on parle d'une <strong>cellule animale (neurone, ovocyte, hépatocyte)</strong> → eucaryote complète.
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SYNTHÈSE                                                     -->
+<!-- ============================================================ -->
+<div class="synthese">
+  <h4>📌 Synthèse — Les 12 points à retenir</h4>
+  <ul>
+    <li><strong>NoMiCh = double membrane</strong> : Noyau, Mitochondrie, Chloroplaste. Tous les autres organites avec membrane = simple.</li>
+    <li><strong>Sans membrane</strong> : ribosomes, centrosomes, nucléoles, cytosquelette.</li>
+    <li><strong>Noyau</strong> : double mb + pores nucléaires. Lieu de la <strong>transcription</strong>. Continuité directe avec le RER.</li>
+    <li><strong>Nucléole</strong> : sous-zone du noyau, synthèse des ARNr et assemblage des ribosomes.</li>
+    <li><strong>Ribosomes</strong> : 80S (cytosol/RER eucaryote) + 70S (procaryotes, mitochondries, chloroplastes). Lieu de la <strong>traduction</strong>.</li>
+    <li><strong>RER</strong> = ribosomes attachés → synthèse des protéines exportées. <strong>REL</strong> = pas de ribosomes → synthèse des lipides.</li>
+    <li><strong>Golgi</strong> : simple mb par saccule. Tri et maturation des protéines. <strong>Pas d'ARN.</strong> Communique par vésicules avec le RE.</li>
+    <li><strong>Trajet protéine exportée</strong> : Noyau → RER → vésicule → Golgi → vésicule → membrane plasmique (exocytose).</li>
+    <li><strong>Lysosome</strong> = digestion (enzymes acides). <strong>Peroxysome</strong> = radicaux libres + acides gras.</li>
+    <li><strong>Mitochondrie</strong> : ATP (respiration), double mb, crêtes, ADN propre, ribosomes 70S. Eucaryotes uniquement.</li>
+    <li><strong>Chloroplaste</strong> : photosynthèse, double mb + thylakoïdes/grana, chlorophylle. Cellules végétales uniquement.</li>
+    <li><strong>Théorie endosymbiotique</strong> (Margulis) : mitochondries et chloroplastes = anciennes bactéries phagocytées. Preuves : double mb, ADN circulaire, ribosomes 70S, scissiparité.</li>
+  </ul>
+</div>
+
+<!-- ============================================================ -->
+<!-- QCM                                                          -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 8 · Validation</div>
+  <h2 class="section-title">QCM d'application</h2>
+
+  <h3 class="subsection-title">Questions ARES de référence</h3>
+  <div>
+    <span class="qcm-pill">Q14-2022 (NoMiCh)</span>
+    <span class="qcm-pill">Q20-2022 (Golgi sans ARN)</span>
+    <span class="qcm-pill">Q1-2024 (mito ou non)</span>
+    <span class="qcm-pill">Q3-2024 (continuité RER)</span>
+    <span class="qcm-pill">Q8-2025 (polysomes)</span>
+  </div>
+  <p style="margin-top:12px; font-size:14px;">→ Demande-moi la correction de n'importe laquelle.</p>
+
+  <h3 class="subsection-title">QCM nouveaux (rédigés sur le modèle ARES)</h3>
+
+  <div class="qcm">
+    <div class="qcm-header">QCM A5-N1 · ⭐⭐</div>
+    <p class="qcm-question">Parmi les structures suivantes, laquelle <strong>ne possède pas de membrane</strong> ?</p>
+    <ol class="qcm-options">
+      <li>Le lysosome</li>
+      <li>Le ribosome</li>
+      <li>Le peroxysome</li>
+      <li>L'appareil de Golgi</li>
+    </ol>
+    <div class="qcm-answer">
+      <strong>Réponse : B — le ribosome.</strong>
+      Le ribosome est juste un assemblage d'ARNr + protéines, sans membrane qui l'entoure. Lysosome, peroxysome et Golgi ont tous une simple membrane.
+      <em>Piège : confondre « sans membrane » et « simple membrane ». Un ribosome n'est pas un sac, c'est une structure compacte.</em>
+    </div>
+  </div>
+
+  <div class="qcm">
+    <div class="qcm-header">QCM A5-N2 · ⭐⭐⭐</div>
+    <p class="qcm-question">Parmi les éléments suivants, lequel est commun aux mitochondries et aux bactéries (mais absent du noyau eucaryote) ?</p>
+    <ol class="qcm-options">
+      <li>Une double membrane</li>
+      <li>Des ribosomes 70S</li>
+      <li>Un ADN linéaire</li>
+      <li>Une paroi en peptidoglycane</li>
+    </ol>
+    <div class="qcm-answer">
+      <strong>Réponse : B — des ribosomes 70S.</strong>
+      Les mitochondries ont conservé les ribosomes 70S de leur ancêtre bactérien (preuve de la théorie endosymbiotique). Le noyau eucaryote (et le cytoplasme qui l'entoure) n'utilise que des 80S.
+      A faux : le noyau a aussi une double membrane.
+      C faux : l'ADN mitochondrial est <em>circulaire</em>, comme celui des bactéries (pas linéaire).
+      D faux : pas de paroi en peptidoglycane dans les mitochondries (elles ont juste 2 membranes lipidiques).
+    </div>
+  </div>
+
+  <div class="qcm">
+    <div class="qcm-header">QCM A5-N3 · ⭐⭐⭐⭐</div>
+    <p class="qcm-question">Une protéine est synthétisée pour être <strong>exportée hors de la cellule</strong>. Lequel des trajets suivants est correct ?</p>
+    <ol class="qcm-options">
+      <li>Noyau → ribosomes libres → Golgi → membrane plasmique</li>
+      <li>Noyau → REL → vésicules → exocytose</li>
+      <li>Noyau → RER → vésicules → Golgi → vésicules → exocytose</li>
+      <li>Noyau → Golgi → RER → vésicules → exocytose</li>
+    </ol>
+    <div class="qcm-answer">
+      <strong>Réponse : C.</strong>
+      Le trajet correct est : transcription dans le <strong>noyau</strong> → ARNm sort par les pores → traduction sur les ribosomes du <strong>RER</strong> → maturation et passage en <strong>vésicules</strong> → tri dans le <strong>Golgi</strong> → vésicules de sécrétion → fusion avec la <strong>membrane plasmique</strong> (exocytose).
+      A faux : les ribosomes libres produisent des protéines pour le cytosol, pas pour l'export.
+      B faux : le REL synthétise les <em>lipides</em>, pas les protéines.
+      D faux : l'ordre est inversé (le RE vient avant le Golgi).
+      <em>Cette question fait directement le pont avec A8.</em>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- POUR ALLER PLUS LOIN                                         -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 9 · Approfondissement</div>
+  <h2 class="section-title">Pour aller plus loin</h2>
+
+  <div class="ressources">
+    <strong>Vidéos et animations</strong>
+    • <strong>Hans Bio</strong> — « Les organites cellulaires » + « Théorie endosymbiotique ».<br>
+    • <strong>Khan Academy</strong> — section « Cellular structure and function ».<br>
+    • <strong>HHMI BioInteractive</strong> — animation 3D de la cellule eucaryote.<br>
+  </div>
+
+  <div class="ressources" style="margin-top:14px;">
+    <strong>Lectures</strong>
+    • PDF UCL Bio Module A — chapitre 4 « Organites, transport, métabolisme ».<br>
+    • <strong>Institut Pasteur</strong> — pages microbiologie (pour comprendre la parenté bactéries-mitochondries).<br>
+  </div>
+
+  <div class="ressources" style="margin-top:14px;">
+    <strong>Stratégie de révision A5 (90 min)</strong>
+    • <strong>Bloc 1 (45 min)</strong> : lecture du cours + Hans Bio + dessin d'une cellule eucaryote « muette » à compléter (très efficace pour mémoriser).<br>
+    • <strong>Bloc 2 (45 min)</strong> : refaire les 5 QCM ARES + 3 nouveaux ci-dessus, chronométrés (60 s/Q).<br>
+    • <strong>Pont vers A8</strong> : tu sais maintenant <em>où</em> se passe quoi. La synthèse des protéines (transcription dans le noyau, traduction sur les ribosomes, maturation au Golgi) sera beaucoup plus simple à comprendre.
+  </div>
+</section>
+
+<hr class="fancy">
+
+<p style="text-align:center; color:var(--muted); font-size:13px; margin-top:30px;">
+  <em>Cours A5 · Organites cellulaires — Coach pédagogique ARES Bio 2026<br>
+  Sources : PDFs UCL Bio Module A, rapport stratégique 2022–2025, BDD QCM ARES.</em>
+</p>
+
+</div>
+</body>
+</html>

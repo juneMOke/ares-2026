@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cours A7 · Métabolisme</title>
+<style>
+  :root {
+    --bg: #fafaf7;
+    --text: #1a1a1a;
+    --muted: #6b6b6b;
+    --accent: #c1272d;
+    --accent-2: #2c5282;
+    --accent-3: #2f7a3f;
+    --warn: #b7791f;
+    --light: #f0ede4;
+    --code-bg: #f5f3ec;
+    --border: #d8d4c7;
+    --module-A: #c1272d;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Charter', 'Iowan Old Style', Georgia, serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    font-size: 16px;
+  }
+  .page-wrap { max-width: 880px; margin: 0 auto; padding: 56px 40px 80px; }
+
+  .cover {
+    border-top: 4px solid var(--accent);
+    border-bottom: 1px solid var(--border);
+    padding: 32px 0 28px;
+    margin-bottom: 40px;
+  }
+  .cover-meta {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 18px;
+  }
+  .cover h1 { font-size: 42px; line-height: 1.1; margin: 0 0 8px; font-weight: 600; letter-spacing: -0.02em; }
+  .cover h1 em { color: var(--accent); font-style: italic; }
+  .cover-sub { font-size: 17px; color: var(--muted); font-style: italic; margin: 8px 0 18px; }
+  .tag {
+    display: inline-block;
+    padding: 3px 10px;
+    background: var(--module-A);
+    color: white;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: 3px;
+    margin-right: 8px;
+  }
+  .tag.priority { background: #d4a256; }
+
+  section { margin-bottom: 48px; }
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  h2.section-title {
+    font-size: 28px;
+    font-weight: 600;
+    margin: 0 0 20px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+  h3.subsection-title { font-size: 19px; font-weight: 600; margin: 28px 0 12px; color: var(--accent-2); }
+  h4.minor-title { font-size: 16px; font-weight: 600; margin: 20px 0 10px; }
+
+  p { margin: 0 0 14px; }
+  ul, ol { padding-left: 22px; margin: 0 0 16px; }
+  li { margin-bottom: 6px; }
+  strong { font-weight: 600; }
+
+  .objectifs, .prerequis {
+    background: var(--light);
+    padding: 18px 24px;
+    border-radius: 6px;
+    margin-bottom: 28px;
+  }
+  .objectifs h4, .prerequis h4 {
+    margin-top: 0;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .objectifs ol { margin-bottom: 0; }
+
+  table { width: 100%; border-collapse: collapse; margin: 18px 0 24px; font-size: 14.5px; }
+  th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th {
+    background: var(--code-bg);
+    font-weight: 600;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  tr:hover td { background: rgba(193, 39, 45, 0.03); }
+  td.center, th.center { text-align: center; }
+  td.num { font-family: 'JetBrains Mono', monospace; font-weight: 600; }
+  .resp { background: rgba(193, 39, 45, 0.05); }
+  .ferm { background: rgba(183, 121, 31, 0.05); }
+  .photo { background: rgba(47, 122, 63, 0.05); }
+
+  .mnemo {
+    border-left: 4px solid var(--accent-3);
+    background: rgba(47, 122, 63, 0.06);
+    padding: 14px 20px;
+    margin: 20px 0;
+    border-radius: 0 4px 4px 0;
+  }
+  .mnemo .label {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent-3);
+    margin-bottom: 6px;
+  }
+  .mnemo strong { color: var(--accent-3); }
+
+  .piege {
+    border-left: 4px solid var(--warn);
+    background: rgba(183, 121, 31, 0.06);
+    padding: 14px 20px;
+    margin: 20px 0;
+    border-radius: 0 4px 4px 0;
+  }
+  .piege .label {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--warn);
+    margin-bottom: 6px;
+  }
+
+  .equation {
+    text-align: center;
+    font-size: 17px;
+    font-family: 'JetBrains Mono', monospace;
+    background: var(--code-bg);
+    padding: 14px 18px;
+    border-radius: 4px;
+    margin: 16px 0;
+    border-left: 4px solid var(--accent);
+  }
+
+  .synthese {
+    background: #1a1a1a;
+    color: #f0ede4;
+    padding: 24px 28px;
+    border-radius: 6px;
+    margin: 30px 0;
+  }
+  .synthese h4 {
+    color: #f0ede4;
+    margin-top: 0;
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    font-family: 'JetBrains Mono', monospace;
+    border-bottom: 1px solid #444;
+    padding-bottom: 8px;
+  }
+  .synthese ul { padding-left: 20px; }
+  .synthese li { margin-bottom: 8px; }
+  .synthese strong { color: #ffb05a; }
+
+  .qcm { background: white; border: 1px solid var(--border); border-radius: 6px; padding: 18px 22px; margin: 18px 0; }
+  .qcm-header { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+  .qcm-question { font-weight: 600; margin-bottom: 12px; }
+  .qcm-options { list-style: upper-alpha; padding-left: 28px; }
+  .qcm-options li { margin-bottom: 4px; }
+  .qcm-answer { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border); font-size: 14px; color: var(--muted); }
+  .qcm-answer strong { color: var(--accent-3); }
+
+  .qcm-pill {
+    display: inline-block;
+    padding: 4px 11px;
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    margin: 3px 4px 3px 0;
+  }
+
+  .schema-wrap { background: white; border: 1px solid var(--border); border-radius: 6px; padding: 20px; margin: 20px 0; text-align: center; }
+  .schema-caption { font-size: 13px; color: var(--muted); font-style: italic; margin-top: 10px; }
+
+  .auto-quiz {
+    background: rgba(44, 82, 130, 0.05);
+    border: 1px dashed var(--accent-2);
+    padding: 14px 20px;
+    border-radius: 4px;
+    margin: 18px 0;
+    font-style: italic;
+  }
+  .auto-quiz strong {
+    font-style: normal;
+    color: var(--accent-2);
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .ressources { background: var(--code-bg); padding: 18px 24px; border-radius: 6px; font-size: 14.5px; }
+  .ressources strong {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    color: var(--muted);
+  }
+
+  hr.fancy {
+    border: none;
+    text-align: center;
+    margin: 50px 0;
+    color: var(--muted);
+  }
+  hr.fancy::before { content: "❦"; font-size: 22px; }
+
+  @media (max-width: 640px) {
+    .page-wrap { padding: 32px 20px 60px; }
+    .cover h1 { font-size: 30px; }
+    h2.section-title { font-size: 22px; }
+    table { font-size: 13px; }
+    th, td { padding: 8px 6px; }
+    .equation { font-size: 14px; padding: 10px; }
+  }
+</style>
+</head>
+<body>
+<style>
+.ares-nav{position:sticky;top:0;z-index:99999;background:rgba(255,255,255,0.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,0,0,0.09);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;}
+.ares-nav-inner{max-width:1100px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.ares-nav-home{font-weight:700;font-size:15px;color:#1F1F1D;text-decoration:none;letter-spacing:-0.01em;}
+.ares-nav-links{display:flex;gap:4px;flex-wrap:wrap;}
+.ares-nav-links a{font-size:13.5px;font-weight:600;color:#4A4A47;text-decoration:none;padding:6px 14px;border-radius:999px;transition:all .15s ease;}
+.ares-nav-links a:hover{background:rgba(0,0,0,0.06);color:#1F1F1D;}
+.ares-nav-links a.active{background:#1F1F1D;color:#fff;}
+@media (max-width:600px){.ares-nav-inner{padding:8px 16px;}.ares-nav-home{font-size:14px;}.ares-nav-links a{padding:5px 10px;font-size:12.5px;}}
+</style>
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="../../index.html">🧬 Biologie · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../../../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <a href="../../index.html">Accueil</a>
+    <a href="../Th%C3%A9orie/index/Index.html" class="active">Module A</a>
+    <a href="../../Module%20B/Theorie/index.html">Module B</a>
+    <a href="../../Module%20C/Theory/index.html">Module C</a>
+  </div>
+</div></nav>
+
+<div class="page-wrap">
+
+<header class="cover">
+  <div class="cover-meta">
+    <span>Cours · Module A · Sous-thème A7</span>
+    <span>Coach ARES · Bio 2026</span>
+  </div>
+  <h1><em>Métabolisme</em></h1>
+  <p class="cover-sub">
+    Comment les cellules produisent et utilisent l'énergie. Respiration, fermentation, photosynthèse. 1 occurrence sur 4 ans.
+  </p>
+  <div>
+    <span class="tag">Module A7</span>
+    <span class="tag priority">Priorité moyenne</span>
+  </div>
+</header>
+
+<div class="objectifs">
+  <h4>🎯 Objectifs du cours</h4>
+  <ol>
+    <li>Distinguer <strong>anabolisme</strong> (construction, consomme énergie) et <strong>catabolisme</strong> (dégradation, libère énergie).</li>
+    <li>Décrire les 3 étapes de la <strong>respiration cellulaire</strong> et leur localisation.</li>
+    <li>Distinguer <strong>respiration</strong> et <strong>fermentation</strong> (avec/sans O₂, rendement ATP).</li>
+    <li>Expliquer la <strong>photosynthèse</strong> (phase claire + cycle de Calvin).</li>
+    <li>Comparer <strong>autotrophe vs hétérotrophe</strong> (Q5-2023).</li>
+  </ol>
+</div>
+
+<div class="prerequis">
+  <h4>📚 Pré-requis</h4>
+  <ul style="margin-bottom:0;">
+    <li>Cours A2 — glucose, ATP, structure des phospholipides.</li>
+    <li>Cours A5 — mitochondrie (matrice, crêtes), chloroplaste (thylakoïdes, stroma).</li>
+  </ul>
+</div>
+
+<!-- ============================================================ -->
+<!-- 1. PRINCIPES                                                 -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 1 · Vocabulaire</div>
+  <h2 class="section-title">Anabolisme et catabolisme</h2>
+
+  <p>Le <strong>métabolisme</strong> = ensemble des réactions chimiques d'une cellule. Deux grandes directions opposées et complémentaires :</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th></th>
+        <th>Anabolisme</th>
+        <th>Catabolisme</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Direction</strong></td>
+        <td>Petites molécules → grosses molécules</td>
+        <td>Grosses molécules → petites molécules</td>
+      </tr>
+      <tr>
+        <td><strong>Énergie</strong></td>
+        <td><strong>Consomme</strong> de l'énergie (réactions endergoniques)</td>
+        <td><strong>Libère</strong> de l'énergie (réactions exergoniques)</td>
+      </tr>
+      <tr>
+        <td><strong>Exemples</strong></td>
+        <td>Photosynthèse, synthèse des protéines, réplication ADN</td>
+        <td>Respiration cellulaire, fermentation, digestion</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 class="subsection-title">L'ATP : monnaie énergétique de la cellule</h3>
+
+  <p>L'<strong>ATP</strong> (adénosine triphosphate) est la <em>devise</em> énergétique universelle. C'est un nucléotide (rappel A2) avec 3 groupements phosphate. La rupture d'une liaison phosphate libère de l'énergie utilisable :</p>
+
+  <div class="equation">
+    ATP &rarr; ADP + P<sub>i</sub> + énergie (~ 30 kJ/mol)
+  </div>
+
+  <p>L'ADP peut être à nouveau phosphorylé en ATP grâce à l'énergie issue du catabolisme (respiration). Ce cycle ATP↔ADP est permanent dans toutes les cellules vivantes.</p>
+
+  <h3 class="subsection-title">Autotrophe vs hétérotrophe (rappel A1)</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th></th>
+        <th>Autotrophe</th>
+        <th>Hétérotrophe</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Source de carbone</strong></td>
+        <td>CO₂ atmosphérique (<strong>inorganique</strong>)</td>
+        <td>Matière organique préexistante</td>
+      </tr>
+      <tr>
+        <td><strong>Mécanisme</strong></td>
+        <td>Photosynthèse (ou chimiosynthèse)</td>
+        <td>Ingestion (animaux), absorption (champignons), parasitisme</td>
+      </tr>
+      <tr>
+        <td><strong>Exemples</strong></td>
+        <td>Plantes vertes, algues, cyanobactéries</td>
+        <td>Animaux, champignons, beaucoup de bactéries</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="mnemo">
+    <span class="label">🧠 Mnémo (Q5-2023)</span>
+    <strong>« Auto = construit son propre carbone (CO₂ → glucose) ; Hétéro = mange du carbone tout fait »</strong>. C'est <em>la</em> différence majeure entre cellule animale et cellule végétale photosynthétique.
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 2. RESPIRATION                                               -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 2 · Catabolisme aérobie</div>
+  <h2 class="section-title">La respiration cellulaire</h2>
+
+  <p>La respiration cellulaire est la voie principale de production d'<strong>ATP</strong> chez les eucaryotes. Elle dégrade le glucose en présence d'oxygène pour libérer un maximum d'énergie.</p>
+
+  <div class="equation">
+    C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + 6 O<sub>2</sub> &rarr; 6 CO<sub>2</sub> + 6 H<sub>2</sub>O + <strong>36–38 ATP</strong>
+  </div>
+
+  <p>Cette réaction est <strong>catabolique</strong> (dégrade le glucose) et d'<strong>oxydoréduction</strong> (le glucose est oxydé, l'O₂ est réduit en H₂O). Elle se déroule en <strong>3 étapes successives</strong> :</p>
+
+  <h3 class="subsection-title">Étape 1 — Glycolyse (cytosol)</h3>
+
+  <ul>
+    <li><strong>Lieu</strong> : <strong>cytosol</strong> (cytoplasme).</li>
+    <li><strong>Conditions</strong> : <strong>anaérobie</strong> (sans O₂).</li>
+    <li><strong>Bilan</strong> : 1 glucose (6 C) → 2 pyruvates (3 C chacun) + <strong>2 ATP</strong> + 2 NADH.</li>
+    <li><strong>Universalité</strong> : présente chez TOUS les organismes vivants (procaryotes, eucaryotes, plantes, animaux).</li>
+  </ul>
+
+  <div class="mnemo">
+    <span class="label">🧠 Mnémo glycolyse</span>
+    <strong>« GLYCOLYSE = UNIVERSELLE et CYTOSOLIQUE »</strong>. Elle ne nécessite ni O₂ ni mitochondrie. C'est la voie la plus ancienne du métabolisme — déjà présente chez l'ancêtre commun universel (LUCA).
+  </div>
+
+  <h3 class="subsection-title">Étape 2 — Cycle de Krebs (matrice mitochondriale)</h3>
+
+  <ul>
+    <li><strong>Lieu</strong> : <strong>matrice de la mitochondrie</strong> chez l'eucaryote (cytosol chez le procaryote).</li>
+    <li><strong>Aussi appelé</strong> : cycle de l'acide citrique ou cycle des acides tricarboxyliques.</li>
+    <li>Chaque pyruvate entre dans la mitochondrie, est converti en acétyl-CoA puis intègre le cycle.</li>
+    <li><strong>Bilan</strong> (par pyruvate) : 1 ATP + 4 NADH + 1 FADH₂ + 3 CO₂ (relâché dans l'air expiré).</li>
+    <li>Les <strong>NADH</strong> et <strong>FADH₂</strong> sont des <em>transporteurs d'électrons</em> qui alimentent l'étape suivante.</li>
+  </ul>
+
+  <h3 class="subsection-title">Étape 3 — Phosphorylation oxydative (membrane interne)</h3>
+
+  <ul>
+    <li><strong>Lieu</strong> : <strong>membrane interne mitochondriale</strong> (sur les <em>crêtes</em>).</li>
+    <li>NADH et FADH₂ donnent leurs électrons à une <strong>chaîne respiratoire</strong> de protéines (cytochromes).</li>
+    <li>Le transfert d'électrons libère de l'énergie qui pompe des H⁺ dans l'espace intermembranaire.</li>
+    <li>Le retour des H⁺ par l'<strong>ATP synthase</strong> (turbine moléculaire) phosphoryle l'ADP en ATP.</li>
+    <li><strong>Dernier accepteur d'électrons</strong> : O<sub>2</sub>, qui est réduit en H<sub>2</sub>O.</li>
+    <li><strong>Bilan</strong> : <strong>~ 32 ATP</strong> (la majorité de l'ATP produit).</li>
+  </ul>
+
+  <h3 class="subsection-title">Bilan global de la respiration</h3>
+
+  <div class="schema-wrap">
+    <svg viewBox="0 0 720 220" xmlns="http://www.w3.org/2000/svg" style="max-width:100%; height:auto;">
+      <!-- Glucose -->
+      <rect x="20" y="80" width="100" height="50" fill="#fef0f1" stroke="#c1272d" stroke-width="2" rx="4"/>
+      <text x="70" y="105" text-anchor="middle" font-family="Georgia" font-size="13" font-weight="bold">Glucose</text>
+      <text x="70" y="122" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#6b6b6b">C₆H₁₂O₆</text>
+
+      <!-- Flèche 1 -->
+      <path d="M 122 105 L 158 105" stroke="#1a1a1a" stroke-width="2" marker-end="url(#a)"/>
+      <text x="140" y="98" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#2c5282">cytosol</text>
+
+      <!-- Glycolyse -->
+      <rect x="160" y="80" width="100" height="50" fill="#e8f0fa" stroke="#2c5282" stroke-width="2" rx="4"/>
+      <text x="210" y="100" text-anchor="middle" font-family="Georgia" font-size="13" font-weight="bold" fill="#2c5282">Glycolyse</text>
+      <text x="210" y="116" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#2c5282">2 ATP</text>
+
+      <text x="210" y="155" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#2c5282">2 pyruvates</text>
+
+      <!-- Flèche 2 -->
+      <path d="M 262 105 L 298 105" stroke="#1a1a1a" stroke-width="2" marker-end="url(#a)"/>
+      <text x="280" y="98" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#c1272d">matrice</text>
+
+      <!-- Krebs -->
+      <rect x="300" y="80" width="100" height="50" fill="#fef0f1" stroke="#c1272d" stroke-width="2" rx="4"/>
+      <text x="350" y="100" text-anchor="middle" font-family="Georgia" font-size="13" font-weight="bold" fill="#c1272d">Krebs</text>
+      <text x="350" y="116" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#c1272d">2 ATP</text>
+
+      <text x="350" y="155" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#c1272d">NADH + FADH₂</text>
+
+      <!-- Flèche 3 -->
+      <path d="M 402 105 L 438 105" stroke="#1a1a1a" stroke-width="2" marker-end="url(#a)"/>
+      <text x="420" y="98" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#c1272d">crêtes</text>
+
+      <!-- Chaîne respiratoire -->
+      <rect x="440" y="80" width="120" height="50" fill="#fef0f1" stroke="#c1272d" stroke-width="2" rx="4"/>
+      <text x="500" y="100" text-anchor="middle" font-family="Georgia" font-size="13" font-weight="bold" fill="#c1272d">Phosphor. oxyd.</text>
+      <text x="500" y="116" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#c1272d">~ 32 ATP</text>
+
+      <!-- Total -->
+      <rect x="580" y="60" width="120" height="80" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="2" rx="4"/>
+      <text x="640" y="85" text-anchor="middle" font-family="Georgia" font-size="12" font-weight="bold" fill="#ffb05a">TOTAL</text>
+      <text x="640" y="108" text-anchor="middle" font-family="Georgia" font-size="22" font-weight="bold" fill="#fff">36–38</text>
+      <text x="640" y="128" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#fff">ATP</text>
+
+      <!-- Légende localisation -->
+      <text x="370" y="195" text-anchor="middle" font-family="Georgia" font-size="11" font-style="italic" fill="#6b6b6b">Étape 1 (cytosol) → Étape 2 + 3 (mitochondrie)</text>
+
+      <defs>
+        <marker id="a" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+          <polygon points="0 0, 6 3, 0 6" fill="#1a1a1a"/>
+        </marker>
+      </defs>
+    </svg>
+    <p class="schema-caption">Bilan énergétique : 2 ATP (glycolyse) + 2 ATP (Krebs) + ~32 ATP (chaîne respiratoire) = <strong>36 à 38 ATP par glucose</strong>.</p>
+  </div>
+
+  <div class="piege">
+    <span class="label">⚠️ Piège classique</span>
+    Beaucoup d'étudiants pensent que <em>toute</em> la respiration a lieu dans la mitochondrie. <strong>C'est faux</strong> : la <em>glycolyse</em> (étape 1) se déroule dans le <strong>cytosol</strong>, pas dans la mitochondrie. Seules les étapes 2 et 3 sont mitochondriales chez l'eucaryote.
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 3. FERMENTATION                                              -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 3 · Catabolisme anaérobie</div>
+  <h2 class="section-title">La fermentation</h2>
+
+  <p>Lorsque l'<strong>O₂ manque</strong> (ou est absent), les cellules ne peuvent plus utiliser la respiration mitochondriale. Elles se rabattent sur la <strong>fermentation</strong>, qui prolonge la glycolyse en évacuant les pyruvates accumulés.</p>
+
+  <ul>
+    <li><strong>Lieu</strong> : <strong>cytosol</strong> uniquement (pas de mitochondrie utilisée).</li>
+    <li><strong>Conditions</strong> : anaérobie (sans O₂) ou hypoxie (peu d'O₂).</li>
+    <li><strong>Bilan énergétique</strong> : seulement <strong>2 ATP</strong> (issus de la glycolyse). <strong>Pas d'ATP supplémentaire</strong> par la fermentation elle-même.</li>
+    <li><strong>Très peu rentable</strong> : 18× moins d'ATP qu'avec la respiration complète.</li>
+    <li>Concerne : bactéries (en milieu anaérobie), levures, et même cellules animales en hypoxie (effort musculaire intense).</li>
+  </ul>
+
+  <h3 class="subsection-title">Deux grandes voies de fermentation</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th></th>
+        <th>Fermentation alcoolique</th>
+        <th>Fermentation lactique</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Réaction</strong></td>
+        <td>Pyruvate → éthanol + CO₂</td>
+        <td>Pyruvate → acide lactique</td>
+      </tr>
+      <tr>
+        <td><strong>Réalisée par</strong></td>
+        <td>Levures, certaines bactéries</td>
+        <td>Bactéries, <strong>cellules musculaires</strong> en hypoxie</td>
+      </tr>
+      <tr>
+        <td><strong>Application</strong></td>
+        <td>Bière, vin, pain (CO₂ fait lever la pâte)</td>
+        <td>Yaourts, choucroute. <strong>Crampes musculaires</strong> à l'effort.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="mnemo">
+    <span class="label">🧠 Mnémo fermentation</span>
+    <strong>« Fermentation = glycolyse seule = 2 ATP »</strong>. Si la cellule n'a pas d'O₂, elle se contente du minimum vital. C'est pourquoi les muscles <em>brûlent</em> après un sprint : l'acide lactique s'accumule.
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 4. PHOTOSYNTHÈSE                                             -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 4 · Anabolisme</div>
+  <h2 class="section-title">La photosynthèse</h2>
+
+  <p>La photosynthèse est la voie qui permet aux organismes <strong>autotrophes</strong> (plantes, algues, certaines bactéries) de fabriquer de la matière organique <em>à partir</em> de matière inorganique, en utilisant l'<strong>énergie lumineuse</strong>.</p>
+
+  <div class="equation">
+    6 CO<sub>2</sub> + 6 H<sub>2</sub>O + énergie lumineuse &rarr; C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + 6 O<sub>2</sub>
+  </div>
+
+  <p>C'est exactement <strong>l'inverse</strong> de la respiration cellulaire (au signe près de l'énergie). Quelques caractéristiques importantes :</p>
+
+  <ul>
+    <li><strong>Réaction anabolique</strong> (construit le glucose à partir de molécules simples) et <strong>oxydoréduction</strong> (l'eau est oxydée, le CO₂ est réduit).</li>
+    <li><strong>Lieu</strong> : <strong>chloroplastes</strong> chez les plantes (rappel A5). Chez les cyanobactéries : pas de chloroplaste mais pigments libres dans le cytoplasme.</li>
+    <li><strong>Uniquement le jour</strong> (besoin de lumière).</li>
+    <li><strong>Bilan ATP global = 0</strong>. L'ATP produit dans la phase claire est entièrement consommé dans la phase sombre.</li>
+    <li>Source d'<strong>O₂ atmosphérique</strong> : c'est le sous-produit de la photosynthèse qui a permis l'apparition de la respiration aérobie.</li>
+  </ul>
+
+  <h3 class="subsection-title">Phase claire (photolyse de l'eau)</h3>
+
+  <ul>
+    <li><strong>Lieu</strong> : <strong>membrane des thylakoïdes</strong> (à l'intérieur des chloroplastes).</li>
+    <li><strong>Nécessite la lumière</strong>.</li>
+    <li>Captage de la lumière par la <strong>chlorophylle</strong> → excitation des électrons.</li>
+    <li>Photolyse de l'eau : 2 H<sub>2</sub>O → 4 H⁺ + 4 e⁻ + O<sub>2</sub>. <strong>Source de l'O₂ atmosphérique.</strong></li>
+    <li>Production d'ATP et de NADPH (transporteur d'électrons et d'énergie).</li>
+  </ul>
+
+  <h3 class="subsection-title">Phase sombre (cycle de Calvin)</h3>
+
+  <ul>
+    <li><strong>Lieu</strong> : <strong>stroma</strong> du chloroplaste (rappel A5 : analogue de la matrice mitochondriale).</li>
+    <li><strong>Ne nécessite pas directement de lumière</strong> (mais a besoin des produits de la phase claire : ATP + NADPH).</li>
+    <li><strong>Fixation du CO₂</strong> atmosphérique sur une molécule organique.</li>
+    <li>Synthèse du <strong>glucose</strong> (et autres glucides) après plusieurs cycles.</li>
+    <li>Consomme l'ATP et le NADPH produits par la phase claire.</li>
+  </ul>
+
+  <div class="piege">
+    <span class="label">⚠️ Piège classique</span>
+    La <strong>« phase sombre »</strong> ne signifie <em>pas</em> qu'elle se déroule la nuit ou dans l'obscurité. Elle s'appelle ainsi parce qu'elle <em>n'utilise pas directement</em> la lumière (elle dépend de l'ATP et du NADPH fournis par la phase claire). Si la lumière manque, la phase sombre s'arrête aussi (plus de carburant).
+  </div>
+
+  <div class="piege">
+    <span class="label">⚠️ Piège conceptuel</span>
+    Les plantes <strong>respirent aussi</strong> (jour et nuit) — elles utilisent leurs mitochondries pour produire de l'ATP. La photosynthèse <em>s'ajoute</em> à la respiration le jour, elle ne la remplace pas.
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 5. TABLEAU RÉCAPITULATIF                                     -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 5 · Synthèse comparative</div>
+  <h2 class="section-title">Respiration vs Fermentation vs Photosynthèse</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th></th>
+        <th>Respiration</th>
+        <th>Fermentation</th>
+        <th>Photosynthèse</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Type</strong></td>
+        <td class="resp">Catabolisme</td>
+        <td class="ferm">Catabolisme</td>
+        <td class="photo">Anabolisme</td>
+      </tr>
+      <tr>
+        <td><strong>Sens</strong></td>
+        <td class="resp">Organique → minéral</td>
+        <td class="ferm">Organique → organique</td>
+        <td class="photo">Minéral → organique</td>
+      </tr>
+      <tr>
+        <td><strong>O₂</strong></td>
+        <td class="resp">Nécessaire (consommé)</td>
+        <td class="ferm">Pas nécessaire</td>
+        <td class="photo">Pas nécessaire (produit)</td>
+      </tr>
+      <tr>
+        <td><strong>Lieu</strong></td>
+        <td class="resp">Cytosol + mitochondrie</td>
+        <td class="ferm">Cytosol uniquement</td>
+        <td class="photo">Chloroplaste</td>
+      </tr>
+      <tr>
+        <td><strong>ATP produit</strong></td>
+        <td class="resp"><strong>36–38 ATP</strong></td>
+        <td class="ferm">2 ATP (glycolyse)</td>
+        <td class="photo">0 ATP net (utilisé sur place)</td>
+      </tr>
+      <tr>
+        <td><strong>Réalisée par</strong></td>
+        <td class="resp">Tous les eucaryotes (jour et nuit)</td>
+        <td class="ferm">Bactéries, levures, animaux (en hypoxie)</td>
+        <td class="photo">Plantes, algues, cyanobactéries (jour)</td>
+      </tr>
+      <tr>
+        <td><strong>Lumière</strong></td>
+        <td class="resp">Aucun rapport</td>
+        <td class="ferm">Aucun rapport</td>
+        <td class="photo">Indispensable (phase claire)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="mnemo">
+    <span class="label">🧠 Mnémo global</span>
+    <strong>« RESPIRATION = ORGANIQUE → MINÉRAL (libère ATP) »</strong><br>
+    <strong>« PHOTOSYNTHÈSE = MINÉRAL → ORGANIQUE (consomme ATP) »</strong><br>
+    Les deux voies sont en boucle : la photosynthèse fabrique le glucose et l'O₂ que la respiration consomme.
+  </div>
+
+  <div class="auto-quiz">
+    <strong>Auto-quiz §1-5</strong> · 1) Où se déroule la glycolyse ? — 2) Quel est l'accepteur final d'électrons dans la respiration ? — 3) Combien d'ATP par glucose en respiration ? En fermentation ? — 4) La phase sombre de la photosynthèse a-t-elle besoin de lumière ?
+    <br><em>Réponses : 1) cytosol — 2) O₂ (qui devient H₂O) — 3) 36-38 vs 2 — 4) pas directement, mais elle dépend des produits ATP/NADPH de la phase claire.</em>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SYNTHÈSE                                                     -->
+<!-- ============================================================ -->
+<div class="synthese">
+  <h4>📌 Synthèse — Les 10 points à retenir</h4>
+  <ul>
+    <li><strong>Anabolisme</strong> = construit (consomme énergie). <strong>Catabolisme</strong> = dégrade (libère énergie).</li>
+    <li><strong>ATP</strong> = monnaie énergétique universelle. ATP ↔ ADP + P<sub>i</sub>.</li>
+    <li><strong>Autotrophe</strong> (plantes) = CO₂ → glucose via photosynthèse. <strong>Hétérotrophe</strong> (animaux) = mange du carbone organique.</li>
+    <li><strong>Respiration cellulaire</strong> en 3 étapes : glycolyse (cytosol) → cycle de Krebs (matrice) → phosphorylation oxydative (crêtes). <strong>Bilan : 36–38 ATP</strong>.</li>
+    <li><strong>Glycolyse</strong> : universelle, cytosolique, anaérobie. 1 glucose → 2 pyruvates + 2 ATP.</li>
+    <li><strong>Cycle de Krebs</strong> : matrice mitochondriale (eucaryotes), libère du CO₂.</li>
+    <li><strong>Chaîne respiratoire</strong> : crêtes mitochondriales, dernier accepteur = O<sub>2</sub> → H<sub>2</sub>O. Produit la majorité de l'ATP.</li>
+    <li><strong>Fermentation</strong> : sans O₂, cytosol uniquement, 2 ATP. Alcoolique (levures, bactéries) ou lactique (muscles, bactéries).</li>
+    <li><strong>Photosynthèse</strong> : phase claire (thylakoïdes, photolyse H<sub>2</sub>O, produit O<sub>2</sub>) + phase sombre (stroma, cycle de Calvin, fixation CO<sub>2</sub>). <strong>Bilan ATP net = 0</strong>.</li>
+    <li><strong>Les plantes respirent aussi</strong> — la photosynthèse s'ajoute à la respiration le jour, elle ne la remplace pas.</li>
+  </ul>
+</div>
+
+<!-- ============================================================ -->
+<!-- QCM                                                          -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 6 · Validation</div>
+  <h2 class="section-title">QCM d'application</h2>
+
+  <h3 class="subsection-title">Questions ARES de référence</h3>
+  <div>
+    <span class="qcm-pill">Q5-2023 (autotrophe vs hétérotrophe)</span>
+  </div>
+  <p style="margin-top:12px; font-size:14px;">→ Demande-moi la correction de Q5-2023 si tu veux que je détaille.</p>
+
+  <h3 class="subsection-title">QCM nouveaux (rédigés sur le modèle ARES)</h3>
+
+  <div class="qcm">
+    <div class="qcm-header">QCM A7-N1 · ⭐⭐</div>
+    <p class="qcm-question">Concernant la glycolyse, quelle proposition est <strong>correcte</strong> ?</p>
+    <ol class="qcm-options">
+      <li>Elle se déroule exclusivement dans la mitochondrie.</li>
+      <li>Elle nécessite obligatoirement de l'oxygène.</li>
+      <li>Elle est universelle et se déroule dans le cytosol.</li>
+      <li>Elle produit 36 ATP par glucose.</li>
+    </ol>
+    <div class="qcm-answer">
+      <strong>Réponse : C — universelle et cytosolique.</strong>
+      A faux : la glycolyse a lieu dans le <em>cytosol</em>, pas dans la mitochondrie.
+      B faux : la glycolyse est <em>anaérobie</em> (n'utilise pas l'O₂).
+      D faux : la glycolyse seule produit <strong>2 ATP</strong>. Les 36-38 ATP correspondent à la respiration complète.
+      <em>Piège classique : confondre glycolyse et respiration totale.</em>
+    </div>
+  </div>
+
+  <div class="qcm">
+    <div class="qcm-header">QCM A7-N2 · ⭐⭐⭐</div>
+    <p class="qcm-question">Lors d'un sprint intense, les cellules musculaires manquent d'oxygène. Quelle est la conséquence métabolique principale ?</p>
+    <ol class="qcm-options">
+      <li>Elles arrêtent toute production d'ATP.</li>
+      <li>Elles passent en fermentation lactique et accumulent de l'acide lactique.</li>
+      <li>Elles passent en fermentation alcoolique et produisent de l'éthanol.</li>
+      <li>Elles compensent en augmentant le cycle de Krebs.</li>
+    </ol>
+    <div class="qcm-answer">
+      <strong>Réponse : B — fermentation lactique.</strong>
+      Sans O₂ suffisant, le cycle de Krebs et la phosphorylation oxydative s'arrêtent. La cellule continue à produire 2 ATP via la glycolyse, et évacue les pyruvates en les transformant en <strong>acide lactique</strong> → cause des crampes et de la sensation de brûlure.
+      A faux : la glycolyse continue toujours (2 ATP).
+      C faux : la fermentation alcoolique est l'apanage des levures et de certaines bactéries, pas des cellules humaines.
+      D faux : sans O₂, le cycle de Krebs ralentit (manque de NAD⁺).
+    </div>
+  </div>
+
+  <div class="qcm">
+    <div class="qcm-header">QCM A7-N3 · ⭐⭐⭐</div>
+    <p class="qcm-question">Concernant la photosynthèse, laquelle de ces propositions est <strong>fausse</strong> ?</p>
+    <ol class="qcm-options">
+      <li>Elle a lieu dans les chloroplastes des cellules végétales.</li>
+      <li>La photolyse de l'eau libère du dioxygène.</li>
+      <li>Elle produit un bilan net positif d'ATP utilisable par la cellule pour ses autres fonctions.</li>
+      <li>Le cycle de Calvin a lieu dans le stroma du chloroplaste.</li>
+    </ol>
+    <div class="qcm-answer">
+      <strong>Réponse : C — fausse.</strong>
+      La photosynthèse a un <strong>bilan ATP net = 0</strong> : tout l'ATP produit dans la phase claire est consommé dans le cycle de Calvin pour fabriquer le glucose. La cellule végétale utilise <em>la respiration mitochondriale</em> (jour et nuit) pour produire son ATP utilisable.
+      A vrai : photosynthèse = chloroplaste.
+      B vrai : photolyse de H<sub>2</sub>O → O<sub>2</sub> + H⁺ + e⁻.
+      D vrai : cycle de Calvin = stroma.
+      <em>Piège conceptuel sur le rôle de la photosynthèse : elle fabrique du glucose, pas de l'ATP « libre ».</em>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- POUR ALLER PLUS LOIN                                         -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 7 · Approfondissement</div>
+  <h2 class="section-title">Pour aller plus loin</h2>
+
+  <div class="ressources">
+    <strong>Vidéos et animations</strong>
+    • <strong>Hans Bio</strong> — « La respiration cellulaire » + « La photosynthèse expliquée ».<br>
+    • <strong>Khan Academy</strong> — « Cellular respiration » et « Photosynthesis ».<br>
+    • <strong>HHMI BioInteractive</strong> — animation 3D du cycle de Krebs et de la chaîne respiratoire.<br>
+  </div>
+
+  <div class="ressources" style="margin-top:14px;">
+    <strong>Lectures</strong>
+    • PDF UCL Bio Module A — chapitre 4 « Métabolisme ».<br>
+    • <strong>Institut Pasteur</strong> — pages métabolisme cellulaire.<br>
+  </div>
+
+  <div class="ressources" style="margin-top:14px;">
+    <strong>Stratégie de révision A7 (90 min)</strong>
+    • <strong>Bloc 1 (45 min)</strong> : lecture du cours + Hans Bio + reproduction du tableau respiration/fermentation/photosynthèse à la main.<br>
+    • <strong>Bloc 2 (45 min)</strong> : refaire le QCM ARES Q5-2023 + 3 nouveaux ci-dessus, chronométrés.<br>
+    • <strong>Astuce mémoire</strong> : penser au schéma global « Photosynthèse fabrique → Respiration consomme ». Les deux sont parfaitement opposées.<br>
+    • <strong>Pont vers A8</strong> : tu sais maintenant comment la cellule fabrique son ATP. La synthèse des protéines (A8) est gourmande en ATP — tu vas voir où elle prend son énergie.
+  </div>
+</section>
+
+<hr class="fancy">
+
+<p style="text-align:center; color:var(--muted); font-size:13px; margin-top:30px;">
+  <em>Cours A7 · Métabolisme — Coach pédagogique ARES Bio 2026<br>
+  Sources : PDFs UCL Bio Module A, rapport stratégique 2022–2025, BDD QCM ARES.</em>
+</p>
+
+</div>
+</body>
+</html>

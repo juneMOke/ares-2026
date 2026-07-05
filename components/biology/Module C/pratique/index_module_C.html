@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module C · Évolution & Écologie — ARES Bio 2026</title>
+<style>
+  :root {
+    --bg: #fafaf7;
+    --text: #1a1a1a;
+    --muted: #6b6b6b;
+    --accent: #2f7a3f;
+    --accent-2: #c1272d;
+    --accent-3: #2c5282;
+    --warn: #b7791f;
+    --light: #f0ede4;
+    --code-bg: #f5f3ec;
+    --border: #d8d4c7;
+    --module-C: #2f7a3f;
+    --color-C1: #2f7a3f;
+    --color-C2: #b7791f;
+    --color-C3: #2c5282;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Charter', 'Iowan Old Style', Georgia, serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    font-size: 16px;
+  }
+  .page-wrap {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 48px 36px 80px;
+  }
+
+  /* HEADER */
+  .cover {
+    border-top: 4px solid var(--accent);
+    border-bottom: 1px solid var(--border);
+    padding: 32px 0 28px;
+    margin-bottom: 40px;
+  }
+  .cover-meta {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', 'SF Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 18px;
+  }
+  .cover h1 {
+    font-size: 46px;
+    line-height: 1.05;
+    margin: 0 0 8px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .cover h1 em {
+    color: var(--accent);
+    font-style: italic;
+  }
+  .cover-sub {
+    font-size: 17px;
+    color: var(--muted);
+    font-style: italic;
+    margin: 8px 0 18px;
+    max-width: 720px;
+  }
+  .tag {
+    display: inline-block;
+    padding: 3px 10px;
+    background: var(--module-C);
+    color: white;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: 3px;
+    margin-right: 8px;
+  }
+  .tag.black { background: #1a1a1a; }
+
+  /* STATS HERO */
+  .stats-hero {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 40px;
+  }
+  .stat-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 18px;
+    text-align: center;
+  }
+  .stat-num {
+    font-size: 38px;
+    font-weight: 600;
+    color: var(--accent);
+    line-height: 1;
+    font-family: 'Charter', Georgia, serif;
+  }
+  .stat-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  /* SECTIONS */
+  section { margin-bottom: 48px; }
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  h2.section-title {
+    font-size: 26px;
+    font-weight: 600;
+    margin: 0 0 18px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+    letter-spacing: -0.01em;
+  }
+
+  /* COURSE CARDS */
+  .course-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  .course-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--accent);
+    border-radius: 8px;
+    padding: 24px 26px;
+    text-decoration: none;
+    color: var(--text);
+    transition: all 0.15s ease;
+    display: flex;
+    flex-direction: column;
+    min-height: 220px;
+  }
+  .course-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+    border-left-width: 8px;
+  }
+  .course-card.c1 { border-left-color: var(--color-C1); }
+  .course-card.c2 { border-left-color: var(--color-C2); }
+  .course-card.c3 { border-left-color: var(--color-C3); }
+  .course-card.quiz {
+    border-left-color: #1a1a1a;
+    background: linear-gradient(135deg, rgba(47,122,63,0.03), white);
+  }
+
+  .course-card .meta {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .badge {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 11px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .badge.c1 { background: rgba(47,122,63,0.15); color: var(--color-C1); border: 1px solid var(--color-C1); }
+  .badge.c2 { background: rgba(183,121,31,0.15); color: var(--color-C2); border: 1px solid var(--color-C2); }
+  .badge.c3 { background: rgba(44,82,130,0.15); color: var(--color-C3); border: 1px solid var(--color-C3); }
+  .badge.critical { background: var(--accent-2); color: white; }
+  .badge.high { background: var(--warn); color: white; }
+  .badge.low { background: var(--code-bg); color: var(--muted); border: 1px solid var(--border); }
+  .badge.quiz { background: #1a1a1a; color: white; }
+  .badge.ready { background: rgba(47,122,63,0.15); color: var(--accent); border: 1px solid var(--accent); }
+  .badge.coming { background: var(--code-bg); color: var(--muted); border: 1px dashed var(--border); }
+
+  .course-card h3 {
+    font-size: 22px;
+    margin: 0 0 8px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .course-card h3 .sub {
+    color: var(--muted);
+    font-weight: 400;
+    font-size: 16px;
+  }
+  .course-card p {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 14.5px;
+    flex: 1;
+  }
+  .course-card .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+  .course-card .footer .cta {
+    color: var(--accent);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+  }
+  .course-card.c2 .footer .cta { color: var(--color-C2); }
+  .course-card.c3 .footer .cta { color: var(--color-C3); }
+  .course-card.coming { opacity: 0.6; cursor: not-allowed; }
+  .course-card.coming:hover { transform: none; box-shadow: none; border-left-width: 5px; }
+
+  /* PRIORITES TABLE */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 14.5px;
+    background: white;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  th, td {
+    padding: 12px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  th {
+    background: var(--code-bg);
+    font-weight: 600;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  td.center, th.center { text-align: center; }
+  td.num { font-family: 'JetBrains Mono', monospace; font-weight: 600; }
+
+  /* MNEMOS CHEATSHEET */
+  .cheatsheet {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px 28px;
+  }
+  .cheatsheet h3 {
+    margin: 0 0 16px;
+    font-size: 18px;
+    color: var(--accent);
+  }
+  .mnemo-group {
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px dashed var(--border);
+  }
+  .mnemo-group:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+  .mnemo-group h4 {
+    margin: 0 0 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .mnemo-group.c1 h4 { color: var(--color-C1); }
+  .mnemo-group.c2 h4 { color: var(--color-C2); }
+  .mnemo-group.c3 h4 { color: var(--color-C3); }
+  .mnemo-group ul {
+    margin: 0;
+    padding-left: 22px;
+    font-size: 14.5px;
+  }
+  .mnemo-group li { margin-bottom: 4px; }
+  .mnemo-group strong {
+    background: rgba(47,122,63,0.08);
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+  }
+
+  /* PLAN DE BATAILLE */
+  .battle-plan {
+    background: #1a1a1a;
+    color: #f0ede4;
+    padding: 26px 30px;
+    border-radius: 8px;
+  }
+  .battle-plan h3 {
+    margin: 0 0 14px;
+    color: #f0ede4;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    border-bottom: 1px solid #444;
+    padding-bottom: 8px;
+  }
+  .battle-plan ol {
+    padding-left: 22px;
+    margin: 0;
+  }
+  .battle-plan li {
+    margin-bottom: 10px;
+    line-height: 1.5;
+  }
+  .battle-plan strong { color: #ffb05a; }
+  .battle-plan em { color: #8fbc94; font-style: normal; font-family: 'JetBrains Mono', monospace; font-size: 13px; }
+
+  /* PROGRESS */
+  .progress-section {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 24px;
+  }
+  .progress-bar-wrap {
+    margin-top: 10px;
+    background: var(--code-bg);
+    height: 22px;
+    border-radius: 11px;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid var(--border);
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--color-C1), var(--color-C2));
+    transition: width 0.4s ease;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 12px;
+    color: white;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  hr.fancy {
+    border: none;
+    text-align: center;
+    margin: 50px 0 20px;
+    color: var(--muted);
+  }
+  hr.fancy::before { content: "❦"; font-size: 22px; }
+
+  @media (max-width: 720px) {
+    .page-wrap { padding: 28px 18px 60px; }
+    .cover h1 { font-size: 32px; }
+    .stats-hero { grid-template-columns: repeat(2, 1fr); }
+    .course-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<style>
+.ares-nav{position:sticky;top:0;z-index:1000;background:rgba(255,255,255,0.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,0,0,0.09);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;}
+.ares-nav-inner{max-width:1100px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.ares-nav-home{font-weight:700;font-size:15px;color:#1F1F1D;text-decoration:none;letter-spacing:-0.01em;}
+.ares-nav-links{display:flex;gap:4px;flex-wrap:wrap;}
+.ares-nav-links a{font-size:13.5px;font-weight:600;color:#4A4A47;text-decoration:none;padding:6px 14px;border-radius:999px;transition:all .15s ease;}
+.ares-nav-links a:hover{background:rgba(0,0,0,0.06);color:#1F1F1D;}
+.ares-nav-links a.active{background:#1F1F1D;color:#fff;}
+@media (max-width:600px){.ares-nav-inner{padding:8px 16px;}.ares-nav-home{font-size:14px;}.ares-nav-links a{padding:5px 10px;font-size:12.5px;}}
+</style>
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="../../index.html">🧬 Biologie · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../../../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <a href="../../index.html">Accueil</a>
+    <a href="../../Module%20A/Th%C3%A9orie/index/Index.html">Module A</a>
+    <a href="../../Module%20B/Theorie/index.html">Module B</a>
+    <a href="../Theory/index.html" class="active">Module C</a>
+  </div>
+</div></nav>
+
+<div class="page-wrap">
+
+<!-- COUVERTURE -->
+<header class="cover">
+  <div class="cover-meta">
+    <span>Index · Module C · Bio 2026</span>
+    <span>Coach ARES · Médecine UCL</span>
+  </div>
+  <h1>Module <em>C</em> · Évolution<br>& Écologie</h1>
+  <p class="cover-sub">
+    Tableau de bord centralisé pour préparer la partie biologie du concours ARES Médecine/Dentisterie session août 2026. Cours, quiz, mnémos et plan de bataille à portée de main.
+  </p>
+  <div>
+    <span class="tag">Module C</span>
+    <span class="tag black">~22 % des annales</span>
+  </div>
+</header>
+
+<!-- STATS HERO -->
+<section class="stats-hero">
+  <div class="stat-card">
+    <div class="stat-num">13</div>
+    <div class="stat-label">QCM ARES sur 4 ans</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num">3</div>
+    <div class="stat-label">Sous-thèmes</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num">19</div>
+    <div class="stat-label">QCM d'entraînement</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num">3 / 3</div>
+    <div class="stat-label">Cours produits</div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 1. ACCÈS RAPIDE                                              -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 1 · Accès rapide</div>
+  <h2 class="section-title">Cours & entraînement</h2>
+
+  <div class="course-grid">
+
+    <!-- COURS C1 -->
+    <a href="Cours_C1_Evolution.html" class="course-card c1">
+      <div class="meta">
+        <span class="badge c1">C1 · Évolution</span>
+        <span class="badge critical">Priorité critique</span>
+        <span class="badge ready">✓ Prêt</span>
+      </div>
+      <h3>Évolution <span class="sub">du vivant</span></h3>
+      <p>
+        Darwin vs Lamarck, sélection naturelle, dérive génétique, spéciation, convergence vs homologie, classification des vertébrés, histoire de la vie. <strong>9 sections</strong>, 4 SVG, 3 QCM nouveaux + 8 QCM ARES.
+      </p>
+      <div class="footer">
+        <span>📊 6 occurrences ARES</span>
+        <span class="cta">Ouvrir le cours →</span>
+      </div>
+    </a>
+
+    <!-- COURS C2 -->
+    <a href="Cours_C2_Ecologie.html" class="course-card c2">
+      <div class="meta">
+        <span class="badge c2">C2 · Écologie</span>
+        <span class="badge high">Priorité haute</span>
+        <span class="badge ready">✓ Prêt</span>
+      </div>
+      <h3>Écologie <span class="sub">et écosystèmes</span></h3>
+      <p>
+        Niveaux d'organisation, modes de nutrition, 7 relations interspécifiques, niche écologique, chaînes trophiques, cycles biogéochimiques, empreinte écologique. <strong>9 sections</strong>, 4 SVG, 3 QCM nouveaux + 8 QCM ARES.
+      </p>
+      <div class="footer">
+        <span>📊 7 occurrences ARES</span>
+        <span class="cta">Ouvrir le cours →</span>
+      </div>
+    </a>
+
+    <!-- COURS C3 -->
+    <a href="Cours_C3_Biodiversite.html" class="course-card c3">
+      <div class="meta">
+        <span class="badge c3">C3 · Biodiversité</span>
+        <span class="badge low">Priorité faible</span>
+        <span class="badge ready">✓ Prêt</span>
+      </div>
+      <h3>Biodiversité <span class="sub">et conservation</span></h3>
+      <p>
+        3 niveaux de biodiversité, causes de l'érosion (mnémo <strong>HIPPO</strong>), 5 extinctions de masse, conservation in situ / ex situ, UICN. <strong>4 sections</strong>, 2 SVG, 2 QCM nouveaux. Couverture rapide (30 min).
+      </p>
+      <div class="footer">
+        <span>📊 ~1 occurrence ARES</span>
+        <span class="cta">Ouvrir le cours →</span>
+      </div>
+    </a>
+
+    <!-- QUIZ -->
+    <a href="Quiz_Module_C.html" class="course-card quiz">
+      <div class="meta">
+        <span class="badge quiz">🎯 Quiz interactif</span>
+        <span class="badge ready">✓ Prêt</span>
+      </div>
+      <h3>Quiz Module C <span class="sub">· chronométré</span></h3>
+      <p>
+        <strong>19 QCM</strong> (10 ARES authentiques + 9 nouveaux) couvrant C1 et C2. Modes Training / Concours, chrono ARES 90 s, scoring par sous-thème, recommandations personnalisées.
+      </p>
+      <div class="footer">
+        <span>⏱ ~28 min en mode complet</span>
+        <span class="cta">Démarrer le quiz →</span>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 2. STRATÉGIE                                                 -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 2 · Stratégie</div>
+  <h2 class="section-title">Priorités du Module C</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Sous-thème</th>
+        <th class="center">Occ. ARES</th>
+        <th class="center">Difficulté</th>
+        <th class="center">Priorité</th>
+        <th>Focus essentiel</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>C1 · Évolution</strong></td>
+        <td class="center num">6</td>
+        <td class="center">⭐⭐⭐</td>
+        <td class="center"><span class="badge critical">Critique</span></td>
+        <td>Darwin vs Lamarck (piège n°1), sélection vs dérive, homologie/convergence, classification vertébrés</td>
+      </tr>
+      <tr>
+        <td><strong>C2 · Écologie</strong></td>
+        <td class="center num">7</td>
+        <td class="center">⭐⭐⭐</td>
+        <td class="center"><span class="badge high">Haute</span></td>
+        <td>7 relations interspécifiques (cœur du sous-thème), vocabulaire biocénose/biotope, fixation N₂ = bactéries</td>
+      </tr>
+      <tr>
+        <td><strong>C3 · Biodiversité</strong></td>
+        <td class="center num">~1</td>
+        <td class="center">⭐⭐</td>
+        <td class="center"><span class="badge low">Faible</span></td>
+        <td>Mnémo HIPPO (5 causes d'érosion) + 3 niveaux de biodiversité</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p style="font-size:14px; color:var(--muted); font-style:italic; margin-top:14px;">
+    <strong>Particularité Module C</strong> : aucun sous-thème critique strict, mais C1 + C2 cumulent <strong>13 occurrences sur 4 ans</strong> = autant que tout le Module B. À ne surtout pas sous-estimer.
+  </p>
+</section>
+
+<!-- ============================================================ -->
+<!-- 3. CHEATSHEET MNÉMOS                                          -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 3 · Mémorisation</div>
+  <h2 class="section-title">Cheatsheet — mnémos à retenir</h2>
+
+  <div class="cheatsheet">
+
+    <div class="mnemo-group c1">
+      <h4>🧬 C1 · Évolution</h4>
+      <ul>
+        <li><strong>4 MOTEURS</strong> : mutations, sélection, dérive, migrations — un seul est <em>orienté</em></li>
+        <li><strong>DARWIN ≠ LAMARCK</strong> : « HASARD vs BESOIN » — Darwin = mutations puis tri ; Lamarck (faux) = caractères acquis transmis</li>
+        <li><strong>SÉLECTION = TRI ORIENTÉ</strong> sur les phénotypes ; <strong>DÉRIVE = TIRAGE AU SORT</strong> aveugle à la fitness</li>
+        <li><strong>PETITE POPULATION = DÉRIVE FORTE</strong> (effet fondateur, goulot d'étranglement)</li>
+        <li><strong>ESPÈCE = DESCENDANCE FERTILE</strong> (Mayr) — le mulet existe mais est stérile</li>
+        <li><strong>PAVILLONS EXTERNES = MAMMIFÈRES</strong> (caractère exclusif)</li>
+        <li><strong>CO₂ → O₂ → O₃</strong> (cyanobactéries → photolyse). Extinction <strong>K-T à -66 Ma</strong></li>
+      </ul>
+    </div>
+
+    <div class="mnemo-group c2">
+      <h4>🌿 C2 · Écologie</h4>
+      <ul>
+        <li><strong>NIVEAUX</strong> : individu → population → communauté → écosystème → biome → biosphère</li>
+        <li><strong>ÉCOSYSTÈME = BIOCÉNOSE + BIOTOPE + INTERACTIONS</strong></li>
+        <li><strong>VICTIME VIVANTE = PARASITE ; VICTIME MORTE = PRÉDATEUR ; MATIÈRE MORTE = SAPROPHYTE</strong></li>
+        <li><strong>7 RELATIONS</strong> : mutualisme (++), commensalisme (+0), parasitisme (+−), prédation (+−), compétition (−−), amensalisme (0−), neutralisme (00)</li>
+        <li><strong>NICHES IDENTIQUES = EXCLUSION</strong> (principe de Gause)</li>
+        <li><strong>AUTO + HÉTÉRO + DÉCOMPO</strong> : 3 grands rôles dans l'écosystème</li>
+        <li><strong>AZOTE = AFFAIRE DE BACTÉRIES</strong> (Rhizobium, cyanobactéries) — pas les chloroplastes</li>
+        <li><strong>EMPREINTE = SURFACE en hectares globaux</strong></li>
+      </ul>
+    </div>
+
+    <div class="mnemo-group c3">
+      <h4>🌍 C3 · Biodiversité</h4>
+      <ul>
+        <li><strong>HIPPO</strong> : 5 causes d'érosion — <em>H</em>abitat, <em>I</em>nvasive, <em>P</em>ollution, <em>P</em>opulation, <em>O</em>verexploitation</li>
+        <li><strong>3 NIVEAUX</strong> : génétique (intra-espèce), spécifique (entre espèces), écosystémique (entre milieux)</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 4. PLAN DE BATAILLE                                          -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 4 · Mise en pratique</div>
+  <h2 class="section-title">Plan de bataille recommandé</h2>
+
+  <div class="battle-plan">
+    <h3>📋 Parcours optimal Module C — 4-5 séances</h3>
+    <ol>
+      <li><strong>Séance 1 (90 min) · Cours C1, partie 1</strong> <em>(§ 1-5)</em> — Mécanismes de l'évolution, sélection, dérive, Darwin vs Lamarck. Refaire mentalement le tableau Sélection vs Dérive à la fin.</li>
+      <li><strong>Séance 2 (90 min) · Cours C1, partie 2</strong> <em>(§ 6-9)</em> — Spéciation, homologie, classification vertébrés, frise chronologique. Reproduire l'arbre des vertébrés sans regarder.</li>
+      <li><strong>Séance 3 (90 min) · Cours C2, partie 1</strong> <em>(§ 1-3)</em> — Vocabulaire, modes de nutrition, <strong>7 relations interspécifiques</strong> à mémoriser par cœur avec un exemple chacune.</li>
+      <li><strong>Séance 4 (60 min) · Cours C2, partie 2</strong> <em>(§ 4-7)</em> — Niche, chaînes trophiques, cycles, empreinte écologique. Dessiner un écosystème complet de mémoire.</li>
+      <li><strong>Séance 5 (45 min) · Quiz Module C en conditions ARES</strong> — Mode <em>Concours</em>, chrono 90 s/QCM, 19 QCM complets. Analyser les erreurs par sous-thème.</li>
+    </ol>
+
+    <p style="margin-top:18px; font-size:14px; color:#aaa;">
+      <strong style="color:#ffb05a;">Révision J+10 :</strong> auto-quiz oral des mnémos (visible dans la cheatsheet ci-dessus) + refaire le quiz en mode aléatoire. Si score < 80 %, retour à la section concernée.
+    </p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 5. PROGRESSION                                               -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 5 · Progression</div>
+  <h2 class="section-title">État d'avancement</h2>
+
+  <div class="progress-section">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <div>
+        <strong>Production des cours :</strong> 3 sur 3 (C1, C2, C3) ✓ Module complet
+      </div>
+      <div style="font-family:'JetBrains Mono', monospace; font-size:13px; color:var(--muted);">
+        ≈ 100 % du contenu couvert
+      </div>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" style="width: 100%;">100 %</div>
+    </div>
+
+    <table style="margin-top:18px;">
+      <thead>
+        <tr>
+          <th>Ressource</th>
+          <th class="center" style="width:15%;">Statut</th>
+          <th class="center" style="width:15%;">Taille</th>
+          <th>Couverture</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Cours C1 · Évolution</strong></td>
+          <td class="center"><span class="badge ready">✓ Livré</span></td>
+          <td class="center num">80 ko</td>
+          <td>9 sections, dense (priorité critique)</td>
+        </tr>
+        <tr>
+          <td><strong>Cours C2 · Écologie</strong></td>
+          <td class="center"><span class="badge ready">✓ Livré</span></td>
+          <td class="center num">68 ko</td>
+          <td>9 sections, calibré priorité haute</td>
+        </tr>
+        <tr>
+          <td><strong>Cours C3 · Biodiversité</strong></td>
+          <td class="center"><span class="badge ready">✓ Livré</span></td>
+          <td class="center num">~32 ko</td>
+          <td>Couverture rapide (4 sections, HIPPO + extinctions)</td>
+        </tr>
+        <tr>
+          <td><strong>Quiz interactif</strong></td>
+          <td class="center"><span class="badge ready">✓ Livré</span></td>
+          <td class="center num">51 ko</td>
+          <td>19 QCM (10 ARES + 9 nouveaux)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<hr class="fancy">
+
+<p style="text-align:center; color:var(--muted); font-size:13px; margin-top:30px;">
+  <em>Index Module C · Coach pédagogique ARES Bio 2026<br>
+  Sources : PDFs UCL Module C, rapport stratégique 2022–2025, BDD QCM ARES.<br>
+  Pour les Modules A (cellule) et B (génétique), reporte-toi aux index de leurs chats dédiés.</em>
+</p>
+
+</div>
+</body>
+</html>

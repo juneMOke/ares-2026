@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>D1 — Concentrations &amp; molarité</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..900,0..100&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAF6F0; --bg-card:#F4EEE3; --bg-elevated:#FFFCF7; --bg-warm:#EFE6D6;
+  --ink:#1A1612; --ink-soft:#3D3833; --ink-muted:#7A736B; --ink-faint:#B5AEA4;
+  --accent:#1B3A4B; --accent-soft:#2D5366; --accent-tint:#E0E8EC;
+  --warn:#B14E3A; --warn-soft:#D17A66; --warn-tint:#F5E2DC;
+  --valid:#4F6E55; --valid-soft:#7A9180; --valid-tint:#E3EBE2;
+  --gold:#A68B3F; --gold-tint:#F2E9CC; --crit:#8B2F1E; --crit-tint:#F0D9D2;
+  --rule:rgba(26,22,18,0.10); --rule-soft:rgba(26,22,18,0.04);
+  --shadow:0 1px 2px rgba(26,22,18,0.04),0 4px 16px rgba(26,22,18,0.04);
+  --shadow-lg:0 4px 12px rgba(26,22,18,0.06),0 24px 48px rgba(26,22,18,0.08);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',system-ui,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(circle at 18% 4%,rgba(27,58,75,0.04) 0%,transparent 42%),radial-gradient(circle at 88% 96%,rgba(166,139,63,0.04) 0%,transparent 50%);min-height:100vh}
+.container{max-width:880px;margin:0 auto;padding:0 clamp(1.1rem,4vw,2rem)}
+.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:.72rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-muted)}
+.mono{font-family:'IBM Plex Mono',monospace;font-size:.88em;background:var(--bg-warm);padding:.08em .38em;border-radius:3px;color:var(--accent)}
+sub,sup{font-size:.72em}
+
+/* HERO */
+.chero{padding:clamp(2rem,5vw,3.4rem) 0 1.5rem;border-bottom:1px solid var(--rule);position:relative}
+.chero::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--warn),transparent)}
+.crumb{display:flex;align-items:center;gap:.5rem;font-family:'IBM Plex Mono',monospace;font-size:.72rem;color:var(--ink-muted);margin-bottom:1rem;flex-wrap:wrap}
+.crumb a{color:var(--accent);text-decoration:none}.crumb a:hover{text-decoration:underline}
+.chero h1{font-family:'Fraunces',Georgia,serif;font-weight:300;font-variation-settings:"opsz" 144,"SOFT" 30;font-size:clamp(2.1rem,5vw,3.4rem);line-height:1;letter-spacing:-.025em;margin:.3rem 0 .9rem}
+.chero h1 em{font-style:italic;color:var(--accent)}
+.chero .sub{font-family:'Fraunces',Georgia,serif;font-weight:300;font-style:italic;font-size:1.1rem;color:var(--ink-soft);max-width:600px}
+.badge{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:.66rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;padding:.3rem .6rem;border-radius:4px;white-space:nowrap}
+.badge-warn{background:var(--warn-tint);color:var(--warn)}
+.chero-tags{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem;align-items:center}
+.chero-tags .annales{font-family:'IBM Plex Mono',monospace;font-size:.7rem;color:var(--ink-muted)}
+
+/* TABS */
+.tabbar{position:sticky;top:0;z-index:40;background:rgba(250,246,240,0.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule);margin-top:0}
+.tabbar-inner{max-width:880px;margin:0 auto;padding:0 clamp(1.1rem,4vw,2rem);display:flex;gap:.25rem;overflow-x:auto;scrollbar-width:none}
+.tabbar-inner::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;background:none;border:none;cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:.76rem;letter-spacing:.04em;color:var(--ink-muted);padding:.95rem .85rem;border-bottom:2px solid transparent;transition:color .15s ease,border-color .15s ease;white-space:nowrap}
+.tab:hover{color:var(--ink)}
+.tab.active{color:var(--accent);border-bottom-color:var(--accent);font-weight:500}
+.tab .tnum{color:var(--ink-faint);margin-right:.3rem}
+.tab.active .tnum{color:var(--accent)}
+
+/* PANELS */
+.panel{display:none;padding:clamp(1.8rem,4vw,2.8rem) 0 3rem;animation:fade .35s ease}
+.panel.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+h2.dh{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.12;letter-spacing:-.015em;margin:0 0 .4rem}
+h3.sh{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:1.28rem;line-height:1.2;margin:2.2rem 0 .8rem;color:var(--ink);padding-bottom:.4rem;border-bottom:1px solid var(--rule)}
+h4.mh{font-family:'IBM Plex Sans',sans-serif;font-weight:600;font-size:1.02rem;color:var(--accent);margin:1.4rem 0 .5rem}
+p{margin-bottom:1rem;color:var(--ink-soft)}
+.panel-lede{font-family:'Fraunces',Georgia,serif;font-weight:300;font-size:1.15rem;line-height:1.5;color:var(--ink-soft);margin-bottom:1.5rem}
+strong{color:var(--ink);font-weight:600}
+em.hl{color:var(--accent-soft);font-style:italic;font-weight:500}
+ul.clean,ol.clean{margin:1rem 0 1.2rem;padding-left:0;list-style:none}
+ul.clean li{position:relative;padding-left:1.4rem;margin-bottom:.5rem;color:var(--ink-soft)}
+ul.clean li::before{content:"";position:absolute;left:0;top:.65em;width:.5rem;height:1px;background:var(--accent)}
+ol.num{margin:1rem 0 1.2rem;padding-left:1.4rem;color:var(--ink-soft)}
+ol.num li{margin-bottom:.45rem}
+
+/* TABLE */
+.table-wrap{overflow-x:auto;margin:1.5rem 0;border-radius:8px;background:var(--bg-elevated);border:1px solid var(--rule);box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+thead{background:var(--accent);color:#FAF6F0}
+th{padding:.8rem .9rem;text-align:left;font-family:'IBM Plex Mono',monospace;font-size:.68rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+td{padding:.75rem .9rem;border-bottom:1px solid var(--rule-soft);color:var(--ink-soft);vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:var(--bg-warm)}
+td .mono{font-size:.84em}
+
+/* FORMULA BOX (dark) */
+.fbox{background:var(--ink);color:#E8E2D6;border-radius:10px;padding:1.4rem 1.6rem;margin:1.4rem 0;box-shadow:var(--shadow-lg);position:relative;overflow:hidden}
+.fbox::before{content:"";position:absolute;top:0;left:0;width:54px;height:54px;background:linear-gradient(135deg,var(--accent) 0%,transparent 70%);opacity:.35}
+.fbox .ftag{font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:.7rem}
+.fbox .formula{font-family:'IBM Plex Mono',monospace;font-size:clamp(1.05rem,2.6vw,1.4rem);font-weight:500;color:#FFFCF7;line-height:1.5;letter-spacing:.01em}
+.fbox .formula .op{color:var(--warn-soft)}
+.fbox .units{margin-top:.85rem;padding-top:.7rem;border-top:1px solid rgba(232,226,214,.16);font-family:'IBM Plex Mono',monospace;font-size:.78rem;line-height:1.7;color:#BDB5A6}
+.fbox .units b{color:#F2E9CC;font-weight:500}
+.fbox.warnbox::before{background:linear-gradient(135deg,var(--warn) 0%,transparent 70%);opacity:.5}
+
+/* CALLOUTS */
+.callout{padding:1.1rem 1.4rem;border-radius:0 8px 8px 0;margin:1.4rem 0}
+.callout p{margin:0;font-size:.95rem}
+.callout.accent{background:var(--accent-tint);border-left:4px solid var(--accent)}
+.callout.accent p{color:var(--accent-soft)}.callout.accent strong{color:var(--accent)}
+.callout.warn{background:var(--warn-tint);border-left:4px solid var(--warn)}
+.callout.warn p{color:#7A3325}.callout.warn strong{color:var(--warn)}
+.callout.valid{background:var(--valid-tint);border-left:4px solid var(--valid)}
+.callout.valid p{color:#3A5240}.callout.valid strong{color:var(--valid)}
+.callout.gold{background:var(--gold-tint);border-left:4px solid var(--gold)}
+.callout.gold p{color:#6E5A1C}.callout.gold strong{color:#7A6420}
+
+/* WORKED EXAMPLE */
+.ex{background:var(--bg-elevated);border:1px solid var(--rule);border-radius:10px;padding:1.5rem 1.6rem;margin:1.4rem 0;box-shadow:var(--shadow)}
+.ex-head{display:flex;align-items:baseline;gap:.7rem;margin-bottom:.9rem;padding-bottom:.6rem;border-bottom:1px solid var(--rule)}
+.ex-num{font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;background:var(--accent);color:#FAF6F0;padding:.25rem .55rem;border-radius:4px;font-weight:500}
+.ex-title{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:1.08rem;color:var(--ink)}
+.ex-q{font-style:italic;color:var(--ink-soft);margin-bottom:.9rem}
+.ex-sol{font-size:.95rem}
+.ex-sol .step{margin-bottom:.7rem;padding-left:1.1rem;position:relative}
+.ex-sol .step::before{content:"›";position:absolute;left:0;color:var(--accent);font-weight:700}
+.ex-res{margin-top:.9rem;background:var(--valid-tint);border-left:3px solid var(--valid);padding:.7rem 1rem;border-radius:0 6px 6px 0;font-weight:500;color:#3A5240}
+.calc{font-family:'IBM Plex Mono',monospace;font-size:.86rem;background:var(--bg-warm);padding:.5rem .75rem;border-radius:5px;margin:.4rem 0;color:var(--ink-soft);display:block;overflow-x:auto;white-space:nowrap}
+
+/* EXERCISES */
+.exo{background:var(--bg-elevated);border:1px solid var(--rule);border-radius:10px;margin:1rem 0;box-shadow:var(--shadow);overflow:hidden}
+.exo-q{padding:1.2rem 1.5rem}
+.exo-q .lab{font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--warn);font-weight:500;margin-bottom:.5rem;display:block}
+.exo-q p{margin:0;color:var(--ink)}
+details{border-top:1px solid var(--rule)}
+summary{cursor:pointer;padding:.85rem 1.5rem;font-family:'IBM Plex Mono',monospace;font-size:.78rem;letter-spacing:.05em;color:var(--accent);background:var(--bg-warm);list-style:none;transition:background .15s ease;user-select:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸ ";color:var(--accent)}
+details[open] summary::before{content:"▾ "}
+summary:hover{background:var(--accent-tint)}
+.exo-sol{padding:1.2rem 1.5rem;font-size:.93rem;color:var(--ink-soft);background:var(--bg-elevated)}
+.exo-sol .ex-res{margin-top:.8rem}
+
+/* QCM */
+.qcm{background:var(--bg-elevated);border:1px solid var(--rule);border-radius:10px;padding:1.4rem 1.5rem;margin:1.1rem 0;box-shadow:var(--shadow)}
+.qcm-q{font-weight:600;color:var(--ink);margin-bottom:.5rem;display:flex;gap:.6rem;align-items:baseline}
+.qcm-q .qn{font-family:'IBM Plex Mono',monospace;font-size:.74rem;color:var(--accent);background:var(--accent-tint);padding:.18rem .5rem;border-radius:4px;flex:0 0 auto}
+.qcm-src{font-family:'IBM Plex Mono',monospace;font-size:.68rem;color:var(--ink-faint);margin-bottom:.9rem;margin-left:2.4rem}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);border:1px solid var(--rule);border-radius:7px;padding:.7rem .9rem;margin-bottom:.5rem;cursor:pointer;font-family:inherit;font-size:.92rem;color:var(--ink-soft);transition:all .14s ease}
+.opt:hover{border-color:var(--accent);background:var(--accent-tint)}
+.opt .ol{font-family:'IBM Plex Mono',monospace;font-weight:500;color:var(--accent);margin-right:.5rem}
+.opt.correct{background:var(--valid-tint);border-color:var(--valid);color:#3A5240}
+.opt.correct .ol{color:var(--valid)}
+.opt.wrong{background:var(--warn-tint);border-color:var(--warn);color:#7A3325}
+.opt.wrong .ol{color:var(--warn)}
+.opt.dim{opacity:.5}
+.opt:disabled{cursor:default}
+.qcm-exp{margin-top:.6rem;padding:.85rem 1.1rem;border-radius:7px;font-size:.9rem;display:none;line-height:1.55}
+.qcm-exp.show{display:block}
+.qcm-exp.ok{background:var(--valid-tint);color:#3A5240;border-left:3px solid var(--valid)}
+.qcm-exp.no{background:var(--warn-tint);color:#7A3325;border-left:3px solid var(--warn)}
+.qcm-exp strong{color:inherit}
+
+/* TIP CARDS */
+.tip{display:grid;grid-template-columns:auto 1fr;gap:1.1rem;background:var(--bg-elevated);border:1px solid var(--rule);border-radius:10px;padding:1.3rem 1.5rem;margin:1rem 0;box-shadow:var(--shadow)}
+.tip-ic{font-family:'Fraunces',Georgia,serif;font-size:1.6rem;color:var(--gold);line-height:1}
+.tip h4{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:1.08rem;margin-bottom:.35rem;color:var(--ink)}
+.tip p{margin:0;font-size:.93rem}
+.mnemo{font-family:'IBM Plex Mono',monospace;background:var(--ink);color:#F2E9CC;padding:.55rem .8rem;border-radius:6px;font-size:.82rem;margin-top:.5rem;display:inline-block}
+
+/* NAV FOOTER */
+.chap-nav{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin:2.5rem 0 0;padding-top:1.5rem;border-top:1px solid var(--rule)}
+.chap-nav a{font-family:'IBM Plex Mono',monospace;font-size:.78rem;text-decoration:none;color:var(--accent);border:1px solid var(--rule);padding:.6rem 1rem;border-radius:7px;transition:all .15s ease}
+.chap-nav a:hover{background:var(--accent);color:#FAF6F0;border-color:var(--accent)}
+.chap-nav a.dis{opacity:.4;pointer-events:none}
+
+footer{padding:2.2rem 0 3rem;background:var(--ink);color:#A8A095;text-align:center;margin-top:2rem}
+footer p{font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;margin:0}
+footer p+p{margin-top:.4rem;color:#7A736B}
+</style>
+</head>
+<body>
+<style>
+.ares-nav{position:static;background:#FFFCF7;border-bottom:1px solid rgba(26,22,18,0.10);font-family:'IBM Plex Sans',system-ui,sans-serif;}
+.ares-nav-inner{max-width:1080px;margin:0 auto;padding:9px clamp(1rem,4vw,2rem);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+.ares-nav-home{font-weight:600;font-size:14.5px;color:#1A1612;text-decoration:none;letter-spacing:-0.01em;display:flex;align-items:center;gap:7px;}
+.ares-nav-links{display:flex;gap:3px;flex-wrap:wrap;align-items:center;}
+.ares-nav-links .sep{color:#B5AEA4;font-size:12px;padding:0 3px;}
+.ares-nav-links a{font-size:13px;font-weight:600;color:#3D3833;text-decoration:none;padding:5px 11px;border-radius:999px;transition:background .15s ease,color .15s ease;line-height:1.1;}
+.ares-nav-links a:hover{background:#EFE6D6;color:#1A1612;}
+.ares-nav-links a.active{background:#1B3A4B;color:#FFFCF7;}
+.ares-nav-links a.ares-home-link{color:#1B3A4B;}
+@media (max-width:640px){.ares-nav-inner{padding:8px 14px;gap:8px;}.ares-nav-home{font-size:13.5px;}.ares-nav-links a{padding:5px 9px;font-size:12.5px;}}
+</style>
+
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="../index.html">⚗️ Chimie · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <span class="sep">·</span>
+    <a class="ares-home-link" href="../index.html">Accueil</a>
+    <span class="sep">·</span>
+    <a href="../Module%20A/Module_A_index.html" title="Module A — Fondamentaux & grandeurs">A</a>
+    <a href="../Module%20B/Module_B_index.html" title="Module B — Structure de la matière">B</a>
+    <a href="../Module%20C/Module_C_index.html" title="Module C — États de la matière & gaz">C</a>
+    <a href="Module_D_index.html" class="active" title="Module D — Solutions & électrolytes">D</a>
+    <a href="../Module%20E/Module_E_index.html" title="Module E — Nomenclature & fonctions chimiques">E</a>
+    <a href="../Module%20F/Module_F_index.html" title="Module F — Réaction chimique — aspect qualitatif">F</a>
+    <a href="../Module%20G/Module_G_index.html" title="Module G — Réaction chimique — aspect quantitatif">G</a>
+    <a href="../Module%20H/module-H-index.html" title="Module H — Équilibre chimique">H</a>
+  </div>
+</div></nav>
+
+
+<header class="chero">
+  <div class="container">
+    <div class="crumb"><a href="Module_D_index.html">Module D</a><span>›</span><span>Chapitre 1</span></div>
+    <span class="badge badge-warn">Criticité élevée</span>
+    <h1>D1 · Concentrations <em>&amp; molarité</em></h1>
+    <p class="sub">La grandeur reine des solutions : combien de matière dans combien de volume. Tout le module en dépend.</p>
+    <div class="chero-tags">
+      <span class="annales">Annales liées : prérequis transversal (D2/D3 = 2017-Q3, 2022-Q16/Q24/Q29, 2023-Q4, 2025-Q9)</span>
+    </div>
+  </div>
+</header>
+
+<nav class="tabbar">
+  <div class="tabbar-inner">
+    <button class="tab active" data-tab="cours"><span class="tnum">01</span>Cours</button>
+    <button class="tab" data-tab="form"><span class="tnum">02</span>Formules</button>
+    <button class="tab" data-tab="ex"><span class="tnum">03</span>Exemples résolus</button>
+    <button class="tab" data-tab="exo"><span class="tnum">04</span>Exercices</button>
+    <button class="tab" data-tab="qcm"><span class="tnum">05</span>QCM</button>
+    <button class="tab" data-tab="tips"><span class="tnum">06</span>Astuces &amp; mnémo</button>
+  </div>
+</nav>
+
+<div class="container">
+
+<!-- ===== 01 COURS ===== -->
+<section class="panel active" id="cours">
+  <h2 class="dh">Décrire une solution quantitativement</h2>
+  <p class="panel-lede">Une solution, c'est un soluté dispersé dans un solvant. Toute la chimie des solutions consiste à répondre à une question : <em class="hl">quelle quantité de soluté dans quel volume (ou quelle masse) de solution ?</em> Plusieurs façons d'y répondre coexistent — il faut les distinguer sans les confondre.</p>
+
+  <h3 class="sh">1 · Le vocabulaire de base</h3>
+  <ul class="clean">
+    <li><strong>Soluté</strong> — l'espèce dissoute (en plus petite quantité), p. ex. le sel.</li>
+    <li><strong>Solvant</strong> — le milieu qui dissout (en plus grande quantité), p. ex. l'eau. Une solution aqueuse a l'eau pour solvant.</li>
+    <li><strong>Solution</strong> — l'ensemble homogène soluté + solvant. C'est un <strong>mélange homogène</strong> (une seule phase).</li>
+    <li><strong>Dissolution</strong> — le passage du soluté en solution. <strong>Saturée</strong> : on ne peut plus dissoudre à cette température ; la quantité maximale dissoute définit la <strong>solubilité</strong>.</li>
+  </ul>
+  <div class="callout accent"><p><strong>Distinction clé.</strong> La <em>masse de solution</em> = masse de soluté + masse de solvant. Le <em>volume de solution</em> n'est PAS la somme des volumes (le mélange peut se contracter) — il se mesure, ou se déduit de la masse et de la masse volumique.</p></div>
+
+  <h3 class="sh">2 · La concentration molaire (molarité) — la reine</h3>
+  <p>C'est <em class="hl">le nombre de moles de soluté par litre de solution</em>. Notée <span class="mono">C</span> (ou parfois <span class="mono">[X]</span> pour l'espèce X), unité <strong>mol/L</strong> (aussi notée <strong>M</strong>, « molaire »).</p>
+  <div class="fbox">
+    <div class="ftag">Formule fondamentale</div>
+    <div class="formula">C <span class="op">=</span> n / V</div>
+    <div class="units"><b>C</b> : concentration molaire (mol/L) &nbsp;·&nbsp; <b>n</b> : quantité de matière de soluté (mol) &nbsp;·&nbsp; <b>V</b> : volume de <b>solution</b> (L)</div>
+  </div>
+  <p>Comme <span class="mono">n = m/M</span> (vu au Module A), on enchaîne directement masse → moles → concentration. La concentration molaire est <strong>le langage des réactions</strong> : elle entre dans la stœchiométrie (Module G) et les constantes d'équilibre (Module H).</p>
+  <div class="callout warn"><p><strong>Piège d'unité n°1.</strong> Le volume doit être en <strong>litres</strong>. Un volume donné en mL se divise par 1000. Et c'est le volume <em>de solution</em>, jamais le volume de solvant ajouté.</p></div>
+
+  <h3 class="sh">3 · La concentration massique</h3>
+  <p>Même idée, mais en masse de soluté par litre de solution. Notée <span class="mono">C<sub>m</sub></span> (ou ρ), unité <strong>g/L</strong>.</p>
+  <div class="fbox">
+    <div class="ftag">Concentration massique &amp; passerelle</div>
+    <div class="formula">C<sub>m</sub> <span class="op">=</span> m / V<br><span style="font-size:.82em;color:#BDB5A6">soit&nbsp;</span>C<sub>m</sub> <span class="op">=</span> C <span class="op">×</span> M</div>
+    <div class="units"><b>C<sub>m</sub></b> : concentration massique (g/L) &nbsp;·&nbsp; <b>m</b> : masse de soluté (g) &nbsp;·&nbsp; <b>M</b> : masse molaire (g/mol)<br>La passerelle <b>C<sub>m</sub> = C·M</b> fait le pont molaire ↔ massique : on multiplie par M pour passer de mol/L à g/L.</div>
+  </div>
+  <div class="callout valid"><p><strong>Le bon réflexe.</strong> Concentration molaire et massique ne diffèrent que d'un facteur <strong>M</strong>. <em>« je multiplie par M pour aller vers les grammes, je divise par M pour revenir aux moles »</em>.</p></div>
+
+  <h3 class="sh">4 · La molalité — l'intruse à ne pas confondre</h3>
+  <p>La molalité <span class="mono">b</span> (ou m) est le nombre de moles de soluté <strong>par kilogramme de SOLVANT</strong> — pas de solution. Unité <strong>mol/kg</strong>.</p>
+  <div class="fbox warnbox">
+    <div class="ftag">Molalité — attention au dénominateur</div>
+    <div class="formula">b <span class="op">=</span> n<sub>soluté</sub> / m<sub>solvant</sub></div>
+    <div class="units"><b>b</b> : molalité (mol/kg) &nbsp;·&nbsp; <b>n<sub>soluté</sub></b> : moles de soluté (mol) &nbsp;·&nbsp; <b>m<sub>solvant</sub></b> : masse du <b>solvant</b> seul (kg)<br><b>≠ molarité</b> : la molarité divise par le <b>volume de solution</b> ; la molalité par la <b>masse de solvant</b>.</div>
+  </div>
+  <div class="callout warn"><p><strong>Pourquoi elle existe.</strong> La molalité ne dépend pas de la température (une masse ne se dilate pas), contrairement à la molarité (un volume si). Aux annales ARES, elle sert surtout dans les <em>conversions multi-grandeurs</em> (style remédiation ULg) : molarité ↔ molalité ↔ % massique ↔ fraction molaire.</p></div>
+
+  <h3 class="sh">5 · La fraction molaire</h3>
+  <p>La fraction molaire <span class="mono">x<sub>i</sub></span> d'une espèce est sa part dans le total des moles. <strong>Sans unité</strong>, comprise entre 0 et 1, et <strong>la somme de toutes les fractions molaires vaut 1</strong>.</p>
+  <div class="fbox">
+    <div class="ftag">Fraction molaire</div>
+    <div class="formula">x<sub>i</sub> <span class="op">=</span> n<sub>i</sub> / n<sub>total</sub><span style="font-size:.7em;color:#BDB5A6">&nbsp;&nbsp;&nbsp;avec&nbsp; Σ x<sub>i</sub> = 1</span></div>
+    <div class="units"><b>x<sub>i</sub></b> : fraction molaire de i (sans unité) &nbsp;·&nbsp; <b>n<sub>i</sub></b> : moles de i &nbsp;·&nbsp; <b>n<sub>total</sub></b> : moles de toutes les espèces (soluté + solvant)</div>
+  </div>
+  <div class="callout accent"><p><strong>À ne pas oublier.</strong> Le solvant compte dans <span class="mono">n<sub>total</sub></span> ! Pour une solution aqueuse, <span class="mono">n<sub>total</sub> = n<sub>soluté</sub> + n<sub>eau</sub></span>. C'est l'erreur la plus fréquente.</p></div>
+
+  <h3 class="sh">6 · ppm, ppb &amp; pourcentages (aperçu)</h3>
+  <p>Pour les très faibles teneurs, on utilise le <strong>ppm</strong> (partie par million) : <span class="mono">1 ppm = 1 mg par kg</span> de solution ≈ 1 mg/L pour une solution aqueuse diluée (ρ ≈ 1 g/mL). Les <strong>pourcentages massique et volumique</strong> sont traités en détail au <strong>chapitre D3</strong> (avec le lien densité — c'est là que se concentrent les pièges d'annales).</p>
+
+  <h3 class="sh">7 · Concentration des espèces dissoutes (passerelle vers D4)</h3>
+  <p>Quand le soluté est un <strong>électrolyte</strong>, il se dissocie en ions, et la concentration des ions peut différer de celle du soluté de départ. Exemple : <span class="mono">CaCl₂ → Ca²⁺ + 2 Cl⁻</span>. Si <span class="mono">[CaCl₂] = 0,1 mol/L</span>, alors <span class="mono">[Ca²⁺] = 0,1</span> mais <span class="mono">[Cl⁻] = 0,2 mol/L</span>. Ce comptage des ions est le cœur du <strong>chapitre D4</strong> — on le pose ici, on l'exploite là-bas.</p>
+
+  <div class="callout gold"><p><strong>Synthèse du chapitre.</strong> Quatre façons de dire « combien de soluté » : par litre de <em>solution</em> (molarité C, massique C<sub>m</sub>), par kg de <em>solvant</em> (molalité b), en proportion (fraction molaire x). La molarité <span class="mono">C = n/V</span> est de loin la plus utilisée ; les autres servent surtout aux conversions.</p></div>
+</section>
+
+<!-- ===== 02 FORMULES ===== -->
+<section class="panel" id="form">
+  <h2 class="dh">Formulaire — concentrations</h2>
+  <p class="panel-lede">Toutes les relations du chapitre, encadrées avec leurs unités. Les trois premières sont des automatismes absolus.</p>
+
+  <div class="fbox">
+    <div class="ftag">★ Molarité (concentration molaire)</div>
+    <div class="formula">C <span class="op">=</span> n / V &nbsp;&nbsp;<span style="color:#BDB5A6">⇔</span>&nbsp;&nbsp; n <span class="op">=</span> C <span class="op">×</span> V</div>
+    <div class="units"><b>C</b> en mol/L (= M) &nbsp;·&nbsp; <b>n</b> en mol &nbsp;·&nbsp; <b>V</b> en L (volume de solution)</div>
+  </div>
+
+  <div class="fbox">
+    <div class="ftag">★ Enchaînement masse → concentration</div>
+    <div class="formula">C <span class="op">=</span> m / (M <span class="op">×</span> V)</div>
+    <div class="units"><b>m</b> masse de soluté (g) &nbsp;·&nbsp; <b>M</b> masse molaire (g/mol) &nbsp;·&nbsp; <b>V</b> (L)<br>= combinaison de <b>n = m/M</b> et <b>C = n/V</b>.</div>
+  </div>
+
+  <div class="fbox">
+    <div class="ftag">★ Concentration massique &amp; passerelle</div>
+    <div class="formula">C<sub>m</sub> <span class="op">=</span> m / V &nbsp;&nbsp;<span style="color:#BDB5A6">et</span>&nbsp;&nbsp; C<sub>m</sub> <span class="op">=</span> C <span class="op">×</span> M</div>
+    <div class="units"><b>C<sub>m</sub></b> en g/L &nbsp;·&nbsp; <b>m</b> (g) &nbsp;·&nbsp; <b>V</b> (L) &nbsp;·&nbsp; <b>M</b> (g/mol)</div>
+  </div>
+
+  <div class="fbox warnbox">
+    <div class="ftag">Molalité (par kg de SOLVANT)</div>
+    <div class="formula">b <span class="op">=</span> n<sub>soluté</sub> / m<sub>solvant (kg)</sub></div>
+    <div class="units"><b>b</b> en mol/kg &nbsp;·&nbsp; dénominateur = masse du <b>solvant seul</b>, en kg</div>
+  </div>
+
+  <div class="fbox">
+    <div class="ftag">Fraction molaire (sans unité)</div>
+    <div class="formula">x<sub>i</sub> <span class="op">=</span> n<sub>i</sub> / n<sub>total</sub> &nbsp;&nbsp;<span style="color:#BDB5A6">·</span>&nbsp;&nbsp; Σ x<sub>i</sub> <span class="op">=</span> 1</div>
+    <div class="units"><b>x<sub>i</sub></b> ∈ [0 ; 1] &nbsp;·&nbsp; n<sub>total</sub> inclut le <b>solvant</b></div>
+  </div>
+
+  <div class="fbox">
+    <div class="ftag">Lien volume ↔ masse de solution (utile pour les conversions)</div>
+    <div class="formula">m<sub>solution</sub> <span class="op">=</span> ρ <span class="op">×</span> V<sub>solution</sub></div>
+    <div class="units"><b>ρ</b> masse volumique de la solution (g/mL ou g/L) &nbsp;·&nbsp; attention à la cohérence d'unités (g/mL → V en mL).<br>Détaillé au chapitre <b>D3</b>.</div>
+  </div>
+
+  <div class="callout gold"><p><strong>Carte des conversions.</strong> Pour passer d'une grandeur à l'autre, il faut souvent <strong>fixer une base de calcul</strong> : « je prends 1 L de solution » (pour la molarité) ou « 1 kg de solvant » (pour la molalité) ou « 100 g de solution » (pour le % massique). C'est la technique-clé des exercices de conversion.</p></div>
+</section>
+
+<!-- ===== 03 EXEMPLES ===== -->
+<section class="panel" id="ex">
+  <h2 class="dh">Exemples résolus</h2>
+  <p class="panel-lede">Cinq exemples couvrant chaque grandeur et leurs conversions. Suis chaque étape : c'est la méthode qu'il faut automatiser, pas le résultat.</p>
+
+  <div class="ex">
+    <div class="ex-head"><span class="ex-num">Exemple 1</span><span class="ex-title">Concentration molaire de base</span></div>
+    <p class="ex-q">On dissout 11,7 g de NaCl dans de l'eau pour obtenir 250 mL de solution. Quelle est sa concentration molaire ? (M<sub>NaCl</sub> = 58,5 g/mol)</p>
+    <div class="ex-sol">
+      <div class="step">Moles de soluté : <span class="calc">n = m / M = 11,7 / 58,5 = 0,200 mol</span></div>
+      <div class="step">Volume en litres : <span class="calc">V = 250 mL = 0,250 L</span></div>
+      <div class="step">Concentration : <span class="calc">C = n / V = 0,200 / 0,250 = 0,800 mol/L</span></div>
+      <div class="ex-res">C = 0,800 mol/L (soit 0,8 M)</div>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-head"><span class="ex-num">Exemple 2</span><span class="ex-title">Molaire ↔ massique (passerelle ×M)</span></div>
+    <p class="ex-q">Une solution de glucose C₆H₁₂O₆ a une concentration de 0,15 mol/L. Donne sa concentration massique. (M = 180 g/mol)</p>
+    <div class="ex-sol">
+      <div class="step">On applique directement la passerelle : <span class="calc">C<sub>m</sub> = C × M = 0,15 × 180 = 27 g/L</span></div>
+      <div class="step">Vérification dimensionnelle : (mol/L) × (g/mol) = g/L ✓</div>
+      <div class="ex-res">C<sub>m</sub> = 27 g/L</div>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-head"><span class="ex-num">Exemple 3</span><span class="ex-title">Molalité — bien viser le solvant</span></div>
+    <p class="ex-q">On dissout 0,50 mol de saccharose dans 400 g d'eau. Quelle est la molalité ?</p>
+    <div class="ex-sol">
+      <div class="step">Le dénominateur est la masse de <strong>solvant</strong> (l'eau), en kg : <span class="calc">m<sub>solvant</sub> = 400 g = 0,400 kg</span></div>
+      <div class="step">Molalité : <span class="calc">b = n / m<sub>solvant</sub> = 0,50 / 0,400 = 1,25 mol/kg</span></div>
+      <div class="ex-res">b = 1,25 mol/kg</div>
+      <div class="step" style="margin-top:.7rem">⚠ Si on avait (à tort) divisé par la masse de solution, on aurait pris une masse plus grande → résultat faux. La molalité ne touche <em>jamais</em> au volume.</div>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-head"><span class="ex-num">Exemple 4</span><span class="ex-title">Fraction molaire — ne pas oublier le solvant</span></div>
+    <p class="ex-q">Une solution contient 2 mol d'éthanol pour 18 mol d'eau. Quelle est la fraction molaire de l'éthanol ?</p>
+    <div class="ex-sol">
+      <div class="step">Total des moles (soluté + solvant) : <span class="calc">n<sub>total</sub> = 2 + 18 = 20 mol</span></div>
+      <div class="step">Fraction molaire de l'éthanol : <span class="calc">x = n<sub>éthanol</sub> / n<sub>total</sub> = 2 / 20 = 0,10</span></div>
+      <div class="step">Contrôle : x<sub>eau</sub> = 18/20 = 0,90, et 0,10 + 0,90 = 1 ✓</div>
+      <div class="ex-res">x<sub>éthanol</sub> = 0,10 (soit 10 %)</div>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-head"><span class="ex-num">Exemple 5</span><span class="ex-title">Concentration des ions après dissociation</span></div>
+    <p class="ex-q">On prépare 500 mL de solution avec 0,10 mol de Na₂SO₄ (totalement dissocié). Donne [Na⁺] et [SO₄²⁻].</p>
+    <div class="ex-sol">
+      <div class="step">Concentration du sel : <span class="calc">C = 0,10 / 0,500 = 0,20 mol/L</span></div>
+      <div class="step">Équation de dissociation : <span class="calc">Na₂SO₄ → 2 Na⁺ + 1 SO₄²⁻</span></div>
+      <div class="step">Chaque mole de sel libère 2 Na⁺ et 1 SO₄²⁻ : <span class="calc">[Na⁺] = 2 × 0,20 = 0,40 mol/L ; [SO₄²⁻] = 1 × 0,20 = 0,20 mol/L</span></div>
+      <div class="ex-res">[Na⁺] = 0,40 mol/L &nbsp;·&nbsp; [SO₄²⁻] = 0,20 mol/L</div>
+      <div class="step" style="margin-top:.7rem">C'est exactement le mécanisme qui sera exploité en D4 (piège Sr(IO₃)₂ des annales 2022).</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 04 EXERCICES ===== -->
+<section class="panel" id="exo">
+  <h2 class="dh">Exercices</h2>
+  <p class="panel-lede">Sept exercices de difficulté croissante, calés sur le niveau ARES. Cherche d'abord, puis déplie la correction.</p>
+
+  <div class="exo">
+    <div class="exo-q"><span class="lab">Exercice 1 · échauffement</span><p>On dissout 4,0 g de NaOH (M = 40 g/mol) dans de l'eau pour obtenir 200 mL de solution. Quelle est la concentration molaire ?</p></div>
+    <details><summary>Voir la correction</summary><div class="exo-sol">
+      <span class="calc">n = 4,0 / 40 = 0,10 mol ; V = 0,200 L ; C = 0,10 / 0,200 = 0,50 mol/L</span>
+      <div class="ex-res">C = 0,50 mol/L</div>
+    </div></details>
+  </div>
+
+  <div class="exo">
+    <div class="exo-q"><span class="lab">Exercice 2</span><p>Quelle masse de glucose (M = 180 g/mol) faut-il pour préparer 500 mL d'une solution à 0,20 mol/L ?</p></div>
+    <details><summary>Voir la correction</summary><div class="exo-sol">
+      <span class="calc">n = C × V = 0,20 × 0,500 = 0,10 mol</span>
+      <span class="calc">m = n × M = 0,10 × 180 = 18 g</span>
+      <div class="ex-res">m = 18 g</div>
+    </div></details>
+  </div>
+
+  <div class="exo">
+    <div class="exo-q"><span class="lab">Exercice 3 · piège d'unité</span><p>Une solution contient 25 mg de KMnO₄ (M = 158 g/mol) dans 50 mL. Quelle est sa concentration molaire ?</p></div>
+    <details><summary>Voir la correction</summary><div class="exo-sol">
+      Conversion d'abord : 25 mg = 0,025 g ; 50 mL = 0,050 L.
+      <span class="calc">n = 0,025 / 158 = 1,58 × 10⁻⁴ mol</span>
+      <span class="calc">C = 1,58 × 10⁻⁴ / 0,050 = 3,16 × 10⁻³ mol/L</span>
+      <div class="ex-res">C ≈ 3,2 × 10⁻³ mol/L. Piège : les mg, sans conversion, donnent un résultat 1000× trop grand.</div>
+    </div></details>
+  </div>
+
+  <div class="exo">
+    <div class="exo-q"><span class="lab">Exercice 4 · passerelle</span><p>Une solution de chlorure de sodium a une concentration massique de 35,1 g/L. Quelle est sa concentration molaire ? (M = 58,5 g/mol)</p></div>
+    <details><summary>Voir la correction</summary><div class="exo-sol">
+      On utilise C = C<sub>m</sub> / M (passerelle inverse) :
+      <span class="calc">C = 35,1 / 58,5 = 0,600 mol/L</span>
+      <div class="ex-res">C = 0,600 mol/L</div>
+    </div></details>
+  </div>
+
+  <div class="exo">
+    <div class="exo-q"><span class="lab">Exercice 5 · molalité</span><p>On dissout 9,0 g de glucose (M = 180 g/mol) dans 250 g d'eau. Calcule la molalité.</p></div>
+    <details><summary>Voir la correction</summary><div class="exo-sol">
+      <span class="calc">n = 9,0 / 180 = 0,050 mol ; m<sub>solvant</sub> = 250 g = 0,250 kg</span>
+      <span class="calc">b = 0,050 / 0,250 = 0,20 mol/kg</span>
+      <div class="ex-res">b = 0,20 mol/kg. (Diviser par la masse de solution serait une erreur.)</div>
+    </div></details>
+  </div>
+
+  <div class="exo">
+    <div class="exo-q"><span class="lab">Exercice 6 · fraction molaire</span><p>Une solution contient 3 mol de méthanol et 12 mol d'eau. Calcule la fraction molaire de chaque constituant et vérifie leur somme.</p></div>
+    <details><summary>Voir la correction</summary><div class="exo-sol">
+      <span class="calc">n<sub>total</sub> = 3 + 12 = 15 mol</span>
+      <span class="calc">x<sub>méthanol</sub> = 3/15 = 0,20 ; x<sub>eau</sub> = 12/15 = 0,80</span>
+      <div class="ex-res">x<sub>méthanol</sub> = 0,20 · x<sub>eau</sub> = 0,80 · Σ = 1,00 ✓</div>
+    </div></details>
+  </div>
+
+  <div class="exo">
+    <div class="exo-q"><span class="lab">Exercice 7 · conversion multi-grandeurs (niveau ULg)</span><p>Une solution de chromate de potassium K₂CrO₄ a une concentration de 0,872 mol/L et une masse volumique de 1,129 g/mL. Calcule le pourcentage massique du soluté. (M<sub>K₂CrO₄</sub> = 194 g/mol)</p></div>
+    <details><summary>Voir la correction</summary><div class="exo-sol">
+      Base de calcul : <strong>1 L de solution</strong>.
+      <span class="calc">masse de solution = ρ × V = 1,129 g/mL × 1000 mL = 1129 g</span>
+      <span class="calc">moles de soluté dans 1 L = 0,872 mol → m<sub>soluté</sub> = 0,872 × 194 = 169,2 g</span>
+      <span class="calc">% massique = m<sub>soluté</sub> / m<sub>solution</sub> × 100 = 169,2 / 1129 × 100 = 15,0 %</span>
+      <div class="ex-res">% massique ≈ 15,0 %. (Cette technique « base de calcul = 1 L » est l'arme universelle des conversions ; on la réutilise en D3.)</div>
+    </div></details>
+  </div>
+</section>
+
+<!-- ===== 05 QCM ===== -->
+<section class="panel" id="qcm">
+  <h2 class="dh">QCM — entraînement</h2>
+  <p class="panel-lede">Six questions de style ARES (réponse unique). Clique sur ta réponse : la correction et l'explication s'affichent aussitôt. Le score se met à jour en bas.</p>
+
+  <div class="qcm" data-correct="C">
+    <div class="qcm-q"><span class="qn">Q1</span><span>On dissout 0,25 mol de soluté dans de l'eau pour obtenir 500 mL de solution. La concentration molaire est :</span></div>
+    <div class="qcm-src">Style ARES · prérequis molarité</div>
+    <button class="opt" data-opt="A"><span class="ol">A.</span>0,125 mol/L</button>
+    <button class="opt" data-opt="B"><span class="ol">B.</span>0,25 mol/L</button>
+    <button class="opt" data-opt="C"><span class="ol">C.</span>0,50 mol/L</button>
+    <button class="opt" data-opt="D"><span class="ol">D.</span>5,0 mol/L</button>
+    <div class="qcm-exp"></div>
+  </div>
+
+  <div class="qcm" data-correct="B">
+    <div class="qcm-q"><span class="qn">Q2</span><span>Une solution à 0,40 mol/L d'urée (M = 60 g/mol) a une concentration massique de :</span></div>
+    <div class="qcm-src">Style ARES · passerelle C<sub>m</sub> = C·M</div>
+    <button class="opt" data-opt="A"><span class="ol">A.</span>0,40 g/L</button>
+    <button class="opt" data-opt="B"><span class="ol">B.</span>24 g/L</button>
+    <button class="opt" data-opt="C"><span class="ol">C.</span>150 g/L</button>
+    <button class="opt" data-opt="D"><span class="ol">D.</span>60 g/L</button>
+    <div class="qcm-exp"></div>
+  </div>
+
+  <div class="qcm" data-correct="D">
+    <div class="qcm-q"><span class="qn">Q3</span><span>Parmi ces affirmations, laquelle est exacte concernant la molalité ?</span></div>
+    <div class="qcm-src">Style ARES · distinction molarité / molalité</div>
+    <button class="opt" data-opt="A"><span class="ol">A.</span>Elle se mesure en mol/L</button>
+    <button class="opt" data-opt="B"><span class="ol">B.</span>Elle divise les moles par le volume de solution</button>
+    <button class="opt" data-opt="C"><span class="ol">C.</span>Elle varie fortement avec la température</button>
+    <button class="opt" data-opt="D"><span class="ol">D.</span>Elle divise les moles de soluté par la masse de solvant</button>
+    <div class="qcm-exp"></div>
+  </div>
+
+  <div class="qcm" data-correct="A">
+    <div class="qcm-q"><span class="qn">Q4</span><span>On dissout 49 mg d'un soluté (M = 98 g/mol) dans 100 mL. La concentration molaire est :</span></div>
+    <div class="qcm-src">Style ARES · piège d'unité (mg)</div>
+    <button class="opt" data-opt="A"><span class="ol">A.</span>5,0 × 10⁻³ mol/L</button>
+    <button class="opt" data-opt="B"><span class="ol">B.</span>5,0 mol/L</button>
+    <button class="opt" data-opt="C"><span class="ol">C.</span>0,50 mol/L</button>
+    <button class="opt" data-opt="D"><span class="ol">D.</span>4,9 mol/L</button>
+    <div class="qcm-exp"></div>
+  </div>
+
+  <div class="qcm" data-correct="C">
+    <div class="qcm-q"><span class="qn">Q5</span><span>Une solution contient 1 mol de soluté pour 9 mol d'eau. La fraction molaire du soluté vaut :</span></div>
+    <div class="qcm-src">Style ARES · fraction molaire (penser au solvant)</div>
+    <button class="opt" data-opt="A"><span class="ol">A.</span>1 (le soluté domine)</button>
+    <button class="opt" data-opt="B"><span class="ol">B.</span>0,11 (= 1/9)</button>
+    <button class="opt" data-opt="C"><span class="ol">C.</span>0,10 (= 1/10)</button>
+    <button class="opt" data-opt="D"><span class="ol">D.</span>9 (= 9/1)</button>
+    <div class="qcm-exp"></div>
+  </div>
+
+  <div class="qcm" data-correct="B">
+    <div class="qcm-q"><span class="qn">Q6</span><span>On dissout 0,30 mol de Al(NO₃)₃ (dissociation totale) dans 1,0 L. La concentration en ions nitrate NO₃⁻ est :</span></div>
+    <div class="qcm-src">Style ARES · comptage d'ions (passerelle D4)</div>
+    <button class="opt" data-opt="A"><span class="ol">A.</span>0,30 mol/L</button>
+    <button class="opt" data-opt="B"><span class="ol">B.</span>0,90 mol/L</button>
+    <button class="opt" data-opt="C"><span class="ol">C.</span>0,10 mol/L</button>
+    <button class="opt" data-opt="D"><span class="ol">D.</span>3,0 mol/L</button>
+    <div class="qcm-exp"></div>
+  </div>
+
+  <div id="score" style="margin-top:1.5rem;padding:1.1rem 1.4rem;background:var(--accent);color:#FAF6F0;border-radius:9px;font-family:'IBM Plex Mono',monospace;font-size:.9rem;display:none">
+    Score : <span id="score-val">0</span> / 6
+  </div>
+</section>
+
+<!-- ===== 06 ASTUCES ===== -->
+<section class="panel" id="tips">
+  <h2 class="dh">Astuces &amp; moyens mnémotechniques</h2>
+  <p class="panel-lede">Quelques réflexes pour ne plus jamais confondre les grandeurs ni rater une conversion.</p>
+
+  <div class="tip">
+    <div class="tip-ic">①</div>
+    <div><h4>Molarité vs molalité : le truc des lettres</h4>
+      <p>La mol<strong>a</strong>rité divise par le volume de solution ; la mol<strong>a</strong>lité par la masse de solvant. Pour les distinguer :</p>
+      <span class="mnemo">molaRité → R comme litRe (volume) · molaLité → L... non : pense « kiLo » → masse en kg</span>
+      <p style="margin-top:.5rem">Plus simple encore : <strong>molaLité = soLvant</strong> (les deux « L »), <strong>molaRité = volume de solution</strong>.</p>
+    </div>
+  </div>
+
+  <div class="tip">
+    <div class="tip-ic">②</div>
+    <div><h4>La passerelle ×M dans les deux sens</h4>
+      <p>Pour passer du molaire au massique, multiplie par M ; pour revenir, divise par M.</p>
+      <span class="mnemo">mol/L —×M→ g/L &nbsp;&nbsp;|&nbsp;&nbsp; g/L —÷M→ mol/L</span>
+      <p style="margin-top:.5rem">Mémo : « les grammes sont plus lourds, donc on multiplie par la masse molaire pour y aller ».</p>
+    </div>
+  </div>
+
+  <div class="tip">
+    <div class="tip-ic">③</div>
+    <div><h4>L'arme universelle : fixer une base de calcul</h4>
+      <p>Bloqué dans une conversion (molarité ↔ % ↔ molalité ↔ fraction) ? Choisis une base concrète et calcule tout dessus :</p>
+      <ul class="clean" style="margin-top:.4rem">
+        <li>Pour la <strong>molarité</strong> → base = <strong>1 L de solution</strong></li>
+        <li>Pour le <strong>% massique</strong> → base = <strong>100 g de solution</strong></li>
+        <li>Pour la <strong>molalité</strong> → base = <strong>1 kg de solvant</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tip">
+    <div class="tip-ic">④</div>
+    <div><h4>Réflexe « unités » avant tout calcul</h4>
+      <p>Avant d'écrire C = n/V, vérifie : volume en <strong>litres</strong> ? masse en <strong>grammes</strong> ? Les mg, μg, mL sont les pièges récurrents. Convertis <em>d'abord</em>, calcule <em>ensuite</em>.</p>
+      <span class="mnemo">mL → ÷1000 · mg → ÷1000 · μg → ÷10⁶</span>
+    </div>
+  </div>
+
+  <div class="tip">
+    <div class="tip-ic">⑤</div>
+    <div><h4>Fraction molaire : compter TOUT le monde</h4>
+      <p>Le dénominateur d'une fraction molaire inclut le solvant. Pour une solution aqueuse, l'eau est très majoritaire : la fraction molaire du soluté est presque toujours petite. Si tu trouves x &gt; 0,5 pour un soluté dilué, tu as sûrement oublié l'eau.</p>
+    </div>
+  </div>
+
+  <div class="tip">
+    <div class="tip-ic">⑥</div>
+    <div><h4>Concentration d'ion = concentration du sel × indice</h4>
+      <p>Après dissociation totale, multiplie la concentration du sel par le nombre d'ions de ce type dans la formule.</p>
+      <span class="mnemo">CaCl₂ 0,1 M → [Cl⁻] = 2 × 0,1 = 0,2 M</span>
+    </div>
+  </div>
+
+  <div class="chap-nav">
+    <a class="dis">← Chapitre précédent</a>
+    <a href="Module_D_index.html">Index du module D</a>
+    <a href="Module_D_Chapitre_2.html">Chapitre D2 : Dilution →</a>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <p>Chimie ARES · Module D · Chapitre D1 — Concentrations &amp; molarité</p>
+  <p>Préparation au Concours d'entrée en Médecine 2026</p>
+</footer>
+
+<script>
+// --- Tabs ---
+const tabs=document.querySelectorAll('.tab');
+const panels=document.querySelectorAll('.panel');
+tabs.forEach(t=>t.addEventListener('click',()=>{
+  tabs.forEach(x=>x.classList.remove('active'));
+  panels.forEach(p=>p.classList.remove('active'));
+  t.classList.add('active');
+  document.getElementById(t.dataset.tab).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}));
+
+// --- QCM engine ---
+const explanations={
+  Q1:"C = n/V = 0,25 / 0,500 = 0,50 mol/L. Le piège classique : oublier de convertir 500 mL en 0,5 L (ce qui donnerait à tort 0,25/500).",
+  Q2:"Passerelle C<sub>m</sub> = C × M = 0,40 × 60 = 24 g/L. On multiplie par la masse molaire pour passer de mol/L à g/L.",
+  Q3:"La molalité = moles de soluté / masse de SOLVANT (en kg), unité mol/kg. Elle ne dépend pas du volume, donc pas (ou très peu) de la température — contrairement à la molarité.",
+  Q4:"D'abord convertir : 49 mg = 0,049 g et 100 mL = 0,100 L. n = 0,049/98 = 5,0×10⁻⁴ mol ; C = 5,0×10⁻⁴ / 0,100 = 5,0×10⁻³ mol/L. Oublier la conversion des mg fait perdre un facteur 1000.",
+  Q5:"n<sub>total</sub> = 1 + 9 = 10 mol (le solvant compte !). x = 1/10 = 0,10. La réponse 0,11 (= 1/9) est le piège : elle oublie d'inclure le soluté lui-même dans le total.",
+  Q6:"Al(NO₃)₃ → Al³⁺ + 3 NO₃⁻. Chaque mole de sel libère 3 nitrate : [NO₃⁻] = 3 × 0,30 = 0,90 mol/L."
+};
+let answered=0, correct=0;
+document.querySelectorAll('.qcm').forEach(q=>{
+  const right=q.dataset.correct;
+  const exp=q.querySelector('.qcm-exp');
+  const qn=q.querySelector('.qn').textContent.trim();
+  q.querySelectorAll('.opt').forEach(opt=>{
+    opt.addEventListener('click',()=>{
+      if(q.dataset.done)return;
+      q.dataset.done="1";answered++;
+      const chosen=opt.dataset.opt;
+      const ok=chosen===right;
+      if(ok)correct++;
+      q.querySelectorAll('.opt').forEach(o=>{
+        o.disabled=true;
+        if(o.dataset.opt===right)o.classList.add('correct');
+        else if(o===opt)o.classList.add('wrong');
+        else o.classList.add('dim');
+      });
+      exp.innerHTML=(ok?"<strong>✓ Correct.</strong> ":"<strong>✗ Incorrect.</strong> ")+explanations[qn];
+      exp.classList.add('show',ok?'ok':'no');
+      const sc=document.getElementById('score');
+      sc.style.display='block';
+      document.getElementById('score-val').textContent=correct;
+    });
+  });
+});
+</script>
+</body>
+</html>

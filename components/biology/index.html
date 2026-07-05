@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biologie — ARES 2026 | Accueil du cours</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #FAFAF7;
+    --bg-card: #FFFFFF;
+    --bg-soft: #F1EFE8;
+    --ink: #1F1F1D;
+    --ink-soft: #4A4A47;
+    --muted: #8A8A85;
+    --line: rgba(0,0,0,0.08);
+    --shadow-soft: 0 1px 3px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.04);
+    --shadow-card: 0 2px 8px rgba(0,0,0,0.06), 0 12px 32px rgba(0,0,0,0.06);
+    --font-display: Georgia, 'Times New Roman', serif;
+    --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* === HERO === */
+  .hero {
+    background: linear-gradient(135deg, #1F1F1D 0%, #1F4A3C 45%, #1D9E75 100%);
+    color: white;
+    padding: 64px 32px 72px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 15% 25%, rgba(255,255,255,0.10) 0%, transparent 35%),
+      radial-gradient(circle at 85% 75%, rgba(255,255,255,0.08) 0%, transparent 40%);
+    pointer-events: none;
+  }
+  .hero-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-eyebrow {
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    opacity: 0.75;
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(38px, 6.5vw, 68px);
+    font-weight: 700;
+    line-height: 1.05;
+    margin-bottom: 20px;
+    letter-spacing: -0.025em;
+  }
+  .hero p {
+    font-size: 18px;
+    opacity: 0.92;
+    max-width: 740px;
+    margin-bottom: 32px;
+  }
+  .countdown {
+    display: inline-block;
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.18);
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    margin-bottom: 20px;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+    margin-top: 28px;
+  }
+  .hero-stat { display: flex; flex-direction: column; }
+  .hero-stat-num {
+    font-family: var(--font-display);
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .hero-stat-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    opacity: 0.7;
+    margin-top: 4px;
+  }
+
+  /* === MAIN === */
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 56px 32px 80px;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: -0.015em;
+  }
+  .section-subtitle {
+    color: var(--muted);
+    font-size: 15px;
+    margin-bottom: 28px;
+  }
+
+  /* === MODULE CARDS === */
+  .modules {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 22px;
+    margin-bottom: 56px;
+  }
+  .module-card {
+    background: var(--bg-card);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid var(--line);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    display: grid;
+    grid-template-columns: 250px 1fr;
+  }
+  .module-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-card);
+  }
+  .module-side {
+    color: white;
+    padding: 30px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+  }
+  .module-side.m-a { background: linear-gradient(150deg, #2E75B6 0%, #1D9E75 100%); }
+  .module-side.m-b { background: linear-gradient(150deg, #534AB7 0%, #993556 100%); }
+  .module-side.m-c { background: linear-gradient(150deg, #1D9E75 0%, #BA7517 100%); }
+  .module-letter {
+    font-family: var(--font-display);
+    font-size: 58px;
+    font-weight: 700;
+    line-height: 0.9;
+    margin-bottom: 8px;
+  }
+  .module-side .module-name {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+  .module-side .module-tag {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    opacity: 0.85;
+    margin-bottom: 14px;
+    font-weight: 600;
+  }
+  .module-body {
+    padding: 26px 30px 28px;
+    display: flex;
+    flex-direction: column;
+  }
+  .module-body p.intro {
+    font-size: 14.5px;
+    color: var(--ink-soft);
+    margin-bottom: 18px;
+  }
+  .chapter-list {
+    list-style: none;
+    margin-bottom: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 2px 18px;
+  }
+  .chapter-list li { padding: 3px 0; }
+  .chapter-list a {
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 7px;
+    transition: color 0.15s ease;
+  }
+  .chapter-list a:hover { color: var(--ink); text-decoration: underline; }
+  .chapter-list .ch-num {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--muted);
+    font-size: 12px;
+    min-width: 30px;
+  }
+  .module-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: auto;
+    padding-top: 6px;
+  }
+  .btn {
+    padding: 11px 18px;
+    border-radius: 9px;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+    text-align: center;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .btn-primary { background: var(--ink); color: white; }
+  .btn-primary:hover { background: #000; transform: scale(1.02); }
+  .btn-soft {
+    background: var(--bg-soft);
+    color: var(--ink);
+    border: 1px solid var(--line);
+  }
+  .btn-soft:hover { background: #E6E3D8; transform: scale(1.02); }
+
+  /* === RESOURCES GRID === */
+  .res-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+  }
+  .res-card {
+    background: var(--bg-card);
+    border-radius: 14px;
+    padding: 24px 24px 22px;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid var(--line);
+    text-decoration: none;
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+    transition: all 0.2s ease;
+    border-left: 4px solid;
+  }
+  .res-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-card); }
+  .res-card.r-concours { border-color: #A32D2D; }
+  .res-card.r-r1 { border-color: #2E75B6; }
+  .res-card.r-r2 { border-color: #534AB7; }
+  .res-card.r-r3 { border-color: #BA7517; }
+  .res-icon { font-size: 26px; margin-bottom: 10px; }
+  .res-card h4 { font-size: 16px; margin-bottom: 6px; font-weight: 700; }
+  .res-card p { font-size: 13px; color: var(--ink-soft); line-height: 1.5; }
+
+  footer {
+    text-align: center;
+    padding: 40px 24px 22px;
+    color: var(--muted);
+    font-size: 13px;
+    border-top: 1px solid var(--line);
+    margin-top: 60px;
+  }
+  footer p { margin-bottom: 4px; }
+
+  @media (max-width: 720px) {
+    .hero { padding: 44px 22px 56px; }
+    .hero h1 { font-size: 34px; }
+    .hero p { font-size: 16px; }
+    main { padding: 40px 22px 60px; }
+    .section-title { font-size: 24px; }
+    .module-card { grid-template-columns: 1fr; }
+    .module-side { padding: 24px 26px; flex-direction: row; align-items: center; gap: 18px; }
+    .module-letter { font-size: 44px; margin-bottom: 0; }
+  }
+</style>
+</head>
+<body>
+
+<style>
+.ares-nav{position:sticky;top:0;z-index:1000;background:rgba(255,255,255,0.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,0,0,0.09);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;}
+.ares-nav-inner{max-width:1100px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.ares-nav-home{font-weight:700;font-size:15px;color:#1F1F1D;text-decoration:none;letter-spacing:-0.01em;}
+.ares-nav-links{display:flex;gap:4px;flex-wrap:wrap;}
+.ares-nav-links a{font-size:13.5px;font-weight:600;color:#4A4A47;text-decoration:none;padding:6px 14px;border-radius:999px;transition:all .15s ease;}
+.ares-nav-links a:hover{background:rgba(0,0,0,0.06);color:#1F1F1D;}
+.ares-nav-links a.active{background:#1F1F1D;color:#fff;}
+@media (max-width:600px){.ares-nav-inner{padding:8px 16px;}.ares-nav-home{font-size:14px;}.ares-nav-links a{padding:5px 10px;font-size:12.5px;}}
+</style>
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="index.html">🧬 Biologie · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <a href="index.html" class="active">Accueil</a>
+    <a href="Module%20A/Th%C3%A9orie/index/Index.html">Module A</a>
+    <a href="Module%20B/Theorie/index.html">Module B</a>
+    <a href="Module%20C/Theory/index.html">Module C</a>
+  </div>
+</div></nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Préparation concours · Médecine &amp; Dentisterie</div>
+    <span class="countdown">🎯 Concours ARES : jeudi 27 août 2026 · Brussels Expo</span>
+    <h1>Biologie — le cours complet</h1>
+    <p>Tout le programme de biologie en un seul endroit : trois modules, du niveau cellulaire à l'évolution des populations. Chaque module contient sa <strong>théorie</strong> (cours interactifs + QCM par jour), sa <strong>pratique</strong> (fiches de synthèse + quiz), et un accès direct aux annales du concours.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><span class="hero-stat-num">3</span><span class="hero-stat-label">Modules</span></div>
+      <div class="hero-stat"><span class="hero-stat-num">20</span><span class="hero-stat-label">Jours de cours</span></div>
+      <div class="hero-stat"><span class="hero-stat-num">14</span><span class="hero-stat-label">Fiches pratiques</span></div>
+      <div class="hero-stat"><span class="hero-stat-num">80+</span><span class="hero-stat-label">Pages interactives</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <h2 class="section-title">Les trois modules</h2>
+  <p class="section-subtitle">Suis l'ordre A → B → C : chaque module réutilise les acquis du précédent. Ouvre la théorie pour apprendre jour par jour, la pratique pour réviser et t'auto-évaluer.</p>
+
+  <div class="modules">
+
+    <!-- MODULE A -->
+    <article class="module-card">
+      <div class="module-side m-a">
+        <div class="module-tag">Module A</div>
+        <div class="module-letter">A</div>
+        <div class="module-name">Biologie cellulaire &amp; moléculaire</div>
+      </div>
+      <div class="module-body">
+        <p class="intro">Les fondations : du vivant et sa classification aux molécules, à la division cellulaire (mitose, méiose) et à la synthèse des protéines. 8 chapitres, cours J1 à J11.</p>
+        <ul class="chapter-list">
+          <li><a href="Module%20A/Pratique/Cours_A1_Le_vivant.html"><span class="ch-num">A1</span>Le vivant</a></li>
+          <li><a href="Module%20A/Pratique/Cours_A2_Molecules_du_vivant.html"><span class="ch-num">A2</span>Molécules du vivant</a></li>
+          <li><a href="Module%20A/Pratique/Cours_A3_Mitose.html"><span class="ch-num">A3</span>Mitose &amp; cycle cellulaire</a></li>
+          <li><a href="Module%20A/Pratique/Cours_A4_Meiose.html"><span class="ch-num">A4</span>Méiose &amp; gamétogenèse</a></li>
+          <li><a href="Module%20A/Pratique/Cours_A5_Organites.html"><span class="ch-num">A5</span>Organites cellulaires</a></li>
+          <li><a href="Module%20A/Pratique/Cours_A6_Transport_membranaire.html"><span class="ch-num">A6</span>Transport membranaire</a></li>
+          <li><a href="Module%20A/Pratique/Cours_A7_Metabolisme.html"><span class="ch-num">A7</span>Métabolisme</a></li>
+          <li><a href="Module%20A/Pratique/Cours_A8_Synthese_proteines.html"><span class="ch-num">A8</span>Synthèse des protéines</a></li>
+        </ul>
+        <div class="module-actions">
+          <a href="Module%20A/Th%C3%A9orie/index/Index.html" class="btn btn-primary">📖 Théorie (J1–J11)</a>
+          <a href="Module%20A/Pratique/index.html" class="btn btn-soft">🧪 Pratique &amp; quiz</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- MODULE B -->
+    <article class="module-card">
+      <div class="module-side m-b">
+        <div class="module-tag">Module B</div>
+        <div class="module-letter">B</div>
+        <div class="module-name">Génétique &amp; Hérédité</div>
+      </div>
+      <div class="module-body">
+        <p class="intro">Des lois de Mendel aux arbres généalogiques : monohybridisme, cas particuliers (codominance, ABO/Rhésus), hérédité liée au sexe et génétique des populations. Cours J12 à J18.</p>
+        <ul class="chapter-list">
+          <li><a href="Module%20B/Pratiques/Cours_B1_Genetique_mendelienne.html"><span class="ch-num">B1</span>Génétique mendélienne</a></li>
+          <li><a href="Module%20B/Pratiques/Cours_B2_Heredite_humaine.html"><span class="ch-num">B2</span>Hérédité humaine</a></li>
+          <li><a href="Module%20B/Pratiques/Cours_B3_Genetique_populations.html"><span class="ch-num">B3</span>Génétique des populations</a></li>
+        </ul>
+        <div class="module-actions">
+          <a href="Module%20B/Theorie/index.html" class="btn btn-primary">📖 Théorie (J12–J18)</a>
+          <a href="Module%20B/Pratiques/index.html" class="btn btn-soft">🧪 Pratique &amp; quiz</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- MODULE C -->
+    <article class="module-card">
+      <div class="module-side m-c">
+        <div class="module-tag">Module C</div>
+        <div class="module-letter">C</div>
+        <div class="module-name">Évolution &amp; Écologie</div>
+      </div>
+      <div class="module-body">
+        <p class="intro">La vue d'ensemble : mécanismes de l'évolution (Lamarck vs Darwin), Hardy-Weinberg, dérive génétique, spéciation, écologie et biodiversité. Cours J19 à J21.</p>
+        <ul class="chapter-list">
+          <li><a href="Module%20C/pratique/Cours_C1_Evolution.html"><span class="ch-num">C1</span>Évolution</a></li>
+          <li><a href="Module%20C/pratique/Cours_C2_Ecologie.html"><span class="ch-num">C2</span>Écologie</a></li>
+          <li><a href="Module%20C/pratique/Cours_C3_Biodiversite.html"><span class="ch-num">C3</span>Biodiversité</a></li>
+        </ul>
+        <div class="module-actions">
+          <a href="Module%20C/Theory/index.html" class="btn btn-primary">📖 Théorie (J19–J21)</a>
+          <a href="Module%20C/pratique/index_module_C.html" class="btn btn-soft">🧪 Pratique &amp; quiz</a>
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+  <!-- RESOURCES -->
+  <h2 class="section-title">Concours &amp; ressources stratégiques</h2>
+  <p class="section-subtitle">Entraîne-toi sur les annales et prends du recul avec les rapports de stratégie transversaux.</p>
+
+  <div class="res-grid">
+    <a href="Concours/generateur_qcm.html" class="res-card r-concours">
+      <div class="res-icon">🧬</div>
+      <h4>Générateur QCM — Annales</h4>
+      <p>Génère des QCM à partir de la base de données des annales ARES pour t'entraîner en conditions réelles.</p>
+    </a>
+    <a href="RAPPORT_PARTIE_1_synthese_moduleA.html" class="res-card r-r1">
+      <div class="res-icon">📊</div>
+      <h4>Rapport · Partie 1</h4>
+      <p>Synthèse générale + analyse détaillée du Module A.</p>
+    </a>
+    <a href="RAPPORT_PARTIE_2_modulesBC.html" class="res-card r-r2">
+      <div class="res-icon">📈</div>
+      <h4>Rapport · Partie 2</h4>
+      <p>Analyse et priorisation des Modules B et C.</p>
+    </a>
+    <a href="RAPPORT_PARTIE_3_strategie.html" class="res-card r-r3">
+      <div class="res-icon">🎯</div>
+      <h4>Rapport · Partie 3</h4>
+      <p>Stratégie globale de révision jusqu'au jour J.</p>
+    </a>
+  </div>
+
+</main>
+
+<footer>
+  <p><strong>Biologie — Préparation au concours ARES</strong></p>
+  <p>Médecine &amp; Dentisterie · Belgique · session du 27 août 2026</p>
+  <p style="margin-top: 12px; opacity: 0.7;">Page d'accueil du cours — conserve l'arborescence des dossiers intacte pour que tous les liens fonctionnent.</p>
+</footer>
+
+</body>
+</html>

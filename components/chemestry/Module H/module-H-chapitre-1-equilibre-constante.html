@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module H · Ch.1 — Équilibre chimique & constante K | ARES Chimie 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<style>
+:root{
+  --bg:#FAF6F0; --bg-card:#F4EEE3; --bg-elevated:#FFFCF7; --bg-warm:#EFE6D6;
+  --ink:#1A1612; --ink-soft:#3D3833; --ink-muted:#7A736B; --ink-faint:#B5AEA4;
+  --accent:#1B3A4B; --accent-soft:#2D5366; --accent-tint:#E0E8EC;
+  --warn:#B14E3A; --warn-tint:#F5E2DC;
+  --valid:#4F6E55; --valid-tint:#E3EBE2;
+  --gold:#A68B3F; --gold-tint:#F2E9CC;
+  --radius:12px; --radius-sm:8px; --radius-lg:18px;
+  --shadow-sm:0 1px 3px rgba(26,22,18,.06);
+  --shadow-md:0 4px 14px rgba(26,22,18,.08);
+  --shadow-lg:0 12px 30px rgba(26,22,18,.10);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'IBM Plex Sans',sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;font-weight:400;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,h5{font-family:'Fraunces',serif;font-weight:600;line-height:1.2;color:var(--accent)}
+code,.mono{font-family:'IBM Plex Mono',monospace}
+
+/* HEADER */
+.chap-header{position:relative;overflow:hidden;background:linear-gradient(135deg,#1B3A4B 0%,#2D5366 100%);color:#FAF6F0;padding:54px 24px 46px}
+.chap-header .bigletter{position:absolute;right:-20px;top:-60px;font-family:'Fraunces',serif;font-weight:700;font-size:340px;line-height:1;color:rgba(255,255,255,.05);pointer-events:none;user-select:none}
+.chap-header .inner{max-width:920px;margin:0 auto;position:relative;z-index:2}
+.chap-header .crumb{font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:#A9C2CE;font-weight:500;margin-bottom:14px}
+.chap-header h1{color:#FFFCF7;font-size:2.5rem;margin-bottom:12px;font-weight:700}
+.chap-header .lede{font-size:1.12rem;color:#D8E5EA;max-width:680px;font-weight:300}
+.chap-header .badges{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap}
+.badge{font-size:.78rem;font-weight:600;padding:5px 13px;border-radius:30px;letter-spacing:.02em}
+.badge.crit{background:rgba(177,78,58,.92);color:#fff}
+.badge.tab5{background:rgba(255,255,255,.14);color:#EAF1F4}
+.badge.pond{background:rgba(166,139,63,.92);color:#241d08}
+
+/* TABS */
+.tabs{position:sticky;top:0;z-index:50;background:rgba(250,246,240,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--bg-warm);display:flex;gap:4px;padding:8px max(16px,calc((100% - 920px)/2));overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab-btn{flex:0 0 auto;border:none;background:transparent;font-family:'IBM Plex Sans',sans-serif;font-size:.92rem;font-weight:600;color:var(--ink-muted);padding:10px 16px;border-radius:var(--radius-sm);cursor:pointer;transition:all .18s;display:flex;align-items:center;gap:7px;white-space:nowrap}
+.tab-btn:hover{background:var(--bg-card);color:var(--ink-soft)}
+.tab-btn.active{background:var(--accent);color:#FFFCF7}
+.tab-btn .ic{font-size:1.05rem}
+
+main{max-width:920px;margin:0 auto;padding:34px 24px 60px}
+.tab-pane{display:none;animation:fade .35s ease}
+.tab-pane.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* THEORY */
+.theory-section{margin-bottom:42px}
+.theory-section>h2{font-size:1.55rem;padding-bottom:10px;margin-bottom:18px;border-bottom:2px solid var(--gold);display:flex;align-items:baseline;gap:12px}
+.theory-section>h2 .num{font-size:1.05rem;color:var(--gold);font-weight:700;font-family:'IBM Plex Mono',monospace}
+.theory-section h3{font-size:1.16rem;margin:22px 0 10px;color:var(--accent-soft)}
+.theory-section p{margin-bottom:13px;color:var(--ink-soft)}
+.theory-section ul,.theory-section ol{margin:0 0 14px 24px;color:var(--ink-soft)}
+.theory-section li{margin-bottom:7px}
+strong{color:var(--ink);font-weight:600}
+.hl{background:linear-gradient(transparent 60%,var(--gold-tint) 60%);padding:0 2px;font-weight:500}
+
+.formula-box{background:var(--gold-tint);border:1px solid #E0CE97;border-radius:var(--radius);padding:18px 20px;margin:18px 0;text-align:center;box-shadow:var(--shadow-sm)}
+.formula-box .lbl{font-size:.74rem;text-transform:uppercase;letter-spacing:.08em;color:#8a722f;font-weight:600;margin-bottom:8px}
+.formula-box.pivot{background:var(--accent-tint);border-color:#B9CDD6;position:relative}
+.formula-box.pivot::before{content:"★";position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--accent);color:#fff;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.8rem}
+.formula-box.pivot .lbl{color:var(--accent-soft)}
+
+.example-box{background:var(--valid-tint);border-left:4px solid var(--valid);border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:15px 18px;margin:16px 0}
+.example-box .lbl{font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;color:var(--valid);font-weight:700;margin-bottom:7px}
+
+.callout{background:var(--bg-elevated);border:1px solid var(--accent-tint);border-radius:var(--radius);padding:17px 20px;margin:18px 0;box-shadow:var(--shadow-sm)}
+.callout .lbl{font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);font-weight:700;margin-bottom:9px;display:flex;align-items:center;gap:7px}
+.callout ul{margin-bottom:0}
+
+.trap-box{background:var(--warn-tint);border-left:4px solid var(--warn);border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:14px 18px;margin:16px 0}
+.trap-box .lbl{font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;color:var(--warn);font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.trap-box .lbl::before{content:"⚠";font-size:1rem}
+
+.med-context{background:repeating-linear-gradient(45deg,#FFFCF7,#FFFCF7 12px,#FBF7EF 12px,#FBF7EF 24px);border:1.5px dashed var(--accent-soft);border-radius:var(--radius);padding:16px 19px;margin:18px 0}
+.med-context .lbl{font-size:.76rem;text-transform:uppercase;letter-spacing:.05em;color:var(--accent-soft);font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.med-context .lbl::before{content:"🩺";font-size:1.05rem}
+.med-context p{margin-bottom:8px;font-size:.96rem}
+
+.data-table{width:100%;border-collapse:collapse;margin:16px 0;font-size:.94rem;background:var(--bg-elevated);border-radius:var(--radius-sm);overflow:hidden;box-shadow:var(--shadow-sm)}
+.data-table th{background:var(--accent);color:#FFFCF7;padding:10px 13px;text-align:left;font-weight:600;font-size:.88rem}
+.data-table td{padding:9px 13px;border-top:1px solid var(--bg-warm);color:var(--ink-soft)}
+.data-table tr:nth-child(even) td{background:var(--bg-card)}
+
+/* SCHEMAS */
+.schema-block{margin-bottom:34px}
+.schema-title{font-size:1.12rem;color:var(--accent);margin-bottom:6px;font-weight:600}
+.schema-svg{background:var(--bg-elevated);border:1px solid var(--bg-warm);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow-sm);overflow-x:auto}
+.schema-svg svg{display:block;margin:0 auto;max-width:100%;height:auto}
+.schema-caption{font-style:italic;color:var(--ink-muted);font-size:.9rem;margin-top:9px;padding-left:4px}
+
+/* EXERCICES */
+.exo-card{background:var(--bg-elevated);border:1px solid var(--bg-warm);border-radius:var(--radius);padding:20px 22px;margin-bottom:22px;box-shadow:var(--shadow-sm)}
+.exo-header{display:flex;align-items:center;gap:11px;margin-bottom:13px;flex-wrap:wrap}
+.exo-num{font-family:'Fraunces',serif;font-weight:700;font-size:1.2rem;color:var(--accent);background:var(--accent-tint);width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center}
+.exo-stars{color:var(--gold);font-size:.95rem;letter-spacing:1px}
+.exo-tag{font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em;padding:3px 10px;border-radius:20px;background:var(--bg-warm);color:var(--ink-muted)}
+.exo-tag.med{background:var(--accent);color:#fff}
+.exo-statement{color:var(--ink-soft);margin-bottom:8px}
+.exo-statement p{margin-bottom:9px}
+details{margin-top:13px;border-top:1px dashed var(--ink-faint);padding-top:12px}
+summary{cursor:pointer;font-weight:600;color:var(--valid);font-size:.94rem;list-style:none;display:flex;align-items:center;gap:8px;user-select:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▶";font-size:.7rem;transition:transform .2s;color:var(--valid)}
+details[open] summary::before{transform:rotate(90deg)}
+.solution{margin-top:14px;padding:15px 17px;background:var(--valid-tint);border-radius:var(--radius-sm);font-size:.95rem}
+.solution h5{color:var(--valid);font-size:.92rem;margin:13px 0 6px;text-transform:uppercase;letter-spacing:.04em;font-weight:700}
+.solution h5:first-child{margin-top:0}
+.solution p{margin-bottom:9px;color:var(--ink-soft)}
+
+/* QCM */
+.qcm-intro{background:var(--accent-tint);border-radius:var(--radius);padding:15px 19px;margin-bottom:24px;font-size:.95rem;color:var(--accent-soft)}
+.qcm-card{background:var(--bg-elevated);border:1px solid var(--bg-warm);border-radius:var(--radius);padding:19px 21px;margin-bottom:18px;box-shadow:var(--shadow-sm)}
+.qcm-q{font-weight:600;color:var(--ink);margin-bottom:14px;display:flex;gap:10px}
+.qcm-q .qn{color:var(--gold);font-family:'IBM Plex Mono',monospace;font-weight:700;flex:0 0 auto}
+.qcm-opts{display:flex;flex-direction:column;gap:9px}
+.qcm-opt{display:flex;align-items:flex-start;gap:11px;padding:11px 14px;border:1.5px solid var(--bg-warm);border-radius:var(--radius-sm);cursor:pointer;transition:all .15s;background:var(--bg);font-size:.95rem;color:var(--ink-soft)}
+.qcm-opt:hover{border-color:var(--accent-soft);background:var(--bg-card)}
+.qcm-opt .key{font-weight:700;font-family:'IBM Plex Mono',monospace;color:var(--accent);flex:0 0 auto}
+.qcm-opt.correct{background:var(--valid-tint);border-color:var(--valid)}
+.qcm-opt.wrong{background:var(--warn-tint);border-color:var(--warn)}
+.qcm-opt.locked{cursor:default;opacity:.92}
+.qcm-feedback{margin-top:13px;padding:13px 16px;border-radius:var(--radius-sm);font-size:.92rem;display:none}
+.qcm-feedback.show{display:block}
+.qcm-feedback.ok{background:var(--valid-tint);border-left:3px solid var(--valid);color:var(--ink-soft)}
+.qcm-feedback.ko{background:var(--warn-tint);border-left:3px solid var(--warn);color:var(--ink-soft)}
+.qcm-feedback strong{color:var(--accent)}
+.qcm-reset{margin-top:8px;background:var(--accent);color:#fff;border:none;padding:11px 22px;border-radius:var(--radius-sm);font-family:'IBM Plex Sans',sans-serif;font-weight:600;font-size:.92rem;cursor:pointer;transition:background .18s}
+.qcm-reset:hover{background:var(--accent-soft)}
+
+/* MNEMO */
+.mnemo-card{border-radius:var(--radius);padding:18px 20px;margin-bottom:18px;box-shadow:var(--shadow-sm);border-left:5px solid}
+.mnemo-card.classique{background:var(--gold-tint);border-color:var(--gold)}
+.mnemo-card.reflexe{background:var(--warn-tint);border-color:var(--warn)}
+.mnemo-card.essentiel{background:var(--valid-tint);border-color:var(--valid)}
+.mnemo-card .mtag{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.mnemo-card.classique .mtag{color:#8a722f}
+.mnemo-card.reflexe .mtag{color:var(--warn)}
+.mnemo-card.essentiel .mtag{color:var(--valid)}
+.mnemo-card h4{font-size:1.1rem;margin-bottom:8px}
+.mnemo-card p{color:var(--ink-soft);font-size:.96rem;margin-bottom:7px}
+.recap-title{font-size:1.3rem;margin:34px 0 18px;padding-bottom:8px;border-bottom:2px solid var(--warn)}
+.trap-num{counter-reset:trap}
+.trap-num .trap-box{position:relative;padding-left:46px}
+.trap-num .trap-box::after{counter-increment:trap;content:counter(trap);position:absolute;left:14px;top:14px;background:var(--warn);color:#fff;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:700;font-family:'IBM Plex Mono',monospace}
+
+/* FOOTER */
+.chap-footer{max-width:920px;margin:0 auto;padding:24px;display:flex;justify-content:space-between;gap:14px;border-top:1px solid var(--bg-warm)}
+.nav-link{flex:1;text-decoration:none;padding:15px 18px;border-radius:var(--radius);background:var(--bg-elevated);border:1px solid var(--bg-warm);transition:all .18s;box-shadow:var(--shadow-sm)}
+.nav-link:hover{box-shadow:var(--shadow-md);transform:translateY(-1px)}
+.nav-link .dir{font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-muted);font-weight:600}
+.nav-link .ti{color:var(--accent);font-weight:600;margin-top:3px;font-size:.95rem}
+.nav-link.next{text-align:right}
+.nav-link.disabled{opacity:.4;pointer-events:none}
+
+.katex{font-size:1.04em}
+@media(max-width:640px){
+  .chap-header h1{font-size:1.9rem}
+  .chap-header .bigletter{font-size:220px}
+  main{padding:26px 16px 50px}
+  .theory-section>h2{font-size:1.3rem}
+}
+</style>
+</head>
+<body>
+<style>
+.ares-nav{position:static;background:#FFFCF7;border-bottom:1px solid rgba(26,22,18,0.10);font-family:'IBM Plex Sans',system-ui,sans-serif;}
+.ares-nav-inner{max-width:1080px;margin:0 auto;padding:9px clamp(1rem,4vw,2rem);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+.ares-nav-home{font-weight:600;font-size:14.5px;color:#1A1612;text-decoration:none;letter-spacing:-0.01em;display:flex;align-items:center;gap:7px;}
+.ares-nav-links{display:flex;gap:3px;flex-wrap:wrap;align-items:center;}
+.ares-nav-links .sep{color:#B5AEA4;font-size:12px;padding:0 3px;}
+.ares-nav-links a{font-size:13px;font-weight:600;color:#3D3833;text-decoration:none;padding:5px 11px;border-radius:999px;transition:background .15s ease,color .15s ease;line-height:1.1;}
+.ares-nav-links a:hover{background:#EFE6D6;color:#1A1612;}
+.ares-nav-links a.active{background:#1B3A4B;color:#FFFCF7;}
+.ares-nav-links a.ares-home-link{color:#1B3A4B;}
+@media (max-width:640px){.ares-nav-inner{padding:8px 14px;gap:8px;}.ares-nav-home{font-size:13.5px;}.ares-nav-links a{padding:5px 9px;font-size:12.5px;}}
+</style>
+
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="../index.html">⚗️ Chimie · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <span class="sep">·</span>
+    <a class="ares-home-link" href="../index.html">Accueil</a>
+    <span class="sep">·</span>
+    <a href="../Module%20A/Module_A_index.html" title="Module A — Fondamentaux & grandeurs">A</a>
+    <a href="../Module%20B/Module_B_index.html" title="Module B — Structure de la matière">B</a>
+    <a href="../Module%20C/Module_C_index.html" title="Module C — États de la matière & gaz">C</a>
+    <a href="../Module%20D/Module_D_index.html" title="Module D — Solutions & électrolytes">D</a>
+    <a href="../Module%20E/Module_E_index.html" title="Module E — Nomenclature & fonctions chimiques">E</a>
+    <a href="../Module%20F/Module_F_index.html" title="Module F — Réaction chimique — aspect qualitatif">F</a>
+    <a href="../Module%20G/Module_G_index.html" title="Module G — Réaction chimique — aspect quantitatif">G</a>
+    <a href="module-H-index.html" class="active" title="Module H — Équilibre chimique">H</a>
+  </div>
+</div></nav>
+
+
+<header class="chap-header">
+  <div class="bigletter">H</div>
+  <div class="inner">
+    <div class="crumb">Module H · Équilibre chimique — Chapitre 1</div>
+    <h1>Notion d'équilibre & constante d'équilibre</h1>
+    <p class="lede">L'équilibre dynamique, la loi d'action de masse, le quotient réactionnel et le sens d'évolution — la fondation conceptuelle de tout le module.</p>
+    <div class="badges">
+      <span class="badge crit">Chapitre critique</span>
+      <span class="badge pond">Fondation du module</span>
+      <span class="badge tab5">5 onglets · 4 exos · 10 QCM</span>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button class="tab-btn active" data-tab="theorie"><span class="ic">📖</span>Théorie</button>
+  <button class="tab-btn" data-tab="schemas"><span class="ic">📐</span>Schémas</button>
+  <button class="tab-btn" data-tab="exercices"><span class="ic">✏️</span>Exercices</button>
+  <button class="tab-btn" data-tab="qcm"><span class="ic">✓</span>QCM</button>
+  <button class="tab-btn" data-tab="mnemo"><span class="ic">🧠</span>Mnémo</button>
+</nav>
+
+<main>
+  <div class="tab-pane active" id="theorie">
+    <section class="theory-section">
+      <h2><span class="num">§1</span>L'équilibre chimique est <em>dynamique</em></h2>
+      <p>Beaucoup de réactions ne vont pas « jusqu'au bout ». Elles s'arrêtent à une situation où réactifs <strong>et</strong> produits coexistent : c'est l'<span class="hl">état d'équilibre</span>. On le note par une <strong>double flèche</strong> :</p>
+      <div class="formula-box">
+        <div class="lbl">Écriture d'un équilibre</div>
+        <p style="font-size:1.2rem">$$\text{aA} + \text{bB} \;\rightleftharpoons\; \text{cC} + \text{dD}$$</p>
+      </div>
+      <p>Le point essentiel : à l'équilibre, la réaction <strong>n'est pas arrêtée</strong>. Au niveau microscopique, les molécules continuent de réagir dans les deux sens. Simplement, la <strong>vitesse directe</strong> (A+B → C+D) est devenue <strong>égale</strong> à la <strong>vitesse inverse</strong> (C+D → A+B). Les concentrations ne varient donc plus à l'échelle macroscopique, alors que les transformations continuent. C'est un <span class="hl">équilibre dynamique</span>, pas un équilibre figé.</p>
+      <div class="callout">
+        <div class="lbl">🔑 Les 3 conditions d'un équilibre</div>
+        <ul>
+          <li><strong>Système fermé</strong> : aucun échange de matière avec l'extérieur (rien ne s'échappe).</li>
+          <li><strong>Température constante</strong> : la constante d'équilibre dépend de T (voir §2).</li>
+          <li><strong>Réaction réversible</strong> : les deux sens sont possibles dans les conditions de l'expérience.</li>
+        </ul>
+      </div>
+      <p>On parle d'équilibre <strong>homogène</strong> si toutes les espèces sont dans la même phase (ex. tout en solution, ou tout gazeux), et <strong>hétérogène</strong> si plusieurs phases coexistent (ex. un solide en présence d'une solution).</p>
+      <div class="med-context">
+        <div class="lbl">Ancrage médical — la fixation de l'O₂ par l'hémoglobine</div>
+        <p>La fixation de l'oxygène sur l'hémoglobine est un équilibre : $\text{Hb} + \text{O}_2 \rightleftharpoons \text{HbO}_2$. Dans les poumons (O₂ abondant) l'équilibre est déplacé vers la droite (fixation) ; dans les tissus (O₂ consommé) il revient vers la gauche (libération). Sans ce caractère <strong>réversible et dynamique</strong>, le transport de l'oxygène serait impossible : l'hémoglobine doit pouvoir fixer <em>et</em> relâcher.</p>
+      </div>
+    </section>
+
+    <section class="theory-section">
+      <h2><span class="num">§2</span>La constante d'équilibre $K_c$</h2>
+      <p>À une température donnée, lorsqu'un système atteint l'équilibre, un certain rapport entre les concentrations prend toujours la <strong>même valeur</strong>, quelles que soient les quantités de départ. C'est la <strong>loi d'action de masse</strong> (Guldberg & Waage).</p>
+      <div class="formula-box pivot">
+        <div class="lbl">Constante d'équilibre (en concentrations)</div>
+        <p style="font-size:1.25rem">$$K_c = \dfrac{[\text{C}]^c \, [\text{D}]^d}{[\text{A}]^a \, [\text{B}]^b}$$</p>
+      </div>
+      <p>Les concentrations sont celles <strong>à l'équilibre</strong>, et chaque concentration est élevée à la puissance de son <strong>coefficient stœchiométrique</strong>. Les produits sont au numérateur, les réactifs au dénominateur.</p>
+      <h3>Règle d'exclusion : solides purs & solvant</h3>
+      <p>On <span class="hl">n'écrit pas</span> dans l'expression de $K_c$ :</p>
+      <ul>
+        <li>les <strong>solides purs</strong> (s) et les <strong>liquides purs</strong> (l) : leur « concentration » est constante ;</li>
+        <li>le <strong>solvant</strong> (typiquement l'eau, $\text{H}_2\text{O}_{(l)}$) quand il est très majoritaire.</li>
+      </ul>
+      <div class="example-box">
+        <div class="lbl">Exemple — équilibre hétérogène</div>
+        <p>$\text{CaCO}_{3(s)} \rightleftharpoons \text{CaO}_{(s)} + \text{CO}_{2(g)}$. Les deux solides sortent : $K_c = [\text{CO}_2]$. La constante ne dépend que du CO₂ gazeux.</p>
+      </div>
+      <h3>Lecture de la valeur de $K$</h3>
+      <table class="data-table">
+        <tr><th>Valeur de $K$</th><th>Interprétation</th><th>Position de l'équilibre</th></tr>
+        <tr><td>$K \gg 1$ (grand)</td><td>Produits favorisés</td><td>Réaction quasi-totale (vers la droite)</td></tr>
+        <tr><td>$K \approx 1$</td><td>Mélange équilibré</td><td>Réactifs et produits comparables</td></tr>
+        <tr><td>$K \ll 1$ (petit)</td><td>Réactifs favorisés</td><td>Réaction très peu avancée</td></tr>
+      </table>
+      <div class="trap-box">
+        <div class="lbl">Piège ARES</div>
+        <p>$K$ <strong>ne dépend que de la température</strong>. Ajouter un réactif, changer la pression ou le volume <em>déplace l'équilibre</em> (Ch.2) mais <strong>ne change pas la valeur de $K$</strong>. Seule une variation de T modifie $K$.</p>
+      </div>
+    </section>
+
+    <section class="theory-section">
+      <h2><span class="num">§3</span>La constante $K_p$ et la relation $K_p$–$K_c$</h2>
+      <p>Pour les équilibres en phase <strong>gazeuse</strong>, on exprime souvent la constante avec les <strong>pressions partielles</strong> plutôt que les concentrations :</p>
+      <div class="formula-box">
+        <div class="lbl">Constante en pressions partielles</div>
+        <p style="font-size:1.2rem">$$K_p = \dfrac{(P_\text{C})^c \, (P_\text{D})^d}{(P_\text{A})^a \, (P_\text{B})^b}$$</p>
+      </div>
+      <p>Les deux constantes sont reliées via la loi des gaz parfaits ($PV=nRT \Rightarrow P = \frac{n}{V}RT = [X]\,RT$) :</p>
+      <div class="formula-box pivot">
+        <div class="lbl">Relation maîtresse</div>
+        <p style="font-size:1.25rem">$$K_p = K_c \,(RT)^{\Delta n}$$</p>
+      </div>
+      <p>où $\Delta n = \big(\text{somme des coeff. des gaz produits}\big) - \big(\text{somme des coeff. des gaz réactifs}\big)$. <strong>Seuls les gaz comptent</strong> dans le calcul de $\Delta n$.</p>
+      <div class="example-box">
+        <div class="lbl">Exemple — synthèse de l'ammoniac</div>
+        <p>$\text{N}_{2(g)} + 3\,\text{H}_{2(g)} \rightleftharpoons 2\,\text{NH}_{3(g)}$ : $\Delta n = 2 - (1+3) = -2$. Donc $K_p = K_c (RT)^{-2}$.</p>
+      </div>
+      <div class="callout">
+        <div class="lbl">📌 Cas particulier important</div>
+        <p>Si $\Delta n = 0$ (autant de moles de gaz à gauche qu'à droite), alors $(RT)^0 = 1$ et <strong>$K_p = K_c$</strong>. Exemple : $\text{H}_2 + \text{I}_2 \rightleftharpoons 2\,\text{HI}$ ($\Delta n = 2-2 = 0$).</p>
+      </div>
+    </section>
+
+    <section class="theory-section">
+      <h2><span class="num">§4</span>Le quotient réactionnel $Q$ et le sens d'évolution</h2>
+      <p>La constante $K$ ne décrit l'état du système qu'<strong>à l'équilibre</strong>. Pour savoir dans quel sens un système <em>hors équilibre</em> va évoluer, on calcule le <strong>quotient réactionnel</strong> $Q$ : il a exactement la <strong>même forme</strong> que $K$, mais avec les concentrations (ou pressions) <strong>à un instant quelconque</strong>.</p>
+      <div class="formula-box pivot">
+        <div class="lbl">Critère d'évolution — LE réflexe</div>
+        <p style="font-size:1.18rem">$$Q < K \Rightarrow \text{sens direct } (\rightarrow) \qquad Q > K \Rightarrow \text{sens inverse } (\leftarrow) \qquad Q = K \Rightarrow \text{équilibre}$$</p>
+      </div>
+      <p>Intuition : le système évolue <strong>toujours pour rapprocher $Q$ de $K$</strong>.</p>
+      <ul>
+        <li>Si $Q < K$ : il y a « trop » de réactifs / pas assez de produits → la réaction avance dans le <strong>sens direct</strong> (formation de produits) pour faire monter $Q$ jusqu'à $K$.</li>
+        <li>Si $Q > K$ : il y a « trop » de produits → la réaction recule dans le <strong>sens inverse</strong> pour faire baisser $Q$ jusqu'à $K$.</li>
+      </ul>
+      <div class="med-context">
+        <div class="lbl">Ancrage médical — l'équilibre tampon du sang</div>
+        <p>Dans le sang, l'équilibre $\text{CO}_2 + \text{H}_2\text{O} \rightleftharpoons \text{H}^+ + \text{HCO}_3^-$ est crucial pour le pH (≈ 7,4). Si l'organisme accumule du CO₂ (hypoventilation), $Q$ devient inférieur à $K$ : l'équilibre se déplace vers la droite, produit du $\text{H}^+$ → le pH baisse (acidose). Le critère $Q$ vs $K$ prédit directement le sens de la perturbation.</p>
+      </div>
+      <div class="trap-box">
+        <div class="lbl">Piège ARES</div>
+        <p>$Q$ et $K$ ont la même expression — la différence est <strong>le moment</strong> où on mesure : $Q$ à un instant quelconque, $K$ à l'équilibre. Ne pas confondre « calculer $Q$ » (toujours possible) et « être à l'équilibre » (uniquement si $Q=K$).</p>
+      </div>
+    </section>
+
+    <section class="theory-section">
+      <h2><span class="num">§5</span>Calculer $K$ : tableau d'avancement & lien avec le taux $\tau$</h2>
+      <p>Pour relier les quantités initiales aux concentrations à l'équilibre, on utilise un <strong>tableau d'avancement</strong> (méthode <span class="hl">I-V-É</span> : <strong>I</strong>nitial / <strong>V</strong>ariation / <strong>É</strong>quilibre — l'équivalent du tableau « ICE » anglo-saxon).</p>
+      <div class="example-box">
+        <div class="lbl">Méthode I-V-É — équilibre $\text{H}_2 + \text{I}_2 \rightleftharpoons 2\,\text{HI}$</div>
+        <p>On part de 1,0 mol de H₂ et 1,0 mol de I₂ dans 1 L. À l'équilibre il reste 0,2 mol de I₂.</p>
+        <table class="data-table">
+          <tr><th></th><th>H₂</th><th>I₂</th><th>2 HI</th></tr>
+          <tr><td><strong>I</strong>nitial</td><td>1,0</td><td>1,0</td><td>0</td></tr>
+          <tr><td><strong>V</strong>ariation</td><td>−x</td><td>−x</td><td>+2x</td></tr>
+          <tr><td><strong>É</strong>quilibre</td><td>1,0−x</td><td>1,0−x</td><td>2x</td></tr>
+        </table>
+        <p>I₂ à l'équilibre = 0,2 → $1{,}0 - x = 0{,}2 \Rightarrow x = 0{,}8$. Donc HI = 1,6 ; H₂ = 0,2. <br>$K_c = \dfrac{[\text{HI}]^2}{[\text{H}_2][\text{I}_2]} = \dfrac{(1{,}6)^2}{(0{,}2)(0{,}2)} = \dfrac{2{,}56}{0{,}04} = 64$.</p>
+      </div>
+      <h3>Le pont avec le taux de conversion $\tau$ (Module G)</h3>
+      <p>Le <strong>taux de conversion</strong> $\tau$ d'un réactif (vu au Module G) mesure la fraction transformée à l'équilibre :</p>
+      <div class="formula-box">
+        <div class="lbl">Taux de conversion</div>
+        <p style="font-size:1.15rem">$$\tau = \dfrac{\text{quantité transformée}}{\text{quantité initiale}} = \dfrac{x_\text{éq}}{x_\text{max}}$$</p>
+      </div>
+      <p>Le lien conceptuel avec $K$ est direct : un <strong>$K$ grand</strong> correspond à un équilibre très avancé, donc $\tau$ proche de 1 (réaction quasi-totale) ; un <strong>$K$ petit</strong> correspond à $\tau$ faible (peu de conversion). Dans l'exemple ci-dessus, $\tau(\text{I}_2) = 0{,}8/1{,}0 = 80\%$ — cohérent avec un $K = 64$ assez grand.</p>
+      <div class="callout">
+        <div class="lbl">🔗 Continuité avec le Module G</div>
+        <p>Au Module G, on supposait souvent les réactions <strong>totales</strong> ($\tau = 100\%$). Le Module H généralise : une réaction réelle s'arrête à un <strong>équilibre</strong> avec $\tau < 100\%$, quantifié par $K$. Le tableau d'avancement reste le même outil.</p>
+      </div>
+    </section>
+
+    <section class="theory-section">
+      <h2><span class="num">§6</span>Dans quel sens une réaction est-elle spontanée ? (critère $\Delta H$ / $\Delta S$)</h2>
+      <p>Une question d'examen récente (ARES 2025) demande de prédire si une réaction évolue spontanément dans le sens direct à partir de son <strong>enthalpie</strong> $\Delta H$ et de son <strong>entropie</strong> $\Delta S$. Le critère décisif est l'<strong>enthalpie libre de Gibbs</strong> $\Delta G$ :</p>
+      <div class="formula-box pivot">
+        <div class="lbl">Critère de spontanéité</div>
+        <p style="font-size:1.22rem">$$\Delta G = \Delta H - T\,\Delta S \qquad \begin{cases}\Delta G < 0 : \text{spontané (sens direct)}\\[2pt]\Delta G = 0 : \text{équilibre}\\[2pt]\Delta G > 0 : \text{non spontané}\end{cases}$$</p>
+      </div>
+      <p>Deux termes s'affrontent : l'enthalpie ($\Delta H$, « la chaleur ») et l'entropie ($\Delta S$, « le désordre »), pondérée par la température $T$ (en kelvins).</p>
+      <table class="data-table">
+        <tr><th>$\Delta H$</th><th>$\Delta S$</th><th>Spontanéité (sens direct)</th></tr>
+        <tr><td>< 0 (exothermique)</td><td>> 0 (désordre ↑)</td><td><strong>Toujours spontané</strong> (à toute T)</td></tr>
+        <tr><td>> 0 (endothermique)</td><td>< 0 (désordre ↓)</td><td><strong>Jamais spontané</strong> (à toute T)</td></tr>
+        <tr><td>< 0</td><td>< 0</td><td>Spontané si T <strong>basse</strong></td></tr>
+        <tr><td>> 0</td><td>> 0</td><td>Spontané si T <strong>haute</strong></td></tr>
+      </table>
+      <p>Le lien avec l'équilibre se fait par la relation $\Delta G^\circ = -RT \ln K$ : un $\Delta G^\circ$ très négatif correspond à un $K$ grand (équilibre déplacé vers les produits). Cette relation n'est pas exigée au calcul, mais comprendre que <strong>spontanéité et grande valeur de $K$ vont ensemble</strong> est utile.</p>
+      <div class="trap-box">
+        <div class="lbl">Piège ARES (Q35, 2025)</div>
+        <p>« Une réaction exothermique évolue spontanément dans le sens direct si… » → la bonne réponse combine $\Delta H^\circ < 0$ <strong>et</strong> $\Delta S^\circ > 0$ (cas toujours spontané). Une réaction exothermique n'est <em>pas</em> automatiquement spontanée : il faut aussi regarder $\Delta S$ et T.</p>
+      </div>
+      <div class="callout">
+        <div class="lbl">✅ Auto-test — sais-tu…</div>
+        <ul>
+          <li>…écrire la double flèche et expliquer le caractère dynamique ?</li>
+          <li>…écrire $K_c$ en excluant solides purs et solvant ?</li>
+          <li>…calculer $\Delta n$ et passer de $K_c$ à $K_p$ ?</li>
+          <li>…comparer $Q$ et $K$ pour prédire le sens d'évolution ?</li>
+          <li>…remplir un tableau I-V-É et en déduire $K$ et $\tau$ ?</li>
+          <li>…utiliser $\Delta G = \Delta H - T\Delta S$ pour juger la spontanéité ?</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <div class="tab-pane" id="schemas">
+    <div class="schema-block">
+      <div class="schema-title">① Les deux vitesses deviennent égales à l'équilibre</div>
+      <div class="schema-svg">
+        <svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" font-family="'IBM Plex Sans',sans-serif">
+          <!-- axes -->
+          <line x1="80" y1="300" x2="680" y2="300" stroke="#3D3833" stroke-width="2"/>
+          <line x1="80" y1="300" x2="80" y2="40" stroke="#3D3833" stroke-width="2"/>
+          <text x="690" y="305" font-size="14" fill="#3D3833">temps</text>
+          <text x="50" y="40" font-size="14" fill="#3D3833" transform="rotate(-90 50 40)" text-anchor="end">vitesse</text>
+          <!-- equilibrium line -->
+          <line x1="430" y1="40" x2="430" y2="300" stroke="#A68B3F" stroke-width="1.5" stroke-dasharray="5 5"/>
+          <text x="438" y="56" font-size="13" fill="#A68B3F" font-weight="600">équilibre atteint</text>
+          <!-- v_direct: starts high, decreases to plateau -->
+          <path d="M80,80 C200,150 340,185 430,195 L660,195" fill="none" stroke="#B14E3A" stroke-width="3"/>
+          <text x="120" y="72" font-size="14" fill="#B14E3A" font-weight="600">v directe (→)</text>
+          <!-- v_inverse: starts at 0, increases to plateau -->
+          <path d="M80,300 C200,250 340,210 430,195 L660,195" fill="none" stroke="#1B3A4B" stroke-width="3"/>
+          <text x="120" y="290" font-size="14" fill="#1B3A4B" font-weight="600">v inverse (←)</text>
+          <!-- plateau marker -->
+          <circle cx="430" cy="195" r="5" fill="#4F6E55"/>
+          <text x="448" y="180" font-size="13" fill="#4F6E55" font-weight="600">v directe = v inverse</text>
+          <!-- plateau region label -->
+          <text x="545" y="215" font-size="12" fill="#7A736B" font-style="italic">vitesses constantes ≠ 0</text>
+        </svg>
+      </div>
+      <div class="schema-caption">La vitesse directe diminue (les réactifs s'épuisent), la vitesse inverse augmente (les produits apparaissent). Quand elles s'égalisent, l'équilibre est atteint — mais aucune n'est nulle : le système reste actif.</div>
+    </div>
+
+    <div class="schema-block">
+      <div class="schema-title">② Les concentrations atteignent des plateaux</div>
+      <div class="schema-svg">
+        <svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" font-family="'IBM Plex Sans',sans-serif">
+          <line x1="80" y1="300" x2="680" y2="300" stroke="#3D3833" stroke-width="2"/>
+          <line x1="80" y1="300" x2="80" y2="40" stroke="#3D3833" stroke-width="2"/>
+          <text x="690" y="305" font-size="14" fill="#3D3833">temps</text>
+          <text x="50" y="50" font-size="14" fill="#3D3833" transform="rotate(-90 50 50)" text-anchor="end">concentration</text>
+          <line x1="430" y1="40" x2="430" y2="300" stroke="#A68B3F" stroke-width="1.5" stroke-dasharray="5 5"/>
+          <text x="438" y="56" font-size="13" fill="#A68B3F" font-weight="600">équilibre</text>
+          <!-- réactifs: high then decline to plateau -->
+          <path d="M80,70 C200,130 350,205 430,215 L660,215" fill="none" stroke="#B14E3A" stroke-width="3"/>
+          <text x="500" y="208" font-size="13" fill="#B14E3A" font-weight="600">[réactifs]</text>
+          <!-- produits: from 0 up to plateau -->
+          <path d="M80,300 C200,235 350,160 430,150 L660,150" fill="none" stroke="#4F6E55" stroke-width="3"/>
+          <text x="500" y="143" font-size="13" fill="#4F6E55" font-weight="600">[produits]</text>
+          <!-- plateau dashed -->
+          <line x1="430" y1="215" x2="660" y2="215" stroke="#B14E3A" stroke-width="1" stroke-dasharray="2 4" opacity=".5"/>
+          <line x1="430" y1="150" x2="660" y2="150" stroke="#4F6E55" stroke-width="1" stroke-dasharray="2 4" opacity=".5"/>
+          <text x="150" y="335" font-size="12" fill="#7A736B" font-style="italic">avant : les concentrations varient</text>
+          <text x="470" y="335" font-size="12" fill="#7A736B" font-style="italic">après : constantes (plateaux)</text>
+        </svg>
+      </div>
+      <div class="schema-caption">Au cours du temps, les réactifs diminuent et les produits augmentent, puis tous deux se stabilisent. Les plateaux ne sont pas forcément à la même hauteur : c'est le rapport (élevé aux coefficients) qui vaut K.</div>
+    </div>
+
+    <div class="schema-block">
+      <div class="schema-title">③ L'échelle Q vs K : prédire le sens d'évolution</div>
+      <div class="schema-svg">
+        <svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" font-family="'IBM Plex Sans',sans-serif">
+          <!-- horizontal axis -->
+          <line x1="80" y1="150" x2="640" y2="150" stroke="#3D3833" stroke-width="2.5"/>
+          <text x="650" y="155" font-size="14" fill="#3D3833">Q</text>
+          <!-- K marker center -->
+          <line x1="360" y1="110" x2="360" y2="190" stroke="#A68B3F" stroke-width="3"/>
+          <circle cx="360" cy="150" r="7" fill="#A68B3F"/>
+          <text x="360" y="100" font-size="16" fill="#A68B3F" font-weight="700" text-anchor="middle">Q = K</text>
+          <text x="360" y="215" font-size="13" fill="#A68B3F" text-anchor="middle">équilibre</text>
+          <!-- left zone Q<K -->
+          <rect x="100" y="135" width="200" height="30" rx="6" fill="#E3EBE2"/>
+          <text x="200" y="155" font-size="14" fill="#4F6E55" font-weight="600" text-anchor="middle">Q &lt; K</text>
+          <text x="200" y="100" font-size="13" fill="#4F6E55" text-anchor="middle">manque de produits</text>
+          <!-- arrow right (direct) -->
+          <line x1="200" y1="245" x2="320" y2="245" stroke="#4F6E55" stroke-width="3"/>
+          <polygon points="320,245 308,239 308,251" fill="#4F6E55"/>
+          <text x="240" y="270" font-size="13" fill="#4F6E55" font-weight="600" text-anchor="middle">sens direct (→)</text>
+          <!-- right zone Q>K -->
+          <rect x="420" y="135" width="200" height="30" rx="6" fill="#F5E2DC"/>
+          <text x="520" y="155" font-size="14" fill="#B14E3A" font-weight="600" text-anchor="middle">Q &gt; K</text>
+          <text x="520" y="100" font-size="13" fill="#B14E3A" text-anchor="middle">excès de produits</text>
+          <!-- arrow left (inverse) -->
+          <line x1="520" y1="245" x2="400" y2="245" stroke="#B14E3A" stroke-width="3"/>
+          <polygon points="400,245 412,239 412,251" fill="#B14E3A"/>
+          <text x="480" y="270" font-size="13" fill="#B14E3A" font-weight="600" text-anchor="middle">sens inverse (←)</text>
+        </svg>
+      </div>
+      <div class="schema-caption">Le système évolue toujours vers le centre (Q = K). À gauche (Q &lt; K) il avance dans le sens direct ; à droite (Q &gt; K) il recule dans le sens inverse. Les deux flèches « pointent vers l'équilibre ».</div>
+    </div>
+  </div>
+
+  <div class="tab-pane" id="exercices">
+    <div class="exo-card">
+      <div class="exo-header">
+        <span class="exo-num">1</span>
+        <span class="exo-stars">★★★☆☆</span>
+        <span class="exo-tag">Expression de K</span>
+      </div>
+      <div class="exo-statement">
+        <p>Écris l'expression de la constante d'équilibre $K_c$ pour chacun des équilibres suivants, puis donne $\Delta n$ (variation du nombre de moles de gaz) pour l'équilibre (a).</p>
+        <p>(a) $\;2\,\text{SO}_{2(g)} + \text{O}_{2(g)} \rightleftharpoons 2\,\text{SO}_{3(g)}$</p>
+        <p>(b) $\;\text{CaCO}_{3(s)} \rightleftharpoons \text{CaO}_{(s)} + \text{CO}_{2(g)}$</p>
+        <p>(c) $\;\text{NH}_{3(aq)} + \text{H}_2\text{O}_{(l)} \rightleftharpoons \text{NH}_4^+{}_{(aq)} + \text{OH}^-{}_{(aq)}$</p>
+      </div>
+      <details>
+        <summary>Voir la solution</summary>
+        <div class="solution">
+          <h5>(a) tout gazeux</h5>
+          <p>$K_c = \dfrac{[\text{SO}_3]^2}{[\text{SO}_2]^2\,[\text{O}_2]}$. <br>$\Delta n = 2 - (2+1) = \mathbf{-1}$.</p>
+          <h5>(b) équilibre hétérogène — solides exclus</h5>
+          <p>Les deux solides (CaCO₃ et CaO) sortent de l'expression : $K_c = [\text{CO}_2]$.</p>
+          <h5>(c) en solution — solvant exclu</h5>
+          <p>L'eau est le solvant (majoritaire) : on l'exclut. $K_c = \dfrac{[\text{NH}_4^+]\,[\text{OH}^-]}{[\text{NH}_3]}$. (C'est la constante de basicité $K_b$ — voir Ch.3.)</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="exo-card">
+      <div class="exo-header">
+        <span class="exo-num">2</span>
+        <span class="exo-stars">★★★☆☆</span>
+        <span class="exo-tag">Tableau I-V-É → K</span>
+      </div>
+      <div class="exo-statement">
+        <p>Dans un réacteur de 1,0 L, on introduit 1,0 mol de N₂ et 3,0 mol de H₂. À l'équilibre, il s'est formé 0,60 mol de NH₃ selon :</p>
+        <p style="text-align:center">$\text{N}_{2(g)} + 3\,\text{H}_{2(g)} \rightleftharpoons 2\,\text{NH}_{3(g)}$</p>
+        <p>Calcule $K_c$ à cette température.</p>
+      </div>
+      <details>
+        <summary>Voir la solution</summary>
+        <div class="solution">
+          <h5>Tableau I-V-É (en mol, V = 1 L donc [X] = n)</h5>
+          <p>NH₃ formé = 0,60 → $2x = 0{,}60 \Rightarrow x = 0{,}30$.</p>
+          <table class="data-table">
+            <tr><th></th><th>N₂</th><th>H₂</th><th>2 NH₃</th></tr>
+            <tr><td>Initial</td><td>1,0</td><td>3,0</td><td>0</td></tr>
+            <tr><td>Variation</td><td>−x</td><td>−3x</td><td>+2x</td></tr>
+            <tr><td>Équilibre</td><td>0,70</td><td>2,10</td><td>0,60</td></tr>
+          </table>
+          <h5>Calcul de Kc</h5>
+          <p>$K_c = \dfrac{[\text{NH}_3]^2}{[\text{N}_2]\,[\text{H}_2]^3} = \dfrac{(0{,}60)^2}{(0{,}70)\,(2{,}10)^3} = \dfrac{0{,}36}{0{,}70 \times 9{,}26} = \dfrac{0{,}36}{6{,}48}$</p>
+          <p><strong>$K_c \approx 0{,}056$</strong> (en mol⁻²·L²). Valeur petite → à cette T, la synthèse est peu avancée.</p>
+          <h5>Piège à éviter</h5>
+          <p>H₂ varie de <strong>3x</strong> (coefficient 3), pas de x. Et $[\text{H}_2]$ est élevé à la puissance <strong>3</strong> dans $K_c$.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="exo-card">
+      <div class="exo-header">
+        <span class="exo-num">3</span>
+        <span class="exo-stars">★★★★☆</span>
+        <span class="exo-tag">Sens d'évolution (Q vs K)</span>
+      </div>
+      <div class="exo-statement">
+        <p>Pour l'équilibre $\text{H}_{2(g)} + \text{I}_{2(g)} \rightleftharpoons 2\,\text{HI}_{(g)}$, on a $K = 50$ à la température de l'expérience.</p>
+        <p>À un instant donné, un mélange contient : $[\text{H}_2] = 0{,}20\;\text{M}$, $[\text{I}_2] = 0{,}20\;\text{M}$, $[\text{HI}] = 0{,}50\;\text{M}$.</p>
+        <p>Le système est-il à l'équilibre ? Sinon, dans quel sens évolue-t-il ?</p>
+      </div>
+      <details>
+        <summary>Voir la solution</summary>
+        <div class="solution">
+          <h5>1. Calcul du quotient réactionnel Q</h5>
+          <p>$Q = \dfrac{[\text{HI}]^2}{[\text{H}_2]\,[\text{I}_2]} = \dfrac{(0{,}50)^2}{(0{,}20)(0{,}20)} = \dfrac{0{,}25}{0{,}04} = 6{,}25$</p>
+          <h5>2. Comparaison Q vs K</h5>
+          <p>$Q = 6{,}25 < K = 50$.</p>
+          <h5>3. Conclusion</h5>
+          <p>Comme $Q < K$, le système <strong>n'est pas à l'équilibre</strong> et évolue dans le <strong>sens direct ($\rightarrow$)</strong> : il forme davantage de HI (et consomme H₂ et I₂) jusqu'à ce que $Q$ remonte à 50.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="exo-card">
+      <div class="exo-header">
+        <span class="exo-num">4</span>
+        <span class="exo-stars">★★★★★</span>
+        <span class="exo-tag med">Dimension médicale</span>
+      </div>
+      <div class="exo-statement">
+        <p>Le pH du sang est gouverné par l'équilibre du système tampon bicarbonate :</p>
+        <p style="text-align:center">$\text{CO}_{2}\,(\text{dissous}) + \text{H}_2\text{O} \rightleftharpoons \text{H}^+ + \text{HCO}_3^-\qquad K_a = 10^{-6{,}1}$</p>
+        <p><strong>(1)</strong> Chez un sujet sain : $[\text{HCO}_3^-] = 24\;\text{mM}$ et $[\text{CO}_2] = 1{,}2\;\text{mM}$. Calcule $[\text{H}^+]$ puis le pH.</p>
+        <p><strong>(2)</strong> Un patient hypoventile : le CO₂ dissous double et atteint $2{,}4\;\text{mM}$ (le $\text{HCO}_3^-$ reste à 24 mM à court terme). Calcule le nouveau pH et interprète le déplacement de l'équilibre.</p>
+      </div>
+      <details>
+        <summary>Voir la solution</summary>
+        <div class="solution">
+          <h5>(1) pH du sujet sain</h5>
+          <p>De $K_a = \dfrac{[\text{H}^+][\text{HCO}_3^-]}{[\text{CO}_2]}$ on tire $[\text{H}^+] = K_a\,\dfrac{[\text{CO}_2]}{[\text{HCO}_3^-]}$.</p>
+          <p>$[\text{H}^+] = 10^{-6{,}1} \times \dfrac{1{,}2}{24} = 10^{-6{,}1} \times 0{,}05 = 7{,}9\times10^{-7} \times 0{,}05 \approx 4{,}0\times10^{-8}\;\text{M}$.</p>
+          <p>$\text{pH} = -\log(4{,}0\times10^{-8}) \approx \mathbf{7{,}40}$. ✓ (valeur physiologique normale)</p>
+          <p><em>Vérification rapide par Henderson-Hasselbalch :</em> $\text{pH} = \text{p}K_a + \log\dfrac{[\text{HCO}_3^-]}{[\text{CO}_2]} = 6{,}1 + \log(20) = 6{,}1 + 1{,}30 = 7{,}40$.</p>
+          <h5>(2) Hypoventilation : CO₂ doublé</h5>
+          <p>$[\text{H}^+] = 10^{-6{,}1} \times \dfrac{2{,}4}{24} = 10^{-6{,}1} \times 0{,}10 \approx 7{,}9\times10^{-8}\;\text{M}$.</p>
+          <p>$\text{pH} = -\log(7{,}9\times10^{-8}) \approx \mathbf{7{,}10}$.</p>
+          <h5>Interprétation (déplacement d'équilibre)</h5>
+          <p>On ajoute un <strong>réactif</strong> (CO₂) → $Q$ devient $< K$ → l'équilibre se déplace dans le <strong>sens direct</strong>, produisant du $\text{H}^+$. Le pH chute (7,40 → 7,10) : c'est une <strong>acidose respiratoire</strong>. C'est exactement une application du critère $Q$ vs $K$ — et un avant-goût du principe de Le Chatelier (Ch.2).</p>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <div class="tab-pane" id="qcm">
+    <div class="qcm-intro"><strong>10 questions niveau ARES.</strong> Réponds, verrouille, lis le feedback. Tes réponses sont sauvegardées automatiquement. Dernière question = type « toutes vraies » classique ARES.</div>
+    <div id="qcm-list">
+      <div class="qcm-card" data-q="q1" data-correct="A">
+        <div class="qcm-q"><span class="qn">Q1</span><span>Qu'est-ce qui caractérise un équilibre chimique dynamique ?</span></div>
+        <div class="qcm-opts">
+          <div class="qcm-opt" data-key="A"><span class="key">A</span><span>Les vitesses directe et inverse sont égales et non nulles.</span></div>
+          <div class="qcm-opt" data-key="B"><span class="key">B</span><span>La réaction s'est totalement arrêtée au niveau microscopique.</span></div>
+          <div class="qcm-opt" data-key="C"><span class="key">C</span><span>Il ne reste plus que des produits dans le système.</span></div>
+          <div class="qcm-opt" data-key="D"><span class="key">D</span><span>Toutes les concentrations sont devenues nulles.</span></div>
+        </div>
+        <div class="qcm-feedback"><strong>Réponse : A.</strong> L'équilibre est dynamique : les deux sens continuent de se produire, mais à la <em>même vitesse</em>, d'où des concentrations macroscopiquement constantes (et non nulles).</div>
+      </div>
+
+      <div class="qcm-card" data-q="q2" data-correct="C">
+        <div class="qcm-q"><span class="qn">Q2</span><span>Pour l'équilibre $2\,\text{NO}_{2(g)} \rightleftharpoons \text{N}_2\text{O}_{4(g)}$, l'expression de $K_c$ est :</span></div>
+        <div class="qcm-opts">
+          <div class="qcm-opt" data-key="A"><span class="key">A</span><span>$[\text{NO}_2]^2 / [\text{N}_2\text{O}_4]$</span></div>
+          <div class="qcm-opt" data-key="B"><span class="key">B</span><span>$[\text{NO}_2] / [\text{N}_2\text{O}_4]$</span></div>
+          <div class="qcm-opt" data-key="C"><span class="key">C</span><span>$[\text{N}_2\text{O}_4] / [\text{NO}_2]^2$</span></div>
+          <div class="qcm-opt" data-key="D"><span class="key">D</span><span>$[\text{N}_2\text{O}_4]^2 / [\text{NO}_2]$</span></div>
+        </div>
+        <div class="qcm-feedback"><strong>Réponse : C.</strong> Produit (N₂O₄) au numérateur, réactif (NO₂) au dénominateur, chacun à la puissance de son coefficient : NO₂ à la puissance 2.</div>
+      </div>
+
+      <div class="qcm-card" data-q="q3" data-correct="B">
+        <div class="qcm-q"><span class="qn">Q3</span><span>Pour $\text{CaCO}_{3(s)} \rightleftharpoons \text{CaO}_{(s)} + \text{CO}_{2(g)}$, $K_c$ vaut :</span></div>
+        <div class="qcm-opts">
+          <div class="qcm-opt" data-key="A"><span class="key">A</span><span>$[\text{CaO}][\text{CO}_2] / [\text{CaCO}_3]$</span></div>
+          <div class="qcm-opt" data-key="B"><span class="key">B</span><span>$[\text{CO}_2]$</span></div>
+          <div class="qcm-opt" data-key="C"><span class="key">C</span><span>$[\text{CaO}][\text{CO}_2]$</span></div>
+          <div class="qcm-opt" data-key="D"><span class="key">D</span><span>$[\text{CaCO}_3] / ([\text{CaO}][\text{CO}_2])$</span></div>
+        </div>
+        <div class="qcm-feedback"><strong>Réponse : B.</strong> Les solides purs (CaCO₃ et CaO) sont exclus de l'expression. Il ne reste que le gaz : $K_c = [\text{CO}_2]$.</div>
+      </div>
+
+      <div class="qcm-card" data-q="q4" data-correct="D">
+        <div class="qcm-q"><span class="qn">Q4</span><span>Dans $K_p = K_c(RT)^{\Delta n}$ appliqué à $\text{N}_2 + 3\,\text{H}_2 \rightleftharpoons 2\,\text{NH}_3$ (tout gazeux), $\Delta n$ vaut :</span></div>
+        <div class="qcm-opts">
+          <div class="qcm-opt" data-key="A"><span class="key">A</span><span>+2</span></div>
+          <div class="qcm-opt" data-key="B"><span class="key">B</span><span>+4</span></div>
+          <div class="qcm-opt" data-key="C"><span class="key">C</span><span>0</span></div>
+          <div class="qcm-opt" data-key="D"><span class="key">D</span><span>−2</span></div>
+        </div>
+        <div class="qcm-feedback"><strong>Réponse : D.</strong> $\Delta n = n_\text{gaz produits} - n_\text{gaz réactifs} = 2 - (1+3) = -2$.</div>
+      </div>
+
+      <div class="qcm-card" data-q="q5" data-correct="B">
+        <div class="qcm-q"><span class="qn">Q5</span><span>À un instant donné, on mesure $Q < K$. Le système :</span></div>
+        <div class="qcm-opts">
+          <div class="qcm-opt" data-key="A"><span class="key">A</span><span>est déjà à l'équilibre.</span></div>
+          <div class="qcm-opt" data-key="B"><span class="key">B</span><span>évolue dans le sens direct ($\rightarrow$), vers les produits.</span></div>
+          <div class="qcm-opt" data-key="C"><span class="key">C</span><span>évolue dans le sens inverse ($\leftarrow$), vers les réactifs.</span></div>
+          <div class="qcm-opt" data-key="D"><span class="key">D</span><span>ne peut plus évoluer.</span></div>
+        </div>
+        <div class="qcm-feedback"><strong>Réponse : B.</strong> $Q < K$ → il faut faire <em>monter</em> $Q$ : le système produit des produits → sens direct, jusqu'à $Q = K$.</div>
+      </div>
+      <div class="qcm-card" data-q="q6" data-correct="C">
+        <div class="qcm-q"><span class="qn">Q6</span><span>La valeur de la constante d'équilibre $K$ dépend uniquement de :</span></div>
+        <div class="qcm-opts">
+          <div class="qcm-opt" data-key="A"><span class="key">A</span><span>la concentration initiale des réactifs.</span></div>
+          <div class="qcm-opt" data-key="B"><span class="key">B</span><span>la pression appliquée au système.</span></div>
+          <div class="qcm-opt" data-key="C"><span class="key">C</span><span>la température.</span></div>
+          <div class="qcm-opt" data-key="D"><span class="key">D</span><span>la présence d'un catalyseur.</span></div>
+        </div>
+        <div class="qcm-feedback"><strong>Réponse : C.</strong> Seule T modifie $K$. Concentrations, pression et catalyseur peuvent <em>déplacer</em> l'équilibre (Ch.2) mais ne changent pas la valeur de $K$.</div>
+      </div>
+
+      <div class="qcm-card" data-q="q7" data-correct="A">
+        <div class="qcm-q"><span class="qn">Q7</span><span>Un équilibre présente $K \gg 1$. Cela signifie que :</span></div>
+        <div class="qcm-opts">
+          <div class="qcm-opt" data-key="A"><span class="key">A</span><span>la réaction est quasi-totale : les produits sont fortement favorisés.</span></div>
+          <div class="qcm-opt" data-key="B"><span class="key">B</span><span>la réaction est très peu avancée.</span></div>
+          <div class="qcm-opt" data-key="C"><span class="key">C</span><span>aucune réaction ne se produit.</span></div>
+          <div class="qcm-opt" data-key="D"><span class="key">D</span><span>$Q$ reste toujours supérieur à $K$.</span></div>
+        </div>
+        <div class="qcm-feedback"><strong>Réponse : A.</strong> Un $K$ grand → numérateur (produits) ≫ dénominateur (réactifs) → équilibre déplacé vers les produits, conversion proche de 100 % ($\tau \to 1$).</div>
+      </div>
+
+      <div class="qcm-card" data-q="q8" data-correct="B">
+        <div class="qcm-q"><span class="qn">Q8</span><span>Pour $\text{A} \rightleftharpoons \text{B}$, à l'équilibre $[\text{A}] = 0{,}20\;\text{M}$ et $[\text{B}] = 0{,}80\;\text{M}$. La valeur de $K_c$ est :</span></div>
+        <div class="qcm-opts">
+          <div class="qcm-opt" data-key="A"><span class="key">A</span><span>0,25</span></div>
+          <div class="qcm-opt" data-key="B"><span class="key">B</span><span>4,0</span></div>
+          <div class="qcm-opt" data-key="C"><span class="key">C</span><span>0,16</span></div>
+          <div class="qcm-opt" data-key="D"><span class="key">D</span><span>1,0</span></div>
+        </div>
+        <div class="qcm-feedback"><strong>Réponse : B.</strong> $K_c = [\text{B}]/[\text{A}] = 0{,}80 / 0{,}20 = 4{,}0$. (Le piège A = 0,25 correspond à l'inverse $[\text{A}]/[\text{B}]$.)</div>
+      </div>
+
+      <div class="qcm-card" data-q="q9" data-correct="C">
+        <div class="qcm-q"><span class="qn">Q9</span><span>Une réaction telle que $\Delta H^\circ < 0$ (exothermique) <strong>et</strong> $\Delta S^\circ > 0$ est spontanée dans le sens direct :</span></div>
+        <div class="qcm-opts">
+          <div class="qcm-opt" data-key="A"><span class="key">A</span><span>seulement à basse température.</span></div>
+          <div class="qcm-opt" data-key="B"><span class="key">B</span><span>seulement à haute température.</span></div>
+          <div class="qcm-opt" data-key="C"><span class="key">C</span><span>à toute température.</span></div>
+          <div class="qcm-opt" data-key="D"><span class="key">D</span><span>jamais, quelle que soit la température.</span></div>
+        </div>
+        <div class="qcm-feedback"><strong>Réponse : C.</strong> $\Delta G = \Delta H - T\Delta S$ : avec $\Delta H < 0$ et $-T\Delta S < 0$ (car $\Delta S > 0$), $\Delta G$ est négatif quelle que soit T. (Question type ARES 2025.)</div>
+      </div>
+
+      <div class="qcm-card" data-q="q10" data-correct="D">
+        <div class="qcm-q"><span class="qn">Q10</span><span>Parmi les affirmations suivantes, lesquelles sont <strong>correctes</strong> ?<br>(i) À l'équilibre, vitesse directe = vitesse inverse.<br>(ii) Les solides purs n'apparaissent pas dans l'expression de $K$.<br>(iii) Si $Q > K$, l'équilibre se déplace dans le sens inverse.<br>(iv) Un catalyseur ne modifie pas la valeur de $K$.</span></div>
+        <div class="qcm-opts">
+          <div class="qcm-opt" data-key="A"><span class="key">A</span><span>(i) et (ii) seulement</span></div>
+          <div class="qcm-opt" data-key="B"><span class="key">B</span><span>(i), (ii) et (iii) seulement</span></div>
+          <div class="qcm-opt" data-key="C"><span class="key">C</span><span>(ii), (iii) et (iv) seulement</span></div>
+          <div class="qcm-opt" data-key="D"><span class="key">D</span><span>Les quatre affirmations sont correctes</span></div>
+        </div>
+        <div class="qcm-feedback"><strong>Réponse : D.</strong> Les quatre sont vraies. (i) définition de l'équilibre dynamique ; (ii) règle d'exclusion ; (iii) critère $Q$ vs $K$ ; (iv) le catalyseur accélère l'atteinte de l'équilibre sans changer $K$ ni sa position. Attention au piège ARES « toutes fausses / toutes vraies ».</div>
+      </div>
+    </div>
+    <button class="qcm-reset" id="qcm-reset">↺ Réinitialiser mes réponses</button>
+  </div>
+
+  <div class="tab-pane" id="mnemo">
+    <div class="mnemo-card classique">
+      <div class="mtag">🎴 Mnémo classique — la méthode</div>
+      <h4>« I-V-É » : Initial · Variation · Équilibre</h4>
+      <p>Pour tout calcul d'équilibre, dresse le tableau à <strong>3 lignes</strong> : <strong>I</strong>nitial (ce qu'on met), <strong>V</strong>ariation (±coefficient·x), <strong>É</strong>quilibre (la somme). C'est l'équivalent du « ICE » anglo-saxon.</p>
+      <p>Et pour l'expression de $K$ : <strong>« Solides et Solvant Sortent »</strong> — les solides purs, liquides purs et le solvant (eau) ne figurent jamais dans $K$.</p>
+    </div>
+
+    <div class="mnemo-card reflexe">
+      <div class="mtag">⚡ Mnémo réflexe — le sens d'évolution</div>
+      <h4>« La flèche pointe vers l'équilibre »</h4>
+      <p>Compare $Q$ et $K$, et souviens-toi que le système va <strong>toujours rapprocher $Q$ de $K$</strong> :</p>
+      <p>• $Q < K$ → il manque des produits → <strong>sens direct $\rightarrow$</strong><br>• $Q > K$ → trop de produits → <strong>sens inverse $\leftarrow$</strong><br>• $Q = K$ → on y est.</p>
+      <p>Astuce : « <strong>p</strong>etit $Q$ → on en <strong>p</strong>roduit » (Q petit donc on forme des produits).</p>
+    </div>
+
+    <div class="mnemo-card essentiel">
+      <div class="mtag">🎯 Mnémo essentiel — la spontanéité</div>
+      <h4>$\Delta G = \Delta H - T\Delta S$</h4>
+      <p>Spontané si $\Delta G < 0$. Les deux cas extrêmes à retenir par cœur :</p>
+      <p>• $\Delta H < 0$ <strong>et</strong> $\Delta S > 0$ → <strong>toujours spontané</strong><br>• $\Delta H > 0$ <strong>et</strong> $\Delta S < 0$ → <strong>jamais spontané</strong></p>
+      <p>Les cas mixtes dépendent de T : « le signe qui désavantage gagne quand T pousse ». Et plus $\Delta G^\circ$ est négatif, plus $K$ est grand.</p>
+    </div>
+
+    <h3 class="recap-title">Récapitulatif — 6 pièges ARES du chapitre</h3>
+    <div class="trap-num">
+      <div class="trap-box"><div class="lbl">Coefficient oublié en exposant</div><p>Dans $K$, chaque concentration est élevée à la puissance de son <strong>coefficient stœchiométrique</strong>. Oublier l'exposant (ex. $[\text{NO}_2]$ au lieu de $[\text{NO}_2]^2$) est l'erreur n°1.</p></div>
+      <div class="trap-box"><div class="lbl">Solides purs / solvant inclus dans K</div><p>On exclut systématiquement les solides purs, liquides purs et le solvant. Les inclure fausse toute l'expression de $K$.</p></div>
+      <div class="trap-box"><div class="lbl">Δn mal compté</div><p>Dans $K_p = K_c(RT)^{\Delta n}$, $\Delta n$ ne compte que les <strong>gaz</strong>. Les solides et les espèces en solution ne comptent pas.</p></div>
+      <div class="trap-box"><div class="lbl">Confondre Q et K</div><p>Même expression, mais $Q$ se calcule à <strong>n'importe quel instant</strong> et $K$ uniquement <strong>à l'équilibre</strong>. On est à l'équilibre seulement si $Q = K$.</p></div>
+      <div class="trap-box"><div class="lbl">Croire que K change</div><p>Ajouter un réactif, modifier la pression ou ajouter un catalyseur <strong>ne change pas $K$</strong>. Seule la température le fait. (Le catalyseur ne fait qu'accélérer l'atteinte de l'équilibre.)</p></div>
+      <div class="trap-box"><div class="lbl">« Exothermique = spontané »</div><p>Faux raccourci. $\Delta H < 0$ ne suffit pas : il faut considérer $\Delta S$ et la température via $\Delta G = \Delta H - T\Delta S$. (Piège Q35, ARES 2025.)</p></div>
+    </div>
+
+    <div class="callout">
+      <div class="lbl">💡 Notion-clé du chapitre</div>
+      <p>Un équilibre chimique est un <strong>état dynamique</strong> où $Q = K$. La constante $K$ ne dépend que de la température et mesure « jusqu'où » va la réaction. Pour prédire l'évolution d'un système hors équilibre, un seul réflexe : <strong>comparer $Q$ et $K$</strong>. Tout le Ch.2 (Le Chatelier) consistera à prévoir comment l'équilibre se redéplace quand on le perturbe.</p>
+    </div>
+  </div>
+</main>
+
+<footer class="chap-footer">
+  <a class="nav-link disabled" href="#"><span class="dir">← Précédent</span><div class="ti">Index du module</div></a>
+  <a class="nav-link next" href="module-H-chapitre-2-le-chatelier.html"><span class="dir">Suivant →</span><div class="ti">Ch.2 — Principe de Le Chatelier</div></a>
+</footer>
+
+<script>
+const MODKEY='ares-modH-ch1';
+/* ---- TABS ---- */
+const tabs=document.querySelectorAll('.tab-btn');
+const panes=document.querySelectorAll('.tab-pane');
+function activateTab(name){
+  tabs.forEach(b=>b.classList.toggle('active',b.dataset.tab===name));
+  panes.forEach(p=>p.classList.toggle('active',p.id===name));
+  try{localStorage.setItem(MODKEY+'-tab',name);}catch(e){}
+}
+tabs.forEach(b=>b.addEventListener('click',()=>activateTab(b.dataset.tab)));
+try{const t=localStorage.getItem(MODKEY+'-tab');if(t)activateTab(t);}catch(e){}
+
+/* ---- QCM ---- */
+function loadAnswers(){try{return JSON.parse(localStorage.getItem(MODKEY+'-qcm')||'{}');}catch(e){return{};}}
+function saveAnswers(a){try{localStorage.setItem(MODKEY+'-qcm',JSON.stringify(a));}catch(e){}}
+let answers=loadAnswers();
+function lockCard(card,chosen){
+  const correct=card.dataset.correct;
+  card.querySelectorAll('.qcm-opt').forEach(o=>{
+    o.classList.add('locked');
+    const k=o.dataset.key;
+    if(k===correct)o.classList.add('correct');
+    else if(k===chosen)o.classList.add('wrong');
+  });
+  const fb=card.querySelector('.qcm-feedback');
+  if(fb){fb.classList.add('show');fb.classList.add(chosen===correct?'ok':'ko');}
+}
+document.querySelectorAll('.qcm-card').forEach(card=>{
+  const id=card.dataset.q;
+  card.querySelectorAll('.qcm-opt').forEach(opt=>{
+    opt.addEventListener('click',()=>{
+      if(card.querySelector('.qcm-opt.locked'))return;
+      const chosen=opt.dataset.key;
+      answers[id]=chosen;saveAnswers(answers);
+      lockCard(card,chosen);
+    });
+  });
+  if(answers[id])lockCard(card,answers[id]);
+});
+document.getElementById('qcm-reset').addEventListener('click',()=>{
+  if(!confirm('Réinitialiser toutes tes réponses du QCM de ce chapitre ?'))return;
+  answers={};saveAnswers(answers);
+  try{localStorage.removeItem(MODKEY+'-qcm');}catch(e){}
+  location.reload();
+});
+
+/* ---- KATEX ---- */
+document.addEventListener('DOMContentLoaded',()=>{
+  if(window.renderMathInElement){
+    renderMathInElement(document.body,{delimiters:[
+      {left:'$$',right:'$$',display:true},
+      {left:'$',right:'$',display:false}
+    ],throwOnError:false});
+  }
+});
+</script>
+</body>
+</html>

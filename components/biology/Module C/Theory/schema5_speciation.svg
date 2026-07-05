@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" font-family="-apple-system, 'Segoe UI', sans-serif">
+  <style>
+    .title { font-size: 26px; font-weight: 700; fill: #1F1F1D; }
+    .subtitle { font-size: 14px; fill: #8A8A85; }
+    .h-cell { font-size: 15px; font-weight: 700; }
+    .col-title { font-size: 17px; font-weight: 700; }
+  </style>
+
+  <text x="600" y="40" text-anchor="middle" class="title">Spéciation — la formation d'une nouvelle espèce</text>
+  <text x="600" y="62" text-anchor="middle" class="subtitle">Sans isolement, le flux génétique maintient la population homogène. Avec isolement → 2 destins divergents.</text>
+
+  <!-- DÉFINITION -->
+  <g transform="translate(60,90)">
+    <rect width="1080" height="70" rx="10" fill="#FAFAF7" stroke="#1F1F1D" stroke-width="1.5"/>
+    <foreignObject x="20" y="14" width="1040" height="56">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:13px; color:#1F1F1D; line-height:1.5;">
+        <b>📌 Espèce</b> (rappel J1) = ensemble d'individus pouvant donner une descendance <b>FÉCONDE</b>.<br/>
+        <b>📌 Spéciation</b> = processus de formation d'une nouvelle espèce suite à un <b>isolement reproductif</b>. ⚠ Sans isolement, le flux génétique tend toujours à maintenir la population homogène — pas de nouvelle espèce possible.
+      </div>
+    </foreignObject>
+  </g>
+
+  <!-- ===== ALLOPATRIQUE vs SYMPATRIQUE ===== -->
+  <!-- COL 1 : Allopatrique -->
+  <g transform="translate(60,180)">
+    <rect width="540" height="280" rx="14" fill="#E6F1FB" stroke="#2E75B6" stroke-width="2"/>
+    <rect width="540" height="44" rx="14" fill="#2E75B6"/>
+    <text x="270" y="30" text-anchor="middle" fill="white" class="col-title">⛰ Spéciation ALLOPATRIQUE</text>
+
+    <text x="270" y="68" text-anchor="middle" font-size="13" font-style="italic" fill="#0C447C">
+      « allo » = autre · « patris » = patrie → AUTRES TERRITOIRES
+    </text>
+
+    <!-- Schéma : 2 populations séparées par une montagne -->
+    <g transform="translate(40,90)">
+      <ellipse cx="100" cy="50" rx="80" ry="30" fill="#E6F1FB" stroke="#2E75B6"/>
+      <text x="100" y="55" text-anchor="middle" font-size="13" font-weight="700" fill="#0C447C">Pop. A</text>
+      <!-- Montagne -->
+      <polygon points="200,80 240,30 280,80" fill="#8A8A85"/>
+      <polygon points="240,80 270,40 300,80" fill="#A0826D"/>
+      <text x="245" y="100" text-anchor="middle" font-size="11" fill="#4A4A47">⛰ chaîne de montagnes</text>
+      <ellipse cx="380" cy="50" rx="80" ry="30" fill="#E6F1FB" stroke="#2E75B6"/>
+      <text x="380" y="55" text-anchor="middle" font-size="13" font-weight="700" fill="#0C447C">Pop. B</text>
+
+      <!-- Flèche temps -->
+      <path d="M 240,140 L 240,165" stroke="#0C447C" stroke-width="2"/>
+      <polygon points="240,165 234,158 246,158" fill="#0C447C"/>
+      <text x="260" y="155" font-size="11" fill="#0C447C">temps</text>
+    </g>
+
+    <foreignObject x="20" y="180" width="500" height="100">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:12.5px; color:#0C447C; line-height:1.55;">
+        <b>📌 Mécanisme :</b> 2 populations séparées <b>physiquement</b> (montagne, océan, glacier) → plus d'échange génétique → évolution divergente → 2 espèces distinctes.<br/><br/>
+        <b>📌 Exemple typique :</b> les pinsons des Galápagos (chaque île a son espèce, isolement géographique).
+      </div>
+    </foreignObject>
+  </g>
+
+  <!-- COL 2 : Sympatrique -->
+  <g transform="translate(620,180)">
+    <rect width="540" height="280" rx="14" fill="#EEEDFE" stroke="#534AB7" stroke-width="2"/>
+    <rect width="540" height="44" rx="14" fill="#534AB7"/>
+    <text x="270" y="30" text-anchor="middle" fill="white" class="col-title">🌿 Spéciation SYMPATRIQUE</text>
+
+    <text x="270" y="68" text-anchor="middle" font-size="13" font-style="italic" fill="#26215C">
+      « sym » = ensemble · « patris » = patrie → MÊME TERRITOIRE
+    </text>
+
+    <!-- Schéma : 2 populations dans la même zone -->
+    <g transform="translate(40,90)">
+      <rect x="0" y="20" width="460" height="80" rx="40" fill="#EEEDFE" stroke="#534AB7"/>
+      <text x="230" y="14" text-anchor="middle" font-size="11" fill="#26215C" font-style="italic">Même zone géographique</text>
+      <ellipse cx="120" cy="60" rx="80" ry="25" fill="white" stroke="#534AB7" stroke-dasharray="4,3"/>
+      <text x="120" y="65" text-anchor="middle" font-size="12" font-weight="700" fill="#26215C">Pop. A (jour)</text>
+      <ellipse cx="340" cy="60" rx="80" ry="25" fill="white" stroke="#A32D2D" stroke-dasharray="4,3"/>
+      <text x="340" y="65" text-anchor="middle" font-size="12" font-weight="700" fill="#501313">Pop. B (nuit)</text>
+
+      <path d="M 230,130 L 230,155" stroke="#26215C" stroke-width="2"/>
+      <polygon points="230,155 224,148 236,148" fill="#26215C"/>
+      <text x="250" y="145" font-size="11" fill="#26215C">temps</text>
+    </g>
+
+    <foreignObject x="20" y="180" width="500" height="100">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:12.5px; color:#26215C; line-height:1.55;">
+        <b>📌 Mécanisme :</b> isolement reproductif <b>SANS séparation géographique</b>.<br/><br/>
+        <b>📌 2 voies principales :</b><br/>
+        • <b>Polyploïdie</b> (duplication de chromosomes — fréquent chez les plantes, fait apparaître une espèce en UNE génération)<br/>
+        • <b>Sélection diversifiante</b> (cf. J19) en milieu hétérogène
+      </div>
+    </foreignObject>
+  </g>
+
+  <!-- ===== ISOLEMENTS PRÉZYGOTIQUES vs POSTZYGOTIQUES ===== -->
+  <g transform="translate(60,490)">
+    <rect width="1080" height="320" rx="14" fill="#FAFAF7" stroke="#1F1F1D" stroke-width="1.5"/>
+    <text x="540" y="32" text-anchor="middle" font-size="18" font-weight="700" fill="#1F1F1D">Les barrières d'isolement reproductif (qui déclenchent la spéciation)</text>
+    <text x="540" y="52" text-anchor="middle" font-size="12" fill="#8A8A85" font-style="italic">PRÉ-zygotique = avant la fécondation · POST-zygotique = après</text>
+
+    <!-- PRÉZYGOTIQUE -->
+    <g transform="translate(20,70)">
+      <rect width="640" height="240" rx="10" fill="#E1F5EE" stroke="#0F6E56" stroke-width="2"/>
+      <rect width="640" height="34" rx="10" fill="#0F6E56"/>
+      <text x="320" y="22" text-anchor="middle" fill="white" font-size="14" font-weight="700">🚫 ISOLEMENTS PRÉZYGOTIQUES (avant le zygote)</text>
+
+      <foreignObject x="14" y="46" width="612" height="190">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:12.5px; color:#04342C; line-height:1.6;">
+          <b>① Géographique</b> — séparation physique (chaîne de montagnes, mer)<br/>
+          <b>② Écologique</b> — habitats différents dans la même région (canopée vs sous-bois)<br/>
+          <b>③ Temporelle</b> — périodes de reproduction décalées (floraison à différents mois)<br/>
+          <b>④ Comportementale</b> — chants nuptiaux, parades, signaux différents (oiseaux)<br/>
+          <b>⑤ Structurale</b> — organes reproducteurs incompatibles, accouplement physiquement impossible<br/>
+          <b>⑥ Compatibilité des gamètes</b> — fécondation chimiquement impossible (récepteurs différents)<br/><br/>
+          <b>👉 Empêchent la fécondation = pas de zygote du tout.</b>
+        </div>
+      </foreignObject>
+    </g>
+
+    <!-- POSTZYGOTIQUE -->
+    <g transform="translate(680,70)">
+      <rect width="380" height="240" rx="10" fill="#FCEBEB" stroke="#A32D2D" stroke-width="2"/>
+      <rect width="380" height="34" rx="10" fill="#A32D2D"/>
+      <text x="190" y="22" text-anchor="middle" fill="white" font-size="14" font-weight="700">⚠ ISOLEMENT POSTZYGOTIQUE</text>
+
+      <foreignObject x="14" y="46" width="352" height="190">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:12.5px; color:#501313; line-height:1.55;">
+          La fécondation a bien lieu, mais le résultat est un échec.<br/><br/>
+          <b>👉 Hybrides généralement STÉRILES</b> (ne peuvent se reproduire à leur tour).<br/><br/>
+          <b>📌 Exemple emblématique :</b><br/>
+          🐎 Cheval (♀) × 🫏 Âne (♂) = <b>Mulet / Mule</b>, vivant mais STÉRILE → cheval et âne sont 2 espèces distinctes selon la définition biologique.<br/><br/>
+          <b>📌 Autres conséquences possibles :</b> hybrides peu viables, hybrides faibles.
+        </div>
+      </foreignObject>
+    </g>
+  </g>
+</svg>

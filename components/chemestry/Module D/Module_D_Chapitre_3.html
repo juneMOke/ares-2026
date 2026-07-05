@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>D3 — Pourcentages &amp; lien densité</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..900,0..100&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAF6F0; --bg-card:#F4EEE3; --bg-elevated:#FFFCF7; --bg-warm:#EFE6D6;
+  --ink:#1A1612; --ink-soft:#3D3833; --ink-muted:#7A736B; --ink-faint:#B5AEA4;
+  --accent:#1B3A4B; --accent-soft:#2D5366; --accent-tint:#E0E8EC;
+  --warn:#B14E3A; --warn-soft:#D17A66; --warn-tint:#F5E2DC;
+  --valid:#4F6E55; --valid-soft:#7A9180; --valid-tint:#E3EBE2;
+  --gold:#A68B3F; --gold-tint:#F2E9CC; --crit:#8B2F1E; --crit-tint:#F0D9D2;
+  --rule:rgba(26,22,18,0.10); --rule-soft:rgba(26,22,18,0.04);
+  --shadow:0 1px 2px rgba(26,22,18,0.04),0 4px 16px rgba(26,22,18,0.04);
+  --shadow-lg:0 4px 12px rgba(26,22,18,0.06),0 24px 48px rgba(26,22,18,0.08);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',system-ui,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(circle at 18% 4%,rgba(139,47,30,0.04) 0%,transparent 42%),radial-gradient(circle at 88% 96%,rgba(166,139,63,0.04) 0%,transparent 50%);min-height:100vh}
+.container{max-width:880px;margin:0 auto;padding:0 clamp(1.1rem,4vw,2rem)}
+.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:.72rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-muted)}
+.mono{font-family:'IBM Plex Mono',monospace;font-size:.88em;background:var(--bg-warm);padding:.08em .38em;border-radius:3px;color:var(--accent)}
+sub,sup{font-size:.72em}
+
+.chero{padding:clamp(2rem,5vw,3.4rem) 0 1.5rem;border-bottom:1px solid var(--rule);position:relative}
+.chero::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--crit),transparent)}
+.crumb{display:flex;align-items:center;gap:.5rem;font-family:'IBM Plex Mono',monospace;font-size:.72rem;color:var(--ink-muted);margin-bottom:1rem;flex-wrap:wrap}
+.crumb a{color:var(--accent);text-decoration:none}.crumb a:hover{text-decoration:underline}
+.chero h1{font-family:'Fraunces',Georgia,serif;font-weight:300;font-variation-settings:"opsz" 144,"SOFT" 30;font-size:clamp(2.1rem,5vw,3.4rem);line-height:1;letter-spacing:-.025em;margin:.3rem 0 .9rem}
+.chero h1 em{font-style:italic;color:var(--accent)}
+.chero .sub{font-family:'Fraunces',Georgia,serif;font-weight:300;font-style:italic;font-size:1.1rem;color:var(--ink-soft);max-width:600px}
+.badge{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:.66rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;padding:.3rem .6rem;border-radius:4px;white-space:nowrap}
+.badge-crit{background:var(--crit-tint);color:var(--crit)}
+.chero-tags{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem;align-items:center}
+.chero-tags .annales{font-family:'IBM Plex Mono',monospace;font-size:.7rem;color:var(--ink-muted)}
+
+.tabbar{position:sticky;top:0;z-index:40;background:rgba(250,246,240,0.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.tabbar-inner{max-width:880px;margin:0 auto;padding:0 clamp(1.1rem,4vw,2rem);display:flex;gap:.25rem;overflow-x:auto;scrollbar-width:none}
+.tabbar-inner::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;background:none;border:none;cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:.76rem;letter-spacing:.04em;color:var(--ink-muted);padding:.95rem .85rem;border-bottom:2px solid transparent;transition:color .15s ease,border-color .15s ease;white-space:nowrap}
+.tab:hover{color:var(--ink)}
+.tab.active{color:var(--accent);border-bottom-color:var(--accent);font-weight:500}
+.tab .tnum{color:var(--ink-faint);margin-right:.3rem}
+.tab.active .tnum{color:var(--accent)}
+
+.panel{display:none;padding:clamp(1.8rem,4vw,2.8rem) 0 3rem;animation:fade .35s ease}
+.panel.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+h2.dh{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.12;letter-spacing:-.015em;margin:0 0 .4rem}
+h3.sh{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:1.28rem;line-height:1.2;margin:2.2rem 0 .8rem;color:var(--ink);padding-bottom:.4rem;border-bottom:1px solid var(--rule)}
+h4.mh{font-family:'IBM Plex Sans',sans-serif;font-weight:600;font-size:1.02rem;color:var(--accent);margin:1.4rem 0 .5rem}
+p{margin-bottom:1rem;color:var(--ink-soft)}
+.panel-lede{font-family:'Fraunces',Georgia,serif;font-weight:300;font-size:1.15rem;line-height:1.5;color:var(--ink-soft);margin-bottom:1.5rem}
+strong{color:var(--ink);font-weight:600}
+em.hl{color:var(--accent-soft);font-style:italic;font-weight:500}
+ul.clean{margin:1rem 0 1.2rem;padding-left:0;list-style:none}
+ul.clean li{position:relative;padding-left:1.4rem;margin-bottom:.5rem;color:var(--ink-soft)}
+ul.clean li::before{content:"";position:absolute;left:0;top:.65em;width:.5rem;height:1px;background:var(--accent)}
+ol.num{margin:1rem 0 1.2rem;padding-left:1.4rem;color:var(--ink-soft)}
+ol.num li{margin-bottom:.45rem}
+
+.table-wrap{overflow-x:auto;margin:1.5rem 0;border-radius:8px;background:var(--bg-elevated);border:1px solid var(--rule);box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+thead{background:var(--accent);color:#FAF6F0}
+th{padding:.8rem .9rem;text-align:left;font-family:'IBM Plex Mono',monospace;font-size:.68rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+td{padding:.75rem .9rem;border-bottom:1px solid var(--rule-soft);color:var(--ink-soft);vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:var(--bg-warm)}
+
+.fbox{background:var(--ink);color:#E8E2D6;border-radius:10px;padding:1.4rem 1.6rem;margin:1.4rem 0;box-shadow:var(--shadow-lg);position:relative;overflow:hidden}
+.fbox::before{content:"";position:absolute;top:0;left:0;width:54px;height:54px;background:linear-gradient(135deg,var(--accent) 0%,transparent 70%);opacity:.35}
+.fbox .ftag{font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:.7rem}
+.fbox .formula{font-family:'IBM Plex Mono',monospace;font-size:clamp(1.05rem,2.6vw,1.4rem);font-weight:500;color:#FFFCF7;line-height:1.5;letter-spacing:.01em}
+.fbox .formula .op{color:var(--warn-soft)}
+.fbox .units{margin-top:.85rem;padding-top:.7rem;border-top:1px solid rgba(232,226,214,.16);font-family:'IBM Plex Mono',monospace;font-size:.78rem;line-height:1.7;color:#BDB5A6}
+.fbox .units b{color:#F2E9CC;font-weight:500}
+.fbox.critbox::before{background:linear-gradient(135deg,var(--crit) 0%,transparent 70%);opacity:.55}
+
+.callout{padding:1.1rem 1.4rem;border-radius:0 8px 8px 0;margin:1.4rem 0}
+.callout p{margin:0;font-size:.95rem}
+.callout.accent{background:var(--accent-tint);border-left:4px solid var(--accent)}
+.callout.accent p{color:var(--accent-soft)}.callout.accent strong{color:var(--accent)}
+.callout.warn{background:var(--warn-tint);border-left:4px solid var(--warn)}
+.callout.warn p{color:#7A3325}.callout.warn strong{color:var(--warn)}
+.callout.valid{background:var(--valid-tint);border-left:4px solid var(--valid)}
+.callout.valid p{color:#3A5240}.callout.valid strong{color:var(--valid)}
+.callout.gold{background:var(--gold-tint);border-left:4px solid var(--gold)}
+.callout.gold p{color:#6E5A1C}.callout.gold strong{color:#7A6420}
+.callout.crit{background:var(--crit-tint);border-left:4px solid var(--crit)}
+.callout.crit p{color:#6E2517}.callout.crit strong{color:var(--crit)}
+
+.ex{background:var(--bg-elevated);border:1px solid var(--rule);border-radius:10px;padding:1.5rem 1.6rem;margin:1.4rem 0;box-shadow:var(--shadow)}
+.ex-head{display:flex;align-items:baseline;gap:.7rem;margin-bottom:.9rem;padding-bottom:.6rem;border-bottom:1px solid var(--rule)}
+.ex-num{font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;background:var(--accent);color:#FAF6F0;padding:.25rem .55rem;border-radius:4px;font-weight:500}
+.ex-title{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:1.08rem;color:var(--ink)}
+.ex-q{font-style:italic;color:var(--ink-soft);margin-bottom:.9rem}
+.ex-sol{font-size:.95rem}
+.ex-sol .step{margin-bottom:.7rem;padding-left:1.1rem;position:relative}
+.ex-sol .step::before{content:"›";position:absolute;left:0;color:var(--accent);font-weight:700}
+.ex-res{margin-top:.9rem;background:var(--valid-tint);border-left:3px solid var(--valid);padding:.7rem 1rem;border-radius:0 6px 6px 0;font-weight:500;color:#3A5240}
+.calc{font-family:'IBM Plex Mono',monospace;font-size:.86rem;background:var(--bg-warm);padding:.5rem .75rem;border-radius:5px;margin:.4rem 0;color:var(--ink-soft);display:block;overflow-x:auto;white-space:nowrap}
+
+.exo{background:var(--bg-elevated);border:1px solid var(--rule);border-radius:10px;margin:1rem 0;box-shadow:var(--shadow);overflow:hidden}
+.exo-q{padding:1.2rem 1.5rem}
+.exo-q .lab{font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--crit);font-weight:500;margin-bottom:.5rem;display:block}
+.exo-q p{margin:0;color:var(--ink)}
+details{border-top:1px solid var(--rule)}
+summary{cursor:pointer;padding:.85rem 1.5rem;font-family:'IBM Plex Mono',monospace;font-size:.78rem;letter-spacing:.05em;color:var(--accent);background:var(--bg-warm);list-style:none;transition:background .15s ease;user-select:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸ ";color:var(--accent)}
+details[open] summary::before{content:"▾ "}
+summary:hover{background:var(--accent-tint)}
+.exo-sol{padding:1.2rem 1.5rem;font-size:.93rem;color:var(--ink-soft)}
+.exo-sol .ex-res{margin-top:.8rem}
+
+.qcm{background:var(--bg-elevated);border:1px solid var(--rule);border-radius:10px;padding:1.4rem 1.5rem;margin:1.1rem 0;box-shadow:var(--shadow)}
+.qcm-q{font-weight:600;color:var(--ink);margin-bottom:.5rem;display:flex;gap:.6rem;align-items:baseline}
+.qcm-q .qn{font-family:'IBM Plex Mono',monospace;font-size:.74rem;color:var(--accent);background:var(--accent-tint);padding:.18rem .5rem;border-radius:4px;flex:0 0 auto}
+.qcm-src{font-family:'IBM Plex Mono',monospace;font-size:.68rem;color:var(--ink-faint);margin-bottom:.9rem;margin-left:2.4rem}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);border:1px solid var(--rule);border-radius:7px;padding:.7rem .9rem;margin-bottom:.5rem;cursor:pointer;font-family:inherit;font-size:.92rem;color:var(--ink-soft);transition:all .14s ease}
+.opt:hover{border-color:var(--accent);background:var(--accent-tint)}
+.opt .ol{font-family:'IBM Plex Mono',monospace;font-weight:500;color:var(--accent);margin-right:.5rem}
+.opt.correct{background:var(--valid-tint);border-color:var(--valid);color:#3A5240}
+.opt.correct .ol{color:var(--valid)}
+.opt.wrong{background:var(--warn-tint);border-color:var(--warn);color:#7A3325}
+.opt.wrong .ol{color:var(--warn)}
+.opt.dim{opacity:.5}
+.opt:disabled{cursor:default}
+.qcm-exp{margin-top:.6rem;padding:.85rem 1.1rem;border-radius:7px;font-size:.9rem;display:none;line-height:1.55}
+.qcm-exp.show{display:block}
+.qcm-exp.ok{background:var(--valid-tint);color:#3A5240;border-left:3px solid var(--valid)}
+.qcm-exp.no{background:var(--warn-tint);color:#7A3325;border-left:3px solid var(--warn)}
+
+.tip{display:grid;grid-template-columns:auto 1fr;gap:1.1rem;background:var(--bg-elevated);border:1px solid var(--rule);border-radius:10px;padding:1.3rem 1.5rem;margin:1rem 0;box-shadow:var(--shadow)}
+.tip-ic{font-family:'Fraunces',Georgia,serif;font-size:1.6rem;color:var(--gold);line-height:1}
+.tip h4{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:1.08rem;margin-bottom:.35rem;color:var(--ink)}
+.tip p{margin:0;font-size:.93rem}
+.mnemo{font-family:'IBM Plex Mono',monospace;background:var(--ink);color:#F2E9CC;padding:.55rem .8rem;border-radius:6px;font-size:.82rem;margin-top:.5rem;display:inline-block}
+
+.chap-nav{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin:2.5rem 0 0;padding-top:1.5rem;border-top:1px solid var(--rule)}
+.chap-nav a{font-family:'IBM Plex Mono',monospace;font-size:.78rem;text-decoration:none;color:var(--accent);border:1px solid var(--rule);padding:.6rem 1rem;border-radius:7px;transition:all .15s ease}
+.chap-nav a:hover{background:var(--accent);color:#FAF6F0;border-color:var(--accent)}
+.chap-nav a.dis{opacity:.4;pointer-events:none}
+
+footer{padding:2.2rem 0 3rem;background:var(--ink);color:#A8A095;text-align:center;margin-top:2rem}
+footer p{font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;margin:0}
+footer p+p{margin-top:.4rem;color:#7A736B}
+</style>
+</head>
+<body>
+<style>
+.ares-nav{position:static;background:#FFFCF7;border-bottom:1px solid rgba(26,22,18,0.10);font-family:'IBM Plex Sans',system-ui,sans-serif;}
+.ares-nav-inner{max-width:1080px;margin:0 auto;padding:9px clamp(1rem,4vw,2rem);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+.ares-nav-home{font-weight:600;font-size:14.5px;color:#1A1612;text-decoration:none;letter-spacing:-0.01em;display:flex;align-items:center;gap:7px;}
+.ares-nav-links{display:flex;gap:3px;flex-wrap:wrap;align-items:center;}
+.ares-nav-links .sep{color:#B5AEA4;font-size:12px;padding:0 3px;}
+.ares-nav-links a{font-size:13px;font-weight:600;color:#3D3833;text-decoration:none;padding:5px 11px;border-radius:999px;transition:background .15s ease,color .15s ease;line-height:1.1;}
+.ares-nav-links a:hover{background:#EFE6D6;color:#1A1612;}
+.ares-nav-links a.active{background:#1B3A4B;color:#FFFCF7;}
+.ares-nav-links a.ares-home-link{color:#1B3A4B;}
+@media (max-width:640px){.ares-nav-inner{padding:8px 14px;gap:8px;}.ares-nav-home{font-size:13.5px;}.ares-nav-links a{padding:5px 9px;font-size:12.5px;}}
+</style>
+
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="../index.html">⚗️ Chimie · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <span class="sep">·</span>
+    <a class="ares-home-link" href="../index.html">Accueil</a>
+    <span class="sep">·</span>
+    <a href="../Module%20A/Module_A_index.html" title="Module A — Fondamentaux & grandeurs">A</a>
+    <a href="../Module%20B/Module_B_index.html" title="Module B — Structure de la matière">B</a>
+    <a href="../Module%20C/Module_C_index.html" title="Module C — États de la matière & gaz">C</a>
+    <a href="Module_D_index.html" class="active" title="Module D — Solutions & électrolytes">D</a>
+    <a href="../Module%20E/Module_E_index.html" title="Module E — Nomenclature & fonctions chimiques">E</a>
+    <a href="../Module%20F/Module_F_index.html" title="Module F — Réaction chimique — aspect qualitatif">F</a>
+    <a href="../Module%20G/Module_G_index.html" title="Module G — Réaction chimique — aspect quantitatif">G</a>
+    <a href="../Module%20H/module-H-index.html" title="Module H — Équilibre chimique">H</a>
+  </div>
+</div></nav>
+
+
+<header class="chero">
+  <div class="container">
+    <div class="crumb"><a href="Module_D_index.html">Module D</a><span>›</span><span>Chapitre 3</span></div>
+    <span class="badge badge-crit">Criticité critique</span>
+    <h1>D3 · Pourcentages <em>&amp; densité</em></h1>
+    <p class="sub">Le passage obligé entre les données d'un flacon commercial (% + densité) et la concentration molaire. Plus le piège des sels hydratés.</p>
+    <div class="chero-tags">
+      <span class="annales">Annales liées : notion n°6 — 2022-Q24 (sel hydraté), 2025-Q9, 2023-Q4</span>
+    </div>
+  </div>
+</header>
+
+<nav class="tabbar">
+  <div class="tabbar-inner">
+    <button class="tab active" data-tab="cours"><span class="tnum">01</span>Cours</button>
+    <button class="tab" data-tab="form"><span class="tnum">02</span>Formules</button>
+    <button class="tab" data-tab="ex"><span class="tnum">03</span>Exemples résolus</button>
+    <button class="tab" data-tab="exo"><span class="tnum">04</span>Exercices</button>
+    <button class="tab" data-tab="qcm"><span class="tnum">05</span>QCM</button>
+    <button class="tab" data-tab="tips"><span class="tnum">06</span>Astuces &amp; mnémo</button>
+  </div>
+</nav>
+
+<div class="container">
+
+<!-- ===== 01 COURS ===== -->
+<section class="panel active" id="cours">
+  <h2 class="dh">Du flacon commercial à la concentration molaire</h2>
+  <p class="panel-lede">Les solutions du commerce (acides, eau oxygénée…) sont étiquetées en <em class="hl">pourcentage massique</em> et en <em class="hl">densité</em>, pas en mol/L. Tout ce chapitre apprend à faire le pont entre ces deux mondes — et à ne pas tomber dans le piège des sels hydratés.</p>
+
+  <h3 class="sh">1 · Le pourcentage massique</h3>
+  <p>Le pourcentage massique <span class="mono">w%</span> (ou titre massique t s'il est exprimé en fraction) est la masse de soluté pour 100 g de solution. <strong>Sans unité</strong> (un rapport masse/masse).</p>
+  <div class="fbox">
+    <div class="ftag">Pourcentage massique</div>
+    <div class="formula">w% <span class="op">=</span> (m<sub>soluté</sub> / m<sub>solution</sub>) <span class="op">×</span> 100</div>
+    <div class="units"><b>m<sub>solution</sub></b> = m<sub>soluté</sub> + m<sub>solvant</sub> (et non le solvant seul !) &nbsp;·&nbsp; titre t = w%/100</div>
+  </div>
+  <div class="callout warn"><p><strong>Piège n°1.</strong> Le dénominateur est la masse de <em>solution</em> (soluté + solvant), pas la masse de solvant. « 20 g de sel dans 180 g d'eau » → w% = 20/(20+180) = 10 %, et non 20/180 ≈ 11 %.</p></div>
+
+  <h3 class="sh">2 · Densité et masse volumique</h3>
+  <p>Deux grandeurs souvent confondues :</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Grandeur</th><th>Définition</th><th>Unité</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Masse volumique ρ</strong></td><td>masse par unité de volume : ρ = m/V</td><td>g/mL ou g/L (kg/m³)</td></tr>
+        <tr><td><strong>Densité d</strong></td><td>ρ de la substance / ρ de l'eau : d = ρ / ρ<sub>eau</sub></td><td><strong>sans unité</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout valid"><p><strong>Le pont pratique.</strong> Comme ρ<sub>eau</sub> = 1 g/mL, la densité et la masse volumique en g/mL sont <em>numériquement égales</em> : d = 1,19 ⇔ ρ = 1,19 g/mL = 1190 g/L. Attention juste à l'unité que tu utilises ensuite.</p></div>
+
+  <h3 class="sh">3 · La formule reine : du % massique à la molarité</h3>
+  <p>C'est <em class="hl">la</em> formule du chapitre. Elle convertit un % massique + une densité en concentration molaire :</p>
+  <div class="fbox critbox">
+    <div class="ftag">★ Concentration molaire d'une solution commerciale</div>
+    <div class="formula">C <span class="op">=</span> (w% <span class="op">×</span> ρ <span class="op">×</span> 10) / M</div>
+    <div class="units"><b>C</b> en mol/L &nbsp;·&nbsp; <b>w%</b> = pourcentage massique (nombre, ex. 96) &nbsp;·&nbsp; <b>ρ</b> = masse volumique en <b>g/mL</b> &nbsp;·&nbsp; <b>M</b> en g/mol<br>Le « 10 » vient de : 1 L = 1000 mL et le % se divise par 100, donc 1000/100 = 10.</div>
+  </div>
+  <h4 class="mh">D'où vient le « 10 » ? (à comprendre, pas à apprendre par cœur)</h4>
+  <p>Prends une base de <strong>1 L de solution</strong> :</p>
+  <ol class="num">
+    <li>Masse de 1 L : <span class="mono">m<sub>solution</sub> = ρ × 1000</span> (ρ en g/mL, volume 1000 mL).</li>
+    <li>Masse de soluté : <span class="mono">m<sub>soluté</sub> = (w%/100) × ρ × 1000</span>.</li>
+    <li>Moles de soluté dans ce litre : <span class="mono">n = m<sub>soluté</sub> / M</span>.</li>
+    <li>Comme c'est 1 L, <span class="mono">C = n = (w% × ρ × 1000) / (100 × M) = (w% × ρ × 10) / M</span>. ∎</li>
+  </ol>
+  <div class="callout accent"><p><strong>Variante du brief.</strong> Si le titre est donné en <em>fraction</em> (t = 0,96 au lieu de 96 %), la formule devient C = (t × ρ × 1000)/M — c'est la même chose, le facteur passe de 10 à 1000 parce que t est 100× plus petit que w%. Sache reconnaître les deux écritures.</p></div>
+
+  <h3 class="sh">4 · Le pourcentage volumique</h3>
+  <p>Pour les mélanges de liquides (alcool, etc.), on utilise parfois le <strong>% volumique</strong> : <span class="mono">v% = (V<sub>soluté</sub> / V<sub>solution</sub>) × 100</span>. C'est le « degré » d'un alcool (12 % vol = 12 mL d'éthanol pour 100 mL de solution). Plus rare aux annales, mais il faut savoir le distinguer du % massique.</p>
+
+  <h3 class="sh">5 · Les sels hydratés — LE piège du chapitre</h3>
+  <p>Certains sels cristallisent avec des molécules d'eau emprisonnées dans le cristal : <strong>l'eau de cristallisation</strong>. On l'écrit avec un point : <span class="mono">Na₂CO₃·10H₂O</span>, <span class="mono">CuSO₄·5H₂O</span>, <span class="mono">MgSO₄·7H₂O</span>.</p>
+  <div class="callout crit"><p><strong>Règle absolue.</strong> Quand tu calcules la masse molaire d'un sel hydraté, tu DOIS inclure toute l'eau de cristallisation. Pour Na₂CO₃·10H₂O : <span class="mono">M = M(Na₂CO₃) + 10 × M(H₂O) = 106 + 180 = 286 g/mol</span> — et non 106. C'est le piège exact de l'annale 2022-Q24.</p></div>
+  <p>Conséquence : pour une <em>même masse pesée</em>, un sel hydraté donne <strong>moins de moles</strong> de sel actif qu'un sel anhydre, parce qu'une partie de la masse n'est que de l'eau.</p>
+
+  <h3 class="sh">6 · ppm (rappel)</h3>
+  <p>Pour les traces : <span class="mono">1 ppm = 1 mg/kg</span> de solution. Pour une solution aqueuse diluée (ρ ≈ 1 g/mL), <span class="mono">1 ppm ≈ 1 mg/L</span>. C'est un cas particulier de pourcentage (le « pour million » au lieu du « pour cent »).</p>
+
+  <div class="callout gold"><p><strong>Synthèse.</strong> % massique = masse soluté / masse <em>solution</em>. Densité (sans unité) ≈ masse volumique en g/mL. La formule reine <span class="mono">C = w%·ρ·10/M</span> fait le pont commercial → molaire. Et pour tout sel hydraté : <strong>l'eau compte dans M</strong>.</p></div>
+</section>
+
+<!-- ===== 02 FORMULES ===== -->
+<section class="panel" id="form">
+  <h2 class="dh">Formulaire — pourcentages &amp; densité</h2>
+  <p class="panel-lede">Six encadrés. Le 3ᵉ (C = w%·ρ·10/M) est le plus rentable, le 5ᵉ (sels hydratés) le plus piégeux.</p>
+
+  <div class="fbox">
+    <div class="ftag">Pourcentage massique</div>
+    <div class="formula">w% <span class="op">=</span> (m<sub>soluté</sub> / m<sub>solution</sub>) <span class="op">×</span> 100</div>
+    <div class="units">sans unité &nbsp;·&nbsp; m<sub>solution</sub> = soluté + solvant</div>
+  </div>
+
+  <div class="fbox">
+    <div class="ftag">Masse volumique &amp; densité</div>
+    <div class="formula">ρ <span class="op">=</span> m / V &nbsp;&nbsp;<span style="color:#BDB5A6">·</span>&nbsp;&nbsp; d <span class="op">=</span> ρ / ρ<sub>eau</sub></div>
+    <div class="units"><b>ρ</b> en g/mL ou g/L &nbsp;·&nbsp; <b>d</b> sans unité &nbsp;·&nbsp; numériquement d = ρ(g/mL)</div>
+  </div>
+
+  <div class="fbox critbox">
+    <div class="ftag">★ % massique → concentration molaire</div>
+    <div class="formula">C <span class="op">=</span> (w% <span class="op">×</span> ρ <span class="op">×</span> 10) / M</div>
+    <div class="units"><b>w%</b> nombre (ex. 96) &nbsp;·&nbsp; <b>ρ</b> en g/mL &nbsp;·&nbsp; <b>M</b> en g/mol &nbsp;·&nbsp; <b>C</b> en mol/L<br>variante fraction : C = (t × ρ × 1000)/M avec t = w%/100</div>
+  </div>
+
+  <div class="fbox">
+    <div class="ftag">Masse de soluté à partir du %</div>
+    <div class="formula">m<sub>soluté</sub> <span class="op">=</span> (w%/100) <span class="op">×</span> m<sub>solution</sub></div>
+    <div class="units">avec m<sub>solution</sub> = ρ × V (cohérence d'unités !)</div>
+  </div>
+
+  <div class="fbox critbox">
+    <div class="ftag">★ Masse molaire d'un sel hydraté</div>
+    <div class="formula">M<sub>hydraté</sub> <span class="op">=</span> M<sub>sel anhydre</sub> <span class="op">+</span> x <span class="op">×</span> 18</div>
+    <div class="units">x = nombre de H₂O de cristallisation &nbsp;·&nbsp; M(H₂O) ≈ 18 g/mol<br>ex. Na₂CO₃·10H₂O : 106 + 10×18 = <b>286 g/mol</b></div>
+  </div>
+
+  <div class="fbox">
+    <div class="ftag">Pourcentage volumique</div>
+    <div class="formula">v% <span class="op">=</span> (V<sub>soluté</sub> / V<sub>solution</sub>) <span class="op">×</span> 100</div>
+    <div class="units">pour les mélanges de liquides (« degré » d'un alcool)</div>
+  </div>
+
+  <div class="callout gold"><p><strong>Méthode universelle.</strong> Bloqué ? Pose une <strong>base de 100 g de solution</strong> (pour un % massique) ou <strong>1 L</strong> (pour relier à la molarité). Calcule masse de soluté, puis moles, puis ce qu'on demande. Cette méthode remplace toutes les formules si tu les oublies.</p></div>
+</section>
+
+<!-- ===== 03 EXEMPLES ===== -->
+<section class="panel" id="ex">
+  <h2 class="dh">Exemples résolus</h2>
+  <p class="panel-lede">Six exemples : du % massique de base au sel hydraté, en passant par la solution commerciale et le pont densité.</p>
+
+  <div class="ex">
+    <div class="ex-head"><span class="ex-num">Exemple 1</span><span class="ex-title">Pourcentage massique de base</span></div>
+    <p class="ex-q">On dissout 15 g de sucre dans 85 g d'eau. Quel est le pourcentage massique du sucre ?</p>
+    <div class="ex-sol">
+      <div class="step">Masse de solution : <span class="calc">m<sub>solution</sub> = 15 + 85 = 100 g</span></div>
+      <div class="step">Pourcentage : <span class="calc">w% = (15 / 100) × 100 = 15 %</span></div>
+      <div class="ex-res">w% = 15 %. (Diviser par 85 g, l'eau seule, serait l'erreur classique.)</div>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-head"><span class="ex-num">Exemple 2</span><span class="ex-title">Solution commerciale : % + densité → molarité</span></div>
+    <p class="ex-q">L'acide sulfurique commercial est à 96 % massique, de masse volumique ρ = 1,84 g/mL. Quelle est sa concentration molaire ? (M = 98 g/mol)</p>
+    <div class="ex-sol">
+      <div class="step">Formule reine : <span class="calc">C = (w% × ρ × 10) / M = (96 × 1,84 × 10) / 98</span></div>
+      <div class="step">Calcul : <span class="calc">C = 1766,4 / 98 = 18,0 mol/L</span></div>
+      <div class="ex-res">C ≈ 18 mol/L. C'est la concentration typique de l'acide sulfurique de labo.</div>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-head"><span class="ex-num">Exemple 3</span><span class="ex-title">Densité → masse de solution</span></div>
+    <p class="ex-q">Une solution a une densité de 1,25. Quelle est la masse de 500 mL de cette solution ?</p>
+    <div class="ex-sol">
+      <div class="step">Densité → masse volumique : <span class="calc">ρ = 1,25 g/mL (car d = 1,25 et ρ<sub>eau</sub> = 1 g/mL)</span></div>
+      <div class="step">Masse : <span class="calc">m = ρ × V = 1,25 × 500 = 625 g</span></div>
+      <div class="ex-res">m = 625 g</div>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-head"><span class="ex-num">Exemple 4</span><span class="ex-title">Sel hydraté : masse molaire</span></div>
+    <p class="ex-q">Calcule la masse molaire de CuSO₄·5H₂O. (Cu = 63,5 ; S = 32 ; O = 16 ; H = 1)</p>
+    <div class="ex-sol">
+      <div class="step">Partie anhydre CuSO₄ : <span class="calc">63,5 + 32 + 4×16 = 63,5 + 32 + 64 = 159,5 g/mol</span></div>
+      <div class="step">Eau de cristallisation : <span class="calc">5 × 18 = 90 g/mol</span></div>
+      <div class="step">Total : <span class="calc">M = 159,5 + 90 = 249,5 g/mol</span></div>
+      <div class="ex-res">M(CuSO₄·5H₂O) = 249,5 g/mol. Ignorer les 5 H₂O donnerait 159,5 — faux.</div>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-head"><span class="ex-num">Exemple 5</span><span class="ex-title">Sel hydraté → concentration</span></div>
+    <p class="ex-q">On dissout 28,6 g de Na₂CO₃·10H₂O dans de l'eau pour obtenir 1,0 L de solution. Quelle est la concentration molaire en Na₂CO₃ ? (M = 286 g/mol)</p>
+    <div class="ex-sol">
+      <div class="step">Moles de sel hydraté : <span class="calc">n = m / M = 28,6 / 286 = 0,10 mol</span></div>
+      <div class="step">Chaque mole de cristal libère 1 Na₂CO₃ en solution (l'eau rejoint le solvant) :</div>
+      <div class="step">Concentration : <span class="calc">C = n / V = 0,10 / 1,0 = 0,10 mol/L</span></div>
+      <div class="ex-res">C = 0,10 mol/L. Avec la masse anhydre (106), on aurait trouvé 0,27 mol/L — 2,7× trop !</div>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-head"><span class="ex-num">Exemple 6</span><span class="ex-title">Chemin inverse : molarité → % massique</span></div>
+    <p class="ex-q">Une solution de NaCl à 2,0 mol/L a une densité de 1,08. Quel est son pourcentage massique ? (M = 58,5 g/mol)</p>
+    <div class="ex-sol">
+      <div class="step">Base = 1 L. Masse de solution : <span class="calc">m<sub>sol</sub> = ρ × V = 1,08 × 1000 = 1080 g</span></div>
+      <div class="step">Masse de soluté dans 1 L : <span class="calc">m<sub>NaCl</sub> = n × M = 2,0 × 58,5 = 117 g</span></div>
+      <div class="step">Pourcentage : <span class="calc">w% = (117 / 1080) × 100 = 10,8 %</span></div>
+      <div class="ex-res">w% ≈ 10,8 %. (On retrouve la formule reine inversée : w% = C·M / (ρ·10).)</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 04 EXERCICES ===== -->
+<section class="panel" id="exo">
+  <h2 class="dh">Exercices</h2>
+  <p class="panel-lede">Huit exercices au niveau ARES, dont le sel hydraté (2022-Q24) et le combo solution commerciale → dilution.</p>
+
+  <div class="exo">
+    <div class="exo-q"><span class="lab">Exercice 1 · échauffement</span><p>On dissout 25 g de soluté dans 475 g d'eau. Quel est le pourcentage massique ?</p></div>
+    <details><summary>Voir la correction</summary><div class="exo-sol">
+      <span class="calc">m<sub>solution</sub> = 25 + 475 = 500 g ; w% = 25/500 × 100 = 5,0 %</span>
+      <div class="ex-res">w% = 5,0 %</div>
+    </div></details>
+  </div>
+
+  <div class="exo">
+    <div class="exo-q"><span class="lab">Exercice 2</span><p>Quelle masse de soluté contient 300 g d'une solution à 12 % massique ?</p></div>
+    <details><summary>Voir la correction</summary><div class="exo-sol">
+      <span class="calc">m<sub>soluté</sub> = (12/100) × 300 = 36 g</span>
+      <div class="ex-res">36 g</div>
+    </div></details>
+  </div>
+
+  <div class="exo">
+    <div class="exo-q"><span class="lab">Exercice 3 · formule reine</span><p>L'acide nitrique commercial est à 63 % massique, ρ = 1,40 g/mL. Quelle est sa concentration molaire ? (M = 63 g/mol)</p></div>
+    <details><summary>Voir la correction</summary><div class="exo-sol">
+      <span class="calc">C = (63 × 1,40 × 10) / 63 = 882 / 63 = 14 mol/L</span>
+      <div class="ex-res">C = 14 mol/L</div>
+    </div></details>
+  </div>
+
+  <div class="exo">
+    <div class="exo-q"><span class="lab">Exercice 4 · densité</span><p>La densité d'une solution est 1,15. Exprime sa masse volumique en g/mL et en g/L, puis donne la masse de 2,0 L de solution.</p></div>
+    <details><summary>Voir la correction</summary><div class="exo-sol">
+      <span class="calc">ρ = 1,15 g/mL = 1150 g/L</span>
+      <span class="calc">m = ρ × V = 1150 × 2,0 = 2300 g (= 2,3 kg)</span>
+      <div class="ex-res">ρ = 1,15 g/mL = 1150 g/L ; m = 2300 g</div>
+    </div></details>
+  </div>
+
+  <div class="exo">
+    <div class="exo-q"><span class="lab">Exercice 5 · sel hydraté (type 2022-Q24)</span><p>Calcule la masse molaire de MgSO₄·7H₂O, puis la masse à peser pour préparer 250 mL d'une solution à 0,20 mol/L. (Mg = 24 ; S = 32 ; O = 16 ; H = 1)</p></div>
+    <details><summary>Voir la correction</summary><div class="exo-sol">
+      <span class="calc">M(MgSO₄) = 24 + 32 + 4×16 = 120 g/mol</span>
+      <span class="calc">M(·7H₂O) = 120 + 7×18 = 120 + 126 = 246 g/mol</span>
+      <span class="calc">n = C × V = 0,20 × 0,250 = 0,050 mol</span>
+      <span class="calc">m = n × M = 0,050 × 246 = 12,3 g</span>
+      <div class="ex-res">M = 246 g/mol ; il faut peser 12,3 g de MgSO₄·7H₂O. (Avec M anhydre = 120, on aurait pesé 6,0 g → solution 2× trop diluée.)</div>
+    </div></details>
+  </div>
+
+  <div class="exo">
+    <div class="exo-q"><span class="lab">Exercice 6 · chemin inverse</span><p>Une solution d'acide chlorhydrique à 4,0 mol/L a une densité de 1,07. Quel est son pourcentage massique ? (M = 36,5 g/mol)</p></div>
+    <details><summary>Voir la correction</summary><div class="exo-sol">
+      Base = 1 L.
+      <span class="calc">m<sub>solution</sub> = 1,07 × 1000 = 1070 g</span>
+      <span class="calc">m<sub>HCl</sub> = 4,0 × 36,5 = 146 g</span>
+      <span class="calc">w% = 146/1070 × 100 = 13,6 %</span>
+      <div class="ex-res">w% ≈ 13,6 %</div>
+    </div></details>
+  </div>
+
+  <div class="exo">
+    <div class="exo-q"><span class="lab">Exercice 7 · combo D2+D3 (le grand classique)</span><p>À partir de l'acide sulfurique commercial (96 %, ρ = 1,84 g/mL, M = 98), comment préparer 500 mL de H₂SO₄ à 0,50 mol/L ?</p></div>
+    <details><summary>Voir la correction</summary><div class="exo-sol">
+      Étape 1 — concentration de la mère (D3) :
+      <span class="calc">C₁ = (96 × 1,84 × 10)/98 = 18,0 mol/L</span>
+      Étape 2 — dilution (D2) :
+      <span class="calc">V₁ = C₂V₂/C₁ = (0,50 × 500)/18,0 = 250/18 ≈ 13,9 mL</span>
+      <div class="ex-res">Prélever ≈ 13,9 mL d'acide commercial et compléter à 500 mL (en versant l'acide dans l'eau, jamais l'inverse). C'est le type d'enchaînement le plus testé du module.</div>
+    </div></details>
+  </div>
+
+  <div class="exo">
+    <div class="exo-q"><span class="lab">Exercice 8 · % volumique</span><p>Un vin titre 12 % vol. Quel volume d'éthanol pur contient une bouteille de 750 mL ?</p></div>
+    <details><summary>Voir la correction</summary><div class="exo-sol">
+      <span class="calc">V<sub>éthanol</sub> = (12/100) × 750 = 90 mL</span>
+      <div class="ex-res">90 mL d'éthanol pur. (Le % volumique s'applique aux volumes, pas aux masses.)</div>
+    </div></details>
+  </div>
+</section>
+
+<!-- ===== 05 QCM ===== -->
+<section class="panel" id="qcm">
+  <h2 class="dh">QCM — entraînement</h2>
+  <p class="panel-lede">Sept questions de style ARES (notion n°6, axe % &amp; densité). Clique : correction immédiate et score automatique.</p>
+
+  <div class="qcm" data-correct="A">
+    <div class="qcm-q"><span class="qn">Q1</span><span>On dissout 20 g de soluté dans 180 g d'eau. Le pourcentage massique du soluté est :</span></div>
+    <div class="qcm-src">Style ARES · % massique (piège dénominateur)</div>
+    <button class="opt" data-opt="A"><span class="ol">A.</span>10 %</button>
+    <button class="opt" data-opt="B"><span class="ol">B.</span>11 %</button>
+    <button class="opt" data-opt="C"><span class="ol">C.</span>20 %</button>
+    <button class="opt" data-opt="D"><span class="ol">D.</span>90 %</button>
+    <div class="qcm-exp"></div>
+  </div>
+
+  <div class="qcm" data-correct="A">
+    <div class="qcm-q"><span class="qn">Q2</span><span>Une solution à 10 % massique a une densité de 1,2 ; le soluté a M = 40 g/mol. Sa concentration molaire est :</span></div>
+    <div class="qcm-src">Style ARES · formule C = w%·ρ·10/M</div>
+    <button class="opt" data-opt="A"><span class="ol">A.</span>3,0 mol/L</button>
+    <button class="opt" data-opt="B"><span class="ol">B.</span>0,30 mol/L</button>
+    <button class="opt" data-opt="C"><span class="ol">C.</span>30 mol/L</button>
+    <button class="opt" data-opt="D"><span class="ol">D.</span>1,2 mol/L</button>
+    <div class="qcm-exp"></div>
+  </div>
+
+  <div class="qcm" data-correct="A">
+    <div class="qcm-q"><span class="qn">Q3</span><span>La densité d'une solution vaut 1,15. Sa masse volumique est :</span></div>
+    <div class="qcm-src">Style ARES · densité vs masse volumique</div>
+    <button class="opt" data-opt="A"><span class="ol">A.</span>1,15 g/mL (= 1150 g/L)</button>
+    <button class="opt" data-opt="B"><span class="ol">B.</span>1,15 g/L</button>
+    <button class="opt" data-opt="C"><span class="ol">C.</span>0,87 g/mL</button>
+    <button class="opt" data-opt="D"><span class="ol">D.</span>115 g/mL</button>
+    <div class="qcm-exp"></div>
+  </div>
+
+  <div class="qcm" data-correct="B">
+    <div class="qcm-q"><span class="qn">Q4</span><span>La masse molaire de Na₂CO₃·10H₂O est (Na=23, C=12, O=16, H=1) :</span></div>
+    <div class="qcm-src">Style ARES · sel hydraté (2022-Q24)</div>
+    <button class="opt" data-opt="A"><span class="ol">A.</span>106 g/mol</button>
+    <button class="opt" data-opt="B"><span class="ol">B.</span>286 g/mol</button>
+    <button class="opt" data-opt="C"><span class="ol">C.</span>124 g/mol</button>
+    <button class="opt" data-opt="D"><span class="ol">D.</span>196 g/mol</button>
+    <div class="qcm-exp"></div>
+  </div>
+
+  <div class="qcm" data-correct="A">
+    <div class="qcm-q"><span class="qn">Q5</span><span>On dissout 28,6 g de Na₂CO₃·10H₂O (M = 286 g/mol) dans 500 mL d'eau. La concentration en Na₂CO₃ est :</span></div>
+    <div class="qcm-src">Style ARES · sel hydraté → concentration</div>
+    <button class="opt" data-opt="A"><span class="ol">A.</span>0,20 mol/L</button>
+    <button class="opt" data-opt="B"><span class="ol">B.</span>0,10 mol/L</button>
+    <button class="opt" data-opt="C"><span class="ol">C.</span>0,54 mol/L</button>
+    <button class="opt" data-opt="D"><span class="ol">D.</span>0,27 mol/L</button>
+    <div class="qcm-exp"></div>
+  </div>
+
+  <div class="qcm" data-correct="A">
+    <div class="qcm-q"><span class="qn">Q6</span><span>Combien de grammes de soluté contient 250 g d'une solution à 8 % massique ?</span></div>
+    <div class="qcm-src">Style ARES · masse de soluté à partir du %</div>
+    <button class="opt" data-opt="A"><span class="ol">A.</span>20 g</button>
+    <button class="opt" data-opt="B"><span class="ol">B.</span>8 g</button>
+    <button class="opt" data-opt="C"><span class="ol">C.</span>31,25 g</button>
+    <button class="opt" data-opt="D"><span class="ol">D.</span>2 g</button>
+    <div class="qcm-exp"></div>
+  </div>
+
+  <div class="qcm" data-correct="B">
+    <div class="qcm-q"><span class="qn">Q7</span><span>Concernant le calcul de la masse molaire de CuSO₄·5H₂O, quelle affirmation est correcte ?</span></div>
+    <div class="qcm-src">Style ARES · conceptuel (sel hydraté)</div>
+    <button class="opt" data-opt="A"><span class="ol">A.</span>On ignore les molécules d'eau de cristallisation</button>
+    <button class="opt" data-opt="B"><span class="ol">B.</span>On ajoute 5 × 18 g/mol à la masse molaire du CuSO₄ anhydre</button>
+    <button class="opt" data-opt="C"><span class="ol">C.</span>On n'ajoute que l'oxygène des molécules d'eau</button>
+    <button class="opt" data-opt="D"><span class="ol">D.</span>L'eau de cristallisation est négligeable devant le sel</button>
+    <div class="qcm-exp"></div>
+  </div>
+
+  <div id="score" style="margin-top:1.5rem;padding:1.1rem 1.4rem;background:var(--accent);color:#FAF6F0;border-radius:9px;font-family:'IBM Plex Mono',monospace;font-size:.9rem;display:none">
+    Score : <span id="score-val">0</span> / 7
+  </div>
+</section>
+
+<!-- ===== 06 ASTUCES ===== -->
+<section class="panel" id="tips">
+  <h2 class="dh">Astuces &amp; moyens mnémotechniques</h2>
+  <p class="panel-lede">Pour ne plus jamais rater une conversion % ↔ molarité ni oublier l'eau d'un sel hydraté.</p>
+
+  <div class="tip">
+    <div class="tip-ic">①</div>
+    <div><h4>Le « 10 » de la formule reine</h4>
+      <p>C = w%·ρ·10/M. Le 10 vient de 1000 (mL dans 1 L) ÷ 100 (le pourcentage). Si tu doutes, refais la base de 1 L et il réapparaît tout seul.</p>
+      <span class="mnemo">C = w% × ρ × 10 / M &nbsp;(ρ en g/mL)</span>
+    </div>
+  </div>
+
+  <div class="tip">
+    <div class="tip-ic">②</div>
+    <div><h4>% massique = sur la SOLUTION</h4>
+      <p>Le dénominateur du % massique est la masse de solution (soluté + solvant), jamais le solvant seul. « 20 g dans 180 g d'eau » → /200, pas /180.</p>
+    </div>
+  </div>
+
+  <div class="tip">
+    <div class="tip-ic">③</div>
+    <div><h4>Densité = masse volumique en g/mL (mais sans unité)</h4>
+      <p>d = 1,84 ⇔ ρ = 1,84 g/mL = 1840 g/L. Le chiffre est le même, c'est l'unité qui change. Ne mets jamais d'unité sur une densité.</p>
+      <span class="mnemo">d (sans unité) → ρ en g/mL : même chiffre</span>
+    </div>
+  </div>
+
+  <div class="tip">
+    <div class="tip-ic">④</div>
+    <div><h4>Sel hydraté : « le point compte »</h4>
+      <p>Dès que tu vois un « · xH₂O » dans une formule, alarme rouge : ajoute x × 18 à la masse molaire. C'est le piège le plus rentable du correcteur ARES.</p>
+      <span class="mnemo">·10H₂O → +180 · ·7H₂O → +126 · ·5H₂O → +90</span>
+    </div>
+  </div>
+
+  <div class="tip">
+    <div class="tip-ic">⑤</div>
+    <div><h4>Combo gagnant : D3 puis D2</h4>
+      <p>« Préparer X mL d'une solution diluée à partir d'un produit commercial » = deux étapes : (1) calcule C₁ de la mère avec la formule reine, (2) applique C₁V₁=C₂V₂. C'est l'exercice-roi du module.</p>
+    </div>
+  </div>
+
+  <div class="tip">
+    <div class="tip-ic">⑥</div>
+    <div><h4>La base de calcul te sauve toujours</h4>
+      <p>Oublié une formule ? Pose « 100 g de solution » (% massique) ou « 1 L » (molarité) et reconstruis tout par les masses et les moles. Plus lent, mais infaillible.</p>
+    </div>
+  </div>
+
+  <div class="chap-nav">
+    <a href="Module_D_Chapitre_2.html">← Chapitre D2</a>
+    <a href="Module_D_index.html">Index du module D</a>
+    <a href="Module_D_Chapitre_4.html">Chapitre D4 : électrolytes →</a>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <p>Chimie ARES · Module D · Chapitre D3 — Pourcentages &amp; lien densité</p>
+  <p>Préparation au Concours d'entrée en Médecine 2026</p>
+</footer>
+
+<script>
+const tabs=document.querySelectorAll('.tab');
+const panels=document.querySelectorAll('.panel');
+tabs.forEach(t=>t.addEventListener('click',()=>{
+  tabs.forEach(x=>x.classList.remove('active'));
+  panels.forEach(p=>p.classList.remove('active'));
+  t.classList.add('active');
+  document.getElementById(t.dataset.tab).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}));
+
+const explanations={
+  Q1:"m<sub>solution</sub> = 20 + 180 = 200 g. w% = 20/200 × 100 = 10 %. Le piège : diviser par 180 (l'eau seule) donne 11 % — faux, car le dénominateur est la solution entière.",
+  Q2:"C = (w% × ρ × 10)/M = (10 × 1,2 × 10)/40 = 120/40 = 3,0 mol/L.",
+  Q3:"Densité (sans unité) et masse volumique en g/mL sont numériquement égales : d = 1,15 ⇔ ρ = 1,15 g/mL = 1150 g/L. La densité n'a jamais d'unité.",
+  Q4:"M = M(Na₂CO₃) + 10×M(H₂O) = (2×23 + 12 + 3×16) + 10×18 = 106 + 180 = 286 g/mol. Oublier les 10 H₂O (réponse 106) est le piège exact de 2022-Q24.",
+  Q5:"n = m/M = 28,6/286 = 0,10 mol ; C = n/V = 0,10/0,500 = 0,20 mol/L. Utiliser la masse anhydre (106) donnerait 0,54 mol/L — faux.",
+  Q6:"m<sub>soluté</sub> = (8/100) × 250 = 20 g.",
+  Q7:"La masse molaire d'un sel hydraté inclut TOUTE l'eau de cristallisation : on ajoute 5 × 18 = 90 g/mol à celle du CuSO₄ anhydre (159,5) → 249,5 g/mol. L'eau n'est ni ignorée ni négligeable."
+};
+let correct=0;
+document.querySelectorAll('.qcm').forEach(q=>{
+  const right=q.dataset.correct;
+  const exp=q.querySelector('.qcm-exp');
+  const qn=q.querySelector('.qn').textContent.trim();
+  q.querySelectorAll('.opt').forEach(opt=>{
+    opt.addEventListener('click',()=>{
+      if(q.dataset.done)return;
+      q.dataset.done="1";
+      const ok=opt.dataset.opt===right;
+      if(ok)correct++;
+      q.querySelectorAll('.opt').forEach(o=>{
+        o.disabled=true;
+        if(o.dataset.opt===right)o.classList.add('correct');
+        else if(o===opt)o.classList.add('wrong');
+        else o.classList.add('dim');
+      });
+      exp.innerHTML=(ok?"<strong>✓ Correct.</strong> ":"<strong>✗ Incorrect.</strong> ")+explanations[qn];
+      exp.classList.add('show',ok?'ok':'no');
+      const sc=document.getElementById('score');
+      sc.style.display='block';
+      document.getElementById('score-val').textContent=correct;
+    });
+  });
+});
+</script>
+</body>
+</html>

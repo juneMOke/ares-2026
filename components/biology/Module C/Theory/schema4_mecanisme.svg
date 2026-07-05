@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" font-family="-apple-system, 'Segoe UI', sans-serif">
+  <style>
+    .title { font-size: 26px; font-weight: 700; fill: #1F1F1D; }
+    .subtitle { font-size: 14px; fill: #8A8A85; }
+    .step-num { font-size: 22px; font-weight: 700; fill: white; }
+    .step-title { font-size: 16px; font-weight: 700; fill: #04342C; }
+    .step-text { font-size: 12.5px; fill: #04342C; }
+  </style>
+
+  <text x="600" y="40" text-anchor="middle" class="title">Mécanisme de la sélection naturelle (Darwin)</text>
+  <text x="600" y="62" text-anchor="middle" class="subtitle">4 étapes obligatoires pour qu'il y ait évolution</text>
+
+  <!-- 4 étapes en horizontal -->
+  <g transform="translate(40,90)">
+    <!-- Étape 1 -->
+    <g transform="translate(0,0)">
+      <rect width="260" height="220" rx="14" fill="#E1F5EE" stroke="#0F6E56" stroke-width="2"/>
+      <circle cx="36" cy="36" r="22" fill="#0F6E56"/>
+      <text x="36" y="44" text-anchor="middle" class="step-num">1</text>
+      <text x="70" y="42" class="step-title">VARIABILITÉ</text>
+      <foreignObject x="14" y="64" width="232" height="100">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:12.5px; color:#04342C; line-height:1.45;">
+          Les individus d'une population sont <b>tous différents</b> (mutations aléatoires, recombinaison méiotique, brassage).<br/><br/>
+          <b>⚠ La variabilité PRÉ-EXISTE</b>, elle n'est pas créée par le besoin.
+        </div>
+      </foreignObject>
+      <!-- mini schéma : 4 papillons de couleurs différentes -->
+      <g transform="translate(40,170)">
+        <circle cx="0" cy="0" r="14" fill="#F4D5B0"/>
+        <circle cx="40" cy="0" r="14" fill="#A0826D"/>
+        <circle cx="80" cy="0" r="14" fill="#3F2B1A"/>
+        <circle cx="120" cy="0" r="14" fill="#E5C39A"/>
+        <circle cx="160" cy="0" r="14" fill="#5C3D24"/>
+      </g>
+    </g>
+
+    <!-- Flèche -->
+    <g transform="translate(265,110)">
+      <path d="M 0,0 L 18,0" stroke="#1F1F1D" stroke-width="2.5"/>
+      <polygon points="18,0 12,-5 12,5" fill="#1F1F1D"/>
+    </g>
+
+    <!-- Étape 2 -->
+    <g transform="translate(290,0)">
+      <rect width="260" height="220" rx="14" fill="#E1F5EE" stroke="#0F6E56" stroke-width="2"/>
+      <circle cx="36" cy="36" r="22" fill="#0F6E56"/>
+      <text x="36" y="44" text-anchor="middle" class="step-num">2</text>
+      <text x="70" y="42" class="step-title">PRESSION DU MILIEU</text>
+      <foreignObject x="14" y="64" width="232" height="100">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:12.5px; color:#04342C; line-height:1.45;">
+          L'environnement impose des <b>contraintes</b> :<br/>
+          • prédateurs<br/>
+          • disponibilité de nourriture<br/>
+          • climat (froid, chaleur, sécheresse)<br/>
+          • maladies, parasites
+        </div>
+      </foreignObject>
+      <g transform="translate(60,170)">
+        <text x="0" y="0" font-size="22">🌡️</text>
+        <text x="40" y="0" font-size="22">🦅</text>
+        <text x="80" y="0" font-size="22">🦠</text>
+        <text x="120" y="0" font-size="22">🌵</text>
+      </g>
+    </g>
+
+    <g transform="translate(555,110)">
+      <path d="M 0,0 L 18,0" stroke="#1F1F1D" stroke-width="2.5"/>
+      <polygon points="18,0 12,-5 12,5" fill="#1F1F1D"/>
+    </g>
+
+    <!-- Étape 3 -->
+    <g transform="translate(580,0)">
+      <rect width="260" height="220" rx="14" fill="#E1F5EE" stroke="#0F6E56" stroke-width="2"/>
+      <circle cx="36" cy="36" r="22" fill="#0F6E56"/>
+      <text x="36" y="44" text-anchor="middle" class="step-num">3</text>
+      <text x="70" y="42" class="step-title">SURVIE DIFFÉRENTIELLE</text>
+      <foreignObject x="14" y="64" width="232" height="100">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:12.5px; color:#04342C; line-height:1.45;">
+          Seuls les individus avec un <b>phénotype favorable</b> dans cet environnement <b>survivent &amp; se reproduisent</b>.<br/><br/>
+          <b>= meilleur succès reproducteur</b>
+        </div>
+      </foreignObject>
+      <!-- 2 ronds verts (survivants) + 3 ronds rouges barrés (morts) -->
+      <g transform="translate(40,170)">
+        <circle cx="0" cy="0" r="14" fill="#F4D5B0" stroke="#A32D2D" stroke-width="2"/>
+        <line x1="-12" y1="-12" x2="12" y2="12" stroke="#A32D2D" stroke-width="2.5"/>
+        <circle cx="40" cy="0" r="14" fill="#A0826D" stroke="#0F6E56" stroke-width="3"/>
+        <circle cx="80" cy="0" r="14" fill="#3F2B1A" stroke="#0F6E56" stroke-width="3"/>
+        <circle cx="120" cy="0" r="14" fill="#E5C39A" stroke="#A32D2D" stroke-width="2"/>
+        <line x1="108" y1="-12" x2="132" y2="12" stroke="#A32D2D" stroke-width="2.5"/>
+        <circle cx="160" cy="0" r="14" fill="#5C3D24" stroke="#0F6E56" stroke-width="3"/>
+      </g>
+    </g>
+
+    <g transform="translate(845,110)">
+      <path d="M 0,0 L 18,0" stroke="#1F1F1D" stroke-width="2.5"/>
+      <polygon points="18,0 12,-5 12,5" fill="#1F1F1D"/>
+    </g>
+
+    <!-- Étape 4 -->
+    <g transform="translate(870,0)">
+      <rect width="260" height="220" rx="14" fill="#E1F5EE" stroke="#0F6E56" stroke-width="2"/>
+      <circle cx="36" cy="36" r="22" fill="#0F6E56"/>
+      <text x="36" y="44" text-anchor="middle" class="step-num">4</text>
+      <text x="70" y="42" class="step-title">TRANSMISSION</text>
+      <foreignObject x="14" y="64" width="232" height="100">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:12.5px; color:#04342C; line-height:1.45;">
+          Les caractères favorables sont <b>transmis</b> à la descendance (parce qu'<b>héréditaires / génétiques</b>).<br/><br/>
+          Au fil des générations, la fréquence des allèles avantageux <b>↗ augmente</b>.
+        </div>
+      </foreignObject>
+      <g transform="translate(40,170)">
+        <circle cx="0" cy="0" r="14" fill="#A0826D"/>
+        <circle cx="40" cy="0" r="14" fill="#A0826D"/>
+        <circle cx="80" cy="0" r="14" fill="#3F2B1A"/>
+        <circle cx="120" cy="0" r="14" fill="#A0826D"/>
+        <circle cx="160" cy="0" r="14" fill="#3F2B1A"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- Section sélection sexuelle -->
+  <g transform="translate(40,340)">
+    <rect width="1120" height="200" rx="14" fill="#FAEEDA" stroke="#BA7517" stroke-width="2"/>
+    <rect width="1120" height="44" rx="14" fill="#BA7517"/>
+    <text x="20" y="30" fill="white" font-size="18" font-weight="700">⚧ Sélection SEXUELLE — un cas particulier de la sélection naturelle</text>
+
+    <foreignObject x="20" y="60" width="540" height="130">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:13px; color:#5C3909; line-height:1.55;">
+        <b>📌 Définition :</b> mécanisme qui porte sur la <b>capacité à se reproduire</b>, pas sur la survie. Complète la « sélection de survie ».<br/><br/>
+        <b>📌 Conséquence remarquable :</b> un caractère qui <b>handicape la survie</b> peut être conservé s'il <b>augmente l'attractivité sexuelle</b>.<br/><br/>
+        <b>📌 Explique :</b> le <b>dimorphisme sexuel</b> souvent spectaculaire (mâles colorés, femelles ternes).
+      </div>
+    </foreignObject>
+
+    <!-- Encart paon + paradisier -->
+    <g transform="translate(580,60)">
+      <rect width="240" height="130" rx="10" fill="white" stroke="#BA7517"/>
+      <text x="120" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#5C3909">🦚 Le paradoxe du paon</text>
+      <foreignObject x="14" y="30" width="212" height="100">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:11.5px; color:#5C3909; line-height:1.4;">
+          La <b>queue du paon</b> est un handicap (lourd, voyant pour les prédateurs).<br/>
+          Mais les femelles préfèrent les longues queues colorées → les mâles « beaux » se reproduisent davantage.
+        </div>
+      </foreignObject>
+    </g>
+
+    <g transform="translate(840,60)">
+      <rect width="260" height="130" rx="10" fill="white" stroke="#BA7517"/>
+      <text x="130" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#5C3909">🐠 Guppys (poissons trinités)</text>
+      <foreignObject x="14" y="30" width="232" height="100">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:11.5px; color:#5C3909; line-height:1.4;">
+          <b>Sans prédateur :</b> les mâles très tachetés sont préférés (sél. sexuelle ↗).<br/>
+          <b>Avec prédateur :</b> les taches deviennent dangereuses → les mâles ternes survivent mieux.<br/>
+          <b>= conflit entre les 2 sélections.</b>
+        </div>
+      </foreignObject>
+    </g>
+  </g>
+
+  <!-- Bandeau néodarwinisme -->
+  <g transform="translate(40,560)">
+    <rect width="1120" height="180" rx="14" fill="#EEEDFE" stroke="#534AB7" stroke-width="2"/>
+    <rect width="1120" height="44" rx="14" fill="#534AB7"/>
+    <text x="20" y="30" fill="white" font-size="18" font-weight="700">⚛ Néodarwinisme — la « théorie synthétique » (1930-40)</text>
+
+    <foreignObject x="20" y="56" width="1080" height="120">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:13px; color:#26215C; line-height:1.6;">
+        <b>Pourquoi « synthétique » ?</b> Parce qu'elle <b>réunit Darwin + plusieurs disciplines</b> nées après lui :
+        génétique mendélienne · paléontologie · biogéographie · taxinomie.<br/><br/>
+        <b>3 idées fondamentales à retenir :</b><br/>
+        ① L'unité de l'évolution n'est plus l'individu mais la <b>POPULATION</b><br/>
+        ② La sélection naturelle reste le mécanisme principal<br/>
+        ③ L'évolution se mesure par les <b>variations des fréquences alléliques</b> dans la population au fil du temps<br/>
+        → C'est la base de la <b>génétique des populations</b> (Hardy-Weinberg, J20)
+      </div>
+    </foreignObject>
+  </g>
+</svg>

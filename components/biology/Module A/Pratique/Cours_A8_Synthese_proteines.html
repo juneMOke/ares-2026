@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cours A8 · Synthèse des protéines</title>
+<style>
+  :root {
+    --bg: #fafaf7;
+    --text: #1a1a1a;
+    --muted: #6b6b6b;
+    --accent: #c1272d;
+    --accent-2: #2c5282;
+    --accent-3: #2f7a3f;
+    --warn: #b7791f;
+    --light: #f0ede4;
+    --code-bg: #f5f3ec;
+    --border: #d8d4c7;
+    --module-A: #c1272d;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Charter', 'Iowan Old Style', Georgia, serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    font-size: 16px;
+  }
+  .page-wrap { max-width: 880px; margin: 0 auto; padding: 56px 40px 80px; }
+
+  .cover {
+    border-top: 4px solid var(--accent);
+    border-bottom: 1px solid var(--border);
+    padding: 32px 0 28px;
+    margin-bottom: 40px;
+  }
+  .cover-meta {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 18px;
+  }
+  .cover h1 { font-size: 42px; line-height: 1.1; margin: 0 0 8px; font-weight: 600; letter-spacing: -0.02em; }
+  .cover h1 em { color: var(--accent); font-style: italic; }
+  .cover-sub { font-size: 17px; color: var(--muted); font-style: italic; margin: 8px 0 18px; }
+  .tag {
+    display: inline-block;
+    padding: 3px 10px;
+    background: var(--module-A);
+    color: white;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: 3px;
+    margin-right: 8px;
+  }
+  .tag.priority { background: #c1272d; }
+
+  section { margin-bottom: 48px; }
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  h2.section-title {
+    font-size: 28px;
+    font-weight: 600;
+    margin: 0 0 20px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+  h3.subsection-title { font-size: 19px; font-weight: 600; margin: 28px 0 12px; color: var(--accent-2); }
+  h4.minor-title { font-size: 16px; font-weight: 600; margin: 20px 0 10px; }
+
+  p { margin: 0 0 14px; }
+  ul, ol { padding-left: 22px; margin: 0 0 16px; }
+  li { margin-bottom: 6px; }
+  strong { font-weight: 600; }
+
+  .objectifs, .prerequis {
+    background: var(--light);
+    padding: 18px 24px;
+    border-radius: 6px;
+    margin-bottom: 28px;
+  }
+  .objectifs h4, .prerequis h4 {
+    margin-top: 0;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .objectifs ol { margin-bottom: 0; }
+
+  table { width: 100%; border-collapse: collapse; margin: 18px 0 24px; font-size: 14.5px; }
+  th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th {
+    background: var(--code-bg);
+    font-weight: 600;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  tr:hover td { background: rgba(193, 39, 45, 0.03); }
+  td.center, th.center { text-align: center; }
+  td.num { font-family: 'JetBrains Mono', monospace; font-weight: 600; }
+  .silence { background: rgba(47, 122, 63, 0.05); }
+  .fauxsens { background: rgba(183, 121, 31, 0.05); }
+  .nonsens { background: rgba(193, 39, 45, 0.05); }
+
+  .mnemo {
+    border-left: 4px solid var(--accent-3);
+    background: rgba(47, 122, 63, 0.06);
+    padding: 14px 20px;
+    margin: 20px 0;
+    border-radius: 0 4px 4px 0;
+  }
+  .mnemo .label {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent-3);
+    margin-bottom: 6px;
+  }
+  .mnemo strong { color: var(--accent-3); }
+
+  .piege {
+    border-left: 4px solid var(--warn);
+    background: rgba(183, 121, 31, 0.06);
+    padding: 14px 20px;
+    margin: 20px 0;
+    border-radius: 0 4px 4px 0;
+  }
+  .piege .label {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--warn);
+    margin-bottom: 6px;
+  }
+
+  .pont {
+    background: linear-gradient(90deg, rgba(193,39,45,0.08), rgba(44,82,130,0.08));
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 14px 20px;
+    margin: 22px 0;
+    font-size: 14.5px;
+  }
+  .pont strong {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+
+  .equation {
+    text-align: center;
+    font-size: 17px;
+    font-family: 'JetBrains Mono', monospace;
+    background: var(--code-bg);
+    padding: 14px 18px;
+    border-radius: 4px;
+    margin: 16px 0;
+    border-left: 4px solid var(--accent);
+  }
+
+  .synthese {
+    background: #1a1a1a;
+    color: #f0ede4;
+    padding: 24px 28px;
+    border-radius: 6px;
+    margin: 30px 0;
+  }
+  .synthese h4 {
+    color: #f0ede4;
+    margin-top: 0;
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    font-family: 'JetBrains Mono', monospace;
+    border-bottom: 1px solid #444;
+    padding-bottom: 8px;
+  }
+  .synthese ul { padding-left: 20px; }
+  .synthese li { margin-bottom: 8px; }
+  .synthese strong { color: #ffb05a; }
+
+  .qcm { background: white; border: 1px solid var(--border); border-radius: 6px; padding: 18px 22px; margin: 18px 0; }
+  .qcm-header { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+  .qcm-question { font-weight: 600; margin-bottom: 12px; }
+  .qcm-options { list-style: upper-alpha; padding-left: 28px; }
+  .qcm-options li { margin-bottom: 4px; }
+  .qcm-answer { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border); font-size: 14px; color: var(--muted); }
+  .qcm-answer strong { color: var(--accent-3); }
+
+  .qcm-pill {
+    display: inline-block;
+    padding: 4px 11px;
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    margin: 3px 4px 3px 0;
+  }
+
+  .schema-wrap { background: white; border: 1px solid var(--border); border-radius: 6px; padding: 20px; margin: 20px 0; text-align: center; }
+  .schema-caption { font-size: 13px; color: var(--muted); font-style: italic; margin-top: 10px; }
+
+  .auto-quiz {
+    background: rgba(44, 82, 130, 0.05);
+    border: 1px dashed var(--accent-2);
+    padding: 14px 20px;
+    border-radius: 4px;
+    margin: 18px 0;
+    font-style: italic;
+  }
+  .auto-quiz strong {
+    font-style: normal;
+    color: var(--accent-2);
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .ressources { background: var(--code-bg); padding: 18px 24px; border-radius: 6px; font-size: 14.5px; }
+  .ressources strong {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    color: var(--muted);
+  }
+
+  hr.fancy {
+    border: none;
+    text-align: center;
+    margin: 50px 0;
+    color: var(--muted);
+  }
+  hr.fancy::before { content: "❦"; font-size: 22px; }
+
+  @media (max-width: 640px) {
+    .page-wrap { padding: 32px 20px 60px; }
+    .cover h1 { font-size: 30px; }
+    h2.section-title { font-size: 22px; }
+    table { font-size: 13px; }
+    th, td { padding: 8px 6px; }
+    .equation { font-size: 14px; padding: 10px; }
+  }
+</style>
+</head>
+<body>
+<style>
+.ares-nav{position:sticky;top:0;z-index:99999;background:rgba(255,255,255,0.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,0,0,0.09);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;}
+.ares-nav-inner{max-width:1100px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.ares-nav-home{font-weight:700;font-size:15px;color:#1F1F1D;text-decoration:none;letter-spacing:-0.01em;}
+.ares-nav-links{display:flex;gap:4px;flex-wrap:wrap;}
+.ares-nav-links a{font-size:13.5px;font-weight:600;color:#4A4A47;text-decoration:none;padding:6px 14px;border-radius:999px;transition:all .15s ease;}
+.ares-nav-links a:hover{background:rgba(0,0,0,0.06);color:#1F1F1D;}
+.ares-nav-links a.active{background:#1F1F1D;color:#fff;}
+@media (max-width:600px){.ares-nav-inner{padding:8px 16px;}.ares-nav-home{font-size:14px;}.ares-nav-links a{padding:5px 10px;font-size:12.5px;}}
+</style>
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="../../index.html">🧬 Biologie · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../../../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <a href="../../index.html">Accueil</a>
+    <a href="../Th%C3%A9orie/index/Index.html" class="active">Module A</a>
+    <a href="../../Module%20B/Theorie/index.html">Module B</a>
+    <a href="../../Module%20C/Theory/index.html">Module C</a>
+  </div>
+</div></nav>
+
+<div class="page-wrap">
+
+<header class="cover">
+  <div class="cover-meta">
+    <span>Cours · Module A · Sous-thème A8</span>
+    <span>Coach ARES · Bio 2026</span>
+  </div>
+  <h1><em>Synthèse des</em><br>protéines & mutations</h1>
+  <p class="cover-sub">
+    La voie centrale de la biologie : ADN → ARN → protéine. <strong>7 occurrences sur 4 ans, sous-thème #2 critique du Module A.</strong>
+  </p>
+  <div>
+    <span class="tag">Module A8</span>
+    <span class="tag priority">⚠️ Critique</span>
+  </div>
+</header>
+
+<div class="objectifs">
+  <h4>🎯 Objectifs du cours</h4>
+  <ol>
+    <li>Décrire la <strong>transcription</strong> (lieu, sens de lecture, complémentarité ADN-ARN, ARN polymérase).</li>
+    <li>Comprendre l'<strong>épissage</strong> et la maturation des ARN messagers.</li>
+    <li>Maîtriser le <strong>code génétique</strong> (universel, redondant, non-ambigu) et savoir décoder une séquence ARNm.</li>
+    <li>Décrire la <strong>traduction</strong> (sites E/P/A du ribosome, ARNt, anticodons, isoaccepteurs).</li>
+    <li>Distinguer les types de <strong>mutations</strong> (chromosomiques vs ponctuelles, substitution vs phase).</li>
+    <li>Connaître les <strong>antibiotiques</strong> spécifiques (puromycine, actinomycine).</li>
+  </ol>
+</div>
+
+<div class="prerequis">
+  <h4>📚 Pré-requis</h4>
+  <ul style="margin-bottom:0;">
+    <li>Cours A2 — bases azotées (purines/pyrimidines), complémentarité ADN/ARN, acides aminés, liaison peptidique.</li>
+    <li>Cours A5 — noyau, ribosomes 70S/80S, RER, mitochondrie.</li>
+    <li>Cours A3 — réplication semi-conservative (concept similaire pour la transcription).</li>
+  </ul>
+</div>
+
+<!-- ============================================================ -->
+<!-- 1. VUE D'ENSEMBLE                                            -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 1 · Le dogme central</div>
+  <h2 class="section-title">ADN → ARN → Protéine</h2>
+
+  <p>La synthèse des protéines suit un schéma <strong>universel</strong> à tout le vivant, appelé « dogme central de la biologie moléculaire » :</p>
+
+  <div class="equation">
+    ADN <span style="color:#c1272d">→ (transcription) →</span> ARN <span style="color:#2c5282">→ (traduction) →</span> Protéine
+  </div>
+
+  <p>Deux grandes étapes successives, dans deux compartiments différents (chez les eucaryotes) :</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th></th>
+        <th>Transcription</th>
+        <th>Traduction</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Lieu (eucaryote)</strong></td>
+        <td><strong>Noyau</strong></td>
+        <td><strong>Cytoplasme</strong> (ribosomes libres ou liés au RER)</td>
+      </tr>
+      <tr>
+        <td><strong>Lieu (procaryote)</strong></td>
+        <td>Cytoplasme</td>
+        <td>Cytoplasme (couplée à la transcription)</td>
+      </tr>
+      <tr>
+        <td><strong>Matrice</strong></td>
+        <td>Brin matrice ADN</td>
+        <td>ARN messager (ARNm)</td>
+      </tr>
+      <tr>
+        <td><strong>Produit</strong></td>
+        <td>ARN (m, t, r)</td>
+        <td>Polypeptide → protéine</td>
+      </tr>
+      <tr>
+        <td><strong>Enzyme principal</strong></td>
+        <td><strong>ARN polymérase</strong></td>
+        <td><strong>Ribosome</strong> (peptidyl transférase = ribozyme)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="pont">
+    <strong>📌 Lien avec A5</strong>
+    Chez les eucaryotes, la séparation physique entre transcription (noyau) et traduction (cytoplasme) impose le passage de l'<strong>ARNm par les pores nucléaires</strong>. Chez les procaryotes (pas de noyau), les deux étapes sont <strong>simultanées</strong> et couplées : un ribosome peut commencer à traduire un ARNm avant que l'ARN polymérase ait fini de le synthétiser.
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 2. TRANSCRIPTION                                             -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 2 · Étape 1</div>
+  <h2 class="section-title">La transcription (ADN → ARN)</h2>
+
+  <h3 class="subsection-title">Principe</h3>
+
+  <p>La transcription consiste à <strong>copier une portion d'ADN en ARN</strong>. Elle est réalisée par l'<strong>ARN polymérase</strong>, qui ne nécessite pas d'amorce (contrairement à l'ADN polymérase).</p>
+
+  <ul>
+    <li><strong>Brin matrice (= brin transcrit, brin antisens)</strong> — c'est lui qui sert de modèle. Il est lu par l'ARN pol dans le sens <strong>3'→5'</strong>.</li>
+    <li><strong>Brin codant (= brin sens, brin non transcrit)</strong> — c'est l'<em>autre</em> brin de l'ADN. Il a la même séquence que l'ARNm produit (mais avec T au lieu de U).</li>
+    <li><strong>L'ARN est synthétisé dans le sens 5'→3'</strong> par complémentarité antiparallèle.</li>
+  </ul>
+
+  <h3 class="subsection-title">Schéma de la transcription</h3>
+
+  <div class="schema-wrap">
+    <svg viewBox="0 0 720 280" xmlns="http://www.w3.org/2000/svg" style="max-width:100%; height:auto;">
+      <!-- Brin codant (haut) -->
+      <line x1="50" y1="60" x2="670" y2="60" stroke="#1a1a1a" stroke-width="2"/>
+      <text x="30" y="65" font-family="JetBrains Mono" font-size="12" font-weight="bold">5'</text>
+      <text x="685" y="65" font-family="JetBrains Mono" font-size="12" font-weight="bold">3'</text>
+      <text x="40" y="50" font-family="Georgia" font-size="11" fill="#6b6b6b" font-style="italic">Brin codant (sens, non transcrit)</text>
+      
+      <!-- Bases brin codant -->
+      <g font-family="JetBrains Mono" font-size="14" font-weight="bold">
+        <text x="80" y="80" fill="#c1272d">A</text>
+        <text x="115" y="80" fill="#2c5282">T</text>
+        <text x="150" y="80" fill="#2c5282">G</text>
+        <text x="185" y="80" fill="#c1272d">C</text>
+        <text x="220" y="80" fill="#2c5282">G</text>
+        <text x="255" y="80" fill="#c1272d">A</text>
+        <text x="290" y="80" fill="#2c5282">T</text>
+        <text x="325" y="80" fill="#c1272d">C</text>
+      </g>
+
+      <!-- Brin matrice (bas) -->
+      <line x1="50" y1="200" x2="670" y2="200" stroke="#1a1a1a" stroke-width="2.5"/>
+      <text x="30" y="205" font-family="JetBrains Mono" font-size="12" font-weight="bold">3'</text>
+      <text x="685" y="205" font-family="JetBrains Mono" font-size="12" font-weight="bold">5'</text>
+      <text x="40" y="225" font-family="Georgia" font-size="11" fill="#c1272d" font-weight="bold">Brin matrice (transcrit) — lu 3'→5'</text>
+
+      <!-- Bases brin matrice -->
+      <g font-family="JetBrains Mono" font-size="14" font-weight="bold">
+        <text x="80" y="195" fill="#2c5282">T</text>
+        <text x="115" y="195" fill="#c1272d">A</text>
+        <text x="150" y="195" fill="#c1272d">C</text>
+        <text x="185" y="195" fill="#2c5282">G</text>
+        <text x="220" y="195" fill="#c1272d">C</text>
+        <text x="255" y="195" fill="#2c5282">T</text>
+        <text x="290" y="195" fill="#c1272d">A</text>
+        <text x="325" y="195" fill="#2c5282">G</text>
+      </g>
+
+      <!-- Liaisons en pointillés (bases appariées dans la zone fermée) -->
+      <line x1="86" y1="85" x2="86" y2="190" stroke="#999" stroke-width="0.5" stroke-dasharray="2,2"/>
+      <line x1="121" y1="85" x2="121" y2="190" stroke="#999" stroke-width="0.5" stroke-dasharray="2,2"/>
+      <line x1="156" y1="85" x2="156" y2="190" stroke="#999" stroke-width="0.5" stroke-dasharray="2,2"/>
+
+      <!-- ARN pol (bulle au milieu) -->
+      <ellipse cx="430" cy="130" rx="100" ry="50" fill="#fef0f1" stroke="#c1272d" stroke-width="2"/>
+      <text x="430" y="125" text-anchor="middle" font-family="Georgia" font-size="13" font-weight="bold" fill="#c1272d">ARN polymérase</text>
+      <text x="430" y="142" text-anchor="middle" font-family="Georgia" font-size="10" fill="#c1272d" font-style="italic">ouvre l'ADN</text>
+      
+      <!-- ARN en formation (sortant de l'ARN pol) -->
+      <path d="M 480 110 Q 540 80 580 50" stroke="#2f7a3f" stroke-width="2.5" fill="none"/>
+      <g font-family="JetBrains Mono" font-size="13" font-weight="bold" fill="#2f7a3f">
+        <text x="475" y="115">A</text>
+        <text x="500" y="100">U</text>
+        <text x="525" y="85">G</text>
+        <text x="550" y="70">C</text>
+      </g>
+      <text x="600" y="50" font-family="Georgia" font-size="11" fill="#2f7a3f" font-weight="bold">ARN (5'→3')</text>
+      <text x="600" y="65" font-family="Georgia" font-size="9" fill="#2f7a3f" font-style="italic">en cours de synthèse</text>
+
+      <!-- Sens de déplacement -->
+      <path d="M 380 240 L 470 240" stroke="#1a1a1a" stroke-width="2" marker-end="url(#a)"/>
+      <text x="425" y="260" text-anchor="middle" font-family="Georgia" font-size="11" font-style="italic">sens de progression de l'ARN pol</text>
+
+      <defs>
+        <marker id="a" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+          <polygon points="0 0, 6 3, 0 6" fill="#1a1a1a"/>
+        </marker>
+      </defs>
+    </svg>
+    <p class="schema-caption">L'ARN polymérase ouvre la double hélice, lit le brin matrice <strong>3'→5'</strong> et synthétise l'ARN <strong>5'→3'</strong>. Pour chaque A du brin matrice, l'ARN reçoit un U (et non un T).</p>
+  </div>
+
+  <h3 class="subsection-title">Complémentarité ADN-ARN (différente de ADN-ADN)</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Brin matrice ADN</th>
+        <th>ARN produit</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="num center">A</td><td class="num center"><strong>U</strong> (et non T)</td></tr>
+      <tr><td class="num center">T</td><td class="num center">A</td></tr>
+      <tr><td class="num center">G</td><td class="num center">C</td></tr>
+      <tr><td class="num center">C</td><td class="num center">G</td></tr>
+    </tbody>
+  </table>
+
+  <div class="mnemo">
+    <span class="label">🧠 Mnémo transcription (CRITIQUE)</span>
+    <strong>« 3 lit, 5 écrit »</strong> — le brin matrice est <em>lu</em> 3'→5', l'ARN est <em>écrit</em> 5'→3'.<br>
+    <strong>« A → U dans l'ARN »</strong> — la thymine (T) est remplacée par l'uracile (U) dans l'ARN.
+  </div>
+
+  <div class="piege">
+    <span class="label">⚠️ Piège classique (Q26-2022)</span>
+    Pour <strong>compter le nombre d'uraciles</strong> dans un ARN, il faut compter les <strong>A du brin matrice</strong> (et non les T !). C'est le piège récurrent : les étudiants pensent compter les T parce que U remplace T, mais U vient de la <em>complémentarité avec A</em> du brin matrice.
+  </div>
+
+  <h3 class="subsection-title">Maturation : épissage des ARN pré-messagers</h3>
+
+  <p>Chez les eucaryotes, l'ARN produit par la transcription n'est pas directement utilisable. C'est un <strong>ARN pré-messager (ARN-prém)</strong> qui doit subir une <strong>maturation</strong> avant de devenir un véritable ARN messager (ARNm) :</p>
+
+  <ul>
+    <li>L'ARN-prém contient en alternance des <strong>exons</strong> (séquences codantes) et des <strong>introns</strong> (séquences non codantes).</li>
+    <li>L'<strong>épissage</strong> élimine les introns et raccorde les exons.</li>
+    <li>L'ARNm mature peut alors quitter le noyau par les pores nucléaires.</li>
+  </ul>
+
+  <p style="font-size:14.5px; color:var(--muted); font-style:italic;">Note : l'épissage <strong>n'existe pas chez les procaryotes</strong> (pas d'introns dans leurs gènes la plupart du temps). C'est l'une des grandes différences procaryote/eucaryote.</p>
+</section>
+
+<!-- ============================================================ -->
+<!-- 3. ARN ET LEUR LOCALISATION                                  -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 3 · Les acteurs de la traduction</div>
+  <h2 class="section-title">Les différents ARN et leur localisation</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Type d'ARN</th>
+        <th>Rôle</th>
+        <th>Lieu de synthèse</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>ARN messager (ARNm)</strong></td>
+        <td>Porte le message génétique du gène vers les ribosomes</td>
+        <td>Noyau → cytoplasme</td>
+      </tr>
+      <tr>
+        <td><strong>ARN ribosomal (ARNr)</strong></td>
+        <td>Composant principal des ribosomes (~ 60 % de leur masse)</td>
+        <td><strong>Nucléole</strong> (sous-zone du noyau)</td>
+      </tr>
+      <tr>
+        <td><strong>ARN de transfert (ARNt)</strong></td>
+        <td>Apporte les acides aminés au ribosome. <strong>Anticodon</strong> qui s'apparie au codon de l'ARNm.</td>
+        <td>Noyau</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 class="subsection-title">Où trouve-t-on de l'ARN dans la cellule ?</h3>
+
+  <p>(Rappel A5) On trouve de l'ARN dans <strong>tous les compartiments</strong> impliqués dans la transcription ou la traduction :</p>
+
+  <ul>
+    <li><strong>Noyau</strong> ✅ — lieu de la transcription, ARN pré-messagers, ARNr en synthèse.</li>
+    <li><strong>Cytoplasme</strong> ✅ — ARNm en cours de traduction, ARNt libres, ribosomes (ARNr).</li>
+    <li><strong>Mitochondrie</strong> ✅ — ADN propre transcrit en ARN (ribosomes 70S internes).</li>
+    <li><strong>Chloroplaste</strong> ✅ — idem mitochondrie.</li>
+    <li><strong>RE</strong> ✅ — ribosomes attachés au RER (ARNr + ARNm en traduction).</li>
+    <li><strong>Golgi</strong> ❌ — <em>aucun ARN</em> (pas de transcription ni traduction).</li>
+  </ul>
+
+  <div class="mnemo">
+    <span class="label">🧠 Mnémo (Q20-2022)</span>
+    <strong>« GOLGI = TRI DES PROTÉINES, PAS D'ARN »</strong>. C'est le <em>seul</em> compartiment cellulaire (parmi les classiques) à ne pas contenir d'ARN. Le Golgi modifie et expédie, il ne lit ni n'écrit.
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 4. CODE GÉNÉTIQUE                                            -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 4 · Le dictionnaire de la vie</div>
+  <h2 class="section-title">Le code génétique</h2>
+
+  <p>Le code génétique est la <strong>règle de correspondance</strong> entre les codons (triplets de nucléotides sur l'ARNm) et les acides aminés (briques des protéines). Il a 4 propriétés fondamentales :</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Propriété</th>
+        <th>Signification</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Universel</strong></td>
+        <td>Le même chez TOUS les organismes vivants (bactéries, plantes, humains). Quelques exceptions mineures dans les mitochondries.</td>
+      </tr>
+      <tr>
+        <td><strong>Redondant (= dégénéré)</strong></td>
+        <td>Plusieurs codons codent pour un même acide aminé. La leucine a 6 codons, l'arginine en a 6 aussi, etc.</td>
+      </tr>
+      <tr>
+        <td><strong>Non-ambigu</strong></td>
+        <td>Un codon donné code <em>toujours</em> pour <em>un seul</em> acide aminé précis.</td>
+      </tr>
+      <tr>
+        <td><strong>Non chevauchant</strong></td>
+        <td>Les triplets sont lus à la suite, sans chevauchement. Pas de partage de nucléotides entre codons.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 class="subsection-title">Codons particuliers à connaître</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Codon</th>
+        <th>Type</th>
+        <th>Acide aminé</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="num center"><strong>AUG</strong></td>
+        <td><strong>Codon initiateur (START)</strong></td>
+        <td><strong>Méthionine</strong> (Met)</td>
+      </tr>
+      <tr>
+        <td class="num center">UAA</td>
+        <td>Codon STOP</td>
+        <td>Aucun (signal d'arrêt)</td>
+      </tr>
+      <tr>
+        <td class="num center">UAG</td>
+        <td>Codon STOP</td>
+        <td>Aucun</td>
+      </tr>
+      <tr>
+        <td class="num center">UGA</td>
+        <td>Codon STOP</td>
+        <td>Aucun</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>Avec 4 bases possibles (A, U, C, G) et 3 positions par codon, on a <strong>4³ = 64 codons possibles</strong> pour 20 acides aminés différents (+ 3 codons STOP). C'est ce qui rend le code redondant : en moyenne, ~3 codons par acide aminé.</p>
+
+  <div class="mnemo">
+    <span class="label">🧠 Mnémo (Q17-2022)</span>
+    <strong>« CODE = DICTIONNAIRE INVARIANT, SÉQUENCE = TEXTE QUI VARIE »</strong>.<br>
+    Une mutation modifie la <em>séquence</em> du gène (le « texte écrit »), <strong>pas le code</strong> (le « dictionnaire de référence »). Le code génétique est universel et inaltérable.
+  </div>
+
+  <h3 class="subsection-title">Les isoaccepteurs (Q10-2025)</h3>
+
+  <p>Comme le code est redondant, plusieurs codons codent pour un même acide aminé. Conséquence : il existe plusieurs <strong>ARNt différents</strong> qui portent le <em>même</em> acide aminé mais avec des <em>anticodons différents</em>. On les appelle des <strong>isoaccepteurs</strong>.</p>
+
+  <ul>
+    <li><strong>Leucine</strong> : 6 codons → 5–6 ARNt isoaccepteurs.</li>
+    <li><strong>Méthionine</strong> : 1 seul codon (AUG) → 1 seul ARNt.</li>
+    <li><strong>Tryptophane</strong> : 1 seul codon (UGG) → 1 seul ARNt.</li>
+  </ul>
+
+  <div class="piege">
+    <span class="label">⚠️ Piège (Q10-2025)</span>
+    Ne pas penser que <strong>1 acide aminé = 1 ARNt</strong>. La majorité des acides aminés ont <em>plusieurs</em> ARNt isoaccepteurs (sauf Met et Trp qui n'en ont qu'un, parce qu'ils ont chacun un seul codon).
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 5. TRADUCTION                                                -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 5 · Étape 2</div>
+  <h2 class="section-title">La traduction (ARN → protéine)</h2>
+
+  <h3 class="subsection-title">Vue d'ensemble</h3>
+
+  <ul>
+    <li><strong>Lieu</strong> : <strong>cytoplasme</strong> (ribosomes libres ou liés au RER) + mitochondries + chloroplastes (ribosomes 70S).</li>
+    <li><strong>Acteurs principaux</strong> : ribosome (gros + petite sous-unité), ARNm, ARNt chargés en acides aminés.</li>
+    <li><strong>Sens de lecture de l'ARNm</strong> : <strong>5'→3'</strong> (le ribosome glisse dans ce sens).</li>
+    <li><strong>Sens de synthèse du polypeptide</strong> : <strong>N-terminal → C-terminal</strong> (ajout par le côté COOH).</li>
+    <li><strong>3 phases</strong> : <em>Initiation</em>, <em>Élongation</em>, <em>Terminaison</em>.</li>
+  </ul>
+
+  <h3 class="subsection-title">Le ribosome et ses 3 sites (à connaître par cœur)</h3>
+
+  <div class="schema-wrap">
+    <svg viewBox="0 0 720 280" xmlns="http://www.w3.org/2000/svg" style="max-width:100%; height:auto;">
+      <!-- Grande sous-unité -->
+      <ellipse cx="360" cy="100" rx="220" ry="70" fill="#fef0f1" stroke="#c1272d" stroke-width="2"/>
+      <text x="360" y="65" text-anchor="middle" font-family="Georgia" font-size="13" font-weight="bold" fill="#c1272d">Grande sous-unité (50S/60S)</text>
+
+      <!-- Petite sous-unité -->
+      <rect x="170" y="160" width="380" height="40" fill="#e8f0fa" stroke="#2c5282" stroke-width="2" rx="6"/>
+      <text x="360" y="225" text-anchor="middle" font-family="Georgia" font-size="13" font-weight="bold" fill="#2c5282">Petite sous-unité (30S/40S)</text>
+
+      <!-- Sites E, P, A -->
+      <g font-family="JetBrains Mono" font-weight="bold">
+        <!-- Site E -->
+        <rect x="200" y="125" width="80" height="40" fill="rgba(47,122,63,0.2)" stroke="#2f7a3f" stroke-width="1.5" rx="4"/>
+        <text x="240" y="150" text-anchor="middle" font-size="20" fill="#2f7a3f">E</text>
+        <text x="240" y="100" text-anchor="middle" font-size="10" fill="#2f7a3f" font-style="italic">Exit</text>
+
+        <!-- Site P -->
+        <rect x="320" y="125" width="80" height="40" fill="rgba(183,121,31,0.2)" stroke="#b7791f" stroke-width="1.5" rx="4"/>
+        <text x="360" y="150" text-anchor="middle" font-size="20" fill="#b7791f">P</text>
+        <text x="360" y="100" text-anchor="middle" font-size="10" fill="#b7791f" font-style="italic">Peptide en croissance</text>
+
+        <!-- Site A -->
+        <rect x="440" y="125" width="80" height="40" fill="rgba(193,39,45,0.2)" stroke="#c1272d" stroke-width="1.5" rx="4"/>
+        <text x="480" y="150" text-anchor="middle" font-size="20" fill="#c1272d">A</text>
+        <text x="480" y="100" text-anchor="middle" font-size="10" fill="#c1272d" font-style="italic">Aminoacyl (entrée)</text>
+      </g>
+
+      <!-- Flèches de flux -->
+      <path d="M 460 245 L 410 245" stroke="#c1272d" stroke-width="2" marker-end="url(#arrow)"/>
+      <path d="M 350 245 L 300 245" stroke="#b7791f" stroke-width="2" marker-end="url(#arrow)"/>
+      <path d="M 240 245 L 190 245" stroke="#2f7a3f" stroke-width="2" marker-end="url(#arrow)"/>
+      <text x="360" y="270" text-anchor="middle" font-family="Georgia" font-size="11" font-style="italic" fill="#6b6b6b">Flux des ARNt : entrée par A → P → sortie par E</text>
+
+      <!-- ARNm -->
+      <line x1="100" y1="190" x2="620" y2="190" stroke="#2f7a3f" stroke-width="3"/>
+      <text x="80" y="195" font-family="JetBrains Mono" font-size="12" font-weight="bold" fill="#2f7a3f">5'</text>
+      <text x="635" y="195" font-family="JetBrains Mono" font-size="12" font-weight="bold" fill="#2f7a3f">3'</text>
+      <text x="640" y="180" font-family="Georgia" font-size="10" fill="#2f7a3f" font-style="italic">ARNm</text>
+
+      <defs>
+        <marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+          <polygon points="0 0, 6 3, 0 6" fill="#1a1a1a"/>
+        </marker>
+      </defs>
+    </svg>
+    <p class="schema-caption">Le ribosome possède 3 sites pour les ARNt : <strong>A</strong> (Aminoacyl, entrée du nouvel ARNt) → <strong>P</strong> (Peptide en croissance) → <strong>E</strong> (Exit, sortie de l'ARNt vide).</p>
+  </div>
+
+  <div class="mnemo">
+    <span class="label">🧠 Mnémo sites du ribosome</span>
+    <strong>« E - P - A »</strong> dans cet ordre, mais le flux va de droite à gauche : <strong>A → P → E</strong>.<br>
+    • <strong>A</strong> = <em>A</em>minoacyl = entrée du nouvel ARNt chargé.<br>
+    • <strong>P</strong> = <em>P</em>eptidyl = ARNt portant la chaîne en croissance.<br>
+    • <strong>E</strong> = <em>E</em>xit = ARNt vide qui sort.
+  </div>
+
+  <h3 class="subsection-title">Les 3 phases de la traduction</h3>
+
+  <ol>
+    <li><strong>Initiation</strong> — la petite sous-unité du ribosome se fixe à l'ARNm, scanne jusqu'au premier <strong>codon AUG</strong> (start). Un ARNt initiateur portant la <strong>méthionine</strong> se positionne. La grande sous-unité s'assemble.</li>
+    <li><strong>Élongation</strong> — répétition cyclique :
+      <ul>
+        <li>Un nouvel ARNt chargé entre dans le site <strong>A</strong> (son anticodon s'apparie au codon).</li>
+        <li>Une <strong>liaison peptidique</strong> se forme entre l'acide aminé du site P et celui du site A.</li>
+        <li>Le ribosome <strong>glisse de 3 nucléotides</strong> (translocation). L'ARNt qui était en P passe en E (et sort), celui qui était en A passe en P.</li>
+      </ul>
+    </li>
+    <li><strong>Terminaison</strong> — quand le ribosome rencontre un codon STOP (UAA, UAG ou UGA), aucun ARNt ne s'apparie. Des facteurs de terminaison libèrent le polypeptide. Le ribosome se dissocie en ses deux sous-unités.</li>
+  </ol>
+
+  <h3 class="subsection-title">Une particularité importante : la liaison peptidique est faite par un ARN</h3>
+
+  <p>La liaison peptidique entre acides aminés est catalysée par la <strong>peptidyl transférase</strong>, qui est une <strong>activité enzymatique de l'ARN ribosomal (ARNr)</strong>, pas d'une protéine. C'est un <strong>ribozyme</strong> (ARN catalytique).</p>
+
+  <p>Cette découverte (1980) a été révolutionnaire : elle suggère que la vie primitive était basée sur l'<strong>ARN</strong> (« monde à ARN ») avant l'apparition de l'ADN et des protéines.</p>
+
+  <div class="piege">
+    <span class="label">⚠️ Piège (Q4-2024)</span>
+    La traduction <strong>n'est pas exclusive aux eucaryotes ni au cytoplasme</strong>. Elle existe :<br>
+    • dans le cytoplasme des eucaryotes ✅<br>
+    • dans le cytoplasme des procaryotes ✅<br>
+    • dans les <strong>mitochondries</strong> (ribosomes 70S internes) ✅<br>
+    • dans les <strong>chloroplastes</strong> (ribosomes 70S internes) ✅<br>
+    Donc la traduction est ubiquitaire.
+  </div>
+
+  <h3 class="subsection-title">Polysomes (= polyribosomes)</h3>
+
+  <p>Un même ARNm peut être lu <strong>simultanément par plusieurs ribosomes</strong> qui se suivent. L'ensemble est appelé <strong>polysome</strong>. Cela permet de produire plusieurs copies d'une même protéine très rapidement.</p>
+
+  <div class="mnemo">
+    <span class="label">🧠 Mnémo polysomes (Q8-2025)</span>
+    <strong>« POLYSOMES = PARTOUT OÙ IL Y A TRADUCTION »</strong> — cytosol eucaryote, cytoplasme procaryote, mitochondries, chloroplastes. Pas exclusif aux eucaryotes.
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 6. LES MUTATIONS                                             -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 6 · Quand ça déraille</div>
+  <h2 class="section-title">Les mutations</h2>
+
+  <p>Une <strong>mutation</strong> est une modification de la séquence d'ADN. Elle peut être <em>spontanée</em> (erreur de réplication) ou <em>induite</em> (UV, radiations, mutagènes chimiques). Deux grandes familles :</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th></th>
+        <th>Mutations chromosomiques</th>
+        <th>Mutations ponctuelles (géniques)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Échelle</strong></td>
+        <td>Chromosome entier ou grande portion</td>
+        <td>Un seul nucléotide (ou quelques-uns)</td>
+      </tr>
+      <tr>
+        <td><strong>Quand ?</strong></td>
+        <td>Lors des <strong>divisions cellulaires</strong> (mitose, méiose)</td>
+        <td>Lors de la <strong>réplication de l'ADN</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Exemples</strong></td>
+        <td>Trisomie 21, syndrome de Turner (XO), translocations, délétions</td>
+        <td>Mucoviscidose, drépanocytose, Huntington</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 class="subsection-title">⭐ Les mutations ponctuelles en détail</h3>
+
+  <p>Deux sous-types de mutations ponctuelles, avec des conséquences très différentes :</p>
+
+  <h4 class="minor-title">A. Mutations de substitution</h4>
+
+  <p>Un nucléotide est <strong>remplacé</strong> par un autre. Selon l'effet sur la protéine :</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Effet sur le codon</th>
+        <th>Effet sur la protéine</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="silence">
+        <td><strong>Silencieuse</strong> (synonyme)</td>
+        <td>Codon différent mais même acide aminé (grâce à la redondance du code)</td>
+        <td><strong>Aucun</strong> changement</td>
+      </tr>
+      <tr class="fauxsens">
+        <td><strong>Faux-sens</strong></td>
+        <td>Codon différent → <strong>autre</strong> acide aminé</td>
+        <td>Un acide aminé est remplacé par un autre. Conséquence variable selon l'acide aminé concerné.</td>
+      </tr>
+      <tr class="nonsens">
+        <td><strong>Non-sens</strong></td>
+        <td>Création d'un <strong>codon STOP</strong> prématuré</td>
+        <td><strong>Protéine tronquée</strong>, presque toujours non fonctionnelle.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h4 class="minor-title">B. Mutations de phase (décalage du cadre)</h4>
+
+  <p>Un ou plusieurs nucléotides sont <strong>ajoutés</strong> ou <strong>retirés</strong> :</p>
+
+  <ul>
+    <li><strong>Addition (insertion)</strong> — un nucléotide en plus.</li>
+    <li><strong>Délétion</strong> — un nucléotide en moins.</li>
+  </ul>
+
+  <p>Si le nombre ajouté/retiré <em>n'est pas un multiple de 3</em>, tout le <strong>cadre de lecture</strong> est décalé après la mutation. Conséquences <strong>catastrophiques</strong> : tous les acides aminés en aval sont changés, et un STOP apparaît souvent prématurément.</p>
+
+  <div class="mnemo">
+    <span class="label">🧠 Mnémo mutations</span>
+    <strong>« SI · FAUX · NON »</strong> — 3 types de substitution :<br>
+    • <strong>SI</strong>lencieuse → rien ne change.<br>
+    • <strong>FAUX</strong>-sens → 1 acide aminé change.<br>
+    • <strong>NON</strong>-sens → STOP prématuré → protéine tronquée.<br><br>
+    Et pour les <strong>mutations de phase</strong> : addition/délétion → décalage du cadre → tout est cassé en aval.
+  </div>
+
+  <h3 class="subsection-title">Conséquences cliniques</h3>
+
+  <p style="background:var(--code-bg); padding:12px 18px; border-radius:4px; font-size:14.5px;">
+    💡 <strong>Application clinique</strong> : la <strong>drépanocytose</strong> est une mutation faux-sens classique. Une seule substitution sur le gène de la β-globine (GAG → GTG) remplace un glutamate par une valine en position 6, ce qui modifie la forme de l'hémoglobine et déforme les globules rouges en faucille. Une seule lettre changée = maladie héréditaire grave.
+  </p>
+</section>
+
+<!-- ============================================================ -->
+<!-- 7. ANTIBIOTIQUES                                             -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 7 · Inhibiteurs ciblés</div>
+  <h2 class="section-title">Antibiotiques inhibant la synthèse des protéines</h2>
+
+  <p>Plusieurs antibiotiques exploitent les étapes de la synthèse protéique pour tuer les bactéries. Deux exemples sont régulièrement testés :</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th></th>
+        <th>Puromycine</th>
+        <th>Actinomycine D</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Cible</strong></td>
+        <td><strong>Traduction</strong></td>
+        <td><strong>Transcription</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Mécanisme</strong></td>
+        <td>Analogue structural d'un ARNt aminoacylé. Se lie au site A du ribosome, accepte la chaîne peptidique mais provoque sa <strong>libération prématurée</strong>.</td>
+        <td>S'intercale dans l'ADN entre les bases C et G. Bloque l'<strong>ARN polymérase</strong>.</td>
+      </tr>
+      <tr>
+        <td><strong>Effet observé</strong></td>
+        <td>Blocage de la production de <strong>protéines</strong> (phénylalanine ↓). Mais ARN (uracile) toujours produit.</td>
+        <td>Blocage de la production d'<strong>ARN</strong> (uracile ↓). Et donc, indirectement, de protéines aussi (pas d'ARNm).</td>
+      </tr>
+      <tr>
+        <td><strong>Usage</strong></td>
+        <td>Outil de recherche (sélection de cellules transfectées).</td>
+        <td>Chimiothérapie (tumeur de Wilms, sarcome).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="mnemo">
+    <span class="label">🧠 Mnémo CRITIQUE (Q10-2023)</span>
+    <strong>« PURomycine = PROtéine bloquée (traduction) »</strong><br>
+    <strong>« ACTINOmycine = ARN bloqué (transcription = ADN→ARN) »</strong><br>
+    Astuce : « PURO » comme « PRotéine » (les 2 commencent par PR), « ACTINO » comme « ADN/ARN » (intercalant dans l'ADN).
+  </div>
+
+  <div class="piege">
+    <span class="label">⚠️ Piège classique (Q10-2023)</span>
+    Si un graphique montre :<br>
+    • <strong>Uracile (ARN) qui monte + Phénylalanine (protéine) plate</strong> → c'est la <strong>puromycine</strong> (traduction bloquée seule).<br>
+    • <strong>Uracile (ARN) plate + Phénylalanine (protéine) plate</strong> → c'est l'<strong>actinomycine</strong> (transcription bloquée → tout s'arrête).<br>
+    Ne pas inverser !
+  </div>
+
+  <p style="font-size:14.5px;">D'autres antibiotiques visent les ribosomes <strong>70S spécifiques aux bactéries</strong> sans toucher les ribosomes 80S humains : aminosides (gentamicine), tétracyclines, macrolides (érythromycine), chloramphénicol. Cette spécificité explique pourquoi ils sont efficaces et peu toxiques.</p>
+
+  <div class="auto-quiz">
+    <strong>Auto-quiz §1-7</strong> · 1) Quel est le sens de lecture du brin matrice ADN ? — 2) Quel est le codon initiateur ? Quels sont les 3 codons STOP ? — 3) Quelle est la différence entre code génétique et séquence génétique ? — 4) Que fait la puromycine ? L'actinomycine ? — 5) Comment s'appelle une mutation qui crée un STOP prématuré ?
+    <br><em>Réponses : 1) 3'→5' — 2) AUG / UAA, UAG, UGA — 3) le code est universel et invariant, la séquence varie ; une mutation modifie la séquence pas le code — 4) puromycine bloque la traduction, actinomycine bloque la transcription — 5) mutation non-sens.</em>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SYNTHÈSE                                                     -->
+<!-- ============================================================ -->
+<div class="synthese">
+  <h4>📌 Synthèse — Les 14 points à retenir</h4>
+  <ul>
+    <li><strong>Dogme central</strong> : ADN → ARN → Protéine. Transcription (noyau) puis traduction (cytoplasme).</li>
+    <li><strong>Transcription</strong> : ARN polymérase, brin matrice lu 3'→5', ARN écrit 5'→3'. <strong>« 3 lit, 5 écrit »</strong>.</li>
+    <li><strong>Complémentarité ADN-ARN</strong> : A→<strong>U</strong> (et non T), T→A, G↔C. Pour compter les U dans l'ARN, on compte les A du brin matrice.</li>
+    <li><strong>Épissage</strong> : élimine les introns, raccorde les exons (eucaryotes seulement).</li>
+    <li><strong>3 ARN</strong> : ARNm (message), ARNr (ribosomes, fait dans le nucléole), ARNt (transporte les acides aminés).</li>
+    <li><strong>ARN partout</strong> sauf dans le <strong>Golgi</strong> (Q20-2022).</li>
+    <li><strong>Code génétique</strong> : universel, redondant (= dégénéré), non-ambigu. <strong>« CODE = DICTIONNAIRE INVARIANT »</strong>.</li>
+    <li><strong>AUG</strong> = start (méthionine). <strong>UAA, UAG, UGA</strong> = STOP. 64 codons pour 20 acides aminés.</li>
+    <li><strong>Isoaccepteurs</strong> : plusieurs ARNt par acide aminé (sauf Met et Trp). Ne pas dire « 1 a.a. = 1 ARNt ».</li>
+    <li><strong>Traduction</strong> : ribosome lit l'ARNm 5'→3', synthétise le polypeptide N-ter → C-ter.</li>
+    <li><strong>Sites du ribosome</strong> : <strong>A</strong> (entrée) → <strong>P</strong> (peptide en croissance) → <strong>E</strong> (sortie).</li>
+    <li><strong>Liaison peptidique</strong> catalysée par un <strong>ribozyme</strong> (ARN ribosomal, peptidyl transférase).</li>
+    <li><strong>Mutations</strong> : chromosomiques (en division) vs ponctuelles (en réplication). <strong>« SI · FAUX · NON »</strong> pour les substitutions. Phase = addition/délétion → décalage du cadre.</li>
+    <li><strong>Antibiotiques</strong> : <strong>PURomycine = PROtéine bloquée (traduction)</strong> ; <strong>ACTINOmycine = ARN bloqué (transcription)</strong>.</li>
+  </ul>
+</div>
+
+<!-- ============================================================ -->
+<!-- QCM                                                          -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 8 · Validation</div>
+  <h2 class="section-title">QCM d'application</h2>
+
+  <h3 class="subsection-title">Questions ARES de référence (7 occurrences !)</h3>
+  <div>
+    <span class="qcm-pill">Q3-2022 (décodage AUG → STOP)</span>
+    <span class="qcm-pill">Q17-2022 (code vs séquence)</span>
+    <span class="qcm-pill">Q20-2022 (ARN compartiments)</span>
+    <span class="qcm-pill">Q26-2022 (comptage U)</span>
+    <span class="qcm-pill">Q10-2023 (puromycine/actinomycine)</span>
+    <span class="qcm-pill">Q4-2024 (traduction mitochondrie)</span>
+    <span class="qcm-pill">Q10-2025 (isoaccepteurs)</span>
+  </div>
+  <p style="margin-top:12px; font-size:14px;">→ <strong>7 questions sur 4 ans</strong> = quasi certain qu'A8 tombera en 2026. Demande-moi la correction de n'importe laquelle, particulièrement Q10-2023 (graphiques) et Q26-2022 (calcul).</p>
+
+  <h3 class="subsection-title">QCM nouveaux (rédigés sur le modèle ARES)</h3>
+
+  <div class="qcm">
+    <div class="qcm-header">QCM A8-N1 · ⭐⭐⭐</div>
+    <p class="qcm-question">Le brin matrice d'un fragment d'ADN s'écrit : 3'-TACGTAACCAGT-5'. Quelle est la séquence d'ARNm produite ?</p>
+    <ol class="qcm-options">
+      <li>5'-AUGCAUUGGUCA-3'</li>
+      <li>3'-AUGCAUUGGUCA-5'</li>
+      <li>5'-TACGTAACCAGT-3'</li>
+      <li>5'-UACGUAACCAGU-3'</li>
+    </ol>
+    <div class="qcm-answer">
+      <strong>Réponse : A — 5'-AUGCAUUGGUCA-3'.</strong>
+      Le brin matrice est lu 3'→5'. L'ARN est synthétisé 5'→3' par complémentarité antiparallèle. T→A, A→U, C→G, G→C.
+      Brin matrice : 3'-T-A-C-G-T-A-A-C-C-A-G-T-5'<br>
+      ARN produit  : 5'-A-U-G-C-A-U-U-G-G-U-C-A-3'<br>
+      B faux : sens d'écriture inversé (l'ARN s'écrit 5'→3').
+      C faux : c'est juste la copie du brin matrice (sans complémentarité).
+      D faux : T n'a pas été remplacé par A (et n'est plus une base de l'ARN de toute façon).
+    </div>
+  </div>
+
+  <div class="qcm">
+    <div class="qcm-header">QCM A8-N2 · ⭐⭐⭐</div>
+    <p class="qcm-question">On considère un ARNm dont la séquence est : 5'-AUGGCUAAGUGAUUUAAA-3'. Combien d'acides aminés contient le polypeptide produit (en incluant la méthionine initiatrice) ?</p>
+    <ol class="qcm-options">
+      <li>3 acides aminés</li>
+      <li>4 acides aminés</li>
+      <li>5 acides aminés</li>
+      <li>6 acides aminés</li>
+    </ol>
+    <div class="qcm-answer">
+      <strong>Réponse : A — 3 acides aminés.</strong>
+      Lecture par triplets en 5'→3' à partir d'AUG :<br>
+      AUG (Met) — GCU (Ala) — AAG (Lys) — <strong>UGA = STOP</strong> → arrêt.<br>
+      Le polypeptide a donc 3 acides aminés (Met-Ala-Lys). UGA est un codon STOP, il n'est pas traduit. Tout ce qui suit (UUUAAA) est ignoré.
+      <em>Piège B/C/D : continuer à traduire après le STOP, ou inclure le STOP comme acide aminé.</em>
+    </div>
+  </div>
+
+  <div class="qcm">
+    <div class="qcm-header">QCM A8-N3 · ⭐⭐⭐⭐</div>
+    <p class="qcm-question">Une mutation ponctuelle de substitution touche le 4<sup>e</sup> nucléotide d'un gène. Le codon AUG (Met) en position 2 est inchangé, mais le codon GCC (Ala) en position 2 devient GAC (Asp). De quel type de mutation s'agit-il ?</p>
+    <ol class="qcm-options">
+      <li>Mutation silencieuse (synonyme)</li>
+      <li>Mutation faux-sens</li>
+      <li>Mutation non-sens</li>
+      <li>Mutation de phase (délétion)</li>
+    </ol>
+    <div class="qcm-answer">
+      <strong>Réponse : B — mutation faux-sens.</strong>
+      L'acide aminé a changé : alanine (Ala) → aspartate (Asp). Un acide aminé est remplacé par un autre, ce qui correspond à la définition d'une <strong>mutation faux-sens</strong>. La protéine produite aura un acide aminé différent à cette position, ce qui peut affecter sa fonction (ex : drépanocytose).
+      A faux : si l'acide aminé n'avait pas changé malgré la modification du codon, ce serait silencieuse.
+      C faux : non-sens = création d'un STOP. Ici le nouveau codon (GAC) code toujours un acide aminé.
+      D faux : substitution, pas addition/délétion. Aucun décalage de cadre.
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- POUR ALLER PLUS LOIN                                         -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 9 · Approfondissement</div>
+  <h2 class="section-title">Pour aller plus loin</h2>
+
+  <div class="ressources">
+    <strong>Vidéos et animations (priorité)</strong>
+    • <strong>Hans Bio</strong> — « Transcription expliquée » + « La traduction étape par étape » ⭐ <em>indispensable</em>.<br>
+    • <strong>Khan Academy</strong> — section « Translation » avec animation interactive du ribosome.<br>
+    • <strong>DNALC (DNA Learning Center)</strong> — animations 3D de la traduction.<br>
+    • <strong>HHMI BioInteractive</strong> — animations sur le code génétique et les mutations.<br>
+  </div>
+
+  <div class="ressources" style="margin-top:14px;">
+    <strong>Lectures</strong>
+    • PDF UCL Bio Module A — chapitre 4 « Synthèse des protéines ».<br>
+    • <strong>Article INSERM</strong> — « Antibiotiques inhibant la synthèse protéique ».<br>
+  </div>
+
+  <div class="ressources" style="margin-top:14px;">
+    <strong>Stratégie de révision A8 (2 séances de 90 min)</strong>
+    • <strong>Séance 1 — Transcription + Code génétique (90 min)</strong> : lecture des § 1 à 4, Hans Bio sur la transcription, exercice de calcul de complémentarité ADN-ARN, exercice de comptage de bases.<br>
+    • <strong>Séance 2 — Traduction + Mutations + Antibiotiques (90 min)</strong> : lecture des § 5 à 7, Hans Bio sur la traduction, refaire les 7 QCM ARES + 3 nouveaux ci-dessus chronométrés (60 s par question).<br>
+    • <strong>Astuce mémoire</strong> : refaire à la main le schéma du ribosome avec les 3 sites E/P/A, et le tableau des 3 types de mutations de substitution. Reproduction = mémorisation profonde.<br>
+    • <strong>Tu as bouclé tout le Module A !</strong> Avec les 8 cours (A1 à A8), tu couvres les <strong>32 questions sur 58 des annales</strong> (55 % du concours).
+  </div>
+</section>
+
+<hr class="fancy">
+
+<p style="text-align:center; color:var(--muted); font-size:13px; margin-top:30px;">
+  <em>Cours A8 · Synthèse des protéines et mutations — Coach pédagogique ARES Bio 2026<br>
+  Sous-thème CRITIQUE #2 du Module A. Sources : PDFs UCL Bio Module A, rapport stratégique 2022–2025, BDD QCM ARES.</em>
+</p>
+
+</div>
+</body>
+</html>

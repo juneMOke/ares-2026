@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QCM J12 — Vocabulaire de la génétique | ARES 2026</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #FAFAF7; --bg-card: #FFFFFF; --bg-soft: #F1EFE8;
+    --ink: #1F1F1D; --ink-soft: #4A4A47; --muted: #8A8A85;
+    --line: rgba(0,0,0,0.08);
+    --primary: #2E75B6; --primary-soft: #E6F1FB;
+    --success: #1D9E75; --success-bg: #E1F5EE; --success-deep: #04342C;
+    --error: #D14545; --error-bg: #FCEBEB; --error-deep: #501313;
+    --warn: #BA7517; --warn-bg: #FAEEDA;
+    --mnemo: #534AB7; --mnemo-bg: #EEEDFE;
+    --font-display: Georgia, 'Times New Roman', serif;
+    --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    --radius: 12px; --radius-sm: 8px;
+    --shadow: 0 2px 8px rgba(0,0,0,0.06), 0 12px 32px rgba(0,0,0,0.06);
+  }
+  body { font-family: var(--font-body); color: var(--ink); background: var(--bg); line-height: 1.6; min-height: 100vh; }
+  header { background: linear-gradient(135deg, #0F6E56 0%, #185FA5 100%); color: white; padding: 36px 24px; text-align: center; }
+  header h1 { font-family: var(--font-display); font-size: clamp(28px, 4vw, 40px); font-weight: 700; }
+  header .subtitle { opacity: 0.85; margin-top: 6px; font-size: 15px; }
+  main { max-width: 820px; margin: 0 auto; padding: 32px 20px 80px; }
+  .progress-wrap { background: var(--bg-card); border-radius: var(--radius); padding: 20px 24px; margin-bottom: 24px; box-shadow: var(--shadow); position: sticky; top: 16px; z-index: 10; }
+  .progress-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .progress-label { font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); font-weight: 600; }
+  .progress-stats { display: flex; gap: 16px; font-size: 14px; font-weight: 500; }
+  .stat-good { color: var(--success); }
+  .stat-bad { color: var(--error); }
+  .stat-skip { color: var(--muted); }
+  .progress-bar { height: 6px; background: var(--bg-soft); border-radius: 3px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--mnemo), var(--success)); transition: width 0.4s ease; width: 0%; }
+  .question { background: var(--bg-card); border-radius: var(--radius); padding: 28px 32px; margin-bottom: 24px; box-shadow: var(--shadow); border-left: 4px solid var(--ink); transition: border-color 0.3s; }
+  .question.answered-correct { border-left-color: var(--success); }
+  .question.answered-wrong { border-left-color: var(--error); }
+  .question.answered-skipped { border-left-color: var(--warn); }
+  .q-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; gap: 12px; }
+  .q-number { background: var(--ink); color: white; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; flex-shrink: 0; font-size: 14px; }
+  .q-text { font-size: 17px; font-weight: 500; color: var(--ink); line-height: 1.5; }
+  .q-text code { background: var(--bg-soft); padding: 2px 6px; border-radius: 4px; font-size: 15px; font-family: monospace; }
+  .options { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+  .option { display: flex; align-items: flex-start; gap: 14px; padding: 14px 18px; border: 2px solid var(--line); border-radius: var(--radius-sm); background: var(--bg-card); cursor: pointer; transition: all 0.15s ease; font-size: 15px; color: var(--ink-soft); }
+  .option:hover:not(.disabled) { border-color: var(--mnemo); background: var(--mnemo-bg); color: var(--ink); }
+  .option.disabled { cursor: not-allowed; pointer-events: none; }
+  .option-letter { width: 28px; height: 28px; border-radius: 50%; background: var(--bg-soft); color: var(--ink); display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 13px; flex-shrink: 0; }
+  .option-text { flex: 1; line-height: 1.45; }
+  .option-text code { background: rgba(0,0,0,0.05); padding: 1px 5px; border-radius: 3px; font-family: monospace; }
+  .option.correct { border-color: var(--success); background: var(--success-bg); color: var(--success-deep); }
+  .option.correct .option-letter { background: var(--success); color: white; }
+  .option.wrong { border-color: var(--error); background: var(--error-bg); color: var(--error-deep); }
+  .option.wrong .option-letter { background: var(--error); color: white; }
+  .actions { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+  .btn { padding: 10px 18px; border: none; border-radius: var(--radius-sm); font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer; transition: all 0.15s; }
+  .btn-skip { background: var(--bg-soft); color: var(--ink-soft); }
+  .btn-skip:hover { background: var(--warn-bg); color: var(--warn); }
+  .btn-skip:disabled { opacity: 0.4; cursor: not-allowed; }
+  .feedback { margin-top: 18px; padding: 18px 22px; border-radius: var(--radius-sm); border-left: 4px solid; font-size: 14.5px; line-height: 1.6; display: none; animation: slideIn 0.3s ease; }
+  .feedback.show { display: block; }
+  @keyframes slideIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+  .feedback-header { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; margin-bottom: 10px; }
+  .feedback-correct { background: var(--success-bg); border-color: var(--success); color: var(--success-deep); }
+  .feedback-wrong { background: var(--error-bg); border-color: var(--error); color: var(--error-deep); }
+  .feedback-skip { background: var(--warn-bg); border-color: var(--warn); color: #5C3909; }
+  .feedback-trap { background: rgba(255,255,255,0.6); padding: 10px 14px; border-radius: 6px; margin-top: 12px; font-size: 13.5px; border-left: 3px solid var(--mnemo); }
+  .feedback-trap::before { content: "🪤 Piège : "; font-weight: 600; color: var(--mnemo); }
+  .breakdown { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(0,0,0,0.1); }
+  .breakdown-title { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: inherit; opacity: 0.7; margin-bottom: 10px; font-weight: 600; }
+  .breakdown-item { display: flex; gap: 10px; padding: 8px 0; font-size: 13.5px; line-height: 1.5; }
+  .breakdown-letter { font-weight: 700; flex-shrink: 0; width: 22px; }
+  .final-card { background: var(--bg-card); border-radius: var(--radius); padding: 40px; box-shadow: var(--shadow); text-align: center; display: none; margin-top: 32px; }
+  .final-card.show { display: block; }
+  .final-card h2 { font-family: var(--font-display); font-size: 32px; margin-bottom: 12px; }
+  .score-big { font-family: var(--font-display); font-size: 72px; font-weight: 700; margin: 20px 0; line-height: 1; }
+  .score-out-of { font-size: 24px; color: var(--muted); font-weight: 400; }
+  .score-points { font-size: 16px; color: var(--ink-soft); margin-bottom: 24px; }
+  .score-points strong { font-size: 22px; color: var(--ink); }
+  .verdict { display: inline-block; padding: 8px 20px; border-radius: 999px; font-weight: 600; margin-bottom: 24px; }
+  .verdict-excellent { background: var(--success-bg); color: var(--success-deep); }
+  .verdict-good { background: var(--primary-soft); color: #0C447C; }
+  .verdict-medium { background: var(--warn-bg); color: #5C3909; }
+  .verdict-low { background: var(--error-bg); color: var(--error-deep); }
+  .breakdown-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 14px; margin: 28px 0; }
+  .stat-card { padding: 16px; border-radius: var(--radius-sm); background: var(--bg-soft); }
+  .stat-num { font-size: 32px; font-weight: 700; line-height: 1; }
+  .stat-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-top: 4px; font-weight: 600; }
+  .restart-btn { background: var(--ink); color: white; padding: 14px 32px; font-size: 15px; font-weight: 600; border-radius: var(--radius-sm); border: none; cursor: pointer; margin-top: 12px; }
+  .intro { background: var(--bg-card); border-radius: var(--radius); padding: 28px 32px; margin-bottom: 24px; box-shadow: var(--shadow); border-left: 4px solid var(--mnemo); }
+  .intro h2 { font-family: var(--font-display); font-size: 22px; margin-bottom: 12px; }
+  .intro ul { margin-left: 20px; margin-top: 8px; }
+  .intro li { margin: 4px 0; font-size: 14.5px; }
+  .intro strong { color: var(--mnemo); }
+  @media (max-width: 600px) {
+    .question { padding: 22px 20px; }
+    .option { padding: 12px 14px; font-size: 14px; }
+    .score-big { font-size: 56px; }
+  }
+</style>
+</head>
+<body>
+<style>
+.ares-nav{position:sticky;top:0;z-index:99999;background:rgba(255,255,255,0.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,0,0,0.09);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;}
+.ares-nav-inner{max-width:1100px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.ares-nav-home{font-weight:700;font-size:15px;color:#1F1F1D;text-decoration:none;letter-spacing:-0.01em;}
+.ares-nav-links{display:flex;gap:4px;flex-wrap:wrap;}
+.ares-nav-links a{font-size:13.5px;font-weight:600;color:#4A4A47;text-decoration:none;padding:6px 14px;border-radius:999px;transition:all .15s ease;}
+.ares-nav-links a:hover{background:rgba(0,0,0,0.06);color:#1F1F1D;}
+.ares-nav-links a.active{background:#1F1F1D;color:#fff;}
+@media (max-width:600px){.ares-nav-inner{padding:8px 16px;}.ares-nav-home{font-size:14px;}.ares-nav-links a{padding:5px 10px;font-size:12.5px;}}
+</style>
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="../../index.html">🧬 Biologie · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../../../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <a href="../../index.html">Accueil</a>
+    <a href="../../Module%20A/Th%C3%A9orie/index/Index.html">Module A</a>
+    <a href="index.html" class="active">Module B</a>
+    <a href="../../Module%20C/Theory/index.html">Module C</a>
+  </div>
+</div></nav>
+
+
+<header>
+  <h1>QCM J12 — Vocabulaire de la génétique</h1>
+  <div class="subtitle">15 questions style ARES · Module B · Concours 2026</div>
+</header>
+
+<main>
+
+<div class="intro">
+  <h2>📌 Avant de commencer</h2>
+  <p><strong>Format ARES :</strong> 1 seule bonne réponse par question.</p>
+  <p><strong>Barème :</strong> +1 point bonne réponse · −0,33 mauvaise réponse · 0 sans réponse</p>
+  <ul>
+    <li>Tu hésites sans aucune intuition ? <strong>Passe</strong> (espérance = 0)</li>
+    <li>Tu peux éliminer 2 propositions ? <strong>Réponds</strong> (espérance = +0,33)</li>
+    <li>Méfie-toi des inversions homo/hétéro, dominant/récessif, autosome/gonosome</li>
+  </ul>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-top">
+    <span class="progress-label">Progression</span>
+    <div class="progress-stats">
+      <span class="stat-good">✓ <span id="countGood">0</span></span>
+      <span class="stat-bad">✗ <span id="countBad">0</span></span>
+      <span class="stat-skip">– <span id="countSkip">0</span></span>
+    </div>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+</div>
+
+<div id="questions"></div>
+
+<div class="final-card" id="finalCard">
+  <h2>🎯 Résultats</h2>
+  <div class="verdict" id="verdict"></div>
+  <div class="score-big"><span id="scoreGood">0</span><span class="score-out-of">/15</span></div>
+  <div class="score-points">Score ARES : <strong id="scorePoints">0</strong> points</div>
+  <div class="breakdown-stats">
+    <div class="stat-card"><div class="stat-num" style="color:var(--success);" id="finalGood">0</div><div class="stat-label">Bonnes</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:var(--error);" id="finalBad">0</div><div class="stat-label">Mauvaises</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:var(--muted);" id="finalSkip">0</div><div class="stat-label">Passées</div></div>
+  </div>
+  <p id="advice" style="color:var(--ink-soft); font-size:15px; max-width:520px; margin:0 auto;"></p>
+  <button class="restart-btn" onclick="location.reload()">🔄 Refaire le QCM</button>
+</div>
+
+</main>
+
+<script>
+const QUESTIONS = [
+  {
+    q: "Une <strong>espèce</strong> se définit comme :",
+    options: [
+      "Un ensemble d'individus génétiquement identiques",
+      "Un ensemble d'individus pouvant se reproduire entre eux et donner une descendance fertile",
+      "Un ensemble d'individus partageant le même habitat",
+      "Un ensemble d'individus de même taille et même apparence"
+    ],
+    correct: 1,
+    explain: {
+      correct: "Définition rigoureuse : 2 critères INDISPENSABLES — interfécondité ET descendance elle-même féconde.",
+      a: "Faux : les individus d'une même espèce sont génétiquement DIFFÉRENTS (variabilité intraspécifique).",
+      c: "Faux : des espèces différentes peuvent partager un habitat (chêne, écureuil, pic vert dans une forêt).",
+      d: "Faux : la variabilité intraspécifique inclut taille, apparence, etc."
+    },
+    trap: "Le mulet (cheval × âne) est viable mais STÉRILE → cheval et âne sont 2 espèces différentes. La fécondité de la descendance est le critère qui tranche."
+  },
+  {
+    q: "Parmi ces caractères, lequel est <strong>acquis</strong> (non héréditaire) ?",
+    options: [
+      "Le groupe sanguin ABO",
+      "La couleur naturelle des yeux",
+      "Le bronzage estival",
+      "La forme du lobe d'oreille"
+    ],
+    correct: 2,
+    explain: {
+      correct: "Le bronzage dépend de l'EXPOSITION au soleil → caractère ACQUIS (environnemental).",
+      a: "Faux : le groupe sanguin est déterminé par les gènes → INNÉ.",
+      b: "Faux : la couleur naturelle (avant teinture) est génétique → INNÉ.",
+      d: "Faux : la forme du lobe d'oreille est un caractère héréditaire classique → INNÉ."
+    },
+    trap: "Confusion possible : 'naturelle' = génétique (inné), pas teinté/modifié. Le mot 'naturel' est ton indice."
+  },
+  {
+    q: "Un caractère qui varie de manière <strong>continue</strong> (quantitatif) est :",
+    options: [
+      "Le groupe sanguin ABO",
+      "Le sexe biologique (mâle/femelle)",
+      "La taille adulte d'un individu",
+      "La présence ou non de la mucoviscidose"
+    ],
+    correct: 2,
+    explain: {
+      correct: "La taille forme un CONTINUUM : 1m70, 1m71, 1m72... Toutes les valeurs intermédiaires existent.",
+      a: "Faux : groupes sanguins = 4 classes nettes (A, B, AB, O) → DISCONTINU.",
+      b: "Faux : 2 classes (mâle/femelle) → DISCONTINU.",
+      d: "Faux : malade ou sain → DISCONTINU (qualitatif binaire)."
+    },
+    trap: "Test du 'presque' : peut-on être 'presque A' ? Non → discontinu. Peut-on faire 1m70,5 ? Oui → continu."
+  },
+  {
+    q: "Un <strong>allèle</strong> est :",
+    options: [
+      "Un fragment de chromosome",
+      "Une version d'un gène",
+      "Une protéine codée par un gène",
+      "Une cellule reproductrice"
+    ],
+    correct: 1,
+    explain: {
+      correct: "Définition à connaître par cœur : un allèle est une VERSION (variante) d'un gène.",
+      a: "Faux : c'est plutôt la définition d'un locus ou d'un fragment d'ADN.",
+      c: "Faux : la protéine est le PRODUIT du gène, pas le gène lui-même.",
+      d: "Faux : la cellule reproductrice est le gamète."
+    },
+    trap: "Allèle ≠ gène. Le gène est la 'catégorie' (couleur des yeux), l'allèle est la 'réponse' (bleu, vert, marron)."
+  },
+  {
+    q: "Chez l'humain, le nombre <strong>d'autosomes</strong> par cellule somatique est de :",
+    options: [
+      "22",
+      "23",
+      "44",
+      "46"
+    ],
+    correct: 2,
+    explain: {
+      correct: "22 PAIRES d'autosomes = 44 chromosomes. Plus 2 gonosomes = 46 au total.",
+      a: "Faux : 22 c'est le nombre de PAIRES d'autosomes, pas de chromosomes.",
+      b: "Faux : 23 c'est le nombre total de paires (autosomes + gonosomes).",
+      d: "Faux : 46 c'est le nombre total de chromosomes (autosomes + gonosomes)."
+    },
+    trap: "Lis bien : autosomes seuls (paires 1-22) ou total ? Toujours bien repérer le mot exact (autosomes/gonosomes/total)."
+  },
+  {
+    q: "Chez la pomme de terre, l'allèle <code>R</code> (peau rouge) domine <code>r</code> (peau blanche). Un individu de génotype <code>Rr</code> est :",
+    options: [
+      "Homozygote dominant, peau rouge",
+      "Homozygote récessif, peau blanche",
+      "Hétérozygote, peau rouge",
+      "Hétérozygote, peau blanche"
+    ],
+    correct: 2,
+    explain: {
+      correct: "Rr = 2 allèles différents → HÉTÉROZYGOTE. R domine r → phénotype = peau ROUGE.",
+      a: "Faux : Rr est hétérozygote (2 allèles différents), pas homozygote.",
+      b: "Faux : Rr n'est ni homozygote ni récessif au niveau du phénotype.",
+      d: "Faux : un hétérozygote exprime le DOMINANT (rouge), pas le récessif."
+    },
+    trap: "Règle d'or : un hétérozygote exprime TOUJOURS le dominant (sauf en codominance — voir J15). Ici R domine donc Rr = peau rouge."
+  },
+  {
+    q: "Un <strong>caryotype</strong> doit être réalisé :",
+    options: [
+      "En interphase, lorsque l'ADN est décondensé",
+      "En prophase ou métaphase, lorsque les chromosomes sont visibles",
+      "En anaphase, lorsque les chromatides sœurs se séparent",
+      "Au repos cellulaire (G0)"
+    ],
+    correct: 1,
+    explain: {
+      correct: "Les chromosomes sont condensés et visibles dès la prophase, et parfaitement alignés en métaphase. Mnémo : CaryoMéta.",
+      a: "Faux : en interphase, l'ADN est sous forme de chromatine décondensée → INVISIBLE au microscope optique.",
+      c: "Faux : en anaphase, les chromatides migrent — image trop courte et confuse pour un caryotype propre.",
+      d: "Faux : G0 c'est de l'interphase prolongée, ADN décondensé."
+    },
+    trap: "L'idée-clé : pour VOIR un chromosome individuellement, il doit être condensé. Cela n'arrive qu'en mitose (Pro/Méta surtout). Ce piège fait le lien direct avec le J5."
+  },
+  {
+    q: "Le <strong>génotype</strong> d'un individu :",
+    options: [
+      "Est toujours observable directement à l'œil nu",
+      "Correspond à l'ensemble de ses caractères observables",
+      "Correspond à sa combinaison allélique pour un gène donné",
+      "Change tout au long de la vie selon l'environnement"
+    ],
+    correct: 2,
+    explain: {
+      correct: "Définition à graver : génotype = combinaison allélique (ex : JJ, Jj, jj). C'est la 'carte d'identité génétique' (mnémo : GénoCarte).",
+      a: "Faux : le génotype est CACHÉ. C'est le phénotype qui est observable.",
+      b: "Faux : c'est la définition du PHÉNOTYPE.",
+      d: "Faux : le génotype est STABLE toute la vie (sauf mutations rares)."
+    },
+    trap: "Ne pas confondre : Géno = écrit/caché (carte d'identité), Phéno = visible/observable (selfie)."
+  },
+  {
+    q: "Chez le pois, J (jaune) domine j (vert). Un pois au phénotype <strong>VERT</strong> a forcément le génotype :",
+    options: [
+      "JJ uniquement",
+      "Jj uniquement",
+      "jj uniquement",
+      "JJ ou Jj"
+    ],
+    correct: 2,
+    explain: {
+      correct: "Vert = caractère RÉCESSIF → ne s'exprime que chez l'homozygote récessif (jj). UN seul génotype possible.",
+      a: "Faux : JJ exprimerait le jaune (homozygote dominant).",
+      b: "Faux : Jj exprimerait le jaune (le dominant masque le récessif).",
+      d: "Faux : phénotype récessif = 1 SEUL génotype possible (pas d'ambiguïté)."
+    },
+    trap: "Règle d'or : phénotype RÉCESSIF = 1 seul génotype (sûr). Phénotype DOMINANT = 2 génotypes possibles (ambigu)."
+  },
+  {
+    q: "Chez la souris, N (poil noir) domine n (poil blanc). Une souris au phénotype <strong>NOIR</strong> :",
+    options: [
+      "A obligatoirement le génotype NN",
+      "A obligatoirement le génotype Nn",
+      "Peut avoir le génotype NN ou Nn",
+      "A obligatoirement le génotype nn"
+    ],
+    correct: 2,
+    explain: {
+      correct: "Phénotype dominant (noir) = 2 génotypes possibles (NN homozygote dominant ou Nn hétérozygote). Pour trancher → test-cross.",
+      a: "Faux : Nn donne aussi un phénotype noir (le dominant s'exprime chez l'hétérozygote).",
+      b: "Faux : NN donne aussi un phénotype noir.",
+      d: "Faux : nn donne le phénotype RÉCESSIF (blanc), pas noir."
+    },
+    trap: "PIÈGE ARES MAJEUR : ne JAMAIS conclure 'homozygote dominant' à partir d'un phénotype dominant. Toujours envisager les 2 génotypes possibles."
+  },
+  {
+    q: "Deux <strong>chromosomes homologues</strong> :",
+    options: [
+      "Portent exactement les mêmes allèles",
+      "Portent les mêmes gènes au même locus, mais possiblement avec des allèles différents",
+      "Sont l'un sexuel et l'autre autosomique",
+      "Sont issus du même parent"
+    ],
+    correct: 1,
+    explain: {
+      correct: "Définition rigoureuse : mêmes gènes au même endroit (locus), mais allèles potentiellement différents (un parent peut transmettre J, l'autre j).",
+      a: "Faux : ils portent les mêmes GÈNES, pas forcément les mêmes ALLÈLES (ce serait le cas seulement chez un homozygote).",
+      c: "Faux : un autosome et un gonosome ne sont pas homologues l'un de l'autre.",
+      d: "Faux : un chromosome de chaque paire vient du PÈRE, l'autre de la MÈRE."
+    },
+    trap: "Bien faire la différence : même GÈNE = même information codée (couleur des yeux). Même ALLÈLE = même version (bleu vs marron)."
+  },
+  {
+    q: "Une cellule humaine <strong>haploïde</strong> :",
+    options: [
+      "Contient 46 chromosomes",
+      "Contient 23 chromosomes",
+      "Est une cellule somatique (du corps)",
+      "Contient deux exemplaires de chaque chromosome"
+    ],
+    correct: 1,
+    explain: {
+      correct: "Haploïde = n = 23 chez l'humain. Ce sont les GAMÈTES (spermatozoïdes, ovules) issus de la méiose.",
+      a: "Faux : 46 = diploïde (2n).",
+      c: "Faux : les cellules somatiques sont diploïdes (2n=46). Seuls les gamètes sont haploïdes.",
+      d: "Faux : ça c'est diploïde (2 exemplaires par paire)."
+    },
+    trap: "Pense : haploïde = la moitié = gamète. Diploïde = double = cellule somatique. Mnémo : 'haplo' comme 'à part' (un seul)."
+  },
+  {
+    q: "Lequel de ces caractères est <strong>qualitatif</strong> (variation discontinue) ?",
+    options: [
+      "Le poids corporel",
+      "La pression artérielle",
+      "Le groupe sanguin",
+      "La concentration sanguine en glucose"
+    ],
+    correct: 2,
+    explain: {
+      correct: "Le groupe sanguin a 4 classes NETTES (A/B/AB/O), aucun intermédiaire → QUALITATIF (discontinu).",
+      a: "Faux : continuum de valeurs (50,1 kg, 50,2 kg...) → QUANTITATIF.",
+      b: "Faux : continuum (120/80, 121/81...) → QUANTITATIF.",
+      d: "Faux : valeurs continues (0,9 g/L, 0,95 g/L...) → QUANTITATIF."
+    },
+    trap: "Test du 'presque' : peut-on être presque A ? Non → discontinu/qualitatif. Peut-on peser presque 70 kg ? Oui (69,8 kg) → continu/quantitatif."
+  },
+  {
+    q: "Pour un croisement entre une plante à fleurs <strong>Rouges</strong> (dominant) et une plante à fleurs <strong>blanches</strong> (récessif), la <strong>notation correcte</strong> est :",
+    options: [
+      "R pour rouge, B pour blanc",
+      "R pour rouge, r pour blanc",
+      "B pour rouge (Big), b pour blanc",
+      "X pour rouge, x pour blanc"
+    ],
+    correct: 1,
+    explain: {
+      correct: "Règle officielle : 1ère lettre du caractère DOMINANT, MAJUSCULE = dominant, minuscule = récessif. Donc R / r.",
+      a: "Faux : on ne mélange pas les lettres (B pour blanc serait incohérent).",
+      c: "Faux : on prend la 1ère lettre du DOMINANT (rouge), pas une fantaisie.",
+      d: "Faux : X est réservé au chromosome sexuel, pas à la couleur."
+    },
+    trap: "Erreur classique : vouloir prendre la 1ère lettre du caractère qu'on étudie en premier. NON : toujours la 1ère lettre du caractère DOMINANT."
+  },
+  {
+    q: "Un caryotype <strong>47, XXY</strong> correspond à :",
+    options: [
+      "Une femme normale",
+      "Un homme normal",
+      "Le syndrome de Klinefelter",
+      "Le syndrome de Turner"
+    ],
+    correct: 2,
+    explain: {
+      correct: "47 chromosomes (un de trop) avec XXY = X surnuméraire chez un homme = syndrome de KLINEFELTER.",
+      a: "Faux : femme normale = 46, XX (et 46 chromosomes au total).",
+      b: "Faux : homme normal = 46, XY.",
+      d: "Faux : Turner = 45, X0 (femme avec un seul X)."
+    },
+    trap: "Repérer les syndromes par le caryotype : Klinefelter = +X chez homme (XXY). Turner = -X chez femme (X0). Trisomie 21 = +21 chromosome 21."
+  }
+];
+
+const questionsContainer = document.getElementById('questions');
+const finalCard = document.getElementById('finalCard');
+const progressFill = document.getElementById('progressFill');
+const countGood = document.getElementById('countGood');
+const countBad = document.getElementById('countBad');
+const countSkip = document.getElementById('countSkip');
+
+let stats = { good: 0, bad: 0, skip: 0 };
+
+QUESTIONS.forEach((q, i) => {
+  const div = document.createElement('div');
+  div.className = 'question';
+  div.id = `q-${i}`;
+  const letters = ['A', 'B', 'C', 'D'];
+  div.innerHTML = `
+    <div class="q-header">
+      <div class="q-number">${i+1}</div>
+      <div class="q-text">${q.q}</div>
+    </div>
+    <div class="options">
+      ${q.options.map((opt, j) => `
+        <div class="option" data-q="${i}" data-idx="${j}">
+          <div class="option-letter">${letters[j]}</div>
+          <div class="option-text">${opt}</div>
+        </div>
+      `).join('')}
+    </div>
+    <div class="actions">
+      <button class="btn btn-skip" onclick="skipQuestion(${i})">Passer (0 point)</button>
+    </div>
+    <div class="feedback" id="fb-${i}"></div>
+  `;
+  questionsContainer.appendChild(div);
+});
+
+document.querySelectorAll('.option').forEach(opt => {
+  opt.addEventListener('click', () => {
+    const qi = parseInt(opt.dataset.q);
+    const idx = parseInt(opt.dataset.idx);
+    answerQuestion(qi, idx);
+  });
+});
+
+function answerQuestion(qi, idx) {
+  const q = QUESTIONS[qi];
+  const qDiv = document.getElementById(`q-${qi}`);
+  const opts = qDiv.querySelectorAll('.option');
+  opts.forEach(o => o.classList.add('disabled'));
+  qDiv.querySelector('.btn-skip').disabled = true;
+
+  const isCorrect = idx === q.correct;
+  opts[idx].classList.add(isCorrect ? 'correct' : 'wrong');
+  if (!isCorrect) opts[q.correct].classList.add('correct');
+
+  qDiv.classList.add(isCorrect ? 'answered-correct' : 'answered-wrong');
+
+  const fb = document.getElementById(`fb-${qi}`);
+  const letters = ['A', 'B', 'C', 'D'];
+  const explainKeys = ['a', 'b', 'c', 'd'];
+
+  let breakdownHTML = '<div class="breakdown"><div class="breakdown-title">Détail des propositions</div>';
+  q.options.forEach((_, j) => {
+    if (j === q.correct) {
+      breakdownHTML += `<div class="breakdown-item"><span class="breakdown-letter">${letters[j]}.</span><span><strong>VRAI :</strong> ${q.explain.correct}</span></div>`;
+    } else {
+      breakdownHTML += `<div class="breakdown-item"><span class="breakdown-letter">${letters[j]}.</span><span>${q.explain[explainKeys[j]]}</span></div>`;
+    }
+  });
+  breakdownHTML += '</div>';
+
+  if (isCorrect) {
+    fb.className = 'feedback feedback-correct show';
+    fb.innerHTML = `
+      <div class="feedback-header">✅ Bonne réponse — +1 point</div>
+      <p>${q.explain.correct}</p>
+      ${q.trap ? `<div class="feedback-trap">${q.trap}</div>` : ''}
+      ${breakdownHTML}
+    `;
+    stats.good++;
+  } else {
+    fb.className = 'feedback feedback-wrong show';
+    fb.innerHTML = `
+      <div class="feedback-header">❌ Mauvaise réponse — −0,33 point · La bonne réponse était ${letters[q.correct]}</div>
+      <p><strong>Pourquoi ${letters[q.correct]} :</strong> ${q.explain.correct}</p>
+      ${q.trap ? `<div class="feedback-trap">${q.trap}</div>` : ''}
+      ${breakdownHTML}
+    `;
+    stats.bad++;
+  }
+
+  updateStats();
+  checkComplete();
+}
+
+function skipQuestion(qi) {
+  const q = QUESTIONS[qi];
+  const qDiv = document.getElementById(`q-${qi}`);
+  const opts = qDiv.querySelectorAll('.option');
+  opts.forEach(o => o.classList.add('disabled'));
+  opts[q.correct].classList.add('correct');
+  qDiv.querySelector('.btn-skip').disabled = true;
+  qDiv.classList.add('answered-skipped');
+
+  const fb = document.getElementById(`fb-${qi}`);
+  const letters = ['A', 'B', 'C', 'D'];
+  fb.className = 'feedback feedback-skip show';
+  fb.innerHTML = `
+    <div class="feedback-header">⏭️ Question passée — 0 point</div>
+    <p><strong>La bonne réponse était ${letters[q.correct]} :</strong> ${q.explain.correct}</p>
+    ${q.trap ? `<div class="feedback-trap">${q.trap}</div>` : ''}
+  `;
+  stats.skip++;
+  updateStats();
+  checkComplete();
+}
+
+function updateStats() {
+  countGood.textContent = stats.good;
+  countBad.textContent = stats.bad;
+  countSkip.textContent = stats.skip;
+  const total = stats.good + stats.bad + stats.skip;
+  progressFill.style.width = `${(total / QUESTIONS.length) * 100}%`;
+}
+
+function checkComplete() {
+  const total = stats.good + stats.bad + stats.skip;
+  if (total === QUESTIONS.length) {
+    setTimeout(showFinalCard, 600);
+  }
+}
+
+function showFinalCard() {
+  const score = stats.good - 0.33 * stats.bad;
+  const scoreRound = Math.round(score * 100) / 100;
+  document.getElementById('scoreGood').textContent = stats.good;
+  document.getElementById('scorePoints').textContent = scoreRound;
+  document.getElementById('finalGood').textContent = stats.good;
+  document.getElementById('finalBad').textContent = stats.bad;
+  document.getElementById('finalSkip').textContent = stats.skip;
+
+  const verdict = document.getElementById('verdict');
+  const advice = document.getElementById('advice');
+  const pct = (stats.good / QUESTIONS.length) * 100;
+  if (pct >= 85) {
+    verdict.className = 'verdict verdict-excellent';
+    verdict.textContent = '🌟 Excellent !';
+    advice.textContent = "Tu maîtrises le vocabulaire. Tu peux passer au J13 (lois de Mendel) avec confiance — ton socle est solide.";
+  } else if (pct >= 70) {
+    verdict.className = 'verdict verdict-good';
+    verdict.textContent = '👍 Bon niveau';
+    advice.textContent = "Bon travail. Identifie tes erreurs et refais une session demain matin avant d'attaquer Mendel — la consolidation paye.";
+  } else if (pct >= 50) {
+    verdict.className = 'verdict verdict-medium';
+    verdict.textContent = '⚠️ À consolider';
+    advice.textContent = "Le vocabulaire n'est pas encore solide. Reprends le cours, retravaille tes flashcards et refais ce QCM avant de passer au J13.";
+  } else {
+    verdict.className = 'verdict verdict-low';
+    verdict.textContent = '🔁 À retravailler';
+    advice.textContent = "Sans ce vocabulaire, Mendel sera incompréhensible. Reprends le cours du J12 dès maintenant, fais les exercices, puis refais ce QCM.";
+  }
+  finalCard.classList.add('show');
+  finalCard.scrollIntoView({ behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>

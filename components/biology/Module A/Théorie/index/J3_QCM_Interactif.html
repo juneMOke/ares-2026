@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QCM J3 — Protéines & Acides nucléiques | ARES 2026</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #FAFAF7; --bg-card: #FFFFFF; --bg-soft: #F1EFE8;
+    --ink: #1F1F1D; --ink-soft: #4A4A47; --muted: #8A8A85;
+    --line: rgba(0,0,0,0.08);
+    --primary: #2E75B6; --primary-soft: #E6F1FB;
+    --success: #1D9E75; --success-bg: #E1F5EE; --success-deep: #04342C;
+    --error: #D14545; --error-bg: #FCEBEB; --error-deep: #501313;
+    --warn: #BA7517; --warn-bg: #FAEEDA;
+    --mnemo: #534AB7; --mnemo-bg: #EEEDFE;
+    --font-display: Georgia, 'Times New Roman', serif;
+    --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    --radius: 12px; --radius-sm: 8px;
+    --shadow: 0 2px 8px rgba(0,0,0,0.06), 0 12px 32px rgba(0,0,0,0.06);
+  }
+  body { font-family: var(--font-body); color: var(--ink); background: var(--bg); line-height: 1.6; min-height: 100vh; }
+  header { background: linear-gradient(135deg, #534AB7 0%, #2E75B6 100%); color: white; padding: 36px 24px; text-align: center; }
+  header h1 { font-family: var(--font-display); font-size: clamp(28px, 4vw, 40px); font-weight: 700; }
+  header .subtitle { opacity: 0.85; margin-top: 6px; font-size: 15px; }
+  main { max-width: 820px; margin: 0 auto; padding: 32px 20px 80px; }
+  .progress-wrap { background: var(--bg-card); border-radius: var(--radius); padding: 20px 24px; margin-bottom: 24px; box-shadow: var(--shadow); position: sticky; top: 16px; z-index: 10; }
+  .progress-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .progress-label { font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); font-weight: 600; }
+  .progress-stats { display: flex; gap: 16px; font-size: 14px; font-weight: 500; }
+  .stat-good { color: var(--success); }
+  .stat-bad { color: var(--error); }
+  .stat-skip { color: var(--muted); }
+  .progress-bar { height: 6px; background: var(--bg-soft); border-radius: 3px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--mnemo), var(--success)); transition: width 0.4s ease; width: 0%; }
+  .question { background: var(--bg-card); border-radius: var(--radius); padding: 28px 32px; margin-bottom: 24px; box-shadow: var(--shadow); border-left: 4px solid var(--ink); transition: border-color 0.3s; }
+  .question.answered-correct { border-left-color: var(--success); }
+  .question.answered-wrong { border-left-color: var(--error); }
+  .question.answered-skipped { border-left-color: var(--warn); }
+  .q-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; gap: 12px; }
+  .q-number { background: var(--ink); color: white; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; flex-shrink: 0; font-size: 14px; }
+  .q-text { font-size: 17px; font-weight: 500; color: var(--ink); line-height: 1.5; }
+  .options { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+  .option { display: flex; align-items: flex-start; gap: 14px; padding: 14px 18px; border: 2px solid var(--line); border-radius: var(--radius-sm); background: var(--bg-card); cursor: pointer; transition: all 0.15s ease; font-size: 15px; color: var(--ink-soft); }
+  .option:hover:not(.disabled) { border-color: var(--mnemo); background: var(--mnemo-bg); color: var(--ink); }
+  .option.disabled { cursor: not-allowed; pointer-events: none; }
+  .option-letter { width: 28px; height: 28px; border-radius: 50%; background: var(--bg-soft); color: var(--ink); display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 13px; flex-shrink: 0; }
+  .option-text { flex: 1; line-height: 1.45; }
+  .option.correct { border-color: var(--success); background: var(--success-bg); color: var(--success-deep); }
+  .option.correct .option-letter { background: var(--success); color: white; }
+  .option.wrong { border-color: var(--error); background: var(--error-bg); color: var(--error-deep); }
+  .option.wrong .option-letter { background: var(--error); color: white; }
+  .actions { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+  .btn { padding: 10px 18px; border: none; border-radius: var(--radius-sm); font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer; transition: all 0.15s; }
+  .btn-skip { background: var(--bg-soft); color: var(--ink-soft); }
+  .btn-skip:hover { background: var(--warn-bg); color: var(--warn); }
+  .btn-skip:disabled { opacity: 0.4; cursor: not-allowed; }
+  .feedback { margin-top: 18px; padding: 18px 22px; border-radius: var(--radius-sm); border-left: 4px solid; font-size: 14.5px; line-height: 1.6; display: none; animation: slideIn 0.3s ease; }
+  .feedback.show { display: block; }
+  @keyframes slideIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+  .feedback-header { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; margin-bottom: 10px; }
+  .feedback-correct { background: var(--success-bg); border-color: var(--success); color: var(--success-deep); }
+  .feedback-wrong { background: var(--error-bg); border-color: var(--error); color: var(--error-deep); }
+  .feedback-skip { background: var(--warn-bg); border-color: var(--warn); color: #5C3909; }
+  .feedback-trap { background: rgba(255,255,255,0.6); padding: 10px 14px; border-radius: 6px; margin-top: 12px; font-size: 13.5px; border-left: 3px solid var(--mnemo); }
+  .feedback-trap::before { content: "🪤 Piège : "; font-weight: 600; color: var(--mnemo); }
+  .breakdown { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(0,0,0,0.1); }
+  .breakdown-title { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: inherit; opacity: 0.7; margin-bottom: 10px; font-weight: 600; }
+  .breakdown-item { display: flex; gap: 10px; padding: 8px 0; font-size: 13.5px; line-height: 1.5; }
+  .breakdown-letter { font-weight: 700; flex-shrink: 0; width: 22px; }
+  .final-card { background: var(--bg-card); border-radius: var(--radius); padding: 40px; box-shadow: var(--shadow); text-align: center; display: none; margin-top: 32px; }
+  .final-card.show { display: block; }
+  .final-card h2 { font-family: var(--font-display); font-size: 32px; margin-bottom: 12px; }
+  .score-big { font-family: var(--font-display); font-size: 72px; font-weight: 700; margin: 20px 0; line-height: 1; }
+  .score-out-of { font-size: 24px; color: var(--muted); font-weight: 400; }
+  .score-points { font-size: 16px; color: var(--ink-soft); margin-bottom: 24px; }
+  .score-points strong { font-size: 22px; color: var(--ink); }
+  .verdict { display: inline-block; padding: 8px 20px; border-radius: 999px; font-weight: 600; margin-bottom: 24px; }
+  .verdict-excellent { background: var(--success-bg); color: var(--success-deep); }
+  .verdict-good { background: var(--primary-soft); color: #0C447C; }
+  .verdict-medium { background: var(--warn-bg); color: #5C3909; }
+  .verdict-low { background: var(--error-bg); color: var(--error-deep); }
+  .breakdown-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 14px; margin: 28px 0; }
+  .stat-card { padding: 16px; border-radius: var(--radius-sm); background: var(--bg-soft); }
+  .stat-num { font-size: 32px; font-weight: 700; line-height: 1; }
+  .stat-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-top: 4px; font-weight: 600; }
+  .restart-btn { background: var(--ink); color: white; padding: 14px 32px; font-size: 15px; font-weight: 600; border-radius: var(--radius-sm); border: none; cursor: pointer; margin-top: 12px; }
+  .intro { background: var(--bg-card); border-radius: var(--radius); padding: 28px 32px; margin-bottom: 24px; box-shadow: var(--shadow); border-left: 4px solid var(--mnemo); }
+  .intro h2 { font-family: var(--font-display); font-size: 22px; margin-bottom: 12px; }
+  .intro ul { margin-left: 20px; margin-top: 8px; }
+  .intro li { margin: 4px 0; font-size: 14.5px; }
+  .intro strong { color: var(--mnemo); }
+  @media (max-width: 600px) {
+    .question { padding: 22px 20px; }
+    .option { padding: 12px 14px; font-size: 14px; }
+    .score-big { font-size: 56px; }
+  }
+</style>
+</head>
+<body>
+<style>
+.ares-nav{position:sticky;top:0;z-index:99999;background:rgba(255,255,255,0.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,0,0,0.09);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;}
+.ares-nav-inner{max-width:1100px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.ares-nav-home{font-weight:700;font-size:15px;color:#1F1F1D;text-decoration:none;letter-spacing:-0.01em;}
+.ares-nav-links{display:flex;gap:4px;flex-wrap:wrap;}
+.ares-nav-links a{font-size:13.5px;font-weight:600;color:#4A4A47;text-decoration:none;padding:6px 14px;border-radius:999px;transition:all .15s ease;}
+.ares-nav-links a:hover{background:rgba(0,0,0,0.06);color:#1F1F1D;}
+.ares-nav-links a.active{background:#1F1F1D;color:#fff;}
+@media (max-width:600px){.ares-nav-inner{padding:8px 16px;}.ares-nav-home{font-size:14px;}.ares-nav-links a{padding:5px 10px;font-size:12.5px;}}
+</style>
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="../../../index.html">🧬 Biologie · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../../../../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <a href="../../../index.html">Accueil</a>
+    <a href="Index.html" class="active">Module A</a>
+    <a href="../../../Module%20B/Theorie/index.html">Module B</a>
+    <a href="../../../Module%20C/Theory/index.html">Module C</a>
+  </div>
+</div></nav>
+
+
+<header>
+  <h1>QCM J3 — Protéines & Acides nucléiques</h1>
+  <div class="subtitle">15 questions style ARES · Module A · Concours 2026</div>
+</header>
+
+<main>
+
+<div class="intro">
+  <h2>📌 Avant de commencer</h2>
+  <p><strong>Format ARES :</strong> 1 seule bonne réponse par question.</p>
+  <p><strong>Barème :</strong> +1 point bonne réponse · −0,33 mauvaise réponse · 0 sans réponse</p>
+  <ul>
+    <li>Tu hésites entre 2 sans aucune intuition ? <strong>Passe</strong> (espérance = 0)</li>
+    <li>Tu peux éliminer 2 propositions ? <strong>Réponds</strong> (espérance = +0,33)</li>
+    <li>Méfie-toi des inversions : A-T/G-C, ribose/désoxyribose, COOH/NH₂</li>
+  </ul>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-top">
+    <span class="progress-label">Progression</span>
+    <div class="progress-stats">
+      <span class="stat-good">✓ <span id="countGood">0</span></span>
+      <span class="stat-bad">✗ <span id="countBad">0</span></span>
+      <span class="stat-skip">– <span id="countSkip">0</span></span>
+    </div>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+</div>
+
+<div id="questions"></div>
+
+<div class="final-card" id="finalCard">
+  <h2>🎯 Résultats</h2>
+  <div class="verdict" id="verdict"></div>
+  <div class="score-big"><span id="scoreGood">0</span><span class="score-out-of">/15</span></div>
+  <div class="score-points">Score ARES : <strong id="scorePoints">0</strong> points</div>
+  <div class="breakdown-stats">
+    <div class="stat-card"><div class="stat-num" style="color:var(--success);" id="finalGood">0</div><div class="stat-label">Bonnes</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:var(--error);" id="finalBad">0</div><div class="stat-label">Mauvaises</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:var(--muted);" id="finalSkip">0</div><div class="stat-label">Passées</div></div>
+  </div>
+  <p id="advice" style="color:var(--ink-soft); font-size:15px; max-width:520px; margin:0 auto;"></p>
+  <button class="restart-btn" onclick="location.reload()">🔄 Refaire le QCM</button>
+</div>
+
+</main>
+
+<script>
+const QUESTIONS = [
+  {
+    q: "Combien d'acides aminés différents existent dans le vivant ?",
+    options: ["12", "20", "26", "46"],
+    correct: 1,
+    explain: {
+      correct: "20 acides aminés sont communs à TOUT le vivant. C'est une constante universelle qu'il faut absolument retenir.",
+      a: "Faux : 12 ne correspond à rien.",
+      c: "Faux : 26 est une confusion possible avec l'alphabet, pas avec la biologie.",
+      d: "Faux : 46 est le nombre de chromosomes humains, pas d'acides aminés."
+    },
+    trap: "Le 46 est tentant car on l'associe au génome humain, mais c'est le nombre de chromosomes !"
+  },
+  {
+    q: "Quelle <strong>n'est PAS</strong> un composant d'un acide aminé ?",
+    options: [
+      "Une fonction amine (—NH₂)",
+      "Une fonction acide carboxylique (—COOH)",
+      "Un radical R variable",
+      "Un groupement phosphate"
+    ],
+    correct: 3,
+    explain: {
+      correct: "Le groupement phosphate est un composant des NUCLÉOTIDES (acides nucléiques), PAS des acides aminés.",
+      a: "Vrai : le —NH₂ est l'une des deux fonctions caractéristiques.",
+      b: "Vrai : le —COOH est l'autre fonction caractéristique.",
+      c: "Vrai : c'est le radical R qui distingue les 20 a.a. entre eux."
+    },
+    trap: "Confusion classique entre acide aminé (4 groupes : NH₂, COOH, H, R) et nucléotide (3 composants dont le phosphate)."
+  },
+  {
+    q: "Comment s'appelle la liaison entre 2 acides aminés ?",
+    options: [
+      "Liaison osidique",
+      "Liaison peptidique",
+      "Liaison hydrogène",
+      "Liaison ester"
+    ],
+    correct: 1,
+    explain: {
+      correct: "La liaison peptidique (—CO—NH—) est covalente et libère une molécule d'eau (H₂O).",
+      a: "Faux : la liaison osidique unit 2 monosaccharides (glucides).",
+      c: "Faux : les liaisons hydrogène sont les liaisons faibles entre brins ADN ou stabilisant les structures II et III.",
+      d: "Faux : la liaison ester est dans les triglycérides (glycérol + acides gras)."
+    },
+    trap: "Chaque grande famille a sa liaison : Glucides → osidique · Lipides → ester · Protéines → peptidique · ADN → phosphodiester."
+  },
+  {
+    q: "La chaîne polypeptidique s'allonge par quel côté ?",
+    options: [
+      "Le côté amine (—NH₂)",
+      "Le côté acide carboxylique (—COOH)",
+      "Le côté radical R",
+      "Les deux côtés simultanément"
+    ],
+    correct: 1,
+    explain: {
+      correct: "La chaîne s'allonge par le côté ACIDE CARBOXYLIQUE (—COOH) = côté C-terminal. C'est un point clé du programme ARES.",
+      a: "Faux : le côté amine (NH₂) reste libre = N-terminal.",
+      c: "Faux : le radical R ne participe pas à la liaison peptidique.",
+      d: "Faux : la croissance est unidirectionnelle."
+    },
+    trap: "Question récurrente au concours. Beaucoup d'étudiants confondent et répondent NH₂. Mnémo : COOH-Croissance."
+  },
+  {
+    q: "Une chaîne polypeptidique linéaire est-elle fonctionnelle ?",
+    options: [
+      "Oui, dès qu'elle est formée",
+      "Oui, après simple allongement",
+      "Non, il faut un repliement 3D (structure tertiaire)",
+      "Non, il faut obligatoirement plusieurs chaînes"
+    ],
+    correct: 2,
+    explain: {
+      correct: "C'est la structure tridimensionnelle (tertiaire) qui rend la protéine fonctionnelle. Une chaîne linéaire n'est qu'un polypeptide.",
+      a: "Faux : la chaîne linéaire = structure primaire seulement.",
+      b: "Faux : l'allongement ne suffit pas.",
+      d: "Faux : la structure quaternaire (plusieurs chaînes) n'est pas obligatoire (ex : myoglobine = 1 seule chaîne fonctionnelle)."
+    },
+    trap: "Si la protéine se déplie (= dénaturation, ex : cuisson de l'œuf), elle perd sa fonction. C'est la STRUCTURE qui fait la FONCTION."
+  },
+  {
+    q: "Quel <strong>n'est PAS</strong> un rôle des protéines ?",
+    options: [
+      "Stockage de l'information génétique",
+      "Catalyseur (enzyme)",
+      "Anticorps (défense immunitaire)",
+      "Hormone (insuline)"
+    ],
+    correct: 0,
+    explain: {
+      correct: "Le stockage de l'information génétique est le rôle de l'ADN, PAS des protéines. Les protéines sont les EXÉCUTANTES de l'information, pas le support.",
+      b: "Vrai : les enzymes sont des protéines (cata- et anabolisme).",
+      c: "Vrai : les anticorps sont des protéines produites par les lymphocytes B.",
+      d: "Vrai : l'insuline est une hormone protéique (régule la glycémie)."
+    },
+    trap: "L'ADN STOCKE, l'ARN MESSAGER transporte, la PROTÉINE EXÉCUTE. Ne pas confondre."
+  },
+  {
+    q: "Un nucléotide est composé de :",
+    options: [
+      "Base + sucre",
+      "Base + sucre + phosphate",
+      "Sucre + 2 phosphates",
+      "Base + 2 sucres"
+    ],
+    correct: 1,
+    explain: {
+      correct: "Un nucléotide = base azotée + sucre (pentose) + groupement phosphate.",
+      a: "Faux : c'est la définition d'un NUCLÉOSIDE (sans phosphate).",
+      c: "Faux : aucun nucléotide n'a 2 phosphates dans cette définition (mais l'ADP, l'ATP en ont 2 ou 3, c'est différent).",
+      d: "Faux : un seul sucre par nucléotide."
+    },
+    trap: "Astuce : « nucléoTide » → le T = phosphaTe en plus. NucléoSide = Sans phosphate."
+  },
+  {
+    q: "Parmi ces bases azotées, laquelle est une <strong>purine</strong> (2 cycles) ?",
+    options: ["Cytosine (C)", "Thymine (T)", "Adénine (A)", "Uracile (U)"],
+    correct: 2,
+    explain: {
+      correct: "Les purines sont l'Adénine (A) et la Guanine (G) — 2 cycles aromatiques fusionnés.",
+      a: "Faux : la cytosine est une pyrimidine (1 cycle).",
+      b: "Faux : la thymine est une pyrimidine (1 cycle).",
+      d: "Faux : l'uracile est une pyrimidine (1 cycle)."
+    },
+    trap: "Mnémo PuR-AG : Purines = A + G. Tout le reste (C, T, U) sont des pyrimidines (1 cycle)."
+  },
+  {
+    q: "Selon la règle de Chargaff (« AThée — ClerGé »), combien de liaisons hydrogène entre A et T ?",
+    options: ["1", "2", "3", "4"],
+    correct: 1,
+    explain: {
+      correct: "A-T : 2 liaisons hydrogène.",
+      a: "Faux.",
+      c: "Faux : ce sont 3 liaisons entre G et C, pas A et T.",
+      d: "Faux."
+    },
+    trap: "À mémoriser absolument : A-T = 2 liaisons H · G-C = 3 liaisons H. La paire G-C est donc plus stable !"
+  },
+  {
+    q: "Le sucre de l'ADN est :",
+    options: [
+      "Le glucose",
+      "Le fructose",
+      "Le ribose",
+      "Le désoxyribose"
+    ],
+    correct: 3,
+    explain: {
+      correct: "Le sucre de l'ADN est le DÉSOXYRIBOSE (un pentose, 5 carbones), c'est ce qui donne le « D » dans ADN.",
+      a: "Faux : le glucose est un hexose, pas un pentose.",
+      b: "Faux : le fructose est aussi un hexose.",
+      c: "Faux : le ribose est le sucre de l'ARN (avec un OH en plus en position 2')."
+    },
+    trap: "Ne pas confondre : Désoxyribose → ADN · Ribose → ARN. Mnémo D-D : aDn-Désoxyribose."
+  },
+  {
+    q: "Quelle base est <strong>uniquement</strong> dans l'ARN ?",
+    options: [
+      "Adénine (A)",
+      "Cytosine (C)",
+      "Thymine (T)",
+      "Uracile (U)"
+    ],
+    correct: 3,
+    explain: {
+      correct: "L'Uracile (U) est uniquement dans l'ARN (où elle remplace la Thymine).",
+      a: "Faux : A est dans l'ADN ET l'ARN.",
+      b: "Faux : C est dans l'ADN ET l'ARN.",
+      c: "Faux : T est uniquement dans l'ADN."
+    },
+    trap: "Symétrie : T → uniquement ADN | U → uniquement ARN. A, C, G → présents dans les deux."
+  },
+  {
+    q: "Quelle est la structure de l'ARN ?",
+    options: [
+      "Double hélice",
+      "Simple brin (monocaténaire)",
+      "Triple brin",
+      "Brins parallèles"
+    ],
+    correct: 1,
+    explain: {
+      correct: "L'ARN est SIMPLE brin (monocaténaire). Il peut adopter des structures secondaires (épingles à cheveux) mais reste un seul brin.",
+      a: "Faux : c'est l'ADN qui est double hélice.",
+      c: "Faux : aucune structure naturelle n'est triple brin.",
+      d: "Faux : les brins de l'ADN sont ANTIparallèles, pas parallèles."
+    },
+    trap: "Mnémo R-R-U : ARN = Ribose, simple bRin, Uracile."
+  },
+  {
+    q: "Combien de paires de nucléotides environ chez l'humain ?",
+    options: [
+      "3,3 millions",
+      "3,3 milliards",
+      "3,3 billions",
+      "330 millions"
+    ],
+    correct: 1,
+    explain: {
+      correct: "Environ 3,3 milliards de paires de nucléotides répartis sur les 46 chromosomes, codant pour environ 25 000 gènes.",
+      a: "Faux : ce serait beaucoup trop peu.",
+      c: "Faux : 3,3 billions serait colossal et erroné.",
+      d: "Faux : 330 millions est inexact."
+    },
+    trap: "Chiffre clé du concours : 3,3 milliards. Et 25 000 gènes (pas plus, pas moins)."
+  },
+  {
+    q: "Concernant les structures protéiques, laquelle implique des <strong>liaisons hydrogène</strong> ?",
+    options: [
+      "Structure primaire",
+      "Structure secondaire (hélice α et feuillet β)",
+      "Structure quaternaire uniquement",
+      "Aucune"
+    ],
+    correct: 1,
+    explain: {
+      correct: "La structure secondaire (hélice α et feuillet β) est stabilisée par des liaisons hydrogène entre acides aminés proches dans la chaîne.",
+      a: "Faux : la structure primaire = liaisons peptidiques (covalentes).",
+      c: "Faux : la quaternaire utilise plusieurs types de liaisons, pas uniquement des H.",
+      d: "Faux : les liaisons H sont bien présentes dans les structures II et III."
+    },
+    trap: "Liaisons : Primaire = peptidiques · Secondaire = H · Tertiaire = multiples (H, ioniques, S-S, hydrophobes)."
+  },
+  {
+    q: "Un nucléoside, contrairement à un nucléotide :",
+    options: [
+      "Ne contient pas de base azotée",
+      "Ne contient pas de sucre",
+      "Ne contient pas de groupement phosphate",
+      "Est uniquement présent dans l'ARN"
+    ],
+    correct: 2,
+    explain: {
+      correct: "Nucléoside = base + sucre (PAS de phosphate). Nucléotide = base + sucre + phosphate.",
+      a: "Faux : un nucléoside contient bien une base.",
+      b: "Faux : un nucléoside contient bien un sucre.",
+      d: "Faux : les nucléosides existent dans l'ADN ET l'ARN."
+    },
+    trap: "Astuce mnémotechnique : « nucléoSide → Sans phosphate » · « nucléoTide → phosphaTe inclus »."
+  }
+];
+
+const container = document.getElementById('questions');
+const state = QUESTIONS.map(() => ({ answered: false, correct: null, skipped: false }));
+
+QUESTIONS.forEach((q, idx) => {
+  const card = document.createElement('div');
+  card.className = 'question';
+  card.id = `q-${idx}`;
+  const optionsHTML = q.options.map((opt, i) => `
+    <div class="option" data-q="${idx}" data-opt="${i}">
+      <div class="option-letter">${String.fromCharCode(65 + i)}</div>
+      <div class="option-text">${opt}</div>
+    </div>`).join('');
+  card.innerHTML = `
+    <div class="q-header">
+      <div class="q-number">${idx + 1}</div>
+      <div class="q-text">${q.q}</div>
+    </div>
+    <div class="options">${optionsHTML}</div>
+    <div class="actions">
+      <button class="btn btn-skip" data-skip="${idx}">Passer (espérance = 0)</button>
+    </div>
+    <div class="feedback" id="feedback-${idx}"></div>`;
+  container.appendChild(card);
+});
+
+container.addEventListener('click', (e) => {
+  const opt = e.target.closest('.option');
+  const skip = e.target.closest('.btn-skip');
+  if (opt) {
+    const qIdx = parseInt(opt.dataset.q);
+    const optIdx = parseInt(opt.dataset.opt);
+    if (state[qIdx].answered) return;
+    handleAnswer(qIdx, optIdx);
+  } else if (skip) {
+    const qIdx = parseInt(skip.dataset.skip);
+    if (state[qIdx].answered) return;
+    handleSkip(qIdx);
+  }
+});
+
+function handleAnswer(qIdx, optIdx) {
+  const q = QUESTIONS[qIdx];
+  const correct = optIdx === q.correct;
+  state[qIdx] = { answered: true, correct, skipped: false };
+  const card = document.getElementById(`q-${qIdx}`);
+  card.classList.add(correct ? 'answered-correct' : 'answered-wrong');
+  card.querySelectorAll('.option').forEach((opt, i) => {
+    opt.classList.add('disabled');
+    if (i === q.correct) opt.classList.add('correct');
+    if (i === optIdx && !correct) opt.classList.add('wrong');
+  });
+  card.querySelector('.btn-skip').disabled = true;
+  showFeedback(qIdx, correct ? 'correct' : 'wrong', optIdx);
+  updateProgress();
+  scrollToNext(qIdx);
+}
+
+function handleSkip(qIdx) {
+  state[qIdx] = { answered: true, correct: null, skipped: true };
+  const card = document.getElementById(`q-${qIdx}`);
+  card.classList.add('answered-skipped');
+  card.querySelectorAll('.option').forEach((opt, i) => {
+    opt.classList.add('disabled');
+    if (i === QUESTIONS[qIdx].correct) opt.classList.add('correct');
+  });
+  card.querySelector('.btn-skip').disabled = true;
+  showFeedback(qIdx, 'skip');
+  updateProgress();
+  scrollToNext(qIdx);
+}
+
+function showFeedback(qIdx, type, optIdx = null) {
+  const q = QUESTIONS[qIdx];
+  const fb = document.getElementById(`feedback-${qIdx}`);
+  const correctLetter = String.fromCharCode(65 + q.correct);
+  let header, headerClass;
+  if (type === 'correct') {
+    header = '✓ Bonne réponse — +1 point';
+    headerClass = 'feedback-correct';
+  } else if (type === 'wrong') {
+    header = `✗ Mauvaise réponse — −0,33 point. La bonne réponse était <strong>${correctLetter}</strong>.`;
+    headerClass = 'feedback-wrong';
+  } else {
+    header = `– Question passée — 0 point. La bonne réponse était <strong>${correctLetter}</strong>.`;
+    headerClass = 'feedback-skip';
+  }
+  const breakdown = q.options.map((opt, i) => {
+    const letter = String.fromCharCode(65 + i);
+    const isCorrect = i === q.correct;
+    const explainKey = isCorrect ? 'correct' : letter.toLowerCase();
+    const explanation = q.explain[explainKey] || '';
+    return `
+      <div class="breakdown-item">
+        <span class="breakdown-letter" style="color:${isCorrect ? 'var(--success)' : 'var(--error)'};">${letter}</span>
+        <div><strong>${isCorrect ? '✓' : '✗'}</strong> ${explanation}</div>
+      </div>`;
+  }).join('');
+  fb.className = `feedback show ${headerClass}`;
+  fb.innerHTML = `
+    <div class="feedback-header">${header}</div>
+    <div><strong>Pourquoi ${correctLetter} :</strong> ${q.explain.correct}</div>
+    ${q.trap ? `<div class="feedback-trap">${q.trap}</div>` : ''}
+    <div class="breakdown">
+      <div class="breakdown-title">Analyse complète des 4 propositions</div>
+      ${breakdown}
+    </div>`;
+}
+
+function updateProgress() {
+  const good = state.filter(s => s.correct === true).length;
+  const bad = state.filter(s => s.correct === false).length;
+  const skip = state.filter(s => s.skipped).length;
+  const total = good + bad + skip;
+  document.getElementById('countGood').textContent = good;
+  document.getElementById('countBad').textContent = bad;
+  document.getElementById('countSkip').textContent = skip;
+  document.getElementById('progressFill').style.width = (total / QUESTIONS.length * 100) + '%';
+  if (total === QUESTIONS.length) showFinal(good, bad, skip);
+}
+
+function showFinal(good, bad, skip) {
+  const points = (good * 1 - bad * 0.33).toFixed(2);
+  const finalCard = document.getElementById('finalCard');
+  document.getElementById('scoreGood').textContent = good;
+  document.getElementById('scorePoints').textContent = points;
+  document.getElementById('finalGood').textContent = good;
+  document.getElementById('finalBad').textContent = bad;
+  document.getElementById('finalSkip').textContent = skip;
+  let verdictText, verdictClass, advice;
+  if (good >= 13) {
+    verdictText = '🏆 Excellent !'; verdictClass = 'verdict-excellent';
+    advice = "Maîtrise excellente. Tu peux passer au J4 en confiance. Note les 1-2 erreurs dans ton carnet « pièges ARES ».";
+  } else if (good >= 10) {
+    verdictText = '👍 Bon niveau'; verdictClass = 'verdict-good';
+    advice = "Bon niveau global. Identifie les 3-5 questions ratées, comprends pourquoi, et refais-les demain matin.";
+  } else if (good >= 7) {
+    verdictText = '📚 Encore du travail'; verdictClass = 'verdict-medium';
+    advice = "Tu as les bases mais il manque de la précision. Relis le cours, refais le QCM ce soir.";
+  } else {
+    verdictText = '🔄 À reprendre'; verdictClass = 'verdict-low';
+    advice = "Le cours n'est pas encore assimilé. Reviens au cours, mémorise les 5 mnémos, fais 2 passes Anki, puis recommence.";
+  }
+  document.getElementById('verdict').textContent = verdictText;
+  document.getElementById('verdict').className = 'verdict ' + verdictClass;
+  document.getElementById('advice').textContent = advice;
+  finalCard.classList.add('show');
+  finalCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function scrollToNext(qIdx) {
+  setTimeout(() => {
+    const next = document.getElementById(`q-${qIdx + 1}`);
+    if (next) next.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 1200);
+}
+</script>
+
+</body>
+</html>

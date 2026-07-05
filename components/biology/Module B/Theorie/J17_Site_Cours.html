@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>J17 — Hérédité liée au sexe | ARES 2026</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #FAFAF7; --bg-card: #FFFFFF; --bg-soft: #F1EFE8;
+    --ink: #1F1F1D; --ink-soft: #4A4A47; --muted: #8A8A85;
+    --line: rgba(0,0,0,0.08); --line-strong: rgba(0,0,0,0.18);
+    --primary: #2E75B6; --primary-soft: #E6F1FB;
+    --accent: #0F6E56; --accent-soft: #E1F5EE;
+    --warn: #BA7517; --warn-soft: #FAEEDA;
+    --danger: #A32D2D; --danger-soft: #FCEBEB;
+    --mnemo: #534AB7; --mnemo-soft: #EEEDFE;
+    --pink: #993556; --pink-soft: #FBEAF0;
+    --font-display: Georgia, 'Times New Roman', serif;
+    --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    --font-mono: 'SF Mono', Menlo, Consolas, monospace;
+    --radius: 12px; --radius-sm: 8px;
+    --shadow-soft: 0 1px 3px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.04);
+    --shadow-card: 0 2px 8px rgba(0,0,0,0.06), 0 12px 32px rgba(0,0,0,0.06);
+  }
+  body { font-family: var(--font-body); color: var(--ink); background: var(--bg); line-height: 1.65; font-size: 16px; min-height: 100vh; }
+  .hero { background: linear-gradient(135deg, #993556 0%, #2E75B6 100%); color: white; padding: 48px 32px 80px; position: relative; overflow: hidden; }
+  .hero::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(circle at 20% 30%, rgba(255,255,255,0.08) 0%, transparent 40%), radial-gradient(circle at 80% 70%, rgba(255,255,255,0.06) 0%, transparent 35%); pointer-events: none; }
+  .hero-inner { max-width: 1100px; margin: 0 auto; position: relative; }
+  .hero-eyebrow { font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.85; margin-bottom: 14px; font-weight: 500; }
+  .hero h1 { font-family: var(--font-display); font-size: clamp(34px, 5vw, 52px); font-weight: 700; line-height: 1.1; margin-bottom: 16px; letter-spacing: -0.02em; }
+  .hero p { font-size: 18px; opacity: 0.92; max-width: 680px; }
+  .hero-meta { display: flex; gap: 24px; flex-wrap: wrap; margin-top: 28px; font-size: 14px; opacity: 0.85; }
+  .hero-meta span::before { content: "→ "; opacity: 0.6; margin-right: 4px; }
+  .tabs-wrap { max-width: 1100px; margin: -40px auto 0; padding: 0 32px; position: relative; z-index: 2; }
+  .tabs { background: var(--bg-card); border-radius: var(--radius); box-shadow: var(--shadow-card); display: flex; gap: 0; padding: 6px; overflow-x: auto; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab-btn { flex: 1 1 auto; min-width: 130px; padding: 14px 18px; border: none; background: transparent; cursor: pointer; border-radius: var(--radius-sm); font-family: var(--font-body); font-size: 14px; font-weight: 500; color: var(--ink-soft); transition: all 0.2s ease; white-space: nowrap; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .tab-btn:hover { background: var(--bg-soft); color: var(--ink); }
+  .tab-btn.active { background: var(--ink); color: white; }
+  main { max-width: 1100px; margin: 32px auto 80px; padding: 0 32px; }
+  .panel { display: none; animation: fadeIn 0.35s ease; }
+  .panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  .panel h2 { font-family: var(--font-display); font-size: 32px; font-weight: 700; color: var(--ink); margin: 32px 0 12px; letter-spacing: -0.01em; }
+  .panel h2:first-child { margin-top: 0; }
+  .panel h3 { font-family: var(--font-display); font-size: 22px; font-weight: 600; color: var(--ink); margin: 28px 0 10px; }
+  .panel h4 { font-size: 16px; font-weight: 600; color: var(--ink); margin: 20px 0 8px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .panel p { margin-bottom: 14px; color: var(--ink-soft); }
+  .panel p strong, .panel li strong { color: var(--ink); font-weight: 600; }
+  .lead { font-size: 18px; color: var(--ink); margin-bottom: 24px; line-height: 1.55; }
+  .card { background: var(--bg-card); border-radius: var(--radius); padding: 28px; margin: 20px 0; box-shadow: var(--shadow-soft); border: 1px solid var(--line); }
+  .callout { border-radius: var(--radius); padding: 20px 24px; margin: 20px 0; border-left: 4px solid; }
+  .callout-title { font-weight: 600; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; font-size: 15px; }
+  .callout-title .icon { font-size: 20px; }
+  .callout p { margin-bottom: 6px; color: inherit; }
+  .callout ul { margin-left: 18px; }
+  .callout li { margin-bottom: 4px; }
+  .callout-warn { background: var(--warn-soft); border-color: var(--warn); color: #5C3909; }
+  .callout-info { background: var(--primary-soft); border-color: var(--primary); color: #0C447C; }
+  .callout-success { background: var(--accent-soft); border-color: var(--accent); color: #04342C; }
+  .callout-danger { background: var(--danger-soft); border-color: var(--danger); color: #501313; }
+  .callout-mnemo { background: var(--mnemo-soft); border-color: var(--mnemo); color: #26215C; }
+  .callout-pink { background: var(--pink-soft); border-color: var(--pink); color: #5C1A30; }
+  .table-wrap { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--line); margin: 20px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  thead { background: var(--ink); color: white; }
+  th { text-align: left; padding: 14px 16px; font-weight: 500; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; }
+  td { padding: 14px 16px; border-top: 1px solid var(--line); vertical-align: top; }
+  tbody tr:nth-child(even) { background: #FAFAF7; }
+  tbody tr:hover { background: #F1EFE8; }
+  .schema { background: white; border-radius: var(--radius); padding: 24px; margin: 24px 0; box-shadow: var(--shadow-soft); border: 1px solid var(--line); }
+  .schema img { width: 100%; height: auto; display: block; border-radius: var(--radius-sm); }
+  .schema-caption { font-size: 13px; color: var(--muted); text-align: center; margin-top: 12px; font-style: italic; }
+  .mnemo-big { background: linear-gradient(135deg, var(--mnemo-soft) 0%, #F4F2FE 100%); border-radius: var(--radius); padding: 32px; margin: 20px 0; text-align: center; border: 2px solid var(--mnemo); }
+  .mnemo-big .label { font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--mnemo); font-weight: 600; margin-bottom: 12px; }
+  .mnemo-big .formula { font-family: var(--font-display); font-size: 34px; font-weight: 700; color: var(--mnemo); margin-bottom: 16px; letter-spacing: 0.02em; }
+  .mnemo-big .detail { color: #3C3489; font-size: 15px; line-height: 1.6; }
+  .flashcard-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin: 24px 0; }
+  .flashcard { perspective: 1000px; height: 200px; cursor: pointer; }
+  .flashcard-inner { position: relative; width: 100%; height: 100%; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); transform-style: preserve-3d; }
+  .flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+  .flashcard-face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: var(--radius); padding: 20px; display: flex; align-items: center; justify-content: center; text-align: center; box-shadow: var(--shadow-soft); }
+  .flashcard-front { background: var(--bg-card); border: 2px solid var(--line); color: var(--ink); font-weight: 500; font-size: 15px; }
+  .flashcard-back { background: var(--mnemo); color: white; transform: rotateY(180deg); font-size: 14px; line-height: 1.5; }
+  .flashcard-hint { position: absolute; top: 8px; right: 12px; font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.5; }
+  .blocs { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin: 24px 0; }
+  .bloc { border-radius: var(--radius); padding: 24px; border-top: 4px solid; }
+  .bloc h3 { margin: 0 0 12px 0; font-size: 18px; }
+  .bloc-time { font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px; font-weight: 600; }
+  .bloc ul { list-style: none; padding: 0; margin-top: 12px; }
+  .bloc li { padding: 6px 0; font-size: 14px; border-bottom: 1px solid rgba(0,0,0,0.06); }
+  .bloc li::before { content: "✓ "; margin-right: 6px; font-weight: bold; }
+  .bloc-a { background: var(--primary-soft); border-color: var(--primary); color: #0C447C; }
+  .bloc-b { background: var(--accent-soft); border-color: var(--accent); color: #04342C; }
+  .bloc-c { background: var(--warn-soft); border-color: var(--warn); color: #5C3909; }
+  ul.clean { list-style: none; padding-left: 0; }
+  ul.clean li { padding: 8px 0; border-bottom: 1px solid var(--line); }
+  ul.clean li:last-child { border: none; }
+  ul.clean li::before { content: "▸ "; color: var(--mnemo); font-weight: bold; margin-right: 6px; }
+  .video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 20px 0; }
+  .video-card { background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; text-decoration: none; color: inherit; transition: all 0.2s; display: flex; gap: 14px; align-items: flex-start; }
+  .video-card:hover { border-color: var(--mnemo); transform: translateY(-2px); box-shadow: var(--shadow-card); }
+  .video-thumb { width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, #FF0000, #CC0000); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: white; font-size: 20px; }
+  .video-title { font-weight: 600; font-size: 14px; margin-bottom: 4px; line-height: 1.3; }
+  .video-meta { font-size: 12px; color: var(--muted); }
+  .geno-card { background: var(--bg-card); border-radius: var(--radius); padding: 24px; margin: 20px 0; box-shadow: var(--shadow-soft); border-left: 6px solid; }
+  .geno-card h3 { margin-top: 0; font-family: var(--font-display); }
+  .geno-female-sain { border-left-color: var(--accent); background: var(--accent-soft); }
+  .geno-female-sain h3 { color: #04342C; }
+  .geno-female-porteuse { border-left-color: var(--warn); background: var(--warn-soft); }
+  .geno-female-porteuse h3 { color: #5C3909; }
+  .geno-female-malade { border-left-color: var(--danger); background: var(--danger-soft); }
+  .geno-female-malade h3 { color: #501313; }
+  .geno-male-sain { border-left-color: var(--accent); background: var(--accent-soft); }
+  .geno-male-sain h3 { color: #04342C; }
+  .geno-male-malade { border-left-color: var(--danger); background: var(--danger-soft); }
+  .geno-male-malade h3 { color: #501313; }
+  .equation { background: var(--mnemo-soft); border: 2px solid var(--mnemo); border-radius: var(--radius); padding: 20px; text-align: center; font-family: var(--font-display); font-size: 18px; color: #26215C; margin: 16px 0; }
+  .equation strong { color: var(--mnemo); font-size: 22px; }
+  /* Mini Punnett liée X */
+  .punnett-mini { display: inline-grid; gap: 0; margin: 16px 0; border: 2px solid var(--ink); border-radius: 8px; overflow: hidden; }
+  .punnett-mini > div { padding: 10px 14px; text-align: center; font-weight: 500; border: 1px solid rgba(0,0,0,0.1); min-width: 70px; font-size: 14px; }
+  .punnett-mini .header { background: var(--ink); color: white; font-weight: 700; }
+  .punnett-mini .corner { background: var(--bg-soft); }
+  .punnett-mini .female-sain { background: var(--accent-soft); color: #04342C; }
+  .punnett-mini .female-porteuse { background: var(--warn-soft); color: #5C3909; }
+  .punnett-mini .female-malade { background: var(--danger-soft); color: #501313; }
+  .punnett-mini .male-sain { background: var(--accent-soft); color: #04342C; }
+  .punnett-mini .male-malade { background: var(--danger-soft); color: #501313; }
+  /* Tutoriel pas-à-pas */
+  .step { display: flex; gap: 16px; margin: 16px 0; padding: 16px; background: var(--bg-card); border-radius: 8px; border-left: 3px solid var(--primary); }
+  .step-num { background: var(--primary); color: white; width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+  .step-body { flex: 1; }
+  .step-body h4 { margin: 0 0 6px 0; font-size: 15px; text-transform: none; letter-spacing: 0; color: var(--ink); }
+  footer { text-align: center; padding: 40px 20px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); margin-top: 60px; }
+  @media (max-width: 640px) {
+    .hero { padding: 32px 20px 60px; }
+    .hero h1 { font-size: 28px; }
+    .tabs-wrap, main { padding: 0 16px; }
+    .tab-btn { min-width: 100px; padding: 10px 12px; font-size: 13px; }
+    .card { padding: 20px; }
+    .panel h2 { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+<style>
+.ares-nav{position:sticky;top:0;z-index:99999;background:rgba(255,255,255,0.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,0,0,0.09);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;}
+.ares-nav-inner{max-width:1100px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.ares-nav-home{font-weight:700;font-size:15px;color:#1F1F1D;text-decoration:none;letter-spacing:-0.01em;}
+.ares-nav-links{display:flex;gap:4px;flex-wrap:wrap;}
+.ares-nav-links a{font-size:13.5px;font-weight:600;color:#4A4A47;text-decoration:none;padding:6px 14px;border-radius:999px;transition:all .15s ease;}
+.ares-nav-links a:hover{background:rgba(0,0,0,0.06);color:#1F1F1D;}
+.ares-nav-links a.active{background:#1F1F1D;color:#fff;}
+@media (max-width:600px){.ares-nav-inner{padding:8px 16px;}.ares-nav-home{font-size:14px;}.ares-nav-links a{padding:5px 10px;font-size:12.5px;}}
+</style>
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="../../index.html">🧬 Biologie · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../../../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <a href="../../index.html">Accueil</a>
+    <a href="../../Module%20A/Th%C3%A9orie/index/Index.html">Module A</a>
+    <a href="index.html" class="active">Module B</a>
+    <a href="../../Module%20C/Theory/index.html">Module C</a>
+  </div>
+</div></nav>
+
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Module B · Génétique · J17</div>
+    <h1>Hérédité liée au sexe</h1>
+    <p>Pourquoi le daltonisme touche 8% des hommes mais seulement 0,5% des femmes ? Pourquoi parle-t-on de « femmes porteuses saines » ? Tu vas comprendre le concept-clé de l'<strong>hémizygote</strong> (que je t'avais teasé au J12) et apprendre à analyser les croisements liés au sexe.</p>
+    <div class="hero-meta">
+      <span>Durée estimée : 5–6 h</span>
+      <span>Méthode 3R</span>
+      <span>Concept-clé : hémizygote</span>
+    </div>
+  </div>
+</header>
+
+<div class="tabs-wrap">
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="cours" role="tab"><span>📖</span>Cours</button>
+    <button class="tab-btn" data-tab="schemas" role="tab"><span>🎨</span>Schémas</button>
+    <button class="tab-btn" data-tab="mnemos" role="tab"><span>🧠</span>Mnémos</button>
+    <button class="tab-btn" data-tab="exercices" role="tab"><span>🧮</span>Exercices</button>
+    <button class="tab-btn" data-tab="flashcards" role="tab"><span>🃏</span>Flashcards</button>
+    <button class="tab-btn" data-tab="plan" role="tab"><span>🎯</span>Plan du jour</button>
+  </nav>
+</div>
+
+<main>
+
+<!-- ============ COURS ============ -->
+<section class="panel active" id="cours" role="tabpanel">
+
+<h2>1. Pourquoi ce chapitre est différent</h2>
+<p class="lead">Tu as vu Mendel sur des autosomes (chromosomes non sexuels). Dans ce chapitre, on étudie l'hérédité de gènes portés par les <strong>chromosomes sexuels (gonosomes)</strong> — X et Y. Les règles changent à cause d'une particularité physique : <strong>X et Y ne sont pas équivalents</strong>.</p>
+
+<div class="callout callout-info">
+  <div class="callout-title"><span class="icon">📌</span>Rappel : la 23ᵉ paire</div>
+  <ul>
+    <li>L'humain a <strong>23 paires</strong> de chromosomes au total</li>
+    <li>22 paires d'<strong>autosomes</strong> (identiques chez homme et femme)</li>
+    <li>1 paire de <strong>gonosomes</strong> (chromosomes sexuels) :
+      <ul style="margin-top:4px;">
+        <li>Femme = <strong>XX</strong> (homogamétique : 2 chromosomes identiques)</li>
+        <li>Homme = <strong>XY</strong> (hétérogamétique : 2 chromosomes différents)</li>
+      </ul>
+    </li>
+  </ul>
+</div>
+
+<h2>2. Le concept-clé : l'hémizygote</h2>
+
+<div class="card">
+<h3>X et Y sont de tailles différentes</h3>
+<p>Le chromosome <strong>Y est plus petit</strong> que X. Il porte beaucoup moins de gènes que X. <strong>La majorité des gènes du X n'ont PAS d'équivalent sur le Y</strong>.</p>
+
+<p>Conséquence : pour ces gènes, l'homme (XY) ne possède qu'<strong>un seul allèle</strong> (sur son X). On dit qu'il est <strong>hémizygote</strong> (du grec <em>hemi</em> = à moitié).</p>
+</div>
+
+<div class="callout callout-warn">
+  <div class="callout-title"><span class="icon">⚠️</span>Hémizygote ≠ hétérozygote ≠ homozygote</div>
+  <ul>
+    <li><strong>Homozygote</strong> : 2 allèles IDENTIQUES (ex : Jj × jj → jj)</li>
+    <li><strong>Hétérozygote</strong> : 2 allèles DIFFÉRENTS (ex : Jj)</li>
+    <li><strong>Hémizygote</strong> : <strong>UN SEUL allèle</strong> (cas de l'homme pour les gènes liés à X) — ce n'est NI homozygote NI hétérozygote</li>
+  </ul>
+</div>
+
+<h2>3. Conséquence majeure : les fils plus touchés</h2>
+
+<p class="lead">Pour un gène lié à X avec un allèle malade <strong>récessif</strong> :</p>
+
+<div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px; margin:20px 0;">
+  <div class="callout callout-pink" style="margin:0;">
+    <div class="callout-title">♀ Femme (XX)</div>
+    <p>Pour être malade, elle a besoin de <strong>2 allèles malades</strong> (un sur chaque X)</p>
+    <p>Si elle a 1 allèle sain + 1 allèle malade → elle est <strong>porteuse SAINE</strong> (l'allèle dominant masque le malade)</p>
+    <p><strong>→ rare d'être malade</strong></p>
+  </div>
+  <div class="callout callout-info" style="margin:0;">
+    <div class="callout-title">♂ Homme (XY)</div>
+    <p>Il n'a qu'<strong>UN SEUL allèle</strong> (sur son X). Pas de second allèle pour compenser.</p>
+    <p>Si l'allèle est malade → <strong>il est malade DIRECT</strong> (pas de masquage possible)</p>
+    <p><strong>→ beaucoup plus souvent malade</strong></p>
+  </div>
+</div>
+
+<h2>4. Notation des génotypes liés à X</h2>
+
+<div class="card">
+<h3>Comment écrire un génotype lié à X</h3>
+<p>L'allèle est noté <strong>en exposant du chromosome X</strong>.</p>
+
+<p>Exemple avec le daltonisme (D dominant = vision normale, d récessif = daltonisme) :</p>
+<ul style="margin-left:20px;">
+  <li><code>X<sup>D</sup></code> : chromosome X portant l'allèle D (sain)</li>
+  <li><code>X<sup>d</sup></code> : chromosome X portant l'allèle d (malade)</li>
+  <li><code>Y</code> : chromosome Y (pas d'allèle pour ce gène — par convention, on n'écrit rien sur le Y)</li>
+</ul>
+</div>
+
+<h3>Les 5 génotypes possibles</h3>
+
+<div class="geno-card geno-female-sain">
+  <h3>♀ X<sup>D</sup> X<sup>D</sup> — Femme saine homozygote</h3>
+  <p style="color:#04342C;">Vision normale. Ne peut transmettre que X<sup>D</sup> à ses enfants.</p>
+</div>
+
+<div class="geno-card geno-female-porteuse">
+  <h3>♀ X<sup>D</sup> X<sup>d</sup> — Femme porteuse SAINE (hétérozygote)</h3>
+  <p style="color:#5C3909;">Vision normale (D domine d) MAIS porte l'allèle malade. Risque de transmettre la maladie à ses fils (50%).</p>
+</div>
+
+<div class="geno-card geno-female-malade">
+  <h3>♀ X<sup>d</sup> X<sup>d</sup> — Femme MALADE (homozygote récessive)</h3>
+  <p style="color:#501313;">Daltonienne. <strong>Ne peut exister que si le père était daltonien</strong> (sinon elle aurait au moins un X<sup>D</sup>). Cas RARE.</p>
+</div>
+
+<div class="geno-card geno-male-sain">
+  <h3>♂ X<sup>D</sup> Y — Homme sain (hémizygote dominant)</h3>
+  <p style="color:#04342C;">Vision normale. Ne peut JAMAIS transmettre la maladie à ses enfants.</p>
+</div>
+
+<div class="geno-card geno-male-malade">
+  <h3>♂ X<sup>d</sup> Y — Homme MALADE (hémizygote récessif)</h3>
+  <p style="color:#501313;">Daltonien. Cas FRÉQUENT (≈ 8% des hommes pour le daltonisme).</p>
+</div>
+
+<h2>5. Maladies récessives liées à X (cas le plus fréquent)</h2>
+
+<div class="callout callout-danger">
+  <div class="callout-title"><span class="icon">⭐</span>Maladies à connaître</div>
+  <ul>
+    <li><strong>Daltonisme</strong> (cécité aux couleurs rouge/vert) — touche ≈ 8% des hommes contre 0,5% des femmes</li>
+    <li><strong>Hémophilie</strong> (problème de coagulation) — célèbre dans les familles royales européennes</li>
+    <li><strong>Myopathie de Duchenne</strong> (dégénérescence musculaire grave)</li>
+    <li><strong>Calvitie</strong> (forme la plus courante)</li>
+  </ul>
+</div>
+
+<h3>Caractéristiques (à connaître par cœur)</h3>
+<ul class="clean">
+  <li>Les <strong>fils sont beaucoup plus touchés</strong> que les filles</li>
+  <li>Les <strong>femmes peuvent être porteuses saines</strong> (X<sup>D</sup> X<sup>d</sup>) — pas les hommes (qui sont soit sains, soit malades)</li>
+  <li>Une <strong>fille atteinte</strong> n'existe QUE si <strong>le père est malade ET la mère porteuse (ou malade)</strong></li>
+  <li>Un homme malade transmet l'allèle malade à <strong>toutes ses filles</strong> (qui deviennent porteuses) mais à <strong>aucun de ses fils</strong> (à qui il donne son Y)</li>
+</ul>
+
+<h3>Le croisement type : femme porteuse × homme sain</h3>
+
+<div class="card">
+<p>X<sup>D</sup>X<sup>d</sup> (mère porteuse) × X<sup>D</sup>Y (père sain)</p>
+
+<div style="overflow-x:auto;">
+<div class="punnett-mini" style="grid-template-columns: 80px 80px 80px;">
+  <div class="corner"></div>
+  <div class="header">X<sup>D</sup></div>
+  <div class="header">Y</div>
+  <div class="header">X<sup>D</sup></div>
+  <div class="female-sain"><strong>X<sup>D</sup>X<sup>D</sup></strong><br><em style="font-size:11px;">♀ saine</em></div>
+  <div class="male-sain"><strong>X<sup>D</sup>Y</strong><br><em style="font-size:11px;">♂ sain</em></div>
+  <div class="header">X<sup>d</sup></div>
+  <div class="female-porteuse"><strong>X<sup>D</sup>X<sup>d</sup></strong><br><em style="font-size:11px;">♀ porteuse</em></div>
+  <div class="male-malade"><strong>X<sup>d</sup>Y</strong><br><em style="font-size:11px;">♂ MALADE</em></div>
+</div>
+</div>
+
+<h4>Lecture des résultats</h4>
+<ul style="margin-left:20px;">
+  <li><strong>Filles (50% du total)</strong> : 50% saines + 50% porteuses → <strong>0% malades</strong></li>
+  <li><strong>Garçons (50% du total)</strong> : 50% sains + 50% MALADES → <strong>1 garçon sur 2 atteint !</strong></li>
+</ul>
+</div>
+
+<h2>6. Maladies dominantes liées à X (rares)</h2>
+
+<div class="callout callout-warn">
+  <div class="callout-title"><span class="icon">📌</span>Caractéristiques inversées</div>
+  <ul>
+    <li><strong>Filles plus touchées</strong> (parce qu'elles ont 2 X — donc 2 chances d'avoir l'allèle dominant malade)</li>
+    <li>Père atteint (X<sup>D</sup>Y avec D dominant malade) → <strong>toutes ses filles atteintes</strong> (100%) mais aucun fils</li>
+    <li>Femme hétérozygote × homme sain → 50% fils ET 50% filles atteints</li>
+    <li>Mêmes caractéristiques qu'une maladie dominante autosomique (pas de saut de génération)</li>
+  </ul>
+  <p style="margin-top:8px;">Exemple type : <strong>rachitisme vitamino-résistant</strong> (fragilité osseuse).</p>
+</div>
+
+<h2>7. Maladies liées à Y (très rares)</h2>
+
+<div class="card">
+<h3>Particularités</h3>
+<ul style="margin-left:20px;">
+  <li>Touchent <strong>uniquement les hommes</strong> (les femmes n'ont pas de Y)</li>
+  <li>Pas de concept de dominance/récessivité (pas d'équivalent sur X)</li>
+  <li>Un père malade aura <strong>tous ses fils malades</strong></li>
+  <li>Aucune fille ne peut être porteuse</li>
+</ul>
+<p>Exemple : <strong>hypertrichose auriculaire</strong> (poils sur les oreilles).</p>
+</div>
+
+<h2>8. Méthode pour analyser un croisement lié à X</h2>
+
+<div class="step">
+  <div class="step-num">1</div>
+  <div class="step-body">
+    <h4>Identifier les génotypes des parents</h4>
+    <p>Notation X<sup>D</sup>X<sup>D</sup>, X<sup>D</sup>X<sup>d</sup>, X<sup>d</sup>X<sup>d</sup> pour les filles · X<sup>D</sup>Y, X<sup>d</sup>Y pour les hommes.</p>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-num">2</div>
+  <div class="step-body">
+    <h4>Lister les gamètes</h4>
+    <p>Mère X<sup>D</sup>X<sup>d</sup> → 50% X<sup>D</sup> + 50% X<sup>d</sup>. Père X<sup>D</sup>Y → 50% X<sup>D</sup> + 50% Y.</p>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-num">3</div>
+  <div class="step-body">
+    <h4>Construire le Punnett 2×2</h4>
+    <p>Comme d'habitude, mais avec les notations X<sup>D</sup>, X<sup>d</sup>, Y.</p>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-num">4</div>
+  <div class="step-body">
+    <h4>Séparer filles et garçons dans la lecture</h4>
+    <p>Les pourcentages sont à donner SOIT sur l'ensemble (50% filles + 50% garçons), SOIT séparément. Lire l'énoncé attentivement.</p>
+  </div>
+</div>
+
+<div class="callout callout-warn">
+  <div class="callout-title"><span class="icon">⚠️</span>Piège ARES classique</div>
+  <p>Si la question demande « parmi les garçons », il faut diviser par le nombre de garçons (50% du total) et non par le total. Ex : 25% de garçons malades sur le total = <strong>50% des garçons</strong>.</p>
+</div>
+
+<h2>9. Synthèse</h2>
+
+<div class="callout callout-mnemo">
+  <div class="callout-title"><span class="icon">🎯</span>Les 5 trucs à retenir absolument</div>
+  <ol style="margin-left:20px; margin-top:8px;">
+    <li><strong>Hémizygote</strong> = un seul allèle pour un gène (cas de l'homme pour les gènes liés à X)</li>
+    <li><strong>Récessif lié à X</strong> = fils plus touchés (daltonisme, hémophilie, Duchenne)</li>
+    <li><strong>Femme PORTEUSE</strong> (X<sup>D</sup>X<sup>d</sup>) : saine mais transmet à 50% de ses fils</li>
+    <li><strong>Père malade transmet à TOUTES ses filles</strong> (qui deviennent porteuses) — JAMAIS à ses fils</li>
+    <li><strong>Notation</strong> : allèle en exposant du X (X<sup>D</sup>, X<sup>d</sup>), Y seul (rien dessus)</li>
+  </ol>
+</div>
+
+<div class="callout callout-info">
+  <div class="callout-title"><span class="icon">▶️</span>Préparation au J18</div>
+  <p>Demain (J18), on s'attaque aux <strong>gènes liés (Morgan)</strong> et aux <strong>arbres généalogiques</strong>. Tu vas apprendre à reconnaître un mode de transmission rien qu'à partir d'un pedigree (très fréquent à l'ARES). Tout ce que tu as appris sur le sexe + Mendel se combinera dans les arbres.</p>
+</div>
+
+</section>
+
+<!-- ============ SCHEMAS ============ -->
+<section class="panel" id="schemas" role="tabpanel">
+  <h2>Schémas visuels</h2>
+  <p class="lead">4 schémas-clés pour ancrer les concepts. Le schéma 1 (XX vs XY) est le plus important — il explique TOUT le reste.</p>
+
+  <div class="schema">
+    <h3 style="margin-top:0; text-align:center;">1. Pourquoi les hommes sont plus touchés (XX vs XY)</h3>
+    <img src="schema1_xx_xy_hemizygote.png" alt="Différence chromosomes XX vs XY">
+    <p class="schema-caption">Concept-clé : l'hémizygote · pas de masquage possible chez l'homme</p>
+  </div>
+
+  <div class="schema">
+    <h3 style="margin-top:0; text-align:center;">2. Notation et 5 génotypes possibles</h3>
+    <img src="schema2_genotypes_x.png" alt="Génotypes liés à X">
+    <p class="schema-caption">Apprendre à écrire X<sup>D</sup>, X<sup>d</sup>, Y et à identifier les 5 génotypes</p>
+  </div>
+
+  <div class="schema">
+    <h3 style="margin-top:0; text-align:center;">3. Croisement type : femme porteuse × homme sain</h3>
+    <img src="schema3_punnett_porteuse.png" alt="Punnett croisement liée X">
+    <p class="schema-caption">Cas le plus courant à l'ARES · 50% des fils malades, 50% des filles porteuses</p>
+  </div>
+
+  <div class="schema">
+    <h3 style="margin-top:0; text-align:center;">4. Récapitulatif : récessif X / dominant X / lié à Y</h3>
+    <img src="schema4_recap_modes.png" alt="Récapitulatif des 3 modes">
+    <p class="schema-caption">Les 3 modes possibles avec leurs caractéristiques distinctives</p>
+  </div>
+</section>
+
+<!-- ============ MNEMOS ============ -->
+<section class="panel" id="mnemos" role="tabpanel">
+  <h2>Astuces mnémotechniques</h2>
+  <p class="lead">6 mnémos pour identifier rapidement le mode de transmission et résoudre les exercices.</p>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 1 — Hémi-zygote</div>
+    <div class="formula">Hémi = Demi = Moitié</div>
+    <div class="detail">
+      L'homme possède UN SEUL allèle pour les gènes liés à X<br>
+      <strong>Pas de second allèle pour compenser</strong> → le seul allèle s'exprime DIRECT<br>
+      <small>Ni hétérozygote, ni homozygote — un état à part entière</small>
+    </div>
+  </div>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 2 — Reconnaître récessif vs dominant lié à X</div>
+    <div class="formula">Fils ++ → récessif · Filles ++ → dominant</div>
+    <div class="detail">
+      <strong>Beaucoup de fils malades</strong> → maladie récessive liée à X (cas fréquent)<br>
+      <strong>Beaucoup de filles atteintes</strong> → maladie dominante liée à X (cas rare)<br>
+      <strong>Que des hommes</strong> → lié à Y (très rare)
+    </div>
+  </div>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 3 — Le père malade et ses filles</div>
+    <div class="formula">Père malade → toutes filles porteuses</div>
+    <div class="detail">
+      Un père X<sup>d</sup>Y donne TOUJOURS son X<sup>d</sup> à toutes ses filles.<br>
+      → Toutes ses filles seront <strong>au moins porteuses</strong>.<br>
+      <strong>Aucun de ses fils</strong> n'aura l'allèle malade (il leur donne le Y).<br>
+      <small>Règle d'or pour les arbres généalogiques !</small>
+    </div>
+  </div>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 4 — La fille atteinte (rare)</div>
+    <div class="formula">Fille malade ⟹ père malade</div>
+    <div class="detail">
+      Pour qu'une fille soit X<sup>d</sup>X<sup>d</sup>, elle doit recevoir X<sup>d</sup> de SES DEUX parents :<br>
+      → de la mère (qui doit être au moins porteuse)<br>
+      → du père (qui DOIT être malade — il n'y a pas d'autre option)<br>
+      <small>S'il y a une fille daltonienne dans une famille, le père est forcément daltonien.</small>
+    </div>
+  </div>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 5 — Notation à graver</div>
+    <div class="formula">X<sup>D</sup>, X<sup>d</sup>, Y (jamais y)</div>
+    <div class="detail">
+      L'allèle se met en <strong>exposant</strong> de l'X<br>
+      Le Y reste seul (par convention, on n'écrit rien dessus si le gène est sur X)<br>
+      <small>Si le gène est SUR Y, on note alors Y<sup>x</sup> avec son allèle</small>
+    </div>
+  </div>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 6 — Calcul rapide pour les questions par sexe</div>
+    <div class="formula">Si « parmi les fils » → ×2</div>
+    <div class="detail">
+      Si Punnett dit 25% de fils malades sur le total :<br>
+      → Sur les fils uniquement (50% du total) : <strong>50% des fils</strong> malades<br>
+      → Sur les filles : 0% malades dans ce croisement<br>
+      <small>Lire l'énoncé : « parmi les fils » ou « au total » ?</small>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXERCICES ============ -->
+<section class="panel" id="exercices" role="tabpanel">
+  <h2>Exercices types résolus</h2>
+  <p class="lead">5 exercices avec démarche détaillée. Fais-les <strong>seul</strong> avant la correction.</p>
+
+  <div class="card">
+    <h3>Exercice 1 — Génotype d'une femme porteuse</h3>
+    <p><strong>Énoncé :</strong> Une femme dont le père était daltonien et la mère non daltonienne (homozygote saine) a quel(s) génotype(s) possible(s) ? Sera-t-elle daltonienne ?</p>
+
+    <h4>Démarche pas à pas</h4>
+    <ol style="margin-left:20px;">
+      <li>Père daltonien → X<sup>d</sup>Y → il transmet X<sup>d</sup> à toutes ses filles</li>
+      <li>Mère saine homozygote → X<sup>D</sup>X<sup>D</sup> → elle transmet X<sup>D</sup></li>
+      <li>Fille = X<sup>D</sup> (de la mère) + X<sup>d</sup> (du père) = <strong>X<sup>D</sup>X<sup>d</sup></strong></li>
+      <li>Phénotype : D domine d → fille SAINE mais PORTEUSE</li>
+    </ol>
+
+    <div class="callout callout-warn">
+      <div class="callout-title"><span class="icon">✅</span>Réponse</div>
+      <p>Génotype : <strong>X<sup>D</sup>X<sup>d</sup></strong> (porteuse)</p>
+      <p>Phénotype : <strong>saine</strong> (vision normale)</p>
+      <p>Mais 50% de ses futurs fils seront daltoniens.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Exercice 2 — Croisement femme porteuse × homme sain</h3>
+    <p><strong>Énoncé :</strong> Un couple : madame est porteuse du daltonisme (X<sup>D</sup>X<sup>d</sup>), monsieur a une vision normale. Quelle est la probabilité qu'ils aient un garçon daltonien <strong>parmi tous les enfants</strong> ?</p>
+
+    <h4>Démarche pas à pas</h4>
+    <ol style="margin-left:20px;">
+      <li>Génotypes : ♀ X<sup>D</sup>X<sup>d</sup> × ♂ X<sup>D</sup>Y</li>
+      <li>Punnett 2×2 → 4 cases : X<sup>D</sup>X<sup>D</sup>, X<sup>D</sup>Y, X<sup>D</sup>X<sup>d</sup>, X<sup>d</sup>Y</li>
+      <li>Garçon daltonien = X<sup>d</sup>Y → 1 case sur 4</li>
+      <li>Probabilité = 1/4 = <strong>25%</strong></li>
+    </ol>
+
+    <div class="callout callout-success">
+      <div class="callout-title"><span class="icon">✅</span>Réponse : 25% (1 enfant sur 4 sur le total)</div>
+      <p>Attention : sur les <strong>garçons UNIQUEMENT</strong>, c'est 50% qui sont daltoniens (1 fils malade sur 2).</p>
+    </div>
+    <div class="callout callout-danger">
+      <div class="callout-title"><span class="icon">⚠️</span>Piège classique</div>
+      <p>Lire ATTENTIVEMENT l'énoncé : « parmi tous les enfants » (25%) vs « parmi les garçons » (50%).</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Exercice 3 — Croisement femme saine × homme malade</h3>
+    <p><strong>Énoncé :</strong> Madame est saine homozygote (X<sup>D</sup>X<sup>D</sup>) et monsieur est daltonien (X<sup>d</sup>Y). Quels sont les phénotypes possibles pour leurs enfants ?</p>
+
+    <h4>Démarche</h4>
+    <ol style="margin-left:20px;">
+      <li>Gamètes mère : X<sup>D</sup> uniquement (100%)</li>
+      <li>Gamètes père : 50% X<sup>d</sup> + 50% Y</li>
+      <li>Combinaisons :
+        <ul style="margin-left:20px; margin-top:6px;">
+          <li>X<sup>D</sup> × X<sup>d</sup> → X<sup>D</sup>X<sup>d</sup> = fille porteuse SAINE (50%)</li>
+          <li>X<sup>D</sup> × Y → X<sup>D</sup>Y = garçon SAIN (50%)</li>
+        </ul>
+      </li>
+    </ol>
+
+    <div class="callout callout-success">
+      <div class="callout-title"><span class="icon">✅</span>Réponse</div>
+      <p>50% filles porteuses saines (X<sup>D</sup>X<sup>d</sup>) + 50% garçons sains (X<sup>D</sup>Y)</p>
+      <p><strong>Aucun enfant malade !</strong> Mais toutes les filles seront porteuses → la maladie peut « sauter une génération » en passant par les filles.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Exercice 4 — Identifier un mode de transmission</h3>
+    <p><strong>Énoncé :</strong> Dans une famille, une maladie touche 4 garçons sur 6 (et aucune fille). De quel mode de transmission s'agit-il probablement ?</p>
+
+    <h4>Démarche</h4>
+    <ol style="margin-left:20px;">
+      <li>Constat : <strong>seulement les garçons</strong> sont atteints</li>
+      <li>Hypothèses possibles :
+        <ul style="margin-left:20px; margin-top:6px;">
+          <li>Récessif lié à X (fils plus touchés, mais quelques filles peuvent être atteintes si mère porteuse + père malade)</li>
+          <li>Lié à Y (uniquement hommes — fils 100% atteints si père malade)</li>
+        </ul>
+      </li>
+      <li>Si la proportion est ~50% des fils → récessif lié à X</li>
+      <li>Si proportion est 100% des fils (et père malade) → lié à Y</li>
+    </ol>
+
+    <div class="callout callout-success">
+      <div class="callout-title"><span class="icon">✅</span>Réponse : très probablement récessif lié à X</div>
+      <p>4/6 garçons ≈ 67% (proche de 50%) → cohérent avec mère porteuse × père sain. Il faudrait l'arbre généalogique complet pour confirmer.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Exercice 5 — Cas de l'hémophilie</h3>
+    <p><strong>Énoncé :</strong> Un homme hémophile et une femme non hémophile (homozygote saine) ont 4 enfants : 2 filles et 2 garçons. Combien sont susceptibles d'être hémophiles ? Combien de leurs filles seront porteuses ?</p>
+
+    <h4>Démarche pas à pas</h4>
+    <ol style="margin-left:20px;">
+      <li>Génotypes : ♀ X<sup>H</sup>X<sup>H</sup> × ♂ X<sup>h</sup>Y (H = sain dominant ; h = hémophile récessif)</li>
+      <li>Gamètes mère : X<sup>H</sup> uniquement</li>
+      <li>Gamètes père : 50% X<sup>h</sup> + 50% Y</li>
+      <li>Filles : 100% X<sup>H</sup>X<sup>h</sup> = <strong>toutes porteuses saines</strong></li>
+      <li>Garçons : 100% X<sup>H</sup>Y = <strong>tous sains</strong></li>
+    </ol>
+
+    <div class="callout callout-success">
+      <div class="callout-title"><span class="icon">✅</span>Réponse</div>
+      <p>0 enfant hémophile (aucun atteint dans cette génération)</p>
+      <p>Les 2 filles seront <strong>toutes deux porteuses</strong> (100%) — risque pour leurs propres futurs fils !</p>
+      <p>Les 2 garçons seront tous deux sains (et ne transmettront pas la maladie).</p>
+    </div>
+    <div class="callout callout-warn">
+      <div class="callout-title"><span class="icon">💡</span>Effet « saut de génération »</div>
+      <p>La maladie disparaît à cette génération mais réapparaîtra à la suivante via les filles porteuses (50% de leurs fils seront atteints). C'est typique des maladies récessives liées à X.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FLASHCARDS ============ -->
+<section class="panel" id="flashcards" role="tabpanel">
+  <h2>Flashcards interactives</h2>
+  <p class="lead">Clique sur une carte pour révéler la réponse.</p>
+  <div class="flashcard-grid" id="flashcardGrid"></div>
+</section>
+
+<!-- ============ PLAN ============ -->
+<section class="panel" id="plan" role="tabpanel">
+  <h2>Plan de ta journée — méthode 3R</h2>
+
+  <div class="blocs">
+    <div class="bloc bloc-a">
+      <div class="bloc-time">2 heures</div>
+      <h3>Bloc A — Découverte</h3>
+      <ul>
+        <li>Lire le cours en entier (9 sections)</li>
+        <li>Étudier les 4 schémas (surtout #1 et #3)</li>
+        <li>Noter les 6 mnémos</li>
+        <li>Regarder 1-2 vidéos YouTube</li>
+        <li>Dessiner le Punnett type sur ton cahier</li>
+      </ul>
+    </div>
+    <div class="bloc bloc-b">
+      <div class="bloc-time">1h30</div>
+      <h3>Bloc B — Mémorisation</h3>
+      <ul>
+        <li>Importer les flashcards Anki</li>
+        <li>Mémoriser les 5 génotypes possibles</li>
+        <li>Réécrire la définition d'hémizygote</li>
+        <li>Faire les 5 exercices SANS regarder</li>
+      </ul>
+    </div>
+    <div class="bloc bloc-c">
+      <div class="bloc-time">1h30 – 2h</div>
+      <h3>Bloc C — Application</h3>
+      <ul>
+        <li>15 QCM (chrono 25 min)</li>
+        <li>Corriger avec corrigé détaillé</li>
+        <li>Refaire les questions ratées</li>
+        <li>Identifier les pièges (parmi tous vs parmi les fils)</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 style="margin-top:32px;">📺 Vidéos YouTube recommandées</h3>
+  <div class="video-grid">
+    <a href="https://www.youtube.com/results?search_query=h%C3%A9r%C3%A9dit%C3%A9+li%C3%A9e+sexe+chromosome+X" target="_blank" class="video-card">
+      <div class="video-thumb">▶</div>
+      <div>
+        <div class="video-title">Recherche : « hérédité liée sexe chromosome X »</div>
+        <div class="video-meta">Bases du concept</div>
+      </div>
+    </a>
+    <a href="https://www.youtube.com/results?search_query=daltonisme+g%C3%A9n%C3%A9tique" target="_blank" class="video-card">
+      <div class="video-thumb">▶</div>
+      <div>
+        <div class="video-title">Recherche : « daltonisme génétique »</div>
+        <div class="video-meta">Exemple classique avec Punnett</div>
+      </div>
+    </a>
+    <a href="https://www.youtube.com/results?search_query=h%C3%A9mophilie+reine+Victoria" target="_blank" class="video-card">
+      <div class="video-thumb">▶</div>
+      <div>
+        <div class="video-title">Recherche : « hémophilie reine Victoria »</div>
+        <div class="video-meta">Histoire fascinante des familles royales</div>
+      </div>
+    </a>
+  </div>
+
+  <div class="callout callout-danger" style="margin-top:24px;">
+    <div class="callout-title"><span class="icon">⚡</span>Stratégie ARES (-0,33 par mauvaise réponse)</div>
+    <ul>
+      <li>Lis ATTENTIVEMENT : « sur tous les enfants » vs « sur les garçons » (×2)</li>
+      <li>Si une fille est malade → le père est forcément malade (règle d'or)</li>
+      <li>Si un père est malade → toutes ses filles sont au moins porteuses</li>
+      <li>Hémizygote : ni homo ni hétéro — terme spécifique de l'hérédité liée à X</li>
+      <li>Pour identifier un mode : compter les hommes vs femmes atteints dans l'arbre</li>
+    </ul>
+  </div>
+
+  <div style="text-align:center; margin-top:40px;">
+    <a href="J17_QCM_Interactif.html" style="display:inline-block; padding:14px 28px; background:var(--mnemo); color:white; text-decoration:none; border-radius:var(--radius-sm); font-weight:600;">🎯 Lancer le QCM →</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  J17 — Hérédité liée au sexe · Module B · Concours ARES Médecine/Dentisterie 2026
+</footer>
+
+<script>
+const tabBtns = document.querySelectorAll('.tab-btn');
+const panels = document.querySelectorAll('.panel');
+tabBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const target = btn.dataset.tab;
+    tabBtns.forEach(b => b.classList.toggle('active', b === btn));
+    panels.forEach(p => p.classList.toggle('active', p.id === target));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+
+const flashcards = [
+  ["Définition d'un hémizygote", "État où l'individu ne possède qu'UN SEUL allèle pour un gène (cas de l'homme XY pour les gènes liés à X). Ni homozygote, ni hétérozygote"],
+  ["Pourquoi l'homme est-il hémizygote pour les gènes du X ?", "Parce que le chromosome Y est plus petit que X et n'a pas l'équivalent de la majorité des gènes du X. L'homme n'a donc qu'un seul allèle (sur son X)"],
+  ["Caryotype d'une femme", "44 autosomes + 2 chromosomes sexuels XX = 46 chromosomes. Homogamétique"],
+  ["Caryotype d'un homme", "44 autosomes + 1 X + 1 Y = 46 chromosomes. Hétérogamétique"],
+  ["Notation des génotypes liés à X", "Allèle en exposant du X. Ex : X^D, X^d. Le Y reste seul (rien dessus, par convention)"],
+  ["Les 5 génotypes possibles pour le daltonisme", "X^D X^D (♀ saine), X^D X^d (♀ porteuse), X^d X^d (♀ malade), X^D Y (♂ sain), X^d Y (♂ malade)"],
+  ["Phénotype X^D X^d (femme hétérozygote)", "Saine MAIS porteuse. Vision normale (D domine d), mais peut transmettre l'allèle malade à ses fils"],
+  ["Pourquoi les hommes sont plus touchés par les maladies récessives liées à X ?", "Parce qu'ils sont hémizygotes : un seul allèle malade suffit pour exprimer la maladie (pas de second allèle pour compenser)"],
+  ["Maladies récessives liées à X — exemples principaux", "Daltonisme, hémophilie, myopathie de Duchenne, calvitie"],
+  ["Si une femme est malade (X^d X^d), qui est le père forcément ?", "Forcément malade (X^d Y). Sinon, elle aurait au moins un X^D (sain) — impossible d'être homozygote récessive sans père malade"],
+  ["Un père malade transmet l'allèle malade à...", "...TOUTES ses filles (qui deviennent au moins porteuses) MAIS à AUCUN de ses fils (à qui il donne son Y)"],
+  ["Croisement type : porteuse × homme sain — résultats par sexe", "Filles : 50% saines + 50% porteuses (0% malades). Garçons : 50% sains + 50% MALADES"],
+  ["Croisement saine × homme malade — résultats", "100% filles porteuses saines. 100% garçons sains. Aucun enfant malade dans cette génération"],
+  ["Maladie dominante liée à X — caractéristique principale", "Filles plus touchées que fils. Père atteint → toutes ses filles atteintes (100%)"],
+  ["Exemple type de maladie dominante liée à X", "Rachitisme vitamino-résistant (rare)"],
+  ["Maladies liées à Y — caractéristique", "Touchent uniquement les hommes. Père malade → tous ses fils malades. Aucune notion de dominance/récessivité"],
+  ["Exemple de maladie liée à Y", "Hypertrichose auriculaire (poils sur les oreilles, très rare)"],
+  ["Si beaucoup de fils malades dans une famille → mode probable", "Récessif lié à X (cas le plus fréquent à l'ARES)"],
+  ["Si beaucoup de filles atteintes → mode probable", "Dominant lié à X (rare)"],
+  ["Si uniquement des hommes touchés → mode possible", "Lié à Y, OU récessif lié à X (selon contexte)"],
+  ["Calcul : 25% sur le total = combien parmi les fils ?", "50% des fils (car les fils représentent 50% du total)"],
+  ["Différence hétérozygote vs hémizygote", "Hétérozygote = 2 allèles différents. Hémizygote = UN SEUL allèle (pas de paire)"],
+  ["Pourquoi le daltonisme est plus fréquent chez les hommes (8% vs 0,5%) ?", "Parce qu'un homme avec X^d est malade direct (hémizygote). Pour qu'une femme soit malade, il faut X^d X^d (rare car nécessite père malade ET mère porteuse)"],
+  ["Une femme porteuse peut-elle être détectée à l'examen physique ?", "Non, elle est saine phénotypiquement. Elle ne se révèle qu'au niveau de sa descendance (fils malades)"],
+  ["Effet « saut de génération » dans une maladie récessive liée à X", "La maladie peut sauter une génération en passant par des filles porteuses qui sont saines elles-mêmes mais transmettent à leurs fils"]
+];
+
+const grid = document.getElementById('flashcardGrid');
+flashcards.forEach(([front, back]) => {
+  const card = document.createElement('div');
+  card.className = 'flashcard';
+  card.innerHTML = `
+    <div class="flashcard-inner">
+      <div class="flashcard-face flashcard-front"><span class="flashcard-hint">Clic pour retourner</span>${front}</div>
+      <div class="flashcard-face flashcard-back">${back}</div>
+    </div>`;
+  card.addEventListener('click', () => card.classList.toggle('flipped'));
+  grid.appendChild(card);
+});
+</script>
+
+</body>
+</html>

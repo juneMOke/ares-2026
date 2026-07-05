@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module H · Ch.2 — Principe de Le Chatelier | ARES Chimie 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<style>
+:root{
+  --bg:#FAF6F0; --bg-card:#F4EEE3; --bg-elevated:#FFFCF7; --bg-warm:#EFE6D6;
+  --ink:#1A1612; --ink-soft:#3D3833; --ink-muted:#7A736B; --ink-faint:#B5AEA4;
+  --accent:#1B3A4B; --accent-soft:#2D5366; --accent-tint:#E0E8EC;
+  --warn:#B14E3A; --warn-tint:#F5E2DC;
+  --valid:#4F6E55; --valid-tint:#E3EBE2;
+  --gold:#A68B3F; --gold-tint:#F2E9CC;
+  --radius:12px; --radius-sm:8px; --radius-lg:18px;
+  --shadow-sm:0 1px 3px rgba(26,22,18,.06);
+  --shadow-md:0 4px 14px rgba(26,22,18,.08);
+  --shadow-lg:0 12px 30px rgba(26,22,18,.10);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'IBM Plex Sans',sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;font-weight:400;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,h5{font-family:'Fraunces',serif;font-weight:600;line-height:1.2;color:var(--accent)}
+code,.mono{font-family:'IBM Plex Mono',monospace}
+.chap-header{position:relative;overflow:hidden;background:linear-gradient(135deg,#1B3A4B 0%,#2D5366 100%);color:#FAF6F0;padding:54px 24px 46px}
+.chap-header .bigletter{position:absolute;right:-20px;top:-60px;font-family:'Fraunces',serif;font-weight:700;font-size:340px;line-height:1;color:rgba(255,255,255,.05);pointer-events:none;user-select:none}
+.chap-header .inner{max-width:920px;margin:0 auto;position:relative;z-index:2}
+.chap-header .crumb{font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:#A9C2CE;font-weight:500;margin-bottom:14px}
+.chap-header h1{color:#FFFCF7;font-size:2.5rem;margin-bottom:12px;font-weight:700}
+.chap-header .lede{font-size:1.12rem;color:#D8E5EA;max-width:680px;font-weight:300}
+.chap-header .badges{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap}
+.badge{font-size:.78rem;font-weight:600;padding:5px 13px;border-radius:30px;letter-spacing:.02em}
+.badge.crit{background:rgba(177,78,58,.92);color:#fff}
+.badge.tab5{background:rgba(255,255,255,.14);color:#EAF1F4}
+.badge.pond{background:rgba(166,139,63,.92);color:#241d08}
+.tabs{position:sticky;top:0;z-index:50;background:rgba(250,246,240,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--bg-warm);display:flex;gap:4px;padding:8px max(16px,calc((100% - 920px)/2));overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab-btn{flex:0 0 auto;border:none;background:transparent;font-family:'IBM Plex Sans',sans-serif;font-size:.92rem;font-weight:600;color:var(--ink-muted);padding:10px 16px;border-radius:var(--radius-sm);cursor:pointer;transition:all .18s;display:flex;align-items:center;gap:7px;white-space:nowrap}
+.tab-btn:hover{background:var(--bg-card);color:var(--ink-soft)}
+.tab-btn.active{background:var(--accent);color:#FFFCF7}
+.tab-btn .ic{font-size:1.05rem}
+main{max-width:920px;margin:0 auto;padding:34px 24px 60px}
+.tab-pane{display:none;animation:fade .35s ease}
+.tab-pane.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.theory-section{margin-bottom:42px}
+.theory-section>h2{font-size:1.55rem;padding-bottom:10px;margin-bottom:18px;border-bottom:2px solid var(--gold);display:flex;align-items:baseline;gap:12px}
+.theory-section>h2 .num{font-size:1.05rem;color:var(--gold);font-weight:700;font-family:'IBM Plex Mono',monospace}
+.theory-section h3{font-size:1.16rem;margin:22px 0 10px;color:var(--accent-soft)}
+.theory-section p{margin-bottom:13px;color:var(--ink-soft)}
+.theory-section ul,.theory-section ol{margin:0 0 14px 24px;color:var(--ink-soft)}
+.theory-section li{margin-bottom:7px}
+strong{color:var(--ink);font-weight:600}
+.hl{background:linear-gradient(transparent 60%,var(--gold-tint) 60%);padding:0 2px;font-weight:500}
+.formula-box{background:var(--gold-tint);border:1px solid #E0CE97;border-radius:var(--radius);padding:18px 20px;margin:18px 0;text-align:center;box-shadow:var(--shadow-sm)}
+.formula-box .lbl{font-size:.74rem;text-transform:uppercase;letter-spacing:.08em;color:#8a722f;font-weight:600;margin-bottom:8px}
+.formula-box.pivot{background:var(--accent-tint);border-color:#B9CDD6;position:relative}
+.formula-box.pivot::before{content:"★";position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--accent);color:#fff;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.8rem}
+.formula-box.pivot .lbl{color:var(--accent-soft)}
+.example-box{background:var(--valid-tint);border-left:4px solid var(--valid);border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:15px 18px;margin:16px 0}
+.example-box .lbl{font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;color:var(--valid);font-weight:700;margin-bottom:7px}
+.callout{background:var(--bg-elevated);border:1px solid var(--accent-tint);border-radius:var(--radius);padding:17px 20px;margin:18px 0;box-shadow:var(--shadow-sm)}
+.callout .lbl{font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);font-weight:700;margin-bottom:9px;display:flex;align-items:center;gap:7px}
+.callout ul{margin-bottom:0}
+.trap-box{background:var(--warn-tint);border-left:4px solid var(--warn);border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:14px 18px;margin:16px 0}
+.trap-box .lbl{font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;color:var(--warn);font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.trap-box .lbl::before{content:"⚠";font-size:1rem}
+.med-context{background:repeating-linear-gradient(45deg,#FFFCF7,#FFFCF7 12px,#FBF7EF 12px,#FBF7EF 24px);border:1.5px dashed var(--accent-soft);border-radius:var(--radius);padding:16px 19px;margin:18px 0}
+.med-context .lbl{font-size:.76rem;text-transform:uppercase;letter-spacing:.05em;color:var(--accent-soft);font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.med-context .lbl::before{content:"🩺";font-size:1.05rem}
+.med-context p{margin-bottom:8px;font-size:.96rem}
+.data-table{width:100%;border-collapse:collapse;margin:16px 0;font-size:.94rem;background:var(--bg-elevated);border-radius:var(--radius-sm);overflow:hidden;box-shadow:var(--shadow-sm)}
+.data-table th{background:var(--accent);color:#FFFCF7;padding:10px 13px;text-align:left;font-weight:600;font-size:.88rem}
+.data-table td{padding:9px 13px;border-top:1px solid var(--bg-warm);color:var(--ink-soft)}
+.data-table tr:nth-child(even) td{background:var(--bg-card)}
+.schema-block{margin-bottom:34px}
+.schema-title{font-size:1.12rem;color:var(--accent);margin-bottom:6px;font-weight:600}
+.schema-svg{background:var(--bg-elevated);border:1px solid var(--bg-warm);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow-sm);overflow-x:auto}
+.schema-svg svg{display:block;margin:0 auto;max-width:100%;height:auto}
+.schema-caption{font-style:italic;color:var(--ink-muted);font-size:.9rem;margin-top:9px;padding-left:4px}
+.exo-card{background:var(--bg-elevated);border:1px solid var(--bg-warm);border-radius:var(--radius);padding:20px 22px;margin-bottom:22px;box-shadow:var(--shadow-sm)}
+.exo-header{display:flex;align-items:center;gap:11px;margin-bottom:13px;flex-wrap:wrap}
+.exo-num{font-family:'Fraunces',serif;font-weight:700;font-size:1.2rem;color:var(--accent);background:var(--accent-tint);width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center}
+.exo-stars{color:var(--gold);font-size:.95rem;letter-spacing:1px}
+.exo-tag{font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em;padding:3px 10px;border-radius:20px;background:var(--bg-warm);color:var(--ink-muted)}
+.exo-tag.med{background:var(--accent);color:#fff}
+.exo-statement{color:var(--ink-soft);margin-bottom:8px}
+.exo-statement p{margin-bottom:9px}
+details{margin-top:13px;border-top:1px dashed var(--ink-faint);padding-top:12px}
+summary{cursor:pointer;font-weight:600;color:var(--valid);font-size:.94rem;list-style:none;display:flex;align-items:center;gap:8px;user-select:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▶";font-size:.7rem;transition:transform .2s;color:var(--valid)}
+details[open] summary::before{transform:rotate(90deg)}
+.solution{margin-top:14px;padding:15px 17px;background:var(--valid-tint);border-radius:var(--radius-sm);font-size:.95rem}
+.solution h5{color:var(--valid);font-size:.92rem;margin:13px 0 6px;text-transform:uppercase;letter-spacing:.04em;font-weight:700}
+.solution h5:first-child{margin-top:0}
+.solution p{margin-bottom:9px;color:var(--ink-soft)}
+.qcm-intro{background:var(--accent-tint);border-radius:var(--radius);padding:15px 19px;margin-bottom:24px;font-size:.95rem;color:var(--accent-soft)}
+.qcm-card{background:var(--bg-elevated);border:1px solid var(--bg-warm);border-radius:var(--radius);padding:19px 21px;margin-bottom:18px;box-shadow:var(--shadow-sm)}
+.qcm-q{font-weight:600;color:var(--ink);margin-bottom:14px;display:flex;gap:10px}
+.qcm-q .qn{color:var(--gold);font-family:'IBM Plex Mono',monospace;font-weight:700;flex:0 0 auto}
+.qcm-opts{display:flex;flex-direction:column;gap:9px}
+.qcm-opt{display:flex;align-items:flex-start;gap:11px;padding:11px 14px;border:1.5px solid var(--bg-warm);border-radius:var(--radius-sm);cursor:pointer;transition:all .15s;background:var(--bg);font-size:.95rem;color:var(--ink-soft)}
+.qcm-opt:hover{border-color:var(--accent-soft);background:var(--bg-card)}
+.qcm-opt .key{font-weight:700;font-family:'IBM Plex Mono',monospace;color:var(--accent);flex:0 0 auto}
+.qcm-opt.correct{background:var(--valid-tint);border-color:var(--valid)}
+.qcm-opt.wrong{background:var(--warn-tint);border-color:var(--warn)}
+.qcm-opt.locked{cursor:default;opacity:.92}
+.qcm-feedback{margin-top:13px;padding:13px 16px;border-radius:var(--radius-sm);font-size:.92rem;display:none}
+.qcm-feedback.show{display:block}
+.qcm-feedback.ok{background:var(--valid-tint);border-left:3px solid var(--valid);color:var(--ink-soft)}
+.qcm-feedback.ko{background:var(--warn-tint);border-left:3px solid var(--warn);color:var(--ink-soft)}
+.qcm-feedback strong{color:var(--accent)}
+.qcm-reset{margin-top:8px;background:var(--accent);color:#fff;border:none;padding:11px 22px;border-radius:var(--radius-sm);font-family:'IBM Plex Sans',sans-serif;font-weight:600;font-size:.92rem;cursor:pointer;transition:background .18s}
+.qcm-reset:hover{background:var(--accent-soft)}
+.mnemo-card{border-radius:var(--radius);padding:18px 20px;margin-bottom:18px;box-shadow:var(--shadow-sm);border-left:5px solid}
+.mnemo-card.classique{background:var(--gold-tint);border-color:var(--gold)}
+.mnemo-card.reflexe{background:var(--warn-tint);border-color:var(--warn)}
+.mnemo-card.essentiel{background:var(--valid-tint);border-color:var(--valid)}
+.mnemo-card .mtag{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.mnemo-card.classique .mtag{color:#8a722f}
+.mnemo-card.reflexe .mtag{color:var(--warn)}
+.mnemo-card.essentiel .mtag{color:var(--valid)}
+.mnemo-card h4{font-size:1.1rem;margin-bottom:8px}
+.mnemo-card p{color:var(--ink-soft);font-size:.96rem;margin-bottom:7px}
+.recap-title{font-size:1.3rem;margin:34px 0 18px;padding-bottom:8px;border-bottom:2px solid var(--warn)}
+.trap-num{counter-reset:trap}
+.trap-num .trap-box{position:relative;padding-left:46px}
+.trap-num .trap-box::after{counter-increment:trap;content:counter(trap);position:absolute;left:14px;top:14px;background:var(--warn);color:#fff;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:700;font-family:'IBM Plex Mono',monospace}
+.chap-footer{max-width:920px;margin:0 auto;padding:24px;display:flex;justify-content:space-between;gap:14px;border-top:1px solid var(--bg-warm)}
+.nav-link{flex:1;text-decoration:none;padding:15px 18px;border-radius:var(--radius);background:var(--bg-elevated);border:1px solid var(--bg-warm);transition:all .18s;box-shadow:var(--shadow-sm)}
+.nav-link:hover{box-shadow:var(--shadow-md);transform:translateY(-1px)}
+.nav-link .dir{font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-muted);font-weight:600}
+.nav-link .ti{color:var(--accent);font-weight:600;margin-top:3px;font-size:.95rem}
+.nav-link.next{text-align:right}
+.nav-link.disabled{opacity:.4;pointer-events:none}
+.katex{font-size:1.04em}
+@media(max-width:640px){.chap-header h1{font-size:1.9rem}.chap-header .bigletter{font-size:220px}main{padding:26px 16px 50px}.theory-section>h2{font-size:1.3rem}}
+</style>
+</head>
+<body>
+<style>
+.ares-nav{position:static;background:#FFFCF7;border-bottom:1px solid rgba(26,22,18,0.10);font-family:'IBM Plex Sans',system-ui,sans-serif;}
+.ares-nav-inner{max-width:1080px;margin:0 auto;padding:9px clamp(1rem,4vw,2rem);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+.ares-nav-home{font-weight:600;font-size:14.5px;color:#1A1612;text-decoration:none;letter-spacing:-0.01em;display:flex;align-items:center;gap:7px;}
+.ares-nav-links{display:flex;gap:3px;flex-wrap:wrap;align-items:center;}
+.ares-nav-links .sep{color:#B5AEA4;font-size:12px;padding:0 3px;}
+.ares-nav-links a{font-size:13px;font-weight:600;color:#3D3833;text-decoration:none;padding:5px 11px;border-radius:999px;transition:background .15s ease,color .15s ease;line-height:1.1;}
+.ares-nav-links a:hover{background:#EFE6D6;color:#1A1612;}
+.ares-nav-links a.active{background:#1B3A4B;color:#FFFCF7;}
+.ares-nav-links a.ares-home-link{color:#1B3A4B;}
+@media (max-width:640px){.ares-nav-inner{padding:8px 14px;gap:8px;}.ares-nav-home{font-size:13.5px;}.ares-nav-links a{padding:5px 9px;font-size:12.5px;}}
+</style>
+
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="../index.html">⚗️ Chimie · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <span class="sep">·</span>
+    <a class="ares-home-link" href="../index.html">Accueil</a>
+    <span class="sep">·</span>
+    <a href="../Module%20A/Module_A_index.html" title="Module A — Fondamentaux & grandeurs">A</a>
+    <a href="../Module%20B/Module_B_index.html" title="Module B — Structure de la matière">B</a>
+    <a href="../Module%20C/Module_C_index.html" title="Module C — États de la matière & gaz">C</a>
+    <a href="../Module%20D/Module_D_index.html" title="Module D — Solutions & électrolytes">D</a>
+    <a href="../Module%20E/Module_E_index.html" title="Module E — Nomenclature & fonctions chimiques">E</a>
+    <a href="../Module%20F/Module_F_index.html" title="Module F — Réaction chimique — aspect qualitatif">F</a>
+    <a href="../Module%20G/Module_G_index.html" title="Module G — Réaction chimique — aspect quantitatif">G</a>
+    <a href="module-H-index.html" class="active" title="Module H — Équilibre chimique">H</a>
+  </div>
+</div></nav>
+
+<header class="chap-header">
+  <div class="bigletter">H</div>
+  <div class="inner">
+    <div class="crumb">Module H · Équilibre chimique — Chapitre 2</div>
+    <h1>Principe de Le Chatelier</h1>
+    <p class="lede">Comment un équilibre se redéplace quand on le perturbe : concentration, pression, température, catalyseur — et leurs applications industrielles et physiologiques.</p>
+    <div class="badges">
+      <span class="badge crit">Chapitre critique</span>
+      <span class="badge pond">Très représenté à l'examen</span>
+      <span class="badge tab5">5 onglets · 4 exos · 10 QCM</span>
+    </div>
+  </div>
+</header>
+<nav class="tabs" id="tabs">
+  <button class="tab-btn active" data-tab="theorie"><span class="ic">📖</span>Théorie</button>
+  <button class="tab-btn" data-tab="schemas"><span class="ic">📐</span>Schémas</button>
+  <button class="tab-btn" data-tab="exercices"><span class="ic">✏️</span>Exercices</button>
+  <button class="tab-btn" data-tab="qcm"><span class="ic">✓</span>QCM</button>
+  <button class="tab-btn" data-tab="mnemo"><span class="ic">🧠</span>Mnémo</button>
+</nav>
+<main>
+  <div class="tab-pane active" id="theorie">
+    <section class="theory-section">
+      <h2><span class="num">§1</span>Énoncé du principe de Le Chatelier</h2>
+      <p>Un système à l'équilibre, soumis à une <strong>perturbation extérieure</strong>, évolue dans le <span class="hl">sens qui s'oppose</span> à cette perturbation (de manière à en <em>atténuer</em> l'effet), jusqu'à atteindre un nouvel état d'équilibre.</p>
+      <div class="formula-box pivot">
+        <div class="lbl">Principe de modération (Le Chatelier, 1884)</div>
+        <p style="font-size:1.1rem">Toute perturbation → le système réagit pour la <strong>contrarier</strong></p>
+      </div>
+      <p>Du point de vue du Ch.1, ce principe se comprend avec le couple $Q$ / $K$ : une perturbation modifie $Q$ (ou $K$), donc $Q \neq K$, et le système ré-évolue jusqu'à retrouver $Q = K$. Le principe de Le Chatelier est en quelque sorte la <strong>lecture qualitative</strong> du critère $Q$ vs $K$.</p>
+      <p>Les <strong>quatre perturbations</strong> à maîtriser : variation de <strong>concentration</strong> (§2), de <strong>pression/volume</strong> (§3), de <strong>température</strong> (§4), et l'ajout d'un <strong>catalyseur</strong> (§5, cas particulier : aucun effet).</p>
+      <div class="trap-box">
+        <div class="lbl">Piège fondamental</div>
+        <p>Le système <strong>s'oppose</strong> à la perturbation, il ne l'amplifie pas. Si on ajoute un réactif, le système en <em>consomme</em> (sens direct) ; il ne va pas en produire davantage.</p>
+      </div>
+    </section>
+
+    <section class="theory-section">
+      <h2><span class="num">§2</span>Effet d'une variation de concentration</h2>
+      <p>Quand on ajoute ou retire une espèce (à T et V constants), le système réagit pour <strong>compenser</strong> :</p>
+      <table class="data-table">
+        <tr><th>Action</th><th>Réponse du système</th><th>Sens de déplacement</th></tr>
+        <tr><td>Ajout d'un <strong>réactif</strong></td><td>en consommer</td><td>sens direct (→)</td></tr>
+        <tr><td>Ajout d'un <strong>produit</strong></td><td>en consommer</td><td>sens inverse (←)</td></tr>
+        <tr><td>Retrait d'un <strong>réactif</strong></td><td>en reformer</td><td>sens inverse (←)</td></tr>
+        <tr><td>Retrait d'un <strong>produit</strong></td><td>en reformer</td><td>sens direct (→)</td></tr>
+      </table>
+      <div class="example-box">
+        <div class="lbl">Exemple — estérification</div>
+        <p>$\text{acide} + \text{alcool} \rightleftharpoons \text{ester} + \text{eau}$. Pour augmenter le rendement en ester, on <strong>retire l'eau</strong> au fur et à mesure (distillation) : le retrait d'un produit déplace l'équilibre dans le sens direct. C'est exactement ce que prédit Le Chatelier.</p>
+      </div>
+      <div class="med-context">
+        <div class="lbl">Ancrage médical — transport de l'O₂ et altitude</div>
+        <p>Équilibre $\text{Hb} + \text{O}_2 \rightleftharpoons \text{HbO}_2$. En haute altitude, la pression partielle d'O₂ chute : c'est un <strong>retrait de réactif</strong>, l'équilibre se déplace vers la gauche (moins d'oxyhémoglobine) → hypoxie. L'organisme s'adapte en produisant plus de globules rouges (EPO), pour augmenter [Hb] et redéplacer l'équilibre vers la droite.</p>
+      </div>
+    </section>
+
+    <section class="theory-section">
+      <h2><span class="num">§3</span>Effet d'une variation de pression / volume (gaz)</h2>
+      <p>Cet effet ne concerne que les <strong>équilibres avec des gaz</strong>, et seulement si le nombre de moles de gaz <strong>change</strong> entre réactifs et produits ($\Delta n \neq 0$).</p>
+      <div class="formula-box pivot">
+        <div class="lbl">Règle de la pression</div>
+        <p style="font-size:1.05rem">Une <strong>compression</strong> (↑P, ↓V) déplace l'équilibre vers le côté qui a le <strong>moins de moles de gaz</strong></p>
+      </div>
+      <p>Logique : comprimer augmente la pression ; le système s'oppose en réduisant le nombre de molécules gazeuses → il va vers le côté le moins « peuplé » en gaz. Une <strong>détente</strong> (↓P, ↑V) fait l'inverse (vers le plus de moles).</p>
+      <div class="example-box">
+        <div class="lbl">Exemple — $\text{N}_2 + 3\,\text{H}_2 \rightleftharpoons 2\,\text{NH}_3$</div>
+        <p>4 moles de gaz à gauche, 2 à droite. Une compression déplace vers la <strong>droite</strong> (vers NH₃, le côté à 2 moles). C'est pourquoi la synthèse industrielle se fait sous haute pression.</p>
+      </div>
+      <h3>Deux cas particuliers à connaître</h3>
+      <ul>
+        <li><strong>$\Delta n_{\text{gaz}} = 0$</strong> : autant de moles de gaz des deux côtés → la pression <strong>n'a aucun effet</strong> (ex. $\text{H}_2 + \text{I}_2 \rightleftharpoons 2\,\text{HI}$).</li>
+        <li><strong>Ajout d'un gaz inerte à volume constant</strong> : les pressions partielles des réactifs/produits ne changent pas → <strong>aucun déplacement</strong>. (À pression constante, en revanche, ajouter un inerte revient à augmenter le volume → effet de détente.)</li>
+      </ul>
+      <div class="trap-box">
+        <div class="lbl">Piège ARES classique</div>
+        <p>L'ajout d'un gaz inerte <strong>à V constant</strong> ne déplace PAS l'équilibre. Beaucoup d'étudiants croient à tort qu'« ajouter du gaz » a toujours un effet.</p>
+      </div>
+    </section>
+
+    <section class="theory-section">
+      <h2><span class="num">§4</span>Effet d'une variation de température</h2>
+      <p>C'est le <span class="hl">seul facteur qui modifie la valeur de $K$</span>. On raisonne en traitant la chaleur comme un « réactif » ou un « produit » selon le caractère thermique :</p>
+      <table class="data-table">
+        <tr><th>Type de réaction</th><th>La chaleur est…</th><th>Effet de ↑T</th><th>Effet sur K</th></tr>
+        <tr><td>Exothermique ($\Delta H < 0$)</td><td>un produit</td><td>déplace vers les réactifs (←)</td><td>$K$ <strong>diminue</strong></td></tr>
+        <tr><td>Endothermique ($\Delta H > 0$)</td><td>un réactif</td><td>déplace vers les produits (→)</td><td>$K$ <strong>augmente</strong></td></tr>
+      </table>
+      <p>Astuce : pour une réaction <strong>exothermique</strong>, $\text{réactifs} \rightleftharpoons \text{produits} + \text{chaleur}$. Augmenter T = ajouter de la « chaleur-produit » → le système la consomme en allant vers les réactifs (sens inverse).</p>
+      <div class="med-context">
+        <div class="lbl">Ancrage médical — fièvre et équilibres physiologiques</div>
+        <p>De nombreux équilibres biochimiques sont sensibles à T. Lors d'une fièvre élevée, le déplacement de certains équilibres et la dénaturation progressive des protéines (au-delà de ~41 °C) perturbent le métabolisme — d'où la dangerosité de l'hyperthermie. À l'inverse, l'hypothermie thérapeutique ralentit volontairement le métabolisme cérébral après un arrêt cardiaque.</p>
+      </div>
+      <div class="callout">
+        <div class="lbl">📌 Point d'attention</div>
+        <p>Contrairement à la concentration et à la pression (qui <em>déplacent</em> l'équilibre sans toucher $K$), la température <strong>change la valeur même de $K$</strong>. C'est la distinction la plus testée à l'examen.</p>
+      </div>
+    </section>
+
+    <section class="theory-section">
+      <h2><span class="num">§5</span>Effet d'un catalyseur (cas particulier : aucun)</h2>
+      <p>Un catalyseur <strong>n'a aucun effet sur la position de l'équilibre</strong> ni sur la valeur de $K$. Il accélère <em>également</em> la réaction directe et la réaction inverse → l'équilibre est atteint <strong>plus rapidement</strong>, mais le point d'arrivée (les concentrations finales) est exactement le même.</p>
+      <div class="formula-box">
+        <div class="lbl">À retenir</div>
+        <p style="font-size:1.05rem">Catalyseur = on arrive <strong>plus vite</strong> au même équilibre. Ni déplacement, ni changement de $K$.</p>
+      </div>
+      <div class="trap-box">
+        <div class="lbl">Piège ARES</div>
+        <p>« Ajouter un catalyseur augmente le rendement à l'équilibre » → <strong>FAUX</strong>. Le catalyseur agit sur la <em>cinétique</em> (vitesse), pas sur la <em>thermodynamique</em> (position de l'équilibre, $K$).</p>
+      </div>
+    </section>
+
+    <section class="theory-section">
+      <h2><span class="num">§6</span>Synthèse & application : le procédé Haber-Bosch</h2>
+      <p>La synthèse industrielle de l'ammoniac illustre le <strong>compromis</strong> entre thermodynamique (Le Chatelier) et cinétique :</p>
+      <p style="text-align:center">$\text{N}_{2(g)} + 3\,\text{H}_{2(g)} \rightleftharpoons 2\,\text{NH}_{3(g)} \qquad \Delta H < 0 \;(\text{exothermique})$</p>
+      <ul>
+        <li><strong>Haute pression (~200 bar)</strong> : déplace vers NH₃ (côté à moins de moles de gaz). ✓ favorable au rendement.</li>
+        <li><strong>Basse température</strong> serait favorable au rendement (exo → ↓T déplace vers NH₃)… mais ralentirait trop la réaction. On choisit donc une <strong>température modérée (~400-450 °C)</strong> : un compromis qui sacrifie un peu de rendement pour une vitesse acceptable.</li>
+        <li><strong>Catalyseur (fer)</strong> : accélère l'atteinte de l'équilibre sans le déplacer.</li>
+        <li><strong>Retrait du NH₃</strong> formé (liquéfaction) : déplace continuellement vers les produits.</li>
+      </ul>
+      <div class="callout">
+        <div class="lbl">✅ Auto-test — sais-tu prédire le déplacement pour…</div>
+        <ul>
+          <li>…l'ajout / le retrait d'un réactif ou d'un produit ?</li>
+          <li>…une compression sur un équilibre gazeux (et le cas $\Delta n = 0$) ?</li>
+          <li>…un ajout de gaz inerte à V constant vs P constante ?</li>
+          <li>…une hausse de T sur une réaction exo / endothermique (+ effet sur $K$) ?</li>
+          <li>…l'ajout d'un catalyseur ?</li>
+          <li>…expliquer les choix du procédé Haber ?</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+  <div class="tab-pane" id="schemas">
+    <div class="schema-block">
+      <div class="schema-title">① Le principe de modération : le système contrarie la perturbation</div>
+      <div class="schema-svg">
+        <svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" font-family="'IBM Plex Sans',sans-serif">
+          <rect x="60" y="120" width="600" height="60" rx="12" fill="#E0E8EC" stroke="#1B3A4B" stroke-width="1.5"/>
+          <text x="360" y="156" font-size="15" fill="#1B3A4B" font-weight="600" text-anchor="middle">Système à l'équilibre  (Q = K)</text>
+          <!-- perturbation arrow down -->
+          <line x1="200" y1="50" x2="200" y2="115" stroke="#B14E3A" stroke-width="3"/>
+          <polygon points="200,118 194,106 206,106" fill="#B14E3A"/>
+          <text x="200" y="40" font-size="14" fill="#B14E3A" font-weight="600" text-anchor="middle">Perturbation</text>
+          <text x="200" y="70" font-size="12" fill="#B14E3A" text-anchor="middle">(+ réactif, ↑P, ↑T…)</text>
+          <!-- response arrow up -->
+          <line x1="520" y1="115" x2="520" y2="50" stroke="#4F6E55" stroke-width="3"/>
+          <polygon points="520,47 514,59 526,59" fill="#4F6E55"/>
+          <text x="520" y="40" font-size="14" fill="#4F6E55" font-weight="600" text-anchor="middle">Réponse opposée</text>
+          <text x="520" y="70" font-size="12" fill="#4F6E55" text-anchor="middle">(atténue la perturbation)</text>
+          <!-- new equilibrium -->
+          <text x="360" y="225" font-size="14" fill="#7A736B" text-anchor="middle" font-style="italic">→ nouvel équilibre (Q redevient = K)</text>
+        </svg>
+      </div>
+      <div class="schema-caption">Toute action extérieure éloigne le système de l'équilibre ; il répond dans le sens qui réduit l'effet de cette action, jusqu'à un nouvel état d'équilibre.</div>
+    </div>
+
+    <div class="schema-block">
+      <div class="schema-title">② Effet de la pression : compression → vers le moins de moles de gaz</div>
+      <div class="schema-svg">
+        <svg viewBox="0 0 720 320" xmlns="http://www.w3.org/2000/svg" font-family="'IBM Plex Sans',sans-serif">
+          <text x="360" y="30" font-size="14" fill="#1B3A4B" font-weight="600" text-anchor="middle">N₂ + 3 H₂  ⇌  2 NH₃     (4 moles gaz ⇌ 2 moles gaz)</text>
+          <!-- left container (4 molecules) -->
+          <rect x="80" y="60" width="200" height="190" rx="8" fill="#FFFCF7" stroke="#7A736B" stroke-width="1.5"/>
+          <text x="180" y="80" font-size="12" fill="#7A736B" text-anchor="middle">avant compression</text>
+          <circle cx="130" cy="120" r="13" fill="#B14E3A"/><circle cx="180" cy="135" r="13" fill="#B14E3A"/>
+          <circle cx="230" cy="115" r="13" fill="#1B3A4B"/><circle cx="150" cy="185" r="13" fill="#1B3A4B"/>
+          <circle cx="210" cy="195" r="13" fill="#A68B3F"/><circle cx="120" cy="225" r="13" fill="#A68B3F"/>
+          <text x="180" y="270" font-size="12" fill="#7A736B" text-anchor="middle">beaucoup de moles → P élevée</text>
+          <!-- arrow -->
+          <line x1="300" y1="155" x2="400" y2="155" stroke="#1B3A4B" stroke-width="3"/>
+          <polygon points="400,155 388,149 388,161" fill="#1B3A4B"/>
+          <text x="350" y="145" font-size="13" fill="#1B3A4B" font-weight="600" text-anchor="middle">↑P / ↓V</text>
+          <!-- right container (fewer, compressed) -->
+          <rect x="440" y="90" width="150" height="130" rx="8" fill="#FFFCF7" stroke="#7A736B" stroke-width="1.5"/>
+          <text x="515" y="82" font-size="12" fill="#7A736B" text-anchor="middle">après compression</text>
+          <circle cx="480" cy="130" r="13" fill="#A68B3F"/><circle cx="540" cy="130" r="13" fill="#A68B3F"/>
+          <circle cx="480" cy="180" r="13" fill="#A68B3F"/><circle cx="540" cy="180" r="13" fill="#A68B3F"/>
+          <text x="515" y="245" font-size="12" fill="#4F6E55" text-anchor="middle" font-weight="600">déplacé vers NH₃ (moins de moles)</text>
+        </svg>
+      </div>
+      <div class="schema-caption">La compression pousse l'équilibre vers le côté à 2 moles de gaz (NH₃) pour réduire le nombre de molécules et donc la pression. Si Δn(gaz) = 0, la pression n'a aucun effet.</div>
+    </div>
+
+    <div class="schema-block">
+      <div class="schema-title">③ Effet de la température sur K (exo vs endo)</div>
+      <div class="schema-svg">
+        <svg viewBox="0 0 720 320" xmlns="http://www.w3.org/2000/svg" font-family="'IBM Plex Sans',sans-serif">
+          <line x1="80" y1="270" x2="660" y2="270" stroke="#3D3833" stroke-width="2"/>
+          <line x1="80" y1="270" x2="80" y2="40" stroke="#3D3833" stroke-width="2"/>
+          <text x="668" y="275" font-size="14" fill="#3D3833">T</text>
+          <text x="50" y="45" font-size="14" fill="#3D3833" transform="rotate(-90 50 45)" text-anchor="end">K</text>
+          <!-- endothermic: K increases with T -->
+          <path d="M100,250 C250,210 450,110 640,60" fill="none" stroke="#4F6E55" stroke-width="3"/>
+          <text x="500" y="80" font-size="14" fill="#4F6E55" font-weight="600">endothermique (ΔH &gt; 0)</text>
+          <text x="500" y="98" font-size="12" fill="#4F6E55">↑T → K augmente → vers produits</text>
+          <!-- exothermic: K decreases with T -->
+          <path d="M100,70 C250,110 450,210 640,250" fill="none" stroke="#B14E3A" stroke-width="3"/>
+          <text x="120" y="60" font-size="14" fill="#B14E3A" font-weight="600">exothermique (ΔH &lt; 0)</text>
+          <text x="120" y="290" font-size="12" fill="#B14E3A">↑T → K diminue → vers réactifs</text>
+        </svg>
+      </div>
+      <div class="schema-caption">La température est le seul facteur qui modifie la valeur de K. Pour une réaction exothermique, K diminue quand T augmente ; pour une endothermique, K augmente avec T.</div>
+    </div>
+  </div>
+  <div class="tab-pane" id="exercices">
+    <div class="exo-card">
+      <div class="exo-header">
+        <span class="exo-num">1</span>
+        <span class="exo-stars">★★★☆☆</span>
+        <span class="exo-tag">Prédire les déplacements</span>
+      </div>
+      <div class="exo-statement">
+        <p>Soit l'équilibre $\text{N}_{2(g)} + 3\,\text{H}_{2(g)} \rightleftharpoons 2\,\text{NH}_{3(g)}$, exothermique ($\Delta H < 0$). Indique le sens de déplacement pour chacune des perturbations suivantes :</p>
+        <p>(a) ajout de H₂ · (b) ajout de NH₃ · (c) compression (↑P) · (d) augmentation de T · (e) ajout d'un catalyseur.</p>
+      </div>
+      <details>
+        <summary>Voir la solution</summary>
+        <div class="solution">
+          <h5>(a) ajout de H₂ (réactif)</h5>
+          <p>Le système consomme l'excès → <strong>sens direct (→)</strong>, formation de NH₃.</p>
+          <h5>(b) ajout de NH₃ (produit)</h5>
+          <p>Le système consomme le produit ajouté → <strong>sens inverse (←)</strong>.</p>
+          <h5>(c) compression (↑P)</h5>
+          <p>4 moles de gaz à gauche, 2 à droite → déplacement vers le côté à moins de moles → <strong>sens direct (→)</strong>.</p>
+          <h5>(d) augmentation de T</h5>
+          <p>Réaction exothermique : la chaleur est un « produit » → ↑T déplace vers les réactifs → <strong>sens inverse (←)</strong>, et $K$ <strong>diminue</strong>.</p>
+          <h5>(e) ajout d'un catalyseur</h5>
+          <p><strong>Aucun déplacement.</strong> Le catalyseur accélère l'atteinte de l'équilibre sans le déplacer ni changer $K$.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="exo-card">
+      <div class="exo-header">
+        <span class="exo-num">2</span>
+        <span class="exo-stars">★★★★☆</span>
+        <span class="exo-tag">Pression & gaz inerte</span>
+      </div>
+      <div class="exo-statement">
+        <p>Pour l'équilibre $2\,\text{SO}_{2(g)} + \text{O}_{2(g)} \rightleftharpoons 2\,\text{SO}_{3(g)}$, prédis le déplacement dans chaque cas :</p>
+        <p>(a) on comprime le système (↓V) · (b) on ajoute de l'argon (gaz inerte) à <strong>volume constant</strong> · (c) on ajoute de l'argon à <strong>pression constante</strong>.</p>
+      </div>
+      <details>
+        <summary>Voir la solution</summary>
+        <div class="solution">
+          <h5>Bilan des moles de gaz</h5>
+          <p>Gauche : 2 + 1 = 3 moles. Droite : 2 moles. Donc $\Delta n_{\text{gaz}} = 2 - 3 = -1$.</p>
+          <h5>(a) compression (↓V, ↑P)</h5>
+          <p>Déplacement vers le côté à moins de moles → vers SO₃ → <strong>sens direct (→)</strong>.</p>
+          <h5>(b) argon à volume constant</h5>
+          <p>Les pressions partielles de SO₂, O₂, SO₃ sont <strong>inchangées</strong> (le volume ne change pas) → <strong>aucun déplacement</strong>. C'est le piège classique.</p>
+          <h5>(c) argon à pression constante</h5>
+          <p>Pour garder P constante en ajoutant de l'inerte, le volume doit augmenter → c'est une <strong>détente</strong> → déplacement vers le côté à plus de moles → vers les réactifs → <strong>sens inverse (←)</strong>.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="exo-card">
+      <div class="exo-header">
+        <span class="exo-num">3</span>
+        <span class="exo-stars">★★★★☆</span>
+        <span class="exo-tag">Température & valeur de K</span>
+      </div>
+      <div class="exo-statement">
+        <p>La décomposition $\text{N}_2\text{O}_{4(g)} \rightleftharpoons 2\,\text{NO}_{2(g)}$ est <strong>endothermique</strong> ($\Delta H > 0$). À 25 °C, le mélange est presque incolore (peu de NO₂, qui est brun). On chauffe l'ampoule scellée à 100 °C.</p>
+        <p>(a) Dans quel sens l'équilibre se déplace-t-il ? (b) La valeur de $K$ augmente-t-elle ou diminue-t-elle ? (c) Que prévoit-on pour la couleur ?</p>
+      </div>
+      <details>
+        <summary>Voir la solution</summary>
+        <div class="solution">
+          <h5>(a) sens de déplacement</h5>
+          <p>Réaction endothermique → la chaleur est un « réactif » → augmenter T déplace vers les produits → <strong>sens direct (→)</strong>, formation de NO₂.</p>
+          <h5>(b) effet sur K</h5>
+          <p>Pour une réaction endothermique, $K$ <strong>augmente</strong> avec la température.</p>
+          <h5>(c) couleur</h5>
+          <p>Davantage de NO₂ (brun) se forme → le mélange <strong>brunit</strong> en chauffant. (Expérience classique de l'ampoule de NO₂/N₂O₄, démonstration visuelle directe de Le Chatelier.)</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="exo-card">
+      <div class="exo-header">
+        <span class="exo-num">4</span>
+        <span class="exo-stars">★★★★★</span>
+        <span class="exo-tag med">Dimension médicale</span>
+      </div>
+      <div class="exo-statement">
+        <p>L'oxygène et le monoxyde de carbone se fixent tous deux sur l'hémoglobine. On peut résumer la compétition par l'équilibre :</p>
+        <p style="text-align:center">$\text{HbO}_2 + \text{CO} \rightleftharpoons \text{HbCO} + \text{O}_2$</p>
+        <p>Le CO a une affinité pour l'hémoglobine ~200 fois supérieure à celle de l'O₂ (donc cet équilibre est très déplacé vers la droite : $K \gg 1$).</p>
+        <p><strong>(1)</strong> Explique, via Le Chatelier, pourquoi une exposition au CO provoque une hypoxie (manque d'O₂ dans les tissus). <br><strong>(2)</strong> Le traitement de référence est l'<strong>oxygénothérapie hyperbare</strong> (O₂ pur sous haute pression). Justifie ce choix avec le principe de Le Chatelier.</p>
+      </div>
+      <details>
+        <summary>Voir la solution</summary>
+        <div class="solution">
+          <h5>(1) Pourquoi le CO est toxique</h5>
+          <p>Avec $K \gg 1$, l'équilibre est fortement déplacé vers la droite : le CO « chasse » l'O₂ de l'hémoglobine et forme la <strong>carboxyhémoglobine HbCO</strong>, très stable. L'hémoglobine n'est alors plus disponible pour transporter l'O₂ → les tissus sont privés d'oxygène (hypoxie), même si la respiration et la circulation fonctionnent.</p>
+          <h5>(2) Pourquoi l'O₂ hyperbare fonctionne</h5>
+          <p>L'oxygénothérapie hyperbare augmente massivement la concentration (pression partielle) d'<strong>O₂</strong>, qui est un <strong>produit</strong> de l'équilibre écrit ci-dessus. Selon Le Chatelier, ajouter un produit déplace l'équilibre dans le <strong>sens inverse (←)</strong> : l'O₂ en excès « repousse » le CO et reforme de l'HbO₂. On accélère ainsi l'élimination du CO et on rétablit le transport d'oxygène.</p>
+          <p><em>C'est exactement le même raisonnement que « retirer/ajouter une espèce déplace l'équilibre » — appliqué à une urgence clinique réelle.</em></p>
+        </div>
+      </details>
+    </div>
+  </div>
+  <div class="tab-pane" id="qcm">
+    <div class="qcm-intro"><strong>10 questions niveau ARES.</strong> Réponds, verrouille, lis le feedback. Tes réponses sont sauvegardées automatiquement. Dernière question = type « toutes vraies » classique ARES.</div>
+    <div id="qcm-list">
+      <div class="qcm-card" data-q="q1" data-correct="A">
+        <div class="qcm-q"><span class="qn">Q1</span><span>Le principe de Le Chatelier énonce qu'un système à l'équilibre, soumis à une perturbation :</span></div>
+        <div class="qcm-opts">
+          <div class="qcm-opt" data-key="A"><span class="key">A</span><span>évolue dans le sens qui s'oppose à la perturbation.</span></div>
+          <div class="qcm-opt" data-key="B"><span class="key">B</span><span>reste strictement inchangé.</span></div>
+          <div class="qcm-opt" data-key="C"><span class="key">C</span><span>voit toujours sa constante $K$ doubler.</span></div>
+          <div class="qcm-opt" data-key="D"><span class="key">D</span><span>évolue dans le sens qui amplifie la perturbation.</span></div>
+        </div>
+        <div class="qcm-feedback"><strong>Réponse : A.</strong> Principe de modération : le système réagit pour <em>atténuer</em> la perturbation, jamais pour l'amplifier.</div>
+      </div>
+
+      <div class="qcm-card" data-q="q2" data-correct="B">
+        <div class="qcm-q"><span class="qn">Q2</span><span>On ajoute un <strong>réactif</strong> à un système à l'équilibre (T, V constants). L'équilibre se déplace :</span></div>
+        <div class="qcm-opts">
+          <div class="qcm-opt" data-key="A"><span class="key">A</span><span>dans le sens inverse (←).</span></div>
+          <div class="qcm-opt" data-key="B"><span class="key">B</span><span>dans le sens direct (→), pour consommer le réactif ajouté.</span></div>
+          <div class="qcm-opt" data-key="C"><span class="key">C</span><span>nulle part : aucun déplacement.</span></div>
+          <div class="qcm-opt" data-key="D"><span class="key">D</span><span>et $K$ augmente.</span></div>
+        </div>
+        <div class="qcm-feedback"><strong>Réponse : B.</strong> Le système s'oppose à l'augmentation de concentration en consommant le réactif → sens direct. ($K$ ne change pas.)</div>
+      </div>
+
+      <div class="qcm-card" data-q="q3" data-correct="C">
+        <div class="qcm-q"><span class="qn">Q3</span><span>On rajoute l'un des <strong>produits</strong> à une solution à l'équilibre. L'équilibre :</span></div>
+        <div class="qcm-opts">
+          <div class="qcm-opt" data-key="A"><span class="key">A</span><span>se déplace dans le sens direct (→).</span></div>
+          <div class="qcm-opt" data-key="B"><span class="key">B</span><span>ne se déplace pas.</span></div>
+          <div class="qcm-opt" data-key="C"><span class="key">C</span><span>se déplace dans le sens inverse (←), pour consommer le produit ajouté.</span></div>
+          <div class="qcm-opt" data-key="D"><span class="key">D</span><span>ne dépend pas des concentrations des produits.</span></div>
+        </div>
+        <div class="qcm-feedback"><strong>Réponse : C.</strong> Ajouter un produit déplace l'équilibre vers la gauche (sens inverse). (Question type ARES 2025, Q36.)</div>
+      </div>
+
+      <div class="qcm-card" data-q="q4" data-correct="D">
+        <div class="qcm-q"><span class="qn">Q4</span><span>Pour $2\,\text{SO}_{2(g)} + \text{O}_{2(g)} \rightleftharpoons 2\,\text{SO}_{3(g)}$ (3 moles gaz ⇌ 2 moles gaz), une compression (↑P) déplace l'équilibre vers :</span></div>
+        <div class="qcm-opts">
+          <div class="qcm-opt" data-key="A"><span class="key">A</span><span>les réactifs (côté à plus de moles).</span></div>
+          <div class="qcm-opt" data-key="B"><span class="key">B</span><span>aucun côté : pas d'effet.</span></div>
+          <div class="qcm-opt" data-key="C"><span class="key">C</span><span>les deux côtés de façon symétrique.</span></div>
+          <div class="qcm-opt" data-key="D"><span class="key">D</span><span>les produits (SO₃, côté à moins de moles de gaz).</span></div>
+        </div>
+        <div class="qcm-feedback"><strong>Réponse : D.</strong> Une compression déplace vers le côté ayant le <em>moins</em> de moles de gaz (ici SO₃, 2 moles) pour réduire la pression.</div>
+      </div>
+
+      <div class="qcm-card" data-q="q5" data-correct="B">
+        <div class="qcm-q"><span class="qn">Q5</span><span>On ajoute un gaz inerte (argon) à un équilibre gazeux, à <strong>volume constant</strong>. L'équilibre :</span></div>
+        <div class="qcm-opts">
+          <div class="qcm-opt" data-key="A"><span class="key">A</span><span>se déplace vers les produits.</span></div>
+          <div class="qcm-opt" data-key="B"><span class="key">B</span><span>ne se déplace pas (pressions partielles inchangées).</span></div>
+          <div class="qcm-opt" data-key="C"><span class="key">C</span><span>se déplace vers les réactifs.</span></div>
+          <div class="qcm-opt" data-key="D"><span class="key">D</span><span>voit $K$ doubler.</span></div>
+        </div>
+        <div class="qcm-feedback"><strong>Réponse : B.</strong> À V constant, l'inerte n'affecte pas les pressions partielles des espèces réactives → aucun déplacement. (À P constante, ce serait une détente.)</div>
+      </div>
+      <div class="qcm-card" data-q="q6" data-correct="C">
+        <div class="qcm-q"><span class="qn">Q6</span><span>Pour une réaction <strong>exothermique</strong>, augmenter la température :</span></div>
+        <div class="qcm-opts">
+          <div class="qcm-opt" data-key="A"><span class="key">A</span><span>déplace l'équilibre vers les produits et augmente $K$.</span></div>
+          <div class="qcm-opt" data-key="B"><span class="key">B</span><span>n'a aucun effet.</span></div>
+          <div class="qcm-opt" data-key="C"><span class="key">C</span><span>déplace l'équilibre vers les réactifs (←) et diminue $K$.</span></div>
+          <div class="qcm-opt" data-key="D"><span class="key">D</span><span>augmente $K$ sans déplacer l'équilibre.</span></div>
+        </div>
+        <div class="qcm-feedback"><strong>Réponse : C.</strong> Pour une exothermique, la chaleur est un « produit » : ↑T pousse vers les réactifs et fait <em>diminuer</em> $K$.</div>
+      </div>
+
+      <div class="qcm-card" data-q="q7" data-correct="A">
+        <div class="qcm-q"><span class="qn">Q7</span><span>L'ajout d'un catalyseur à un système à l'équilibre :</span></div>
+        <div class="qcm-opts">
+          <div class="qcm-opt" data-key="A"><span class="key">A</span><span>ne déplace pas l'équilibre et ne change pas $K$.</span></div>
+          <div class="qcm-opt" data-key="B"><span class="key">B</span><span>déplace l'équilibre vers les produits.</span></div>
+          <div class="qcm-opt" data-key="C"><span class="key">C</span><span>augmente la valeur de $K$.</span></div>
+          <div class="qcm-opt" data-key="D"><span class="key">D</span><span>déplace l'équilibre vers les réactifs.</span></div>
+        </div>
+        <div class="qcm-feedback"><strong>Réponse : A.</strong> Le catalyseur accélère les deux sens également : on atteint le même équilibre plus vite, sans déplacement ni modification de $K$.</div>
+      </div>
+
+      <div class="qcm-card" data-q="q8" data-correct="B">
+        <div class="qcm-q"><span class="qn">Q8</span><span>Parmi ces actions, laquelle modifie la <strong>valeur</strong> de la constante d'équilibre $K$ ?</span></div>
+        <div class="qcm-opts">
+          <div class="qcm-opt" data-key="A"><span class="key">A</span><span>L'ajout d'un réactif.</span></div>
+          <div class="qcm-opt" data-key="B"><span class="key">B</span><span>La variation de température.</span></div>
+          <div class="qcm-opt" data-key="C"><span class="key">C</span><span>La variation de pression.</span></div>
+          <div class="qcm-opt" data-key="D"><span class="key">D</span><span>L'ajout d'un catalyseur.</span></div>
+        </div>
+        <div class="qcm-feedback"><strong>Réponse : B.</strong> Seule la température change $K$. Concentration, pression et catalyseur peuvent déplacer l'équilibre, mais sans toucher à $K$.</div>
+      </div>
+
+      <div class="qcm-card" data-q="q9" data-correct="C">
+        <div class="qcm-q"><span class="qn">Q9</span><span>Dans le procédé Haber ($\text{N}_2 + 3\,\text{H}_2 \rightleftharpoons 2\,\text{NH}_3$), on travaille à <strong>haute pression</strong> principalement parce que :</span></div>
+        <div class="qcm-opts">
+          <div class="qcm-opt" data-key="A"><span class="key">A</span><span>cela augmente la valeur de $K$.</span></div>
+          <div class="qcm-opt" data-key="B"><span class="key">B</span><span>cela ralentit volontairement la réaction.</span></div>
+          <div class="qcm-opt" data-key="C"><span class="key">C</span><span>cela déplace l'équilibre vers NH₃ (côté à moins de moles de gaz).</span></div>
+          <div class="qcm-opt" data-key="D"><span class="key">D</span><span>cela empêche toute explosion.</span></div>
+        </div>
+        <div class="qcm-feedback"><strong>Réponse : C.</strong> 4 moles de gaz à gauche, 2 à droite : la haute pression favorise le côté NH₃, donc le rendement. (La pression ne change pas $K$.)</div>
+      </div>
+
+      <div class="qcm-card" data-q="q10" data-correct="D">
+        <div class="qcm-q"><span class="qn">Q10</span><span>Parmi les affirmations suivantes, lesquelles sont <strong>correctes</strong> ?<br>(i) Ajouter un réactif déplace l'équilibre dans le sens direct.<br>(ii) Une compression déplace vers le côté ayant le moins de moles de gaz.<br>(iii) Pour une réaction endothermique, ↑T déplace vers les produits.<br>(iv) Un catalyseur accélère l'atteinte de l'équilibre sans le déplacer.</span></div>
+        <div class="qcm-opts">
+          <div class="qcm-opt" data-key="A"><span class="key">A</span><span>(i) et (ii) seulement</span></div>
+          <div class="qcm-opt" data-key="B"><span class="key">B</span><span>(ii), (iii) et (iv) seulement</span></div>
+          <div class="qcm-opt" data-key="C"><span class="key">C</span><span>(i), (iii) et (iv) seulement</span></div>
+          <div class="qcm-opt" data-key="D"><span class="key">D</span><span>Les quatre affirmations sont correctes</span></div>
+        </div>
+        <div class="qcm-feedback"><strong>Réponse : D.</strong> Les quatre sont vraies : (i) consommation du réactif ajouté ; (ii) règle de la pression ; (iii) la chaleur est un réactif pour une endothermique ; (iv) effet purement cinétique du catalyseur. Attention au piège « toutes vraies / toutes fausses ».</div>
+      </div>
+    </div>
+    <button class="qcm-reset" id="qcm-reset">↺ Réinitialiser mes réponses</button>
+  </div>
+  <div class="tab-pane" id="mnemo">
+    <div class="mnemo-card classique">
+      <div class="mtag">🎴 Mnémo classique — le principe en une phrase</div>
+      <h4>« Le système contrarie toujours la perturbation »</h4>
+      <p>On ajoute → il consomme. On retire → il reforme. On comprime → il va vers le moins de moles de gaz. On chauffe → il « absorbe » la chaleur (vers le côté endothermique).</p>
+      <p>Pour la pression : <strong>« Comprimer → moins de moles »</strong>. Pour le cas $\Delta n_{\text{gaz}} = 0$ : aucun effet.</p>
+    </div>
+
+    <div class="mnemo-card reflexe">
+      <div class="mtag">⚡ Mnémo réflexe — la température</div>
+      <h4>« Exo chaud recule, Endo chaud avance »</h4>
+      <p>Réaction <strong>exo</strong>thermique + on <strong>chauffe</strong> → équilibre <strong>recule</strong> (vers les réactifs), $K$ diminue.<br>Réaction <strong>endo</strong>thermique + on <strong>chauffe</strong> → équilibre <strong>avance</strong> (vers les produits), $K$ augmente.</p>
+      <p>Truc : traite la chaleur comme une espèce — « produit » si exo, « réactif » si endo — puis applique la règle des concentrations.</p>
+    </div>
+
+    <div class="mnemo-card essentiel">
+      <div class="mtag">🎯 Mnémo essentiel — ce qui change K (et ce qui ne le change pas)</div>
+      <h4>Seule la température change $K$</h4>
+      <p>Concentration, pression, volume, catalyseur, gaz inerte → <strong>déplacent</strong> (ou non) l'équilibre, mais <strong>ne changent jamais $K$</strong>.</p>
+      <p>Le <strong>catalyseur</strong> est le piège favori : il ne déplace rien, il accélère seulement. Question d'examen quasi systématique.</p>
+    </div>
+
+    <h3 class="recap-title">Récapitulatif — 6 pièges ARES du chapitre</h3>
+    <div class="trap-num">
+      <div class="trap-box"><div class="lbl">Inverser le sens du déplacement</div><p>Ajouter un réactif déplace vers les <strong>produits</strong> (le système le consomme), pas vers les réactifs. Le système <em>s'oppose</em>, il n'amplifie pas.</p></div>
+      <div class="trap-box"><div class="lbl">Croire que la pression / la concentration change K</div><p>Seule la <strong>température</strong> modifie la valeur de $K$. Tout le reste ne fait que déplacer l'équilibre.</p></div>
+      <div class="trap-box"><div class="lbl">Gaz inerte à V constant = aucun effet</div><p>Ajouter un inerte à volume constant ne déplace PAS l'équilibre (pressions partielles inchangées). Piège récurrent.</p></div>
+      <div class="trap-box"><div class="lbl">Oublier le cas Δn(gaz) = 0</div><p>Si autant de moles de gaz des deux côtés, la pression n'a <strong>aucun effet</strong> (ex. $\text{H}_2 + \text{I}_2 \rightleftharpoons 2\,\text{HI}$).</p></div>
+      <div class="trap-box"><div class="lbl">Confondre exo et endo pour la température</div><p>↑T sur une exo → recule (K ↓) ; ↑T sur une endo → avance (K ↑). Ne pas inverser.</p></div>
+      <div class="trap-box"><div class="lbl">« Le catalyseur améliore le rendement »</div><p><strong>Faux.</strong> Le catalyseur agit sur la vitesse (cinétique), jamais sur la position de l'équilibre ni sur $K$ (thermodynamique).</p></div>
+    </div>
+
+    <div class="callout">
+      <div class="lbl">💡 Notion-clé du chapitre</div>
+      <p>Le principe de Le Chatelier est la <strong>lecture qualitative</strong> du critère $Q$ vs $K$ : toute perturbation éloigne le système de l'équilibre, et il réagit pour s'y opposer. Garde en tête la hiérarchie : <strong>concentration, pression, catalyseur déplacent</strong> (sans changer $K$) ; <strong>seule la température change $K$</strong>. Le Ch.3 appliquera tout cela aux équilibres acide-base, où $K$ devient $K_a$, $K_b$, $K_e$.</p>
+    </div>
+  </div>
+</main>
+<footer class="chap-footer">
+  <a class="nav-link" href="module-H-chapitre-1-equilibre-constante.html"><span class="dir">← Précédent</span><div class="ti">Ch.1 — Équilibre & constante K</div></a>
+  <a class="nav-link next" href="module-H-chapitre-3-equilibres-acide-base.html"><span class="dir">Suivant →</span><div class="ti">Ch.3 — Équilibres acide-base</div></a>
+</footer>
+<script>
+const MODKEY='ares-modH-ch2';
+const tabs=document.querySelectorAll('.tab-btn');
+const panes=document.querySelectorAll('.tab-pane');
+function activateTab(name){
+  tabs.forEach(b=>b.classList.toggle('active',b.dataset.tab===name));
+  panes.forEach(p=>p.classList.toggle('active',p.id===name));
+  try{localStorage.setItem(MODKEY+'-tab',name);}catch(e){}
+}
+tabs.forEach(b=>b.addEventListener('click',()=>activateTab(b.dataset.tab)));
+try{const t=localStorage.getItem(MODKEY+'-tab');if(t)activateTab(t);}catch(e){}
+function loadAnswers(){try{return JSON.parse(localStorage.getItem(MODKEY+'-qcm')||'{}');}catch(e){return{};}}
+function saveAnswers(a){try{localStorage.setItem(MODKEY+'-qcm',JSON.stringify(a));}catch(e){}}
+let answers=loadAnswers();
+function lockCard(card,chosen){
+  const correct=card.dataset.correct;
+  card.querySelectorAll('.qcm-opt').forEach(o=>{
+    o.classList.add('locked');
+    const k=o.dataset.key;
+    if(k===correct)o.classList.add('correct');
+    else if(k===chosen)o.classList.add('wrong');
+  });
+  const fb=card.querySelector('.qcm-feedback');
+  if(fb){fb.classList.add('show');fb.classList.add(chosen===correct?'ok':'ko');}
+}
+document.querySelectorAll('.qcm-card').forEach(card=>{
+  const id=card.dataset.q;
+  card.querySelectorAll('.qcm-opt').forEach(opt=>{
+    opt.addEventListener('click',()=>{
+      if(card.querySelector('.qcm-opt.locked'))return;
+      const chosen=opt.dataset.key;
+      answers[id]=chosen;saveAnswers(answers);
+      lockCard(card,chosen);
+    });
+  });
+  if(answers[id])lockCard(card,answers[id]);
+});
+document.getElementById('qcm-reset').addEventListener('click',()=>{
+  if(!confirm('Réinitialiser toutes tes réponses du QCM de ce chapitre ?'))return;
+  answers={};saveAnswers(answers);
+  try{localStorage.removeItem(MODKEY+'-qcm');}catch(e){}
+  location.reload();
+});
+document.addEventListener('DOMContentLoaded',()=>{
+  if(window.renderMathInElement){
+    renderMathInElement(document.body,{delimiters:[
+      {left:'$$',right:'$$',display:true},
+      {left:'$',right:'$',display:false}
+    ],throwOnError:false});
+  }
+});
+</script>
+</body>
+</html>

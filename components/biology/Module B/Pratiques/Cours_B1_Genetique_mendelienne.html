@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cours B1 · Génétique mendélienne</title>
+<style>
+  :root {
+    --bg: #fafaf7;
+    --text: #1a1a1a;
+    --muted: #6b6b6b;
+    --accent: #2c5282;            /* Module B → bleu en accent principal */
+    --accent-2: #c1272d;           /* rouge utilisé en secondaire (ponts vers A) */
+    --accent-3: #2f7a3f;
+    --warn: #b7791f;
+    --light: #f0ede4;
+    --code-bg: #f5f3ec;
+    --border: #d8d4c7;
+    --module-B: #2c5282;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Charter', 'Iowan Old Style', Georgia, serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    font-size: 16px;
+  }
+  .page-wrap {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 56px 40px 80px;
+  }
+
+  /* HEADER */
+  .cover {
+    border-top: 4px solid var(--accent);
+    border-bottom: 1px solid var(--border);
+    padding: 32px 0 28px;
+    margin-bottom: 40px;
+  }
+  .cover-meta {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', 'SF Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 18px;
+  }
+  .cover h1 {
+    font-size: 42px;
+    line-height: 1.1;
+    margin: 0 0 8px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .cover h1 em {
+    color: var(--accent);
+    font-style: italic;
+  }
+  .cover-sub {
+    font-size: 17px;
+    color: var(--muted);
+    font-style: italic;
+    margin: 8px 0 18px;
+  }
+  .tag {
+    display: inline-block;
+    padding: 3px 10px;
+    background: var(--module-B);
+    color: white;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: 3px;
+    margin-right: 8px;
+  }
+  .tag.priority { background: #1a1a1a; }
+
+  /* SECTIONS */
+  section { margin-bottom: 48px; }
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  h2.section-title {
+    font-size: 28px;
+    font-weight: 600;
+    margin: 0 0 20px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+  h3.subsection-title {
+    font-size: 19px;
+    font-weight: 600;
+    margin: 28px 0 12px;
+    color: var(--accent);
+  }
+  h4.minor-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 20px 0 10px;
+    color: var(--text);
+  }
+
+  p { margin: 0 0 14px; }
+  ul, ol { padding-left: 22px; margin: 0 0 16px; }
+  li { margin-bottom: 6px; }
+  strong { font-weight: 600; }
+
+  /* OBJECTIFS / PRÉ-REQUIS */
+  .objectifs, .prerequis {
+    background: var(--light);
+    padding: 18px 24px;
+    border-radius: 6px;
+    margin-bottom: 28px;
+  }
+  .objectifs h4, .prerequis h4 {
+    margin-top: 0;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .objectifs ol { margin-bottom: 0; }
+
+  /* TABLES */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0 24px;
+    font-size: 14.5px;
+  }
+  th, td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th {
+    background: var(--code-bg);
+    font-weight: 600;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  tr:hover td { background: rgba(44, 82, 130, 0.04); }
+  td.center, th.center { text-align: center; }
+  td.num { font-family: 'JetBrains Mono', monospace; font-weight: 600; }
+
+  /* PUNNETT */
+  table.punnett {
+    width: auto;
+    margin: 16px auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    border: 2px solid var(--accent);
+  }
+  table.punnett th, table.punnett td {
+    border: 1px solid var(--border);
+    padding: 12px 18px;
+    text-align: center;
+    min-width: 60px;
+  }
+  table.punnett th {
+    background: rgba(44, 82, 130, 0.12);
+    color: var(--accent);
+    font-size: 13px;
+    letter-spacing: 0.1em;
+  }
+  table.punnett td.dom { background: rgba(47, 122, 63, 0.10); }
+  table.punnett td.rec { background: rgba(183, 121, 31, 0.10); }
+  table.punnett td.het { background: rgba(44, 82, 130, 0.06); }
+
+  /* MNEMO BOX */
+  .mnemo {
+    border-left: 4px solid var(--accent-3);
+    background: rgba(47, 122, 63, 0.06);
+    padding: 14px 20px;
+    margin: 20px 0;
+    border-radius: 0 4px 4px 0;
+  }
+  .mnemo .label {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent-3);
+    margin-bottom: 6px;
+  }
+  .mnemo strong { color: var(--accent-3); }
+
+  /* PIEGE BOX */
+  .piege {
+    border-left: 4px solid var(--warn);
+    background: rgba(183, 121, 31, 0.06);
+    padding: 14px 20px;
+    margin: 20px 0;
+    border-radius: 0 4px 4px 0;
+  }
+  .piege .label {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--warn);
+    margin-bottom: 6px;
+  }
+
+  /* PONT (gradient bleu→rouge pour relier B et A) */
+  .pont {
+    background: linear-gradient(90deg, rgba(44, 82, 130, 0.08), rgba(193, 39, 45, 0.08));
+    border-left: 4px solid;
+    border-image: linear-gradient(180deg, var(--accent), var(--accent-2)) 1;
+    padding: 14px 20px;
+    margin: 20px 0;
+    border-radius: 0 4px 4px 0;
+  }
+  .pont .label {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent-2);
+    margin-bottom: 6px;
+  }
+
+  /* SYNTHESE BOX */
+  .synthese {
+    background: #1a1a1a;
+    color: #f0ede4;
+    padding: 24px 28px;
+    border-radius: 6px;
+    margin: 30px 0;
+  }
+  .synthese h4 {
+    color: #f0ede4;
+    margin-top: 0;
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    font-family: 'JetBrains Mono', monospace;
+    border-bottom: 1px solid #444;
+    padding-bottom: 8px;
+  }
+  .synthese ul { padding-left: 20px; }
+  .synthese li { margin-bottom: 8px; }
+  .synthese strong { color: #ffb05a; }
+
+  /* QCM */
+  .qcm {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 18px 22px;
+    margin: 18px 0;
+  }
+  .qcm-header {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .qcm-question { font-weight: 600; margin-bottom: 12px; }
+  .qcm-options { list-style: upper-alpha; padding-left: 28px; }
+  .qcm-options li { margin-bottom: 4px; }
+  .qcm-answer {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border);
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .qcm-answer strong { color: var(--accent-3); }
+
+  /* QCM PILLS */
+  .qcm-pill {
+    display: inline-block;
+    padding: 4px 11px;
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    margin: 3px 4px 3px 0;
+  }
+
+  /* SVG */
+  .schema-wrap {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 20px;
+    margin: 20px 0;
+    text-align: center;
+  }
+  .schema-caption {
+    font-size: 13px;
+    color: var(--muted);
+    font-style: italic;
+    margin-top: 10px;
+  }
+
+  /* AUTO-QUIZ */
+  .auto-quiz {
+    background: rgba(44, 82, 130, 0.05);
+    border: 1px dashed var(--accent);
+    padding: 14px 20px;
+    border-radius: 4px;
+    margin: 18px 0;
+    font-style: italic;
+  }
+  .auto-quiz strong {
+    font-style: normal;
+    color: var(--accent);
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* RESSOURCES */
+  .ressources {
+    background: var(--code-bg);
+    padding: 18px 24px;
+    border-radius: 6px;
+    font-size: 14.5px;
+  }
+  .ressources strong {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    color: var(--muted);
+  }
+
+  hr.fancy {
+    border: none;
+    text-align: center;
+    margin: 50px 0;
+    color: var(--muted);
+  }
+  hr.fancy::before { content: "❦"; font-size: 22px; }
+
+  @media (max-width: 640px) {
+    .page-wrap { padding: 32px 20px 60px; }
+    .cover h1 { font-size: 30px; }
+    h2.section-title { font-size: 22px; }
+    table { font-size: 13px; }
+    th, td { padding: 8px 6px; }
+    table.punnett th, table.punnett td { padding: 8px 10px; min-width: 40px; }
+  }
+</style>
+</head>
+<body>
+<style>
+.ares-nav{position:sticky;top:0;z-index:99999;background:rgba(255,255,255,0.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,0,0,0.09);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;}
+.ares-nav-inner{max-width:1100px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.ares-nav-home{font-weight:700;font-size:15px;color:#1F1F1D;text-decoration:none;letter-spacing:-0.01em;}
+.ares-nav-links{display:flex;gap:4px;flex-wrap:wrap;}
+.ares-nav-links a{font-size:13.5px;font-weight:600;color:#4A4A47;text-decoration:none;padding:6px 14px;border-radius:999px;transition:all .15s ease;}
+.ares-nav-links a:hover{background:rgba(0,0,0,0.06);color:#1F1F1D;}
+.ares-nav-links a.active{background:#1F1F1D;color:#fff;}
+@media (max-width:600px){.ares-nav-inner{padding:8px 16px;}.ares-nav-home{font-size:14px;}.ares-nav-links a{padding:5px 10px;font-size:12.5px;}}
+</style>
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="../../index.html">🧬 Biologie · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../../../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <a href="../../index.html">Accueil</a>
+    <a href="../../Module%20A/Th%C3%A9orie/index/Index.html">Module A</a>
+    <a href="../Theorie/index.html" class="active">Module B</a>
+    <a href="../../Module%20C/Theory/index.html">Module C</a>
+  </div>
+</div></nav>
+
+<div class="page-wrap">
+
+<!-- COUVERTURE -->
+<header class="cover">
+  <div class="cover-meta">
+    <span>Cours · Module B · Sous-thème B1</span>
+    <span>Coach ARES · Bio 2026</span>
+  </div>
+  <h1><em>Génétique</em><br>mendélienne</h1>
+  <p class="cover-sub">
+    Les fondations indispensables avant B2 : 5 occurrences ARES sur 4 ans, presque toujours du calcul pur.
+  </p>
+  <div>
+    <span class="tag">Module B1</span>
+    <span class="tag priority">Priorité haute</span>
+  </div>
+</header>
+
+<!-- OBJECTIFS -->
+<div class="objectifs">
+  <h4>🎯 Objectifs du cours</h4>
+  <ol>
+    <li>Maîtriser le vocabulaire de base : <strong>gène, allèle, locus, génotype, phénotype, homozygote, hétérozygote</strong>.</li>
+    <li>Énoncer et appliquer les <strong>3 lois de Mendel</strong> (uniformité de la F1, ségrégation, ségrégation indépendante).</li>
+    <li>Construire un <strong>échiquier de Punnett</strong> et lire les ratios génotypiques et phénotypiques d'un croisement mono- ou dihybride.</li>
+    <li>Calculer le <strong>nombre de gamètes différents</strong> produits par un individu (formule 2<sup>n</sup> hétérozygotes).</li>
+    <li>Appliquer les <strong>probabilités composées</strong> (multiplication) à des phénotypes impliquant plusieurs gènes indépendants.</li>
+    <li>Distinguer <strong>dominance complète, dominance incomplète, codominance, polyallélisme et épistasie</strong>.</li>
+  </ol>
+</div>
+
+<div class="prerequis">
+  <h4>📚 Pré-requis</h4>
+  <ul style="margin-bottom:0;">
+    <li>Cours <strong>A4 — méiose</strong> : c'est elle qui sépare les allèles dans les gamètes (anaphase I = 1<sup>re</sup> loi de Mendel ; orientation aléatoire des bivalents = 3<sup>e</sup> loi).</li>
+    <li>Cours <strong>A2 — ADN</strong> : un gène = une portion d'ADN ; un allèle = une variante d'un gène.</li>
+    <li>Vocabulaire : chromosome, chromosome homologue, ploïdie (2n / n), diploïde / haploïde.</li>
+    <li>Mathématique : puissances de 2 jusqu'à 2<sup>10</sup> = 1024 ; multiplication de fractions simples.</li>
+  </ul>
+</div>
+
+<!-- ============================================================ -->
+<!-- 1. VOCABULAIRE                                               -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 1 · Le langage de la génétique</div>
+  <h2 class="section-title">Vocabulaire de base</h2>
+
+  <p>Avant de calculer quoi que ce soit, il faut <strong>parler le bon langage</strong>. La majorité des erreurs en génétique mendélienne viennent d'une confusion entre <em>gène</em> et <em>allèle</em>, ou entre <em>génotype</em> et <em>phénotype</em>. On pose les briques.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:22%;">Terme</th>
+        <th>Définition</th>
+        <th style="width:30%;">Exemple humain</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Gène</strong></td>
+        <td>Portion d'ADN porteuse d'une information héréditaire (souvent : recette d'une protéine).</td>
+        <td>Le gène <em>ABO</em> code une enzyme qui modifie les antigènes des globules rouges.</td>
+      </tr>
+      <tr>
+        <td><strong>Allèle</strong></td>
+        <td>Une <em>version</em> d'un gène. Un même gène peut exister sous plusieurs formes dans une population.</td>
+        <td>Pour le gène ABO : 3 allèles I<sup>A</sup>, I<sup>B</sup>, i.</td>
+      </tr>
+      <tr>
+        <td><strong>Locus</strong></td>
+        <td>Emplacement physique d'un gène sur un chromosome (toujours le même pour un gène donné).</td>
+        <td>Le locus du gène ABO est sur le chromosome 9.</td>
+      </tr>
+      <tr>
+        <td><strong>Génotype</strong></td>
+        <td>L'<em>identité génétique</em> : la combinaison des 2 allèles portés par un individu pour un gène donné.</td>
+        <td>AA, Aa, aa &nbsp;·&nbsp; I<sup>A</sup>I<sup>B</sup>, ii&hellip;</td>
+      </tr>
+      <tr>
+        <td><strong>Phénotype</strong></td>
+        <td>Le <em>caractère observable</em> qui résulte du génotype (apparence, biochimie, physiologie). Note : entre crochets [&nbsp;].</td>
+        <td>[A], [B], [AB], [O] pour les groupes sanguins.</td>
+      </tr>
+      <tr>
+        <td><strong>Homozygote</strong></td>
+        <td>Les <strong>2 allèles sont identiques</strong> au locus considéré (AA ou aa).</td>
+        <td>Génotype AA pour les yeux marron ; ii pour groupe O.</td>
+      </tr>
+      <tr>
+        <td><strong>Hétérozygote</strong></td>
+        <td>Les <strong>2 allèles sont différents</strong> au locus considéré (Aa).</td>
+        <td>Aa pour un porteur sain de la mucoviscidose.</td>
+      </tr>
+      <tr>
+        <td><strong>Dominant</strong></td>
+        <td>Allèle dont l'effet s'<em>exprime</em> dès qu'il est présent (à l'état homozygote OU hétérozygote). Noté en MAJUSCULE.</td>
+        <td>L'allèle « yeux marron » est dominant.</td>
+      </tr>
+      <tr>
+        <td><strong>Récessif</strong></td>
+        <td>Allèle dont l'effet ne s'<em>exprime que</em> chez l'homozygote (aa). Caché chez l'hétérozygote. Noté en minuscule.</td>
+        <td>L'allèle « yeux bleus » est récessif.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="mnemo">
+    <span class="label">🧠 Analogie « dictionnaire » à garder en tête</span>
+    Le <strong>gène</strong> est une « entrée du dictionnaire » (ex : entrée « couleur des yeux »). Les <strong>allèles</strong> sont les différentes <em>définitions possibles</em> de cette entrée (« marron », « bleu », « vert »). Le <strong>génotype</strong>, c'est ton dictionnaire personnel : tu as exactement <em>2 définitions</em> pour chaque entrée (une de papa, une de maman). Le <strong>phénotype</strong>, c'est ce qu'on lit en pratique sur ton visage.
+  </div>
+
+  <div class="piege">
+    <span class="label">⚠️ Piège fréquent (Q19-2022)</span>
+    Une espèce peut avoir des <em>centaines</em> d'allèles différents pour un gène (220 dans l'énoncé du QCM, des milliers pour HLA), MAIS un <strong>individu diploïde n'en porte JAMAIS plus de 2</strong> (un par chromosome homologue). Distinction cruciale : <strong>population ≠ individu</strong>.
+  </div>
+
+  <h3 class="subsection-title">Notation : le dossier mendélien type</h3>
+
+  <p>Quand tu poses un problème de génétique, tu écris toujours :</p>
+  <ul>
+    <li><strong>L'allèle dominant en majuscule</strong> (A) et son <strong>récessif en minuscule</strong> (a).</li>
+    <li>3 génotypes possibles : <strong>AA, Aa, aa</strong>.</li>
+    <li>2 phénotypes (cas classique) : <strong>[A]</strong> = AA ou Aa &nbsp;·&nbsp; <strong>[a]</strong> = aa uniquement.</li>
+  </ul>
+
+  <p style="background:var(--code-bg); padding:10px 16px; border-radius:4px; font-size:14.5px;">
+    ⚡ Astuce : choisis la lettre qui correspond à <em>l'initiale du caractère dominant</em>. Pour un pelage noir dominant sur chocolat : N/n (pas C/c). Pour la fleur rouge dominante sur blanche : R/r. Ça t'évite les confusions en plein calcul.
+  </p>
+
+  <div class="auto-quiz">
+    <strong>Auto-quiz §1</strong> · 1) Quelle est la différence entre un gène et un allèle ? — 2) Combien d'allèles d'un gène autosomal un humain peut-il porter au maximum dans une cellule somatique ? — 3) Vrai ou faux : « un individu de phénotype [A] est forcément homozygote AA ».
+    <br><em>Réponses : 1) un gène = entrée du dictionnaire ; un allèle = une version possible — 2) 2 (un par chromosome homologue) — 3) faux, il peut être AA OU Aa.</em>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 2. LES 3 LOIS DE MENDEL                                      -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 2 · Le socle théorique</div>
+  <h2 class="section-title">Les 3 lois de Mendel</h2>
+
+  <p>Gregor Mendel (moine tchèque, 1865) a déduit les lois de l'hérédité en croisant des pois pendant 8 ans, sans jamais voir un chromosome ni connaître l'ADN. Ce qu'il a montré, on l'explique aujourd'hui par la <strong>méiose</strong>.</p>
+
+  <h3 class="subsection-title">Loi 1 — Uniformité des hybrides de F1</h3>
+  <p>Le croisement de deux <strong>lignées pures</strong> (= deux homozygotes) qui diffèrent pour un caractère donne en F1 (première génération) une descendance <strong>100 % hybride et uniforme</strong>, qui exprime le phénotype de l'un des deux parents (le « dominant »).</p>
+
+  <p style="font-style:italic; color:var(--muted); font-size:14.5px;">
+    Exemple historique : pois jaune (homozygote dominant <em>AA</em>) × pois vert (homozygote récessif <em>aa</em>) → 100 % de F1 <em>Aa</em>, tous jaunes.
+  </p>
+
+  <h3 class="subsection-title">Loi 2 — Ségrégation des allèles (« pureté des gamètes »)</h3>
+  <p>Lors de la formation des gamètes, les <strong>2 allèles d'un même gène se séparent</strong> : chaque gamète n'en reçoit <strong>qu'un seul</strong>. C'est la conséquence directe de l'<em>anaphase I de la méiose</em> (séparation des chromosomes homologues).</p>
+
+  <p>Conséquence : un croisement F1 × F1 (Aa × Aa) donne en F2 le ratio <strong>1 AA : 2 Aa : 1 aa</strong>, soit <strong>3 dominants : 1 récessif</strong> en phénotype.</p>
+
+  <div class="mnemo">
+    <span class="label">🧠 Mnémo central</span>
+    <strong>« 1 GAMÈTE = 1 ALLÈLE par locus »</strong> — peu importe qu'on parle d'un gamète mâle ou femelle, autosomal ou sexuel : un gamète humain ne contient <em>jamais</em> 2 allèles du même gène autosomal. C'est physique : il n'a qu'un seul exemplaire de chaque chromosome.
+  </div>
+
+  <h3 class="subsection-title">Loi 3 — Ségrégation indépendante</h3>
+  <p>Pour <strong>deux gènes situés sur des chromosomes différents</strong>, la transmission de l'un est <strong>indépendante</strong> de la transmission de l'autre. Conséquence visuelle : un dihybride <em>AaBb</em> produit les <strong>4 types de gamètes</strong> en proportions égales (AB, Ab, aB, ab → chacun 1/4).</p>
+
+  <p>Cette loi a une <strong>limite</strong> : si les 2 gènes sont sur le <em>même chromosome</em>, ils sont transmis ensemble (= <em>liaison génétique</em>) — sauf crossing-over qui peut les recombiner. Mendel a eu de la chance : ses 7 caractères de pois étaient sur 7 chromosomes différents.</p>
+
+  <div class="pont">
+    <span class="label">🌉 Pont vers A4 — méiose</span>
+    Les 3 lois de Mendel sont littéralement <em>la méiose vue d'en haut</em> :<br>
+    • <strong>Loi 1</strong> = un parent homozygote ne peut transmettre qu'un seul type d'allèle → tous les enfants reçoivent la même combinaison.<br>
+    • <strong>Loi 2</strong> = anaphase I sépare les <strong>homologues</strong> → 1 gamète reçoit 1 seul allèle.<br>
+    • <strong>Loi 3</strong> = orientation aléatoire des bivalents en métaphase I = <strong>brassage interchromosomique</strong> → ségrégation indépendante des gènes sur chromosomes ≠.
+  </div>
+
+  <div class="piege">
+    <span class="label">⚠️ Piège fréquent</span>
+    La 3<sup>e</sup> loi <strong>ne marche que pour des gènes sur des chromosomes différents</strong>. Si l'énoncé dit « les 2 gènes sont sur le même chromosome » ou « il y a liaison génétique », tu n'es plus en mendélisme classique : les ratios changent. ARES précise quasi-toujours « gènes sur chromosomes différents » ou « gènes indépendants » — vérifie cette phrase avant de calculer.
+  </div>
+
+  <div class="auto-quiz">
+    <strong>Auto-quiz §2</strong> · 1) Quelle phase de la méiose est le support biologique de la 2<sup>e</sup> loi de Mendel ? — 2) Un dihybride <em>AaBb</em> produit combien de types de gamètes différents ? — 3) Si A et B sont sur le même chromosome (sans crossing-over), combien de types de gamètes produit <em>AaBb</em> ?
+    <br><em>Réponses : 1) anaphase I — 2) 4 (AB, Ab, aB, ab) — 3) seulement 2 (AB et ab, les combinaisons parentales).</em>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 3. MONOHYBRIDISME ET PUNNETT                                 -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 3 · Le croisement de base</div>
+  <h2 class="section-title">Monohybridisme et échiquier de Punnett</h2>
+
+  <p>Le <strong>monohybridisme</strong> = on suit <em>un seul gène</em> à la fois. C'est le scénario le plus simple, et il faut savoir le faire en 30 secondes les yeux fermés. L'outil-roi : l'<strong>échiquier de Punnett</strong>.</p>
+
+  <h3 class="subsection-title">Recette en 4 étapes</h3>
+  <ol>
+    <li><strong>Écrire les génotypes parentaux</strong> (P1 et P2).</li>
+    <li><strong>Lister les gamètes possibles</strong> de chaque parent (séparation des allèles).</li>
+    <li><strong>Construire la grille</strong> : gamètes de P1 en colonnes, gamètes de P2 en lignes.</li>
+    <li><strong>Compter</strong> : ratio génotypique → ratio phénotypique.</li>
+  </ol>
+
+  <h3 class="subsection-title">Exemple-type : Aa × Aa (le ratio sacré 3 : 1)</h3>
+
+  <p>P1 = Aa (gamètes : 1/2 A &nbsp;·&nbsp; 1/2 a). P2 = Aa (idem).</p>
+
+  <div class="schema-wrap">
+    <table class="punnett">
+      <thead>
+        <tr>
+          <th>×</th>
+          <th>A (1/2)</th>
+          <th>a (1/2)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>A (1/2)</th>
+          <td class="dom"><strong>AA</strong><br>1/4</td>
+          <td class="het"><strong>Aa</strong><br>1/4</td>
+        </tr>
+        <tr>
+          <th>a (1/2)</th>
+          <td class="het"><strong>Aa</strong><br>1/4</td>
+          <td class="rec"><strong>aa</strong><br>1/4</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="schema-caption">Échiquier de Punnett pour Aa × Aa. <strong style="color:#2f7a3f;">Vert = phénotype dominant</strong>, <strong style="color:#b7791f;">orange = phénotype récessif</strong>.<br>
+    Génotypes : 1/4 AA, 2/4 Aa, 1/4 aa &nbsp;→&nbsp; Phénotypes : <strong>3/4 [A]</strong> dominant, <strong>1/4 [a]</strong> récessif.</p>
+  </div>
+
+  <h3 class="subsection-title">Les 6 croisements monohybrides à connaître par cœur</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Croisement</th>
+        <th class="center">Gamètes P1</th>
+        <th class="center">Gamètes P2</th>
+        <th>Descendance (génotypes)</th>
+        <th class="center">Phénotypes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>AA × AA</strong></td>
+        <td class="center">A</td>
+        <td class="center">A</td>
+        <td>100 % AA</td>
+        <td class="center">100 % [A]</td>
+      </tr>
+      <tr>
+        <td><strong>AA × aa</strong> <span style="color:var(--accent);">(Mendel L1)</span></td>
+        <td class="center">A</td>
+        <td class="center">a</td>
+        <td>100 % Aa</td>
+        <td class="center"><strong>100 % [A]</strong></td>
+      </tr>
+      <tr>
+        <td><strong>AA × Aa</strong></td>
+        <td class="center">A</td>
+        <td class="center">1/2 A, 1/2 a</td>
+        <td>1/2 AA, 1/2 Aa</td>
+        <td class="center">100 % [A]</td>
+      </tr>
+      <tr>
+        <td><strong>Aa × Aa</strong> <span style="color:var(--accent);">(F1×F1)</span></td>
+        <td class="center">1/2 A, 1/2 a</td>
+        <td class="center">1/2 A, 1/2 a</td>
+        <td>1/4 AA, 1/2 Aa, 1/4 aa</td>
+        <td class="center"><strong>3/4 [A], 1/4 [a]</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Aa × aa</strong> <span style="color:var(--accent);">(test-cross)</span></td>
+        <td class="center">1/2 A, 1/2 a</td>
+        <td class="center">a</td>
+        <td>1/2 Aa, 1/2 aa</td>
+        <td class="center"><strong>1/2 [A], 1/2 [a]</strong></td>
+      </tr>
+      <tr>
+        <td><strong>aa × aa</strong></td>
+        <td class="center">a</td>
+        <td class="center">a</td>
+        <td>100 % aa</td>
+        <td class="center">100 % [a]</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="mnemo">
+    <span class="label">🧠 Mnémo des 4 ratios</span>
+    Trois ratios à mémoriser comme les tables de multiplication :<br>
+    • <strong>Aa × Aa → 3/4 dom, 1/4 réc</strong> (le ratio mendélien classique).<br>
+    • <strong>Aa × aa → 1/2 – 1/2</strong> (le test-cross : 50/50 trahit l'hétérozygote).<br>
+    • <strong>AA × aa → 100 % hétéros, 100 % phénotype dominant</strong> (la 1<sup>re</sup> loi).<br>
+    Si ton calcul ne tombe pas sur l'un de ces ratios, <em>tu t'es trompé quelque part</em>.
+  </div>
+
+  <div class="piege">
+    <span class="label">⚠️ Piège fréquent (Q8-2023)</span>
+    <strong>AA × aa donne 100 % de [A], pas 1/2</strong>. Beaucoup d'étudiants écrivent automatiquement « 1/2 » dès qu'ils voient un gène hétérozygote dans le croisement. Mais ici les <em>parents sont homozygotes</em> : aucun choix dans la transmission, tous les enfants sont Aa, tous expriment le dominant.
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 4. CALCUL DU NOMBRE DE GAMÈTES                               -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 4 · Le calcul qui tombe à chaque concours</div>
+  <h2 class="section-title">Combien de gamètes différents ?</h2>
+
+  <p>C'est probablement <strong>la</strong> compétence la plus rentable de B1. Le QCM Q10-2022 (« 8 gamètes ») la teste frontalement, et la formule est aussi utilisée en B2 et en physiologie de la reproduction.</p>
+
+  <h3 class="subsection-title">La formule</h3>
+
+  <p style="background:rgba(44,82,130,0.08); padding:14px 20px; border-radius:6px; text-align:center; font-size:18px;">
+    <strong>N = 2<sup>n</sup></strong> &nbsp;&nbsp;où <em>n</em> = nombre de gènes <strong>HÉTÉROZYGOTES</strong>
+  </p>
+
+  <p>Conditions d'application :</p>
+  <ul>
+    <li>Les gènes sont sur des <strong>chromosomes différents</strong> (= ségrégation indépendante).</li>
+    <li>Pas de <strong>crossing-over</strong> pris en compte (le crossing-over augmente encore la diversité).</li>
+    <li>On compte les <strong>combinaisons inter-chromosomiques</strong> uniquement.</li>
+  </ul>
+
+  <h3 class="subsection-title">Exemple résolu : le QCM Q10-2022</h3>
+
+  <p>Génotype : <em>Aa Bb Cc</em> ? Non — version réelle ARES : <em>Aa B/B C/c D/d</em> (4 gènes sur 4 chromosomes différents). Combien de gamètes ?</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Gène</th>
+        <th class="center">Génotype</th>
+        <th class="center">État</th>
+        <th class="center">Types de gamètes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td class="center">A/a</td>
+        <td class="center">hétérozygote</td>
+        <td class="center"><strong>2</strong> (A ou a)</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td class="center">B/B</td>
+        <td class="center" style="color:var(--warn);">homozygote</td>
+        <td class="center" style="color:var(--warn);"><strong>1</strong> (B uniquement)</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td class="center">C/c</td>
+        <td class="center">hétérozygote</td>
+        <td class="center"><strong>2</strong> (C ou c)</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td class="center">D/d</td>
+        <td class="center">hétérozygote</td>
+        <td class="center"><strong>2</strong> (D ou d)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>Total = 2 × 1 × 2 × 2 = <strong>8 gamètes différents</strong>. Soit, par la formule : 3 hétérozygotes → 2<sup>3</sup> = 8.</p>
+
+  <div class="mnemo">
+    <span class="label">🧠 Mnémo (rapport stratégique)</span>
+    <strong>« COMPTE LES HÉTÉRO, FAIS DES PUISSANCES DE 2 »</strong> — combien de gènes hétérozygotes ? <em>n</em>. Nombre de gamètes = 2<sup>n</sup>. Les homozygotes ne comptent pas dans la diversité. Toujours <strong>entourer/cocher les hétérozygotes</strong> avant de compter.
+  </div>
+
+  <div class="piege">
+    <span class="label">⚠️ Piège classique du Q10-2022 (4 gamètes ou 16 ?)</span>
+    Le distracteur le plus subtil est <strong>16 = 2<sup>4</sup></strong> (l'étudiant compte tous les 4 gènes). Le bon réflexe : avant d'écrire « 2 puissance », <em>barre les homozygotes</em> dans le génotype. Ici B/B est barré → il reste 3 hétérozygotes → 2<sup>3</sup> = 8.
+  </div>
+
+  <h3 class="subsection-title">Tableau de référence à connaître</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Nb gènes hétérozygotes</th>
+        <th class="center">2<sup>n</sup></th>
+        <th class="center">Nb de gamètes différents</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>1 (ex : Aa)</td><td class="num center">2<sup>1</sup></td><td class="num center">2</td></tr>
+      <tr><td>2 (ex : AaBb)</td><td class="num center">2<sup>2</sup></td><td class="num center">4</td></tr>
+      <tr><td>3 (ex : AaBbCc)</td><td class="num center">2<sup>3</sup></td><td class="num center">8</td></tr>
+      <tr><td>4 (ex : AaBbCcDd)</td><td class="num center">2<sup>4</sup></td><td class="num center">16</td></tr>
+      <tr><td>5</td><td class="num center">2<sup>5</sup></td><td class="num center">32</td></tr>
+      <tr style="background:rgba(44,82,130,0.06);">
+        <td><strong>23 (humain, méiose)</strong></td>
+        <td class="num center"><strong>2<sup>23</sup></strong></td>
+        <td class="num center"><strong>≈ 8,4 millions</strong></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p style="font-size:13px; color:var(--muted);"><em>Le 2<sup>23</sup> ≈ 8,4 millions est exactement le brassage interchromosomique vu en A4. C'est la même formule, appliquée aux 23 paires d'homologues humains (sans tenir compte du crossing-over).</em></p>
+
+  <div class="auto-quiz">
+    <strong>Auto-quiz §4</strong> · 1) Combien de gamètes différents pour <em>Aa BB Cc DD Ee</em> (5 gènes indépendants) ? — 2) Si la formule ne fonctionne plus, c'est probablement à cause de quoi ?
+    <br><em>Réponses : 1) 3 hétéros (A/a, C/c, E/e) → 2<sup>3</sup> = 8 — 2) liaison génétique (gènes sur le même chromosome) ou crossing-over à prendre en compte.</em>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 5. DIHYBRIDISME ET MULTIPLICATION                            -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 5 · Combiner deux gènes</div>
+  <h2 class="section-title">Dihybridisme et probabilités composées</h2>
+
+  <p>Avec un seul gène, on a vu le ratio 3:1. Avec <strong>deux gènes indépendants</strong>, on combine deux ratios indépendants par <em>multiplication</em>. Le ratio mythique du dihybridisme F1×F1 (AaBb × AaBb) est <strong>9 : 3 : 3 : 1</strong>.</p>
+
+  <h3 class="subsection-title">L'échiquier 4 × 4 (AaBb × AaBb)</h3>
+
+  <p>Chaque parent <em>AaBb</em> produit 4 gamètes (AB, Ab, aB, ab). L'échiquier a 16 cases.</p>
+
+  <div class="schema-wrap" style="overflow-x:auto;">
+    <table class="punnett" style="font-size:13px;">
+      <thead>
+        <tr>
+          <th>×</th>
+          <th>AB</th>
+          <th>Ab</th>
+          <th>aB</th>
+          <th>ab</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>AB</th>
+          <td class="dom">AABB<br>[AB]</td>
+          <td class="dom">AABb<br>[AB]</td>
+          <td class="dom">AaBB<br>[AB]</td>
+          <td class="dom">AaBb<br>[AB]</td>
+        </tr>
+        <tr>
+          <th>Ab</th>
+          <td class="dom">AABb<br>[AB]</td>
+          <td class="rec" style="background:rgba(44,82,130,0.10);">AAbb<br>[Ab]</td>
+          <td class="dom">AaBb<br>[AB]</td>
+          <td class="rec" style="background:rgba(44,82,130,0.10);">Aabb<br>[Ab]</td>
+        </tr>
+        <tr>
+          <th>aB</th>
+          <td class="dom">AaBB<br>[AB]</td>
+          <td class="dom">AaBb<br>[AB]</td>
+          <td class="rec" style="background:rgba(193,39,45,0.10);">aaBB<br>[aB]</td>
+          <td class="rec" style="background:rgba(193,39,45,0.10);">aaBb<br>[aB]</td>
+        </tr>
+        <tr>
+          <th>ab</th>
+          <td class="dom">AaBb<br>[AB]</td>
+          <td class="rec" style="background:rgba(44,82,130,0.10);">Aabb<br>[Ab]</td>
+          <td class="rec" style="background:rgba(193,39,45,0.10);">aaBb<br>[aB]</td>
+          <td class="rec" style="background:rgba(183,121,31,0.18);">aabb<br>[ab]</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="schema-caption">
+      Ratios phénotypiques : <strong>9 [AB]</strong> &nbsp;:&nbsp; <strong>3 [Ab]</strong> &nbsp;:&nbsp; <strong>3 [aB]</strong> &nbsp;:&nbsp; <strong>1 [ab]</strong>.<br>
+      C'est le résultat du croisement F1×F1 quand 2 gènes ségrégent indépendamment.
+    </p>
+  </div>
+
+  <h3 class="subsection-title">Le raccourci par multiplication (la méthode rapide)</h3>
+
+  <p>L'échiquier 4×4 prend du temps. Pour les <strong>gènes indépendants</strong>, on peut <strong>traiter chaque gène séparément puis multiplier</strong>. C'est strictement équivalent et beaucoup plus rapide.</p>
+
+  <p>Pour AaBb × AaBb, on cherche par exemple P([AB]) :</p>
+  <ul>
+    <li><strong>Gène A :</strong> Aa × Aa → P([A]) = 3/4.</li>
+    <li><strong>Gène B :</strong> Bb × Bb → P([B]) = 3/4.</li>
+    <li>Indépendance → <strong>P([AB]) = 3/4 × 3/4 = 9/16</strong>. ✓ (cohérent avec l'échiquier).</li>
+  </ul>
+
+  <div class="mnemo">
+    <span class="label">🧠 Mnémo central</span>
+    <strong>« GÈNES INDÉPENDANTS → MULTIPLIER LES FRÉQUENCES PHÉNOTYPIQUES »</strong> — c'est la règle d'or des calculs avec plusieurs gènes. Tu calcules <em>par gène</em>, puis tu fais le produit. Jamais d'addition.
+  </div>
+
+  <h3 class="subsection-title">Exemple résolu : le QCM Q8-2023 (P[AbCD] = 3/8)</h3>
+
+  <p>Croisement : <em>Aa Bb cc dd</em> &times; <em>Aa bb CC DD</em> (4 gènes indépendants). Quelle est la fréquence du phénotype <strong>[AbCD]</strong> dans la descendance ?</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Gène</th>
+        <th>Croisement</th>
+        <th>Phénotype recherché</th>
+        <th class="center">Probabilité</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>A</strong></td>
+        <td class="num">Aa × Aa</td>
+        <td>[A] dominant</td>
+        <td class="num center">3/4</td>
+      </tr>
+      <tr>
+        <td><strong>B</strong></td>
+        <td class="num">Bb × bb</td>
+        <td>[b] récessif (bb)</td>
+        <td class="num center">1/2</td>
+      </tr>
+      <tr>
+        <td><strong>C</strong></td>
+        <td class="num">cc × CC</td>
+        <td>[C] dominant</td>
+        <td class="num center"><strong>1</strong> (100 %)</td>
+      </tr>
+      <tr>
+        <td><strong>D</strong></td>
+        <td class="num">dd × DD</td>
+        <td>[D] dominant</td>
+        <td class="num center"><strong>1</strong> (100 %)</td>
+      </tr>
+      <tr style="background:rgba(44,82,130,0.06);">
+        <td colspan="3"><strong>P([AbCD]) total</strong></td>
+        <td class="num center"><strong>3/4 × 1/2 × 1 × 1 = 3/8</strong></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="piege">
+    <span class="label">⚠️ Piège du Q8-2023</span>
+    Les gènes <strong>C</strong> et <strong>D</strong> donnent <strong>100 %</strong> du phénotype dominant (cc × CC = 100 % Cc → tous [C]). Beaucoup d'étudiants écrivent <em>1/2</em> par automatisme et tombent sur 3/32 (distracteur C). Réflexe : si <strong>homozygote × homozygote (de génotypes différents)</strong>, la F1 est uniforme → la fréquence du dominant vaut <strong>1, pas 1/2</strong>.
+  </div>
+
+  <div class="auto-quiz">
+    <strong>Auto-quiz §5</strong> · Pour AaBb × AaBb, calcule par multiplication : 1) P([AB]) — 2) P([Ab]) — 3) P([ab]).
+    <br><em>Réponses : 1) 3/4 × 3/4 = 9/16 — 2) 3/4 × 1/4 = 3/16 — 3) 1/4 × 1/4 = 1/16. Total = 9+3+3+1 = 16/16 ✓.</em>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 6. TEST-CROSS                                                -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 6 · L'outil du généticien</div>
+  <h2 class="section-title">Le croisement-test (test-cross)</h2>
+
+  <p>Tu observes un individu de <strong>phénotype dominant [A]</strong>. Génétiquement, il peut être <em>AA</em> (homozygote) ou <em>Aa</em> (hétérozygote). Comment trancher sans faire de séquençage ? Le <strong>test-cross</strong> : on le croise avec un <strong>homozygote récessif (aa)</strong> et on observe la descendance.</p>
+
+  <h3 class="subsection-title">Logique du test-cross</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Hypothèse</th>
+        <th>Croisement</th>
+        <th>Descendance attendue</th>
+        <th>Phénotypes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>« il est AA »</strong></td>
+        <td class="num">AA × aa</td>
+        <td>100 % Aa</td>
+        <td><strong>100 % [A]</strong> (uniformité)</td>
+      </tr>
+      <tr>
+        <td><strong>« il est Aa »</strong></td>
+        <td class="num">Aa × aa</td>
+        <td>1/2 Aa, 1/2 aa</td>
+        <td><strong>50 % [A], 50 % [a]</strong></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>L'apparition d'<strong>au moins un descendant récessif [a]</strong> trahit immédiatement l'hétérozygote : un AA n'aurait <em>jamais</em> pu en produire.</p>
+
+  <div class="mnemo">
+    <span class="label">🧠 Logique du test-cross</span>
+    <strong>« Le récessif révèle le récessif »</strong> — l'homozygote récessif (aa) ne transmet que des allèles <em>a</em>. Donc <em>tout enfant phénotype récessif vient forcément d'un gamète <em>a</em> du parent testé</em>. C'est pour ça qu'il marche.
+  </div>
+
+  <p>Dans la pratique des éleveurs et des généticiens, le test-cross est appliqué sur les <strong>4 gènes simultanément</strong>. Une descendance dans des proportions 1:1:1:1 (ou 1:1, etc.) confirme l'hétérozygotie multiple.</p>
+
+  <div class="piege">
+    <span class="label">⚠️ Piège fréquent</span>
+    Sur quelques descendants seulement (3-4), un Aa × aa peut « par chance » ne donner que des [A] (probabilité ~ 1/16 pour 4 enfants). Le test-cross n'est <em>fiable</em> que sur un grand nombre de descendants. ARES n'exploite pas cette subtilité, mais c'est bon à savoir.
+  </div>
+
+  <div class="auto-quiz">
+    <strong>Auto-quiz §6</strong> · Tu fais un test-cross d'un individu phénotype dominant : sur 80 descendants, tu obtiens 78 [A] et 2 [a]. Quelle conclusion ?
+    <br><em>Réponse : il est obligatoirement Aa (un seul descendant [a] suffit logiquement, car AA × aa ne peut PAS produire de [a]). Les 2 [a] sont la « preuve » statistique que l'individu testé porte un allèle a.</em>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 7. CAS PARTICULIERS                                          -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 7 · Quand Mendel est dépassé</div>
+  <h2 class="section-title">Cas particuliers : codominance, polyallélisme, épistasie</h2>
+
+  <p>La dominance complète (A « cache » a parfaitement) est <em>un cas idéal</em>. Dans la réalité — surtout en génétique humaine — on rencontre des situations plus subtiles que le concours adore tester.</p>
+
+  <h3 class="subsection-title">7.1 — Dominance incomplète vs codominance</h3>
+
+  <p>Deux situations distinctes mais souvent confondues. La différence se voit chez l'<strong>hétérozygote Aa</strong> :</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:25%;">Mode</th>
+        <th>Phénotype de l'hétérozygote</th>
+        <th>Exemple classique</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Dominance complète</strong></td>
+        <td>Identique au dominant homozygote</td>
+        <td>Pois jaune Aa = Pois jaune AA</td>
+      </tr>
+      <tr style="background:rgba(44,82,130,0.05);">
+        <td><strong>Dominance incomplète</strong></td>
+        <td><strong>Phénotype intermédiaire</strong> (mélange des 2 phénotypes parentaux)</td>
+        <td>Vache blanche × taureau noir → veau <strong>gris</strong> (mélange)</td>
+      </tr>
+      <tr style="background:rgba(47,122,63,0.05);">
+        <td><strong>Codominance</strong></td>
+        <td><strong>Les 2 phénotypes coexistent</strong> (sans se mélanger)</td>
+        <td>Vache blanche × taureau noir → veau <strong>blanc tacheté noir</strong> (les deux)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="mnemo">
+    <span class="label">🧠 Mnémo « gris vs tacheté »</span>
+    <strong>Dominance INCOMPLÈTE = MÉLANGE</strong> (un troisième phénotype intermédiaire) → veau gris.<br>
+    <strong>CODOMINANCE = COEXISTENCE</strong> (les deux s'expriment côte à côte) → veau blanc tacheté noir.<br>
+    Pour chez l'humain : <strong>groupe sanguin AB = codominance</strong> (antigènes A ET B, pas un mélange).
+  </div>
+
+  <h3 class="subsection-title">7.2 — Polyallélisme : le système ABO</h3>
+
+  <p>Un gène peut avoir <strong>plus de 2 allèles</strong> dans la population. Mais rappel-clé : <strong>un individu n'en porte toujours que 2</strong> (un par chromosome homologue). Le système ABO en est l'exemple parfait au programme.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Allèle</th>
+        <th>Rôle / dominance</th>
+        <th>Antigène produit</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>I<sup>A</sup></strong></td><td>Dominant sur i, codominant avec I<sup>B</sup></td><td>Antigène A</td></tr>
+      <tr><td><strong>I<sup>B</sup></strong></td><td>Dominant sur i, codominant avec I<sup>A</sup></td><td>Antigène B</td></tr>
+      <tr><td><strong>i</strong></td><td>Récessif</td><td>Aucun</td></tr>
+    </tbody>
+  </table>
+
+  <p>D'où les 4 phénotypes :</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Phénotype (groupe)</th>
+        <th>Génotypes possibles</th>
+        <th>Anticorps dans le plasma</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>[A]</strong></td><td>I<sup>A</sup>I<sup>A</sup> ou I<sup>A</sup>i</td><td>Anti-B</td></tr>
+      <tr><td><strong>[B]</strong></td><td>I<sup>B</sup>I<sup>B</sup> ou I<sup>B</sup>i</td><td>Anti-A</td></tr>
+      <tr><td><strong>[AB]</strong> <span style="color:var(--accent);">codominance</span></td><td>I<sup>A</sup>I<sup>B</sup> uniquement</td><td><strong>Aucun</strong> (receveur universel)</td></tr>
+      <tr><td><strong>[O]</strong></td><td>ii uniquement</td><td>Anti-A <strong>ET</strong> Anti-B</td></tr>
+    </tbody>
+  </table>
+
+  <div class="piege">
+    <span class="label">⚠️ Piège fréquent (Q19-2022)</span>
+    Quand on parle de <strong>220 allèles dans la population humaine</strong> pour un gène, c'est la <em>diversité populationnelle</em>. Chaque <strong>individu</strong> n'en porte que <strong>2 maximum</strong>. Lecture rapide ARES : « combien d'allèles maximum dans une cellule somatique ? » → réponse <strong>2</strong>, peu importe le nombre dans la population. Ne jamais répondre 220 (distracteur principal).
+  </div>
+
+  <p style="background:var(--code-bg); padding:10px 16px; border-radius:4px; font-size:14.5px;">
+    ⚡ <strong>Cas du chromosome X chez l'homme :</strong> les hommes (XY) n'ont qu'<em>un seul</em> chromosome X → ils n'ont qu'<strong>un seul allèle</strong> pour les gènes liés à X (ils sont dits « hémizygotes »). Ça expliquera B2 (hémophilie, daltonisme).
+  </p>
+
+  <h3 class="subsection-title">7.3 — Épistasie : un gène en cache un autre</h3>
+
+  <p><strong>Épistasie</strong> = un gène <em>masque</em> l'expression d'un autre gène. Le gène qui masque est dit <em>épistatique</em> ; celui qui est masqué est <em>hypostatique</em>.</p>
+
+  <p style="font-style:italic; color:var(--muted); font-size:14.5px;">
+    Exemple-roi : le labrador (Q1-2022). Deux gènes : <strong>C</strong> (couleur du pigment, noir > chocolat) et <strong>R</strong> (dépôt du pigment dans le poil, oui > non). Si l'animal est <strong>r/r</strong>, aucun pigment n'est déposé → pelage <strong>beige</strong>, peu importe le génotype au gène C. Le gène R est épistatique sur le gène C.
+  </p>
+
+  <div class="mnemo">
+    <span class="label">🧠 Mnémo épistasie</span>
+    <strong>« r/r CACHE TOUT »</strong> — chez le labrador beige, on sait <em>obligatoirement</em> que le génotype contient r/r. Et si un parent est chocolat (c/c), il transmet forcément un c → ton chien doit avoir au moins un c. Lecture méthodique : <strong>(1) phénotype → contraintes</strong>, <strong>(2) parents → contraintes</strong>, <strong>(3) intersection des contraintes → génotypes possibles</strong>.
+  </div>
+
+  <p>Application clinique : le <strong>phénotype Bombay</strong> chez l'humain. Une personne génétiquement A ou B peut apparaître O à l'analyse si elle est homozygote h/h pour le gène H (qui code l'enzyme produisant l'antigène H, précurseur de A et B). Source : INSERM.</p>
+
+  <div class="auto-quiz">
+    <strong>Auto-quiz §7</strong> · 1) Vache blanche × taureau noir → veau gris : c'est de la… ? — 2) Pourquoi un individu de groupe AB n'a-t-il jamais d'anticorps anti-A ni anti-B ? — 3) Un labrador est noir. Quels génotypes parmi C/C R/R, C/c R/r, C/c r/r, c/c R/R sont compatibles ?
+    <br><em>Réponses : 1) dominance incomplète (mélange) — 2) son système immunitaire reconnaît A et B comme « soi » et ne fabrique d'anticorps contre aucun → receveur universel — 3) C/C R/R, C/c R/r et c/c R/R sont compatibles. C/c r/r est exclu car r/r donne beige.</em>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 8. SYNTHÈSE                                                  -->
+<!-- ============================================================ -->
+<div class="synthese">
+  <h4>📌 Synthèse — Les 12 points à retenir</h4>
+  <ul>
+    <li><strong>Gène</strong> = entrée du dictionnaire ; <strong>allèle</strong> = une définition possible. Un humain a <strong>2 allèles</strong> par gène autosomal, peu importe le polyallélisme dans la population.</li>
+    <li><strong>Génotype</strong> ≠ <strong>phénotype</strong> : l'un se déduit, l'autre s'observe. Notation [&nbsp;] pour le phénotype.</li>
+    <li><strong>Loi 1 (uniformité de la F1)</strong> : AA × aa → 100 % Aa (tous identiques, tous phénotype dominant).</li>
+    <li><strong>Loi 2 (ségrégation)</strong> : 1 gamète = 1 allèle par locus. Support biologique : <strong>anaphase I</strong>.</li>
+    <li><strong>Loi 3 (ségrégation indépendante)</strong> : gènes sur chromosomes différents → transmission indépendante. Support : orientation aléatoire des bivalents en métaphase I.</li>
+    <li><strong>Aa × Aa → 3/4 [A], 1/4 [a]</strong>. Aa × aa (test-cross) → 1/2 – 1/2.</li>
+    <li><strong>Nombre de gamètes = 2<sup>n</sup></strong> où <em>n</em> = nb d'<strong>hétérozygotes</strong>. Les homozygotes ne contribuent pas à la diversité.</li>
+    <li><strong>Gènes indépendants → MULTIPLIER les fréquences phénotypiques</strong> (jamais additionner).</li>
+    <li><strong>AaBb × AaBb → ratio 9:3:3:1</strong> (= 3/4 × 3/4, 3/4 × 1/4, 1/4 × 3/4, 1/4 × 1/4).</li>
+    <li><strong>Test-cross</strong> = croisement avec aa pour identifier AA vs Aa. Apparition d'un [a] = parent testé est forcément Aa.</li>
+    <li><strong>Codominance</strong> = coexistence (AB tacheté, AB humain) ; <strong>dominance incomplète</strong> = mélange (gris).</li>
+    <li><strong>Épistasie</strong> = un gène en masque un autre (labrador beige : r/r masque le gène C). Méthode : <strong>phénotype → contraintes → parents → intersection</strong>.</li>
+  </ul>
+</div>
+
+<!-- ============================================================ -->
+<!-- 9. QCM                                                       -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 9 · Validation</div>
+  <h2 class="section-title">QCM d'application</h2>
+
+  <h3 class="subsection-title">Questions ARES de référence (à refaire impérativement)</h3>
+  <div>
+    <span class="qcm-pill">Q1-2022 (labrador, épistasie)</span>
+    <span class="qcm-pill">Q10-2022 (8 gamètes)</span>
+    <span class="qcm-pill">Q19-2022 (2 allèles max)</span>
+    <span class="qcm-pill">Q8-2023 (3/8 tétrahybridisme)</span>
+  </div>
+  <p style="margin-top:12px; font-size:14px;">→ Tu peux me demander la correction détaillée d'une question précise (ex : « explique-moi Q1-2022 »).</p>
+
+  <h3 class="subsection-title">QCM nouveaux (rédigés sur le modèle ARES)</h3>
+
+  <!-- QCM 1 -->
+  <div class="qcm">
+    <div class="qcm-header">QCM B1-N1 · ⭐⭐⭐</div>
+    <p class="qcm-question">Chez un mammifère diploïde, un individu de génotype <em>Aa BB Cc Dd Ee FF</em> (6 gènes situés sur des chromosomes différents) produit ses gamètes par méiose, sans crossing-over. Combien de types de gamètes différents peut-il produire ?</p>
+    <ol class="qcm-options">
+      <li>8</li>
+      <li>16</li>
+      <li>32</li>
+      <li>64</li>
+    </ol>
+    <div class="qcm-answer">
+      <strong>Réponse : B — 16.</strong> On compte uniquement les gènes <em>hétérozygotes</em> : A/a, C/c, D/d, E/e → 4 hétérozygotes. Les gènes B/B et F/F sont homozygotes et ne contribuent qu'à un seul type de gamète chacun. Donc N = 2<sup>4</sup> = 16. <em>Distracteur principal : 64 = 2<sup>6</sup>, l'étudiant qui a compté tous les 6 gènes. Distracteur A : 8 = 2<sup>3</sup>, l'étudiant qui a oublié un hétérozygote.</em>
+    </div>
+  </div>
+
+  <!-- QCM 2 -->
+  <div class="qcm">
+    <div class="qcm-header">QCM B1-N2 · ⭐⭐⭐⭐</div>
+    <p class="qcm-question">Chez la tomate, la couleur du fruit (rouge R dominant sur jaune r) et la forme du fruit (rond F dominant sur allongé f) sont contrôlées par 2 gènes situés sur des chromosomes différents. On croise deux plants <em>RrFf</em>. Quelle est la fréquence de plants à fruits <strong>rouges et allongés</strong> dans la descendance ?</p>
+    <ol class="qcm-options">
+      <li>9/16</li>
+      <li>3/16</li>
+      <li>1/16</li>
+      <li>1/4</li>
+    </ol>
+    <div class="qcm-answer">
+      <strong>Réponse : B — 3/16.</strong> Phénotype recherché = [R] (rouge dominant) <strong>ET</strong> [f] (allongé récessif).
+      Gène couleur : Rr × Rr → P([R]) = 3/4. Gène forme : Ff × Ff → P([f]) = 1/4.
+      Gènes indépendants → on multiplie : 3/4 × 1/4 = <strong>3/16</strong>. <em>Distracteur A (9/16) : c'est P([RF]), erreur sur le phénotype demandé. Distracteur D (1/4) : l'étudiant a confondu génotype et phénotype.</em>
+    </div>
+  </div>
+
+  <!-- QCM 3 -->
+  <div class="qcm">
+    <div class="qcm-header">QCM B1-N3 · ⭐⭐⭐⭐</div>
+    <p class="qcm-question">Un homme de groupe sanguin A et une femme de groupe sanguin B ont quatre enfants : un de groupe A, un de groupe B, un de groupe AB et un de groupe O. Quels sont les génotypes des deux parents ?</p>
+    <ol class="qcm-options">
+      <li>I<sup>A</sup>I<sup>A</sup> et I<sup>B</sup>I<sup>B</sup></li>
+      <li>I<sup>A</sup>I<sup>A</sup> et I<sup>B</sup>i</li>
+      <li>I<sup>A</sup>i et I<sup>B</sup>i</li>
+      <li>I<sup>A</sup>I<sup>B</sup> et I<sup>A</sup>I<sup>B</sup></li>
+    </ol>
+    <div class="qcm-answer">
+      <strong>Réponse : C — I<sup>A</sup>i et I<sup>B</sup>i.</strong>
+      L'enfant de groupe O est homozygote <strong>ii</strong> obligatoire → il a reçu un allèle <em>i</em> de chaque parent.
+      Donc les deux parents portent au moins un <em>i</em>. Le père est de groupe A → I<sup>A</sup>i ; la mère est de groupe B → I<sup>B</sup>i.
+      Échiquier : I<sup>A</sup>i × I<sup>B</sup>i donne 1/4 I<sup>A</sup>I<sup>B</sup> [AB], 1/4 I<sup>A</sup>i [A], 1/4 I<sup>B</sup>i [B], 1/4 ii [O] → cohérent avec les 4 enfants observés.
+      <em>A et B faux : I<sup>A</sup>I<sup>A</sup> ne peut pas transmettre i → impossible d'avoir un enfant O. D faux : I<sup>A</sup>I<sup>B</sup> est de groupe AB, pas A ni B.</em>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 10. POUR ALLER PLUS LOIN                                     -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 10 · Approfondissement</div>
+  <h2 class="section-title">Pour aller plus loin</h2>
+
+  <div class="ressources">
+    <strong>Vidéos (compatibles style visuel)</strong>
+    • <strong>Hans Bio</strong> — vidéos « Lois de Mendel », « Dihybridisme et tableaux de Punnett », « L'épistasie expliquée simplement ».<br>
+    • <strong>Paul Olivier SVT</strong> (YouTube) — « Calcul du nombre de gamètes » et « Croisement test ».<br>
+    • <strong>Khan Academy</strong> — section « Mendelian genetics » avec tableaux de Punnett interactifs.<br>
+    • <strong>HHMI BioInteractive</strong> — animations sur la génétique mendélienne.
+  </div>
+
+  <div class="ressources" style="margin-top:14px;">
+    <strong>Lectures et fiches</strong>
+    • PDF UCL Bio Module B 1 — La génétique (référence officielle).<br>
+    • <strong>INSERM</strong> — fiches sur le système ABO et les groupes sanguins.<br>
+    • <strong>Institut Pasteur</strong> — pages sur la génétique et les maladies génétiques.
+  </div>
+
+  <div class="ressources" style="margin-top:14px;">
+    <strong>Stratégie de révision B1 recommandée</strong>
+    • <strong>Séance 1 (90 min)</strong> — lire ce cours + visionner 2 vidéos Hans Bio. Reconstituer de mémoire les 6 croisements monohybrides (tableau §3).<br>
+    • <strong>Séance 2 (60 min) — calculs intensifs</strong> — refaire les 4 QCM ARES de référence (Q1-2022, Q10-2022, Q19-2022, Q8-2023) + les 3 nouveaux ci-dessus, chronométrés (90–120 s/Q max). Objectif : automatiser au point de calculer mentalement.<br>
+    • <strong>Révision J+7</strong> — sans regarder, écris les ratios mendéliens classiques (3:1, 1:1, 9:3:3:1) et la formule 2<sup>n</sup>. Refais un échiquier 4×4 de tête.<br>
+    • <strong>Pré-B2</strong> — quand tu maîtrises B1 (≥ 80 % aux QCM en moins de 2 min), tu es prêt(e) pour B2 (hérédité humaine, arbres généalogiques).
+  </div>
+</section>
+
+<hr class="fancy">
+
+<p style="text-align:center; color:var(--muted); font-size:13px; margin-top:30px;">
+  <em>Cours B1 · Génétique mendélienne — Coach pédagogique ARES Bio 2026<br>
+  Sources : PDFs UCL Bio Module B, rapport stratégique 2022–2025, BDD QCM ARES.</em>
+</p>
+
+</div>
+</body>
+</html>

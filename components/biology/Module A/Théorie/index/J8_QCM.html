@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QCM J8 — Les organites cellulaires | ARES 2026</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #FAFAF7;
+    --bg-card: #FFFFFF;
+    --bg-soft: #F1EFE8;
+    --ink: #1F1F1D;
+    --ink-soft: #4A4A47;
+    --muted: #8A8A85;
+    --line: rgba(0,0,0,0.08);
+
+    --primary: #2E75B6;
+    --primary-soft: #E6F1FB;
+    --success: #1D9E75;
+    --success-bg: #E1F5EE;
+    --success-deep: #04342C;
+    --error: #D14545;
+    --error-bg: #FCEBEB;
+    --error-deep: #501313;
+    --warn: #BA7517;
+    --warn-bg: #FAEEDA;
+    --mnemo: #534AB7;
+    --mnemo-bg: #EEEDFE;
+
+    --font-display: Georgia, 'Times New Roman', serif;
+    --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+
+    --radius: 12px;
+    --radius-sm: 8px;
+    --shadow: 0 2px 8px rgba(0,0,0,0.06), 0 12px 32px rgba(0,0,0,0.06);
+  }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  header {
+    background: linear-gradient(135deg, #E67E22 0%, #16A085 100%);
+    color: white;
+    padding: 36px 24px;
+    text-align: center;
+  }
+  header h1 {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  header .subtitle {
+    opacity: 0.85;
+    margin-top: 6px;
+    font-size: 15px;
+  }
+
+  main {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 32px 20px 80px;
+  }
+
+  .progress-wrap {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 16px;
+    z-index: 10;
+  }
+  .progress-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .progress-label {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .progress-stats {
+    display: flex;
+    gap: 16px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .stat-good { color: var(--success); }
+  .stat-bad { color: var(--error); }
+  .stat-skip { color: var(--muted); }
+  .progress-bar {
+    height: 6px;
+    background: var(--bg-soft);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--success));
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+
+  .question {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    padding: 28px 32px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--ink);
+    transition: border-color 0.3s;
+  }
+  .question.answered-correct { border-left-color: var(--success); }
+  .question.answered-wrong { border-left-color: var(--error); }
+  .question.answered-skipped { border-left-color: var(--warn); }
+
+  .q-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 14px;
+    gap: 12px;
+  }
+  .q-number {
+    background: var(--ink);
+    color: white;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    flex-shrink: 0;
+    font-size: 14px;
+  }
+  .q-text {
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .option {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px 18px;
+    border: 2px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--bg-card);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-size: 15px;
+    color: var(--ink-soft);
+  }
+  .option:hover:not(.disabled) {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    color: var(--ink);
+  }
+  .option.disabled { cursor: not-allowed; pointer-events: none; }
+  .option-letter {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--bg-soft);
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+  .option-text { flex: 1; line-height: 1.45; }
+
+  .option.correct {
+    border-color: var(--success);
+    background: var(--success-bg);
+    color: var(--success-deep);
+  }
+  .option.correct .option-letter { background: var(--success); color: white; }
+  .option.wrong {
+    border-color: var(--error);
+    background: var(--error-bg);
+    color: var(--error-deep);
+  }
+  .option.wrong .option-letter { background: var(--error); color: white; }
+
+  .actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    padding: 10px 18px;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn-skip { background: var(--bg-soft); color: var(--ink-soft); }
+  .btn-skip:hover { background: var(--warn-bg); color: var(--warn); }
+  .btn-skip:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .feedback {
+    margin-top: 18px;
+    padding: 18px 22px;
+    border-radius: var(--radius-sm);
+    border-left: 4px solid;
+    font-size: 14.5px;
+    line-height: 1.6;
+    display: none;
+    animation: slideIn 0.3s ease;
+  }
+  .feedback.show { display: block; }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .feedback-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 10px;
+  }
+  .feedback-correct { background: var(--success-bg); border-color: var(--success); color: var(--success-deep); }
+  .feedback-wrong { background: var(--error-bg); border-color: var(--error); color: var(--error-deep); }
+  .feedback-skip { background: var(--warn-bg); border-color: var(--warn); color: #5C3909; }
+  .feedback-detail { margin-top: 8px; }
+  .feedback-trap {
+    background: rgba(255,255,255,0.6);
+    padding: 10px 14px;
+    border-radius: 6px;
+    margin-top: 12px;
+    font-size: 13.5px;
+    border-left: 3px solid var(--mnemo);
+  }
+  .feedback-trap::before {
+    content: "🪤 Piège : ";
+    font-weight: 600;
+    color: var(--mnemo);
+  }
+
+  .breakdown {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(0,0,0,0.1);
+  }
+  .breakdown-title {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: inherit;
+    opacity: 0.7;
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+  .breakdown-item {
+    display: flex;
+    gap: 10px;
+    padding: 8px 0;
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+  .breakdown-letter {
+    font-weight: 700;
+    flex-shrink: 0;
+    width: 22px;
+  }
+
+  .final-card {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    padding: 40px;
+    box-shadow: var(--shadow);
+    text-align: center;
+    display: none;
+    margin-top: 32px;
+  }
+  .final-card.show { display: block; }
+  .final-card h2 {
+    font-family: var(--font-display);
+    font-size: 32px;
+    margin-bottom: 12px;
+  }
+  .score-big {
+    font-family: var(--font-display);
+    font-size: 72px;
+    font-weight: 700;
+    margin: 20px 0;
+    line-height: 1;
+  }
+  .score-out-of {
+    font-size: 24px;
+    color: var(--muted);
+    font-weight: 400;
+  }
+  .score-points {
+    font-size: 16px;
+    color: var(--ink-soft);
+    margin-bottom: 24px;
+  }
+  .score-points strong { font-size: 22px; color: var(--ink); }
+
+  .verdict {
+    display: inline-block;
+    padding: 8px 20px;
+    border-radius: 999px;
+    font-weight: 600;
+    margin-bottom: 24px;
+  }
+  .verdict-excellent { background: var(--success-bg); color: var(--success-deep); }
+  .verdict-good { background: var(--primary-soft); color: #0C447C; }
+  .verdict-medium { background: var(--warn-bg); color: #5C3909; }
+  .verdict-low { background: var(--error-bg); color: var(--error-deep); }
+
+  .breakdown-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 14px;
+    margin: 28px 0;
+  }
+  .stat-card {
+    padding: 16px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-soft);
+  }
+  .stat-num {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-top: 4px;
+    font-weight: 600;
+  }
+
+  .restart-btn {
+    background: var(--ink);
+    color: white;
+    padding: 14px 32px;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+    border: none;
+    cursor: pointer;
+    margin-top: 12px;
+  }
+
+  .intro {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    padding: 28px 32px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--mnemo);
+  }
+  .intro h2 {
+    font-family: var(--font-display);
+    font-size: 22px;
+    margin-bottom: 12px;
+  }
+  .intro ul { margin-left: 20px; margin-top: 8px; }
+  .intro li { margin: 4px 0; font-size: 14.5px; }
+  .intro strong { color: var(--mnemo); }
+
+  @media (max-width: 600px) {
+    .question { padding: 22px 20px; }
+    .option { padding: 12px 14px; font-size: 14px; }
+    .score-big { font-size: 56px; }
+  }
+</style>
+</head>
+<body>
+<style>
+.ares-nav{position:sticky;top:0;z-index:99999;background:rgba(255,255,255,0.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,0,0,0.09);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;}
+.ares-nav-inner{max-width:1100px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.ares-nav-home{font-weight:700;font-size:15px;color:#1F1F1D;text-decoration:none;letter-spacing:-0.01em;}
+.ares-nav-links{display:flex;gap:4px;flex-wrap:wrap;}
+.ares-nav-links a{font-size:13.5px;font-weight:600;color:#4A4A47;text-decoration:none;padding:6px 14px;border-radius:999px;transition:all .15s ease;}
+.ares-nav-links a:hover{background:rgba(0,0,0,0.06);color:#1F1F1D;}
+.ares-nav-links a.active{background:#1F1F1D;color:#fff;}
+@media (max-width:600px){.ares-nav-inner{padding:8px 16px;}.ares-nav-home{font-size:14px;}.ares-nav-links a{padding:5px 10px;font-size:12.5px;}}
+</style>
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="../../../index.html">🧬 Biologie · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../../../../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <a href="../../../index.html">Accueil</a>
+    <a href="Index.html" class="active">Module A</a>
+    <a href="../../../Module%20B/Theorie/index.html">Module B</a>
+    <a href="../../../Module%20C/Theory/index.html">Module C</a>
+  </div>
+</div></nav>
+
+
+<header>
+  <h1>QCM J8 — Les organites cellulaires</h1>
+  <div class="subtitle">15 questions style ARES · Module A · Concours 2026</div>
+</header>
+
+<main>
+
+<div class="intro">
+  <h2>📌 Avant de commencer</h2>
+  <p><strong>Format ARES :</strong> 1 seule bonne réponse par question.</p>
+  <p><strong>Barème :</strong> +1 point bonne réponse · −0,33 mauvaise réponse · 0 sans réponse</p>
+  <ul>
+    <li>Tu hésites entre 2 sans aucune intuition ? <strong>Passe</strong> (espérance = 0)</li>
+    <li>Tu peux éliminer 2 propositions ? <strong>Réponds</strong> (espérance = +0,33)</li>
+    <li>Pour les organites, vérifie 2 choses : <strong>nombre de membranes</strong> + <strong>fonction principale</strong></li>
+    <li>Méfie-toi des absolus : <em>« toujours », « jamais », « uniquement »</em></li>
+  </ul>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-top">
+    <span class="progress-label">Progression</span>
+    <div class="progress-stats">
+      <span class="stat-good">✓ <span id="countGood">0</span></span>
+      <span class="stat-bad">✗ <span id="countBad">0</span></span>
+      <span class="stat-skip">– <span id="countSkip">0</span></span>
+    </div>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+</div>
+
+<div id="questions"></div>
+
+<div class="final-card" id="finalCard">
+  <h2>🎯 Résultats</h2>
+  <div class="verdict" id="verdict"></div>
+  <div class="score-big">
+    <span id="scoreGood">0</span><span class="score-out-of">/15</span>
+  </div>
+  <div class="score-points">Score ARES : <strong id="scorePoints">0</strong> points</div>
+
+  <div class="breakdown-stats">
+    <div class="stat-card">
+      <div class="stat-num" style="color:var(--success);" id="finalGood">0</div>
+      <div class="stat-label">Bonnes</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" style="color:var(--error);" id="finalBad">0</div>
+      <div class="stat-label">Mauvaises</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" style="color:var(--muted);" id="finalSkip">0</div>
+      <div class="stat-label">Passées</div>
+    </div>
+  </div>
+
+  <p id="advice" style="color:var(--ink-soft); font-size:15px; max-width:520px; margin:0 auto;"></p>
+  <button class="restart-btn" onclick="location.reload()">🔄 Refaire le QCM</button>
+</div>
+
+</main>
+
+<script>
+const QUESTIONS = [
+  {
+    q: "Parmi ces organites, lequel possède une <strong>double membrane</strong> ?",
+    options: [
+      "Le réticulum endoplasmique rugueux",
+      "L'appareil de Golgi",
+      "La mitochondrie",
+      "Le lysosome"
+    ],
+    correct: 2,
+    explain: {
+      correct: "La mitochondrie a une double membrane : externe lisse + interne repliée en crêtes. Ce trait s'explique par son origine endosymbiotique (ancienne bactérie capturée).",
+      a: "Faux : le RER a une seule membrane (en continuité avec celle du noyau).",
+      b: "Faux : le Golgi est constitué de saccules à une seule membrane.",
+      d: "Faux : le lysosome a une seule membrane (issu du bourgeonnement du Golgi)."
+    },
+    trap: "Mnémo « 2 = NoMiCh » : seuls le Noyau, la Mitochondrie et le Chloroplaste ont une double membrane."
+  },
+  {
+    q: "Quelle proposition concernant le <strong>réticulum endoplasmique</strong> est correcte ?",
+    options: [
+      "Le RER s'occupe de la synthèse des lipides",
+      "Le REL porte des ribosomes à sa surface",
+      "Les deux sont en continuité avec le noyau",
+      "Le RER possède une double membrane"
+    ],
+    correct: 2,
+    explain: {
+      correct: "Le RE (rugueux et lisse) est en continuité directe ou indirecte avec l'enveloppe nucléaire et la membrane plasmique. C'est un trait majeur du système endomembranaire.",
+      a: "Faux : c'est le REL qui s'occupe des lipides. Le RER s'occupe des protéines.",
+      b: "Faux : c'est le RER qui porte les ribosomes (d'où « rugueux »). Le REL n'en a pas.",
+      d: "Faux : le RE a une seule membrane (mais formant un réseau étendu de tubules et citernes)."
+    },
+    trap: "Mnémo « R = pRotéines, L = Lipides ». Et le RE entier (RER + REL) a UNE membrane."
+  },
+  {
+    q: "Le crossing-over… non, attends. Dans la <strong>voie de sécrétion</strong>, l'ordre correct des étapes est :",
+    options: [
+      "Noyau → Golgi → RER → vésicule de sécrétion",
+      "Ribosome libre → Golgi → RER → exocytose",
+      "Noyau → RER → Golgi → vésicule de sécrétion → exocytose",
+      "Lysosome → RER → Golgi → membrane plasmique"
+    ],
+    correct: 2,
+    explain: {
+      correct: "L'ordre est : transcription dans le NOYAU → traduction sur ribosome attaché au RER → maturation au RER → vésicules de transition → face cis du GOLGI → modifications → vésicules de sécrétion (face trans) → EXOCYTOSE.",
+      a: "Faux : ordre inversé. Le RER précède le Golgi (les protéines arrivent côté cis du Golgi DEPUIS le RER).",
+      b: "Faux : pour la sécrétion, ce sont les ribosomes ATTACHÉS au RER qui interviennent (pas les ribosomes libres, qui font des protéines pour la cellule elle-même).",
+      d: "Faux : le lysosome est une DESTINATION possible, pas le point de départ."
+    },
+    trap: "Pense au sens du flux : noyau (info) → fabrication (RER) → tri/modification (Golgi) → expédition (vésicules)."
+  },
+  {
+    q: "Concernant l'<strong>appareil de Golgi</strong>, quelle proposition est <strong>FAUSSE</strong> ?",
+    options: [
+      "Il est composé de saccules incurvés empilés",
+      "Sa face cis reçoit les vésicules en provenance du RER",
+      "Il synthétise les protéines à partir des ARNm",
+      "Il modifie et trie les protéines avant leur expédition"
+    ],
+    correct: 2,
+    explain: {
+      correct: "FAUX (donc bonne réponse) : le Golgi NE synthétise PAS les protéines. C'est le RER (avec ses ribosomes) qui les synthétise. Le Golgi ne fait que les MODIFIER et les TRIER.",
+      a: "Vrai : structure typique du Golgi, en piles de saccules aplatis.",
+      b: "Vrai : la face cis (côté RER) reçoit, la face trans (côté membrane) envoie.",
+      d: "Vrai : c'est le rôle principal du Golgi (glycosylation, phosphorylation, tri, emballage)."
+    },
+    trap: "Distingue bien : RER = SYNTHÈSE des protéines · Golgi = MODIFICATION et TRI. C'est un piège classique."
+  },
+  {
+    q: "La <strong>mitochondrie</strong> contient :",
+    options: [
+      "De l'ADN circulaire et ses propres ribosomes",
+      "Une seule membrane perméable",
+      "Le cycle de Krebs dans sa membrane externe",
+      "De la chlorophylle pour produire de l'énergie"
+    ],
+    correct: 0,
+    explain: {
+      correct: "La mitochondrie a son propre ADN circulaire (semblable à celui des bactéries) et ses propres ribosomes. Elle peut produire certaines de ses propres protéines. Ces caractéristiques témoignent de son origine endosymbiotique.",
+      b: "Faux : la mitochondrie a 2 membranes (externe + interne avec crêtes).",
+      c: "Faux : le cycle de Krebs a lieu dans la MATRICE (espace central), pas dans la membrane externe.",
+      d: "Faux : la chlorophylle est dans le CHLOROPLASTE, pas la mitochondrie. La mitochondrie utilise l'O₂ pour la respiration."
+    },
+    trap: "Confusion fréquente mitochondrie/chloroplaste : tous deux issus d'endosymbiose, mais la chlorophylle = chloroplaste uniquement."
+  },
+  {
+    q: "Quel organite est <strong>responsable de la digestion intracellulaire</strong> ?",
+    options: [
+      "Le peroxysome",
+      "Le lysosome",
+      "Le ribosome",
+      "L'appareil de Golgi"
+    ],
+    correct: 1,
+    explain: {
+      correct: "Le lysosome contient des enzymes hydrolytiques actives à pH acide. Il dégrade les molécules vieillies, organites usés et pathogènes ingérés. Découvert par Christian de Duve (Belge, Nobel 1974).",
+      a: "Faux : le peroxysome métabolise les acides gras et élimine les radicaux libres (ROS), il ne digère pas.",
+      c: "Faux : le ribosome SYNTHÉTISE les protéines, il ne digère pas.",
+      d: "Faux : le Golgi modifie et trie. Il PRODUIT les lysosomes par bourgeonnement, mais ne digère pas lui-même."
+    },
+    trap: "Le préfixe « lyso- » vient du grec « dissoudre ». Lysosome = sac d'enzymes qui dissolvent."
+  },
+  {
+    q: "Concernant le <strong>cytosquelette</strong>, quelle affirmation est correcte ?",
+    options: [
+      "Il est composé de fibres protéiques entourées d'une membrane",
+      "Les microfilaments sont les fibres les plus épaisses",
+      "Les microtubules sont composés de tubuline",
+      "Il est statique et ne change pas au cours de la vie cellulaire"
+    ],
+    correct: 2,
+    explain: {
+      correct: "Les microtubules sont composés de tubuline. Ce sont les fibres LES PLUS ÉPAISSES du cytosquelette (~25 nm). Ils servent au fuseau mitotique, aux cils, aux flagelles et au transport vésiculaire.",
+      a: "Faux : le cytosquelette n'a PAS de membrane (organite non membraneux).",
+      b: "Faux : les microFILAMENTS (actine) sont les plus FINS (~7 nm). Mnémo : « Fil plus fin qu'un Tube ».",
+      d: "Faux : le cytosquelette est très DYNAMIQUE (assemblage/désassemblage permanent)."
+    },
+    trap: "Méfie-toi du « micro » dans les noms : microFILAMENT (le plus fin) vs microTUBULE (le plus épais). Le diamètre n'est pas dans le nom !"
+  },
+  {
+    q: "Le <strong>nucléole</strong> est :",
+    options: [
+      "Le noyau d'une cellule procaryote",
+      "Une zone dense du noyau où sont synthétisés les ribosomes",
+      "Une membrane qui entoure le noyau",
+      "Un type de chromosome"
+    ],
+    correct: 1,
+    explain: {
+      correct: "Le nucléole est une zone plus dense à l'intérieur du noyau, où s'assemblent les sous-unités des ribosomes (à partir d'ARNr). Il peut y en avoir un ou plusieurs par noyau.",
+      a: "Faux : les procaryotes n'ont pas de noyau du tout (par définition).",
+      c: "Faux : la membrane qui entoure le noyau s'appelle l'enveloppe nucléaire (double membrane).",
+      d: "Faux : aucune relation avec les chromosomes au sens classique."
+    },
+    trap: "Nucléole ≠ noyau. Le nucléole est une RÉGION à L'INTÉRIEUR du noyau."
+  },
+  {
+    q: "Parmi ces organites, lequel se retrouve <strong>uniquement dans les cellules animales</strong> ?",
+    options: [
+      "Le noyau",
+      "La mitochondrie",
+      "Le centrosome (avec 2 centrioles perpendiculaires)",
+      "Le réticulum endoplasmique"
+    ],
+    correct: 2,
+    explain: {
+      correct: "Le centrosome avec ses 2 centrioles perpendiculaires est la marque distinctive de la cellule animale. La cellule végétale a des « calottes polaires » (condensation du cytoplasme) à la place.",
+      a: "Faux : le noyau est présent dans TOUTES les cellules eucaryotes (animales et végétales).",
+      b: "Faux : la mitochondrie est présente dans toutes les cellules eucaryotes.",
+      d: "Faux : le RE est présent dans toutes les cellules eucaryotes."
+    },
+    trap: "Mnémo VPC : la végétale a en PLUS Vacuole, Paroi, Chloroplastes. La cellule ANIMALE a, elle, le centrosome avec ses 2 centrioles ⊥."
+  },
+  {
+    q: "Le <strong>peroxysome</strong> a pour rôle principal :",
+    options: [
+      "La synthèse des protéines",
+      "La métabolisation des acides gras et l'élimination des radicaux libres",
+      "Le stockage de l'eau et des sucres",
+      "La production d'ATP par respiration cellulaire"
+    ],
+    correct: 1,
+    explain: {
+      correct: "Le peroxysome métabolise les acides gras et acides aminés. Il contient la catalase qui transforme H₂O₂ (peroxyde, toxique) en H₂O + O₂. D'où son nom !",
+      a: "Faux : c'est le rôle du ribosome (et du RER pour les protéines à exporter).",
+      c: "Faux : c'est le rôle de la vacuole (surtout chez les végétaux).",
+      d: "Faux : c'est le rôle de la mitochondrie."
+    },
+    trap: "Le nom « PEROX-ysome » indique son lien avec le PEROXyde d'hydrogène (H₂O₂)."
+  },
+  {
+    q: "Quelle proposition concernant les <strong>ribosomes</strong> est correcte ?",
+    options: [
+      "Ils sont entourés d'une membrane simple",
+      "Ils sont constitués d'ARNr et de protéines, et synthétisent les protéines",
+      "Ils sont présents uniquement dans le noyau",
+      "Ils ne se trouvent jamais sur le RE"
+    ],
+    correct: 1,
+    explain: {
+      correct: "Le ribosome est composé d'ARNr + protéines. Il synthétise les protéines (= traduction de l'ARNm). C'est un organite NON membraneux, présent dans le cytoplasme libre, sur le RER, et sur l'enveloppe nucléaire.",
+      a: "Faux : le ribosome est NON membraneux.",
+      c: "Faux : ils sont synthétisés DANS le nucléole, mais ils EXERCENT leur fonction dans le cytoplasme (libres ou attachés au RER).",
+      d: "Faux : c'est justement la présence des ribosomes sur le RE qui le rend « rugueux » (RER) !"
+    },
+    trap: "Les ribosomes sont synthétisés dans le NUCLÉOLE, mais ils opèrent dans le CYTOPLASME. Ne pas confondre lieu de fabrication et lieu d'action."
+  },
+  {
+    q: "La <strong>théorie endosymbiotique</strong> explique :",
+    options: [
+      "Pourquoi les bactéries se reproduisent rapidement",
+      "L'origine bactérienne ancienne de la mitochondrie et du chloroplaste",
+      "La structure de la membrane plasmique",
+      "Le fonctionnement du fuseau mitotique"
+    ],
+    correct: 1,
+    explain: {
+      correct: "Théorie de Lynn Margulis (1967) : les mitochondries (et chloroplastes) descendent de bactéries libres capturées par une cellule ancestrale il y a ~ 1,5 milliard d'années. Cela explique leur double membrane, leur ADN circulaire et leurs ribosomes propres.",
+      a: "Faux : sans rapport avec la reproduction bactérienne.",
+      c: "Faux : la membrane plasmique est expliquée par le modèle de la mosaïque fluide (Singer-Nicolson, 1972).",
+      d: "Faux : le fuseau mitotique implique le centrosome et les microtubules, pas l'endosymbiose."
+    },
+    trap: "Si une question parle d'« ADN propre » ou de « 2 membranes », pense aux 2 organites endosymbiotiques : mitochondrie + chloroplaste."
+  },
+  {
+    q: "Une cellule <strong>végétale</strong> contient les organites suivants <strong>SAUF</strong> :",
+    options: [
+      "Une grande vacuole centrale",
+      "Une paroi cellulosique",
+      "Un centrosome avec 2 centrioles perpendiculaires",
+      "Des chloroplastes"
+    ],
+    correct: 2,
+    explain: {
+      correct: "Le centrosome avec 2 centrioles perpendiculaires est SPÉCIFIQUE aux cellules animales. Chez les végétaux, il est remplacé par les calottes polaires (condensation du cytoplasme).",
+      a: "Vrai pour la végétale : grande vacuole = stockage et turgescence (V de VPC).",
+      b: "Vrai pour la végétale : paroi cellulosique = rigidité (P de VPC).",
+      d: "Vrai pour la végétale : chloroplastes = photosynthèse (C de VPC)."
+    },
+    trap: "Question type « quel organite N'EST PAS dans la végétale ? » → centrosome avec 2 centrioles ⊥. C'est l'unique caractère distinctif de la cellule animale."
+  },
+  {
+    q: "Concernant les <strong>maladies lysosomales</strong>, quelle proposition est correcte ?",
+    options: [
+      "Elles sont dues à un excès d'enzymes hydrolytiques",
+      "La maladie de Tay-Sachs est due à un déficit en hexosaminidase A",
+      "Elles ne touchent jamais le système nerveux central",
+      "Aucun traitement n'existe pour ces maladies"
+    ],
+    correct: 1,
+    explain: {
+      correct: "La maladie de Tay-Sachs est due à un déficit en hexosaminidase A → accumulation de gangliosides GM2 dans les lysosomes des neurones → neurodégénérescence et décès vers 5 ans.",
+      a: "Faux : les maladies lysosomales sont dues à un DÉFICIT en enzymes (pas un excès).",
+      c: "Faux : beaucoup de maladies lysosomales touchent le SNC (Tay-Sachs, Gaucher, Niemann-Pick...).",
+      d: "Faux : l'enzymothérapie substitutive existe pour Gaucher, Fabry, Pompe, MPS I et VI (perfusions IV régulières)."
+    },
+    trap: "Logique des maladies lysosomales : enzyme manquante → substrat non dégradé → accumulation → maladie de SURCHARGE."
+  },
+  {
+    q: "Lequel de ces énoncés concernant les <strong>membranes biologiques</strong> est correct ?",
+    options: [
+      "Toutes les membranes ont la même structure : bicouche lipidique + protéines mobiles",
+      "Les membranes sont rigides et ne permettent aucun mouvement des protéines",
+      "Seule la membrane plasmique est constituée d'une bicouche phospholipidique",
+      "Les bactéries n'ont pas de membrane plasmique"
+    ],
+    correct: 0,
+    explain: {
+      correct: "Toutes les membranes (plasmique ET intracellulaires) ont la même architecture : bicouche phospholipidique + protéines enchâssées qui peuvent se déplacer latéralement. C'est le modèle de la « mosaïque fluide ».",
+      b: "Faux : les membranes sont FLUIDES, les protéines peuvent se déplacer.",
+      c: "Faux : TOUTES les membranes (organites ET plasmique) sont des bicouches phospholipidiques. C'est cette unité architecturale qui permet la fusion des vésicules.",
+      d: "Faux : les bactéries ont une membrane plasmique (et certaines ont aussi une paroi en plus)."
+    },
+    trap: "L'unité architecturale des membranes (toutes en bicouche phospholipidique) explique comment des vésicules peuvent fusionner avec d'autres compartiments — c'est la base du trafic intracellulaire."
+  }
+];
+
+// === RENDER ===
+const container = document.getElementById('questions');
+const state = QUESTIONS.map(() => ({ answered: false, correct: null, skipped: false }));
+
+QUESTIONS.forEach((q, idx) => {
+  const card = document.createElement('div');
+  card.className = 'question';
+  card.id = `q-${idx}`;
+
+  const optionsHTML = q.options.map((opt, i) => `
+    <div class="option" data-q="${idx}" data-opt="${i}">
+      <div class="option-letter">${String.fromCharCode(65 + i)}</div>
+      <div class="option-text">${opt}</div>
+    </div>
+  `).join('');
+
+  card.innerHTML = `
+    <div class="q-header">
+      <div class="q-number">${idx + 1}</div>
+      <div class="q-text">${q.q}</div>
+    </div>
+    <div class="options">${optionsHTML}</div>
+    <div class="actions">
+      <button class="btn btn-skip" data-skip="${idx}">Passer (espérance = 0)</button>
+    </div>
+    <div class="feedback" id="feedback-${idx}"></div>
+  `;
+  container.appendChild(card);
+});
+
+container.addEventListener('click', (e) => {
+  const opt = e.target.closest('.option');
+  const skip = e.target.closest('.btn-skip');
+
+  if (opt) {
+    const qIdx = parseInt(opt.dataset.q);
+    const optIdx = parseInt(opt.dataset.opt);
+    if (state[qIdx].answered) return;
+    handleAnswer(qIdx, optIdx);
+  } else if (skip) {
+    const qIdx = parseInt(skip.dataset.skip);
+    if (state[qIdx].answered) return;
+    handleSkip(qIdx);
+  }
+});
+
+function handleAnswer(qIdx, optIdx) {
+  const q = QUESTIONS[qIdx];
+  const correct = optIdx === q.correct;
+  state[qIdx] = { answered: true, correct, skipped: false };
+
+  const card = document.getElementById(`q-${qIdx}`);
+  card.classList.add(correct ? 'answered-correct' : 'answered-wrong');
+
+  card.querySelectorAll('.option').forEach((opt, i) => {
+    opt.classList.add('disabled');
+    if (i === q.correct) opt.classList.add('correct');
+    if (i === optIdx && !correct) opt.classList.add('wrong');
+  });
+  card.querySelector('.btn-skip').disabled = true;
+
+  showFeedback(qIdx, correct ? 'correct' : 'wrong', optIdx);
+  updateProgress();
+  scrollToNext(qIdx);
+}
+
+function handleSkip(qIdx) {
+  state[qIdx] = { answered: true, correct: null, skipped: true };
+  const card = document.getElementById(`q-${qIdx}`);
+  card.classList.add('answered-skipped');
+  card.querySelectorAll('.option').forEach((opt, i) => {
+    opt.classList.add('disabled');
+    if (i === QUESTIONS[qIdx].correct) opt.classList.add('correct');
+  });
+  card.querySelector('.btn-skip').disabled = true;
+
+  showFeedback(qIdx, 'skip');
+  updateProgress();
+  scrollToNext(qIdx);
+}
+
+function showFeedback(qIdx, type, optIdx = null) {
+  const q = QUESTIONS[qIdx];
+  const fb = document.getElementById(`feedback-${qIdx}`);
+  const correctLetter = String.fromCharCode(65 + q.correct);
+
+  let header, headerClass;
+  if (type === 'correct') {
+    header = '✓ Bonne réponse — +1 point';
+    headerClass = 'feedback-correct';
+  } else if (type === 'wrong') {
+    header = `✗ Mauvaise réponse — −0,33 point. La bonne réponse était <strong>${correctLetter}</strong>.`;
+    headerClass = 'feedback-wrong';
+  } else {
+    header = `– Question passée — 0 point. La bonne réponse était <strong>${correctLetter}</strong>.`;
+    headerClass = 'feedback-skip';
+  }
+
+  const breakdown = q.options.map((opt, i) => {
+    const letter = String.fromCharCode(65 + i);
+    const isCorrect = i === q.correct;
+    const explainKey = isCorrect ? 'correct' : letter.toLowerCase();
+    const explanation = q.explain[explainKey] || '';
+    return `
+      <div class="breakdown-item">
+        <span class="breakdown-letter" style="color:${isCorrect ? 'var(--success)' : 'var(--error)'};">${letter}</span>
+        <div><strong>${isCorrect ? '✓' : '✗'}</strong> ${explanation}</div>
+      </div>
+    `;
+  }).join('');
+
+  fb.className = `feedback show ${headerClass}`;
+  fb.innerHTML = `
+    <div class="feedback-header">${header}</div>
+    <div class="feedback-detail"><strong>Pourquoi ${correctLetter} :</strong> ${q.explain.correct}</div>
+    ${q.trap ? `<div class="feedback-trap">${q.trap}</div>` : ''}
+    <div class="breakdown">
+      <div class="breakdown-title">Analyse complète des 4 propositions</div>
+      ${breakdown}
+    </div>
+  `;
+}
+
+function updateProgress() {
+  const good = state.filter(s => s.correct === true).length;
+  const bad = state.filter(s => s.correct === false).length;
+  const skip = state.filter(s => s.skipped).length;
+  const total = good + bad + skip;
+
+  document.getElementById('countGood').textContent = good;
+  document.getElementById('countBad').textContent = bad;
+  document.getElementById('countSkip').textContent = skip;
+  document.getElementById('progressFill').style.width = (total / QUESTIONS.length * 100) + '%';
+
+  if (total === QUESTIONS.length) {
+    showFinal(good, bad, skip);
+  }
+}
+
+function showFinal(good, bad, skip) {
+  const points = (good * 1 - bad * 0.33).toFixed(2);
+  const finalCard = document.getElementById('finalCard');
+
+  document.getElementById('scoreGood').textContent = good;
+  document.getElementById('scorePoints').textContent = points;
+  document.getElementById('finalGood').textContent = good;
+  document.getElementById('finalBad').textContent = bad;
+  document.getElementById('finalSkip').textContent = skip;
+
+  let verdictText, verdictClass, advice;
+  if (good >= 13) {
+    verdictText = '🏆 Excellent !';
+    verdictClass = 'verdict-excellent';
+    advice = "Maîtrise excellente des organites. Tu peux passer au J9 (transports membranaires) en confiance. Note quand même les 1-2 questions ratées dans ton carnet « pièges ARES ».";
+  } else if (good >= 10) {
+    verdictText = '👍 Bon niveau';
+    verdictClass = 'verdict-good';
+    advice = "Bon niveau global. Identifie les 3-5 questions ratées, comprends pourquoi, et refais-les demain matin avant le J9. Vérifie surtout les pièges « 1 vs 2 membranes » et la voie de sécrétion.";
+  } else if (good >= 7) {
+    verdictText = '📚 Encore du travail';
+    verdictClass = 'verdict-medium';
+    advice = "Tu as les bases mais il manque de la précision. Relis le cours, refais le QCM ce soir. Ne passe pas au J9 tant que tu n'as pas atteint 10/15.";
+  } else {
+    verdictText = '🔄 À reprendre';
+    verdictClass = 'verdict-low';
+    advice = "Le cours n'est pas encore assimilé. Reviens au cours, mémorise les 8 mnémos par cœur (surtout « 2 = NoMiCh » et « VPC »), refais le schéma 6 (tableau récap), puis recommence ce QCM.";
+  }
+
+  document.getElementById('verdict').textContent = verdictText;
+  document.getElementById('verdict').className = 'verdict ' + verdictClass;
+  document.getElementById('advice').textContent = advice;
+
+  finalCard.classList.add('show');
+  finalCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function scrollToNext(qIdx) {
+  setTimeout(() => {
+    const next = document.getElementById(`q-${qIdx + 1}`);
+    if (next) next.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 1200);
+}
+</script>
+
+</body>
+</html>

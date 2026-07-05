@@ -1,0 +1,1645 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>J21 — Bouclage Module C | ARES 2026</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #FAFAF7; --bg-card: #FFFFFF; --bg-soft: #F1EFE8;
+    --ink: #1F1F1D; --ink-soft: #4A4A47; --muted: #8A8A85;
+    --line: rgba(0,0,0,0.08); --line-strong: rgba(0,0,0,0.18);
+    --primary: #2E75B6; --primary-soft: #E6F1FB;
+    --accent: #0F6E56; --accent-soft: #E1F5EE;
+    --warn: #BA7517; --warn-soft: #FAEEDA;
+    --danger: #A32D2D; --danger-soft: #FCEBEB;
+    --mnemo: #534AB7; --mnemo-soft: #EEEDFE;
+    --font-display: Georgia, 'Times New Roman', serif;
+    --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    --font-mono: 'SF Mono', Menlo, Consolas, monospace;
+    --radius: 12px; --radius-sm: 8px;
+    --shadow-soft: 0 1px 3px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.04);
+    --shadow-card: 0 2px 8px rgba(0,0,0,0.06), 0 12px 32px rgba(0,0,0,0.06);
+  }
+  body { font-family: var(--font-body); color: var(--ink); background: var(--bg); line-height: 1.65; font-size: 16px; min-height: 100vh; }
+  .hero { background: linear-gradient(135deg, #BA7517 0%, #0F6E56 100%); color: white; padding: 48px 32px 80px; position: relative; overflow: hidden; }
+  .hero::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(circle at 20% 30%, rgba(255,255,255,0.08) 0%, transparent 40%), radial-gradient(circle at 80% 70%, rgba(255,255,255,0.06) 0%, transparent 35%); pointer-events: none; }
+  .hero-inner { max-width: 1100px; margin: 0 auto; position: relative; }
+  .hero-eyebrow { font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.85; margin-bottom: 14px; font-weight: 500; }
+  .hero h1 { font-family: var(--font-display); font-size: clamp(34px, 5vw, 52px); font-weight: 700; line-height: 1.1; margin-bottom: 16px; letter-spacing: -0.02em; }
+  .hero p { font-size: 18px; opacity: 0.92; max-width: 720px; }
+  .hero-meta { display: flex; gap: 24px; flex-wrap: wrap; margin-top: 28px; font-size: 14px; opacity: 0.85; }
+  .hero-meta span::before { content: "→ "; opacity: 0.6; margin-right: 4px; }
+  .tabs-wrap { max-width: 1100px; margin: -40px auto 0; padding: 0 32px; position: relative; z-index: 2; }
+  .tabs { background: var(--bg-card); border-radius: var(--radius); box-shadow: var(--shadow-card); display: flex; gap: 0; padding: 6px; overflow-x: auto; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab-btn { flex: 1 1 auto; min-width: 110px; padding: 14px 14px; border: none; background: transparent; cursor: pointer; border-radius: var(--radius-sm); font-family: var(--font-body); font-size: 13.5px; font-weight: 500; color: var(--ink-soft); transition: all 0.2s ease; white-space: nowrap; display: flex; align-items: center; justify-content: center; gap: 6px; }
+  .tab-btn:hover { background: var(--bg-soft); color: var(--ink); }
+  .tab-btn.active { background: var(--ink); color: white; }
+  main { max-width: 1100px; margin: 32px auto 80px; padding: 0 32px; }
+  .panel { display: none; animation: fadeIn 0.35s ease; }
+  .panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  .panel h2 { font-family: var(--font-display); font-size: 32px; font-weight: 700; color: var(--ink); margin: 32px 0 12px; letter-spacing: -0.01em; }
+  .panel h2:first-child { margin-top: 0; }
+  .panel h3 { font-family: var(--font-display); font-size: 22px; font-weight: 600; color: var(--ink); margin: 28px 0 10px; }
+  .panel h4 { font-size: 16px; font-weight: 600; color: var(--ink); margin: 20px 0 8px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .panel p { margin-bottom: 14px; color: var(--ink-soft); }
+  .panel p strong, .panel li strong { color: var(--ink); font-weight: 600; }
+  .lead { font-size: 18px; color: var(--ink); margin-bottom: 24px; line-height: 1.55; }
+
+  .callout { border-radius: var(--radius); padding: 20px 24px; margin: 20px 0; border-left: 4px solid; }
+  .callout-title { font-weight: 600; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; font-size: 15px; }
+  .callout-title .icon { font-size: 20px; }
+  .callout p { margin-bottom: 6px; color: inherit; }
+  .callout ul { margin-left: 18px; }
+  .callout li { margin-bottom: 4px; }
+  .callout-warn { background: var(--warn-soft); border-color: var(--warn); color: #5C3909; }
+  .callout-info { background: var(--primary-soft); border-color: var(--primary); color: #0C447C; }
+  .callout-success { background: var(--accent-soft); border-color: var(--accent); color: #04342C; }
+  .callout-danger { background: var(--danger-soft); border-color: var(--danger); color: #501313; }
+  .callout-mnemo { background: var(--mnemo-soft); border-color: var(--mnemo); color: #26215C; }
+  .table-wrap { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--line); margin: 20px 0; }
+  table { width: 100%; border-collapse: collapse; background: white; }
+  th, td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--line); font-size: 14px; }
+  th { background: var(--bg-soft); font-weight: 600; }
+  td:first-child { font-weight: 500; }
+
+  .schema { background: white; border-radius: var(--radius); padding: 24px; margin: 24px 0; box-shadow: var(--shadow-soft); border: 1px solid var(--line); }
+  .schema svg { width: 100%; height: auto; display: block; border-radius: var(--radius-sm); }
+  .schema-caption { font-size: 13px; color: var(--muted); text-align: center; margin-top: 12px; font-style: italic; }
+
+  .mnemo-big { background: linear-gradient(135deg, var(--mnemo-soft) 0%, #F4F2FE 100%); border-radius: var(--radius); padding: 32px; margin: 20px 0; text-align: center; border: 2px solid var(--mnemo); }
+  .mnemo-big .label { font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--mnemo); font-weight: 600; margin-bottom: 12px; }
+  .mnemo-big .formula { font-family: var(--font-display); font-size: 34px; font-weight: 700; color: var(--mnemo); margin-bottom: 16px; letter-spacing: 0.02em; }
+  .mnemo-big .detail { color: #3C3489; font-size: 15px; line-height: 1.6; }
+
+  .flashcard-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin: 24px 0; }
+  .flashcard { perspective: 1000px; height: 220px; cursor: pointer; }
+  .flashcard-inner { position: relative; width: 100%; height: 100%; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); transform-style: preserve-3d; }
+  .flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+  .flashcard-face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: var(--radius); padding: 20px; display: flex; align-items: center; justify-content: center; text-align: center; box-shadow: var(--shadow-soft); }
+  .flashcard-front { background: var(--bg-card); border: 2px solid var(--line); color: var(--ink); font-weight: 500; font-size: 15px; }
+  .flashcard-back { background: var(--mnemo); color: white; transform: rotateY(180deg); font-size: 13.5px; line-height: 1.5; }
+  .flashcard-hint { position: absolute; top: 8px; right: 12px; font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.5; }
+
+  .blocs { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin: 24px 0; }
+  .bloc { border-radius: var(--radius); padding: 24px; border-top: 4px solid; }
+  .bloc h3 { margin: 0 0 12px 0; font-size: 18px; }
+  .bloc-time { font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px; font-weight: 600; }
+  .bloc ul { list-style: none; padding: 0; margin-top: 12px; }
+  .bloc li { padding: 6px 0; font-size: 14px; border-bottom: 1px solid rgba(0,0,0,0.06); }
+  .bloc li::before { content: "✓ "; margin-right: 6px; font-weight: bold; }
+  .bloc-a { background: var(--primary-soft); border-color: var(--primary); color: #0C447C; }
+  .bloc-b { background: var(--accent-soft); border-color: var(--accent); color: #04342C; }
+  .bloc-c { background: var(--warn-soft); border-color: var(--warn); color: #5C3909; }
+
+  .pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--bg-soft); color: var(--ink); }
+  .pill-success { background: var(--accent-soft); color: var(--accent); }
+  .pill-warn { background: var(--warn-soft); color: var(--warn); }
+  .pill-danger { background: var(--danger-soft); color: var(--danger); }
+  .pill-info { background: var(--primary-soft); color: var(--primary); }
+
+  ul.clean { list-style: none; padding-left: 0; }
+  ul.clean li { padding: 8px 0; border-bottom: 1px solid var(--line); }
+  ul.clean li:last-child { border: none; }
+  ul.clean li::before { content: "▸ "; color: var(--mnemo); font-weight: bold; margin-right: 6px; }
+
+  .video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 20px 0; }
+  .video-card { background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; text-decoration: none; color: inherit; transition: all 0.2s; display: flex; gap: 14px; align-items: flex-start; }
+  .video-card:hover { border-color: var(--mnemo); transform: translateY(-2px); box-shadow: var(--shadow-card); }
+  .video-thumb { width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, #FF0000, #CC0000); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: white; font-size: 20px; }
+  .video-title { font-weight: 600; font-size: 14px; margin-bottom: 4px; line-height: 1.3; }
+  .video-meta { font-size: 12px; color: var(--muted); }
+
+  .concept-card { background: var(--bg-card); border-radius: var(--radius); padding: 24px; margin: 20px 0; box-shadow: var(--shadow-soft); border-left: 6px solid; }
+  .concept-card h3 { margin-top: 0; font-family: var(--font-display); }
+  .concept-pasteur { border-left-color: #0F6E56; background: #E1F5EE; }
+  .concept-pasteur h3 { color: #04342C; }
+  .concept-miller { border-left-color: #BA7517; background: #FAEEDA; }
+  .concept-miller h3 { color: #5C3909; }
+  .concept-luca { border-left-color: #534AB7; background: #EEEDFE; }
+  .concept-luca h3 { color: #26215C; }
+  .concept-extinct { border-left-color: #A32D2D; background: #FCEBEB; }
+  .concept-extinct h3 { color: #501313; }
+  .concept-homo { border-left-color: #2E75B6; background: #E6F1FB; }
+  .concept-homo h3 { color: #0C447C; }
+
+  /* Synthese Module C - cards spéciales */
+  .synthese-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 24px 0; }
+  .synthese-card { background: white; border-radius: var(--radius); padding: 20px; border: 2px solid; box-shadow: var(--shadow-soft); }
+  .synthese-num { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 700; margin-bottom: 6px; }
+  .synthese-title { font-family: var(--font-display); font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+  .synthese-card ul { font-size: 13px; line-height: 1.6; padding-left: 18px; }
+
+  footer { text-align: center; padding: 40px 20px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); margin-top: 60px; }
+
+  @media (max-width: 640px) {
+    .hero { padding: 32px 20px 60px; }
+    .hero h1 { font-size: 28px; }
+    .tabs-wrap, main { padding: 0 16px; }
+    .tab-btn { min-width: 80px; padding: 10px 10px; font-size: 12px; }
+    .panel h2 { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+<style>
+.ares-nav{position:sticky;top:0;z-index:99999;background:rgba(255,255,255,0.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,0,0,0.09);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;}
+.ares-nav-inner{max-width:1100px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.ares-nav-home{font-weight:700;font-size:15px;color:#1F1F1D;text-decoration:none;letter-spacing:-0.01em;}
+.ares-nav-links{display:flex;gap:4px;flex-wrap:wrap;}
+.ares-nav-links a{font-size:13.5px;font-weight:600;color:#4A4A47;text-decoration:none;padding:6px 14px;border-radius:999px;transition:all .15s ease;}
+.ares-nav-links a:hover{background:rgba(0,0,0,0.06);color:#1F1F1D;}
+.ares-nav-links a.active{background:#1F1F1D;color:#fff;}
+@media (max-width:600px){.ares-nav-inner{padding:8px 16px;}.ares-nav-home{font-size:14px;}.ares-nav-links a{padding:5px 10px;font-size:12.5px;}}
+</style>
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="../../index.html">🧬 Biologie · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../../../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <a href="../../index.html">Accueil</a>
+    <a href="../../Module%20A/Th%C3%A9orie/index/Index.html">Module A</a>
+    <a href="../../Module%20B/Theorie/index.html">Module B</a>
+    <a href="index.html" class="active">Module C</a>
+  </div>
+</div></nav>
+
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Module C · Bouclage final · J21</div>
+    <h1>Origine de la vie · Arbres &amp; extinctions · L'Homme</h1>
+    <p>On boucle le Module C ! Trois grandes questions : comment la vie est-elle apparue ? Comment relier tous les êtres vivants ? Et comment l'Homme moderne a-t-il émergé ? Plus la grande synthèse Module C.</p>
+    <div class="hero-meta">
+      <span>Durée estimée : 5–6 h</span>
+      <span>Méthode 3R</span>
+      <span>Bouclage Module C 🎯</span>
+    </div>
+  </div>
+</header>
+
+<div class="tabs-wrap">
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="cours" role="tab"><span>📖</span>Cours</button>
+    <button class="tab-btn" data-tab="schemas" role="tab"><span>🎨</span>Schémas</button>
+    <button class="tab-btn" data-tab="synthese" role="tab"><span>🎯</span>Synthèse Module C</button>
+    <button class="tab-btn" data-tab="mnemos" role="tab"><span>🧠</span>Mnémos</button>
+    <button class="tab-btn" data-tab="flashcards" role="tab"><span>🃏</span>Flashcards</button>
+    <button class="tab-btn" data-tab="plan" role="tab"><span>🎯</span>Plan du jour</button>
+  </nav>
+</div>
+
+<main>
+
+<!-- ============ COURS ============ -->
+<section class="panel active" id="cours" role="tabpanel">
+
+<h2>1. Origine de la vie sur Terre</h2>
+<p class="lead">Deux grandes questions historiques : (1) la vie peut-elle naître spontanément aujourd'hui ? (2) Comment est-elle apparue à l'origine, alors qu'il n'y avait rien ?</p>
+
+<div class="concept-card concept-pasteur">
+  <h3>Pasteur (1862) — la biogenèse</h3>
+  <p style="color:#04342C;">Avant Pasteur, on croyait à la <strong>génération spontanée</strong> : les vers naîtraient du fumier, les mouchettes des saletés. Pasteur la réfute avec une expérience devenue célèbre.</p>
+
+  <h4 style="color:#04342C;">L'expérience du ballon à col de cygne</h4>
+  <ul class="clean">
+    <li><strong>Étape 1 :</strong> chauffer un bouillon nutritif dans un ballon à col de cygne → stérilisation</li>
+    <li><strong>Étape 2 :</strong> laisser le bouillon refroidir, col intact → le bouillon reste <strong>STÉRILE</strong> indéfiniment</li>
+    <li><strong>Étape 3 :</strong> casser le col → l'air entre directement → le bouillon se contamine en quelques jours</li>
+    <li><strong>Conclusion :</strong> les microbes viennent de l'<strong>extérieur</strong>, pas du bouillon lui-même</li>
+  </ul>
+
+  <p style="color:#04342C;"><strong>Principe de la BIOGENÈSE :</strong> « tout être vivant provient d'un autre être vivant ». La génération spontanée est définitivement écartée.</p>
+</div>
+
+<div class="callout callout-warn">
+  <div class="callout-title"><span class="icon">⚠️</span>Le paradoxe que ça crée</div>
+  <p>Si la vie ne peut <strong>pas</strong> apparaître spontanément aujourd'hui, alors comment est-elle apparue la <strong>première fois</strong> ?</p>
+  <p>Il a forcément fallu un mécanisme <strong>différent</strong>, dans des conditions très particulières — celles de la Terre primitive (atmosphère sans O₂, riche en CH₄, NH₃, H₂, vapeur d'eau, soumise aux UV et aux décharges électriques).</p>
+</div>
+
+<div class="concept-card concept-miller">
+  <h3>Oparin &amp; Haldane (1920) puis Miller &amp; Urey (1953) — l'abiogenèse</h3>
+  <p style="color:#5C3909;"><strong>Hypothèse d'Oparin-Haldane (1920) :</strong> les conditions environnementales très particulières de la Terre primitive ont permis l'apparition de la vie à partir du <strong>monde minéral</strong>.</p>
+
+  <p style="color:#5C3909;">Schéma global :</p>
+  <p style="text-align:center; font-family:Georgia,serif; font-size:18px; color:#5C3909; font-weight:600; margin:14px 0;">Matière inorganique → matière organique → protobionte → cellule</p>
+
+  <h4 style="color:#5C3909;">L'expérience de Miller &amp; Urey (1953)</h4>
+  <ul class="clean">
+    <li>Reproduire en laboratoire les conditions supposées de la Terre il y a <strong>3,8–3,5 Ga</strong></li>
+    <li>Milieu fermé : eau chauffée (« océan ») + atmosphère CH₄, NH₃, H₂, vapeur d'eau</li>
+    <li>Décharges électriques (simulent les éclairs) pendant plusieurs jours/semaines</li>
+    <li><strong>Résultat :</strong> apparition spontanée de molécules organiques simples : acides aminés, bases azotées, sucres</li>
+    <li>L'expérience a été <strong>confirmée</strong> par d'autres équipes par la suite</li>
+  </ul>
+</div>
+
+<div class="callout callout-info">
+  <div class="callout-title"><span class="icon">💡</span>Autres hypothèses complémentaires</div>
+  <p>Plusieurs hypothèses coexistent, qui ne s'excluent pas :</p>
+  <ul>
+    <li><strong>Origine extraterrestre</strong> : molécules organiques apportées par des météorites</li>
+    <li><strong>Sources hydrothermales sous-marines</strong> : catalyse par le fer</li>
+    <li><strong>Mares de boues argileuses</strong> : catalyse métallique</li>
+  </ul>
+</div>
+
+<h2>2. Premières formes de vie &amp; LUCA</h2>
+<p class="lead">Une fois les molécules organiques formées, l'évolution chimique a abouti à des cellules. Toutes les espèces vivantes descendent d'un <strong>ancêtre commun universel</strong>.</p>
+
+<div class="concept-card concept-luca">
+  <h3>Chronologie clé (à mémoriser)</h3>
+  <ul class="clean">
+    <li><strong>&gt; 2,7 Ga</strong> : premières cellules <strong>PROCARYOTES</strong> dans l'océan</li>
+    <li><strong>2,7 Ga (env.)</strong> : ancêtre commun à toute la biodiversité = <strong>LUCA</strong> (Last Universal Common Ancestor)</li>
+    <li><strong>2 – 1,8 Ga</strong> : premiers <strong>EUCARYOTES unicellulaires</strong></li>
+    <li><strong>1,2 Ga</strong> : plus ancien fossile de la « lignée verte »</li>
+    <li><strong>700 – 600 Ma</strong> : premiers animaux</li>
+    <li><strong>490 Ma</strong> : premiers vertébrés (aquatiques)</li>
+    <li><strong>470 – 440 Ma</strong> : végétaux colonisent la terre ferme</li>
+    <li><strong>450 Ma</strong> : premiers animaux terrestres = arthropodes</li>
+    <li><strong>355 Ma</strong> : premiers vertébrés terrestres = amphibiens</li>
+  </ul>
+</div>
+
+<h3>Comment la cellule eucaryote est-elle née ? La théorie de l'endosymbiose</h3>
+<p>Les eucaryotes ne sont pas apparus en une seule étape. Selon la théorie de l'endosymbiose, leur origine est composite :</p>
+
+<div class="callout callout-success">
+  <div class="callout-title"><span class="icon">⚛</span>Les 4 étapes de l'endosymbiose</div>
+  <ol style="margin-left:24px; line-height:1.8;">
+    <li><strong>① Procaryote ancestrale</strong> : ADN circulaire libre dans le cytoplasme</li>
+    <li><strong>② Invagination de la membrane plasmique</strong> → formation du <strong>RE et de l'enveloppe nucléaire</strong> (cellule compartimentée)</li>
+    <li><strong>③ Endosymbiose 1</strong> : la cellule englobe une <strong>bactérie aérobie</strong>, qui devient <strong>mitochondrie</strong></li>
+    <li><strong>④ Endosymbiose 2 (chez les futures plantes)</strong> : englobement d'une <strong>cyanobactérie</strong>, qui devient <strong>chloroplaste</strong></li>
+  </ol>
+</div>
+
+<div class="callout callout-info">
+  <div class="callout-title"><span class="icon">🔬</span>Preuves de l'endosymbiose</div>
+  <ul>
+    <li>Mitochondries et chloroplastes ont leur <strong>propre ADN circulaire</strong> (comme les bactéries)</li>
+    <li><strong>Double membrane</strong> (interne = ancienne membrane bactérienne, externe = vésicule d'englobement)</li>
+    <li>Se <strong>divisent indépendamment</strong> de la cellule</li>
+    <li>Possèdent leurs propres <strong>ribosomes de type bactérien</strong> (70S)</li>
+  </ul>
+</div>
+
+<h2>3. Arbres phylogénétiques — comment relier les espèces</h2>
+<p class="lead">Toutes les espèces actuelles et fossiles peuvent être placées sur un <strong>arbre du vivant</strong> qui traduit leur ancêtre commun.</p>
+
+<div class="callout callout-info">
+  <div class="callout-title"><span class="icon">📚</span>Vocabulaire à connaître</div>
+  <ul>
+    <li><strong>Taxon</strong> : niveau hiérarchique de la classification (espèce, genre, famille…)</li>
+    <li><strong>Nœud</strong> : point de l'arbre représentant un <strong>ancêtre commun hypothétique</strong></li>
+    <li><strong>Caractère ancestral</strong> : présent chez l'ancêtre (ex : doigts)</li>
+    <li><strong>Caractère dérivé</strong> : apparu après, partagé par certains descendants (ex : pouce opposable)</li>
+    <li><strong>Clade</strong> : ensemble d'un ancêtre + <strong>tous</strong> ses descendants</li>
+    <li><strong>Monophylétique</strong> : vrai clade ✓ (ex : les mammifères)</li>
+    <li><strong>Paraphylétique</strong> : ancêtre + <strong>une partie seulement</strong> des descendants ✗ (ex : « reptiles » sans les oiseaux)</li>
+  </ul>
+</div>
+
+<div class="callout callout-warn">
+  <div class="callout-title"><span class="icon">⚠️</span>Règles de lecture (où sont les pièges)</div>
+  <ul>
+    <li>2 taxons sont <strong>plus proches</strong> évolutivement quand il y a <strong>peu de nœuds</strong> entre eux</li>
+    <li>Plus l'<strong>ancêtre commun est récent</strong>, plus la parenté est étroite</li>
+    <li>Plus de <strong>caractères dérivés communs</strong> = plus proche évolutivement</li>
+    <li>⚠ La <strong>position verticale</strong> des feuilles ne traduit RIEN — la rotation autour des nœuds est libre</li>
+  </ul>
+  <p><strong>Exemple contre-intuitif :</strong> le crocodile est plus proche de l'oiseau que du lézard ! (Ancêtre commun crocodile/oiseau plus récent que crocodile/lézard.)</p>
+</div>
+
+<h2>4. Les 5 grandes extinctions de masse</h2>
+<p class="lead">Depuis l'apparition de la vie, il y a eu 5 grandes extinctions (extinctions de masse). Chacune a été suivie d'une <strong>radiation évolutive</strong> spectaculaire des survivants.</p>
+
+<div class="table-wrap">
+<table>
+  <tr><th>Extinction</th><th>Date</th><th>Pertes</th><th>Notable</th></tr>
+  <tr><td>Fin Ordovicien</td><td>~444 Ma</td><td>50 % des familles</td><td>La plus ancienne · faune marine</td></tr>
+  <tr><td>Fin Dévonien</td><td>~360 Ma</td><td>30 % des familles</td><td>Récifs coralliens</td></tr>
+  <tr><td><strong>Fin Permien ⚠</strong></td><td>~252 Ma</td><td><strong>60 % des familles</strong></td><td><strong>La PIRE de toutes</strong> · disparition des trilobites</td></tr>
+  <tr><td>Fin Trias</td><td>~201 Ma</td><td>35 % des familles</td><td>Préface au règne des dinosaures</td></tr>
+  <tr><td><strong>Fin Crétacé 🦖</strong></td><td>~66 Ma</td><td>50 % des familles</td><td><strong>Disparition des dinosaures</strong> (sauf oiseaux) · la plus récente</td></tr>
+</table>
+</div>
+
+<div class="callout callout-mnemo">
+  <div class="callout-title"><span class="icon">⚡</span>Radiation évolutive</div>
+  <p>Une extinction massive libère des <strong>niches écologiques</strong>. Les groupes survivants vont alors se diversifier rapidement pour les occuper. C'est la <strong>radiation évolutive</strong>.</p>
+  <p><strong>Exemple emblématique :</strong> à la disparition des dinosaures (fin Crétacé, -66 Ma), les <strong>mammifères</strong> et les <strong>oiseaux</strong> connaissent une expansion fulgurante.</p>
+</div>
+
+<h2>5. Évolution de l'Homme</h2>
+<p class="lead">La lignée humaine s'est séparée de celle des chimpanzés il y a environ 7 Ma. 99 % de notre ADN est encore identique à celui des chimpanzés !</p>
+
+<div class="concept-card concept-homo">
+  <h3>Les 3 grandes étapes de la lignée humaine</h3>
+  <ul class="clean">
+    <li><strong>① Premiers hominines (7 – 4 Ma)</strong> : <em>Sahelanthropus</em> (Toumaï), <em>Orrorin</em>, <em>Ardipithecus</em>. Caractères mixtes humains/simiens, <strong>appartenance à la lignée encore débattue</strong>.</li>
+    <li><strong>② Australopithèques au Pliocène (4,2 – 2 Ma)</strong> : <em>Australopithecus</em> (Lucy), <em>Paranthropus</em>, <em>Kenyanthropus</em>. <strong>Volume crânien 400-530 cm³</strong>, bipèdes mais bras encore arboricoles.</li>
+    <li><strong>③ Genre Homo (depuis 2,4 Ma)</strong> : VC &gt; 600 cm³, <strong>bipédie exclusive</strong>, réduction de l'appareil masticateur, petites canines.</li>
+  </ul>
+</div>
+
+<h4>Les espèces du genre Homo</h4>
+<div class="table-wrap">
+<table>
+  <tr><th>Espèce</th><th>Apparition</th><th>Notable</th></tr>
+  <tr><td><em>Homo habilis</em></td><td>~2,4 Ma</td><td>Premier représentant supposé · appartenance encore contestée</td></tr>
+  <tr><td><em>Homo erectus</em></td><td>~1,8 Ma</td><td>Sortie d'Afrique</td></tr>
+  <tr><td><em>Homo ergaster</em></td><td>~1,8 Ma</td><td>Appartenance à notre lignée AVÉRÉE · invente le BIFACE</td></tr>
+  <tr><td><em>Homo neanderthalensis</em></td><td>—</td><td>Contemporain de H. sapiens · disparu il y a 30 000 ans</td></tr>
+  <tr><td><em>Homo floresiensis</em></td><td>—</td><td>Découvert en 2003 en Indonésie · 50 000 ans · 400 cm³ · origine inconnue</td></tr>
+  <tr><td><strong>Homo sapiens</strong></td><td><strong>~315 000 ans</strong></td><td><strong>Seul survivant aujourd'hui</strong></td></tr>
+</table>
+</div>
+
+<div class="callout callout-warn">
+  <div class="callout-title"><span class="icon">🧬</span>Métissages confirmés par l'ADN</div>
+  <p>H. sapiens a cohabité avec d'autres Homo et il y a eu des métissages :</p>
+  <ul>
+    <li><strong>1 à 4 % du génome des humains non-africains est néanderthalien</strong></li>
+    <li><strong>1 à 6 % du génome asiatique est dénisovien</strong> (espèce du genre Homo découverte en Asie, ~40 000 ans)</li>
+  </ul>
+</div>
+
+<h3>Nos caractères dérivés (par rapport aux autres hominoïdes)</h3>
+<p>Notre ADN est identique à celui des chimpanzés à <strong>plus de 99 %</strong> ! Cependant, l'Homme possède plusieurs caractères dérivés exclusifs, dont la <strong>bipédie permanente</strong> qui entraîne en cascade :</p>
+<ul style="margin-left:24px; columns:2; column-gap:30px; color:var(--ink-soft);">
+  <li>Bassin élargi</li>
+  <li>Membres inférieurs &gt; supérieurs</li>
+  <li>Pied adapté à la marche (<strong>pas de pouce opposable</strong> !)</li>
+  <li><strong>Trou occipital plus avancé</strong></li>
+  <li>Cou sans muscle puissant</li>
+  <li>Colonne en double courbure (S)</li>
+  <li>Volume crânien ~1400 cm³</li>
+  <li>Front haut, face aplatie</li>
+  <li>Mâchoires légères, prognathisme réduit</li>
+  <li>Arcade dentaire parabolique</li>
+  <li>Dents plus petites (canines surtout)</li>
+  <li>Émail des molaires plus épais</li>
+</ul>
+<p>Aussi : <strong>n = 23 chromosomes</strong> (alors que les autres hominoïdes ont n = 24), <strong>langage sophistiqué</strong>, <strong>pensée symbolique</strong>, <strong>activité culturelle et artistique</strong>.</p>
+
+<div class="callout callout-info">
+  <div class="callout-title"><span class="icon">🌍</span>3 hypothèses sur l'origine de H. sapiens</div>
+  <ul>
+    <li><strong>Multirégionale</strong> ✗ : différentes pops auraient évolué en parallèle vers H. sapiens. Très peu plausible — incompatible avec la vision actuelle de l'évolution.</li>
+    <li><strong>Out of Africa</strong> ✓ <strong>(la plus soutenue)</strong> : une espèce africaine a engendré H. sapiens, qui a remplacé les autres Homo sur le globe. Confirmée par l'ADN mitochondrial, le chromosome Y, et le fait que la <strong>diversité génétique est maximale en Afrique</strong> (et plus faible ailleurs à cause de la dérive lors des migrations).</li>
+    <li><strong>Hypothèse réticulée</strong> : les Homo modernes seraient issus du métissage continu entre H. sapiens africains et humains archaïques (cohérente avec les % d'ADN néanderthalien/dénisovien).</li>
+  </ul>
+</div>
+
+<h2>6. Synthèse — Le J21 en 5 phrases</h2>
+<div class="callout callout-mnemo">
+  <ul>
+    <li><strong>Pasteur (1862)</strong> : la vie ne naît plus aujourd'hui de la matière inerte → biogenèse</li>
+    <li><strong>Miller-Urey (1953)</strong> : mais à l'origine, oui — l'abiogenèse a produit les briques organiques</li>
+    <li><strong>LUCA (~2,7 Ga)</strong> : ancêtre commun universel · les eucaryotes (~2 Ga) sont nés de l'<strong>endosymbiose</strong></li>
+    <li><strong>5 grandes extinctions</strong> : Permien (la pire, 60 %), Crétacé (la dinosaurienne, 50 %) sont à connaître</li>
+    <li><strong>Lignée humaine</strong> : premiers hominines (7-4 Ma) → australopithèques (4-2 Ma) → genre Homo (2,4 Ma) → H. sapiens (315 000 ans, seul survivant)</li>
+  </ul>
+</div>
+
+</section>
+
+<!-- ============ SCHÉMAS ============ -->
+<section class="panel" id="schemas" role="tabpanel">
+  <h2>Schémas visuels</h2>
+  <p class="lead">Cinq schémas-clés du J21. Le <strong>schéma 2</strong> (frise + endosymbiose) et le <strong>schéma 4</strong> (évolution de l'Homme) sont les plus rentables au concours.</p>
+
+  <div class="schema">
+    <h3 style="margin-top:0; text-align:center;">1. Origine de la vie : Pasteur vs Miller-Urey</h3>
+    <p class="schema-caption">Les 2 expériences fondatrices : 1862 (biogenèse) et 1953 (abiogenèse)</p>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" font-family="-apple-system, 'Segoe UI', sans-serif">
+  <style>
+    .title { font-size: 26px; font-weight: 700; fill: #1F1F1D; }
+    .subtitle { font-size: 14px; fill: #8A8A85; }
+    .col-title { font-size: 17px; font-weight: 700; }
+    .label { font-size: 11px; fill: #4A4A47; }
+  </style>
+
+  <text x="600" y="40" text-anchor="middle" class="title">Origine de la vie : 2 expériences fondatrices</text>
+  <text x="600" y="62" text-anchor="middle" class="subtitle">Pasteur (1862) tue la génération spontanée · Miller-Urey (1953) valide l'abiogenèse originelle d'Oparin-Haldane (1920)</text>
+
+  <!-- ========== COL 1 : PASTEUR ========== -->
+  <g transform="translate(40,90)">
+    <rect width="540" height="640" rx="14" fill="#E1F5EE" stroke="#0F6E56" stroke-width="2"/>
+    <rect width="540" height="50" rx="14" fill="#0F6E56"/>
+    <text x="270" y="32" text-anchor="middle" fill="white" class="col-title">🧪 PASTEUR (1862) — Biogenèse</text>
+
+    <text x="270" y="78" text-anchor="middle" font-size="13" fill="#04342C">
+      <tspan font-weight="700">Question :</tspan> la vie peut-elle naître spontanément de la matière inerte ?
+    </text>
+    <text x="270" y="98" text-anchor="middle" font-size="12" font-style="italic" fill="#04342C">(idée populaire à l'époque : oui — les mouches naissent du fumier)</text>
+
+    <!-- Schéma des 3 ballons -->
+    <g transform="translate(40,130)">
+      <text x="230" y="0" text-anchor="middle" font-size="13" font-weight="700" fill="#04342C">Le célèbre ballon à col de cygne</text>
+
+      <!-- Ballon 1 : chauffage -->
+      <g transform="translate(0,30)">
+        <text x="65" y="0" text-anchor="middle" font-size="12" font-weight="700" fill="#04342C">1. Chauffage</text>
+        <text x="65" y="14" text-anchor="middle" font-size="10" fill="#04342C">stérilisation</text>
+        <ellipse cx="65" cy="65" rx="35" ry="35" fill="white" stroke="#04342C" stroke-width="1.5"/>
+        <path d="M 65,30 Q 60,15 80,5 Q 100,-5 110,15" fill="none" stroke="#04342C" stroke-width="1.5"/>
+        <path d="M 65,80 L 55,100 L 75,100 Z" fill="#FAEEDA" stroke="#BA7517"/>
+        <line x1="50" y1="105" x2="80" y2="105" stroke="#BA7517" stroke-width="2"/>
+        <path d="M 55,108 Q 65,115 75,108" fill="none" stroke="#A32D2D" stroke-width="1.5"/>
+        <text x="65" y="135" text-anchor="middle" font-size="9" fill="#04342C">🔥 flamme</text>
+        <text x="65" y="148" text-anchor="middle" font-size="10" fill="#04342C">bouillon stérilisé</text>
+      </g>
+
+      <!-- Ballon 2 : col intact -->
+      <g transform="translate(150,30)">
+        <text x="65" y="0" text-anchor="middle" font-size="12" font-weight="700" fill="#04342C">2. Col intact</text>
+        <text x="65" y="14" text-anchor="middle" font-size="10" fill="#04342C">→ STÉRILE</text>
+        <ellipse cx="65" cy="65" rx="35" ry="35" fill="#E1F5EE" stroke="#04342C" stroke-width="1.5"/>
+        <path d="M 65,30 Q 60,15 80,5 Q 100,-5 110,15" fill="none" stroke="#04342C" stroke-width="1.5"/>
+        <text x="65" y="138" text-anchor="middle" font-size="11" fill="#04342C">microbes piégés</text>
+        <text x="65" y="151" text-anchor="middle" font-size="11" fill="#04342C">dans le col ✓</text>
+      </g>
+
+      <!-- Ballon 3 : col cassé -->
+      <g transform="translate(300,30)">
+        <text x="65" y="0" text-anchor="middle" font-size="12" font-weight="700" fill="#A32D2D">3. Col cassé</text>
+        <text x="65" y="14" text-anchor="middle" font-size="10" fill="#A32D2D">→ CONTAMINÉ</text>
+        <ellipse cx="65" cy="65" rx="35" ry="35" fill="#FCEBEB" stroke="#04342C" stroke-width="1.5"/>
+        <path d="M 65,30 L 70,15" fill="none" stroke="#04342C" stroke-width="1.5"/>
+        <text x="78" y="14" font-size="14" fill="#A32D2D">✗</text>
+        <!-- Microbes -->
+        <circle cx="55" cy="60" r="2" fill="#A32D2D"/>
+        <circle cx="65" cy="55" r="2" fill="#A32D2D"/>
+        <circle cx="75" cy="65" r="2" fill="#A32D2D"/>
+        <circle cx="60" cy="70" r="2" fill="#A32D2D"/>
+        <circle cx="72" cy="72" r="2" fill="#A32D2D"/>
+        <text x="65" y="138" text-anchor="middle" font-size="11" fill="#A32D2D">microbes de l'air</text>
+        <text x="65" y="151" text-anchor="middle" font-size="11" fill="#A32D2D">→ prolifèrent ✗</text>
+      </g>
+    </g>
+
+    <!-- Conclusion Pasteur -->
+    <g transform="translate(40,360)">
+      <rect width="460" height="120" rx="10" fill="white" stroke="#0F6E56" stroke-width="2"/>
+      <text x="14" y="22" font-size="14" font-weight="700" fill="#04342C">📌 Conclusion de Pasteur</text>
+      <foreignObject x="14" y="28" width="436" height="90">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:12.5px; color:#04342C; line-height:1.5;">
+          La vie ne naît PAS spontanément à partir de la matière inerte aujourd'hui.<br/>
+          <b>« Tout être vivant provient d'un autre être vivant »</b><br/>
+          → C'est la <b>BIOGENÈSE</b> (« vie engendre vie »).<br/>
+          ✗ Réfute la <b>génération spontanée</b> (théorie défendue depuis Aristote).
+        </div>
+      </foreignObject>
+    </g>
+
+    <!-- Mais... -->
+    <g transform="translate(40,500)">
+      <rect width="460" height="120" rx="10" fill="#FAEEDA" stroke="#BA7517"/>
+      <text x="14" y="22" font-size="13" font-weight="700" fill="#5C3909">⚠ Le paradoxe que ça crée</text>
+      <foreignObject x="14" y="28" width="436" height="90">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:12px; color:#5C3909; line-height:1.5;">
+          Si la vie ne peut PAS apparaître spontanément… alors comment est-elle apparue la <b>première fois</b> ?<br/>
+          → Il a fallu un mécanisme <b>différent</b> dans les conditions très particulières de la Terre primitive.<br/>
+          ➡ C'est ce qu'expliquera Oparin-Haldane (1920) puis Miller-Urey (1953).
+        </div>
+      </foreignObject>
+    </g>
+  </g>
+
+  <!-- ========== COL 2 : MILLER-UREY ========== -->
+  <g transform="translate(620,90)">
+    <rect width="540" height="640" rx="14" fill="#FAEEDA" stroke="#BA7517" stroke-width="2"/>
+    <rect width="540" height="50" rx="14" fill="#BA7517"/>
+    <text x="270" y="32" text-anchor="middle" fill="white" class="col-title">⚗ MILLER &amp; UREY (1953) — Abiogenèse</text>
+
+    <text x="270" y="78" text-anchor="middle" font-size="13" fill="#5C3909">
+      <tspan font-weight="700">Hypothèse à tester (Oparin-Haldane, 1920) :</tspan>
+    </text>
+    <text x="270" y="96" text-anchor="middle" font-size="12" fill="#5C3909" font-style="italic">les conditions de la Terre primitive permettaient la formation</text>
+    <text x="270" y="111" text-anchor="middle" font-size="12" fill="#5C3909" font-style="italic">de molécules organiques à partir du monde minéral</text>
+
+    <!-- Schéma du dispositif Miller-Urey -->
+    <g transform="translate(60,140)">
+      <!-- Décharge électrique en haut -->
+      <text x="190" y="0" text-anchor="middle" font-size="12" font-weight="700" fill="#5C3909">⚡ Décharges électriques</text>
+      <text x="190" y="14" text-anchor="middle" font-size="10" fill="#5C3909">(simule les éclairs)</text>
+
+      <ellipse cx="190" cy="55" rx="50" ry="40" fill="white" stroke="#5C3909" stroke-width="1.5"/>
+      <text x="190" y="48" text-anchor="middle" font-size="10" fill="#5C3909">CH₄</text>
+      <text x="190" y="60" text-anchor="middle" font-size="10" fill="#5C3909">NH₃ · H₂</text>
+      <text x="190" y="72" text-anchor="middle" font-size="10" fill="#5C3909">H₂O (vapeur)</text>
+      <!-- Éclairs -->
+      <line x1="170" y1="40" x2="180" y2="55" stroke="#FFD700" stroke-width="2"/>
+      <line x1="200" y1="40" x2="210" y2="55" stroke="#FFD700" stroke-width="2"/>
+
+      <!-- Tube descendant -->
+      <path d="M 240,75 Q 280,90 280,120 L 280,180" fill="none" stroke="#5C3909" stroke-width="1.5"/>
+
+      <!-- Condenseur -->
+      <text x="320" y="130" font-size="10" fill="#5C3909">refroidisseur</text>
+      <rect x="270" y="130" width="20" height="40" fill="#E6F1FB" stroke="#0C447C"/>
+
+      <!-- Tube remontant à gauche -->
+      <path d="M 140,75 Q 100,90 100,120 L 100,200" fill="none" stroke="#5C3909" stroke-width="1.5"/>
+
+      <!-- Ballon "océan" en bas -->
+      <ellipse cx="190" cy="220" rx="55" ry="35" fill="#E6F1FB" stroke="#5C3909" stroke-width="1.5"/>
+      <text x="190" y="220" text-anchor="middle" font-size="11" font-weight="700" fill="#0C447C">« océan »</text>
+      <text x="190" y="234" text-anchor="middle" font-size="9" fill="#0C447C">eau chauffée</text>
+      <!-- Flamme sous le ballon -->
+      <path d="M 180,260 Q 190,275 200,260 Q 195,255 200,250 Q 190,248 180,250 Q 185,255 180,260 Z" fill="#A32D2D"/>
+      <text x="190" y="285" text-anchor="middle" font-size="10" fill="#A32D2D">🔥 chauffage</text>
+
+      <!-- Connexion ballon → atmosphère -->
+      <path d="M 100,200 L 145,210" fill="none" stroke="#5C3909" stroke-width="1.5"/>
+    </g>
+
+    <!-- Résultats -->
+    <g transform="translate(40,440)">
+      <rect width="460" height="80" rx="10" fill="#E1F5EE" stroke="#0F6E56" stroke-width="2"/>
+      <text x="14" y="22" font-size="14" font-weight="700" fill="#04342C">✅ Résultat après plusieurs jours/semaines</text>
+      <foreignObject x="14" y="28" width="436" height="50">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:12.5px; color:#04342C; line-height:1.5;">
+          Apparition de <b>molécules organiques simples</b> : acides aminés, bases azotées, sucres → les briques élémentaires de la vie ! Confirmé par d'autres équipes par la suite.
+        </div>
+      </foreignObject>
+    </g>
+
+    <!-- Suite -->
+    <g transform="translate(40,540)">
+      <rect width="460" height="80" rx="10" fill="white" stroke="#BA7517"/>
+      <text x="14" y="22" font-size="13" font-weight="700" fill="#5C3909">📌 Schéma global de l'abiogenèse</text>
+      <foreignObject x="14" y="28" width="436" height="50">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:12.5px; color:#5C3909; line-height:1.5; text-align:center;">
+          <b>Matière inorganique → matière organique → protobionte → cellule</b><br/>
+          <i>(« proto- » = primitif · le protobionte = système prébiotique encore non vivant)</i>
+        </div>
+      </foreignObject>
+    </g>
+  </g>
+</svg>
+
+  </div>
+
+  <div class="schema">
+    <h3 style="margin-top:0; text-align:center;">2. Histoire de la vie sur Terre + endosymbiose ⭐</h3>
+    <p class="schema-caption">Frise chronologique + les 4 étapes de l'origine eucaryote</p>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" font-family="-apple-system, 'Segoe UI', sans-serif">
+  <style>
+    .title { font-size: 26px; font-weight: 700; fill: #1F1F1D; }
+    .subtitle { font-size: 14px; fill: #8A8A85; }
+    .date { font-size: 12px; font-weight: 700; }
+    .event { font-size: 12px; }
+    .section-title { font-size: 17px; font-weight: 700; }
+  </style>
+
+  <text x="600" y="40" text-anchor="middle" class="title">L'histoire de la vie sur Terre — frise chronologique</text>
+  <text x="600" y="62" text-anchor="middle" class="subtitle">Ga = milliards d'années · Ma = millions d'années — les dates clés du concours</text>
+
+  <!-- Section frise -->
+  <g transform="translate(40,90)">
+    <rect width="1120" height="320" rx="14" fill="#FAFAF7" stroke="#1F1F1D" stroke-width="1.5"/>
+
+    <!-- Ligne du temps verticale -->
+    <line x1="80" y1="40" x2="80" y2="295" stroke="#1F1F1D" stroke-width="3"/>
+    <polygon points="80,295 73,283 87,283" fill="#1F1F1D"/>
+    <text x="80" y="320" text-anchor="middle" font-size="11" fill="#1F1F1D" font-weight="700">aujourd'hui</text>
+    <text x="80" y="30" text-anchor="middle" font-size="11" fill="#1F1F1D" font-weight="700">passé lointain</text>
+
+    <!-- Événements -->
+    <g>
+      <!-- 4,5 Ga : formation Terre -->
+      <circle cx="80" cy="50" r="7" fill="#A32D2D"/>
+      <line x1="87" y1="50" x2="120" y2="50" stroke="#1F1F1D"/>
+      <text x="125" y="48" font-size="13" font-weight="700" fill="#A32D2D">~4,5 Ga · Formation de la Terre</text>
+      <text x="125" y="63" font-size="11" fill="#4A4A47">Atmosphère primitive (CH₄, NH₃, H₂, vapeur d'eau) — pas d'O₂</text>
+
+      <!-- 3,8-3,5 Ga -->
+      <circle cx="80" cy="95" r="7" fill="#BA7517"/>
+      <line x1="87" y1="95" x2="120" y2="95" stroke="#1F1F1D"/>
+      <text x="125" y="93" font-size="13" font-weight="700" fill="#BA7517">3,8 – 3,5 Ga · Conditions favorables à l'apparition de la vie</text>
+      <text x="125" y="108" font-size="11" fill="#4A4A47">Conditions reproduites dans l'expérience de Miller-Urey</text>
+
+      <!-- 2,7 Ga : 1ères procaryotes + LUCA -->
+      <circle cx="80" cy="140" r="7" fill="#0F6E56"/>
+      <line x1="87" y1="140" x2="120" y2="140" stroke="#1F1F1D"/>
+      <text x="125" y="138" font-size="13" font-weight="700" fill="#0F6E56">&gt; 2,7 Ga · 1ères cellules PROCARYOTES dans l'océan</text>
+      <text x="125" y="153" font-size="11" fill="#4A4A47">Diversification → ancêtre commun à toute la biodiversité = <tspan font-weight="700" font-style="italic">LUCA</tspan> (Last Universal Common Ancestor)</text>
+
+      <!-- 2-1,8 Ga -->
+      <circle cx="80" cy="185" r="7" fill="#534AB7"/>
+      <line x1="87" y1="185" x2="120" y2="185" stroke="#1F1F1D"/>
+      <text x="125" y="183" font-size="13" font-weight="700" fill="#534AB7">2 – 1,8 Ga · 1ers EUCARYOTES unicellulaires</text>
+      <text x="125" y="198" font-size="11" fill="#4A4A47">Cellule compartimentée par invagination de la membrane (RE + noyau) + endosymbiose (mitochondrie, chloroplaste)</text>
+
+      <!-- 1,2 Ga -->
+      <circle cx="80" cy="225" r="7" fill="#0F6E56"/>
+      <line x1="87" y1="225" x2="120" y2="225" stroke="#1F1F1D"/>
+      <text x="125" y="223" font-size="13" font-weight="700" fill="#0F6E56">1,2 Ga · Plus ancien fossile de la « lignée verte »</text>
+
+      <!-- 700-600 Ma -->
+      <circle cx="80" cy="252" r="6" fill="#A32D2D"/>
+      <line x1="86" y1="252" x2="120" y2="252" stroke="#1F1F1D"/>
+      <text x="125" y="250" font-size="12" font-weight="700" fill="#A32D2D">700 – 600 Ma · 1ers ANIMAUX</text>
+
+      <!-- 490 Ma -->
+      <circle cx="80" cy="270" r="5" fill="#2E75B6"/>
+      <text x="125" y="270" font-size="11" fill="#4A4A47"><tspan font-weight="700">490 Ma :</tspan> 1ers vertébrés aquatiques · <tspan font-weight="700">470-440 Ma :</tspan> végétaux colonisent la terre ferme</text>
+
+      <!-- 450 Ma -->
+      <circle cx="80" cy="285" r="5" fill="#BA7517"/>
+      <text x="125" y="285" font-size="11" fill="#4A4A47"><tspan font-weight="700">450 Ma :</tspan> 1ers animaux terrestres (arthropodes) · <tspan font-weight="700">355 Ma :</tspan> 1ers vertébrés terrestres (amphibiens)</text>
+    </g>
+  </g>
+
+  <!-- Section endosymbiose -->
+  <g transform="translate(40,430)">
+    <rect width="1120" height="350" rx="14" fill="#EEEDFE" stroke="#534AB7" stroke-width="2"/>
+    <rect width="1120" height="44" rx="14" fill="#534AB7"/>
+    <text x="20" y="30" fill="white" class="section-title">⚛ Théorie de l'ENDOSYMBIOSE — comment la cellule eucaryote est née</text>
+
+    <!-- 4 étapes en horizontal -->
+    <g transform="translate(40,70)">
+      <!-- Étape 1 : procaryote ancestrale -->
+      <g transform="translate(0,0)">
+        <circle cx="100" cy="100" r="60" fill="white" stroke="#534AB7" stroke-width="2"/>
+        <circle cx="100" cy="100" r="2" fill="#534AB7"/>
+        <text x="100" y="115" font-size="9" text-anchor="middle" fill="#534AB7">ADN circulaire</text>
+        <text x="100" y="180" text-anchor="middle" font-size="11" font-weight="700" fill="#26215C">1. Procaryote</text>
+        <text x="100" y="194" text-anchor="middle" font-size="11" fill="#26215C">ancestrale</text>
+      </g>
+
+      <!-- Flèche -->
+      <path d="M 175,100 L 195,100" stroke="#26215C" stroke-width="2"/>
+      <polygon points="195,100 188,95 188,105" fill="#26215C"/>
+      <text x="185" y="85" text-anchor="middle" font-size="9" fill="#26215C">①</text>
+
+      <!-- Étape 2 : invagination -->
+      <g transform="translate(220,0)">
+        <circle cx="100" cy="100" r="60" fill="white" stroke="#534AB7" stroke-width="2"/>
+        <!-- Invaginations -->
+        <path d="M 100,40 Q 80,80 100,100" fill="none" stroke="#534AB7" stroke-width="1.5"/>
+        <path d="M 60,100 Q 80,120 100,100" fill="none" stroke="#534AB7" stroke-width="1.5"/>
+        <ellipse cx="100" cy="100" rx="18" ry="22" fill="#E6F1FB" stroke="#534AB7"/>
+        <text x="100" y="103" font-size="8" text-anchor="middle" fill="#26215C">noyau</text>
+        <text x="100" y="180" text-anchor="middle" font-size="11" font-weight="700" fill="#26215C">2. Invagination</text>
+        <text x="100" y="194" text-anchor="middle" font-size="10" fill="#26215C">→ noyau + RE</text>
+      </g>
+
+      <path d="M 395,100 L 415,100" stroke="#26215C" stroke-width="2"/>
+      <polygon points="415,100 408,95 408,105" fill="#26215C"/>
+      <text x="405" y="85" text-anchor="middle" font-size="9" fill="#26215C">②</text>
+
+      <!-- Étape 3 : endosymbiose 1 (mitochondrie) -->
+      <g transform="translate(440,0)">
+        <circle cx="100" cy="100" r="60" fill="white" stroke="#534AB7" stroke-width="2"/>
+        <ellipse cx="100" cy="80" rx="18" ry="22" fill="#E6F1FB" stroke="#534AB7"/>
+        <text x="100" y="83" font-size="8" text-anchor="middle" fill="#26215C">noyau</text>
+        <!-- Mitochondrie englobée -->
+        <ellipse cx="100" cy="125" rx="20" ry="10" fill="#FAEEDA" stroke="#A32D2D" stroke-width="1.5"/>
+        <text x="100" y="128" font-size="7" text-anchor="middle" fill="#A32D2D">mitochondrie</text>
+        <!-- Flèche entrante -->
+        <path d="M 145,125 L 122,125" fill="none" stroke="#A32D2D" stroke-width="1.5" stroke-dasharray="3,2"/>
+        <polygon points="122,125 130,121 130,129" fill="#A32D2D"/>
+        <text x="100" y="180" text-anchor="middle" font-size="11" font-weight="700" fill="#26215C">3. Endosymbiose 1</text>
+        <text x="100" y="194" text-anchor="middle" font-size="10" fill="#26215C">bactérie aérobie englobée</text>
+      </g>
+
+      <path d="M 615,100 L 635,100" stroke="#26215C" stroke-width="2"/>
+      <polygon points="635,100 628,95 628,105" fill="#26215C"/>
+      <text x="625" y="85" text-anchor="middle" font-size="9" fill="#26215C">③</text>
+
+      <!-- Étape 4 : endosymbiose 2 (chloroplaste) -->
+      <g transform="translate(660,0)">
+        <circle cx="100" cy="100" r="60" fill="white" stroke="#534AB7" stroke-width="2"/>
+        <ellipse cx="100" cy="80" rx="18" ry="22" fill="#E6F1FB" stroke="#534AB7"/>
+        <text x="100" y="83" font-size="8" text-anchor="middle" fill="#26215C">noyau</text>
+        <ellipse cx="80" cy="125" rx="14" ry="8" fill="#FAEEDA" stroke="#A32D2D" stroke-width="1.5"/>
+        <text x="80" y="128" font-size="6" text-anchor="middle" fill="#A32D2D">mito.</text>
+        <!-- Chloroplaste -->
+        <ellipse cx="120" cy="125" rx="14" ry="9" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1.5"/>
+        <text x="120" y="128" font-size="6" text-anchor="middle" fill="#0F6E56">chloro.</text>
+        <text x="100" y="180" text-anchor="middle" font-size="11" font-weight="700" fill="#26215C">4. Endosymbiose 2</text>
+        <text x="100" y="194" text-anchor="middle" font-size="10" fill="#26215C">cyanobactérie englobée</text>
+      </g>
+
+      <!-- Résultat à droite -->
+      <g transform="translate(880,0)">
+        <text x="100" y="100" text-anchor="middle" font-size="13" font-weight="700" fill="#0F6E56">→ Cellule</text>
+        <text x="100" y="118" text-anchor="middle" font-size="13" font-weight="700" fill="#0F6E56">VÉGÉTALE</text>
+        <text x="100" y="135" text-anchor="middle" font-size="11" fill="#26215C">moderne</text>
+        <text x="100" y="155" text-anchor="middle" font-size="11" fill="#26215C">(autotrophe)</text>
+        <text x="100" y="180" text-anchor="middle" font-size="9" font-style="italic" fill="#26215C">mais : si on saute l'étape 4,</text>
+        <text x="100" y="194" text-anchor="middle" font-size="9" font-style="italic" fill="#26215C">cellule animale (hétérotrophe)</text>
+      </g>
+    </g>
+
+    <!-- Bandeau preuves -->
+    <g transform="translate(40,255)">
+      <rect width="1040" height="80" rx="10" fill="white" stroke="#534AB7"/>
+      <text x="14" y="22" font-size="13" font-weight="700" fill="#26215C">🔬 Preuves de l'endosymbiose (à l'appui de la théorie)</text>
+      <foreignObject x="14" y="28" width="1016" height="55">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:12px; color:#26215C; line-height:1.55;">
+          ① Mitochondries et chloroplastes ont leur <b>propre ADN circulaire</b> (comme les bactéries) · ② <b>Double membrane</b> (la mb interne = ancienne mb bactérienne, l'externe = vésicule d'englobement) · ③ Se divisent <b>indépendamment</b> de la cellule · ④ Ribosomes de type bactérien (70S)
+        </div>
+      </foreignObject>
+    </g>
+  </g>
+</svg>
+
+  </div>
+
+  <div class="schema">
+    <h3 style="margin-top:0; text-align:center;">3. Arbres phylogénétiques · clades · 5 grandes extinctions</h3>
+    <p class="schema-caption">Lecture d'un arbre + tableau des 5 extinctions de masse</p>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" font-family="-apple-system, 'Segoe UI', sans-serif">
+  <style>
+    .title { font-size: 26px; font-weight: 700; fill: #1F1F1D; }
+    .subtitle { font-size: 14px; fill: #8A8A85; }
+    .section-title { font-size: 17px; font-weight: 700; }
+    .branch { stroke: #534AB7; stroke-width: 2; fill: none; }
+    .leaf { font-size: 12px; font-weight: 600; }
+  </style>
+
+  <text x="600" y="40" text-anchor="middle" class="title">Arbres phylogénétiques · clades · grandes extinctions</text>
+  <text x="600" y="62" text-anchor="middle" class="subtitle">Lire un arbre phylogénétique sans se tromper + les 5 extinctions de masse à connaître</text>
+
+  <!-- ===== PARTIE 1 : ARBRE + VOCABULAIRE ===== -->
+  <g transform="translate(40,90)">
+    <rect width="700" height="380" rx="14" fill="#EEEDFE" stroke="#534AB7" stroke-width="2"/>
+    <rect width="700" height="44" rx="14" fill="#534AB7"/>
+    <text x="20" y="30" fill="white" class="section-title">🌳 Anatomie d'un arbre phylogénétique</text>
+
+    <!-- L'arbre -->
+    <g transform="translate(40,70)">
+      <!-- Racine -->
+      <circle cx="20" cy="150" r="6" fill="#534AB7"/>
+      <text x="0" y="170" font-size="9" fill="#26215C">ancêtre</text>
+      <text x="0" y="180" font-size="9" fill="#26215C">commun</text>
+
+      <!-- Tronc principal -->
+      <line x1="26" y1="150" x2="80" y2="150" class="branch"/>
+
+      <!-- Premier nœud (séparation poisson vs tétrapodes) -->
+      <circle cx="80" cy="150" r="5" fill="#0F6E56"/>
+      <text x="65" y="170" font-size="8" fill="#04342C" font-style="italic">nœud 1</text>
+      <line x1="80" y1="150" x2="80" y2="60" class="branch"/>
+      <line x1="80" y1="150" x2="80" y2="240" class="branch"/>
+
+      <!-- Branche poissons (haut) -->
+      <line x1="80" y1="60" x2="280" y2="60" class="branch"/>
+      <text x="290" y="65" class="leaf" fill="#26215C">🐟 Poissons</text>
+
+      <!-- Sous-branche tétrapodes -->
+      <circle cx="80" cy="240" r="5" fill="#0F6E56"/>
+      <text x="65" y="258" font-size="8" fill="#04342C" font-style="italic">nœud 2</text>
+      <line x1="80" y1="240" x2="160" y2="240" class="branch"/>
+
+      <circle cx="160" cy="240" r="5" fill="#0F6E56"/>
+      <line x1="160" y1="240" x2="160" y2="190" class="branch"/>
+      <line x1="160" y1="240" x2="160" y2="305" class="branch"/>
+
+      <!-- Amphibiens -->
+      <line x1="160" y1="190" x2="280" y2="190" class="branch"/>
+      <text x="290" y="195" class="leaf" fill="#26215C">🐸 Amphibiens</text>
+
+      <!-- Mammifères -->
+      <line x1="160" y1="305" x2="280" y2="305" class="branch"/>
+      <text x="290" y="310" class="leaf" fill="#26215C">🐱 Mammifères</text>
+
+      <!-- Annotations -->
+      <g transform="translate(440,40)">
+        <rect width="200" height="270" rx="8" fill="white" stroke="#534AB7"/>
+        <text x="14" y="24" font-size="13" font-weight="700" fill="#26215C">📌 Vocabulaire</text>
+        <foreignObject x="14" y="32" width="172" height="240">
+          <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:11px; color:#26215C; line-height:1.45;">
+            <b>Taxon</b> = groupe d'organismes (espèce, genre, famille…)<br/><br/>
+            <b>Nœud</b> = ancêtre commun hypothétique (point de séparation)<br/><br/>
+            <b>Caractère ancestral</b> = présent chez l'ancêtre (ex : doigts)<br/><br/>
+            <b>Caractère dérivé</b> = apparu après, partagé par certains descendants (ex : pouce opposable)<br/><br/>
+            <b>Clade</b> = ancêtre + TOUS ses descendants<br/><br/>
+            <b>Monophylétique</b> = vrai clade ✓<br/><br/>
+            <b>Paraphylétique</b> = ancêtre + une PARTIE des descendants seulement (ex : « reptiles » sans les oiseaux) ✗
+          </div>
+        </foreignObject>
+      </g>
+    </g>
+  </g>
+
+  <!-- ===== PARTIE 2 : RÈGLES DE LECTURE ===== -->
+  <g transform="translate(760,90)">
+    <rect width="400" height="380" rx="14" fill="#E1F5EE" stroke="#0F6E56" stroke-width="2"/>
+    <rect width="400" height="44" rx="14" fill="#0F6E56"/>
+    <text x="20" y="30" fill="white" class="section-title">📐 Règles de lecture</text>
+
+    <foreignObject x="20" y="60" width="360" height="310">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:13px; color:#04342C; line-height:1.7;">
+        <b>1. Plus proche = moins de nœuds</b><br/>
+        <span style="font-size:11.5px;">2 taxons sont d'autant plus proches qu'il y a peu de nœuds entre eux.</span><br/><br/>
+
+        <b>2. Ancêtre commun récent = parenté forte</b><br/>
+        <span style="font-size:11.5px;">Plus l'ancêtre commun est récent, plus les taxons partagent de caractères dérivés.</span><br/><br/>
+
+        <b>3. Caractères dérivés communs</b><br/>
+        <span style="font-size:11.5px;">2 taxons partageant beaucoup de caractères dérivés en commun = très proches évolutivement.</span><br/><br/>
+
+        <b>⚠ Piège classique :</b><br/>
+        <span style="font-size:11.5px;">L'arbre se lit aux <b>nœuds</b>, pas à la longueur des branches ni à la position verticale des feuilles. La rotation libre autour des nœuds ne change PAS la phylogénie.</span><br/><br/>
+
+        <b>🎯 Exemple :</b><br/>
+        <span style="font-size:11.5px;">Crocodile + oiseau plus proches que crocodile + lézard ! Surprenant mais vrai (ancêtre commun plus récent).</span>
+      </div>
+    </foreignObject>
+  </g>
+
+  <!-- ===== PARTIE 3 : LES 5 GRANDES EXTINCTIONS ===== -->
+  <g transform="translate(40,490)">
+    <rect width="1120" height="290" rx="14" fill="#FCEBEB" stroke="#A32D2D" stroke-width="2"/>
+    <rect width="1120" height="44" rx="14" fill="#A32D2D"/>
+    <text x="20" y="30" fill="white" class="section-title">💥 Les 5 grandes extinctions de masse</text>
+
+    <text x="560" y="70" text-anchor="middle" font-size="13" fill="#501313" font-style="italic">de la plus ANCIENNE à la plus RÉCENTE — chaque extinction suivie d'une RADIATION ÉVOLUTIVE des survivants</text>
+
+    <!-- Tableau -->
+    <g transform="translate(20,90)">
+      <!-- Header -->
+      <rect x="0" y="0" width="120" height="35" fill="#1F1F1D"/>
+      <rect x="120" y="0" width="200" height="35" fill="#1F1F1D"/>
+      <rect x="320" y="0" width="160" height="35" fill="#1F1F1D"/>
+      <rect x="480" y="0" width="600" height="35" fill="#1F1F1D"/>
+      <text x="60" y="22" text-anchor="middle" fill="white" font-size="13" font-weight="700">Ère / Période</text>
+      <text x="220" y="22" text-anchor="middle" fill="white" font-size="13" font-weight="700">Date</text>
+      <text x="400" y="22" text-anchor="middle" fill="white" font-size="13" font-weight="700">Familles disparues</text>
+      <text x="780" y="22" text-anchor="middle" fill="white" font-size="13" font-weight="700">Pertes notables</text>
+
+      <!-- Ligne 1 : Ordovicien (la plus ancienne) -->
+      <rect x="0" y="35" width="120" height="30" fill="#FAFAF7"/>
+      <rect x="120" y="35" width="200" height="30" fill="#F1EFE8"/>
+      <rect x="320" y="35" width="160" height="30" fill="#FAFAF7"/>
+      <rect x="480" y="35" width="600" height="30" fill="#F1EFE8"/>
+      <text x="14" y="55" font-size="12" fill="#1F1F1D">Fin <b>Ordovicien</b></text>
+      <text x="134" y="55" font-size="12" fill="#1F1F1D">~444 Ma (la + ancienne)</text>
+      <text x="334" y="55" font-size="12" fill="#A32D2D" font-weight="700">50 % des familles</text>
+      <text x="494" y="55" font-size="12" fill="#1F1F1D">Glaciation massive · faune marine</text>
+
+      <!-- Ligne 2 : Dévonien -->
+      <rect x="0" y="65" width="120" height="30" fill="white"/>
+      <rect x="120" y="65" width="200" height="30" fill="white"/>
+      <rect x="320" y="65" width="160" height="30" fill="white"/>
+      <rect x="480" y="65" width="600" height="30" fill="white"/>
+      <text x="14" y="85" font-size="12" fill="#1F1F1D">Fin <b>Dévonien</b></text>
+      <text x="134" y="85" font-size="12" fill="#1F1F1D">~360 Ma</text>
+      <text x="334" y="85" font-size="12" fill="#BA7517" font-weight="700">30 % des familles</text>
+      <text x="494" y="85" font-size="12" fill="#1F1F1D">Faune marine, surtout récifs coralliens</text>
+
+      <!-- Ligne 3 : Permien (la pire) -->
+      <rect x="0" y="95" width="120" height="30" fill="#FCEBEB"/>
+      <rect x="120" y="95" width="200" height="30" fill="#FCEBEB"/>
+      <rect x="320" y="95" width="160" height="30" fill="#FCEBEB"/>
+      <rect x="480" y="95" width="600" height="30" fill="#FCEBEB"/>
+      <text x="14" y="115" font-size="12" fill="#501313"><b>Fin Permien ⚠</b></text>
+      <text x="134" y="115" font-size="12" fill="#501313">~252 Ma (la PIRE)</text>
+      <text x="334" y="115" font-size="13" fill="#A32D2D" font-weight="700">60 % des familles</text>
+      <text x="494" y="115" font-size="12" fill="#501313" font-weight="700">Disparition des trilobites</text>
+
+      <!-- Ligne 4 : Trias -->
+      <rect x="0" y="125" width="120" height="30" fill="white"/>
+      <rect x="120" y="125" width="200" height="30" fill="white"/>
+      <rect x="320" y="125" width="160" height="30" fill="white"/>
+      <rect x="480" y="125" width="600" height="30" fill="white"/>
+      <text x="14" y="145" font-size="12" fill="#1F1F1D">Fin <b>Trias</b></text>
+      <text x="134" y="145" font-size="12" fill="#1F1F1D">~201 Ma</text>
+      <text x="334" y="145" font-size="12" fill="#BA7517" font-weight="700">35 % des familles</text>
+      <text x="494" y="145" font-size="12" fill="#1F1F1D">Préface au règne des dinosaures</text>
+
+      <!-- Ligne 5 : Crétacé (la plus connue) -->
+      <rect x="0" y="155" width="120" height="30" fill="#FCEBEB"/>
+      <rect x="120" y="155" width="200" height="30" fill="#FCEBEB"/>
+      <rect x="320" y="155" width="160" height="30" fill="#FCEBEB"/>
+      <rect x="480" y="155" width="600" height="30" fill="#FCEBEB"/>
+      <text x="14" y="175" font-size="12" fill="#501313"><b>Fin Crétacé 🦖</b></text>
+      <text x="134" y="175" font-size="12" fill="#501313">~66 Ma (la + récente)</text>
+      <text x="334" y="175" font-size="13" fill="#A32D2D" font-weight="700">50 % des familles</text>
+      <text x="494" y="175" font-size="12" fill="#501313" font-weight="700">Disparition des dinosaures (sauf oiseaux)</text>
+
+      <!-- Bordures -->
+      <g stroke="#1F1F1D" stroke-width="0.8" fill="none">
+        <line x1="120" y1="35" x2="120" y2="185"/>
+        <line x1="320" y1="35" x2="320" y2="185"/>
+        <line x1="480" y1="35" x2="480" y2="185"/>
+        <rect x="0" y="0" width="1080" height="185"/>
+      </g>
+    </g>
+
+    <!-- Bandeau radiation évolutive -->
+    <g transform="translate(20,260)">
+      <text x="540" y="0" text-anchor="middle" font-size="13" font-weight="700" fill="#534AB7" letter-spacing="0.05em">
+        ⚡ EXTINCTION → RADIATION ÉVOLUTIVE : les groupes survivants explosent en diversité (ex : mammifères &amp; oiseaux après les dinosaures)
+      </text>
+    </g>
+  </g>
+</svg>
+
+  </div>
+
+  <div class="schema">
+    <h3 style="margin-top:0; text-align:center;">4. Évolution de l'Homme ⭐</h3>
+    <p class="schema-caption">Frise hominines + caractères dérivés + 3 hypothèses origine H. sapiens</p>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" font-family="-apple-system, 'Segoe UI', sans-serif">
+  <style>
+    .title { font-size: 26px; font-weight: 700; fill: #1F1F1D; }
+    .subtitle { font-size: 14px; fill: #8A8A85; }
+    .section-title { font-size: 17px; font-weight: 700; }
+    .date { font-size: 11px; font-weight: 700; }
+  </style>
+
+  <text x="600" y="40" text-anchor="middle" class="title">Évolution de l'Homme — chronologie &amp; spécificités</text>
+  <text x="600" y="62" text-anchor="middle" class="subtitle">De Toumaï (7 Ma) à Homo sapiens — les dates, les espèces, les caractères dérivés</text>
+
+  <!-- ===== PARTIE 1 : FRISE HOMINIDÉS ===== -->
+  <g transform="translate(40,90)">
+    <rect width="1120" height="380" rx="14" fill="#FAEEDA" stroke="#BA7517" stroke-width="2"/>
+    <rect width="1120" height="44" rx="14" fill="#BA7517"/>
+    <text x="20" y="30" fill="white" class="section-title">⏱ Frise des hominines (de l'ancien au récent)</text>
+
+    <!-- Ligne du temps horizontale -->
+    <line x1="60" y1="200" x2="1080" y2="200" stroke="#1F1F1D" stroke-width="3"/>
+    <polygon points="1080,200 1068,193 1068,207" fill="#1F1F1D"/>
+    <text x="60" y="225" font-size="11" font-weight="700" fill="#1F1F1D">7 Ma</text>
+    <text x="1080" y="225" font-size="11" font-weight="700" fill="#1F1F1D" text-anchor="end">aujourd'hui</text>
+
+    <!-- ETAPE 1 : Premiers hominines (7-4 Ma) -->
+    <g transform="translate(80,80)">
+      <rect width="200" height="100" rx="10" fill="#FCEBEB" stroke="#A32D2D" stroke-width="1.5"/>
+      <text x="100" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#501313">Premiers hominines</text>
+      <text x="100" y="34" text-anchor="middle" font-size="11" fill="#501313">7 – 4 Ma</text>
+      <foreignObject x="10" y="40" width="180" height="60">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:10.5px; color:#501313; line-height:1.4;">
+          • <b>Sahelanthropus</b> (Toumaï)<br/>
+          • <b>Orrorin</b><br/>
+          • <b>Ardipithecus</b><br/>
+          <i>caractères mixtes humains/simiens</i>
+        </div>
+      </foreignObject>
+      <line x1="100" y1="100" x2="100" y2="120" stroke="#A32D2D" stroke-width="2"/>
+      <circle cx="100" cy="120" r="5" fill="#A32D2D"/>
+    </g>
+
+    <!-- ETAPE 2 : Australopithèques (4,2-2 Ma) -->
+    <g transform="translate(310,80)">
+      <rect width="220" height="100" rx="10" fill="#FAEEDA" stroke="#BA7517" stroke-width="1.5"/>
+      <text x="110" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#5C3909">Australopithèques (Pliocène)</text>
+      <text x="110" y="34" text-anchor="middle" font-size="11" fill="#5C3909">4,2 – 2 Ma</text>
+      <foreignObject x="10" y="40" width="200" height="60">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:10.5px; color:#5C3909; line-height:1.4;">
+          • <b>Australopithecus</b> (Lucy)<br/>
+          • <b>Paranthropus</b><br/>
+          • <b>Kenyanthropus</b><br/>
+          <i>volume crânien 400-530 cm³ · bipèdes mais bras encore arboricoles</i>
+        </div>
+      </foreignObject>
+      <line x1="110" y1="100" x2="110" y2="120" stroke="#BA7517" stroke-width="2"/>
+      <circle cx="110" cy="120" r="5" fill="#BA7517"/>
+    </g>
+
+    <!-- ETAPE 3 : Genre Homo (2,4 Ma à aujourd'hui) -->
+    <g transform="translate(560,80)">
+      <rect width="500" height="100" rx="10" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1.5"/>
+      <text x="250" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#04342C">Genre Homo (apparu il y a 2,4 Ma)</text>
+      <text x="250" y="34" text-anchor="middle" font-size="11" fill="#04342C">VC &gt; 600 cm³ · bipédie EXCLUSIVE · réduction de l'appareil masticateur</text>
+      <foreignObject x="10" y="40" width="480" height="60">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:10.5px; color:#04342C; line-height:1.4; columns:2; column-gap:14px;">
+          • <b>H. habilis</b> (2,4 Ma) — appartenance contestée<br/>
+          • <b>H. erectus</b> (1,8 Ma)<br/>
+          • <b>H. ergaster</b> (1,8 Ma) — invente le BIFACE<br/>
+          • <b>H. neanderthalensis</b> — disparu il y a 30 000 ans<br/>
+          • <b>H. floresiensis</b> (Indonésie, 50 000 ans, 400 cm³)<br/>
+          • <b>H. sapiens</b> (315 000 ans) ← nous, seul survivant
+        </div>
+      </foreignObject>
+      <line x1="450" y1="100" x2="450" y2="120" stroke="#0F6E56" stroke-width="2"/>
+      <circle cx="450" cy="120" r="5" fill="#0F6E56"/>
+    </g>
+
+    <!-- Repères temporels sur la ligne -->
+    <g>
+      <text x="180" y="240" text-anchor="middle" font-size="11" fill="#A32D2D" font-weight="700">~7 Ma</text>
+      <text x="420" y="240" text-anchor="middle" font-size="11" fill="#BA7517" font-weight="700">~4 Ma</text>
+      <text x="1010" y="240" text-anchor="middle" font-size="11" fill="#0F6E56" font-weight="700">2,4 Ma</text>
+    </g>
+
+    <!-- Encadré : caractéristiques du genre Homo -->
+    <g transform="translate(60,260)">
+      <rect width="1020" height="90" rx="10" fill="white" stroke="#1F1F1D"/>
+      <text x="14" y="22" font-size="13" font-weight="700" fill="#1F1F1D">📌 Apparition du genre Homo : critères distinctifs vs Australopithèques</text>
+      <foreignObject x="14" y="28" width="996" height="60">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:11.5px; color:#1F1F1D; line-height:1.55;">
+          ① <b>Volume crânien &gt; 600 cm³</b> (vs 400-530 chez les australopithèques) · ② <b>Boîte crânienne plus arrondie</b> · ③ <b>Réduction de l'appareil masticateur</b> et de la face · ④ <b>Bipédie EXCLUSIVE</b> (les australopithèques étaient encore partiellement arboricoles) · ⑤ <b>Petites canines</b><br/>
+          ⚠ Notre ADN est identique à celui des chimpanzés à <b>plus de 99 %</b> ! Et nous avons <b>n = 23 chromosomes</b> alors que les autres hominoïdes ont <b>n = 24</b>.
+        </div>
+      </foreignObject>
+    </g>
+  </g>
+
+  <!-- ===== PARTIE 2 : NOS CARACTÈRES DÉRIVÉS ===== -->
+  <g transform="translate(40,490)">
+    <rect width="700" height="320" rx="14" fill="#E1F5EE" stroke="#0F6E56" stroke-width="2"/>
+    <rect width="700" height="44" rx="14" fill="#0F6E56"/>
+    <text x="20" y="30" fill="white" class="section-title">🧍 Caractères dérivés de l'Homme moderne</text>
+
+    <text x="350" y="68" text-anchor="middle" font-size="13" font-style="italic" fill="#04342C">Caractère dérivé majeur : la BIPÉDIE PERMANENTE → cascade d'adaptations anatomiques</text>
+
+    <foreignObject x="20" y="80" width="660" height="240">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:12.5px; color:#04342C; line-height:1.7; columns:2; column-gap:24px;">
+        ▸ <b>Bassin élargi</b> (équilibre debout)<br/>
+        ▸ <b>Membres inférieurs &gt; supérieurs</b><br/>
+        ▸ <b>Pied adapté à la marche</b><br/>
+        <span style="font-size:11px;">→ pas de pouce opposable au pied !</span><br/>
+        ▸ <b>Trou occipital plus AVANCÉ</b><br/>
+        <span style="font-size:11px;">(crâne posé sur la colonne)</span><br/>
+        ▸ <b>Cou sans muscle puissant</b><br/>
+        ▸ <b>Colonne en double courbure (S)</b><br/>
+        ▸ <b>Volume crânien ≈ 1400 cm³</b><br/>
+        ▸ <b>Front haut, face aplatie</b><br/>
+        ▸ <b>Mâchoires légères, prognathisme réduit</b><br/>
+        ▸ <b>Arcade dentaire parabolique</b><br/>
+        ▸ <b>Dents plus petites</b> (surtout canines)<br/>
+        ▸ <b>Émail des molaires épais</b><br/>
+        ▸ <b>Aptitude à la course d'endurance</b>
+      </div>
+    </foreignObject>
+  </g>
+
+  <!-- ===== PARTIE 3 : 3 HYPOTHÈSES ORIGINE H. SAPIENS ===== -->
+  <g transform="translate(760,490)">
+    <rect width="400" height="320" rx="14" fill="#EEEDFE" stroke="#534AB7" stroke-width="2"/>
+    <rect width="400" height="44" rx="14" fill="#534AB7"/>
+    <text x="20" y="30" fill="white" class="section-title">🌍 Origine de H. sapiens</text>
+
+    <foreignObject x="20" y="60" width="360" height="250">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:12px; color:#26215C; line-height:1.55;">
+        <b style="color:#A32D2D;">① Hypothèse multirégionale ✗</b><br/>
+        Différentes pops auraient évolué <b>en parallèle</b> vers H. sapiens. <i>Très peu plausible — contraire à la vision actuelle de l'évolution.</i><br/><br/>
+
+        <b style="color:#0F6E56;">② « Out of Africa » ✓ (la + soutenue)</b><br/>
+        UNE espèce africaine a engendré H. sapiens, qui a ensuite <b>remplacé</b> les autres Homo sur le globe.<br/>
+        <span style="font-size:11px;"><b>Preuves :</b> ADN mitochondrial, chromosome Y, et la <b>diversité génétique est maximale en Afrique</b> (et plus faible ailleurs à cause de la dérive génétique lors des migrations).</span><br/><br/>
+
+        <b style="color:#534AB7;">③ Hypothèse réticulée</b><br/>
+        Les Homo modernes seraient issus d'un <b>métissage continu</b> entre H. sapiens africains et humains archaïques.<br/>
+        <span style="font-size:11px;"><b>Indice :</b> 1-4 % du génome non-africain est néanderthalien · 1-6 % du génome asiatique est dénisovien.</span>
+      </div>
+    </foreignObject>
+  </g>
+</svg>
+
+  </div>
+
+  <div class="schema">
+    <h3 style="margin-top:0; text-align:center;">5. Tableau récapitulatif des règnes du vivant</h3>
+    <p class="schema-caption">Bactéries · Archées · Protistes · Champignons · Végétaux · Animaux + Virus</p>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" font-family="-apple-system, 'Segoe UI', sans-serif">
+  <style>
+    .title { font-size: 26px; font-weight: 700; fill: #1F1F1D; }
+    .subtitle { font-size: 14px; fill: #8A8A85; }
+    .h-cell { font-size: 14px; font-weight: 700; fill: white; }
+    .row { font-size: 12px; }
+  </style>
+
+  <text x="600" y="40" text-anchor="middle" class="title">Les grands groupes du vivant — fiche-mémoire</text>
+  <text x="600" y="62" text-anchor="middle" class="subtitle">5 règnes + bactéries/archées + virus (qui n'est PAS un être vivant)</text>
+
+  <!-- Tableau principal -->
+  <g transform="translate(40,90)">
+    <!-- En-tête -->
+    <rect x="0" y="0" width="220" height="40" fill="#1F1F1D"/>
+    <rect x="220" y="0" width="180" height="40" fill="#1F1F1D"/>
+    <rect x="400" y="0" width="180" height="40" fill="#1F1F1D"/>
+    <rect x="580" y="0" width="180" height="40" fill="#1F1F1D"/>
+    <rect x="760" y="0" width="180" height="40" fill="#1F1F1D"/>
+    <rect x="940" y="0" width="180" height="40" fill="#1F1F1D"/>
+    <text x="110" y="25" text-anchor="middle" class="h-cell">Groupe</text>
+    <text x="310" y="25" text-anchor="middle" class="h-cell">Cellules</text>
+    <text x="490" y="25" text-anchor="middle" class="h-cell">Organisation</text>
+    <text x="670" y="25" text-anchor="middle" class="h-cell">Nutrition</text>
+    <text x="850" y="25" text-anchor="middle" class="h-cell">Taille / particularité</text>
+    <text x="1030" y="25" text-anchor="middle" class="h-cell">Exemples</text>
+
+    <!-- Bactéries -->
+    <g transform="translate(0,40)">
+      <rect x="0" y="0" width="220" height="60" fill="#FCEBEB"/>
+      <rect x="220" y="0" width="180" height="60" fill="#FAFAF7"/>
+      <rect x="400" y="0" width="180" height="60" fill="#FAFAF7"/>
+      <rect x="580" y="0" width="180" height="60" fill="#FAFAF7"/>
+      <rect x="760" y="0" width="180" height="60" fill="#FAFAF7"/>
+      <rect x="940" y="0" width="180" height="60" fill="#FAFAF7"/>
+      <text x="14" y="22" font-size="14" font-weight="700" fill="#501313">🦠 BACTÉRIES</text>
+      <text x="14" y="40" font-size="11" fill="#501313">Eubactéries</text>
+      <text x="14" y="54" font-size="10" font-style="italic" fill="#A32D2D">Règne pré-eucaryote</text>
+      <text x="230" y="22" font-size="12" font-weight="700" fill="#1F1F1D">Procaryote</text>
+      <text x="230" y="40" font-size="11" fill="#1F1F1D">pas de noyau</text>
+      <text x="230" y="54" font-size="10" font-style="italic" fill="#4A4A47">pas d'organites mb</text>
+      <text x="410" y="22" font-size="12" fill="#1F1F1D">Unicellulaire</text>
+      <text x="590" y="22" font-size="12" fill="#1F1F1D">Auto- ou</text>
+      <text x="590" y="40" font-size="12" fill="#1F1F1D">hétérotrophe</text>
+      <text x="770" y="22" font-size="12" fill="#1F1F1D">~ 1 μm</text>
+      <text x="770" y="40" font-size="11" fill="#1F1F1D">formes très variées</text>
+      <text x="950" y="22" font-size="12" fill="#1F1F1D">E. coli</text>
+      <text x="950" y="40" font-size="12" fill="#1F1F1D">Cyanobactéries</text>
+    </g>
+
+    <!-- Archées -->
+    <g transform="translate(0,100)">
+      <rect x="0" y="0" width="220" height="60" fill="#FCEBEB"/>
+      <rect x="220" y="0" width="180" height="60" fill="white"/>
+      <rect x="400" y="0" width="180" height="60" fill="white"/>
+      <rect x="580" y="0" width="180" height="60" fill="white"/>
+      <rect x="760" y="0" width="180" height="60" fill="white"/>
+      <rect x="940" y="0" width="180" height="60" fill="white"/>
+      <text x="14" y="22" font-size="14" font-weight="700" fill="#501313">🦠 ARCHÉES</text>
+      <text x="14" y="40" font-size="11" fill="#501313">Archéobactéries</text>
+      <text x="14" y="54" font-size="10" font-style="italic" fill="#A32D2D">Règne distinct (mais procaryote)</text>
+      <text x="230" y="22" font-size="12" font-weight="700" fill="#1F1F1D">Procaryote</text>
+      <text x="230" y="40" font-size="11" fill="#1F1F1D">pas de noyau</text>
+      <text x="410" y="22" font-size="12" fill="#1F1F1D">Unicellulaire</text>
+      <text x="590" y="22" font-size="12" fill="#1F1F1D">Variable</text>
+      <text x="770" y="22" font-size="12" fill="#1F1F1D">~ 1 μm</text>
+      <text x="770" y="40" font-size="11" fill="#1F1F1D">milieux EXTRÊMES</text>
+      <text x="950" y="22" font-size="11" fill="#1F1F1D">sources chaudes</text>
+      <text x="950" y="40" font-size="11" fill="#1F1F1D">geysers, salines</text>
+    </g>
+
+    <!-- Protistes -->
+    <g transform="translate(0,160)">
+      <rect x="0" y="0" width="220" height="60" fill="#E6F1FB"/>
+      <rect x="220" y="0" width="180" height="60" fill="#FAFAF7"/>
+      <rect x="400" y="0" width="180" height="60" fill="#FAFAF7"/>
+      <rect x="580" y="0" width="180" height="60" fill="#FAFAF7"/>
+      <rect x="760" y="0" width="180" height="60" fill="#FAFAF7"/>
+      <rect x="940" y="0" width="180" height="60" fill="#FAFAF7"/>
+      <text x="14" y="22" font-size="14" font-weight="700" fill="#0C447C">🟢 PROTISTES</text>
+      <text x="14" y="40" font-size="11" fill="#0C447C">Algues, paramécies</text>
+      <text x="14" y="54" font-size="10" font-style="italic" fill="#2E75B6">Catégorie « fourre-tout »</text>
+      <text x="230" y="22" font-size="12" font-weight="700" fill="#1F1F1D">Eucaryote</text>
+      <text x="230" y="40" font-size="11" fill="#1F1F1D">noyau présent</text>
+      <text x="410" y="22" font-size="12" fill="#1F1F1D">Uni- ou pluri-</text>
+      <text x="410" y="40" font-size="12" fill="#1F1F1D">cellulaire</text>
+      <text x="590" y="22" font-size="12" fill="#1F1F1D">Auto- ou</text>
+      <text x="590" y="40" font-size="12" fill="#1F1F1D">hétérotrophe</text>
+      <text x="770" y="22" font-size="12" fill="#1F1F1D">Variée</text>
+      <text x="770" y="40" font-size="11" fill="#1F1F1D">simples</text>
+      <text x="950" y="22" font-size="11" fill="#1F1F1D">Algues vertes</text>
+      <text x="950" y="40" font-size="11" fill="#1F1F1D">Paramécies, amibes</text>
+    </g>
+
+    <!-- Champignons (Eumycètes) -->
+    <g transform="translate(0,220)">
+      <rect x="0" y="0" width="220" height="60" fill="#FAEEDA"/>
+      <rect x="220" y="0" width="180" height="60" fill="white"/>
+      <rect x="400" y="0" width="180" height="60" fill="white"/>
+      <rect x="580" y="0" width="180" height="60" fill="white"/>
+      <rect x="760" y="0" width="180" height="60" fill="white"/>
+      <rect x="940" y="0" width="180" height="60" fill="white"/>
+      <text x="14" y="22" font-size="14" font-weight="700" fill="#5C3909">🍄 EUMYCÈTES</text>
+      <text x="14" y="40" font-size="11" fill="#5C3909">(Champignons)</text>
+      <text x="14" y="54" font-size="10" font-style="italic" fill="#BA7517">Décomposeurs</text>
+      <text x="230" y="22" font-size="12" font-weight="700" fill="#1F1F1D">Eucaryote</text>
+      <text x="230" y="40" font-size="11" fill="#1F1F1D">paroi de chitine</text>
+      <text x="410" y="22" font-size="12" fill="#1F1F1D">Pluricellulaire</text>
+      <text x="410" y="40" font-size="11" fill="#1F1F1D">(parfois unicell.)</text>
+      <text x="590" y="22" font-size="12" font-weight="700" fill="#A32D2D">Hétérotrophe</text>
+      <text x="590" y="40" font-size="11" fill="#1F1F1D">par ABSORPTION</text>
+      <text x="590" y="54" font-size="10" font-style="italic" fill="#4A4A47">→ saprophyte</text>
+      <text x="770" y="22" font-size="11" fill="#1F1F1D">filaments (mycélium)</text>
+      <text x="770" y="40" font-size="11" fill="#1F1F1D">PAS de chloroplaste</text>
+      <text x="950" y="22" font-size="11" fill="#1F1F1D">Levures, moisissures</text>
+      <text x="950" y="40" font-size="11" fill="#1F1F1D">Champignons forêt</text>
+    </g>
+
+    <!-- Végétaux -->
+    <g transform="translate(0,280)">
+      <rect x="0" y="0" width="220" height="60" fill="#E1F5EE"/>
+      <rect x="220" y="0" width="180" height="60" fill="#FAFAF7"/>
+      <rect x="400" y="0" width="180" height="60" fill="#FAFAF7"/>
+      <rect x="580" y="0" width="180" height="60" fill="#FAFAF7"/>
+      <rect x="760" y="0" width="180" height="60" fill="#FAFAF7"/>
+      <rect x="940" y="0" width="180" height="60" fill="#FAFAF7"/>
+      <text x="14" y="22" font-size="14" font-weight="700" fill="#04342C">🌿 VÉGÉTAUX</text>
+      <text x="14" y="40" font-size="11" fill="#04342C">Plantes vertes</text>
+      <text x="14" y="54" font-size="10" font-style="italic" fill="#0F6E56">Producteurs primaires</text>
+      <text x="230" y="22" font-size="12" font-weight="700" fill="#1F1F1D">Eucaryote</text>
+      <text x="230" y="40" font-size="11" fill="#1F1F1D">paroi de cellulose</text>
+      <text x="230" y="54" font-size="11" fill="#1F1F1D">+ chloroplastes</text>
+      <text x="410" y="22" font-size="12" fill="#1F1F1D">Pluricellulaire</text>
+      <text x="590" y="22" font-size="12" font-weight="700" fill="#0F6E56">Autotrophe</text>
+      <text x="590" y="40" font-size="11" fill="#1F1F1D">photosynthèse</text>
+      <text x="770" y="22" font-size="11" fill="#1F1F1D">Tissus différenciés</text>
+      <text x="770" y="40" font-size="11" fill="#1F1F1D">vacuole, paroi</text>
+      <text x="950" y="22" font-size="11" fill="#1F1F1D">Mousses, fougères</text>
+      <text x="950" y="40" font-size="11" fill="#1F1F1D">Plantes à fleurs</text>
+    </g>
+
+    <!-- Animaux -->
+    <g transform="translate(0,340)">
+      <rect x="0" y="0" width="220" height="60" fill="#EEEDFE"/>
+      <rect x="220" y="0" width="180" height="60" fill="white"/>
+      <rect x="400" y="0" width="180" height="60" fill="white"/>
+      <rect x="580" y="0" width="180" height="60" fill="white"/>
+      <rect x="760" y="0" width="180" height="60" fill="white"/>
+      <rect x="940" y="0" width="180" height="60" fill="white"/>
+      <text x="14" y="22" font-size="14" font-weight="700" fill="#26215C">🐾 ANIMAUX</text>
+      <text x="14" y="40" font-size="11" fill="#26215C">Métazoaires</text>
+      <text x="14" y="54" font-size="10" font-style="italic" fill="#534AB7">Consommateurs</text>
+      <text x="230" y="22" font-size="12" font-weight="700" fill="#1F1F1D">Eucaryote</text>
+      <text x="230" y="40" font-size="11" fill="#1F1F1D">PAS de paroi</text>
+      <text x="230" y="54" font-size="10" font-style="italic" fill="#4A4A47">membrane plasmique</text>
+      <text x="410" y="22" font-size="12" fill="#1F1F1D">Pluricellulaire</text>
+      <text x="410" y="40" font-size="11" fill="#1F1F1D">(toujours)</text>
+      <text x="590" y="22" font-size="12" font-weight="700" fill="#A32D2D">Hétérotrophe</text>
+      <text x="590" y="40" font-size="11" fill="#1F1F1D">par INGESTION</text>
+      <text x="770" y="22" font-size="11" fill="#1F1F1D">Tissus différenciés</text>
+      <text x="770" y="40" font-size="11" fill="#1F1F1D">mobiles</text>
+      <text x="950" y="22" font-size="11" fill="#1F1F1D">Vertébrés (5%)</text>
+      <text x="950" y="40" font-size="11" fill="#1F1F1D">Arthropodes (80%)</text>
+    </g>
+
+    <!-- VIRUS (séparé) -->
+    <g transform="translate(0,400)">
+      <rect x="0" y="0" width="220" height="80" fill="#1F1F1D"/>
+      <rect x="220" y="0" width="900" height="80" fill="#FAFAF7" stroke="#A32D2D" stroke-width="2"/>
+      <text x="14" y="24" font-size="14" font-weight="700" fill="white">🦠 VIRUS</text>
+      <text x="14" y="44" font-size="11" fill="white" font-style="italic">PAS un être vivant !</text>
+      <text x="14" y="62" font-size="10" fill="#FAEEDA">organisation acellulaire</text>
+      <foreignObject x="234" y="8" width="876" height="68">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:12px; color:#1F1F1D; line-height:1.55;">
+          ⚠ Le virus est une <b>« organisation »</b> (et non un organisme) <b>acellulaire</b> très simple, de taille de l'ordre du <b>nm</b> (1000× plus petit qu'une bactérie).<br/>
+          <b>Parasite obligatoire</b> : il ne peut se reproduire qu'à l'intérieur d'une cellule hôte. Il n'a ni métabolisme, ni mb plasmique, ni ribosomes propres.<br/>
+          <b>📌 Conséquence :</b> les virus ne sont rangés dans <b>AUCUN règne</b> du vivant. Ils sont étudiés en virologie à part entière.
+        </div>
+      </foreignObject>
+    </g>
+
+    <!-- Bordures du tableau -->
+    <g stroke="#1F1F1D" stroke-width="0.6" fill="none">
+      <rect x="0" y="0" width="1120" height="400"/>
+      <line x1="220" y1="0" x2="220" y2="400"/>
+      <line x1="400" y1="0" x2="400" y2="400"/>
+      <line x1="580" y1="0" x2="580" y2="400"/>
+      <line x1="760" y1="0" x2="760" y2="400"/>
+      <line x1="940" y1="0" x2="940" y2="400"/>
+      <line x1="0" y1="100" x2="1120" y2="100"/>
+      <line x1="0" y1="160" x2="1120" y2="160"/>
+      <line x1="0" y1="220" x2="1120" y2="220"/>
+      <line x1="0" y1="280" x2="1120" y2="280"/>
+      <line x1="0" y1="340" x2="1120" y2="340"/>
+    </g>
+  </g>
+
+  <!-- Mnémo bottom -->
+  <g transform="translate(40,610)">
+    <rect width="1120" height="80" rx="14" fill="#EEEDFE" stroke="#534AB7" stroke-width="2"/>
+    <text x="560" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="#534AB7" letter-spacing="0.1em">🧠 MNÉMO TAXINOMIE</text>
+    <text x="560" y="55" text-anchor="middle" font-size="18" font-weight="700" fill="#26215C" font-family="Georgia, serif">« Reste En Classe Ou Fais Grandes Études »</text>
+    <text x="560" y="72" text-anchor="middle" font-size="12" fill="#26215C">Règne · Embranchement · Classe · Ordre · Famille · Genre · Espèce</text>
+  </g>
+</svg>
+
+  </div>
+</section>
+
+<!-- ============ SYNTHÈSE MODULE C ============ -->
+<section class="panel" id="synthese" role="tabpanel">
+  <h2>🎯 Synthèse complète du Module C</h2>
+  <p class="lead">Vue d'ensemble des 3 jours (J19 + J20 + J21). Si tu ne devais retenir QUE ces 3 cartes, tu aurais l'essentiel du Module C.</p>
+
+  <h3>📚 Les 3 piliers du Module C</h3>
+  <div class="synthese-grid">
+    <div class="synthese-card" style="border-color:#0F6E56;">
+      <div class="synthese-num" style="color:#0F6E56;">JOUR 19</div>
+      <div class="synthese-title" style="color:#04342C;">Théories de l'évolution</div>
+      <ul style="color:#04342C;">
+        <li><strong>Fixisme</strong> (pré-1809) : pas d'évolution</li>
+        <li><strong>Lamarck (1809)</strong> : transformisme + caractères acquis ✗</li>
+        <li><strong>Darwin (1859)</strong> : sélection naturelle ✓</li>
+        <li><strong>Néodarwinisme (1930s)</strong> : Darwin + génétique</li>
+        <li><strong>3 sélections</strong> : direct./stable/divers.</li>
+        <li><strong>Sélection sexuelle</strong> (paon, guppys)</li>
+      </ul>
+    </div>
+    <div class="synthese-card" style="border-color:#2E75B6;">
+      <div class="synthese-num" style="color:#2E75B6;">JOUR 20</div>
+      <div class="synthese-title" style="color:#0C447C;">Génétique des populations</div>
+      <ul style="color:#0C447C;">
+        <li><strong>Hardy-Weinberg</strong> : p+q=1, p²+2pq+q²=1</li>
+        <li><strong>5 conditions</strong> : pas mut/flux/sél, grande pop, panmixie</li>
+        <li><strong>4 mécanismes</strong> d'évolution : mut/sél/flux/dérive</li>
+        <li><strong>Dérive</strong> : étranglement vs fondateur</li>
+        <li><strong>Polymorphisme équilibré</strong> (drépanocytose/paludisme)</li>
+        <li><strong>Spéciation</strong> : allopatrique vs sympatrique</li>
+      </ul>
+    </div>
+    <div class="synthese-card" style="border-color:#BA7517;">
+      <div class="synthese-num" style="color:#BA7517;">JOUR 21</div>
+      <div class="synthese-title" style="color:#5C3909;">Origine, histoire, Homme</div>
+      <ul style="color:#5C3909;">
+        <li><strong>Pasteur (1862)</strong> : biogenèse</li>
+        <li><strong>Miller-Urey (1953)</strong> : abiogenèse validée</li>
+        <li><strong>LUCA</strong> · endosymbiose (eucaryotes)</li>
+        <li><strong>Arbres phylogénétiques</strong> + clades</li>
+        <li><strong>5 grandes extinctions</strong> (Permien le pire, Crétacé le plus connu)</li>
+        <li><strong>Lignée humaine</strong> : 7 Ma → H. sapiens (315 000 ans)</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>📅 Frise chronologique unifiée</h3>
+  <div class="callout callout-info">
+    <div class="callout-title"><span class="icon">⏱</span>Toutes les dates du Module C en un coup d'œil</div>
+    <ul style="line-height:1.9;">
+      <li><strong>4,5 Ga</strong> — Formation de la Terre</li>
+      <li><strong>3,8-3,5 Ga</strong> — Conditions favorables à l'apparition de la vie</li>
+      <li><strong>&gt; 2,7 Ga</strong> — 1ères procaryotes · LUCA</li>
+      <li><strong>2-1,8 Ga</strong> — 1ers eucaryotes (endosymbiose)</li>
+      <li><strong>700-600 Ma</strong> — 1ers animaux</li>
+      <li><strong>490 Ma</strong> — 1ers vertébrés (aquatiques)</li>
+      <li><strong>444 Ma</strong> — Extinction Ordovicien (50 %)</li>
+      <li><strong>360 Ma</strong> — Extinction Dévonien (30 %)</li>
+      <li><strong>355 Ma</strong> — 1ers vertébrés terrestres (amphibiens)</li>
+      <li><strong>252 Ma</strong> — Extinction Permien <strong>(60 %, la pire)</strong></li>
+      <li><strong>201 Ma</strong> — Extinction Trias (35 %)</li>
+      <li><strong>66 Ma</strong> — Extinction Crétacé (50 %, dinosaures)</li>
+      <li><strong>7 Ma</strong> — 1ers hominines (Toumaï)</li>
+      <li><strong>4-2 Ma</strong> — Australopithèques (Lucy)</li>
+      <li><strong>2,4 Ma</strong> — Apparition du genre <em>Homo</em></li>
+      <li><strong>315 000 ans</strong> — <em>Homo sapiens</em></li>
+      <li><strong>1862</strong> — Pasteur réfute la génération spontanée</li>
+      <li><strong>1859</strong> — Darwin, <em>L'Origine des espèces</em></li>
+      <li><strong>1809</strong> — Lamarck, transformisme</li>
+      <li><strong>1953</strong> — Miller-Urey valident Oparin-Haldane</li>
+    </ul>
+  </div>
+
+  <h3>🪤 Les 8 grands pièges du Module C</h3>
+  <div class="callout callout-danger">
+    <ol style="margin-left:24px; line-height:2;">
+      <li><strong>Confondre Lamarck et Darwin</strong> (test : individu se modifie ou pop. sélectionnée ?)</li>
+      <li><strong>Oublier « se reproduire »</strong> dans la définition de l'adaptation</li>
+      <li><strong>Confondre fréquence allélique (q) et fréquence génotypique (q²)</strong></li>
+      <li><strong>Confondre flux et dérive</strong> (effets opposés sur la diversité)</li>
+      <li><strong>Confondre allopatrique et sympatrique</strong> (étymologie : allo = autre, sym = ensemble)</li>
+      <li><strong>Penser que la dérive est forte dans les grandes populations</strong> (c'est l'inverse)</li>
+      <li><strong>Mélanger les dates</strong> : Lamarck 1809, Darwin 1859, Pasteur 1862, Néodarwinisme 1930s, Miller-Urey 1953</li>
+      <li><strong>Croire que les virus sont vivants</strong> (ce sont des « organisations » acellulaires, parasites obligatoires)</li>
+    </ol>
+  </div>
+
+  <h3>🧠 Les 5 mnémos à retenir absolument</h3>
+  <div class="callout callout-mnemo">
+    <ul>
+      <li><strong>« LAMA Acquiert · DAR Devient déjà »</strong> → distinguer Lamarck/Darwin</li>
+      <li><strong>« DIRECT · STABLE · DIVERS »</strong> → les 3 sélections (déplace/resserre/dédouble)</li>
+      <li><strong>« MUTATION · FLUX · SÉLECTION · DÉRIVE · NON-PANMIXIE »</strong> → les 5 conditions de H-W</li>
+      <li><strong>« ALLO = ailleurs · SYM = ensemble »</strong> → spéciation</li>
+      <li><strong>« Reste En Classe Ou Fais Grandes Études »</strong> → taxinomie</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ MNÉMOS ============ -->
+<section class="panel" id="mnemos" role="tabpanel">
+  <h2>Astuces mnémotechniques du J21</h2>
+  <p class="lead">5 mnémos spécifiques au J21 + le rappel des grands classiques du Module C.</p>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 1 — Pasteur vs Miller-Urey</div>
+    <div class="formula">PASTEUR ferme · MILLER ouvre</div>
+    <div class="detail">
+      <strong>PASTEUR (1862)</strong> : ferme la porte à la génération spontanée → biogenèse<br>
+      <strong>MILLER-UREY (1953)</strong> : ouvre la porte à l'origine chimique de la vie → abiogenèse<br>
+      <em>Les deux ne se contredisent PAS : la vie ne peut plus naître spontanément aujourd'hui, mais elle a pu naître ainsi à l'origine, dans des conditions très particulières.</em>
+    </div>
+  </div>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 2 — Endosymbiose en 4 étapes</div>
+    <div class="formula">PROCARYOTE → INVAGINATION → MITO → CHLORO</div>
+    <div class="detail">
+      ① Procaryote ancestrale<br>
+      ② Invagination de la membrane → noyau + RE<br>
+      ③ Endosymbiose 1 : bactérie aérobie → MITOCHONDRIE<br>
+      ④ Endosymbiose 2 : cyanobactérie → CHLOROPLASTE (chez les futures plantes)<br>
+      <em>Mitochondrie avant chloroplaste — toutes les cellules eucaryotes ont une mitochondrie, mais seules les plantes ont des chloroplastes.</em>
+    </div>
+  </div>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 3 — Les 5 extinctions dans l'ordre (récent → ancien)</div>
+    <div class="formula">CRÉTACÉ · TRIAS · PERMIEN · DÉVONIEN · ORDOVICIEN</div>
+    <div class="detail">
+      <strong>CRÉTACÉ</strong> (66 Ma, 50 %, dinosaures 🦖) — la plus connue<br>
+      <strong>TRIAS</strong> (201 Ma, 35 %)<br>
+      <strong>PERMIEN</strong> (252 Ma, <strong>60 %, la PIRE</strong>, trilobites)<br>
+      <strong>DÉVONIEN</strong> (360 Ma, 30 %)<br>
+      <strong>ORDOVICIEN</strong> (444 Ma, 50 %) — la plus ancienne<br>
+      <em>Phrase pour mémoriser : « Comment Tellement Plus Disparaître Oh ! »</em>
+    </div>
+  </div>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 4 — Lignée humaine en 3 étapes</div>
+    <div class="formula">HOMININES → AUSTRALO → HOMO</div>
+    <div class="detail">
+      <strong>① 7-4 Ma</strong> : Premiers hominines (Toumaï, Orrorin, Ardipithecus)<br>
+      <strong>② 4,2-2 Ma</strong> : AUSTRALO-pithèques (Lucy, Paranthropus, Kenyanthropus) · VC 400-530 cm³<br>
+      <strong>③ 2,4 Ma → aujourd'hui</strong> : Genre HOMO · VC &gt; 600 cm³ · bipédie EXCLUSIVE<br>
+      <em>H. sapiens : 315 000 ans, seul survivant. ADN identique à 99 % aux chimpanzés. n = 23 chez nous, n = 24 chez les autres hominoïdes.</em>
+    </div>
+  </div>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 5 — Caractères dérivés de H. sapiens</div>
+    <div class="formula">BIPÉDIE → tout le reste</div>
+    <div class="detail">
+      Le caractère dérivé majeur est la <strong>BIPÉDIE PERMANENTE</strong>. Tout le reste en découle :<br>
+      <strong>BASSIN</strong> élargi · <strong>BIPÉDIE</strong> → <strong>TROU OCCIPITAL</strong> avancé (crâne posé sur la colonne) · <strong>COLONNE</strong> en S · <strong>FRONT</strong> haut · <strong>VOLUME CRÂNIEN</strong> 1400 cm³ · <strong>MÂCHOIRES</strong> légères · <strong>DENTS</strong> petites + émail épais.<br>
+      <em>Bonus : pas de pouce opposable au pied (contrairement aux autres primates).</em>
+    </div>
+  </div>
+
+  <div class="mnemo-big" style="border-color:#A32D2D; background:linear-gradient(135deg,#FCEBEB 0%, #F4E0E0 100%);">
+    <div class="label" style="color:#A32D2D;">Mnémo bonus — Out of Africa = la bonne hypothèse</div>
+    <div class="formula" style="color:#A32D2D;">DIVERSITÉ MAX EN AFRIQUE</div>
+    <div class="detail" style="color:#501313;">
+      L'argument-massue en faveur d'« Out of Africa » : la <strong>diversité génétique humaine est maximale en Afrique</strong>, et plus faible partout ailleurs.<br>
+      <em>Pourquoi ? La dérive génétique (effet fondateur) lors des migrations a réduit la diversité hors d'Afrique. Plus on s'éloigne de l'Afrique, moins il y a de diversité génétique chez l'humain.</em><br>
+      Conclusion : l'Afrique est le berceau de H. sapiens.
+    </div>
+  </div>
+</section>
+
+<!-- ============ FLASHCARDS ============ -->
+<section class="panel" id="flashcards" role="tabpanel">
+  <h2>Flashcards — clique pour retourner</h2>
+  <p class="lead">25 flashcards pour ancrer le J21. Tags Anki suggérés : <code>Module-C::OrigineVie</code>, <code>Module-C::Phylo</code>, <code>Module-C::Homme</code>.</p>
+  <div class="flashcard-grid" id="flashcardGrid"></div>
+</section>
+
+<!-- ============ PLAN DU JOUR ============ -->
+<section class="panel" id="plan" role="tabpanel">
+  <h2>Plan du jour — méthode 3R + bouclage Module C</h2>
+  <p class="lead">Découpage en 3 blocs + temps dédié à la consolidation des 3 jours du Module C.</p>
+
+  <div class="blocs">
+    <div class="bloc bloc-a">
+      <div class="bloc-time">Bloc A · 2 h · Découverte</div>
+      <h3>Cours + vidéo + schémas</h3>
+      <ul>
+        <li>Lire l'onglet "Cours" en entier (50 min)</li>
+        <li>Vidéos YouTube : Pasteur, Miller-Urey, lignée humaine (20 min)</li>
+        <li>Re-dessiner schéma 2 (frise + endosymbiose) (25 min)</li>
+        <li>Re-dessiner schéma 4 (lignée humaine) (25 min)</li>
+      </ul>
+    </div>
+    <div class="bloc bloc-b">
+      <div class="bloc-time">Bloc B · 1 h 30 · Mémorisation</div>
+      <h3>Flashcards + dates</h3>
+      <ul>
+        <li>Créer 25 cartes Anki (40 min)</li>
+        <li>Récitation à voix haute des dates clés (20 min)</li>
+        <li>Récitation des 5 mnémos du J21 (15 min)</li>
+        <li>Auto-test sur les 5 grandes extinctions (15 min)</li>
+      </ul>
+    </div>
+    <div class="bloc bloc-c">
+      <div class="bloc-time">Bloc C · 1–2 h · Bouclage Module C</div>
+      <h3>QCM + révision croisée</h3>
+      <ul>
+        <li>QCM J21 — 15 questions (45 min)</li>
+        <li>Correction et compréhension des erreurs (30 min)</li>
+        <li>Re-faire les QCM J19 et J20 ratés (30 min)</li>
+        <li>Synthèse Module C : tableau récap des 3 jours (15 min)</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 style="margin-top:40px;">📺 Vidéos YouTube recommandées</h2>
+  <div class="video-grid">
+    <a href="https://www.youtube.com/results?search_query=pasteur+exp%C3%A9rience+col+de+cygne+g%C3%A9n%C3%A9ration+spontan%C3%A9e" target="_blank" class="video-card">
+      <div class="video-thumb">▶</div>
+      <div>
+        <div class="video-title">Recherche : « Pasteur expérience col de cygne »</div>
+        <div class="video-meta">Animation pédagogique de l'expérience</div>
+      </div>
+    </a>
+    <a href="https://www.youtube.com/results?search_query=miller+urey+exp%C3%A9rience+abiogen%C3%A8se" target="_blank" class="video-card">
+      <div class="video-thumb">▶</div>
+      <div>
+        <div class="video-title">Recherche : « Miller Urey expérience »</div>
+        <div class="video-meta">Le dispositif expérimental expliqué</div>
+      </div>
+    </a>
+    <a href="https://www.youtube.com/results?search_query=endosymbiose+mitochondrie+chloroplaste+%C3%A9volution" target="_blank" class="video-card">
+      <div class="video-thumb">▶</div>
+      <div>
+        <div class="video-title">Recherche : « endosymbiose mitochondrie chloroplaste »</div>
+        <div class="video-meta">L'origine des cellules eucaryotes</div>
+      </div>
+    </a>
+    <a href="https://www.youtube.com/results?search_query=%C3%A9volution+homme+lign%C3%A9e+hominid%C3%A9s+sapiens" target="_blank" class="video-card">
+      <div class="video-thumb">▶</div>
+      <div>
+        <div class="video-title">Recherche : « évolution homme lignée hominidés »</div>
+        <div class="video-meta">De Lucy à Homo sapiens</div>
+      </div>
+    </a>
+  </div>
+
+  <div class="callout callout-danger" style="margin-top:24px;">
+    <div class="callout-title"><span class="icon">⚡</span>Stratégie ARES (-0,33 par mauvaise réponse)</div>
+    <ul>
+      <li>Pour ce J21 : <strong>les dates précises sont des pièges</strong> — pas besoin d'être au million d'années près, mais distinguer Ga/Ma et l'ordre relatif est essentiel</li>
+      <li>Permien (-252 Ma) = la PIRE extinction (60 %), Crétacé (-66 Ma) = la plus CONNUE (dinosaures)</li>
+      <li>Pasteur = biogenèse (1862), Miller-Urey = abiogenèse (1953) — les deux ne se contredisent pas</li>
+      <li>Les <strong>virus ne sont pas vivants</strong> — ils ne font partie d'AUCUN règne</li>
+      <li>Endosymbiose : la mitochondrie vient AVANT le chloroplaste dans l'évolution</li>
+    </ul>
+  </div>
+
+  <div style="text-align:center; margin-top:40px;">
+    <a href="J21_QCM_Interactif.html" style="display:inline-block; padding:14px 28px; background:var(--mnemo); color:white; text-decoration:none; border-radius:var(--radius-sm); font-weight:600;">🎯 Lancer le QCM →</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  J21 — Bouclage Module C · Origine de la vie · Phylogénie · Évolution de l'Homme · Concours ARES 2026
+</footer>
+
+<script>
+const tabBtns = document.querySelectorAll('.tab-btn');
+const panels = document.querySelectorAll('.panel');
+tabBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const target = btn.dataset.tab;
+    tabBtns.forEach(b => b.classList.toggle('active', b === btn));
+    panels.forEach(p => p.classList.toggle('active', p.id === target));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+
+const flashcards = [
+  ["Date et auteur de l'expérience contre la génération spontanée", "Pasteur, 1862. Réfute définitivement la génération spontanée avec son ballon à col de cygne."],
+  ["Définition de la biogenèse", "Tout être vivant provient d'un autre être vivant. Conclusion de Pasteur (1862)."],
+  ["Hypothèse Oparin-Haldane et date", "1920 — Hypothèse de l'abiogenèse originelle : les conditions très particulières de la Terre primitive ont permis l'apparition de la vie à partir du monde minéral."],
+  ["Date et résultat de l'expérience Miller-Urey", "1953 — En reproduisant les conditions de la Terre il y a 3,8-3,5 Ga (CH₄, NH₃, H₂, vapeur d'eau, décharges électriques), Miller et Urey obtiennent en quelques jours/semaines des molécules organiques simples : acides aminés, bases azotées, sucres."],
+  ["Schéma de l'abiogenèse", "Matière inorganique → matière organique → protobionte → cellule"],
+  ["3 hypothèses complémentaires de l'origine des molécules organiques", "① Origine extraterrestre (météorites)<br>② Sources hydrothermales sous-marines (catalyse fer)<br>③ Mares de boues argileuses (catalyse métallique)"],
+  ["Apparition des premières procaryotes", "Plus de 2,7 Ga, dans l'océan"],
+  ["Qu'est-ce que LUCA ?", "Last Universal Common Ancestor — ancêtre commun à toute la biodiversité actuelle. Issu de la diversification des premières procaryotes."],
+  ["Apparition des premiers eucaryotes unicellulaires", "Il y a 2 à 1,8 Ga"],
+  ["Les 4 étapes de l'endosymbiose", "① Procaryote ancestrale<br>② Invagination de la membrane → noyau + RE<br>③ Endosymbiose 1 : bactérie aérobie → MITOCHONDRIE<br>④ Endosymbiose 2 : cyanobactérie → CHLOROPLASTE"],
+  ["4 preuves de l'endosymbiose", "① ADN circulaire propre (comme bactéries)<br>② Double membrane<br>③ Division indépendante<br>④ Ribosomes de type bactérien (70S)"],
+  ["Date des premiers animaux", "700-600 Ma (Précambrien tardif)"],
+  ["Date des premiers vertébrés terrestres", "355 Ma — les amphibiens. Avant : poissons (vertébrés aquatiques) à 490 Ma, et arthropodes (premiers terrestres) à 450 Ma."],
+  ["Différence clade monophylétique vs paraphylétique", "Monophylétique = ancêtre + TOUS ses descendants (vrai clade ✓). Paraphylétique = ancêtre + SEULEMENT UNE PARTIE des descendants (ex : 'reptiles' sans les oiseaux ✗)."],
+  ["Différence caractère ancestral vs caractère dérivé", "Ancestral = présent chez l'ancêtre (ex : doigts). Dérivé = apparu après, partagé par certains descendants (ex : pouce opposable)."],
+  ["Combien y a-t-il eu de grandes extinctions ?", "5 grandes extinctions de masse depuis l'apparition de la vie sur Terre."],
+  ["L'extinction la PLUS DESTRUCTIVE et sa date", "Fin du PERMIEN, ~252 Ma. 60 % des familles animales disparues, dont les TRILOBITES."],
+  ["L'extinction des DINOSAURES : date et %", "Fin du CRÉTACÉ, ~66 Ma. 50 % des familles animales. Les dinosaures disparaissent (sauf les oiseaux)."],
+  ["Qu'est-ce qu'une radiation évolutive ?", "Expansion spectaculaire des groupes survivants après une extinction. Ex : mammifères et oiseaux après les dinosaures."],
+  ["Date d'apparition des premiers hominines + 3 genres", "7-4 Ma : Sahelanthropus (Toumaï), Orrorin, Ardipithecus. Caractères mixtes humains/simiens, appartenance à la lignée encore débattue."],
+  ["Australopithèques : date, exemples, volume crânien", "Pliocène, 4,2-2 Ma. Australopithecus (Lucy), Paranthropus, Kenyanthropus. VC 400-530 cm³. Bipèdes mais bras encore arboricoles."],
+  ["Date d'apparition du genre Homo + critères", "2,4 Ma. Critères : VC > 600 cm³, boîte crânienne arrondie, réduction appareil masticateur, BIPÉDIE EXCLUSIVE, petites canines."],
+  ["Date d'apparition d'Homo sapiens", "315 000 ans. Seule espèce du genre Homo encore vivante aujourd'hui."],
+  ["% d'ADN partagé Homme/chimpanzé + nombre de chromosomes", "Plus de 99 % d'ADN identique. Mais n = 23 chez l'Homme, n = 24 chez les autres hominoïdes."],
+  ["3 hypothèses sur l'origine d'H. sapiens", "① Multirégionale (peu plausible) ② Out of Africa (la + soutenue, appuyée par diversité génétique max en Afrique) ③ Réticulée (métissage continu, cohérente avec ADN néanderthalien/dénisovien)"]
+];
+
+const grid = document.getElementById('flashcardGrid');
+flashcards.forEach(([q, a]) => {
+  const card = document.createElement('div');
+  card.className = 'flashcard';
+  card.innerHTML = `
+    <div class="flashcard-inner">
+      <div class="flashcard-face flashcard-front">
+        <span class="flashcard-hint">Question</span>
+        ${q}
+      </div>
+      <div class="flashcard-face flashcard-back">
+        <span class="flashcard-hint">Réponse</span>
+        ${a}
+      </div>
+    </div>`;
+  card.addEventListener('click', () => card.classList.toggle('flipped'));
+  grid.appendChild(card);
+});
+</script>
+</body>
+</html>

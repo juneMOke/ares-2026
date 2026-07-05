@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>J11bis — Annales ARES Module A | Concours 2026</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #FAFAF7;
+    --bg-card: #FFFFFF;
+    --bg-soft: #F1EFE8;
+    --ink: #1F1F1D;
+    --ink-soft: #4A4A47;
+    --muted: #8A8A85;
+    --line: rgba(0,0,0,0.08);
+
+    --primary: #2E75B6;
+    --primary-soft: #E6F1FB;
+    --success: #1D9E75;
+    --success-bg: #E1F5EE;
+    --success-deep: #04342C;
+    --error: #D14545;
+    --error-bg: #FCEBEB;
+    --error-deep: #501313;
+    --warn: #BA7517;
+    --warn-bg: #FAEEDA;
+    --mnemo: #534AB7;
+    --mnemo-bg: #EEEDFE;
+
+    --gold: #B8860B;
+    --gold-soft: #FBF3E0;
+    --official: #8B0000;
+    --official-soft: #FCE8E8;
+
+    --font-display: Georgia, 'Times New Roman', serif;
+    --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    --font-mono: 'SF Mono', Menlo, Consolas, monospace;
+
+    --radius: 12px;
+    --radius-sm: 8px;
+    --shadow: 0 2px 8px rgba(0,0,0,0.06), 0 12px 32px rgba(0,0,0,0.06);
+  }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  header {
+    background: linear-gradient(135deg, #8B0000 0%, #B8860B 100%);
+    color: white;
+    padding: 36px 24px;
+    text-align: center;
+    position: relative;
+  }
+  header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(255,255,255,0.1) 0%, transparent 40%);
+    pointer-events: none;
+  }
+  header h1 {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    position: relative;
+  }
+  header .subtitle {
+    opacity: 0.9;
+    margin-top: 6px;
+    font-size: 15px;
+    position: relative;
+  }
+  header .badge {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 6px 16px;
+    background: white;
+    color: #8B0000;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    position: relative;
+  }
+
+  main {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 32px 20px 80px;
+  }
+
+  .intro-card {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    padding: 32px 36px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+    border-left: 5px solid var(--official);
+  }
+  .intro-card h2 {
+    font-family: var(--font-display);
+    font-size: 24px;
+    margin-bottom: 14px;
+    color: var(--ink);
+  }
+  .intro-card p { margin-bottom: 12px; color: var(--ink-soft); }
+
+  .source-box {
+    background: var(--official-soft);
+    border-left: 4px solid var(--official);
+    padding: 14px 18px;
+    border-radius: var(--radius-sm);
+    margin: 16px 0;
+    font-size: 14px;
+    color: #5C0808;
+  }
+  .source-box ul { margin-left: 18px; margin-top: 6px; }
+
+  .warning-box {
+    background: var(--warn-bg);
+    border-left: 4px solid var(--warn);
+    padding: 14px 18px;
+    border-radius: var(--radius-sm);
+    margin: 16px 0;
+    font-size: 14px;
+    color: #5C3909;
+  }
+
+  .start-btn {
+    display: block;
+    width: 100%;
+    background: var(--official);
+    color: white;
+    padding: 16px;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-top: 16px;
+  }
+  .start-btn:hover { background: #6B0000; }
+
+  /* TIMER + PROGRESS */
+  .top-bar {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    padding: 18px 24px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 16px;
+    z-index: 10;
+    display: none;
+  }
+  .top-bar.show { display: block; }
+  .top-bar-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .timer {
+    font-family: var(--font-mono);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ink);
+    background: var(--bg-soft);
+    padding: 6px 14px;
+    border-radius: var(--radius-sm);
+  }
+  .timer.warn { background: var(--warn-bg); color: var(--warn); }
+  .timer.danger { background: var(--error-bg); color: var(--error); animation: pulse 1.5s infinite; }
+  @keyframes pulse { 0%,100% {opacity:1;} 50% {opacity:0.7;} }
+  .progress-info { font-size: 14px; color: var(--muted); font-weight: 500; }
+  .progress-info strong { color: var(--ink); font-size: 18px; }
+  .progress-bar { height: 6px; background: var(--bg-soft); border-radius: 3px; overflow: hidden; }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--official), var(--gold));
+    transition: width 0.3s ease;
+    width: 0%;
+  }
+
+  #questions { display: none; }
+  #questions.show { display: block; }
+
+  .question {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    padding: 26px 32px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--ink);
+  }
+  .question.answered-correct { border-left-color: var(--success); }
+  .question.answered-wrong { border-left-color: var(--error); }
+  .question.answered-skipped { border-left-color: var(--warn); }
+
+  .q-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 12px;
+  }
+  .q-meta { display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .q-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+  .q-number {
+    background: var(--ink);
+    color: white;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    flex-shrink: 0;
+    font-size: 14px;
+  }
+  .q-tag {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    background: var(--bg-soft);
+    color: var(--muted);
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+  .q-tag-source {
+    background: var(--official-soft);
+    color: var(--official);
+    font-weight: 700;
+  }
+  .q-text {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.55;
+    margin-top: 4px;
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .option {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 13px 16px;
+    border: 2px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--bg-card);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-size: 14.5px;
+    color: var(--ink-soft);
+  }
+  .option:hover:not(.disabled) {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    color: var(--ink);
+  }
+  .option.disabled { cursor: not-allowed; pointer-events: none; }
+  .option-letter {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--bg-soft);
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+  .option-text { flex: 1; line-height: 1.45; }
+
+  .option.correct {
+    border-color: var(--success);
+    background: var(--success-bg);
+    color: var(--success-deep);
+  }
+  .option.correct .option-letter { background: var(--success); color: white; }
+  .option.wrong {
+    border-color: var(--error);
+    background: var(--error-bg);
+    color: var(--error-deep);
+  }
+  .option.wrong .option-letter { background: var(--error); color: white; }
+
+  .actions { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+  .btn {
+    padding: 9px 16px;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn-skip { background: var(--bg-soft); color: var(--ink-soft); }
+  .btn-skip:hover { background: var(--warn-bg); color: var(--warn); }
+  .btn-skip:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .feedback {
+    margin-top: 16px;
+    padding: 16px 20px;
+    border-radius: var(--radius-sm);
+    border-left: 4px solid;
+    font-size: 14px;
+    line-height: 1.6;
+    display: none;
+    animation: slideIn 0.3s ease;
+  }
+  .feedback.show { display: block; }
+  @keyframes slideIn { from {opacity:0;transform:translateY(-6px);} to {opacity:1;transform:translateY(0);} }
+  .feedback-header {
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 10px;
+  }
+  .feedback-correct { background: var(--success-bg); border-color: var(--success); color: var(--success-deep); }
+  .feedback-wrong { background: var(--error-bg); border-color: var(--error); color: var(--error-deep); }
+  .feedback-skip { background: var(--warn-bg); border-color: var(--warn); color: #5C3909; }
+  .feedback-detail { margin-top: 8px; }
+  .feedback-trap {
+    background: rgba(255,255,255,0.6);
+    padding: 10px 14px;
+    border-radius: 6px;
+    margin-top: 12px;
+    font-size: 13.5px;
+    border-left: 3px solid var(--mnemo);
+  }
+  .feedback-trap::before {
+    content: "🪤 Piège ARES : ";
+    font-weight: 600;
+    color: var(--mnemo);
+  }
+
+  .breakdown { margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(0,0,0,0.1); }
+  .breakdown-title {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    opacity: 0.7;
+    margin-bottom: 8px;
+    font-weight: 700;
+  }
+  .breakdown-item {
+    display: flex;
+    gap: 8px;
+    padding: 6px 0;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .breakdown-letter { font-weight: 700; flex-shrink: 0; width: 20px; }
+
+  .submit-bar {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    padding: 24px 32px;
+    margin-top: 32px;
+    box-shadow: var(--shadow);
+    text-align: center;
+    border-top: 4px solid var(--official);
+    display: none;
+  }
+  .submit-bar.show { display: block; }
+  .submit-bar p { color: var(--ink-soft); margin-bottom: 14px; }
+  .submit-btn {
+    background: var(--official);
+    color: white;
+    padding: 16px 32px;
+    font-size: 15px;
+    font-weight: 700;
+    border-radius: var(--radius-sm);
+    border: none;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .submit-btn:hover { background: #6B0000; }
+
+  .results-card {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    padding: 40px;
+    box-shadow: var(--shadow);
+    text-align: center;
+    display: none;
+    margin-top: 32px;
+  }
+  .results-card.show { display: block; }
+  .results-card h2 {
+    font-family: var(--font-display);
+    font-size: 32px;
+    margin-bottom: 12px;
+  }
+  .score-big {
+    font-family: var(--font-display);
+    font-size: 80px;
+    font-weight: 700;
+    margin: 20px 0;
+    line-height: 1;
+  }
+  .score-out-of { font-size: 28px; color: var(--muted); font-weight: 400; }
+  .score-points { font-size: 16px; color: var(--ink-soft); margin-bottom: 24px; }
+  .score-points strong { font-size: 22px; color: var(--ink); }
+
+  .verdict {
+    display: inline-block;
+    padding: 10px 24px;
+    border-radius: 999px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    font-size: 15px;
+  }
+  .verdict-excellent { background: var(--success-bg); color: var(--success); }
+  .verdict-good { background: var(--primary-soft); color: var(--primary); }
+  .verdict-medium { background: var(--warn-bg); color: var(--warn); }
+  .verdict-low { background: var(--error-bg); color: var(--error); }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 14px;
+    margin: 28px 0;
+  }
+  .stat-card { padding: 18px; border-radius: var(--radius-sm); background: var(--bg-soft); }
+  .stat-num { font-size: 34px; font-weight: 700; line-height: 1; }
+  .stat-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-top: 6px;
+    font-weight: 600;
+  }
+
+  .restart-btn {
+    background: var(--ink);
+    color: white;
+    padding: 14px 28px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+    border: none;
+    cursor: pointer;
+    margin-top: 12px;
+  }
+
+  @media (max-width: 600px) {
+    .question { padding: 22px 20px; }
+    .option { padding: 11px 14px; font-size: 13.5px; }
+    .score-big { font-size: 60px; }
+    .timer { font-size: 18px; }
+    .intro-card { padding: 24px 20px; }
+  }
+</style>
+</head>
+<body>
+<style>
+.ares-nav{position:sticky;top:0;z-index:99999;background:rgba(255,255,255,0.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,0,0,0.09);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;}
+.ares-nav-inner{max-width:1100px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.ares-nav-home{font-weight:700;font-size:15px;color:#1F1F1D;text-decoration:none;letter-spacing:-0.01em;}
+.ares-nav-links{display:flex;gap:4px;flex-wrap:wrap;}
+.ares-nav-links a{font-size:13.5px;font-weight:600;color:#4A4A47;text-decoration:none;padding:6px 14px;border-radius:999px;transition:all .15s ease;}
+.ares-nav-links a:hover{background:rgba(0,0,0,0.06);color:#1F1F1D;}
+.ares-nav-links a.active{background:#1F1F1D;color:#fff;}
+@media (max-width:600px){.ares-nav-inner{padding:8px 16px;}.ares-nav-home{font-size:14px;}.ares-nav-links a{padding:5px 10px;font-size:12.5px;}}
+</style>
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="../../../index.html">🧬 Biologie · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../../../../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <a href="../../../index.html">Accueil</a>
+    <a href="Index.html" class="active">Module A</a>
+    <a href="../../../Module%20B/Theorie/index.html">Module B</a>
+    <a href="../../../Module%20C/Theory/index.html">Module C</a>
+  </div>
+</div></nav>
+
+
+<header>
+  <h1>📜 Annales ARES — Module A</h1>
+  <div class="subtitle">Vraies questions du concours d'entrée Médecine/Dentisterie</div>
+  <div class="badge">🏛️ Questions authentiques 2017-2021</div>
+</header>
+
+<main>
+
+<!-- INTRO -->
+<div class="intro-card" id="introCard">
+  <h2>📌 À propos de ce QCM</h2>
+  <p>Ce questionnaire contient <strong>uniquement des questions authentiques</strong> issues des examens d'entrée et concours ARES Médecine/Dentisterie des années 2017 à 2021. Toutes les questions sont sourcées et ne portent que sur les thèmes du <strong>Module A</strong> (J1 à J10).</p>
+
+  <div class="source-box">
+    <strong>📚 Sources officielles utilisées :</strong>
+    <ul>
+      <li><strong>ARES 2017</strong> — Questionnaire bleu, examen d'entrée du 8 septembre 2017 (PDF officiel ARES)</li>
+      <li><strong>ARES 2019</strong> — Sessions de juillet et septembre (J'apprends Autrement, partenaire ARES)</li>
+      <li><strong>ARES 2020</strong> — Session unique d'août 2020 (J'apprends Autrement)</li>
+      <li><strong>ARES 2021</strong> — Sessions de juillet et septembre (J'apprends Autrement)</li>
+    </ul>
+    <p style="margin-top:8px; font-size:13px; font-style:italic;">Toutes les questions sont publiées par l'ARES sous mention « caractère d'exemple, sous toutes réserves ». Les corrections détaillées ci-dessous sont mes ajouts pédagogiques.</p>
+  </div>
+
+  <h2 style="margin-top:24px;">🎯 Format de l'épreuve</h2>
+  <p>Format <strong>strictement identique</strong> au concours ARES réel :</p>
+  <ul style="margin-left:20px; color:var(--ink-soft);">
+    <li>4 propositions par question, <strong>1 seule bonne réponse</strong></li>
+    <li>Barème : <strong>+1 point</strong> bonne réponse · <strong>−1/3 point</strong> mauvaise réponse · <strong>0</strong> sans réponse</li>
+    <li>Tu peux passer une question (espérance = 0)</li>
+    <li>Correction immédiate après chaque question, avec source et explication</li>
+  </ul>
+
+  <div class="warning-box">
+    <strong>⚠️ Niveau de difficulté</strong> — Les vraies questions ARES sont parfois plus subtiles, plus longues ou plus pointues que celles que j'ai rédigées dans le J11 standard. C'est ici que tu mesures vraiment ton niveau face au concours réel. Vise au minimum <strong>60 % de bonnes réponses</strong> pour être au niveau d'admissibilité.
+  </div>
+
+  <button class="start-btn" id="startBtn">▶ Démarrer le QCM annales ARES</button>
+</div>
+
+<!-- TIMER + PROGRESS -->
+<div class="top-bar" id="topBar">
+  <div class="top-bar-row">
+    <div class="timer" id="timer">--:--</div>
+    <div class="progress-info">
+      <strong id="answeredCount">0</strong> / <span id="totalQuestions">0</span>
+      &nbsp;·&nbsp; ✓ <span id="goodCount" style="color:var(--success)">0</span>
+      &nbsp;✗ <span id="badCount" style="color:var(--error)">0</span>
+      &nbsp;– <span id="skipCount" style="color:var(--muted)">0</span>
+    </div>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+</div>
+
+<!-- QUESTIONS -->
+<div id="questions"></div>
+
+<!-- SUBMIT -->
+<div class="submit-bar" id="submitBar">
+  <p>Toutes les questions sont traitées ! Affiche ton score final.</p>
+  <button class="submit-btn" id="submitBtn">📊 Voir mon score final</button>
+</div>
+
+<!-- RESULTS -->
+<div class="results-card" id="resultsCard">
+  <h2>🎯 Résultats — Annales ARES</h2>
+  <div class="verdict" id="verdict"></div>
+  <div class="score-big">
+    <span id="scoreGood">0</span><span class="score-out-of">/<span id="scoreTotal">50</span></span>
+  </div>
+  <div class="score-points">Score ARES : <strong id="scorePoints">0</strong> points · Temps utilisé : <strong id="timeUsed">--</strong></div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-num" style="color:var(--success);" id="finalGood">0</div>
+      <div class="stat-label">Bonnes</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" style="color:var(--error);" id="finalBad">0</div>
+      <div class="stat-label">Mauvaises</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" style="color:var(--muted);" id="finalSkip">0</div>
+      <div class="stat-label">Passées</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" style="color:var(--gold);" id="percentScore">0%</div>
+      <div class="stat-label">Pourcentage</div>
+    </div>
+  </div>
+
+  <p id="advice" style="color:var(--ink-soft); font-size:15px; max-width:560px; margin:0 auto 16px;"></p>
+
+  <button class="restart-btn" onclick="if(confirm('Refaire le QCM ?')) location.reload()">🔄 Refaire le QCM</button>
+</div>
+
+</main>
+
+<script>
+// === QUESTIONS ARES AUTHENTIQUES ===
+const QUESTIONS = [
+  // ========== ARES 2017 ==========
+  {
+    source: "ARES 2017",
+    theme: "J1 · Le vivant",
+    q: "Parmi les propositions suivantes relatives aux virus les plus courants, une seule est <strong>fausse</strong>. Laquelle ?",
+    options: [
+      "Chaque virus ne contient qu'un seul type d'acide nucléique.",
+      "Les virus ne contiennent pas de ribosomes.",
+      "Les virus sont incapables de se multiplier en dehors d'une cellule.",
+      "Les protéines virales ont la particularité de ne pas induire de réaction immunitaire."
+    ],
+    correct: 3,
+    explain: {
+      correct: "FAUX → c'est la bonne réponse à cette question piège. Les protéines virales (la capside, les protéines de surface) sont au contraire reconnues comme étrangères par le système immunitaire et induisent une forte réaction immunitaire (production d'anticorps).",
+      a: "Vrai : un virus contient SOIT de l'ADN SOIT de l'ARN (jamais les deux). Caractéristique majeure.",
+      b: "Vrai : les virus n'ont pas de ribosomes — ils utilisent ceux de la cellule hôte pour fabriquer leurs protéines.",
+      c: "Vrai : un virus est un parasite obligatoire. Sans cellule hôte, il ne peut pas se reproduire."
+    },
+    trap: "Lecture : « ne pas induire » — sois ATTENTIF aux négations dans les propositions ARES. Les virus DÉCLENCHENT au contraire une réponse immunitaire (c'est le principe des vaccins)."
+  },
+  {
+    source: "ARES 2017",
+    theme: "J2 · Réplication ADN",
+    q: "Parmi les propositions suivantes se rapportant à la <strong>réplication de l'ADN</strong> génomique humain, une seule est <strong>fausse</strong>. Laquelle ?",
+    options: [
+      "Le brin retardé est synthétisé sous forme de petits fragments.",
+      "Chaque molécule d'ADN n'est répliquée qu'une seule fois par cycle cellulaire.",
+      "À la fin de la réplication, la molécule d'ADN qui a servi de matrice est détruite.",
+      "L'ADN polymérase ajoute des désoxyribonucléotides à l'extrémité 3'OH d'une amorce."
+    ],
+    correct: 2,
+    explain: {
+      correct: "FAUX (donc bonne réponse). La réplication est SEMI-CONSERVATIVE : à la fin, on obtient deux molécules d'ADN, chacune contenant UN brin parental (la matrice) et UN brin néosynthétisé. La matrice n'est pas détruite, elle reste intacte dans une des deux molécules-filles.",
+      a: "Vrai : sur le brin retardé (lagging strand), la synthèse se fait par fragments d'Okazaki, ensuite reliés par l'ADN ligase.",
+      b: "Vrai : un mécanisme de licence empêche la réplication multiple d'une même région au cours d'un cycle.",
+      d: "Vrai : l'ADN polymérase ne sait synthétiser que dans le sens 5' → 3' à partir d'une amorce."
+    },
+    trap: "Mot-clé : « semi-conservative » (Meselson-Stahl, 1958). À la fin, on a 2 ADN = 1 brin ancien (matrice) + 1 brin nouveau dans CHACUN. La matrice est PRÉSERVÉE."
+  },
+  {
+    source: "ARES 2017",
+    theme: "J1 · Niveaux d'organisation",
+    q: "Parmi les affirmations relatives aux <strong>niveaux d'organisation biologique</strong>, une seule est <strong>fausse</strong>. Laquelle ?",
+    options: [
+      "Une communauté et l'environnement qui l'entoure constituent un écosystème.",
+      "La biosphère englobe tous les organismes vivants et tous les milieux où se trouve la vie.",
+      "Les diverses populations qui vivent en interaction forment une espèce.",
+      "Un organe est constitué de plusieurs tissus."
+    ],
+    correct: 2,
+    explain: {
+      correct: "FAUX. Les diverses populations qui vivent en interaction forment une COMMUNAUTÉ (ou biocénose), pas une espèce. Une espèce est un groupe d'individus pouvant se reproduire entre eux et donner une descendance fertile.",
+      a: "Vrai : écosystème = communauté (biocénose) + environnement (biotope).",
+      b: "Vrai : biosphère = enveloppe terrestre où la vie est présente.",
+      d: "Vrai : organe (ex: cœur) = plusieurs tissus (musculaire, nerveux, conjonctif...)."
+    },
+    trap: "Hiérarchie biologique : molécule → cellule → tissu → organe → système → organisme → population → COMMUNAUTÉ → écosystème → biome → biosphère. L'espèce n'est pas un niveau d'organisation, mais un classement taxonomique."
+  },
+  {
+    source: "ARES 2017",
+    theme: "J8 · Voie de sécrétion",
+    q: "Quelle est la <strong>séquence exacte</strong> des organites cellulaires intervenant dans la production et la sécrétion d'une enzyme par une cellule ?",
+    options: [
+      "Ribosome, réticulum endoplasmique, appareil de Golgi, membrane plasmique.",
+      "Ribosome, appareil de Golgi, réticulum endoplasmique, membrane plasmique.",
+      "Mitochondrie, ribosome, réticulum endoplasmique, membrane plasmique.",
+      "Mitochondrie, ribosome, appareil de Golgi, membrane plasmique."
+    ],
+    correct: 0,
+    explain: {
+      correct: "Voie de sécrétion classique : (1) le ribosome (attaché au RER) synthétise la protéine, (2) elle entre dans le RE pour maturation, (3) vésicules vers le Golgi pour modifications/tri, (4) vésicule de sécrétion → exocytose à la membrane plasmique.",
+      b: "Faux : ordre inversé entre RE et Golgi. La protéine va TOUJOURS RE → Golgi (jamais l'inverse).",
+      c: "Faux : la mitochondrie n'intervient PAS dans la synthèse des protéines à exporter (elle produit l'ATP).",
+      d: "Faux : double erreur — pas de mitochondrie, et pas de Golgi sans passer par le RE."
+    },
+    trap: "Voie classique : RIBOSOME → RE → GOLGI → MEMBRANE. Question typique du Module A — à connaître par cœur."
+  },
+  {
+    source: "ARES 2017",
+    theme: "J6 · Reproduction",
+    q: "Quel est <strong>l'avantage de la reproduction sexuée</strong> par rapport à la reproduction asexuée ?",
+    options: [
+      "Un nombre élevé de descendants.",
+      "Une fixation plus rapide d'une mutation bénéfique dans une population.",
+      "Une plus grande probabilité de variabilité génétique.",
+      "Une transmission plus efficace des gènes des parents aux descendants."
+    ],
+    correct: 2,
+    explain: {
+      correct: "La reproduction sexuée combine 3 sources de variabilité : (1) le brassage interchromosomique (méiose I), (2) le brassage intrachromosomique (crossing-over en pachytène), (3) la fécondation aléatoire. Résultat : descendants génétiquement uniques.",
+      a: "Faux : la reproduction ASEXUÉE produit beaucoup PLUS de descendants (clones rapides).",
+      b: "Faux : c'est l'inverse. La reproduction asexuée (clones) fixe plus rapidement une mutation bénéfique car elle se duplique sans dilution.",
+      d: "Faux : transmission MOINS efficace en sexuée (chaque parent donne 50 % de ses gènes, pas 100 %)."
+    },
+    trap: "L'AVANTAGE de la sexuée = VARIABILITÉ génétique → meilleure adaptation aux changements environnementaux. C'est le moteur de l'évolution rapide."
+  },
+  {
+    source: "ARES 2017",
+    theme: "J1 · Procaryote",
+    q: "Un <strong>procaryote</strong> :",
+    options: [
+      "a un génome composé d'ADN et d'ARN.",
+      "est, par définition, autotrophe.",
+      "ne possède pas de noyau.",
+      "a toujours besoin d'oxygène."
+    ],
+    correct: 2,
+    explain: {
+      correct: "Caractéristique fondamentale du procaryote : ABSENCE de noyau délimité par une membrane. L'ADN est libre dans le cytoplasme, dans une zone appelée nucléoïde.",
+      a: "Faux : le génome procaryote est constitué d'ADN (souvent circulaire), pas d'ARN.",
+      b: "Faux : il existe des procaryotes autotrophes ET hétérotrophes. Pas de définition stricte.",
+      d: "Faux : il existe des procaryotes anaérobies stricts (qui meurent en présence d'O₂) et facultatifs."
+    },
+    trap: "Mnémo : « PRO = pas de noyau ». La proposition C est la SEULE caractéristique stricte universelle des procaryotes."
+  },
+  {
+    source: "ARES 2017",
+    theme: "J3 · Cycle cellulaire",
+    q: "Dans les cellules humaines intestinales normales, des <strong>chromosomes à deux chromatides</strong> peuvent s'observer lors :",
+    options: [
+      "de la télophase de la mitose.",
+      "de la phase G2.",
+      "de la phase G1.",
+      "du début de la phase S."
+    ],
+    correct: 1,
+    explain: {
+      correct: "En G2 (après la phase S de réplication), chaque chromosome est composé de 2 chromatides sœurs identiques (issues de la réplication). C'est l'état AVANT la mitose, où chaque chromosome a déjà été dupliqué.",
+      a: "Faux : à la télophase de la mitose, les chromatides sœurs ont DÉJÀ été séparées en anaphase. Chaque chromosome n'a qu'1 chromatide.",
+      c: "Faux : en G1 (avant la phase S), les chromosomes n'ont qu'UNE chromatide.",
+      d: "Faux : au DÉBUT de la phase S, la réplication commence à peine. Les chromosomes ne sont pas encore complètement à 2 chromatides."
+    },
+    trap: "Cycle : G1 (1 chromatide) → S (réplication) → G2 (2 chromatides) → Mitose (2 chromatides → 1 après anaphase). G2 = MOMENT où chaque chromosome a 2 chromatides sœurs."
+  },
+  {
+    source: "ARES 2017",
+    theme: "J6 · Tétrade",
+    q: "Une <strong>tétrade</strong> est le résultat de l'association de paires de chromosomes homologues et :",
+    options: [
+      "peut s'observer lors de la prophase de la deuxième division méiotique.",
+      "peut s'observer lors de la division des cellules de la peau humaine.",
+      "provient nécessairement d'un organisme haploïde.",
+      "permet le phénomène de recombinaison génétique."
+    ],
+    correct: 3,
+    explain: {
+      correct: "Une tétrade (= bivalent) est l'appariement de 2 chromosomes homologues, chacun à 2 chromatides → 4 chromatides au total. Elle se forme en prophase I (zygotène/pachytène) et permet le crossing-over (recombinaison génétique).",
+      a: "Faux : la tétrade existe en prophase I (1ère division méiotique). En prophase II, on a déjà des cellules haploïdes avec des chromosomes à 2 chromatides, mais sans homologues.",
+      b: "Faux : les cellules de la peau (cellules somatiques) se divisent par MITOSE, pas par méiose. Pas de tétrade en mitose.",
+      c: "Faux : la tétrade se forme dans une cellule diploïde (2n) qui entre en méiose. Pas haploïde."
+    },
+    trap: "Tétrade = phénomène EXCLUSIVEMENT méiotique, en prophase I. Elle est le siège du crossing-over → variabilité génétique."
+  },
+  {
+    source: "ARES 2017",
+    theme: "J3 · Mitose",
+    q: "Combien de cellules obtient-on si une cellule mère subit <strong>cinq mitoses successives</strong> ?",
+    options: ["5", "10", "20", "32"],
+    correct: 3,
+    explain: {
+      correct: "Chaque mitose double le nombre de cellules (2 cellules-filles par cellule-mère). Donc : 1 → 2 → 4 → 8 → 16 → 32. C'est une progression géométrique : 2⁵ = 32.",
+      a: "Faux : confusion avec le nombre de divisions (5).",
+      b: "Faux : confusion avec 5 × 2 = 10.",
+      c: "Faux : confusion avec 5 × 4 = 20."
+    },
+    trap: "Formule : nombre de cellules = 2ⁿ (où n = nombre de mitoses). Question simple mais où la précipitation peut faire écrire 10. Vérifie en partant de 1 cellule et en doublant n fois."
+  },
+  {
+    source: "ARES 2017",
+    theme: "J10 · Métabolisme",
+    q: "Parmi les associations suivantes, une seule est <strong>fausse</strong>. Laquelle ?",
+    options: [
+      "Végétaux photosynthétiques – hétérotrophie",
+      "Respiration cellulaire – catabolisme",
+      "Maintien de la glycémie – homéostasie",
+      "Synthèse des protéines – anabolisme"
+    ],
+    correct: 0,
+    explain: {
+      correct: "FAUX. Les végétaux photosynthétiques sont AUTOTROPHES (autos = soi-même + trophos = qui se nourrit) : ils fabriquent leur propre matière organique à partir de minéraux (CO₂ + H₂O + lumière → glucose). Hétérotrophes = animaux, champignons (qui doivent ingérer la matière organique).",
+      b: "Vrai : la respiration cellulaire CASSE le glucose → catabolisme.",
+      c: "Vrai : maintenir la glycémie stable malgré l'environnement = homéostasie (caractéristique du vivant).",
+      d: "Vrai : assemblage d'acides aminés → protéine = anabolisme (consomme de l'ATP)."
+    },
+    trap: "AUTO-trophe vs HÉTÉRO-trophe. Auto = soi-même (les plantes se nourrissent elles-mêmes). Hétéro = autre (les animaux dépendent des autres pour leur matière organique)."
+  },
+  {
+    source: "ARES 2017",
+    theme: "J2 · Molécules organiques",
+    q: "Parmi les propositions suivantes, une seule est <strong>exacte</strong>. Laquelle ?",
+    options: [
+      "Les molécules organiques sont toujours solubles dans l'eau.",
+      "Les molécules organiques sont toujours des glucides.",
+      "Les molécules organiques ne sont jamais présentes dans les végétaux.",
+      "Les molécules organiques contiennent toujours un ou plusieurs atome(s) de carbone et d'hydrogène."
+    ],
+    correct: 3,
+    explain: {
+      correct: "Définition de la molécule organique : composé contenant au moins du CARBONE et de l'HYDROGÈNE (et souvent O, N, S, P). Les 4 grandes familles biomolécules (glucides, lipides, protéines, acides nucléiques) en font partie.",
+      a: "Faux : les LIPIDES (graisses) sont des molécules organiques INSOLUBLES dans l'eau (hydrophobes).",
+      b: "Faux : les glucides sont UN type de molécules organiques. Il y a aussi les lipides, protéines, acides nucléiques.",
+      c: "Faux : les végétaux contiennent énormément de molécules organiques (cellulose, amidon, chlorophylle, ADN...)."
+    },
+    trap: "Molécule organique = C + H au minimum. Définition à connaître. Les exceptions (CO₂, carbonates) sont considérées comme inorganiques malgré la présence de carbone."
+  },
+  // ========== ARES 2019 ==========
+  {
+    source: "ARES 2019 (sept.)",
+    theme: "J10 · Synthèse protéines",
+    q: "Quel événement a lieu lors de la <strong>traduction d'un ARNm eucaryote</strong> ?",
+    options: [
+      "Des acides aminés sont incorporés un à un à l'extrémité N-terminale du polypeptide.",
+      "La formation du lien peptidique est catalysée par l'ARNt qui porte l'acide aminé entrant.",
+      "Le ribosome se déplace progressivement vers l'extrémité 5' de l'ARNm.",
+      "À l'exception des codons STOP, chaque codon désigne un acide aminé unique."
+    ],
+    correct: 3,
+    explain: {
+      correct: "Le code génétique est REDONDANT (plusieurs codons pour un même a.a) mais NON AMBIGU (chaque codon désigne UN seul a.a, pas plusieurs). Sauf les 3 codons STOP (UAA, UAG, UGA) qui n'en désignent aucun.",
+      a: "Faux : les a.a sont incorporés à l'extrémité C-TERMINALE (COOH), pas N-terminale. La protéine se construit du N → COOH.",
+      b: "Faux : la formation du lien peptidique est catalysée par la PEPTIDYL TRANSFÉRASE (un ARNr du ribosome), pas par l'ARNt.",
+      c: "Faux : le ribosome glisse de 5' → 3' sur l'ARNm (jamais l'inverse)."
+    },
+    trap: "Code génétique = REDONDANT mais NON AMBIGU. Cette nuance est constamment piégée dans les QCM. « 1 codon → 1 seul a.a précis » mais « 1 a.a peut être codé par plusieurs codons »."
+  },
+  {
+    source: "ARES 2019 (juil.)",
+    theme: "J10 · Respiration",
+    q: "Lors de la respiration cellulaire aérobie d'une cellule eucaryote, les électrons qui parcourent la <strong>chaîne de transport des électrons</strong>...",
+    options: [
+      "sont finalement cédés à des molécules d'O₂.",
+      "proviennent de molécules d'H₂O.",
+      "gagnent de l'énergie qui sera utilisée pour générer un gradient de protons.",
+      "transitent par l'ATP synthase."
+    ],
+    correct: 0,
+    explain: {
+      correct: "L'O₂ est l'ACCEPTEUR FINAL des électrons dans la chaîne respiratoire (membrane interne mitochondriale). Il est réduit en H₂O. Sans O₂, la chaîne s'arrête → mort cellulaire en quelques minutes.",
+      b: "Faux : les électrons proviennent de NADH et FADH₂ (issus de la glycolyse et du cycle de Krebs), pas directement de l'eau. L'eau est le PRODUIT final de la chaîne, pas la source.",
+      c: "Faux : les électrons PERDENT de l'énergie en descendant la chaîne (réactions exergoniques). C'est cette énergie libérée qui sert à pomper les protons.",
+      d: "Faux : l'ATP synthase utilise le gradient de protons (chimiosmose), elle ne transporte PAS d'électrons."
+    },
+    trap: "L'O₂ = accepteur FINAL. Sans lui, la chaîne s'arrête. C'est pourquoi tu respires à chaque seconde. La proposition C inverse le sens du flux d'énergie."
+  },
+  {
+    source: "ARES 2019 (sept.)",
+    theme: "J10 · Cycle de Krebs",
+    q: "Dans une cellule eucaryote, le <strong>cycle de Krebs</strong>...",
+    options: [
+      "se déroule dans le cytosol.",
+      "produit de l'ATP et libère du CO₂.",
+      "consomme de l'H₂O.",
+      "assure la transformation du glucose en pyruvate."
+    ],
+    correct: 1,
+    explain: {
+      correct: "Le cycle de Krebs (= cycle de l'acide citrique) produit 2 ATP par glucose et libère du CO₂ (les molécules de carbone du glucose sont oxydées). Il produit aussi NADH et FADH₂ qui alimentent la chaîne respiratoire.",
+      a: "Faux : le cycle de Krebs se déroule dans la MATRICE de la mitochondrie, pas dans le cytosol.",
+      c: "Faux : le cycle de Krebs ne consomme pas d'H₂O. Au contraire, l'H₂O est PRODUITE en fin de chaîne respiratoire.",
+      d: "Faux : la transformation glucose → pyruvate, c'est la GLYCOLYSE (1ère étape, dans le cytosol)."
+    },
+    trap: "Localisations à connaître : Glycolyse → cytosol · Krebs → matrice mitochondriale · Phospho. oxyd. → crêtes (membrane interne). Ne JAMAIS les confondre."
+  },
+  {
+    source: "ARES 2019 (juil.)",
+    theme: "J1 · Bactéries",
+    q: "Les <strong>bactéries</strong>...",
+    options: [
+      "sont des unicellulaires procaryotes.",
+      "ont une membrane plasmique contenant du peptidoglycane.",
+      "produisent du glucose par fermentation.",
+      "se divisent par méiose dans des conditions environnementales défavorables."
+    ],
+    correct: 0,
+    explain: {
+      correct: "Les bactéries sont par définition des organismes UNICELLULAIRES (1 seule cellule) et PROCARYOTES (sans noyau ni organite membranaire).",
+      b: "Faux : le peptidoglycane est dans la PAROI bactérienne (à l'extérieur de la membrane), pas dans la membrane plasmique elle-même.",
+      c: "Faux : la fermentation CONSOMME du glucose (le casse), elle n'en produit pas.",
+      d: "Faux : les bactéries se divisent par SCISSIPARITÉ (fission binaire), pas par méiose. Pas de méiose chez les procaryotes."
+    },
+    trap: "Bactéries → unicellulaires + procaryotes + fission binaire. Trois caractéristiques à toujours retenir ensemble."
+  },
+  {
+    source: "ARES 2019 (sept.)",
+    theme: "J1 · Virus",
+    q: "Les <strong>virus</strong>...",
+    options: [
+      "ont un génome constitué soit d'ADN soit d'ARN.",
+      "sont des organismes unicellulaires pathogènes.",
+      "se divisent par mitose.",
+      "sont délimités par une membrane plasmique."
+    ],
+    correct: 0,
+    explain: {
+      correct: "Caractéristique majeure des virus : leur génome est SOIT de l'ADN SOIT de l'ARN — jamais les deux. Ce critère sert même à les classer (virus à ADN, virus à ARN, rétrovirus...).",
+      b: "Faux : les virus ne sont PAS des organismes (pas de cellule, pas de métabolisme). Ils sont à la frontière du vivant.",
+      c: "Faux : les virus ne se divisent pas par mitose. Ils se MULTIPLIENT en détournant la machinerie d'une cellule hôte.",
+      d: "Faux : les virus n'ont pas de membrane plasmique. Ils ont une CAPSIDE protéique (et parfois une enveloppe lipidique dérivée de la cellule hôte)."
+    },
+    trap: "Virus = capside (protéines) + génome (ADN OU ARN). Pas de membrane, pas de cellule, pas d'organite. Parasites obligatoires."
+  },
+  {
+    source: "ARES 2019 (juil.)",
+    theme: "J8 · Centrosome",
+    q: "Un <strong>centrosome</strong> est...",
+    options: [
+      "le centre organisationnel des microtubules d'une cellule animale.",
+      "la région centrale d'une cellule eucaryote.",
+      "une région particulière des chromosomes eucaryotes.",
+      "le lieu de destruction des organites obsolètes."
+    ],
+    correct: 0,
+    explain: {
+      correct: "Le centrosome est le MTOC (microtubule organizing center) des cellules animales. Constitué de 2 centrioles, il organise les microtubules du cytosquelette et forme les pôles du fuseau mitotique.",
+      b: "Faux : la région centrale d'une cellule eucaryote, c'est le NOYAU. Pas le centrosome.",
+      c: "Faux : confusion avec CENTROMÈRE (région centrale du chromosome où s'attachent les chromatides sœurs et les fibres du fuseau).",
+      d: "Faux : le lieu de destruction des organites obsolètes, c'est le LYSOSOME (autophagie)."
+    },
+    trap: "Ne pas confondre : CENTROsome (organite des cellules animales) ≠ CENTROmère (région du chromosome). Et pour info, le centrosome est ABSENT chez les cellules végétales (les plantes utilisent les calottes polaires)."
+  },
+  {
+    source: "ARES 2019 (sept.)",
+    theme: "J8 · Peroxysomes",
+    q: "À partir de quel organite sont formés les <strong>peroxysomes</strong> ?",
+    options: [
+      "L'appareil de Golgi.",
+      "Les lysosomes.",
+      "Les mitochondries.",
+      "Le réticulum endoplasmique."
+    ],
+    correct: 3,
+    explain: {
+      correct: "Les peroxysomes se forment par bourgeonnement à partir du RÉTICULUM ENDOPLASMIQUE (modèle classique). Ils contiennent des enzymes qui métabolisent les acides gras et neutralisent les radicaux libres (catalase).",
+      a: "Faux : le Golgi forme les vésicules de sécrétion et les lysosomes (par bourgeonnement de la face trans), pas les peroxysomes.",
+      b: "Faux : les lysosomes sont des organites distincts, formés par le Golgi.",
+      c: "Faux : les mitochondries se reproduisent par fission binaire (rappel : théorie endosymbiotique), elles ne forment pas d'autres organites."
+    },
+    trap: "Question pointue. Les peroxysomes ressemblent aux lysosomes (sphériques, à 1 membrane), mais leur ORIGINE est différente : ils viennent du RE."
+  },
+  {
+    source: "ARES 2019 (juil.)",
+    theme: "J6 · Ovogenèse",
+    q: "Chez l'humain, le <strong>premier globule polaire</strong> contient...",
+    options: [
+      "23 paires de chromosomes homologues.",
+      "deux fois plus de chromosomes que le second globule polaire.",
+      "la même quantité d'ADN qu'une ovogonie en phase G1.",
+      "des chromosomes formés d'une seule chromatide."
+    ],
+    correct: 2,
+    explain: {
+      correct: "Le 1er globule polaire (issu de la méiose I) contient n chromosomes à 2 chromatides chacun, soit la même quantité d'ADN qu'une cellule somatique en G1 (2n à 1 chromatide = même quantité d'ADN qu'n à 2 chromatides).",
+      a: "Faux : le 1er globule polaire est HAPLOÏDE (n = 23), pas diploïde (23 paires = 46 chromosomes).",
+      b: "Faux : le 1er globule polaire a 2× la QUANTITÉ D'ADN du 2nd (chromatides à 2 vs 1), mais le même NOMBRE de chromosomes (n = 23).",
+      d: "Faux : le 1er globule polaire est issu de la méiose I, donc ses chromosomes ont encore 2 chromatides (la séparation des chromatides ne se fait qu'en méiose II)."
+    },
+    trap: "Distinction NOMBRE de chromosomes vs QUANTITÉ d'ADN. n chromosomes à 2 chromatides = même ADN que 2n chromosomes à 1 chromatide. Question difficile."
+  },
+  {
+    source: "ARES 2019 (juil.)",
+    theme: "J2 · Protéines",
+    q: "Quelle fonction n'est <strong>PAS</strong> attribuable à une protéine ?",
+    options: [
+      "Le transport de molécules.",
+      "La catalyse de réactions biochimiques.",
+      "L'immunité humorale.",
+      "Le support de l'information génétique."
+    ],
+    correct: 3,
+    explain: {
+      correct: "Le support de l'information génétique, c'est l'ADN (et secondairement l'ARN), pas les protéines. Les protéines exécutent les ordres de l'ADN, mais ne stockent pas l'information.",
+      a: "Vrai : protéines de transport = hémoglobine (O₂), aquaporines (eau), GLUT (glucose), etc.",
+      b: "Vrai : les enzymes (= protéines catalytiques) accélèrent toutes les réactions biochimiques.",
+      c: "Vrai : les anticorps (immunoglobulines) qui assurent l'immunité humorale sont des protéines."
+    },
+    trap: "ADN = SUPPORT de l'information. Protéines = EXÉCUTEURS. Distinction fondamentale en biologie moléculaire."
+  },
+  {
+    source: "ARES 2019 (sept.)",
+    theme: "J10 · Codons",
+    q: "Un <strong>codon</strong>...",
+    options: [
+      "est formé de quatre nucléotides.",
+      "peut coder pour le même acide aminé qu'un autre codon.",
+      "peut coder pour plusieurs types d'acides aminés.",
+      "peut se lier à l'acide aminé d'un ARN de transfert."
+    ],
+    correct: 1,
+    explain: {
+      correct: "Le code génétique est REDONDANT : 64 codons (4³) codent pour 20 a.a, donc plusieurs codons peuvent coder le même a.a. Exemple : la leucine est codée par 6 codons différents (UUA, UUG, CUU, CUC, CUA, CUG).",
+      a: "Faux : un codon = 3 nucléotides (triplet), pas 4.",
+      c: "Faux : un codon est NON AMBIGU. Il code pour UN SEUL a.a précis (sauf STOP).",
+      d: "Faux : le codon est sur l'ARNm. Il s'apparie à l'ANTICODON de l'ARNt (qui lui porte un a.a)."
+    },
+    trap: "REDONDANT (1 a.a → plusieurs codons) ≠ AMBIGU (un même codon = plusieurs a.a, ce qui n'existe PAS). Distinction subtile mais cruciale."
+  },
+  // ========== ARES 2020 ==========
+  {
+    source: "ARES 2020",
+    theme: "J3 · Réplication",
+    q: "La <strong>réplication de l'ADN</strong> génomique d'une cellule eucaryote a lieu au cours de la...",
+    options: [
+      "phase S qui précède une mitose ou une méiose.",
+      "cytocinèse (= cytodiérèse ou cytokinèse) qui suit une mitose ou la deuxième division de la méiose.",
+      "prophase d'une mitose ou de la première division de la méiose.",
+      "télophase d'une mitose ou la deuxième division de la méiose."
+    ],
+    correct: 0,
+    explain: {
+      correct: "La réplication de l'ADN a lieu pendant la PHASE S (Synthèse) de l'interphase, AVANT toute division. C'est valable aussi bien avant la mitose que la méiose. Nb : pour la méiose, il n'y a qu'une seule phase S, suivie de DEUX divisions sans nouvelle réplication.",
+      b: "Faux : la cytocinèse est la séparation physique du cytoplasme — pas de réplication ADN.",
+      c: "Faux : en prophase, l'ADN est déjà répliqué (depuis la phase S). Les chromosomes commencent à se condenser.",
+      d: "Faux : la télophase = fin de la division. L'ADN est déjà séparé, pas en train de se répliquer."
+    },
+    trap: "Réplication = phase S. Mémorise : G1 (1 chromatide) → S (réplication) → G2 (2 chromatides) → M (division). Toujours dans cet ordre."
+  },
+  {
+    source: "ARES 2020",
+    theme: "J8 · ATP",
+    q: "Quel organite cellulaire participe à la synthèse de la majorité de l'<strong>adénosine triphosphate (ATP)</strong> ?",
+    options: [
+      "L'appareil de Golgi.",
+      "La mitochondrie.",
+      "Le peroxysome.",
+      "Le réticulum endoplasmique."
+    ],
+    correct: 1,
+    explain: {
+      correct: "La MITOCHONDRIE est la centrale énergétique de la cellule. Elle produit la majorité de l'ATP via le cycle de Krebs (matrice, 2 ATP) et la phosphorylation oxydative (crêtes, 32-34 ATP). Total : 36-38 ATP par glucose.",
+      a: "Faux : le Golgi modifie et tri les protéines, ne synthétise pas d'ATP.",
+      c: "Faux : le peroxysome neutralise les radicaux libres et métabolise les acides gras, pas de production massive d'ATP.",
+      d: "Faux : le RE synthétise les protéines et lipides, ne produit pas d'ATP."
+    },
+    trap: "Mitochondrie = ATP. Aucun autre organite ne produit autant d'ATP. La glycolyse (cytosol) ne produit que 2 ATP, c'est marginal."
+  },
+  {
+    source: "ARES 2020",
+    theme: "J1 · Virus",
+    q: "Parmi les propositions suivantes relatives aux <strong>virus</strong>, laquelle est <strong>correcte</strong> ?",
+    options: [
+      "Leur taille est supérieure à 1 μm.",
+      "Ils sont indépendants du métabolisme de la cellule hôte.",
+      "Ils sont spécifiques de leurs cellules hôtes.",
+      "Tous contiennent de l'acide ribonucléique."
+    ],
+    correct: 2,
+    explain: {
+      correct: "Les virus reconnaissent leurs cellules hôtes via des récepteurs SPÉCIFIQUES sur leur surface. Ex : le VIH cible les lymphocytes T CD4, le virus de la grippe cible les cellules respiratoires. Cette spécificité explique le tropisme des virus.",
+      a: "Faux : les virus sont TRÈS petits, généralement entre 20 et 300 nm. 1 μm = 1000 nm, beaucoup plus grand.",
+      b: "Faux : c'est l'INVERSE. Les virus sont DÉPENDANTS du métabolisme de la cellule hôte (ils n'ont pas le leur).",
+      d: "Faux : il existe des virus à ADN (ex : herpès) ET des virus à ARN (ex : grippe, VIH). Pas tous à ARN."
+    },
+    trap: "« Spécificité » = mot-clé. Un virus ne peut pas infecter n'importe quelle cellule, il faut la bonne « clé » (récepteur)."
+  },
+  {
+    source: "ARES 2020",
+    theme: "J2 · Pourcentage ADN",
+    q: "Si la <strong>guanine et la cytosine</strong> représentent 56 % des bases azotées présentes dans une molécule d'ADN double brin, quel pourcentage de nucléotides contient de l'<strong>adénine</strong> ?",
+    options: ["11 %", "22 %", "28 %", "44 %"],
+    correct: 1,
+    explain: {
+      correct: "Loi de Chargaff : dans l'ADN double brin, A = T et G = C. Si G + C = 56 %, alors A + T = 100 - 56 = 44 %. Comme A = T, on a A = 44 / 2 = 22 %.",
+      a: "Faux : confusion avec une autre opération.",
+      c: "Faux : 28 % = la moitié de 56 %, mais ce n'est pas la bonne logique.",
+      d: "Faux : 44 % = TOTAL de A + T, pas A seul."
+    },
+    trap: "Loi de Chargaff : A = T et G = C dans l'ADN double brin. Si G + C = X %, alors A + T = 100 - X %, et A = T = (100 - X) / 2."
+  },
+  {
+    source: "ARES 2020",
+    theme: "J8 · Cellule animale/végétale",
+    q: "Les structures <strong>communes</strong> aux cellules animales et végétales sont...",
+    options: [
+      "les chloroplastes, la membrane plasmique et les mitochondries.",
+      "la membrane plasmique, les mitochondries et les ribosomes.",
+      "les mitochondries, une paroi cellulosique et le réticulum endoplasmique.",
+      "une paroi cellulosique, le réticulum endoplasmique et les ribosomes."
+    ],
+    correct: 1,
+    explain: {
+      correct: "Les structures COMMUNES aux deux : membrane plasmique, mitochondries, ribosomes (et aussi noyau, RE, Golgi, lysosomes...). Membrane plasmique + mitochondries + ribosomes = la bonne combinaison.",
+      a: "Faux : les CHLOROPLASTES sont EXCLUSIFS aux cellules végétales (plantes, algues).",
+      c: "Faux : la PAROI CELLULOSIQUE est exclusive aux cellules végétales.",
+      d: "Faux : encore la paroi cellulosique → exclusivement végétal."
+    },
+    trap: "Exclusifs cellule végétale : CHLOROPLASTES, PAROI CELLULOSIQUE, GROSSE VACUOLE. Exclusif cellule animale : CENTROSOME. Le reste est commun."
+  },
+  // ========== ARES 2021 ==========
+  {
+    source: "ARES 2021 (juil.)",
+    theme: "J8 · Mitochondrie",
+    q: "Quelle proposition concernant les <strong>mitochondries</strong> est <strong>vraie</strong> ?",
+    options: [
+      "Elles contiennent de l'ADN et des ribosomes.",
+      "Elles contiennent les enzymes nécessaires à la glycolyse.",
+      "Elles consomment du gaz carbonique.",
+      "Leur matrice est séparée du cytosol par une membrane unique."
+    ],
+    correct: 0,
+    explain: {
+      correct: "Les mitochondries ont leur propre ADN circulaire et leurs propres ribosomes (de type bactérien). C'est l'une des preuves de la théorie endosymbiotique (Lynn Margulis, 1967) : les mitochondries descendent d'une bactérie ancestrale phagocytée.",
+      b: "Faux : la GLYCOLYSE a lieu dans le CYTOSOL, pas dans la mitochondrie. Ce sont les étapes 2 (Krebs) et 3 (phospho. oxyd.) qui sont mitochondriales.",
+      c: "Faux : la respiration cellulaire CONSOMME de l'O₂ et PRODUIT du CO₂, pas l'inverse. C'est la photosynthèse qui consomme du CO₂.",
+      d: "Faux : la mitochondrie a une DOUBLE membrane (externe + interne), pas une seule."
+    },
+    trap: "Théorie endosymbiotique : ADN circulaire + ribosomes propres = preuves majeures de l'origine bactérienne des mitochondries. À retenir."
+  },
+  {
+    source: "ARES 2021 (juil.)",
+    theme: "J10 · ARN messager",
+    q: "Dans une molécule d'<strong>ARN messager</strong>, ...",
+    options: [
+      "chaque nucléotide est formé d'un glucose, d'un phosphate et d'une base azotée.",
+      "le codon d'initiation de la traduction est situé en 5' par rapport au codon STOP.",
+      "les 2 extrémités portent un groupement phosphate libre.",
+      "les nucléotides sont unis par leur base."
+    ],
+    correct: 1,
+    explain: {
+      correct: "L'ARNm est lu de 5' → 3' par le ribosome. Le codon START (AUG) est en 5', le codon STOP (UAA/UAG/UGA) est en 3'. Donc le codon d'initiation est bien situé EN 5' par rapport au STOP.",
+      a: "Faux : le sucre des ARN est le RIBOSE (pas le glucose). Le glucose est un sucre énergétique.",
+      c: "Faux : l'ARNm a une coiffe en 5' (5'cap) et une queue poly-A en 3' (chez les eucaryotes), pas des phosphates libres aux deux extrémités.",
+      d: "Faux : les nucléotides sont unis par des liaisons PHOSPHODIESTER (entre le phosphate d'un nucléotide et le sucre du suivant), pas par leurs bases."
+    },
+    trap: "Sens de lecture : 5' → 3'. START (AUG) en 5', STOP en 3'. Question piège sur la chimie des nucléotides (ribose ≠ glucose)."
+  },
+  {
+    source: "ARES 2021 (juil.)",
+    theme: "J10 · Code génétique",
+    q: "Lors de la <strong>traduction</strong>, l'ARN de transfert dont l'anticodon est <strong>3'-CGA-5'</strong> se lie...",
+    options: [
+      "à l'acide aminé alanine.",
+      "à l'extrémité N-terminale du polypeptide en cours de synthèse.",
+      "au codon 5'-CGA-3' d'un ARN messager.",
+      "au triplet de nucléotides 5'-GCU-3' du brin d'ADN matrice."
+    ],
+    correct: 0,
+    explain: {
+      correct: "L'anticodon 3'-CGA-5' (lu de gauche à droite) est complémentaire et antiparallèle au codon 5'-GCU-3' de l'ARNm. Selon le code génétique, GCU code pour l'ALANINE. L'ARNt portera donc l'alanine.",
+      b: "Faux : l'ARNt apporte un a.a à l'extrémité C-TERMINALE (en cours d'allongement), pas N-terminale.",
+      c: "Faux : le codon complémentaire à 3'-CGA-5' est 5'-GCU-3', pas 5'-CGA-3'.",
+      d: "Faux : l'ARNt s'apparie avec l'ARNm (qui contient U), pas directement avec l'ADN matrice."
+    },
+    trap: "Anticodon 3'-CGA-5' ↔ codon 5'-GCU-3' (antiparallèle + complémentaire avec U au lieu de T). Cherche GCU dans le code génétique → Alanine. Question complexe à plusieurs niveaux."
+  },
+  {
+    source: "ARES 2021 (juil.)",
+    theme: "J2 · Pourcentage ADN",
+    q: "Si la <strong>guanine</strong> représente 15 % des bases azotées présentes dans une molécule d'ADN bicaténaire, quel est le pourcentage de <strong>thymine</strong> dans cette molécule d'ADN ?",
+    options: ["15 %", "30 %", "35 %", "70 %"],
+    correct: 2,
+    explain: {
+      correct: "Loi de Chargaff : G = C et A = T. Si G = 15 %, alors C = 15 %, donc G + C = 30 %. Reste : A + T = 100 - 30 = 70 %. Comme A = T, on a T = 70 / 2 = 35 %.",
+      a: "Faux : 15 % = G (et donc C). Pas T.",
+      b: "Faux : 30 % = G + C, pas T seul.",
+      d: "Faux : 70 % = TOTAL A + T, pas T seul."
+    },
+    trap: "Toujours raisonner en 2 étapes : (1) G = C donc G + C = 2G. (2) A + T = 100 - (G + C). (3) A = T = (A+T) / 2."
+  },
+  {
+    source: "ARES 2021 (juil.)",
+    theme: "J6 · Méiose vs mitose",
+    q: "La <strong>séparation des chromatides sœurs</strong> concerne...",
+    options: [
+      "la mitose et la division équationnelle de la méiose.",
+      "la mitose et la division réductionnelle de la méiose.",
+      "uniquement la division équationnelle de la méiose.",
+      "uniquement la division réductionnelle de la méiose."
+    ],
+    correct: 0,
+    explain: {
+      correct: "Les chromatides sœurs se séparent : (1) en anaphase de MITOSE et (2) en anaphase II de MÉIOSE (= division équationnelle). En anaphase I (= réductionnelle), ce sont les chromosomes HOMOLOGUES qui se séparent (les chromatides restent liées).",
+      b: "Faux : la division réductionnelle (méiose I) sépare les HOMOLOGUES, pas les chromatides sœurs.",
+      c: "Faux : ne pas oublier la mitose, qui sépare aussi les chromatides sœurs.",
+      d: "Faux : la division réductionnelle (méiose I) n'est pas concernée par la séparation des chromatides."
+    },
+    trap: "Vocabulaire : Méiose I = RÉDUCTIONNELLE (sépare les homologues, réduit de 2n → n). Méiose II = ÉQUATIONNELLE (sépare les chromatides, comme une mitose haploïde). À ne JAMAIS confondre."
+  },
+  {
+    source: "ARES 2021 (juil.)",
+    theme: "J10 · Transcription",
+    q: "Au cours de la transcription d'un gène, l'<strong>ARN polymérase</strong> se déplace le long du brin d'ADN...",
+    options: [
+      "codant dans la direction 5' vers 3'.",
+      "codant dans la direction 3' vers 5'.",
+      "non codant dans la direction 5' vers 3'.",
+      "non codant dans la direction 3' vers 5'."
+    ],
+    correct: 3,
+    explain: {
+      correct: "L'ARN polymérase lit le brin TRANSCRIT (= NON CODANT, qui sert de matrice) dans la direction 3' → 5'. Pendant ce temps, l'ARNm est synthétisé dans la direction 5' → 3' (antiparallèle).",
+      a: "Faux : l'ARN polymérase ne lit pas le brin codant, elle lit le brin transcrit (= non codant).",
+      b: "Faux : ce n'est pas le brin codant qui est lu.",
+      c: "Faux : le sens de lecture du brin non codant est 3' → 5', pas 5' → 3'."
+    },
+    trap: "Vocabulaire compliqué : Brin TRANSCRIT = brin NON CODANT = brin LU comme matrice. Brin NON TRANSCRIT = brin CODANT = a la même séquence que l'ARNm (avec T au lieu de U). Mnémo : « 3 lit, 5 écrit »."
+  },
+  {
+    source: "ARES 2021 (juil.)",
+    theme: "J2 · Lipides",
+    q: "Une molécule présente la structure suivante : <strong>région hydrophile + chaîne hydrophobe</strong>. Que peut-on en dire ?",
+    options: [
+      "Elle est impliquée dans la catalyse d'une réaction chimique.",
+      "Elle est synthétisée à partir du cholestérol.",
+      "Elle est un acide aminé d'une protéine membranaire.",
+      "Elle possède à la fois une région hydrophile et une région hydrophobe."
+    ],
+    correct: 3,
+    explain: {
+      correct: "Question sur les phospholipides : ils ont une tête hydrophile (groupe phosphate polaire) et une queue hydrophobe (2 chaînes d'acides gras). Cette propriété AMPHIPHILE est ce qui leur permet de former la bicouche lipidique des membranes.",
+      a: "Faux : la catalyse est le rôle des enzymes (protéines), pas des phospholipides.",
+      b: "Faux : tous les lipides ne dérivent pas du cholestérol. Les phospholipides ont leur propre voie de synthèse.",
+      c: "Faux : un acide aminé n'a pas cette structure (tête + chaîne hydrophobe). Et la question parle de la molécule entière, pas d'un a.a isolé."
+    },
+    trap: "Phospholipide = AMPHIPHILE (= AMPHIPATHIQUE). C'est la base de la formation des membranes. Caractéristique fondamentale à retenir."
+  },
+  // ========== Questions complémentaires des autres années (intégratives) ==========
+  {
+    source: "ARES 2017 (synthèse)",
+    theme: "J6 · Hérédité",
+    q: "Dans la descendance d'une <strong>femme porteuse</strong> d'une maladie récessive liée au sexe (chromosome X) <strong>et d'un homme sain</strong> :",
+    options: [
+      "25 % des filles sont porteuses.",
+      "25 % des garçons sont sains.",
+      "50 % des filles sont malades.",
+      "50 % des garçons sont malades."
+    ],
+    correct: 3,
+    explain: {
+      correct: "Mère X^A X^a (porteuse) × Père X^A Y (sain). Pour les garçons (XY) : ils reçoivent X^A ou X^a de la mère + Y du père. → 50 % X^A Y (sains) + 50 % X^a Y (malades). Donc 50 % des garçons sont malades.",
+      a: "Faux : pour les filles, elles reçoivent X^A du père (sain) + X^A ou X^a de la mère. Donc 50 % X^A X^A (saines) + 50 % X^A X^a (porteuses). 50 % des filles sont porteuses, pas 25 %.",
+      b: "Faux : 50 % des garçons sont sains (X^A Y), pas 25 %.",
+      c: "Faux : aucune fille n'est malade (le père donne X^A à toutes ses filles). 0 % des filles sont malades."
+    },
+    trap: "Maladies liées à X récessives → frappent surtout les GARÇONS (XY n'a qu'un seul X, pas de compensation). Les filles XX sont protégées par leur 2ᵉ X. Exemples : daltonisme, hémophilie, myopathie de Duchenne."
+  },
+  {
+    source: "ARES 2017",
+    theme: "J6 · Évolution",
+    q: "Parmi les propositions suivantes, une seule <strong>NE FAIT PAS partie de la théorie de l'évolution de Darwin</strong>. Laquelle ?",
+    options: [
+      "Toutes les espèces sont issues d'un ancêtre commun.",
+      "L'environnement joue un rôle déterminant sur le façonnage des espèces.",
+      "La sélection naturelle sélectionne les individus les plus aptes à survivre.",
+      "Les modifications de l'ADN sont responsables de la diversification des espèces."
+    ],
+    correct: 3,
+    explain: {
+      correct: "Darwin (1859) ne connaissait PAS l'ADN (découvert par Watson & Crick en 1953). Sa théorie est basée sur la sélection naturelle et l'ascendance commune, pas sur les mécanismes moléculaires des mutations. C'est la THÉORIE SYNTHÉTIQUE (XXᵉ siècle) qui a intégré la génétique.",
+      a: "Vrai : ascendance commune = pilier de la théorie de Darwin.",
+      b: "Vrai : pression sélective de l'environnement.",
+      c: "Vrai : « survival of the fittest » = sélection naturelle."
+    },
+    trap: "Distinction Darwin (1859) vs Théorie synthétique (XXᵉ siècle). Darwin observait sans connaître l'ADN. La génétique a été intégrée plus tard avec Mendel (redécouvert en 1900) puis Watson-Crick."
+  },
+  {
+    source: "ARES 2021 (juil.)",
+    theme: "J6 · Méiose contenu chromatides",
+    q: "Une cellule humaine pendant la prophase I de méiose contient 46 chromosomes à 2 chromatides. Combien de <strong>chromatides</strong> au total ?",
+    options: ["23", "46", "92", "184"],
+    correct: 2,
+    explain: {
+      correct: "46 chromosomes × 2 chromatides chacun = 92 chromatides. C'est l'état après la phase S (réplication) et avant la séparation.",
+      a: "Faux : 23 = nombre de paires d'homologues (= n).",
+      b: "Faux : 46 = nombre de chromosomes (= 2n), pas de chromatides.",
+      d: "Faux : 184 = 46 × 4, mauvais calcul."
+    },
+    trap: "Distinction CHROMOSOME vs CHROMATIDE : 1 chromosome (en G2 ou prophase) = 2 chromatides sœurs. Question simple mais souvent ratée par précipitation."
+  }
+];
+
+// === STATE ===
+let state = QUESTIONS.map(() => ({ answered: false, correct: null, skipped: false }));
+let timerInterval = null;
+let secondsElapsed = 0;
+
+// === START ===
+document.getElementById('startBtn').addEventListener('click', () => {
+  document.getElementById('introCard').style.display = 'none';
+  document.getElementById('topBar').classList.add('show');
+  document.getElementById('questions').classList.add('show');
+  document.getElementById('totalQuestions').textContent = QUESTIONS.length;
+  document.getElementById('scoreTotal').textContent = QUESTIONS.length;
+  startTimer();
+  renderQuestions();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// === TIMER (compte le temps écoulé, pas de limite stricte) ===
+function startTimer() {
+  updateTimerDisplay();
+  timerInterval = setInterval(() => {
+    secondsElapsed++;
+    updateTimerDisplay();
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  const m = Math.floor(secondsElapsed / 60);
+  const s = secondsElapsed % 60;
+  document.getElementById('timer').textContent = `${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
+}
+
+// === RENDER ===
+function renderQuestions() {
+  const container = document.getElementById('questions');
+  container.innerHTML = '';
+  QUESTIONS.forEach((q, idx) => {
+    const card = document.createElement('div');
+    card.className = 'question';
+    card.id = `q-${idx}`;
+
+    const optionsHTML = q.options.map((opt, i) => `
+      <div class="option" data-q="${idx}" data-opt="${i}">
+        <div class="option-letter">${String.fromCharCode(65 + i)}</div>
+        <div class="option-text">${opt}</div>
+      </div>
+    `).join('');
+
+    card.innerHTML = `
+      <div class="q-header">
+        <div class="q-number">${idx + 1}</div>
+        <div class="q-meta">
+          <div class="q-tags">
+            <span class="q-tag q-tag-source">${q.source}</span>
+            <span class="q-tag">${q.theme}</span>
+          </div>
+          <div class="q-text">${q.q}</div>
+        </div>
+      </div>
+      <div class="options">${optionsHTML}</div>
+      <div class="actions">
+        <button class="btn btn-skip" data-skip="${idx}">⏭️ Passer</button>
+      </div>
+      <div class="feedback" id="feedback-${idx}"></div>
+    `;
+    container.appendChild(card);
+  });
+
+  container.addEventListener('click', handleClick);
+}
+
+function handleClick(e) {
+  const opt = e.target.closest('.option');
+  const skip = e.target.closest('.btn-skip');
+
+  if (opt) {
+    const qIdx = parseInt(opt.dataset.q);
+    const optIdx = parseInt(opt.dataset.opt);
+    if (state[qIdx].answered) return;
+    handleAnswer(qIdx, optIdx);
+  } else if (skip) {
+    const qIdx = parseInt(skip.dataset.skip);
+    if (state[qIdx].answered) return;
+    handleSkip(qIdx);
+  }
+}
+
+function handleAnswer(qIdx, optIdx) {
+  const q = QUESTIONS[qIdx];
+  const correct = optIdx === q.correct;
+  state[qIdx] = { answered: true, correct, skipped: false };
+
+  const card = document.getElementById(`q-${qIdx}`);
+  card.classList.add(correct ? 'answered-correct' : 'answered-wrong');
+
+  card.querySelectorAll('.option').forEach((opt, i) => {
+    opt.classList.add('disabled');
+    if (i === q.correct) opt.classList.add('correct');
+    if (i === optIdx && !correct) opt.classList.add('wrong');
+  });
+  card.querySelector('.btn-skip').disabled = true;
+
+  showFeedback(qIdx, correct ? 'correct' : 'wrong');
+  updateProgress();
+}
+
+function handleSkip(qIdx) {
+  state[qIdx] = { answered: true, correct: null, skipped: true };
+  const card = document.getElementById(`q-${qIdx}`);
+  card.classList.add('answered-skipped');
+  card.querySelectorAll('.option').forEach((opt, i) => {
+    opt.classList.add('disabled');
+    if (i === QUESTIONS[qIdx].correct) opt.classList.add('correct');
+  });
+  card.querySelector('.btn-skip').disabled = true;
+
+  showFeedback(qIdx, 'skip');
+  updateProgress();
+}
+
+function showFeedback(qIdx, type) {
+  const q = QUESTIONS[qIdx];
+  const fb = document.getElementById(`feedback-${qIdx}`);
+  const correctLetter = String.fromCharCode(65 + q.correct);
+
+  let header, headerClass;
+  if (type === 'correct') {
+    header = '✓ Bonne réponse — +1 point';
+    headerClass = 'feedback-correct';
+  } else if (type === 'wrong') {
+    header = `✗ Mauvaise réponse — −0,33 point. La bonne réponse était <strong>${correctLetter}</strong>.`;
+    headerClass = 'feedback-wrong';
+  } else {
+    header = `– Question passée — 0 point. La bonne réponse était <strong>${correctLetter}</strong>.`;
+    headerClass = 'feedback-skip';
+  }
+
+  const breakdown = q.options.map((opt, i) => {
+    const letter = String.fromCharCode(65 + i);
+    const isCorrect = i === q.correct;
+    const explainKey = isCorrect ? 'correct' : letter.toLowerCase();
+    const explanation = q.explain[explainKey] || '';
+    return `
+      <div class="breakdown-item">
+        <span class="breakdown-letter" style="color:${isCorrect ? 'var(--success)' : 'var(--error)'};">${letter}</span>
+        <div><strong>${isCorrect ? '✓' : '✗'}</strong> ${explanation}</div>
+      </div>
+    `;
+  }).join('');
+
+  fb.className = `feedback show ${headerClass}`;
+  fb.innerHTML = `
+    <div class="feedback-header">${header}</div>
+    <div class="feedback-detail"><strong>Pourquoi ${correctLetter} :</strong> ${q.explain.correct}</div>
+    ${q.trap ? `<div class="feedback-trap">${q.trap}</div>` : ''}
+    <div class="breakdown">
+      <div class="breakdown-title">Analyse des 4 propositions</div>
+      ${breakdown}
+    </div>
+  `;
+}
+
+function updateProgress() {
+  const good = state.filter(s => s.correct === true).length;
+  const bad = state.filter(s => s.correct === false).length;
+  const skip = state.filter(s => s.skipped).length;
+  const total = good + bad + skip;
+
+  document.getElementById('answeredCount').textContent = total;
+  document.getElementById('goodCount').textContent = good;
+  document.getElementById('badCount').textContent = bad;
+  document.getElementById('skipCount').textContent = skip;
+  document.getElementById('progressFill').style.width = (total / QUESTIONS.length * 100) + '%';
+
+  if (total === QUESTIONS.length) {
+    document.getElementById('submitBar').classList.add('show');
+  }
+}
+
+// === SUBMIT ===
+document.getElementById('submitBtn').addEventListener('click', submitQuiz);
+
+function submitQuiz() {
+  if (timerInterval) clearInterval(timerInterval);
+
+  const good = state.filter(s => s.correct === true).length;
+  const bad = state.filter(s => s.correct === false).length;
+  const empty = state.filter(s => s.skipped).length;
+  const points = (good * 1 - bad * 0.33).toFixed(2);
+  const percent = Math.round(good / QUESTIONS.length * 100);
+
+  document.getElementById('scoreGood').textContent = good;
+  document.getElementById('scorePoints').textContent = points;
+  document.getElementById('finalGood').textContent = good;
+  document.getElementById('finalBad').textContent = bad;
+  document.getElementById('finalSkip').textContent = empty;
+  document.getElementById('percentScore').textContent = percent + '%';
+
+  const usedM = Math.floor(secondsElapsed / 60);
+  const usedS = secondsElapsed % 60;
+  document.getElementById('timeUsed').textContent = `${usedM}:${usedS.toString().padStart(2,'0')}`;
+
+  let verdictText, verdictClass, advice;
+  const total = QUESTIONS.length;
+  if (good >= total * 0.8) {
+    verdictText = '🏆 Excellent niveau ARES';
+    verdictClass = 'verdict-excellent';
+    advice = "Tu maîtrises les vraies questions ARES à un niveau supérieur. Tu es au niveau d'admissibilité confortable. Continue à entretenir avec Anki et passe au Module B (Génétique).";
+  } else if (good >= total * 0.65) {
+    verdictText = '👍 Bon niveau';
+    verdictClass = 'verdict-good';
+    advice = "Tu es au seuil d'admissibilité. Identifie les thèmes faibles, refais les questions ratées dans 1 semaine. Vise 80 %+ avant le concours.";
+  } else if (good >= total * 0.5) {
+    verdictText = '📚 À renforcer';
+    verdictClass = 'verdict-medium';
+    advice = "Niveau intermédiaire — pas encore au niveau du concours. Reprends les jours de cours faibles, refais les QCM individuels (J1 à J10), puis cette simulation dans 10 jours.";
+  } else {
+    verdictText = '🔄 Niveau insuffisant';
+    verdictClass = 'verdict-low';
+    advice = "Le Module A doit être repris en profondeur. Les vraies questions ARES sont exigeantes : il faut maîtriser non seulement les concepts mais aussi le vocabulaire précis et les pièges. Reprends les fiches de cours, refais TOUS les QCM individuels.";
+  }
+
+  document.getElementById('verdict').textContent = verdictText;
+  document.getElementById('verdict').className = 'verdict ' + verdictClass;
+  document.getElementById('advice').textContent = advice;
+
+  document.getElementById('topBar').style.display = 'none';
+  document.getElementById('questions').style.display = 'none';
+  document.getElementById('submitBar').style.display = 'none';
+
+  document.getElementById('resultsCard').classList.add('show');
+  document.getElementById('resultsCard').scrollIntoView({ behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>

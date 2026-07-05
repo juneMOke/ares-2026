@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QCM général · Module A — Chimie ARES 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..900,0..100&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAF6F0; --bg-card:#F4EEE3; --bg-elevated:#FFFCF7; --bg-warm:#EFE6D6;
+  --ink:#1A1612; --ink-soft:#3D3833; --ink-muted:#7A736B; --ink-faint:#B5AEA4;
+  --accent:#1B3A4B; --accent-soft:#2D5366; --accent-tint:#E0E8EC;
+  --warn:#B14E3A; --warn-soft:#D17A66; --warn-tint:#F5E2DC;
+  --valid:#4F6E55; --valid-soft:#7A9180; --valid-tint:#E3EBE2;
+  --gold:#A68B3F; --gold-tint:#F2E9CC; --crit:#8B2F1E;
+  --rule:rgba(26,22,18,0.10); --rule-soft:rgba(26,22,18,0.04);
+  --shadow:0 1px 2px rgba(26,22,18,0.04),0 4px 16px rgba(26,22,18,0.04);
+  --shadow-lg:0 4px 12px rgba(26,22,18,0.06),0 24px 48px rgba(26,22,18,0.08);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:'IBM Plex Sans',system-ui,sans-serif;font-weight:400;line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(circle at 18% 8%,rgba(27,58,75,0.04) 0%,transparent 48%),radial-gradient(circle at 85% 92%,rgba(177,78,58,0.03) 0%,transparent 50%);
+  min-height:100vh;padding-bottom:4rem;
+}
+.container{max-width:860px;margin:0 auto;padding:0 clamp(1.25rem,4vw,2.5rem)}
+.display-lg{font-family:'Fraunces',Georgia,serif;font-weight:400;font-variation-settings:"opsz" 96;font-size:clamp(2rem,4.5vw,3.2rem);line-height:1.05;letter-spacing:-0.02em;color:var(--ink)}
+.display-sm{font-family:'Fraunces',Georgia,serif;font-weight:500;font-variation-settings:"opsz" 24;font-size:1.35rem;line-height:1.25;letter-spacing:-0.01em;color:var(--ink)}
+.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:0.72rem;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:var(--ink-muted)}
+.lede{font-family:'Fraunces',Georgia,serif;font-weight:300;font-variation-settings:"opsz" 18;font-size:1.2rem;line-height:1.5;color:var(--ink-soft)}
+p{color:var(--ink-soft)}
+
+.hero{padding:clamp(2.5rem,6vw,4.5rem) 0 2rem;border-bottom:1px solid var(--rule);position:relative}
+.hero::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent)}
+.crumb{display:flex;gap:0.5rem;align-items:center;font-family:'IBM Plex Mono',monospace;font-size:0.74rem;color:var(--ink-muted);margin-bottom:1.4rem;flex-wrap:wrap}
+.crumb a{color:var(--accent);text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.crit-badge{display:inline-flex;align-items:center;gap:0.45rem;font-family:'IBM Plex Mono',monospace;font-size:0.7rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;padding:0.35rem 0.7rem;border-radius:3px;background:var(--accent);color:#FAF6F0}
+.hero h1{margin:1.1rem 0 0.9rem}
+.hero-sub{font-family:'Fraunces',Georgia,serif;font-weight:300;font-variation-settings:"opsz" 24;font-style:italic;font-size:clamp(1rem,1.8vw,1.25rem);color:var(--ink-soft);line-height:1.4;max-width:620px}
+
+.instructions{background:var(--bg-elevated);border:1px solid var(--rule);border-radius:8px;padding:1.3rem 1.5rem;margin:2rem 0;box-shadow:var(--shadow)}
+.instructions .it{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent-soft);margin-bottom:0.6rem}
+.instructions ul{list-style:none;padding:0}
+.instructions li{position:relative;padding-left:1.4rem;margin-bottom:0.4rem;font-size:0.94rem;color:var(--ink-soft)}
+.instructions li::before{content:"";position:absolute;left:0;top:0.7em;width:0.55rem;height:1px;background:var(--accent)}
+.data-line{font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink-soft);background:var(--bg-warm);border-radius:6px;padding:0.7rem 0.9rem;margin-top:0.8rem;line-height:1.6}
+
+/* progress sticky */
+.progress{position:sticky;top:0;z-index:30;background:rgba(250,246,240,0.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule);padding:0.8rem 0;margin-bottom:2rem}
+.progress-inner{max-width:860px;margin:0 auto;padding:0 clamp(1.25rem,4vw,2.5rem);display:flex;align-items:center;gap:1rem;justify-content:space-between;flex-wrap:wrap}
+.progress-stat{font-family:'IBM Plex Mono',monospace;font-size:0.8rem;color:var(--ink-soft)}
+.progress-stat b{color:var(--accent);font-weight:600}
+.progress-bar{flex:1;min-width:120px;height:6px;background:var(--bg-warm);border-radius:3px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:var(--accent);transition:width .3s ease}
+
+.qcm{background:var(--bg-elevated);border:1px solid var(--rule);border-radius:8px;padding:1.5rem 1.6rem;margin-bottom:1.4rem;box-shadow:var(--shadow)}
+.qcm-head{display:flex;gap:0.8rem;align-items:baseline;margin-bottom:1rem}
+.qcm-n{font-family:'IBM Plex Mono',monospace;font-size:0.72rem;font-weight:500;color:#FAF6F0;background:var(--accent);padding:0.3rem 0.6rem;border-radius:3px;flex:none}
+.qcm-src{font-family:'IBM Plex Mono',monospace;font-size:0.62rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-muted);margin-left:auto;background:var(--bg-warm);padding:0.25rem 0.5rem;border-radius:3px}
+.qcm-q{font-size:1rem;color:var(--ink);font-weight:500;line-height:1.5}
+.qcm-opts{margin-top:1rem;display:flex;flex-direction:column;gap:0.55rem}
+.qcm-opt{display:flex;gap:0.75rem;align-items:flex-start;padding:0.75rem 1rem;background:var(--bg);border:1px solid var(--rule);border-radius:6px;cursor:pointer;transition:all .15s;font-size:0.95rem;color:var(--ink-soft)}
+.qcm-opt:hover{border-color:var(--accent-soft);background:var(--bg-warm)}
+.qcm-opt .opt-l{font-family:'IBM Plex Mono',monospace;font-weight:500;color:var(--accent);flex:none}
+.qcm-opt.correct{background:var(--valid-tint);border-color:var(--valid);color:var(--ink)}
+.qcm-opt.correct .opt-l{color:var(--valid)}
+.qcm-opt.wrong{background:var(--warn-tint);border-color:var(--warn);color:var(--ink)}
+.qcm-opt.wrong .opt-l{color:var(--warn)}
+.qcm-opt.disabled{cursor:default;opacity:0.7}
+.qcm-opt.disabled:hover{border-color:var(--rule);background:var(--bg)}
+.qcm-opt.correct.disabled:hover{background:var(--valid-tint);border-color:var(--valid)}
+.qcm-exp{margin-top:1rem;padding:0.9rem 1.1rem;background:var(--accent-tint);border-left:3px solid var(--accent);border-radius:0 6px 6px 0;font-size:0.93rem;color:var(--accent-soft);display:none}
+.qcm-exp.show{display:block;animation:fade .3s ease}
+.qcm-exp strong{color:var(--accent)}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.result{background:var(--ink);color:#F2E9CC;border-radius:10px;padding:2rem;margin:2rem 0 1rem;box-shadow:var(--shadow-lg);text-align:center;display:none}
+.result.show{display:block;animation:fade .5s ease}
+.result .r-label{font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);margin-bottom:0.8rem}
+.result .r-score{font-family:'Fraunces',Georgia,serif;font-weight:300;font-variation-settings:"opsz" 144;font-size:clamp(3rem,8vw,4.5rem);line-height:1;color:#FFFCF7}
+.result .r-score small{font-size:0.4em;color:#C9C0AF}
+.result .r-pct{font-family:'IBM Plex Mono',monospace;font-size:1rem;color:var(--gold);margin-top:0.4rem}
+.result .r-msg{font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:1.1rem;color:#E8E2D6;margin-top:1rem;line-height:1.5}
+.result .r-btn{margin-top:1.5rem;display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:0.78rem;letter-spacing:0.06em;text-transform:uppercase;color:#FAF6F0;background:var(--accent-soft);border:none;padding:0.7rem 1.3rem;border-radius:6px;cursor:pointer;transition:background .15s}
+.result .r-btn:hover{background:#3a647a}
+
+footer{margin-top:3rem;padding-top:2rem;border-top:1px solid var(--rule);text-align:center}
+footer p{font-family:'IBM Plex Mono',monospace;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-muted)}
+.navfoot{display:flex;justify-content:space-between;gap:1rem;margin-top:1.5rem;flex-wrap:wrap}
+.navfoot a{font-family:'IBM Plex Mono',monospace;font-size:0.78rem;color:var(--accent);text-decoration:none;padding:0.6rem 1rem;border:1px solid var(--rule);border-radius:6px;transition:background .15s}
+.navfoot a:hover{background:var(--bg-warm)}
+</style>
+</head>
+<body>
+<style>
+.ares-nav{position:static;background:#FFFCF7;border-bottom:1px solid rgba(26,22,18,0.10);font-family:'IBM Plex Sans',system-ui,sans-serif;}
+.ares-nav-inner{max-width:1080px;margin:0 auto;padding:9px clamp(1rem,4vw,2rem);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+.ares-nav-home{font-weight:600;font-size:14.5px;color:#1A1612;text-decoration:none;letter-spacing:-0.01em;display:flex;align-items:center;gap:7px;}
+.ares-nav-links{display:flex;gap:3px;flex-wrap:wrap;align-items:center;}
+.ares-nav-links .sep{color:#B5AEA4;font-size:12px;padding:0 3px;}
+.ares-nav-links a{font-size:13px;font-weight:600;color:#3D3833;text-decoration:none;padding:5px 11px;border-radius:999px;transition:background .15s ease,color .15s ease;line-height:1.1;}
+.ares-nav-links a:hover{background:#EFE6D6;color:#1A1612;}
+.ares-nav-links a.active{background:#1B3A4B;color:#FFFCF7;}
+.ares-nav-links a.ares-home-link{color:#1B3A4B;}
+@media (max-width:640px){.ares-nav-inner{padding:8px 14px;gap:8px;}.ares-nav-home{font-size:13.5px;}.ares-nav-links a{padding:5px 9px;font-size:12.5px;}}
+</style>
+
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="../index.html">⚗️ Chimie · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <span class="sep">·</span>
+    <a class="ares-home-link" href="../index.html">Accueil</a>
+    <span class="sep">·</span>
+    <a href="Module_A_index.html" class="active" title="Module A — Fondamentaux & grandeurs">A</a>
+    <a href="../Module%20B/Module_B_index.html" title="Module B — Structure de la matière">B</a>
+    <a href="../Module%20C/Module_C_index.html" title="Module C — États de la matière & gaz">C</a>
+    <a href="../Module%20D/Module_D_index.html" title="Module D — Solutions & électrolytes">D</a>
+    <a href="../Module%20E/Module_E_index.html" title="Module E — Nomenclature & fonctions chimiques">E</a>
+    <a href="../Module%20F/Module_F_index.html" title="Module F — Réaction chimique — aspect qualitatif">F</a>
+    <a href="../Module%20G/Module_G_index.html" title="Module G — Réaction chimique — aspect quantitatif">G</a>
+    <a href="../Module%20H/module-H-index.html" title="Module H — Équilibre chimique">H</a>
+  </div>
+</div></nav>
+
+
+<header class="hero">
+  <div class="container">
+    <div class="crumb">
+      <a href="Module_A_index.html">Module A · Fondamentaux</a>
+      <span>›</span>
+      <span>QCM général</span>
+    </div>
+    <div class="crit-badge">Évaluation transversale</div>
+    <h1 class="display-lg">QCM général<br>du Module A</h1>
+    <p class="hero-sub">Quatorze questions couvrant les quatre chapitres : unités, mole et masse molaire, conversions n↔m↔N, masse volumique. En conditions concours, pour vérifier que les réflexes sont acquis.</p>
+
+    <div class="instructions">
+      <div class="it">Consignes</div>
+      <ul>
+        <li>Une seule bonne réponse par question. Clique pour valider et révéler la correction.</li>
+        <li>Vise <strong>moins d'une minute par question</strong>, idéalement sans calculatrice.</li>
+        <li>Ton score s'affiche automatiquement à la fin (calculé sur ton premier choix).</li>
+      </ul>
+      <div class="data-line">Données : N_A = 6,022 × 10²³ mol⁻¹ · M (g/mol) : H=1, C=12, N=14, O=16, Na=23, Mg=24, Al=27, S=32, Cl=35,5, Ca=40, Fe=56, Cu=63,5 · ρ(eau)=1,00 g/mol·mL⁻¹</div>
+    </div>
+  </div>
+</header>
+
+<div class="progress">
+  <div class="progress-inner">
+    <div class="progress-stat">Répondu : <b id="answered">0</b> / 14</div>
+    <div class="progress-bar"><div class="progress-fill" id="fill"></div></div>
+    <div class="progress-stat">Score : <b id="score">0</b></div>
+  </div>
+</div>
+
+<main class="container">
+  <div id="qcm-zone"></div>
+
+  <div class="result" id="result">
+    <div class="r-label">Résultat — Module A</div>
+    <div class="r-score"><span id="final-score">0</span><small> / 14</small></div>
+    <div class="r-pct" id="final-pct">0 %</div>
+    <div class="r-msg" id="final-msg"></div>
+    <button class="r-btn" onclick="location.reload()">Recommencer le QCM</button>
+  </div>
+
+  <footer>
+    <div class="navfoot">
+      <a href="Module_A_Chapitre_4.html">← Chapitre 4 · Masse volumique</a>
+      <a href="Module_A_index.html">Index du Module A →</a>
+    </div>
+    <p style="margin-top:1.5rem">Chimie ARES · Module A · QCM général — Préparation Concours Médecine 2026</p>
+  </footer>
+</main>
+
+<script>
+const QCM=[
+  {ch:"A1 · Unités",q:"Une température de 127 °C correspond, en kelvin, à :",
+   opts:["127 K","146 K","273 K","400 K"],correct:3,
+   exp:"T(K) = T(°C) + 273 = 127 + 273 = 400 K. Oublier le +273 est l'erreur la plus coûteuse des annales."},
+  {ch:"A1 · Unités",q:"Un volume de 2,5 m³ équivaut à :",
+   opts:["25 L","250 L","2500 L","25 000 L"],correct:2,
+   exp:"1 m³ = 1000 L, donc 2,5 m³ = 2500 L."},
+  {ch:"A1 · Unités",q:"Une masse de 7,5 × 10⁴ µg vaut, en grammes :",
+   opts:["0,075 g","0,75 g","75 g","7,5 g"],correct:0,
+   exp:"1 µg = 10⁻⁶ g → 7,5×10⁴ × 10⁻⁶ = 7,5×10⁻² = 0,075 g. Confondre µg et mg donne 75 g (1000× trop)."},
+  {ch:"A1 · Unités",q:"Les conditions normales de température et de pression (CNTP) sont :",
+   opts:["298 K et 1 atm","273 K et 1 atm","310 K et 1 bar","0 K et 1 atm"],correct:1,
+   exp:"CNTP (« normales ») = 0 °C = 273 K, sous 1 atm. 298 K (25 °C) correspond aux conditions standard thermodynamiques."},
+  {ch:"A2 · Masse molaire",q:"La masse molaire de Mg(NO₃)₂ est :",
+   opts:["86 g/mol","102 g/mol","148 g/mol","118 g/mol"],correct:2,
+   exp:"L'indice 2 porte sur tout le groupe NO₃ : 24 + 2×(14 + 3×16) = 24 + 2×62 = 24 + 124 = 148 g/mol."},
+  {ch:"A2 · Masse molaire",q:"La masse molaire du carbonate de sodium décahydraté Na₂CO₃·10H₂O est :",
+   opts:["106 g/mol","286 g/mol","196 g/mol","124 g/mol"],correct:1,
+   exp:"Na₂CO₃ = 106 ; on AJOUTE 10 H₂O = 180. Total = 286 g/mol. Répondre 106 = oublier l'eau d'hydratation."},
+  {ch:"A2 · Mole",q:"Combien de molécules y a-t-il dans 0,50 mol d'une substance ?",
+   opts:["3,011 × 10²³","6,022 × 10²³","1,2 × 10²⁴","0,50 × 10²³"],correct:0,
+   exp:"N = n × N_A = 0,50 × 6,022×10²³ = 3,011 × 10²³ entités."},
+  {ch:"A2 · Vocabulaire",q:"Parmi ces affirmations, laquelle est CORRECTE ?",
+   opts:["La masse molaire est sans unité","La masse atomique relative s'exprime en g/mol","1 u ≈ 1,66 × 10⁻²⁷ kg","Le carbone 12 a une masse atomique relative de 6"],correct:2,
+   exp:"1 u (= 1 dalton) ≈ 1,66 × 10⁻²⁷ kg. La masse molaire est en g/mol ; la masse atomique RELATIVE est sans unité. A_r(¹²C) = 12 par définition."},
+  {ch:"A3 · Conversions",q:"Combien de moles dans 19,6 g d'acide sulfurique H₂SO₄ ?",
+   opts:["0,10 mol","0,20 mol","2,0 mol","1920 mol"],correct:1,
+   exp:"M(H₂SO₄) = 98. n = m/M = 19,6/98 = 0,20 mol."},
+  {ch:"A3 · Conversions",q:"Quelle est la masse de 2,0 mol de chlorure de sodium NaCl ?",
+   opts:["58,5 g","117 g","29,3 g","234 g"],correct:1,
+   exp:"M(NaCl) = 58,5. m = n×M = 2,0 × 58,5 = 117 g."},
+  {ch:"A3 · Conversions",q:"Combien d'atomes d'oxygène dans 0,25 mol de carbonate de calcium CaCO₃ ?",
+   opts:["1,5 × 10²³","4,5 × 10²³","6,022 × 10²³","0,75 × 10²³"],correct:1,
+   exp:"3 O par unité → n(O) = 3 × 0,25 = 0,75 mol ; N(O) = 0,75 × 6,022×10²³ = 4,5 × 10²³ atomes. Oublier le facteur 3 donne 1,5×10²³."},
+  {ch:"A3 · Conversions",q:"Une gélule contient 500 mg d'hydroxyde de sodium NaOH. Cela représente :",
+   opts:["1,25 × 10⁻² mol","12,5 mol","0,5 mol","20 mol"],correct:0,
+   exp:"D'abord 500 mg = 0,500 g ; M(NaOH) = 40 ; n = 0,500/40 = 1,25 × 10⁻² mol. Oublier mg→g donne 12,5 mol."},
+  {ch:"A4 · Masse volumique",q:"Un métal de masse 81 g occupe un volume de 30 cm³. Sa masse volumique est :",
+   opts:["0,37 g/cm³","2,7 g/cm³","2430 g/cm³","27 kg/m³"],correct:1,
+   exp:"ρ = m/V = 81/30 = 2,7 g/cm³ (= 2700 kg/m³) : c'est l'aluminium."},
+  {ch:"A4 · Densité",q:"Quatre liquides ont pour densités 0,79 — 0,92 — 1,00 — 1,26. Lequel coule dans l'eau ?",
+   opts:["0,79","0,92","1,00","1,26"],correct:3,
+   exp:"Coule si densité > 1 (plus dense que l'eau). Seul 1,26 > 1. Les valeurs < 1 flottent ; 1,00 reste en suspension neutre."}
+];
+
+const zone=document.getElementById('qcm-zone');
+let answered=0, score=0;
+const letters=['A','B','C','D','E'];
+
+QCM.forEach((item,i)=>{
+  const card=document.createElement('div');card.className='qcm';
+  card.innerHTML=`<div class="qcm-head"><span class="qcm-n">Q${i+1}</span><span class="qcm-q">${item.q}</span><span class="qcm-src">${item.ch}</span></div>`;
+  const optWrap=document.createElement('div');optWrap.className='qcm-opts';
+  item.opts.forEach((o,j)=>{
+    const opt=document.createElement('div');opt.className='qcm-opt';
+    opt.innerHTML=`<span class="opt-l">${letters[j]}</span><span>${o}</span>`;
+    opt.addEventListener('click',()=>{
+      if(card.dataset.done)return;
+      card.dataset.done="1";
+      answered++;
+      if(j===item.correct)score++;
+      optWrap.querySelectorAll('.qcm-opt').forEach((el,k)=>{
+        el.classList.add('disabled');
+        if(k===item.correct)el.classList.add('correct');
+      });
+      if(j!==item.correct)opt.classList.add('wrong');
+      card.querySelector('.qcm-exp').classList.add('show');
+      updateProgress();
+    });
+    optWrap.appendChild(opt);
+  });
+  card.appendChild(optWrap);
+  const exp=document.createElement('div');exp.className='qcm-exp';
+  exp.innerHTML=`<strong>Réponse : ${letters[item.correct]}.</strong> ${item.exp}`;
+  card.appendChild(exp);
+  zone.appendChild(card);
+});
+
+function updateProgress(){
+  document.getElementById('answered').textContent=answered;
+  document.getElementById('score').textContent=score;
+  document.getElementById('fill').style.width=(answered/QCM.length*100)+'%';
+  if(answered===QCM.length)showResult();
+}
+
+function showResult(){
+  const pct=Math.round(score/QCM.length*100);
+  document.getElementById('final-score').textContent=score;
+  document.getElementById('final-pct').textContent=pct+' %';
+  let msg;
+  if(pct>=85) msg="Excellent — les fondamentaux sont des automatismes. Tu peux aborder le Module B sereinement.";
+  else if(pct>=70) msg="Solide. Repère les 2–3 questions ratées et révise le chapitre concerné avant d'avancer.";
+  else if(pct>=50) msg="Base présente mais fragile. Reprends les chapitres des questions manquées, puis refais ce QCM.";
+  else msg="À consolider. Revois le Module A chapitre par chapitre : ces réflexes conditionnent tous les modules suivants.";
+  document.getElementById('final-msg').textContent=msg;
+  const r=document.getElementById('result');
+  r.classList.add('show');
+  r.scrollIntoView({behavior:'smooth',block:'center'});
+}
+</script>
+</body>
+</html>

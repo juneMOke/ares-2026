@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>F5 · pH, titrage &amp; précipitation — Module F · Chimie ARES 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..900,0..100&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAF6F0; --bg-card:#F4EEE3; --bg-elevated:#FFFCF7; --bg-warm:#EFE6D6;
+  --ink:#1A1612; --ink-soft:#3D3833; --ink-muted:#7A736B; --ink-faint:#B5AEA4;
+  --accent:#1B3A4B; --accent-soft:#2D5366; --accent-tint:#E0E8EC;
+  --warn:#B14E3A; --warn-soft:#D17A66; --warn-tint:#F5E2DC;
+  --valid:#4F6E55; --valid-soft:#7A9180; --valid-tint:#E3EBE2;
+  --gold:#A68B3F; --gold-deep:#7d6726; --gold-tint:#F2E9CC;
+  --crit:#8B2F1E; --crit-tint:#F0DAD4;
+  --rule:rgba(26,22,18,0.10); --rule-soft:rgba(26,22,18,0.04);
+  --shadow:0 1px 2px rgba(26,22,18,0.04),0 4px 16px rgba(26,22,18,0.04);
+  --shadow-lg:0 4px 12px rgba(26,22,18,0.06),0 24px 48px rgba(26,22,18,0.08);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:'IBM Plex Sans',system-ui,sans-serif;line-height:1.6;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  background-image:
+    radial-gradient(circle at 18% 8%,rgba(166,139,63,0.05) 0%,transparent 48%),
+    radial-gradient(circle at 85% 92%,rgba(27,58,75,0.03) 0%,transparent 50%);
+  min-height:100vh;
+}
+.container{max-width:1080px;margin:0 auto;padding:0 clamp(1.2rem,4vw,2.5rem)}
+.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:0.72rem;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:var(--ink-muted)}
+h2.sec{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:clamp(1.5rem,3vw,2rem);letter-spacing:-0.015em;color:var(--ink);margin:2.6rem 0 1rem;line-height:1.15}
+h3.sub{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:1.25rem;color:var(--ink);margin:2rem 0 0.7rem}
+h4.mini{font-family:'IBM Plex Sans';font-weight:600;font-size:1rem;color:var(--accent);margin:1.3rem 0 0.4rem;letter-spacing:0.01em}
+p{margin-bottom:1.05rem;color:var(--ink-soft)}
+.tab-panel p,.tab-panel li{font-size:1.01rem}
+strong{color:var(--ink);font-weight:600}
+em{color:var(--accent-soft);font-style:italic}
+.mono{font-family:'IBM Plex Mono',monospace;font-size:0.86em;background:var(--bg-warm);padding:0.08em 0.4em;border-radius:3px;color:var(--accent)}
+sub,sup{line-height:0}
+
+.chap-head{padding:clamp(2.2rem,5vw,3.6rem) 0 1.6rem;border-bottom:1px solid var(--rule);position:relative;overflow:hidden}
+.chap-head::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.crumb{display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;margin-bottom:1.4rem}
+.crumb a{font-family:'IBM Plex Mono',monospace;font-size:0.74rem;color:var(--ink-muted);text-decoration:none;letter-spacing:0.04em}
+.crumb a:hover{color:var(--accent)}
+.crumb span{color:var(--ink-faint);font-size:0.74rem}
+.head-row{display:flex;align-items:flex-start;gap:1.2rem;flex-wrap:wrap;justify-content:space-between}
+.head-id{font-family:'Fraunces',Georgia,serif;font-weight:300;font-variation-settings:"opsz" 144;font-size:clamp(2.6rem,7vw,4.2rem);color:var(--gold-deep);line-height:0.85;letter-spacing:-0.03em}
+.chap-title{font-family:'Fraunces',Georgia,serif;font-weight:400;font-variation-settings:"opsz" 96;font-size:clamp(1.7rem,3.6vw,2.6rem);letter-spacing:-0.02em;line-height:1.05;margin:0.3rem 0 0.6rem}
+.chap-sub{font-family:'Fraunces',Georgia,serif;font-weight:300;font-style:italic;font-size:1.08rem;color:var(--ink-soft);max-width:660px}
+.badge{display:inline-flex;align-items:center;gap:0.45rem;font-family:'IBM Plex Mono',monospace;font-size:0.68rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;padding:0.45rem 0.8rem;border-radius:4px;white-space:nowrap}
+.badge-gold{background:var(--gold-tint);color:var(--gold-deep);border:1px solid var(--gold)}
+.badge .dot{width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.tag-row{display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:1.1rem}
+.tag{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;letter-spacing:0.06em;color:var(--ink-muted);background:var(--bg-card);border:1px solid var(--rule);padding:0.3rem 0.6rem;border-radius:3px}
+
+.tabbar{position:sticky;top:0;z-index:40;background:rgba(250,246,240,0.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule);margin-bottom:2rem}
+.tabbar-inner{max-width:1080px;margin:0 auto;padding:0 clamp(1.2rem,4vw,2.5rem);display:flex;gap:0.2rem;overflow-x:auto;scrollbar-width:none}
+.tabbar-inner::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;background:none;border:none;cursor:pointer;padding:1rem 0.95rem;font-family:'IBM Plex Mono',monospace;font-size:0.76rem;font-weight:500;letter-spacing:0.04em;color:var(--ink-muted);border-bottom:2px solid transparent;transition:color .15s,border-color .15s;white-space:nowrap}
+.tab:hover{color:var(--ink)}
+.tab.active{color:var(--gold-deep);border-bottom-color:var(--gold)}
+.tab .tnum{color:var(--ink-faint);margin-right:0.35rem}
+.tab.active .tnum{color:var(--gold)}
+.tab-panel{display:none;animation:fade .35s ease both;padding-bottom:1rem}
+.tab-panel.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+ul.clean,ol.clean{margin:0.6rem 0 1.1rem;padding-left:0;list-style:none}
+ul.clean li{position:relative;padding-left:1.4rem;margin-bottom:0.5rem;color:var(--ink-soft)}
+ul.clean li::before{content:"";position:absolute;left:0;top:0.62em;width:0.55rem;height:1px;background:var(--accent)}
+ol.num{margin:0.6rem 0 1.1rem;padding-left:1.4rem}
+ol.num li{margin-bottom:0.5rem;color:var(--ink-soft)}
+ol.num li::marker{font-family:'IBM Plex Mono',monospace;color:var(--accent);font-weight:600}
+
+.callout{background:var(--accent-tint);border-left:4px solid var(--accent);padding:1.1rem 1.3rem;border-radius:0 6px 6px 0;margin:1.4rem 0}
+.callout p{margin:0;color:var(--accent-soft);font-size:0.96rem}
+.callout p strong{color:var(--accent)}
+.callout.warn{background:var(--warn-tint);border-left-color:var(--warn)}
+.callout.warn p{color:var(--ink-soft)} .callout.warn strong{color:var(--warn)}
+.callout.gold{background:var(--gold-tint);border-left-color:var(--gold)}
+.callout.gold p{color:var(--ink-soft)} .callout.gold strong{color:var(--gold-deep)}
+
+.piege{margin:1.2rem 0;padding:1rem 1.2rem;background:var(--crit-tint);border-left:4px solid var(--crit);border-radius:0 6px 6px 0}
+.piege p{margin:0;font-size:0.95rem;color:var(--ink-soft)}
+.piege .lab{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--crit);display:block;margin-bottom:0.35rem}
+
+.table-wrap{overflow-x:auto;margin:1.4rem 0;border-radius:6px;background:var(--bg-elevated);border:1px solid var(--rule);box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;font-size:0.9rem}
+thead{background:var(--accent);color:#FAF6F0}
+th{padding:0.75rem 0.9rem;text-align:left;font-family:'IBM Plex Mono',monospace;font-size:0.66rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase}
+td{padding:0.7rem 0.9rem;border-bottom:1px solid var(--rule-soft);color:var(--ink-soft);vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:var(--bg-warm)}
+tbody td:first-child{font-weight:500;color:var(--ink)}
+.cmono{font-family:'IBM Plex Mono',monospace;color:var(--accent);font-weight:500}
+.num{font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums;color:var(--accent);font-weight:500}
+
+.fbox{background:var(--ink);color:#E8E2D6;border-radius:8px;padding:1.4rem 1.5rem;margin:1.3rem 0;box-shadow:var(--shadow-lg);position:relative;overflow:hidden}
+.fbox::before{content:"";position:absolute;top:0;left:0;width:54px;height:54px;background:linear-gradient(135deg,var(--gold) 0%,transparent 70%);opacity:0.3}
+.fbox .flab{font-family:'IBM Plex Mono',monospace;font-size:0.66rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);margin-bottom:0.7rem;display:block}
+.fbox .fmain{font-family:'IBM Plex Mono',monospace;font-size:1.0rem;line-height:1.9;color:#FAF6F0;white-space:pre-wrap}
+.fbox .fnote{font-family:'IBM Plex Sans';font-size:0.85rem;color:#B9B1A2;margin-top:0.7rem;line-height:1.55}
+.fbox .fnote em{color:var(--warn-soft);font-style:normal;font-weight:500}
+.fbox strong{color:#F2E9CC}
+.fbox.steps .fmain{font-size:0.93rem;line-height:2}
+
+.ex{background:var(--bg-elevated);border:1px solid var(--rule);border-radius:8px;padding:1.4rem 1.5rem;margin:1.3rem 0;box-shadow:var(--shadow)}
+.ex-head{display:flex;align-items:baseline;gap:0.7rem;margin-bottom:0.8rem;padding-bottom:0.6rem;border-bottom:1px solid var(--rule)}
+.ex-num{font-family:'IBM Plex Mono',monospace;font-size:0.7rem;font-weight:600;letter-spacing:0.1em;color:#FAF6F0;background:var(--accent);padding:0.25rem 0.55rem;border-radius:3px}
+.ex-title{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:1.1rem;color:var(--ink)}
+.ex .qline{background:var(--bg-warm);border-radius:5px;padding:0.75rem 0.95rem;font-size:0.95rem;color:var(--ink);margin-bottom:0.9rem}
+.ex .step{font-family:'IBM Plex Mono',monospace;font-size:0.85rem;color:var(--ink-soft);line-height:1.85;margin:0.4rem 0;padding-left:0.2rem}
+.ex .res{margin-top:0.9rem;padding:0.7rem 1rem;background:var(--valid-tint);border-left:3px solid var(--valid);border-radius:0 5px 5px 0;font-size:0.93rem;color:var(--ink-soft)}
+.ex .res strong{color:var(--valid)}
+
+.exo{background:var(--bg-elevated);border:1px solid var(--rule);border-radius:8px;margin:1rem 0;box-shadow:var(--shadow);overflow:hidden}
+.exo > .exo-q{padding:1.1rem 1.3rem}
+.exo-q .elab{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;font-weight:600;letter-spacing:0.1em;color:var(--warn);text-transform:uppercase;display:block;margin-bottom:0.4rem}
+.exo details{border-top:1px solid var(--rule)}
+.exo summary{cursor:pointer;padding:0.8rem 1.3rem;font-family:'IBM Plex Mono',monospace;font-size:0.78rem;font-weight:500;color:var(--accent);letter-spacing:0.03em;list-style:none;display:flex;align-items:center;gap:0.5rem;background:var(--bg-card);transition:background .15s}
+.exo summary:hover{background:var(--bg-warm)}
+.exo summary::-webkit-details-marker{display:none}
+.exo summary::before{content:"▸";color:var(--accent);transition:transform .2s}
+.exo details[open] summary::before{transform:rotate(90deg)}
+.exo .corr{padding:1.1rem 1.3rem;font-size:0.94rem;color:var(--ink-soft);background:var(--bg-elevated)}
+.exo .corr .step{font-family:'IBM Plex Mono',monospace;font-size:0.85rem;line-height:1.8;color:var(--ink-soft)}
+.exo .corr .res{margin-top:0.7rem;padding:0.6rem 0.9rem;background:var(--valid-tint);border-left:3px solid var(--valid);border-radius:0 5px 5px 0;font-size:0.92rem}
+.exo .corr .res strong{color:var(--valid)}
+
+.qcm-intro{background:var(--bg-card);border:1px solid var(--rule);border-radius:8px;padding:1.2rem 1.4rem;margin-bottom:1.5rem}
+.qcm-bar-wrap{margin-top:0.9rem}
+.qcm-bar-track{height:8px;background:var(--bg-warm);border-radius:99px;overflow:hidden}
+.qcm-bar-fill{height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold-deep));border-radius:99px;transition:width .4s ease}
+.qcm-score{font-family:'IBM Plex Mono',monospace;font-size:0.8rem;color:var(--ink-muted);margin-top:0.6rem;display:flex;justify-content:space-between}
+.qcm-score strong{color:var(--gold-deep)}
+.q{background:var(--bg-elevated);border:1px solid var(--rule);border-radius:8px;padding:1.3rem 1.4rem;margin-bottom:1.1rem;box-shadow:var(--shadow)}
+.q-meta{font-family:'IBM Plex Mono',monospace;font-size:0.66rem;letter-spacing:0.08em;color:var(--ink-faint);text-transform:uppercase;margin-bottom:0.5rem}
+.q-text{font-size:1rem;color:var(--ink);margin-bottom:0.9rem;font-weight:500}
+.q-text .mono{font-weight:400}
+.opt{display:block;width:100%;text-align:left;background:var(--bg-card);border:1px solid var(--rule);border-radius:6px;padding:0.7rem 0.95rem;margin-bottom:0.55rem;cursor:pointer;font-family:'IBM Plex Sans';font-size:0.94rem;color:var(--ink-soft);transition:background .15s,border-color .15s;line-height:1.5}
+.opt:hover:not(:disabled){background:var(--bg-warm);border-color:var(--accent-soft)}
+.opt:disabled{cursor:default}
+.opt .ol{font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--accent);margin-right:0.55rem}
+.opt.correct{background:var(--valid-tint);border-color:var(--valid)}
+.opt.correct .ol{color:var(--valid)}
+.opt.wrong{background:var(--warn-tint);border-color:var(--warn)}
+.opt.wrong .ol{color:var(--warn)}
+.q-exp{display:none;margin-top:0.7rem;padding:0.8rem 1rem;background:var(--accent-tint);border-left:3px solid var(--accent);border-radius:0 5px 5px 0;font-size:0.9rem;color:var(--accent-soft)}
+.q-exp.show{display:block}
+.q-exp strong{color:var(--accent)}
+.qcm-final{display:none;margin-top:1.5rem;padding:1.4rem 1.5rem;border-radius:8px;background:var(--ink);color:#E8E2D6;text-align:center}
+.qcm-final.show{display:block}
+.qcm-final .verdict{font-family:'Fraunces',Georgia,serif;font-size:1.4rem;color:#FAF6F0;margin-bottom:0.4rem}
+.qcm-final .vsub{font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:#B9B1A2}
+
+.mcard{background:var(--bg-elevated);border:1px solid var(--rule);border-radius:8px;padding:1.3rem 1.4rem;margin:1rem 0;box-shadow:var(--shadow)}
+.mcard h4{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:1.1rem;color:var(--ink);margin-bottom:0.5rem;display:flex;align-items:center;gap:0.6rem}
+.mcard h4 .ic{font-family:'IBM Plex Mono',monospace;font-size:0.7rem;background:var(--gold);color:#FAF6F0;padding:0.2rem 0.5rem;border-radius:3px;font-weight:600}
+.mn-phrase{font-family:'IBM Plex Mono',monospace;font-size:0.95rem;color:var(--accent);background:var(--accent-tint);padding:0.6rem 0.9rem;border-radius:5px;margin:0.6rem 0;display:inline-block}
+
+/* pH scale */
+.phscale{margin:1.4rem 0}
+.phbar{display:flex;height:42px;border-radius:6px;overflow:hidden;box-shadow:var(--shadow);font-family:'IBM Plex Mono',monospace;font-size:0.8rem;font-weight:600}
+.phbar div{flex:1;display:flex;align-items:center;justify-content:center;color:#fff}
+.phlabels{display:flex;justify-content:space-between;margin-top:0.4rem;font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:var(--ink-muted)}
+
+.chap-nav{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin:3rem 0 1rem;padding-top:1.6rem;border-top:1px solid var(--rule)}
+.navbtn{flex:1 1 200px;text-decoration:none;background:var(--bg-elevated);border:1px solid var(--rule);border-radius:8px;padding:1rem 1.2rem;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow)}
+.navbtn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.navbtn .nd{font-family:'IBM Plex Mono',monospace;font-size:0.66rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-muted)}
+.navbtn .nt{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:1.02rem;color:var(--ink);margin-top:0.2rem}
+.navbtn.next{text-align:right}
+footer{padding:2.5rem 0 3.5rem;text-align:center}
+footer p{font-family:'IBM Plex Mono',monospace;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-faint);margin:0}
+footer p+p{margin-top:0.4rem}
+</style>
+</head>
+<body>
+<style>
+.ares-nav{position:static;background:#FFFCF7;border-bottom:1px solid rgba(26,22,18,0.10);font-family:'IBM Plex Sans',system-ui,sans-serif;}
+.ares-nav-inner{max-width:1080px;margin:0 auto;padding:9px clamp(1rem,4vw,2rem);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+.ares-nav-home{font-weight:600;font-size:14.5px;color:#1A1612;text-decoration:none;letter-spacing:-0.01em;display:flex;align-items:center;gap:7px;}
+.ares-nav-links{display:flex;gap:3px;flex-wrap:wrap;align-items:center;}
+.ares-nav-links .sep{color:#B5AEA4;font-size:12px;padding:0 3px;}
+.ares-nav-links a{font-size:13px;font-weight:600;color:#3D3833;text-decoration:none;padding:5px 11px;border-radius:999px;transition:background .15s ease,color .15s ease;line-height:1.1;}
+.ares-nav-links a:hover{background:#EFE6D6;color:#1A1612;}
+.ares-nav-links a.active{background:#1B3A4B;color:#FFFCF7;}
+.ares-nav-links a.ares-home-link{color:#1B3A4B;}
+@media (max-width:640px){.ares-nav-inner{padding:8px 14px;gap:8px;}.ares-nav-home{font-size:13.5px;}.ares-nav-links a{padding:5px 9px;font-size:12.5px;}}
+</style>
+
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="../index.html">⚗️ Chimie · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <span class="sep">·</span>
+    <a class="ares-home-link" href="../index.html">Accueil</a>
+    <span class="sep">·</span>
+    <a href="../Module%20A/Module_A_index.html" title="Module A — Fondamentaux & grandeurs">A</a>
+    <a href="../Module%20B/Module_B_index.html" title="Module B — Structure de la matière">B</a>
+    <a href="../Module%20C/Module_C_index.html" title="Module C — États de la matière & gaz">C</a>
+    <a href="../Module%20D/Module_D_index.html" title="Module D — Solutions & électrolytes">D</a>
+    <a href="../Module%20E/Module_E_index.html" title="Module E — Nomenclature & fonctions chimiques">E</a>
+    <a href="Module_F_index.html" class="active" title="Module F — Réaction chimique — aspect qualitatif">F</a>
+    <a href="../Module%20G/Module_G_index.html" title="Module G — Réaction chimique — aspect quantitatif">G</a>
+    <a href="../Module%20H/module-H-index.html" title="Module H — Équilibre chimique">H</a>
+  </div>
+</div></nav>
+
+
+<header class="chap-head">
+  <div class="container">
+    <nav class="crumb">
+      <a href="Module_F_index.html">Module F · Réaction qualitative</a>
+      <span>/</span>
+      <a href="Module_F_Chapitre_5.html">Chapitre 5</a>
+    </nav>
+    <div class="head-row">
+      <div style="flex:1 1 420px">
+        <div class="eyebrow">Module F · Chapitre 5</div>
+        <div style="display:flex;align-items:flex-start;gap:1.1rem;margin-top:0.6rem">
+          <div class="head-id">F5</div>
+          <div>
+            <h1 class="chap-title">pH, titrage &amp; précipitation (Kps)</h1>
+            <p class="chap-sub">Les trois mesures « chiffrées » du module qualitatif : l'échelle de pH, l'équivalence d'un titrage, et le produit de solubilité — tous abordables <em>de tête</em>.</p>
+          </div>
+        </div>
+      </div>
+      <div class="badge badge-gold"><span class="dot"></span>Criticité moyenne</div>
+    </div>
+    <div class="tag-row">
+      <span class="tag">Échelle de pH</span>
+      <span class="tag">pH d'acide/base fort</span>
+      <span class="tag">Titrage &amp; équivalence</span>
+      <span class="tag">Kps ↔ solubilité</span>
+      <span class="tag">Lire la table Kps</span>
+      <span class="tag">Calcul mental</span>
+    </div>
+  </div>
+</header>
+
+<div class="tabbar">
+  <div class="tabbar-inner" id="tabbar">
+    <button class="tab active" data-tab="cours"><span class="tnum">01</span>Cours</button>
+    <button class="tab" data-tab="formules"><span class="tnum">02</span>Formules &amp; repères</button>
+    <button class="tab" data-tab="exemples"><span class="tnum">03</span>Exemples résolus</button>
+    <button class="tab" data-tab="exos"><span class="tnum">04</span>Exercices</button>
+    <button class="tab" data-tab="qcm"><span class="tnum">05</span>QCM</button>
+    <button class="tab" data-tab="mnemo"><span class="tnum">06</span>Astuces &amp; mnémo</button>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- ============ 01 COURS ============ -->
+<section class="tab-panel active" id="cours">
+
+  <h2 class="sec">Le pH : notion et échelle</h2>
+  <p>Le <strong>pH</strong> mesure l'acidité d'une solution aqueuse via la concentration en ions hydronium H₃O⁺ :</p>
+  <div class="fbox">
+    <span class="flab">Définition du pH</span>
+    <div class="fmain">pH = − log [H₃O⁺]        [H₃O⁺] = 10^(−pH)
+
+pOH = − log [OH⁻]
+pH + pOH = 14            (à 25 °C, car K_e = 10⁻¹⁴)</div>
+    <div class="fnote">[H₃O⁺] en mol/L. Un pH <em>bas</em> = solution acide (beaucoup de H₃O⁺) ; un pH <em>haut</em> = solution basique.</div>
+  </div>
+
+  <div class="phscale">
+    <div class="phbar">
+      <div style="background:#B14E3A">0</div>
+      <div style="background:#C25E45">2</div>
+      <div style="background:#CE7B5C">4</div>
+      <div style="background:#B89B6A">6</div>
+      <div style="background:#7A9180">7</div>
+      <div style="background:#5E8068">8</div>
+      <div style="background:#4F6E55">10</div>
+      <div style="background:#3D5A45">12</div>
+      <div style="background:#2C4233">14</div>
+    </div>
+    <div class="phlabels"><span>◂ ACIDE (pH &lt; 7)</span><span>NEUTRE = 7</span><span>BASIQUE (pH &gt; 7) ▸</span></div>
+  </div>
+  <p>À 25 °C : <strong>pH &lt; 7</strong> → acide ; <strong>pH = 7</strong> → neutre ([H₃O⁺] = [OH⁻] = 10⁻⁷) ; <strong>pH &gt; 7</strong> → basique. Chaque unité de pH correspond à un facteur 10 sur [H₃O⁺].</p>
+
+  <h2 class="sec">pH d'un acide ou d'une base FORT (calcul de tête)</h2>
+  <p>Pour un électrolyte <strong>fort</strong>, la dissociation est totale : la concentration en ions se lit directement.</p>
+  <div class="fbox">
+    <span class="flab">Acide fort &amp; base forte</span>
+    <div class="fmain">ACIDE FORT de concentration C :
+   [H₃O⁺] = C   ⟹   pH = − log C
+
+BASE FORTE de concentration C :
+   [OH⁻] = C    ⟹   pOH = − log C   ⟹   pH = 14 + log C</div>
+    <div class="fnote">Vrai pour un mono-acide/mono-base fort. Pour un di-acide fort (H₂SO₄), [H₃O⁺] = 2C.</div>
+  </div>
+  <p>Comme la calculatrice est interdite, on travaille sur des concentrations en <strong>puissances de 10</strong> : une concentration <span class="mono">C = 10⁻ⁿ</span> donne directement <strong>pH = n</strong> (acide fort). Pour les valeurs intermédiaires, on utilise quelques logarithmes mentaux :</p>
+  <div class="callout gold"><p><strong>Logarithmes à connaître de tête :</strong> log 2 ≈ 0,30 · log 3 ≈ 0,48 · log 5 ≈ 0,70 · log 7 ≈ 0,85. Exemple : un acide fort à 5 × 10⁻³ mol/L → pH = 3 − log 5 = 3 − 0,70 = <strong>2,3</strong>.</p></div>
+  <div class="callout warn"><p><strong>Hors périmètre ici.</strong> Le pH d'un acide <em>faible</em> (formule ½(pK<sub>a</sub> − log C), via la table) et les <strong>tampons</strong> relèvent du <strong>Module H</strong> (équilibre). En F5, on se limite aux forts et à l'échelle.</p></div>
+
+  <h2 class="sec">Le titrage acide-base</h2>
+  <p>Un <strong>titrage</strong> (ou dosage) consiste à verser progressivement une solution de concentration connue (le <em>titrant</em>) dans une solution de concentration inconnue, jusqu'à neutralisation complète, pour en déduire la concentration cherchée.</p>
+  <ul class="clean">
+    <li><strong>Équivalence</strong> : point où le titrant a été ajouté en quantité <em>exactement stœchiométrique</em>. Les réactifs ont alors entièrement réagi.</li>
+    <li>À l'équivalence d'un titrage <strong>mono-acide / mono-base</strong> : <span class="mono">n(acide) = n(base)</span>, soit <span class="mono">C<sub>a</sub>V<sub>a</sub> = C<sub>b</sub>V<sub>b</sub></span>.</li>
+    <li>La <strong>courbe de pH</strong> présente un <em>saut brutal</em> au voisinage de l'équivalence : c'est ce saut qui la repère.</li>
+  </ul>
+  <div class="fbox">
+    <span class="flab">Relation à l'équivalence</span>
+    <div class="fmain">Mono-acide / mono-base :   C_a · V_a = C_b · V_b
+
+Cas général (polyacide / polybase) :
+   z_a · C_a · V_a = z_b · C_b · V_b
+   (z = nombre de H⁺ ou de OH⁻ échangés)</div>
+    <div class="fnote">Le pH À l'équivalence dépend des espèces : <em>= 7</em> pour fort/fort, <em>&gt; 7</em> pour acide faible/base forte, <em>&lt; 7</em> pour base faible/acide fort.</div>
+  </div>
+
+  <h2 class="sec">Réactions de précipitation &amp; produit de solubilité K<sub>ps</sub></h2>
+  <p>Un sel peu soluble en solution établit un <strong>équilibre entre le solide et ses ions</strong> (deux phases). Exemple :</p>
+  <div class="fbox">
+    <span class="flab">Équilibre de solubilité · K<sub>ps</sub></span>
+    <div class="fmain">AgCl(s)      ⇌  Ag⁺ + Cl⁻        K_ps = [Ag⁺]·[Cl⁻]
+Ag₂CrO₄(s)   ⇌  2 Ag⁺ + CrO₄²⁻   K_ps = [Ag⁺]²·[CrO₄²⁻]
+
+pK_ps = − log K_ps</div>
+    <div class="fnote"><em>Le solide n'apparaît PAS</em> dans K_ps (activité = 1). Chaque concentration est élevée à la puissance de son coefficient stœchiométrique.</div>
+  </div>
+  <p>La <strong>solubilité S</strong> (mol/L de sel qui se dissout) se relie à K<sub>ps</sub> selon la stœchiométrie du sel :</p>
+  <div class="fbox">
+    <span class="flab">Relation K<sub>ps</sub> ↔ solubilité S</span>
+    <div class="fmain">Sel 1:1  (AgCl → Ag⁺ + Cl⁻) :
+   [Ag⁺] = [Cl⁻] = S   ⟹   K_ps = S²   ⟹   S = √K_ps
+
+Sel 1:2  (Ag₂CrO₄ → 2 Ag⁺ + CrO₄²⁻ ; ou CaF₂) :
+   [cation] = 2S, [anion] = S
+   ⟹   K_ps = (2S)²·S = 4 S³   ⟹   S = (K_ps/4)^(1/3)</div>
+  </div>
+  <p>Pour <strong>prédire si un précipité se forme</strong>, on compare le <em>produit ionique</em> Q (mêmes concentrations, hors équilibre) au K<sub>ps</sub> :</p>
+  <div class="fbox">
+    <span class="flab">Va-t-il précipiter ?</span>
+    <div class="fmain">Q < K_ps  →  solution non saturée, PAS de précipité
+Q = K_ps  →  solution juste saturée (limite)
+Q > K_ps  →  il y a PRÉCIPITATION (jusqu'à Q = K_ps)</div>
+  </div>
+  <div class="callout gold"><p><strong>Lire la table K<sub>ps</sub> fournie.</strong> Plus le K<sub>ps</sub> est <em>petit</em> (pK<sub>ps</sub> grand), plus le sel est <strong>insoluble</strong> — donc plus il précipite facilement. C'est le réflexe de lecture, comme pour les pKa et les E°.</p></div>
+
+  <div class="piege">
+    <span class="lab">⚠ Piège — compter les ions à la dissociation · réf. 2022-Q1/Q29</span>
+    <p>Une formule libère autant d'ions que ses indices l'indiquent : <span class="mono">Sr(IO₃)₂ → 1 Sr²⁺ + 2 IO₃⁻</span> (soit 3 ions), <span class="mono">Ag₂CrO₄ → 2 Ag⁺ + 1 CrO₄²⁻</span>. Cet exposant se retrouve dans K<sub>ps</sub> <em>et</em> dans la relation avec S. Mal compter les ions fausse tout.</p>
+  </div>
+</section>
+
+<!-- ============ 02 FORMULES ============ -->
+<section class="tab-panel" id="formules">
+  <h2 class="sec">Formules &amp; repères</h2>
+
+  <div class="fbox">
+    <span class="flab">pH — l'essentiel</span>
+    <div class="fmain">pH = − log [H₃O⁺]      [H₃O⁺] = 10^(−pH)
+pOH = − log [OH⁻]      pH + pOH = 14
+pH < 7 acide · = 7 neutre · > 7 basique</div>
+  </div>
+
+  <div class="fbox">
+    <span class="flab">pH des forts (calcul mental)</span>
+    <div class="fmain">Acide fort : pH = − log C
+Base forte : pH = 14 + log C
+C = 10⁻ⁿ  ⟹  pH = n (acide fort)</div>
+    <div class="fnote">log 2 ≈ 0,30 · log 3 ≈ 0,48 · log 5 ≈ 0,70 · log 7 ≈ 0,85</div>
+  </div>
+
+  <div class="fbox">
+    <span class="flab">Titrage — équivalence</span>
+    <div class="fmain">Mono / mono :  C_a·V_a = C_b·V_b
+Général :      z_a·C_a·V_a = z_b·C_b·V_b
+pH équiv. : =7 (fort/fort), >7 (Afaible/Bforte), <7 (Bfaible/Afort)</div>
+  </div>
+
+  <div class="fbox">
+    <span class="flab">Solubilité — K<sub>ps</sub></span>
+    <div class="fmain">Solide EXCLU de K_ps (activité = 1).
+1:1  K_ps = S²        → S = √K_ps
+1:2  K_ps = 4 S³      → S = (K_ps/4)^(1/3)
+Précipitation si  Q > K_ps.</div>
+  </div>
+
+  <h3 class="sub">Extrait de table K<sub>ps</sub> (à 25 °C)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Sel</th><th>Type</th><th>K<sub>ps</sub> (ordre)</th><th>Solubilité</th></tr></thead>
+      <tbody>
+        <tr><td>AgCl</td><td>1:1</td><td class="num">≈ 10⁻¹⁰</td><td>très peu soluble</td></tr>
+        <tr><td>BaSO₄</td><td>1:1</td><td class="num">≈ 10⁻¹⁰</td><td>très peu soluble</td></tr>
+        <tr><td>CaF₂</td><td>1:2</td><td class="num">≈ 10⁻¹¹</td><td>peu soluble</td></tr>
+        <tr><td>Ag₂CrO₄</td><td>1:2</td><td class="num">≈ 10⁻¹²</td><td>peu soluble</td></tr>
+        <tr><td>Mg(OH)₂</td><td>1:2</td><td class="num">≈ 10⁻¹¹</td><td>peu soluble</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:0.9rem;color:var(--ink-muted)"><em>Ordres de grandeur pour s'entraîner ; la table officielle (K<sub>ps</sub>/pK<sub>ps</sub>) est fournie le jour J.</em></p>
+</section>
+
+<!-- ============ 03 EXEMPLES ============ -->
+<section class="tab-panel" id="exemples">
+  <h2 class="sec">Exemples résolus</h2>
+  <p>Six cas, tous calculables sans calculatrice (puissances de 10 et logarithmes mentaux).</p>
+
+  <div class="ex">
+    <div class="ex-head"><span class="ex-num">EX 1</span><span class="ex-title">pH d'un acide fort</span></div>
+    <div class="qline">Quel est le pH d'une solution de HCl à 10⁻³ mol/L ?</div>
+    <div class="step">HCl fort → [H₃O⁺] = C = 10⁻³ mol/L.</div>
+    <div class="step">pH = − log(10⁻³) = 3.</div>
+    <div class="res"><strong>pH = 3</strong> (solution acide, comme attendu).</div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-head"><span class="ex-num">EX 2</span><span class="ex-title">pH d'une base forte</span></div>
+    <div class="qline">Quel est le pH d'une solution de NaOH à 10⁻² mol/L ?</div>
+    <div class="step">NaOH fort → [OH⁻] = 10⁻² → pOH = 2.</div>
+    <div class="step">pH = 14 − pOH = 14 − 2 = 12.</div>
+    <div class="res"><strong>pH = 12</strong> (basique).</div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-head"><span class="ex-num">EX 3</span><span class="ex-title">pH avec un log non entier</span></div>
+    <div class="qline">pH d'un acide fort à 5 × 10⁻³ mol/L ?</div>
+    <div class="step">pH = − log(5 × 10⁻³) = − (log 5 + log 10⁻³) = − (0,70 − 3).</div>
+    <div class="step">pH = 3 − 0,70 = 2,30.</div>
+    <div class="res"><strong>pH ≈ 2,3.</strong> On a juste utilisé log 5 ≈ 0,70.</div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-head"><span class="ex-num">EX 4</span><span class="ex-title">Titrage — trouver une concentration</span></div>
+    <div class="qline">On titre 20 mL de HCl (inconnu) par du NaOH 0,10 mol/L. Équivalence à 15 mL versés. Concentration du HCl ?</div>
+    <div class="step">À l'équivalence : C_a·V_a = C_b·V_b (mono/mono).</div>
+    <div class="step">C_a = (C_b·V_b)/V_a = (0,10 × 15)/20 = 1,5/20.</div>
+    <div class="res"><strong>C_a = 0,075 mol/L.</strong> Le pH à l'équivalence vaut 7 (acide fort + base forte).</div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-head"><span class="ex-num">EX 5</span><span class="ex-title">K<sub>ps</sub> ↔ solubilité (sel 1:1)</span></div>
+    <div class="qline">Le K<sub>ps</sub> de AgCl vaut ≈ 10⁻¹⁰. Calculer sa solubilité S.</div>
+    <div class="step">AgCl ⇌ Ag⁺ + Cl⁻, avec [Ag⁺] = [Cl⁻] = S.</div>
+    <div class="step">K_ps = S² ⟹ S = √(10⁻¹⁰) = 10⁻⁵.</div>
+    <div class="res"><strong>S = 10⁻⁵ mol/L.</strong> Très peu soluble, cohérent avec un K<sub>ps</sub> minuscule.</div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-head"><span class="ex-num">EX 6</span><span class="ex-title">K<sub>ps</sub> ↔ solubilité (sel 1:2)</span></div>
+    <div class="qline">Le K<sub>ps</sub> de Ag₂CrO₄ vaut ≈ 4 × 10⁻¹². Calculer S.</div>
+    <div class="step">Ag₂CrO₄ ⇌ 2 Ag⁺ + CrO₄²⁻ : [Ag⁺] = 2S, [CrO₄²⁻] = S.</div>
+    <div class="step">K_ps = (2S)²·S = 4 S³ ⟹ S³ = K_ps/4 = 10⁻¹².</div>
+    <div class="step">S = (10⁻¹²)^(1/3) = 10⁻⁴.</div>
+    <div class="res"><strong>S = 10⁻⁴ mol/L.</strong> Attention au facteur 4 et au cube : c'est le piège du sel 1:2.</div>
+  </div>
+</section>
+
+<!-- ============ 04 EXERCICES ============ -->
+<section class="tab-panel" id="exos">
+  <h2 class="sec">Exercices</h2>
+  <p>Sept exercices, corrigés dépliables. Tout est pensé pour le calcul mental.</p>
+
+  <div class="exo">
+    <div class="exo-q"><span class="elab">Exercice 1 — pH d'acide fort</span>Quel est le pH d'une solution de HNO₃ à 10⁻² mol/L ? Et à 2 × 10⁻² mol/L ?</div>
+    <details><summary>Voir la correction</summary>
+      <div class="corr">
+        <div class="step">10⁻² : pH = −log(10⁻²) = 2.</div>
+        <div class="step">2 × 10⁻² : pH = 2 − log 2 = 2 − 0,30 = 1,70.</div>
+        <div class="res"><strong>pH = 2 ; puis pH ≈ 1,7.</strong> Plus concentré = plus acide = pH plus bas.</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="exo">
+    <div class="exo-q"><span class="elab">Exercice 2 — pH de base forte</span>pH d'une solution de KOH à 10⁻³ mol/L ?</div>
+    <details><summary>Voir la correction</summary>
+      <div class="corr">
+        <div class="step">[OH⁻] = 10⁻³ → pOH = 3.</div>
+        <div class="step">pH = 14 − 3 = 11.</div>
+        <div class="res"><strong>pH = 11.</strong></div>
+      </div>
+    </details>
+  </div>
+
+  <div class="exo">
+    <div class="exo-q"><span class="elab">Exercice 3 — retrouver une concentration</span>Une solution d'acide fort a un pH = 4. Quelle est sa concentration ?</div>
+    <details><summary>Voir la correction</summary>
+      <div class="corr">
+        <div class="step">[H₃O⁺] = 10^(−pH) = 10⁻⁴ mol/L.</div>
+        <div class="res"><strong>C = 10⁻⁴ mol/L</strong> (acide fort, mono).</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="exo">
+    <div class="exo-q"><span class="elab">Exercice 4 — titrage</span>On titre 25 mL de NaOH inconnu par HCl 0,20 mol/L ; équivalence à 10 mL. Concentration du NaOH ?</div>
+    <details><summary>Voir la correction</summary>
+      <div class="corr">
+        <div class="step">C_b·V_b = C_a·V_a ⟹ C_b = (0,20 × 10)/25 = 2/25.</div>
+        <div class="res"><strong>C_b = 0,08 mol/L.</strong></div>
+      </div>
+    </details>
+  </div>
+
+  <div class="exo">
+    <div class="exo-q"><span class="elab">Exercice 5 — titrage d'un diacide</span>Quel volume de NaOH 0,10 mol/L faut-il pour atteindre l'équivalence avec 20 mL de H₂SO₄ 0,05 mol/L ?</div>
+    <details><summary>Voir la correction</summary>
+      <div class="corr">
+        <div class="step">H₂SO₄ : z_a = 2. Équivalence : 2·C_a·V_a = C_b·V_b.</div>
+        <div class="step">2 × 0,05 × 20 = 0,10 × V_b ⟹ 2 = 0,10·V_b ⟹ V_b = 20 mL.</div>
+        <div class="res"><strong>V_b = 20 mL.</strong> Oublier le facteur 2 (diacide) donnerait 10 mL — le piège.</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="exo">
+    <div class="exo-q"><span class="elab">Exercice 6 — K<sub>ps</sub> ↔ S</span>Écrire l'expression de K<sub>ps</sub> de CaF₂, puis donner S si K<sub>ps</sub> = 4 × 10⁻¹¹.</div>
+    <details><summary>Voir la correction</summary>
+      <div class="corr">
+        <div class="step">CaF₂ ⇌ Ca²⁺ + 2 F⁻ : K_ps = [Ca²⁺]·[F⁻]² = (S)(2S)² = 4 S³.</div>
+        <div class="step">S³ = K_ps/4 = 10⁻¹¹ ⟹ S = (10⁻¹¹)^(1/3) ≈ 2,2 × 10⁻⁴.</div>
+        <div class="res"><strong>K_ps = 4 S³ ; S ≈ 2 × 10⁻⁴ mol/L.</strong> (10⁻¹¹ = 10·10⁻¹², racine cubique ≈ 2,15·10⁻⁴.)</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="exo">
+    <div class="exo-q"><span class="elab">Exercice 7 — va-t-il précipiter ?</span>On mélange des solutions telles que [Ag⁺] = 10⁻⁴ et [Cl⁻] = 10⁻⁴ mol/L. K<sub>ps</sub>(AgCl) = 10⁻¹⁰. Y a-t-il un précipité ?</div>
+    <details><summary>Voir la correction</summary>
+      <div class="corr">
+        <div class="step">Produit ionique Q = [Ag⁺]·[Cl⁻] = 10⁻⁴ × 10⁻⁴ = 10⁻⁸.</div>
+        <div class="step">Comparer : Q = 10⁻⁸ &gt; K_ps = 10⁻¹⁰.</div>
+        <div class="res"><strong>Oui, AgCl précipite</strong> (Q &gt; K<sub>ps</sub>) jusqu'à ce que le produit ionique redescende à 10⁻¹⁰.</div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ============ 05 QCM ============ -->
+<section class="tab-panel" id="qcm">
+  <h2 class="sec">QCM interactif</h2>
+  <div class="qcm-intro">
+    <p style="margin:0">Neuf questions au format ARES (réponse unique). <em>Inspirées du style des annales</em> (énoncés non reproduits à l'identique). Tout se calcule de tête.</p>
+    <div class="qcm-bar-wrap">
+      <div class="qcm-bar-track"><div class="qcm-bar-fill" id="barFill"></div></div>
+      <div class="qcm-score"><span id="scoreTxt">0 / 9 répondues</span><span>Score : <strong id="scoreNum">0</strong></span></div>
+    </div>
+  </div>
+
+  <div id="qcm">
+    <div class="q" data-correct="2">
+      <div class="q-meta">Question 1 · définition</div>
+      <div class="q-text">Une solution de pH = 2 a une concentration en H₃O⁺ de :</div>
+      <button class="opt"><span class="ol">A</span>2 mol/L</button>
+      <button class="opt"><span class="ol">B</span>10² mol/L</button>
+      <button class="opt"><span class="ol">C</span>10⁻² mol/L</button>
+      <button class="opt"><span class="ol">D</span>0,2 mol/L</button>
+      <div class="q-exp"><strong>C.</strong> [H₃O⁺] = 10^(−pH) = 10⁻² mol/L. Un pH faible correspond à une forte concentration en H₃O⁺ et une solution acide.</div>
+    </div>
+
+    <div class="q" data-correct="0">
+      <div class="q-meta">Question 2 · acide fort</div>
+      <div class="q-text">Le pH d'une solution de HCl (fort) à 10⁻³ mol/L est :</div>
+      <button class="opt"><span class="ol">A</span>3</button>
+      <button class="opt"><span class="ol">B</span>11</button>
+      <button class="opt"><span class="ol">C</span>−3</button>
+      <button class="opt"><span class="ol">D</span>7</button>
+      <div class="q-exp"><strong>A.</strong> [H₃O⁺] = C = 10⁻³ ⟹ pH = 3. Le pH 11 serait celui d'une base forte à 10⁻³.</div>
+    </div>
+
+    <div class="q" data-correct="3">
+      <div class="q-meta">Question 3 · base forte</div>
+      <div class="q-text">Le pH d'une solution de NaOH à 10⁻³ mol/L est :</div>
+      <button class="opt"><span class="ol">A</span>3</button>
+      <button class="opt"><span class="ol">B</span>7</button>
+      <button class="opt"><span class="ol">C</span>14</button>
+      <button class="opt"><span class="ol">D</span>11</button>
+      <div class="q-exp"><strong>D.</strong> [OH⁻] = 10⁻³ → pOH = 3 → pH = 14 − 3 = 11.</div>
+    </div>
+
+    <div class="q" data-correct="1">
+      <div class="q-meta">Question 4 · relation pH/pOH</div>
+      <div class="q-text">Si une solution a pOH = 9, son pH vaut :</div>
+      <button class="opt"><span class="ol">A</span>9</button>
+      <button class="opt"><span class="ol">B</span>5</button>
+      <button class="opt"><span class="ol">C</span>14</button>
+      <button class="opt"><span class="ol">D</span>23</button>
+      <div class="q-exp"><strong>B.</strong> pH + pOH = 14 ⟹ pH = 14 − 9 = 5. La solution est acide (pH &lt; 7).</div>
+    </div>
+
+    <div class="q" data-correct="2">
+      <div class="q-meta">Question 5 · équivalence</div>
+      <div class="q-text">On titre 10 mL d'acide fort par une base forte 0,10 mol/L ; équivalence à 20 mL. La concentration de l'acide est :</div>
+      <button class="opt"><span class="ol">A</span>0,05 mol/L</button>
+      <button class="opt"><span class="ol">B</span>0,10 mol/L</button>
+      <button class="opt"><span class="ol">C</span>0,20 mol/L</button>
+      <button class="opt"><span class="ol">D</span>2,0 mol/L</button>
+      <div class="q-exp"><strong>C.</strong> C_a = (C_b·V_b)/V_a = (0,10 × 20)/10 = 0,20 mol/L.</div>
+    </div>
+
+    <div class="q" data-correct="0">
+      <div class="q-meta">Question 6 · pH à l'équivalence</div>
+      <div class="q-text">À l'équivalence d'un titrage acide fort / base forte, le pH vaut :</div>
+      <button class="opt"><span class="ol">A</span>7 (neutre)</button>
+      <button class="opt"><span class="ol">B</span>toujours &gt; 7</button>
+      <button class="opt"><span class="ol">C</span>toujours &lt; 7</button>
+      <button class="opt"><span class="ol">D</span>0</button>
+      <div class="q-exp"><strong>A.</strong> Fort/fort → sel neutre → pH = 7 à l'équivalence. Un acide faible + base forte donnerait pH &gt; 7.</div>
+    </div>
+
+    <div class="q" data-correct="1">
+      <div class="q-meta">Question 7 · expression de K<sub>ps</sub></div>
+      <div class="q-text">Pour l'équilibre <span class="mono">Ag₂CrO₄ ⇌ 2 Ag⁺ + CrO₄²⁻</span>, l'expression de K<sub>ps</sub> est :</div>
+      <button class="opt"><span class="ol">A</span>[Ag⁺]·[CrO₄²⁻]</button>
+      <button class="opt"><span class="ol">B</span>[Ag⁺]²·[CrO₄²⁻]</button>
+      <button class="opt"><span class="ol">C</span>[Ag⁺]²·[CrO₄²⁻] / [Ag₂CrO₄]</button>
+      <button class="opt"><span class="ol">D</span>2[Ag⁺]·[CrO₄²⁻]</button>
+      <div class="q-exp"><strong>B.</strong> Chaque concentration est élevée à son coefficient (Ag⁺ au carré). Le solide n'apparaît pas (activité = 1), donc C est faux.</div>
+    </div>
+
+    <div class="q" data-correct="2">
+      <div class="q-meta">Question 8 · K<sub>ps</sub> ↔ S</div>
+      <div class="q-text">Un sel AB (type 1:1) a K<sub>ps</sub> = 10⁻¹². Sa solubilité S est :</div>
+      <button class="opt"><span class="ol">A</span>10⁻¹² mol/L</button>
+      <button class="opt"><span class="ol">B</span>10⁻³ mol/L</button>
+      <button class="opt"><span class="ol">C</span>10⁻⁶ mol/L</button>
+      <button class="opt"><span class="ol">D</span>10⁻²⁴ mol/L</button>
+      <div class="q-exp"><strong>C.</strong> Pour un sel 1:1, K<sub>ps</sub> = S² ⟹ S = √(10⁻¹²) = 10⁻⁶ mol/L.</div>
+    </div>
+
+    <div class="q" data-correct="3">
+      <div class="q-meta">Question 9 · dissociation · réf. 2022-Q1/Q29</div>
+      <div class="q-text">Combien d'ions libère une unité formulaire de <span class="mono">Sr(IO₃)₂</span> en se dissociant ?</div>
+      <button class="opt"><span class="ol">A</span>1</button>
+      <button class="opt"><span class="ol">B</span>2</button>
+      <button class="opt"><span class="ol">C</span>4</button>
+      <button class="opt"><span class="ol">D</span>3</button>
+      <div class="q-exp"><strong>D.</strong> Sr(IO₃)₂ → 1 Sr²⁺ + 2 IO₃⁻ = 3 ions. Cet indice « 2 » se retrouve dans K<sub>ps</sub> = [Sr²⁺]·[IO₃⁻]².</div>
+    </div>
+  </div>
+
+  <div class="qcm-final" id="qcmFinal">
+    <div class="verdict" id="verdictTxt"></div>
+    <div class="vsub" id="verdictSub"></div>
+  </div>
+</section>
+
+<!-- ============ 06 MNÉMO ============ -->
+<section class="tab-panel" id="mnemo">
+  <h2 class="sec">Astuces &amp; moyens mnémotechniques</h2>
+
+  <div class="mcard">
+    <h4><span class="ic">MNÉMO</span>pH : « l'exposant change de signe »</h4>
+    <p>Pour un acide fort à <span class="mono">C = 10⁻ⁿ</span>, le pH vaut <strong>n</strong> : on lit l'exposant et on enlève le signe moins. Pour une base forte, on fait pareil sur [OH⁻] puis <strong>14 − pOH</strong>.</p>
+    <span class="mn-phrase">C = 10⁻ⁿ → pH = n (acide fort)</span>
+  </div>
+
+  <div class="mcard">
+    <h4><span class="ic">CALCUL</span>Les 4 logarithmes de poche</h4>
+    <p>Sans calculatrice, mémorise : <strong>log 2 ≈ 0,30 · log 3 ≈ 0,48 · log 5 ≈ 0,70 · log 7 ≈ 0,85</strong>. Avec eux, tout pH d'acide fort « non rond » se calcule (ex. 3 × 10⁻⁴ → pH = 4 − 0,48 = 3,52).</p>
+    <span class="mn-phrase">2→0,30 · 3→0,48 · 5→0,70 · 7→0,85</span>
+  </div>
+
+  <div class="mcard">
+    <h4><span class="ic">RÉFLEXE</span>Équivalence : compter les H et les OH</h4>
+    <p>À l'équivalence, le nombre de H⁺ apportés = nombre de OH⁻ apportés. Pour un polyacide/polybase, multiplie par <strong>z</strong> (nombre de protons ou d'hydroxydes). Oublier le z des di-acides (H₂SO₄) est l'erreur classique.</p>
+    <span class="mn-phrase">z_a·C_a·V_a = z_b·C_b·V_b</span>
+  </div>
+
+  <div class="mcard">
+    <h4><span class="ic">RÉFLEXE</span>K<sub>ps</sub> : le solide ne compte pas</h4>
+    <p>Dans K<sub>ps</sub>, on n'écrit <strong>que les ions</strong> (le solide a une activité de 1). Chaque ion est élevé à son coefficient. Et plus K<sub>ps</sub> est petit, plus le sel est insoluble.</p>
+    <span class="mn-phrase">K_ps = Π [ion]^coeff &nbsp;(solide exclu)</span>
+  </div>
+
+  <div class="mcard">
+    <h4><span class="ic">MNÉMO</span>K<sub>ps</sub> ↔ S : « 1:1 → racine, 1:2 → 4 S³ »</h4>
+    <p>Sel symétrique (AgCl, BaSO₄) : <strong>S = √K<sub>ps</sub></strong>. Sel dissymétrique 1:2 (CaF₂, Ag₂CrO₄) : <strong>K<sub>ps</sub> = 4 S³</strong>. Le facteur 4 vient du « (2S)² » du double ion.</p>
+  </div>
+
+  <div class="mcard">
+    <h4><span class="ic">RÉFLEXE</span>« Q &gt; K<sub>ps</sub> → ça précipite »</h4>
+    <p>Calcule le produit ionique Q avec les concentrations effectives, puis compare à K<sub>ps</sub>. <strong>Q &gt; K<sub>ps</sub></strong> → précipité ; <strong>Q &lt; K<sub>ps</sub></strong> → tout reste dissous.</p>
+  </div>
+
+  <div class="mcard">
+    <h4><span class="ic">PONT</span>Ce qui est renvoyé au Module H</h4>
+    <p>Ici on traite le pH des <em>forts</em> et l'échelle. Le pH des acides/bases <strong>faibles</strong> (via pK<sub>a</sub>), les <strong>tampons</strong> et le détail des équilibres (tableaux d'avancement, K<sub>c</sub>) sont approfondis au <strong>Module H</strong>. Les outils K<sub>ps</sub> et K<sub>a</sub> y sont des cas particuliers de constante d'équilibre.</p>
+  </div>
+</section>
+
+<div class="container">
+  <nav class="chap-nav">
+    <a class="navbtn" href="Module_F_Chapitre_4.html"><div class="nd">◂ Chapitre précédent</div><div class="nt">F4 · Potentiels E° &amp; piles</div></a>
+    <a class="navbtn next" href="Module_F_QCM_general.html"><div class="nd">Clôture du module ▸</div><div class="nt">QCM général transversal</div></a>
+  </nav>
+</div>
+
+<footer>
+  <p>Module F · Chapitre 5 — pH, titrage &amp; précipitation (Kps)</p>
+  <p>Préparation Concours ARES Médecine 2026 · Chimie</p>
+</footer>
+
+<script>
+const tabs=document.querySelectorAll('.tab');
+const panels=document.querySelectorAll('.tab-panel');
+tabs.forEach(t=>t.addEventListener('click',()=>{
+  tabs.forEach(x=>x.classList.remove('active'));
+  panels.forEach(p=>p.classList.remove('active'));
+  t.classList.add('active');
+  document.getElementById(t.dataset.tab).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}));
+
+const qs=document.querySelectorAll('#qcm .q');
+const total=qs.length;
+let answered=0,correct=0;
+const barFill=document.getElementById('barFill');
+const scoreTxt=document.getElementById('scoreTxt');
+const scoreNum=document.getElementById('scoreNum');
+const finalBox=document.getElementById('qcmFinal');
+
+qs.forEach(q=>{
+  const goodIdx=parseInt(q.dataset.correct,10);
+  const opts=q.querySelectorAll('.opt');
+  const exp=q.querySelector('.q-exp');
+  opts.forEach((opt,i)=>{
+    opt.addEventListener('click',()=>{
+      if(q.dataset.done)return;
+      q.dataset.done="1";
+      answered++;
+      if(i===goodIdx){opt.classList.add('correct');correct++;}
+      else{opt.classList.add('wrong');opts[goodIdx].classList.add('correct');}
+      opts.forEach(o=>o.disabled=true);
+      exp.classList.add('show');
+      update();
+    });
+  });
+});
+
+function update(){
+  const pct=Math.round((answered/total)*100);
+  barFill.style.width=pct+'%';
+  scoreTxt.textContent=answered+' / '+total+' répondues';
+  scoreNum.textContent=correct;
+  if(answered===total){
+    const r=Math.round((correct/total)*100);
+    let v,s;
+    if(r===100){v="Sans-faute · 9/9 🎯";s="pH, titrage et Kps maîtrisés. Module F bouclé !";}
+    else if(r>=78){v=correct+"/9 · solide";s="Très bon — revois juste les pièges manqués.";}
+    else if(r>=55){v=correct+"/9 · à consolider";s="Reprends les logs de poche et la relation Kps ↔ S.";}
+    else{v=correct+"/9 · à retravailler";s="Refais les exemples, puis ce QCM : pH = −log C pour un acide fort.";}
+    document.getElementById('verdictTxt').textContent=v;
+    document.getElementById('verdictSub').textContent=s;
+    finalBox.classList.add('show');
+    finalBox.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+}
+</script>
+</body>
+</html>

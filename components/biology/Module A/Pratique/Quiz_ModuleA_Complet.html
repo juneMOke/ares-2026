@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Module A — 23 QCM type ARES</title>
+<style>
+  :root {
+    --bg: #fafaf7;
+    --text: #1a1a1a;
+    --muted: #6b6b6b;
+    --accent: #c1272d;
+    --accent-2: #2c5282;
+    --accent-3: #2f7a3f;
+    --warn: #b7791f;
+    --light: #f0ede4;
+    --code-bg: #f5f3ec;
+    --border: #d8d4c7;
+    --good: #2f7a3f;
+    --bad: #c1272d;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Charter', 'Iowan Old Style', Georgia, serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    font-size: 16px;
+  }
+  .page-wrap { max-width: 880px; margin: 0 auto; padding: 40px 28px 80px; }
+
+  /* HEADER */
+  .cover {
+    border-top: 4px solid var(--accent);
+    border-bottom: 1px solid var(--border);
+    padding: 28px 0 24px;
+    margin-bottom: 24px;
+  }
+  .cover-meta {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+  .cover h1 { font-size: 36px; line-height: 1.1; margin: 0 0 6px; font-weight: 600; letter-spacing: -0.02em; }
+  .cover h1 em { color: var(--accent); font-style: italic; }
+  .cover-sub { font-size: 16px; color: var(--muted); font-style: italic; margin: 6px 0 0; }
+
+  /* CONTROL BAR */
+  .control-bar {
+    position: sticky;
+    top: 0;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 0;
+    margin-bottom: 24px;
+    z-index: 100;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .timer {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 18px;
+    font-weight: 600;
+    background: #1a1a1a;
+    color: #ffb05a;
+    padding: 8px 14px;
+    border-radius: 4px;
+    letter-spacing: 0.05em;
+  }
+  .stats {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .stats strong { color: var(--text); font-weight: 600; }
+  button {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 7px 14px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    cursor: pointer;
+    color: var(--text);
+    transition: all 0.15s;
+  }
+  button:hover { background: var(--accent); color: white; border-color: var(--accent); }
+  button.primary { background: var(--accent); color: white; border-color: var(--accent); }
+  button.primary:hover { background: #8a1c20; }
+
+  /* Filters */
+  .filters {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+    padding: 12px;
+    background: var(--code-bg);
+    border-radius: 6px;
+  }
+  .filter-btn {
+    padding: 5px 11px;
+    font-size: 11px;
+  }
+  .filter-btn.active { background: var(--accent-2); color: white; border-color: var(--accent-2); }
+
+  /* QUESTION CARD */
+  .qcm {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 22px 26px;
+    margin: 18px 0;
+    transition: all 0.2s;
+  }
+  .qcm.answered.correct { border-left: 4px solid var(--good); background: rgba(47,122,63,0.03); }
+  .qcm.answered.wrong { border-left: 4px solid var(--bad); background: rgba(193,39,45,0.03); }
+
+  .qcm-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .qcm-id { color: var(--accent); font-weight: 600; }
+  .qcm-meta { color: var(--muted); }
+  .difficulty { color: var(--warn); }
+
+  .qcm-question {
+    font-weight: 600;
+    margin-bottom: 16px;
+    font-size: 16.5px;
+    line-height: 1.5;
+  }
+
+  .qcm-options { list-style: none; padding: 0; margin: 0 0 16px; }
+  .qcm-options li {
+    display: flex;
+    align-items: flex-start;
+    padding: 10px 14px;
+    margin-bottom: 6px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.15s;
+    background: #fafafa;
+  }
+  .qcm-options li:hover { background: var(--light); border-color: var(--accent-2); }
+  .qcm-options li.selected { background: var(--accent-2); color: white; border-color: var(--accent-2); }
+  .qcm-options li.selected .opt-letter { background: white; color: var(--accent-2); }
+  .qcm-options li.correct-answer { background: rgba(47,122,63,0.15); border-color: var(--good); }
+  .qcm-options li.correct-answer .opt-letter { background: var(--good); color: white; }
+  .qcm-options li.wrong-selected { background: rgba(193,39,45,0.15); border-color: var(--bad); }
+  .qcm-options li.wrong-selected .opt-letter { background: var(--bad); color: white; }
+  .qcm-options.locked li { cursor: default; pointer-events: none; }
+
+  .opt-letter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    background: var(--code-bg);
+    color: var(--text);
+    border-radius: 4px;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    font-size: 12px;
+    margin-right: 12px;
+    flex-shrink: 0;
+  }
+  .opt-text { flex: 1; }
+
+  .qcm-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .answer-block {
+    display: none;
+    margin-top: 16px;
+    padding: 14px 18px;
+    background: var(--code-bg);
+    border-radius: 6px;
+    border-left: 3px solid var(--accent-3);
+    font-size: 14.5px;
+    line-height: 1.6;
+  }
+  .answer-block.show { display: block; }
+  .answer-block strong { color: var(--accent-3); font-weight: 600; }
+  .answer-correct { font-weight: 600; color: var(--good); margin-bottom: 8px; }
+  .answer-correct.is-wrong { color: var(--bad); }
+
+  /* RESULTS PANEL */
+  .results {
+    display: none;
+    background: #1a1a1a;
+    color: #f0ede4;
+    padding: 30px;
+    border-radius: 10px;
+    margin: 30px 0;
+  }
+  .results.show { display: block; }
+  .results h2 {
+    margin-top: 0;
+    color: #ffb05a;
+    border-bottom: 1px solid #444;
+    padding-bottom: 12px;
+  }
+  .score-big {
+    font-size: 64px;
+    font-weight: 700;
+    color: #ffb05a;
+    text-align: center;
+    margin: 20px 0 10px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .score-label { text-align: center; font-size: 14px; color: #aaa; margin-bottom: 25px; }
+  .breakdown {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .breakdown-item {
+    background: rgba(255,255,255,0.05);
+    padding: 12px;
+    border-radius: 6px;
+    text-align: center;
+  }
+  .breakdown-item .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: #aaa;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .breakdown-item .value {
+    font-size: 22px;
+    font-weight: 600;
+    color: #f0ede4;
+    margin-top: 4px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .module-tag {
+    display: inline-block;
+    padding: 2px 7px;
+    font-size: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    border-radius: 3px;
+    letter-spacing: 0.08em;
+  }
+  .tag-A1 { background: #fef0f1; color: #c1272d; }
+  .tag-A2 { background: #fef0f1; color: #c1272d; }
+  .tag-A3 { background: #fef0f1; color: #c1272d; }
+  .tag-A4 { background: #fef0f1; color: #c1272d; }
+  .tag-A5 { background: #fef0f1; color: #c1272d; }
+  .tag-A6 { background: #fef0f1; color: #c1272d; }
+  .tag-A7 { background: #fef0f1; color: #c1272d; }
+  .tag-A8 { background: #fef0f1; color: #c1272d; }
+
+  hr.fancy {
+    border: none;
+    text-align: center;
+    margin: 50px 0;
+    color: var(--muted);
+  }
+  hr.fancy::before { content: "❦"; font-size: 22px; }
+
+  .intro-box {
+    background: var(--light);
+    padding: 20px 26px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+  }
+  .intro-box h3 {
+    margin: 0 0 12px;
+    font-size: 14px;
+    text-transform: uppercase;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+  }
+  .intro-box ul { padding-left: 20px; margin: 0; }
+  .intro-box li { margin-bottom: 6px; font-size: 14.5px; }
+
+  .hidden { display: none !important; }
+
+  @media (max-width: 640px) {
+    .page-wrap { padding: 20px 14px 60px; }
+    .cover h1 { font-size: 26px; }
+    .qcm { padding: 16px 18px; }
+    .qcm-options li { padding: 8px 10px; font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+<style>
+.ares-nav{position:sticky;top:0;z-index:99999;background:rgba(255,255,255,0.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,0,0,0.09);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;}
+.ares-nav-inner{max-width:1100px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.ares-nav-home{font-weight:700;font-size:15px;color:#1F1F1D;text-decoration:none;letter-spacing:-0.01em;}
+.ares-nav-links{display:flex;gap:4px;flex-wrap:wrap;}
+.ares-nav-links a{font-size:13.5px;font-weight:600;color:#4A4A47;text-decoration:none;padding:6px 14px;border-radius:999px;transition:all .15s ease;}
+.ares-nav-links a:hover{background:rgba(0,0,0,0.06);color:#1F1F1D;}
+.ares-nav-links a.active{background:#1F1F1D;color:#fff;}
+@media (max-width:600px){.ares-nav-inner{padding:8px 16px;}.ares-nav-home{font-size:14px;}.ares-nav-links a{padding:5px 10px;font-size:12.5px;}}
+</style>
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="../../index.html">🧬 Biologie · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../../../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <a href="../../index.html">Accueil</a>
+    <a href="../Th%C3%A9orie/index/Index.html" class="active">Module A</a>
+    <a href="../../Module%20B/Theorie/index.html">Module B</a>
+    <a href="../../Module%20C/Theory/index.html">Module C</a>
+  </div>
+</div></nav>
+
+<div class="page-wrap">
+
+<header class="cover">
+  <div class="cover-meta">
+    <span>Module A · Quiz d'entraînement</span>
+    <span>Coach ARES · Bio 2026</span>
+  </div>
+  <h1><em>Quiz</em> Module A complet</h1>
+  <p class="cover-sub">23 QCM type ARES — chronométrés, auto-corrigés, regroupés par sous-thème.</p>
+</header>
+
+<div class="intro-box">
+  <h3>📋 Mode d'emploi</h3>
+  <ul>
+    <li><strong>Démarre le timer</strong> avant de commencer (objectif : ~ 60 s par QCM, soit ~ 23 minutes pour le quiz complet).</li>
+    <li><strong>Clique sur la réponse</strong> que tu penses correcte. Tu peux changer tant que tu n'as pas validé.</li>
+    <li><strong>Valide la question</strong> pour voir la correction immédiatement.</li>
+    <li><strong>Filtre</strong> par sous-thème si tu veux te concentrer sur un cours en particulier.</li>
+    <li><strong>Score final</strong> calculé automatiquement à la fin avec détail par cours.</li>
+  </ul>
+</div>
+
+<!-- CONTROL BAR -->
+<div class="control-bar">
+  <div class="timer" id="timer">00:00</div>
+  <div class="stats">
+    <span id="answeredCount">0</span> / <strong id="totalCount">23</strong> · 
+    <span id="correctCount" style="color:#2f7a3f;">0 ✓</span>
+  </div>
+  <div style="display:flex; gap:8px;">
+    <button id="startTimerBtn" class="primary">▶ Démarrer</button>
+    <button id="resetBtn">↻ Réinitialiser</button>
+    <button id="finishBtn">🏁 Terminer</button>
+  </div>
+</div>
+
+<!-- FILTERS -->
+<div class="filters">
+  <button class="filter-btn active" data-filter="all">Tous (23)</button>
+  <button class="filter-btn" data-filter="A1">A1 (3)</button>
+  <button class="filter-btn" data-filter="A2">A2 (3)</button>
+  <button class="filter-btn" data-filter="A3">A3 (3)</button>
+  <button class="filter-btn" data-filter="A4">A4 (3)</button>
+  <button class="filter-btn" data-filter="A5">A5 (3)</button>
+  <button class="filter-btn" data-filter="A6">A6 (2)</button>
+  <button class="filter-btn" data-filter="A7">A7 (3)</button>
+  <button class="filter-btn" data-filter="A8">A8 (3)</button>
+</div>
+
+<!-- QUIZ CONTAINER -->
+<div id="quizContainer"></div>
+
+<!-- RESULTS -->
+<div class="results" id="results">
+  <h2>🏆 Résultats finaux</h2>
+  <div class="score-big" id="finalScore">0/23</div>
+  <div class="score-label" id="finalPercent">0%</div>
+  <div style="text-align:center; margin: 16px 0; font-family: 'JetBrains Mono', monospace; color: #aaa;">
+    Temps : <span id="finalTime" style="color:#ffb05a;">00:00</span>
+  </div>
+  <div class="breakdown" id="breakdown"></div>
+  <p style="text-align:center; margin-top:25px; font-style:italic; color:#aaa; font-size:14px;" id="commentary"></p>
+</div>
+
+<hr class="fancy">
+
+<p style="text-align:center; color:var(--muted); font-size:13px;">
+  <em>Quiz Module A · 23 QCM type ARES — Coach pédagogique ARES Bio 2026</em>
+</p>
+
+</div>
+
+<script>
+// ==================== DONNÉES DES QCM ====================
+const questions = [
+  // ========== A1 · Le vivant ==========
+  {
+    id: "A1-N1", module: "A1", title: "A1 · Le vivant", diff: 2,
+    q: "Parmi les propositions suivantes, laquelle est <strong>fausse</strong> ?",
+    opts: [
+      "Tous les procaryotes sont unicellulaires.",
+      "Toutes les cellules eucaryotes possèdent un noyau.",
+      "Tous les unicellulaires sont des procaryotes.",
+      "Tous les virus sont des parasites obligatoires."
+    ],
+    correct: 2,
+    expl: "Les unicellulaires peuvent être procaryotes (bactéries) <em>ou</em> eucaryotes (paramécie, levure, amibe). Le piège est classique : la phrase « tous les procaryotes sont unicellulaires » est vraie, mais sa réciproque est fausse."
+  },
+  {
+    id: "A1-N2", module: "A1", title: "A1 · Le vivant", diff: 3,
+    q: "Une cellule possède une paroi de cellulose, une grande vacuole centrale, des chloroplastes mais pas de centrioles. À quelle catégorie appartient-elle ?",
+    opts: [
+      "Cellule bactérienne",
+      "Cellule animale",
+      "Cellule fongique (champignon)",
+      "Cellule végétale"
+    ],
+    correct: 3,
+    expl: "Les 4 caractéristiques cumulées sont la signature d'une cellule végétale eucaryote. Les bactéries ont une paroi en peptidoglycane (pas cellulose) et pas de chloroplaste. Les champignons ont une paroi en chitine."
+  },
+  {
+    id: "A1-N3", module: "A1", title: "A1 · Le vivant", diff: 3,
+    q: "Une infirmière prescrit des antibiotiques à un patient atteint d'un rhume viral. Quelle réflexion physiopathologique justifie pourquoi ce traitement est inadapté ?",
+    opts: [
+      "Les virus possèdent leurs propres ribosomes 70S, identiques à ceux des bactéries, et sont donc résistants aux antibiotiques.",
+      "Les virus n'ont pas de structures ciblées par les antibiotiques (pas de paroi, pas de ribosomes propres).",
+      "Les antibiotiques détruisent l'ADN viral mais pas l'ARN viral.",
+      "Les virus se multiplient hors des cellules, là où les antibiotiques ne pénètrent pas."
+    ],
+    correct: 1,
+    expl: "Les antibiotiques ciblent des structures bactériennes spécifiques (peptidoglycane, ribosomes 70S, ADN gyrase). Les virus n'en ont AUCUNE. A faux : les virus n'ont pas de ribosomes du tout. D faux : les virus se multiplient à l'intérieur des cellules."
+  },
+
+  // ========== A2 · Molécules du vivant ==========
+  {
+    id: "A2-N1", module: "A2", title: "A2 · Molécules", diff: 2,
+    q: "Une molécule présente : un cycle à 6 atomes contenant 1 oxygène, plusieurs groupes -OH et un groupe CH₂OH externe. Aucun azote ni phosphore. À quelle famille appartient-elle ?",
+    opts: ["Acide nucléique", "Lipide", "Protéine", "Glucide"],
+    correct: 3,
+    expl: "Cycle pyranose + multiples OH = signature des glucides (ici probablement le glucose). A faux : les acides nucléiques ont en plus une base azotée et un phosphate. B faux : les lipides ont des longues chaînes hydrocarbonées. C faux : les protéines contiennent obligatoirement de l'azote."
+  },
+  {
+    id: "A2-N2", module: "A2", title: "A2 · Molécules", diff: 3,
+    q: "Dans une molécule d'ADN, on mesure 22 % d'adénine. Quel est le pourcentage de guanine ?",
+    opts: ["22 %", "28 %", "56 %", "78 %"],
+    correct: 1,
+    expl: "Loi de Chargaff : [A] = [T] et [G] = [C]. Donc [T] = 22 %. Total des 4 bases = 100 % → 22 + 22 + 2[G] = 100 → [G] = 28 %. Piège A : appliquer Chargaff faussement (A = G)."
+  },
+  {
+    id: "A2-N3", module: "A2", title: "A2 · Molécules", diff: 4,
+    q: "Parmi les propositions suivantes concernant la chromatine, laquelle est <strong>fausse</strong> ?",
+    opts: [
+      "Elle est constituée d'ADN associé à des protéines histones.",
+      "Elle disparaît pendant l'interphase au profit des chromosomes.",
+      "L'euchromatine est décondensée et permet la transcription.",
+      "L'hétérochromatine se localise en périphérie du noyau."
+    ],
+    correct: 1,
+    expl: "C'est l'inverse : la chromatine est présente <em>en permanence</em> dans le noyau. C'est en mitose/méiose qu'elle se condense en chromosomes. Les chromosomes ne sont pas une « autre molécule » mais la chromatine ultra-condensée."
+  },
+
+  // ========== A3 · Mitose ==========
+  {
+    id: "A3-N1", module: "A3", title: "A3 · Mitose", diff: 2,
+    q: "Lors de quelle phase de la mitose les chromosomes sont-ils alignés sur la plaque équatoriale ?",
+    opts: ["Prophase", "Métaphase", "Anaphase", "Télophase"],
+    correct: 1,
+    expl: "La <strong>métaphase</strong> est la phase d'alignement des chromosomes au centre de la cellule (plaque équatoriale). C'est aussi à ce moment-là qu'on réalise le caryotype, car les chromosomes sont à leur condensation maximale et bien visibles."
+  },
+  {
+    id: "A3-N2", module: "A3", title: "A3 · Mitose", diff: 3,
+    q: "Une cellule humaine en G2 contient 46 chromosomes. Combien possède-t-elle de molécules d'ADN linéaire ?",
+    opts: ["23", "46", "69", "92"],
+    correct: 3,
+    expl: "En G2, après la phase S, chaque chromosome est dédoublé (= 2 chromatides sœurs). 46 chromosomes × 2 chromatides = <strong>92 molécules d'ADN</strong>. Piège B : confondre nombre de chromosomes (qui ne change pas) et nombre de chromatides/molécules d'ADN (qui double)."
+  },
+  {
+    id: "A3-N3", module: "A3", title: "A3 · Mitose", diff: 4,
+    q: "Une bactérie est mise en culture dans un milieu contenant uniquement de l'azote ¹⁵N (lourd) pendant plusieurs générations, puis transférée en milieu ¹⁴N (léger). Après UNE seule division, on observe l'ADN par centrifugation. Quel résultat obtient-on (Meselson-Stahl) ?",
+    opts: [
+      "100 % d'ADN lourd",
+      "50 % lourd + 50 % léger",
+      "100 % d'ADN intermédiaire",
+      "100 % d'ADN léger"
+    ],
+    correct: 2,
+    expl: "Réplication semi-conservative : chaque ADN-fille a 1 brin parental (¹⁵N lourd) + 1 brin néosynthétisé (¹⁴N léger). Densité intermédiaire. Le piège B serait la réplication conservative (1 ancien + 1 entièrement nouveau), réfutée historiquement par Meselson et Stahl."
+  },
+
+  // ========== A4 · Méiose ==========
+  {
+    id: "A4-N1", module: "A4", title: "A4 · Méiose", diff: 3,
+    q: "À l'issue de la méiose I (chez l'humain), une cellule fille contient :",
+    opts: [
+      "23 chromosomes simples (1 chromatide chacun)",
+      "23 chromosomes doubles (2 chromatides chacun)",
+      "46 chromosomes simples",
+      "46 chromosomes doubles"
+    ],
+    correct: 1,
+    expl: "Méiose I = réductionnelle : 2n → n (les homologues sont séparés). Mais les chromatides sœurs n'ont pas encore été séparées (cela se fait en méiose II). Donc à la fin de méiose I : <strong>n = 23 chromosomes, chacun avec 2 chromatides</strong>."
+  },
+  {
+    id: "A4-N2", module: "A4", title: "A4 · Méiose", diff: 4,
+    q: "Quelle phase de la méiose est responsable du brassage <strong>intra</strong>chromosomique ?",
+    opts: [
+      "Prophase I (crossing-over)",
+      "Métaphase I (alignement)",
+      "Anaphase I (séparation des homologues)",
+      "Anaphase II (séparation des chromatides)"
+    ],
+    correct: 0,
+    expl: "Le brassage <strong>intra</strong>chromosomique = crossing-over = échanges de fragments entre chromatides homologues, qui a lieu en <strong>prophase I</strong>. Le brassage <strong>inter</strong>chromosomique se fait en métaphase/anaphase I (orientation aléatoire des bivalents)."
+  },
+  {
+    id: "A4-N3", module: "A4", title: "A4 · Méiose", diff: 4,
+    q: "Pourquoi est-il impossible qu'une cellule haploïde (n) entre en méiose ?",
+    opts: [
+      "Parce qu'elle n'a pas assez d'ADN.",
+      "Parce qu'elle n'a pas de chromosomes homologues à apparier.",
+      "Parce qu'elle ne peut pas répliquer son ADN.",
+      "Parce que le fuseau mitotique ne se forme pas."
+    ],
+    correct: 1,
+    expl: "Une cellule haploïde n'a qu'un seul exemplaire de chaque chromosome → <strong>pas d'homologue</strong> à apparier en prophase I. Sans appariement (= bivalent/tétrade), pas de méiose I. Une cellule haploïde peut faire de la mitose, mais pas de méiose."
+  },
+
+  // ========== A5 · Organites ==========
+  {
+    id: "A5-N1", module: "A5", title: "A5 · Organites", diff: 2,
+    q: "Parmi les structures suivantes, laquelle <strong>ne possède pas de membrane</strong> ?",
+    opts: [
+      "Le lysosome",
+      "Le ribosome",
+      "Le peroxysome",
+      "L'appareil de Golgi"
+    ],
+    correct: 1,
+    expl: "Le ribosome est juste un assemblage d'ARNr + protéines, sans membrane. Lysosome, peroxysome et Golgi ont tous une simple membrane. Piège : confondre « sans membrane » et « simple membrane »."
+  },
+  {
+    id: "A5-N2", module: "A5", title: "A5 · Organites", diff: 3,
+    q: "Parmi les éléments suivants, lequel est commun aux mitochondries et aux bactéries (mais absent du noyau eucaryote) ?",
+    opts: [
+      "Une double membrane",
+      "Des ribosomes 70S",
+      "Un ADN linéaire",
+      "Une paroi en peptidoglycane"
+    ],
+    correct: 1,
+    expl: "Les mitochondries ont conservé les ribosomes 70S de leur ancêtre bactérien (théorie endosymbiotique). Le noyau eucaryote n'utilise que des 80S. A faux : le noyau a aussi une double membrane. C faux : l'ADN mitochondrial est circulaire."
+  },
+  {
+    id: "A5-N3", module: "A5", title: "A5 · Organites", diff: 4,
+    q: "Une protéine est synthétisée pour être <strong>exportée hors de la cellule</strong>. Lequel des trajets suivants est correct ?",
+    opts: [
+      "Noyau → ribosomes libres → Golgi → membrane plasmique",
+      "Noyau → REL → vésicules → exocytose",
+      "Noyau → RER → vésicules → Golgi → vésicules → exocytose",
+      "Noyau → Golgi → RER → vésicules → exocytose"
+    ],
+    correct: 2,
+    expl: "Trajet correct : transcription (noyau) → ARNm sort par les pores → traduction sur les ribosomes du <strong>RER</strong> → vésicules → tri dans le <strong>Golgi</strong> → vésicules → fusion avec la membrane plasmique (exocytose). A faux : ribosomes libres = protéines pour le cytosol. B faux : REL = lipides."
+  },
+
+  // ========== A6 · Transport membranaire ==========
+  {
+    id: "A6-N1", module: "A6", title: "A6 · Transport", diff: 2,
+    q: "Un globule rouge humain est plongé dans une solution d'eau distillée (pure). Que va-t-il se passer ?",
+    opts: [
+      "Le globule rouge va se ratatiner par perte d'eau.",
+      "Le globule rouge va éclater par entrée massive d'eau.",
+      "Le globule rouge restera dans son état normal.",
+      "Le globule rouge va activer ses pompes pour rejeter l'eau."
+    ],
+    correct: 1,
+    expl: "L'eau distillée est <em>hypotonique</em> par rapport au cytoplasme du globule rouge. L'eau migre <strong>de l'extérieur vers l'intérieur</strong> (HYPER attire, HYPO lâche). N'ayant pas de paroi rigide (cellule animale), le globule rouge gonfle puis éclate (lyse osmotique)."
+  },
+  {
+    id: "A6-N2", module: "A6", title: "A6 · Transport", diff: 3,
+    q: "La pompe Na⁺/K⁺ ATPase :",
+    opts: [
+      "Réalise un transport passif dans le sens du gradient.",
+      "Fait entrer 3 Na⁺ et sortir 2 K⁺ par cycle.",
+      "Fait sortir 3 Na⁺ et entrer 2 K⁺ par cycle, en consommant 1 ATP.",
+      "N'est présente que dans les cellules nerveuses."
+    ],
+    correct: 2,
+    expl: "Transport <em>actif</em> (consomme ATP). Sort 3 Na⁺ et fait entrer 2 K⁺. Présente dans toutes les cellules animales. A faux : actif. B faux : sens inversé. D faux : présente partout."
+  },
+
+  // ========== A7 · Métabolisme ==========
+  {
+    id: "A7-N1", module: "A7", title: "A7 · Métabolisme", diff: 2,
+    q: "Concernant la glycolyse, quelle proposition est <strong>correcte</strong> ?",
+    opts: [
+      "Elle se déroule exclusivement dans la mitochondrie.",
+      "Elle nécessite obligatoirement de l'oxygène.",
+      "Elle est universelle et se déroule dans le cytosol.",
+      "Elle produit 36 ATP par glucose."
+    ],
+    correct: 2,
+    expl: "A faux : la glycolyse a lieu dans le <em>cytosol</em>. B faux : la glycolyse est <em>anaérobie</em>. D faux : la glycolyse seule produit <strong>2 ATP</strong>. Les 36-38 ATP correspondent à la respiration complète."
+  },
+  {
+    id: "A7-N2", module: "A7", title: "A7 · Métabolisme", diff: 3,
+    q: "Lors d'un sprint intense, les cellules musculaires manquent d'oxygène. Quelle est la conséquence métabolique principale ?",
+    opts: [
+      "Elles arrêtent toute production d'ATP.",
+      "Elles passent en fermentation lactique et accumulent de l'acide lactique.",
+      "Elles passent en fermentation alcoolique et produisent de l'éthanol.",
+      "Elles compensent en augmentant le cycle de Krebs."
+    ],
+    correct: 1,
+    expl: "Sans O₂ suffisant, la cellule continue à produire 2 ATP via la glycolyse, et évacue les pyruvates en les transformant en <strong>acide lactique</strong> → cause des crampes. C faux : la fermentation alcoolique est l'apanage des levures. D faux : sans O₂, le cycle de Krebs ralentit."
+  },
+  {
+    id: "A7-N3", module: "A7", title: "A7 · Métabolisme", diff: 3,
+    q: "Concernant la photosynthèse, laquelle de ces propositions est <strong>fausse</strong> ?",
+    opts: [
+      "Elle a lieu dans les chloroplastes des cellules végétales.",
+      "La photolyse de l'eau libère du dioxygène.",
+      "Elle produit un bilan net positif d'ATP utilisable par la cellule pour ses autres fonctions.",
+      "Le cycle de Calvin a lieu dans le stroma du chloroplaste."
+    ],
+    correct: 2,
+    expl: "La photosynthèse a un <strong>bilan ATP net = 0</strong> : tout l'ATP produit dans la phase claire est consommé dans le cycle de Calvin pour fabriquer le glucose. La cellule végétale utilise <em>la respiration mitochondriale</em> (jour et nuit) pour produire son ATP utilisable."
+  },
+
+  // ========== A8 · Synthèse des protéines ==========
+  {
+    id: "A8-N1", module: "A8", title: "A8 · Synthèse protéines", diff: 3,
+    q: "Le brin matrice d'un fragment d'ADN s'écrit : 3'-TACGTAACCAGT-5'. Quelle est la séquence d'ARNm produite ?",
+    opts: [
+      "5'-AUGCAUUGGUCA-3'",
+      "3'-AUGCAUUGGUCA-5'",
+      "5'-TACGTAACCAGT-3'",
+      "5'-UACGUAACCAGU-3'"
+    ],
+    correct: 0,
+    expl: "Brin matrice lu 3'→5'. ARN écrit 5'→3' par complémentarité antiparallèle. T→A, A→U, C→G, G→C. <br>Brin matrice : 3'-TACGTAACCAGT-5'<br>ARN produit : 5'-AUGCAUUGGUCA-3'"
+  },
+  {
+    id: "A8-N2", module: "A8", title: "A8 · Synthèse protéines", diff: 3,
+    q: "On considère un ARNm dont la séquence est : 5'-AUGGCUAAGUGAUUUAAA-3'. Combien d'acides aminés contient le polypeptide produit (en incluant la méthionine initiatrice) ?",
+    opts: ["3 acides aminés", "4 acides aminés", "5 acides aminés", "6 acides aminés"],
+    correct: 0,
+    expl: "Lecture par triplets en 5'→3' à partir d'AUG : AUG (Met) — GCU (Ala) — AAG (Lys) — <strong>UGA = STOP</strong> → arrêt. Le polypeptide a 3 acides aminés. UGA est un STOP, pas traduit. Tout ce qui suit (UUUAAA) est ignoré."
+  },
+  {
+    id: "A8-N3", module: "A8", title: "A8 · Synthèse protéines", diff: 4,
+    q: "Une mutation ponctuelle de substitution touche un gène. Le codon GCC (Ala) devient GAC (Asp). De quel type de mutation s'agit-il ?",
+    opts: [
+      "Mutation silencieuse (synonyme)",
+      "Mutation faux-sens",
+      "Mutation non-sens",
+      "Mutation de phase (délétion)"
+    ],
+    correct: 1,
+    expl: "L'acide aminé a changé : alanine (Ala) → aspartate (Asp). Un acide aminé remplacé par un autre = <strong>mutation faux-sens</strong>. Si l'acide aminé n'avait pas changé : silencieuse. Si le nouveau codon était un STOP : non-sens. D faux : substitution, pas addition/délétion."
+  }
+];
+
+// ==================== ÉTAT ====================
+let answeredQuestions = {};
+let timerStart = null;
+let timerInterval = null;
+let timerSeconds = 0;
+let activeFilter = "all";
+
+// ==================== RENDU DES QCM ====================
+function renderQuiz() {
+  const container = document.getElementById("quizContainer");
+  container.innerHTML = "";
+  
+  const filtered = activeFilter === "all" 
+    ? questions 
+    : questions.filter(q => q.module === activeFilter);
+  
+  filtered.forEach((q, idx) => {
+    const card = document.createElement("div");
+    card.className = "qcm";
+    card.id = "qcm-" + q.id;
+    card.dataset.module = q.module;
+    
+    const stars = "⭐".repeat(q.diff);
+    
+    let optsHtml = "";
+    q.opts.forEach((opt, i) => {
+      const letter = String.fromCharCode(65 + i);
+      optsHtml += `
+        <li data-opt="${i}" onclick="selectOption('${q.id}', ${i})">
+          <span class="opt-letter">${letter}</span>
+          <span class="opt-text">${opt}</span>
+        </li>
+      `;
+    });
+    
+    card.innerHTML = `
+      <div class="qcm-head">
+        <span class="qcm-id">${q.id}</span>
+        <span class="qcm-meta">
+          <span class="module-tag tag-${q.module}">${q.title}</span>
+          <span class="difficulty">${stars}</span>
+        </span>
+      </div>
+      <div class="qcm-question">${q.q}</div>
+      <ul class="qcm-options" id="opts-${q.id}">${optsHtml}</ul>
+      <div class="qcm-actions">
+        <button class="primary" onclick="validateAnswer('${q.id}')">Valider</button>
+        <button onclick="showAnswer('${q.id}')">Voir la réponse</button>
+      </div>
+      <div class="answer-block" id="ans-${q.id}">
+        <div class="answer-correct" id="status-${q.id}"></div>
+        <div><strong>Bonne réponse : ${String.fromCharCode(65 + q.correct)}</strong></div>
+        <div style="margin-top:8px;">${q.expl}</div>
+      </div>
+    `;
+    container.appendChild(card);
+    
+    // Restaurer l'état si déjà répondu
+    if (answeredQuestions[q.id]) {
+      const state = answeredQuestions[q.id];
+      const optsList = document.getElementById("opts-" + q.id);
+      optsList.classList.add("locked");
+      optsList.querySelectorAll("li").forEach((li, i) => {
+        li.classList.remove("selected");
+        if (i === q.correct) li.classList.add("correct-answer");
+        if (i === state.selected && state.selected !== q.correct) li.classList.add("wrong-selected");
+      });
+      const statusEl = document.getElementById("status-" + q.id);
+      statusEl.textContent = state.correct ? "✓ Correct !" : "✗ Incorrect";
+      statusEl.classList.toggle("is-wrong", !state.correct);
+      document.getElementById("ans-" + q.id).classList.add("show");
+      card.classList.add("answered");
+      card.classList.add(state.correct ? "correct" : "wrong");
+    }
+  });
+  updateStats();
+}
+
+function selectOption(qId, optIdx) {
+  if (answeredQuestions[qId]) return;
+  const optsList = document.getElementById("opts-" + qId);
+  optsList.querySelectorAll("li").forEach(li => li.classList.remove("selected"));
+  optsList.querySelector(`li[data-opt="${optIdx}"]`).classList.add("selected");
+}
+
+function validateAnswer(qId) {
+  if (answeredQuestions[qId]) return;
+  const q = questions.find(x => x.id === qId);
+  const optsList = document.getElementById("opts-" + qId);
+  const selected = optsList.querySelector("li.selected");
+  if (!selected) {
+    alert("Sélectionne d'abord une réponse !");
+    return;
+  }
+  const selectedIdx = parseInt(selected.dataset.opt);
+  const correct = selectedIdx === q.correct;
+  
+  answeredQuestions[qId] = { selected: selectedIdx, correct: correct };
+  
+  optsList.classList.add("locked");
+  optsList.querySelectorAll("li").forEach((li, i) => {
+    li.classList.remove("selected");
+    if (i === q.correct) li.classList.add("correct-answer");
+    if (i === selectedIdx && !correct) li.classList.add("wrong-selected");
+  });
+  
+  const statusEl = document.getElementById("status-" + qId);
+  statusEl.textContent = correct ? "✓ Correct !" : "✗ Incorrect — relis l'explication ci-dessous";
+  statusEl.classList.toggle("is-wrong", !correct);
+  document.getElementById("ans-" + qId).classList.add("show");
+  
+  const card = document.getElementById("qcm-" + qId);
+  card.classList.add("answered");
+  card.classList.add(correct ? "correct" : "wrong");
+  
+  updateStats();
+}
+
+function showAnswer(qId) {
+  if (answeredQuestions[qId]) return;
+  const q = questions.find(x => x.id === qId);
+  answeredQuestions[qId] = { selected: -1, correct: false, skipped: true };
+  
+  const optsList = document.getElementById("opts-" + qId);
+  optsList.classList.add("locked");
+  optsList.querySelectorAll("li").forEach((li, i) => {
+    li.classList.remove("selected");
+    if (i === q.correct) li.classList.add("correct-answer");
+  });
+  
+  const statusEl = document.getElementById("status-" + qId);
+  statusEl.textContent = "Réponse révélée (non comptée comme correcte)";
+  statusEl.classList.add("is-wrong");
+  document.getElementById("ans-" + qId).classList.add("show");
+  
+  document.getElementById("qcm-" + qId).classList.add("answered", "wrong");
+  updateStats();
+}
+
+function updateStats() {
+  const answered = Object.keys(answeredQuestions).length;
+  const correct = Object.values(answeredQuestions).filter(x => x.correct).length;
+  document.getElementById("answeredCount").textContent = answered;
+  document.getElementById("correctCount").textContent = correct + " ✓";
+}
+
+// ==================== TIMER ====================
+function startTimer() {
+  if (timerInterval) return;
+  timerStart = Date.now() - (timerSeconds * 1000);
+  timerInterval = setInterval(() => {
+    timerSeconds = Math.floor((Date.now() - timerStart) / 1000);
+    const min = Math.floor(timerSeconds / 60).toString().padStart(2, "0");
+    const sec = (timerSeconds % 60).toString().padStart(2, "0");
+    document.getElementById("timer").textContent = `${min}:${sec}`;
+  }, 1000);
+  document.getElementById("startTimerBtn").textContent = "⏸ Pause";
+}
+
+function pauseTimer() {
+  clearInterval(timerInterval);
+  timerInterval = null;
+  document.getElementById("startTimerBtn").textContent = "▶ Reprendre";
+}
+
+document.getElementById("startTimerBtn").addEventListener("click", () => {
+  if (timerInterval) pauseTimer();
+  else startTimer();
+});
+
+// ==================== FILTRES ====================
+document.querySelectorAll(".filter-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    activeFilter = btn.dataset.filter;
+    renderQuiz();
+  });
+});
+
+// ==================== RESET ====================
+document.getElementById("resetBtn").addEventListener("click", () => {
+  if (!confirm("Réinitialiser le quiz ? Toutes tes réponses seront effacées.")) return;
+  answeredQuestions = {};
+  timerSeconds = 0;
+  pauseTimer();
+  document.getElementById("timer").textContent = "00:00";
+  document.getElementById("startTimerBtn").textContent = "▶ Démarrer";
+  document.getElementById("results").classList.remove("show");
+  renderQuiz();
+});
+
+// ==================== TERMINER ====================
+document.getElementById("finishBtn").addEventListener("click", () => {
+  pauseTimer();
+  const total = questions.length;
+  const answered = Object.keys(answeredQuestions).length;
+  const correct = Object.values(answeredQuestions).filter(x => x.correct).length;
+  
+  if (answered < total) {
+    if (!confirm(`Tu n'as répondu qu'à ${answered}/${total} questions. Voir les résultats quand même ?`)) return;
+  }
+  
+  // Score final
+  document.getElementById("finalScore").textContent = `${correct}/${total}`;
+  document.getElementById("finalPercent").textContent = `${Math.round(100 * correct / total)} %`;
+  const min = Math.floor(timerSeconds / 60).toString().padStart(2, "0");
+  const sec = (timerSeconds % 60).toString().padStart(2, "0");
+  document.getElementById("finalTime").textContent = `${min}:${sec}`;
+  
+  // Breakdown par module
+  const breakdown = {};
+  questions.forEach(q => {
+    if (!breakdown[q.module]) breakdown[q.module] = { total: 0, correct: 0 };
+    breakdown[q.module].total++;
+    if (answeredQuestions[q.id]?.correct) breakdown[q.module].correct++;
+  });
+  
+  let breakdownHtml = "";
+  Object.keys(breakdown).sort().forEach(mod => {
+    const b = breakdown[mod];
+    breakdownHtml += `
+      <div class="breakdown-item">
+        <div class="label">${mod}</div>
+        <div class="value">${b.correct}/${b.total}</div>
+      </div>
+    `;
+  });
+  document.getElementById("breakdown").innerHTML = breakdownHtml;
+  
+  // Commentaire
+  const pct = 100 * correct / total;
+  let comment;
+  if (pct >= 80) comment = "🎯 Excellent ! Tu maîtrises bien le Module A. Continue sur cette lancée pour B et C.";
+  else if (pct >= 65) comment = "👍 Bon score. Quelques sous-thèmes à revoir — regarde le breakdown pour cibler.";
+  else if (pct >= 50) comment = "📚 Revois les cours dont le score est faible. Refais ce quiz dans 2-3 jours pour consolider.";
+  else comment = "💪 Pas de panique. Reprends les cours en priorité critique (A4, A8, A3) puis refais ce quiz.";
+  document.getElementById("commentary").textContent = comment;
+  
+  document.getElementById("results").classList.add("show");
+  document.getElementById("results").scrollIntoView({ behavior: "smooth" });
+});
+
+// ==================== INIT ====================
+renderQuiz();
+</script>
+</body>
+</html>

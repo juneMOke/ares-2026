@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>J16 — Groupes sanguins ABO & Rhésus | ARES 2026</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #FAFAF7; --bg-card: #FFFFFF; --bg-soft: #F1EFE8;
+    --ink: #1F1F1D; --ink-soft: #4A4A47; --muted: #8A8A85;
+    --line: rgba(0,0,0,0.08); --line-strong: rgba(0,0,0,0.18);
+    --primary: #2E75B6; --primary-soft: #E6F1FB;
+    --accent: #0F6E56; --accent-soft: #E1F5EE;
+    --warn: #BA7517; --warn-soft: #FAEEDA;
+    --danger: #A32D2D; --danger-soft: #FCEBEB;
+    --mnemo: #534AB7; --mnemo-soft: #EEEDFE;
+    --pink: #993556; --pink-soft: #FBEAF0;
+    --blood: #D14545; --blood-soft: #FCEBEB;
+    --font-display: Georgia, 'Times New Roman', serif;
+    --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    --font-mono: 'SF Mono', Menlo, Consolas, monospace;
+    --radius: 12px; --radius-sm: 8px;
+    --shadow-soft: 0 1px 3px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.04);
+    --shadow-card: 0 2px 8px rgba(0,0,0,0.06), 0 12px 32px rgba(0,0,0,0.06);
+  }
+  body { font-family: var(--font-body); color: var(--ink); background: var(--bg); line-height: 1.65; font-size: 16px; min-height: 100vh; }
+  .hero { background: linear-gradient(135deg, #A32D2D 0%, #534AB7 100%); color: white; padding: 48px 32px 80px; position: relative; overflow: hidden; }
+  .hero::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(circle at 20% 30%, rgba(255,255,255,0.08) 0%, transparent 40%), radial-gradient(circle at 80% 70%, rgba(255,255,255,0.06) 0%, transparent 35%); pointer-events: none; }
+  .hero-inner { max-width: 1100px; margin: 0 auto; position: relative; }
+  .hero-eyebrow { font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.85; margin-bottom: 14px; font-weight: 500; }
+  .hero h1 { font-family: var(--font-display); font-size: clamp(34px, 5vw, 52px); font-weight: 700; line-height: 1.1; margin-bottom: 16px; letter-spacing: -0.02em; }
+  .hero p { font-size: 18px; opacity: 0.92; max-width: 680px; }
+  .hero-meta { display: flex; gap: 24px; flex-wrap: wrap; margin-top: 28px; font-size: 14px; opacity: 0.85; }
+  .hero-meta span::before { content: "→ "; opacity: 0.6; margin-right: 4px; }
+  .priority-badge { display: inline-block; background: rgba(255,255,255,0.2); padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; margin-bottom: 12px; }
+  .tabs-wrap { max-width: 1100px; margin: -40px auto 0; padding: 0 32px; position: relative; z-index: 2; }
+  .tabs { background: var(--bg-card); border-radius: var(--radius); box-shadow: var(--shadow-card); display: flex; gap: 0; padding: 6px; overflow-x: auto; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab-btn { flex: 1 1 auto; min-width: 130px; padding: 14px 18px; border: none; background: transparent; cursor: pointer; border-radius: var(--radius-sm); font-family: var(--font-body); font-size: 14px; font-weight: 500; color: var(--ink-soft); transition: all 0.2s ease; white-space: nowrap; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .tab-btn:hover { background: var(--bg-soft); color: var(--ink); }
+  .tab-btn.active { background: var(--ink); color: white; }
+  main { max-width: 1100px; margin: 32px auto 80px; padding: 0 32px; }
+  .panel { display: none; animation: fadeIn 0.35s ease; }
+  .panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  .panel h2 { font-family: var(--font-display); font-size: 32px; font-weight: 700; color: var(--ink); margin: 32px 0 12px; letter-spacing: -0.01em; }
+  .panel h2:first-child { margin-top: 0; }
+  .panel h3 { font-family: var(--font-display); font-size: 22px; font-weight: 600; color: var(--ink); margin: 28px 0 10px; }
+  .panel h4 { font-size: 16px; font-weight: 600; color: var(--ink); margin: 20px 0 8px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .panel p { margin-bottom: 14px; color: var(--ink-soft); }
+  .panel p strong, .panel li strong { color: var(--ink); font-weight: 600; }
+  .lead { font-size: 18px; color: var(--ink); margin-bottom: 24px; line-height: 1.55; }
+  .card { background: var(--bg-card); border-radius: var(--radius); padding: 28px; margin: 20px 0; box-shadow: var(--shadow-soft); border: 1px solid var(--line); }
+  .callout { border-radius: var(--radius); padding: 20px 24px; margin: 20px 0; border-left: 4px solid; }
+  .callout-title { font-weight: 600; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; font-size: 15px; }
+  .callout-title .icon { font-size: 20px; }
+  .callout p { margin-bottom: 6px; color: inherit; }
+  .callout ul { margin-left: 18px; }
+  .callout li { margin-bottom: 4px; }
+  .callout-warn { background: var(--warn-soft); border-color: var(--warn); color: #5C3909; }
+  .callout-info { background: var(--primary-soft); border-color: var(--primary); color: #0C447C; }
+  .callout-success { background: var(--accent-soft); border-color: var(--accent); color: #04342C; }
+  .callout-danger { background: var(--danger-soft); border-color: var(--danger); color: #501313; }
+  .callout-mnemo { background: var(--mnemo-soft); border-color: var(--mnemo); color: #26215C; }
+  .callout-pink { background: var(--pink-soft); border-color: var(--pink); color: #5C1A30; }
+  .table-wrap { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--line); margin: 20px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  thead { background: var(--ink); color: white; }
+  th { text-align: left; padding: 14px 16px; font-weight: 500; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; }
+  td { padding: 14px 16px; border-top: 1px solid var(--line); vertical-align: top; }
+  tbody tr:nth-child(even) { background: #FAFAF7; }
+  tbody tr:hover { background: #F1EFE8; }
+  .schema { background: white; border-radius: var(--radius); padding: 24px; margin: 24px 0; box-shadow: var(--shadow-soft); border: 1px solid var(--line); }
+  .schema img { width: 100%; height: auto; display: block; border-radius: var(--radius-sm); }
+  .schema-caption { font-size: 13px; color: var(--muted); text-align: center; margin-top: 12px; font-style: italic; }
+  .mnemo-big { background: linear-gradient(135deg, var(--mnemo-soft) 0%, #F4F2FE 100%); border-radius: var(--radius); padding: 32px; margin: 20px 0; text-align: center; border: 2px solid var(--mnemo); }
+  .mnemo-big .label { font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--mnemo); font-weight: 600; margin-bottom: 12px; }
+  .mnemo-big .formula { font-family: var(--font-display); font-size: 36px; font-weight: 700; color: var(--mnemo); margin-bottom: 16px; letter-spacing: 0.02em; }
+  .mnemo-big .detail { color: #3C3489; font-size: 15px; line-height: 1.6; }
+  .flashcard-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin: 24px 0; }
+  .flashcard { perspective: 1000px; height: 200px; cursor: pointer; }
+  .flashcard-inner { position: relative; width: 100%; height: 100%; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); transform-style: preserve-3d; }
+  .flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+  .flashcard-face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: var(--radius); padding: 20px; display: flex; align-items: center; justify-content: center; text-align: center; box-shadow: var(--shadow-soft); }
+  .flashcard-front { background: var(--bg-card); border: 2px solid var(--line); color: var(--ink); font-weight: 500; font-size: 15px; }
+  .flashcard-back { background: var(--mnemo); color: white; transform: rotateY(180deg); font-size: 14px; line-height: 1.5; }
+  .flashcard-hint { position: absolute; top: 8px; right: 12px; font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.5; }
+  .blocs { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin: 24px 0; }
+  .bloc { border-radius: var(--radius); padding: 24px; border-top: 4px solid; }
+  .bloc h3 { margin: 0 0 12px 0; font-size: 18px; }
+  .bloc-time { font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px; font-weight: 600; }
+  .bloc ul { list-style: none; padding: 0; margin-top: 12px; }
+  .bloc li { padding: 6px 0; font-size: 14px; border-bottom: 1px solid rgba(0,0,0,0.06); }
+  .bloc li::before { content: "✓ "; margin-right: 6px; font-weight: bold; }
+  .bloc-a { background: var(--primary-soft); border-color: var(--primary); color: #0C447C; }
+  .bloc-b { background: var(--accent-soft); border-color: var(--accent); color: #04342C; }
+  .bloc-c { background: var(--warn-soft); border-color: var(--warn); color: #5C3909; }
+  ul.clean { list-style: none; padding-left: 0; }
+  ul.clean li { padding: 8px 0; border-bottom: 1px solid var(--line); }
+  ul.clean li:last-child { border: none; }
+  ul.clean li::before { content: "▸ "; color: var(--mnemo); font-weight: bold; margin-right: 6px; }
+  .video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 20px 0; }
+  .video-card { background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; text-decoration: none; color: inherit; transition: all 0.2s; display: flex; gap: 14px; align-items: flex-start; }
+  .video-card:hover { border-color: var(--mnemo); transform: translateY(-2px); box-shadow: var(--shadow-card); }
+  .video-thumb { width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, #FF0000, #CC0000); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: white; font-size: 20px; }
+  .video-title { font-weight: 600; font-size: 14px; margin-bottom: 4px; line-height: 1.3; }
+  .video-meta { font-size: 12px; color: var(--muted); }
+  .group-card { background: var(--bg-card); border-radius: var(--radius); padding: 24px; margin: 20px 0; box-shadow: var(--shadow-soft); border-left: 6px solid; }
+  .group-card h3 { margin-top: 0; font-family: var(--font-display); }
+  .group-A { border-left-color: var(--pink); background: var(--pink-soft); }
+  .group-A h3 { color: #5C1A30; }
+  .group-B { border-left-color: var(--accent); background: var(--accent-soft); }
+  .group-B h3 { color: #04342C; }
+  .group-AB { border-left-color: var(--mnemo); background: var(--mnemo-soft); }
+  .group-AB h3 { color: #26215C; }
+  .group-O { border-left-color: var(--ink-soft); background: var(--bg-soft); }
+  .group-O h3 { color: var(--ink); }
+  .equation { background: var(--mnemo-soft); border: 2px solid var(--mnemo); border-radius: var(--radius); padding: 20px; text-align: center; font-family: var(--font-display); font-size: 18px; color: #26215C; margin: 16px 0; }
+  .equation strong { color: var(--mnemo); font-size: 22px; }
+  /* Mini Punnett ABO */
+  .punnett-mini { display: inline-grid; gap: 0; margin: 16px 0; border: 2px solid var(--ink); border-radius: 8px; overflow: hidden; }
+  .punnett-mini > div { padding: 10px 14px; text-align: center; font-weight: 500; border: 1px solid rgba(0,0,0,0.1); min-width: 70px; font-size: 14px; }
+  .punnett-mini .header { background: var(--ink); color: white; font-weight: 700; }
+  .punnett-mini .corner { background: var(--bg-soft); }
+  .punnett-mini .grpA { background: var(--pink-soft); color: #5C1A30; }
+  .punnett-mini .grpB { background: var(--accent-soft); color: #04342C; }
+  .punnett-mini .grpAB { background: var(--mnemo-soft); color: #26215C; }
+  .punnett-mini .grpO { background: var(--bg-soft); color: var(--ink); }
+  /* Tutoriel pas-à-pas */
+  .step { display: flex; gap: 16px; margin: 16px 0; padding: 16px; background: var(--bg-card); border-radius: 8px; border-left: 3px solid var(--primary); }
+  .step-num { background: var(--primary); color: white; width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+  .step-body { flex: 1; }
+  .step-body h4 { margin: 0 0 6px 0; font-size: 15px; text-transform: none; letter-spacing: 0; color: var(--ink); }
+  /* Compatibilité matrix */
+  .compat-matrix { display: grid; grid-template-columns: 80px repeat(4, 70px); gap: 0; margin: 20px 0; border: 2px solid var(--ink); border-radius: 8px; overflow: hidden; }
+  .compat-matrix > div { padding: 12px 8px; text-align: center; font-weight: 500; border: 1px solid rgba(0,0,0,0.1); }
+  .compat-matrix .corner { background: var(--bg-soft); font-size: 11px; color: var(--muted); }
+  .compat-matrix .header-col { background: var(--primary-soft); color: #0C447C; font-weight: 700; }
+  .compat-matrix .header-row { background: var(--pink-soft); color: #5C1A30; font-weight: 700; }
+  .compat-matrix .yes { background: var(--accent-soft); color: var(--accent); font-size: 18px; font-weight: 700; }
+  .compat-matrix .no { background: var(--danger-soft); color: var(--danger); font-size: 18px; font-weight: 700; }
+  footer { text-align: center; padding: 40px 20px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); margin-top: 60px; }
+  @media (max-width: 640px) {
+    .hero { padding: 32px 20px 60px; }
+    .hero h1 { font-size: 28px; }
+    .tabs-wrap, main { padding: 0 16px; }
+    .tab-btn { min-width: 100px; padding: 10px 12px; font-size: 13px; }
+    .card { padding: 20px; }
+    .panel h2 { font-size: 24px; }
+    .compat-matrix { grid-template-columns: 60px repeat(4, 50px); font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+<style>
+.ares-nav{position:sticky;top:0;z-index:99999;background:rgba(255,255,255,0.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,0,0,0.09);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;}
+.ares-nav-inner{max-width:1100px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.ares-nav-home{font-weight:700;font-size:15px;color:#1F1F1D;text-decoration:none;letter-spacing:-0.01em;}
+.ares-nav-links{display:flex;gap:4px;flex-wrap:wrap;}
+.ares-nav-links a{font-size:13.5px;font-weight:600;color:#4A4A47;text-decoration:none;padding:6px 14px;border-radius:999px;transition:all .15s ease;}
+.ares-nav-links a:hover{background:rgba(0,0,0,0.06);color:#1F1F1D;}
+.ares-nav-links a.active{background:#1F1F1D;color:#fff;}
+@media (max-width:600px){.ares-nav-inner{padding:8px 16px;}.ares-nav-home{font-size:14px;}.ares-nav-links a{padding:5px 10px;font-size:12.5px;}}
+</style>
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="../../index.html">🧬 Biologie · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../../../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <a href="../../index.html">Accueil</a>
+    <a href="../../Module%20A/Th%C3%A9orie/index/Index.html">Module A</a>
+    <a href="index.html" class="active">Module B</a>
+    <a href="../../Module%20C/Theory/index.html">Module C</a>
+  </div>
+</div></nav>
+
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Module B · Génétique · J16</div>
+    <span class="priority-badge">⭐ CHAPITRE PRIORITAIRE</span>
+    <h1>Groupes sanguins ABO & Rhésus</h1>
+    <p>L'application phare du Module B : tu vas combiner polyallélisme et codominance (ABO) avec une dominance complète classique (Rhésus). Ce chapitre tombe presque chaque année à l'ARES — il faut le maîtriser à 100%.</p>
+    <div class="hero-meta">
+      <span>Durée estimée : 6 h</span>
+      <span>Méthode 3R</span>
+      <span>Réutilise J15 (codominance)</span>
+    </div>
+  </div>
+</header>
+
+<div class="tabs-wrap">
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="cours" role="tab"><span>📖</span>Cours</button>
+    <button class="tab-btn" data-tab="schemas" role="tab"><span>🎨</span>Schémas</button>
+    <button class="tab-btn" data-tab="mnemos" role="tab"><span>🧠</span>Mnémos</button>
+    <button class="tab-btn" data-tab="exercices" role="tab"><span>🧮</span>Exercices</button>
+    <button class="tab-btn" data-tab="flashcards" role="tab"><span>🃏</span>Flashcards</button>
+    <button class="tab-btn" data-tab="plan" role="tab"><span>🎯</span>Plan du jour</button>
+  </nav>
+</div>
+
+<main>
+
+<!-- ============ COURS ============ -->
+<section class="panel active" id="cours" role="tabpanel">
+
+<h2>1. Pourquoi ce chapitre est crucial</h2>
+<p class="lead">Le système ABO est <strong>l'application clinique</strong> de tout ce que tu as vu jusqu'ici. C'est aussi le combo parfait : <strong>polyallélisme</strong> (3 allèles) <strong>+ codominance</strong> (entre Iᴬ et Iᴮ) que tu as appris au J15. Tu vas devoir savoir :</p>
+
+<div class="callout callout-info">
+  <div class="callout-title"><span class="icon">📌</span>Ce qu'on va couvrir</div>
+  <ul>
+    <li>Les <strong>4 groupes ABO</strong> et leurs génotypes</li>
+    <li>Les <strong>antigènes</strong> à la surface des globules rouges et les <strong>anticorps</strong> dans le plasma</li>
+    <li>Les <strong>règles de transfusion</strong> (qui peut donner à qui)</li>
+    <li>Le <strong>système Rhésus</strong> (indépendant d'ABO)</li>
+    <li>Les <strong>exercices d'hérédité</strong> (et de paternité)</li>
+  </ul>
+</div>
+
+<h2>2. Le système ABO — 3 allèles, 4 groupes</h2>
+
+<p class="lead">Le gène ABO se trouve sur le <strong>chromosome 9</strong>. Il existe en <strong>3 versions (allèles)</strong> dans la population :</p>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Allèle</th><th>Effet</th><th>Type</th></tr></thead>
+<tbody>
+<tr><td><code>I<sup>A</sup></code></td><td>Synthétise l'<strong>antigène A</strong> à la surface des globules rouges</td><td>Codominant avec I<sup>B</sup>, dominant sur i</td></tr>
+<tr><td><code>I<sup>B</sup></code></td><td>Synthétise l'<strong>antigène B</strong> à la surface des globules rouges</td><td>Codominant avec I<sup>A</sup>, dominant sur i</td></tr>
+<tr><td><code>i</code></td><td><strong>Aucun antigène</strong> (allèle inactif)</td><td>Récessif sur les 2 autres</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="callout callout-mnemo">
+  <div class="callout-title"><span class="icon">⚡</span>Polyallélisme + codominance</div>
+  <p><strong>Polyallélisme :</strong> 3 allèles existent dans la population (Iᴬ, Iᴮ, i), mais chaque individu n'en porte que 2 (un sur chaque chromosome 9 homologue).</p>
+  <p><strong>Codominance :</strong> Iᴬ et Iᴮ sont <strong>tous les deux dominants</strong>. Quand un individu porte les 2 (Iᴬ Iᴮ), il exprime l'antigène A ET l'antigène B → groupe AB. Pas de mélange : les 2 antigènes coexistent à la surface de chaque globule rouge.</p>
+</div>
+
+<h3>Les 4 groupes sanguins et leurs génotypes</h3>
+
+<div class="group-card group-A">
+  <h3>Groupe A</h3>
+  <p style="color:#5C1A30;"><strong>Génotypes :</strong> <code>I<sup>A</sup>I<sup>A</sup></code> (homozygote) ou <code>I<sup>A</sup>i</code> (hétérozygote)</p>
+  <p style="color:#5C1A30;"><strong>Antigène à la surface :</strong> A uniquement</p>
+  <p style="color:#5C1A30;"><strong>Anticorps dans le plasma :</strong> <strong>anti-B</strong> (l'organisme fabrique des anticorps contre l'antigène qu'il n'a pas)</p>
+</div>
+
+<div class="group-card group-B">
+  <h3>Groupe B</h3>
+  <p style="color:#04342C;"><strong>Génotypes :</strong> <code>I<sup>B</sup>I<sup>B</sup></code> (homozygote) ou <code>I<sup>B</sup>i</code> (hétérozygote)</p>
+  <p style="color:#04342C;"><strong>Antigène à la surface :</strong> B uniquement</p>
+  <p style="color:#04342C;"><strong>Anticorps dans le plasma :</strong> <strong>anti-A</strong></p>
+</div>
+
+<div class="group-card group-AB">
+  <h3>Groupe AB (codominance)</h3>
+  <p style="color:#26215C;"><strong>Génotype :</strong> <code>I<sup>A</sup>I<sup>B</sup></code> uniquement (un seul génotype possible)</p>
+  <p style="color:#26215C;"><strong>Antigènes à la surface :</strong> A ET B (les 2 sont exprimés)</p>
+  <p style="color:#26215C;"><strong>Anticorps dans le plasma :</strong> <strong>aucun</strong> (l'organisme reconnaît A et B comme « siens »)</p>
+</div>
+
+<div class="group-card group-O">
+  <h3>Groupe O</h3>
+  <p style="color:var(--ink);"><strong>Génotype :</strong> <code>ii</code> uniquement (homozygote récessif)</p>
+  <p style="color:var(--ink);"><strong>Antigène à la surface :</strong> aucun</p>
+  <p style="color:var(--ink);"><strong>Anticorps dans le plasma :</strong> <strong>anti-A ET anti-B</strong> (l'organisme reconnaît les 2 comme étrangers)</p>
+</div>
+
+<h2>3. La règle des anticorps — à comprendre absolument</h2>
+
+<div class="callout callout-warn">
+  <div class="callout-title"><span class="icon">★</span>Règle absolue</div>
+  <p style="font-size:16px;"><strong>Tu fabriques automatiquement les anticorps DIRIGÉS CONTRE les antigènes que tu n'as PAS</strong> à la surface de tes globules rouges.</p>
+</div>
+
+<p>Pourquoi ? Parce que ton système immunitaire reconnaît les antigènes A et B comme des « marqueurs ». Ceux qu'il voit dès la naissance, il les considère comme « siens ». Ceux qu'il rencontre via l'environnement (bactéries qui portent des structures similaires) sans les avoir comme « siens », il fabrique des anticorps contre.</p>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Groupe</th><th>Antigènes (siens)</th><th>Anticorps (contre les autres)</th></tr></thead>
+<tbody>
+<tr><td><strong>A</strong></td><td>A</td><td>anti-<strong>B</strong></td></tr>
+<tr><td><strong>B</strong></td><td>B</td><td>anti-<strong>A</strong></td></tr>
+<tr><td><strong>AB</strong></td><td>A et B</td><td>aucun</td></tr>
+<tr><td><strong>O</strong></td><td>aucun</td><td>anti-A <strong>ET</strong> anti-B</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>4. Les règles de transfusion ABO</h2>
+
+<p class="lead">Quand on transfuse, on apporte des <strong>globules rouges du donneur</strong> (avec leurs antigènes) dans le sang du <strong>receveur</strong> (qui a ses anticorps).</p>
+
+<div class="callout callout-danger">
+  <div class="callout-title"><span class="icon">⚠️</span>Règle absolue de transfusion</div>
+  <p><strong>Le receveur ne doit PAS avoir d'anticorps contre les antigènes du sang reçu</strong>, sinon → agglutination des globules rouges du donneur → choc transfusionnel mortel.</p>
+</div>
+
+<h3>Matrice de compatibilité</h3>
+
+<div style="overflow-x:auto;">
+<div class="compat-matrix">
+  <div class="corner">R\D</div>
+  <div class="header-col">O</div>
+  <div class="header-col">A</div>
+  <div class="header-col">B</div>
+  <div class="header-col">AB</div>
+
+  <div class="header-row">O</div>
+  <div class="yes">✓</div>
+  <div class="no">✗</div>
+  <div class="no">✗</div>
+  <div class="no">✗</div>
+
+  <div class="header-row">A</div>
+  <div class="yes">✓</div>
+  <div class="yes">✓</div>
+  <div class="no">✗</div>
+  <div class="no">✗</div>
+
+  <div class="header-row">B</div>
+  <div class="yes">✓</div>
+  <div class="no">✗</div>
+  <div class="yes">✓</div>
+  <div class="no">✗</div>
+
+  <div class="header-row">AB</div>
+  <div class="yes">✓</div>
+  <div class="yes">✓</div>
+  <div class="yes">✓</div>
+  <div class="yes">✓</div>
+</div>
+</div>
+<p style="font-size:13px; color:var(--muted); font-style:italic;">Lignes = receveur · Colonnes = donneur · ✓ = compatible · ✗ = incompatible</p>
+
+<div class="callout callout-success">
+  <div class="callout-title"><span class="icon">💡</span>Donneur et receveur universels</div>
+  <ul>
+    <li><strong>Donneur universel = O−</strong> : pas d'antigène A, B ni Rh → ne déclenche aucune réaction immunitaire chez n'importe qui</li>
+    <li><strong>Receveur universel = AB+</strong> : possède tous les antigènes (A, B, Rh) → ne fabrique aucun anticorps → peut tout recevoir</li>
+  </ul>
+</div>
+
+<div class="callout callout-info">
+  <div class="callout-title"><span class="icon">🔍</span>Comment vérifier rapidement une transfusion</div>
+  <ol style="margin-left:20px;">
+    <li>Lister les <strong>antigènes du donneur</strong> (A, B, ou rien pour O)</li>
+    <li>Lister les <strong>anticorps du receveur</strong> (anti-A, anti-B...)</li>
+    <li>Si le receveur a un anticorps contre un antigène du donneur → <strong>incompatible</strong></li>
+    <li>Sinon → compatible</li>
+  </ol>
+</div>
+
+<h2>5. Le système Rhésus</h2>
+
+<p class="lead">Le facteur <strong>Rhésus</strong> est un autre système, <strong>indépendant</strong> du système ABO. Il dépend d'un autre gène, situé sur le <strong>chromosome 1</strong>.</p>
+
+<div class="card">
+<h3>Mode de transmission : dominance complète classique</h3>
+<p>Le gène Rhésus a 2 allèles :</p>
+<ul style="margin-left:20px;">
+  <li><strong>Rh⁺</strong> (Rh positif) : code l'antigène D à la surface des globules rouges. <strong>Dominant.</strong></li>
+  <li><strong>Rh⁻</strong> (Rh négatif) : pas d'antigène D. <strong>Récessif.</strong></li>
+</ul>
+</div>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Génotype</th><th>Phénotype</th></tr></thead>
+<tbody>
+<tr><td><code>Rh⁺Rh⁺</code> (homozygote dominant)</td><td>Rh+ (≈ 85% de la population)</td></tr>
+<tr><td><code>Rh⁺Rh⁻</code> (hétérozygote)</td><td>Rh+ (l'allèle + est dominant)</td></tr>
+<tr><td><code>Rh⁻Rh⁻</code> (homozygote récessif)</td><td>Rh− (≈ 15% de la population)</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="callout callout-warn">
+  <div class="callout-title"><span class="icon">★</span>Règle de transfusion Rhésus</div>
+  <ul>
+    <li>Un <strong>Rh+ peut recevoir Rh+ ET Rh−</strong> (il a déjà l'antigène D, donc ne fabrique pas d'anti-D)</li>
+    <li>Un <strong>Rh− ne peut recevoir QUE Rh−</strong> (s'il reçoit Rh+ une 2ᵉ fois, il fabriquera des anti-D → choc)</li>
+  </ul>
+  <p style="margin-top:8px;"><em>Note clinique importante : c'est aussi à la base de l'incompatibilité fœto-maternelle (mère Rh− qui porte un fœtus Rh+ → risque pour les grossesses suivantes).</em></p>
+</div>
+
+<h2>6. Indépendance ABO / Rh = 8 groupes sanguins possibles</h2>
+
+<p class="lead">Comme ABO et Rh sont sur des <strong>chromosomes différents</strong>, leur transmission est <strong>indépendante</strong> (loi 2 de Mendel). On a donc <strong>4 × 2 = 8 phénotypes possibles</strong> :</p>
+
+<div class="equation">
+  A+ · A− · B+ · B− · AB+ · AB− · O+ · O−
+</div>
+
+<h2>7. Hérédité et exercices types</h2>
+
+<h3>Méthode pas-à-pas</h3>
+
+<div class="step">
+  <div class="step-num">1</div>
+  <div class="step-body">
+    <h4>Identifier les génotypes possibles des parents</h4>
+    <p>Pour les groupes A et B, plusieurs génotypes possibles (homozygote ou hétérozygote). Souvent, l'énoncé donne des indices (un grand-parent O par exemple).</p>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-num">2</div>
+  <div class="step-body">
+    <h4>Lister les gamètes de chaque parent</h4>
+    <p>Application de la 1ʳᵉ loi de Mendel. Iᴬi → 50% gamètes Iᴬ + 50% gamètes i.</p>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-num">3</div>
+  <div class="step-body">
+    <h4>Construire le Punnett 2×2</h4>
+    <p>Comme pour Mendel classique, mais avec les notations Iᴬ, Iᴮ, i.</p>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-num">4</div>
+  <div class="step-body">
+    <h4>Lire les phénotypes (groupes sanguins)</h4>
+    <p>Iᴬi → groupe A · Iᴮi → groupe B · IᴬIᴮ → groupe AB · ii → groupe O</p>
+  </div>
+</div>
+
+<h3>Exemple : père A × mère B (tous deux hétérozygotes)</h3>
+
+<div class="card">
+<p>Père Iᴬi (groupe A) × mère Iᴮi (groupe B) :</p>
+<div class="punnett-mini" style="grid-template-columns: 70px 70px 70px;">
+  <div class="corner"></div>
+  <div class="header">Iᴬ</div>
+  <div class="header">i</div>
+  <div class="header">Iᴮ</div>
+  <div class="grpAB"><strong>IᴬIᴮ</strong><br><em style="font-size:11px;">AB</em></div>
+  <div class="grpB"><strong>Iᴮi</strong><br><em style="font-size:11px;">B</em></div>
+  <div class="header">i</div>
+  <div class="grpA"><strong>Iᴬi</strong><br><em style="font-size:11px;">A</em></div>
+  <div class="grpO"><strong>ii</strong><br><em style="font-size:11px;">O</em></div>
+</div>
+
+<p><strong>Résultat :</strong> les 4 groupes ABO sont possibles dans la descendance, à 25% chacun.</p>
+</div>
+
+<h2>8. Les règles d'exclusion (questions de paternité)</h2>
+
+<p class="lead">À l'ARES, on te demande souvent : « Cet enfant peut-il être celui de cet homme ? » Tu dois savoir <strong>exclure</strong> certaines combinaisons.</p>
+
+<div class="callout callout-danger">
+  <div class="callout-title"><span class="icon">⚠️</span>Règles d'exclusion à connaître par cœur</div>
+  <ul>
+    <li><strong>Parents O × O</strong> → enfants <strong>forcément O</strong> (ne peuvent transmettre que i)</li>
+    <li><strong>Parents A × O</strong> → enfants ne peuvent être que <strong>A ou O</strong> (jamais B ni AB)</li>
+    <li><strong>Parents AB × O</strong> → enfants ne peuvent être que <strong>A ou B</strong> (jamais AB ni O — surprenant !)</li>
+    <li>Si l'<strong>enfant est O</strong>, les 2 parents portent <strong>au moins un allèle i</strong></li>
+    <li>Si l'<strong>enfant est AB</strong>, l'un des parents porte Iᴬ et l'autre porte Iᴮ</li>
+  </ul>
+</div>
+
+<h2>9. Synthèse finale</h2>
+
+<div class="callout callout-mnemo">
+  <div class="callout-title"><span class="icon">🎯</span>Les 6 trucs à retenir absolument</div>
+  <ol style="margin-left:20px; margin-top:8px;">
+    <li><strong>4 groupes ABO</strong> : A, B, AB, O · <strong>3 allèles</strong> : Iᴬ, Iᴮ, i</li>
+    <li><strong>Iᴬ et Iᴮ codominants</strong>, tous deux dominants sur i (récessif)</li>
+    <li><strong>Anticorps</strong> = contre les antigènes que tu n'as PAS</li>
+    <li><strong>O− = donneur universel</strong> · <strong>AB+ = receveur universel</strong></li>
+    <li><strong>Rh+ dominant sur Rh−</strong> (dominance complète, Mendel classique)</li>
+    <li><strong>ABO et Rh INDÉPENDANTS</strong> (chromosomes différents) → 8 groupes au total</li>
+  </ol>
+</div>
+
+<div class="callout callout-info">
+  <div class="callout-title"><span class="icon">▶️</span>Préparation au J17</div>
+  <p>Demain (J17), on s'attaque à l'<strong>hérédité liée au sexe</strong> (chromosomes X et Y). Tu vas découvrir pourquoi certaines maladies (daltonisme, hémophilie) touchent presque exclusivement les hommes, et pourquoi les femmes sont souvent « porteuses » sans être malades. Ce sera un autre cas particulier de Mendel.</p>
+</div>
+
+</section>
+
+<!-- ============ SCHEMAS ============ -->
+<section class="panel" id="schemas" role="tabpanel">
+  <h2>Schémas visuels</h2>
+  <p class="lead">4 schémas-clés pour ancrer les connaissances ABO + Rh. Le schéma 1 est l'<strong>image-clé à apprendre par cœur</strong>.</p>
+
+  <div class="schema">
+    <h3 style="margin-top:0; text-align:center;">1. Tableau ABO complet — génotypes, antigènes, anticorps</h3>
+    <img src="schema1_tableau_abo.png" alt="Tableau récapitulatif ABO">
+    <p class="schema-caption">Les 4 groupes en 1 image · à graver dans la tête · règle des anticorps en bas</p>
+  </div>
+
+  <div class="schema">
+    <h3 style="margin-top:0; text-align:center;">2. Compatibilité transfusionnelle</h3>
+    <img src="schema2_transfusion.png" alt="Matrice de compatibilité ABO">
+    <p class="schema-caption">Matrice donneur/receveur · O− donneur universel · AB+ receveur universel · 2 exemples raisonnés</p>
+  </div>
+
+  <div class="schema">
+    <h3 style="margin-top:0; text-align:center;">3. Hérédité ABO — exercice type</h3>
+    <img src="schema3_heredite_abo.png" alt="Hérédité ABO Punnett">
+    <p class="schema-caption">Père A × mère B → 4 groupes possibles (25% chacun) · règles d'exclusion en bas</p>
+  </div>
+
+  <div class="schema">
+    <h3 style="margin-top:0; text-align:center;">4. Système Rhésus — indépendant d'ABO</h3>
+    <img src="schema4_rhesus.png" alt="Système Rhésus">
+    <p class="schema-caption">Rh+ dominant sur Rh− · ABO et Rh sur chromosomes différents · 8 groupes possibles au total</p>
+  </div>
+</section>
+
+<!-- ============ MNEMOS ============ -->
+<section class="panel" id="mnemos" role="tabpanel">
+  <h2>Astuces mnémotechniques</h2>
+  <p class="lead">7 mnémos pour automatiser la résolution des exercices ABO/Rh.</p>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 1 — Le « anti contre ce que tu n'as pas »</div>
+    <div class="formula">A → anti-B · B → anti-A</div>
+    <div class="detail">
+      Tu fabriques les anticorps contre les antigènes que tu <strong>N'AS PAS</strong>.<br>
+      <strong>Groupe A</strong> a antigène A → fabrique anti-<strong>B</strong><br>
+      <strong>Groupe B</strong> a antigène B → fabrique anti-<strong>A</strong><br>
+      <strong>Groupe AB</strong> a A et B → AUCUN anticorps<br>
+      <strong>Groupe O</strong> a rien → anti-A ET anti-B
+    </div>
+  </div>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 2 — Donneur et receveur universels</div>
+    <div class="formula">O− donne · AB+ reçoit</div>
+    <div class="detail">
+      <strong>O−</strong> : <strong>O</strong>ffre à tous (pas d'antigène)<br>
+      <strong>AB+</strong> : <strong>AB</strong>sorbe tout (a tous les antigènes, donc pas d'anticorps)<br>
+      <small>Astuce : O = "Open" (ouvert), AB = "AB-sorbe" (reçoit)</small>
+    </div>
+  </div>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 3 — Règle « 1 parent O + AB »</div>
+    <div class="formula">O × AB → A ou B</div>
+    <div class="detail">
+      Croisement <strong>ii × IᴬIᴮ</strong> → enfants : Iᴬi (A) ou Iᴮi (B)<br>
+      <strong>Jamais AB</strong> (impossible — il faudrait Iᴬ ET Iᴮ, mais O ne donne que i)<br>
+      <strong>Jamais O</strong> (impossible — AB ne peut pas donner i)<br>
+      <small>Question piège ARES classique !</small>
+    </div>
+  </div>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 4 — Identifier le génotype d'un groupe A</div>
+    <div class="formula">2 possibilités : Iᴬ Iᴬ ou Iᴬ i</div>
+    <div class="detail">
+      Groupe A → soit homozygote <code>Iᴬ Iᴬ</code>, soit hétérozygote <code>Iᴬ i</code><br>
+      Pour trancher : regarder les <strong>parents</strong> ou <strong>enfants</strong> (test-cross naturel)<br>
+      Si un enfant est O (ii) → le parent A est forcément Iᴬi (car il a transmis i)
+    </div>
+  </div>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 5 — Le Rhésus = Mendel classique</div>
+    <div class="formula">Rh+ &gt; Rh−</div>
+    <div class="detail">
+      Système simple à 2 allèles, dominance complète.<br>
+      <strong>Rh+Rh+</strong> → Rh+ · <strong>Rh+Rh−</strong> → Rh+ · <strong>Rh−Rh−</strong> → Rh−<br>
+      Croisement F1 × F1 → ratio 3:1 (comme Mendel sur les pois)
+    </div>
+  </div>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 6 — Combien de groupes au total ?</div>
+    <div class="formula">4 × 2 = 8 groupes</div>
+    <div class="detail">
+      4 ABO (A, B, AB, O) <strong>×</strong> 2 Rh (+ ou −) = <strong>8 groupes possibles</strong><br>
+      A+, A−, B+, B−, AB+, AB−, O+, O−<br>
+      Indépendance car chromosomes différents (chr 9 vs chr 1)
+    </div>
+  </div>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 7 — Receveur universel et donneur universel COMPLETS</div>
+    <div class="formula">Donneur = O−  ·  Receveur = AB+</div>
+    <div class="detail">
+      Le donneur universel est <strong>O ET Rh−</strong> (sinon l'antigène D peut poser problème)<br>
+      Le receveur universel est <strong>AB ET Rh+</strong> (a déjà tous les antigènes)<br>
+      <small>Au concours, ne pas oublier le Rh dans la réponse !</small>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXERCICES ============ -->
+<section class="panel" id="exercices" role="tabpanel">
+  <h2>Exercices types résolus</h2>
+  <p class="lead">5 exercices avec démarche détaillée. Fais-les <strong>seul</strong> avant la correction.</p>
+
+  <div class="card">
+    <h3>Exercice 1 — Identifier les anticorps</h3>
+    <p><strong>Énoncé :</strong> Une personne de groupe sanguin <strong>B</strong> possède quels anticorps dans son plasma ?</p>
+
+    <h4>Démarche</h4>
+    <ol style="margin-left:20px;">
+      <li>Groupe B → antigène B à la surface des globules rouges</li>
+      <li>Règle : on fabrique des anticorps contre ce qu'on n'a PAS</li>
+      <li>Cette personne n'a pas d'antigène A → fabrique anti-A</li>
+    </ol>
+
+    <div class="callout callout-success">
+      <div class="callout-title"><span class="icon">✅</span>Réponse : anti-A</div>
+      <p>Cette personne ne fabrique PAS d'anti-B (elle reconnaît l'antigène B comme « sien »).</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Exercice 2 — Compatibilité transfusionnelle</h3>
+    <p><strong>Énoncé :</strong> Une personne du groupe <strong>A</strong> peut-elle recevoir du sang d'un donneur du groupe <strong>B</strong> ?</p>
+
+    <h4>Démarche</h4>
+    <ol style="margin-left:20px;">
+      <li>Donneur B → globules rouges avec antigène B</li>
+      <li>Receveur A → plasma contient anti-B</li>
+      <li>Anti-B (du receveur) attaque l'antigène B (du donneur) → agglutination</li>
+    </ol>
+
+    <div class="callout callout-danger">
+      <div class="callout-title"><span class="icon">❌</span>Réponse : INCOMPATIBLE</div>
+      <p>Choc transfusionnel garanti. Cette transfusion ne doit JAMAIS être réalisée.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Exercice 3 — Croisement parental</h3>
+    <p><strong>Énoncé :</strong> Un homme de groupe <strong>A</strong> et une femme de groupe <strong>O</strong> ont un enfant. L'enfant peut-il être de groupe AB ?</p>
+
+    <h4>Démarche</h4>
+    <ol style="margin-left:20px;">
+      <li>Homme A : génotype Iᴬ Iᴬ ou Iᴬ i</li>
+      <li>Femme O : génotype <strong>obligatoirement</strong> ii (un seul génotype possible)</li>
+      <li>La femme ne peut transmettre QUE i</li>
+      <li>L'enfant aura donc forcément un i de sa mère</li>
+      <li>L'enfant sera donc Iᴬi (groupe A) ou ii (groupe O)</li>
+    </ol>
+
+    <div class="callout callout-danger">
+      <div class="callout-title"><span class="icon">❌</span>Réponse : NON, impossible</div>
+      <p>Pour être AB, l'enfant devrait avoir Iᴬ ET Iᴮ. Mais comme la mère est O (ii), elle ne peut transmettre que i. Pas de Iᴮ possible → pas d'enfant AB.</p>
+    </div>
+    <div class="callout callout-warn">
+      <div class="callout-title"><span class="icon">⚠️</span>Règle d'exclusion à retenir</div>
+      <p>Si l'un des parents est O, l'enfant ne peut <strong>jamais</strong> être AB.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Exercice 4 — Cas de paternité</h3>
+    <p><strong>Énoncé :</strong> Une femme de groupe <strong>O+</strong> a un enfant de groupe <strong>AB+</strong>. Un homme de groupe O peut-il être le père ?</p>
+
+    <h4>Démarche</h4>
+    <ol style="margin-left:20px;">
+      <li>Mère O : génotype ii → ne transmet que i</li>
+      <li>Enfant AB : génotype IᴬIᴮ → a un Iᴬ et un Iᴮ</li>
+      <li>Si la mère a transmis i, l'autre allèle de l'enfant doit venir du père : impossible (l'enfant doit avoir Iᴬ et Iᴮ, pas i)</li>
+      <li>De plus, le père prétendu O est ii → ne peut transmettre que i (pas Iᴬ ni Iᴮ)</li>
+    </ol>
+
+    <div class="callout callout-danger">
+      <div class="callout-title"><span class="icon">❌</span>Réponse : NON, paternité exclue</div>
+      <p>Cas double impossible : (1) la mère O ne peut pas avoir un enfant AB, et (2) le père O ne peut pas non plus. Cet enfant ne peut pas être issu de ces 2 parents.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Exercice 5 — Calcul de probabilité</h3>
+    <p><strong>Énoncé :</strong> Un couple Iᴬi × Iᴮi attend un enfant. Quelle est la probabilité que l'enfant soit de groupe O ?</p>
+
+    <h4>Démarche</h4>
+    <ol style="margin-left:20px;">
+      <li>Père Iᴬi → 50% Iᴬ + 50% i (gamètes)</li>
+      <li>Mère Iᴮi → 50% Iᴮ + 50% i (gamètes)</li>
+      <li>Pour être groupe O (ii), l'enfant doit recevoir <strong>i du père ET i de la mère</strong></li>
+      <li>P(i du père) × P(i de la mère) = 1/2 × 1/2 = 1/4</li>
+    </ol>
+
+    <div class="callout callout-success">
+      <div class="callout-title"><span class="icon">✅</span>Réponse : 1/4 (25%)</div>
+      <p>Vérification avec Punnett 2×2 : 1 case ii sur 4 cases au total = 25%. ✓</p>
+    </div>
+    <div class="callout callout-info">
+      <div class="callout-title"><span class="icon">💡</span>Probabilités des autres groupes</div>
+      <ul>
+        <li>P(AB) = 1/4 (combinaison Iᴬ + Iᴮ)</li>
+        <li>P(A) = 1/4 (combinaison Iᴬ + i)</li>
+        <li>P(B) = 1/4 (combinaison Iᴮ + i)</li>
+        <li>P(O) = 1/4 (combinaison i + i)</li>
+      </ul>
+      <p>Quand les 2 parents sont hétérozygotes pour des allèles différents, on obtient les 4 groupes équiprobables.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FLASHCARDS ============ -->
+<section class="panel" id="flashcards" role="tabpanel">
+  <h2>Flashcards interactives</h2>
+  <p class="lead">Clique sur une carte pour révéler la réponse.</p>
+  <div class="flashcard-grid" id="flashcardGrid"></div>
+</section>
+
+<!-- ============ PLAN ============ -->
+<section class="panel" id="plan" role="tabpanel">
+  <h2>Plan de ta journée — méthode 3R</h2>
+
+  <div class="callout callout-danger" style="margin-bottom:24px;">
+    <div class="callout-title"><span class="icon">⭐</span>Chapitre prioritaire</div>
+    <p>Ce chapitre tombe presque chaque année à l'ARES. Il faut viser le <strong>15/15</strong> au QCM, pas moins. Si tu rates plus de 2 questions, refais une session le lendemain matin.</p>
+  </div>
+
+  <div class="blocs">
+    <div class="bloc bloc-a">
+      <div class="bloc-time">2h30</div>
+      <h3>Bloc A — Découverte</h3>
+      <ul>
+        <li>Lire le cours en entier (les 9 sections)</li>
+        <li>Étudier les 4 schémas (surtout #1 et #2)</li>
+        <li>Noter les 7 mnémos</li>
+        <li>Regarder 2 vidéos YouTube</li>
+        <li>Recopier le tableau ABO complet (schéma 1)</li>
+      </ul>
+    </div>
+    <div class="bloc bloc-b">
+      <div class="bloc-time">1h30</div>
+      <h3>Bloc B — Mémorisation</h3>
+      <ul>
+        <li>Importer les flashcards Anki</li>
+        <li>Réécrire le tableau ABO de mémoire</li>
+        <li>Mémoriser la matrice de compatibilité</li>
+        <li>Faire les 5 exercices SANS regarder</li>
+      </ul>
+    </div>
+    <div class="bloc bloc-c">
+      <div class="bloc-time">2h</div>
+      <h3>Bloc C — Application</h3>
+      <ul>
+        <li>15 QCM (chrono 25 min)</li>
+        <li>Corriger avec corrigé détaillé</li>
+        <li>Refaire les questions ratées</li>
+        <li>Rejouer les flashcards 1 fois encore</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 style="margin-top:32px;">📺 Vidéos YouTube recommandées</h3>
+  <div class="video-grid">
+    <a href="https://www.youtube.com/results?search_query=groupes+sanguins+ABO+g%C3%A9n%C3%A9tique" target="_blank" class="video-card">
+      <div class="video-thumb">▶</div>
+      <div>
+        <div class="video-title">Recherche : « groupes sanguins ABO génétique »</div>
+        <div class="video-meta">Bases du système ABO</div>
+      </div>
+    </a>
+    <a href="https://www.youtube.com/results?search_query=transfusion+sanguine+compatibilit%C3%A9" target="_blank" class="video-card">
+      <div class="video-thumb">▶</div>
+      <div>
+        <div class="video-title">Recherche : « transfusion compatibilité »</div>
+        <div class="video-meta">Tutoriels donneur/receveur</div>
+      </div>
+    </a>
+    <a href="https://www.youtube.com/results?search_query=facteur+rh%C3%A9sus+grossesse" target="_blank" class="video-card">
+      <div class="video-thumb">▶</div>
+      <div>
+        <div class="video-title">Recherche : « facteur Rhésus grossesse »</div>
+        <div class="video-meta">Application clinique du Rhésus</div>
+      </div>
+    </a>
+  </div>
+
+  <div class="callout callout-danger" style="margin-top:24px;">
+    <div class="callout-title"><span class="icon">⚡</span>Stratégie ARES (-0,33 par mauvaise réponse)</div>
+    <ul>
+      <li>Si on demande « anticorps de tel groupe » → applique la règle « anti contre ce que tu n'as pas »</li>
+      <li>Pour les transfusions : compare antigènes du donneur vs anticorps du receveur</li>
+      <li>Pour la paternité : applique les règles d'exclusion (parent O + AB → jamais AB ni O)</li>
+      <li>N'oublie JAMAIS le Rh dans une réponse complète (ex : « O− », pas juste « O »)</li>
+      <li>Pour calculer une proba : utilise (proba caractère 1) × (proba caractère 2) si gènes indépendants (ABO/Rh)</li>
+    </ul>
+  </div>
+
+  <div style="text-align:center; margin-top:40px;">
+    <a href="J16_QCM_Interactif.html" style="display:inline-block; padding:14px 28px; background:var(--mnemo); color:white; text-decoration:none; border-radius:var(--radius-sm); font-weight:600;">🎯 Lancer le QCM →</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  J16 — Groupes sanguins ABO & Rhésus · Module B · Concours ARES Médecine/Dentisterie 2026
+</footer>
+
+<script>
+const tabBtns = document.querySelectorAll('.tab-btn');
+const panels = document.querySelectorAll('.panel');
+tabBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const target = btn.dataset.tab;
+    tabBtns.forEach(b => b.classList.toggle('active', b === btn));
+    panels.forEach(p => p.classList.toggle('active', p.id === target));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+
+const flashcards = [
+  ["Combien d'allèles dans le système ABO ?", "3 allèles : Iᴬ, Iᴮ, i"],
+  ["Quel est le mode de transmission du système ABO ?", "Polyallélisme (3 allèles) ET codominance (entre Iᴬ et Iᴮ)"],
+  ["Quels sont les génotypes possibles du groupe A ?", "Iᴬ Iᴬ (homozygote) ou Iᴬ i (hétérozygote)"],
+  ["Quels sont les génotypes possibles du groupe B ?", "Iᴮ Iᴮ (homozygote) ou Iᴮ i (hétérozygote)"],
+  ["Quel est le génotype unique du groupe AB ?", "Iᴬ Iᴮ (codominance)"],
+  ["Quel est le génotype unique du groupe O ?", "ii (homozygote récessif)"],
+  ["Antigènes du groupe A à la surface des globules rouges", "Antigène A uniquement"],
+  ["Antigènes du groupe AB", "Antigènes A ET B (codominance — les 2 sont exprimés)"],
+  ["Antigènes du groupe O", "Aucun"],
+  ["Anticorps dans le plasma du groupe A", "anti-B"],
+  ["Anticorps du groupe B", "anti-A"],
+  ["Anticorps du groupe AB", "Aucun"],
+  ["Anticorps du groupe O", "anti-A ET anti-B"],
+  ["Règle pour identifier les anticorps d'un groupe", "On fabrique les anticorps contre les antigènes qu'on N'A PAS"],
+  ["Donneur universel ABO+Rh", "O− (pas d'antigène A, B ni D → ne déclenche aucun anticorps)"],
+  ["Receveur universel ABO+Rh", "AB+ (a tous les antigènes → ne fabrique aucun anticorps)"],
+  ["Pourquoi un groupe A ne peut pas recevoir du sang B ?", "Le receveur A possède anti-B. Le sang B porte l'antigène B → agglutination"],
+  ["Le système Rhésus : 2 allèles, mode de transmission", "Rh⁺ et Rh⁻ — dominance complète classique (Rh+ dominant, Rh− récessif)"],
+  ["Génotypes Rh+ possibles", "Rh⁺Rh⁺ ou Rh⁺Rh⁻"],
+  ["Génotype Rh− unique", "Rh⁻Rh⁻"],
+  ["Un Rh+ peut recevoir quels Rhésus ?", "Rh+ ET Rh− (a déjà l'antigène D, ne fabrique pas d'anti-D)"],
+  ["Un Rh− peut recevoir quels Rhésus ?", "Uniquement Rh− (sinon fabrication d'anti-D au 2ᵉ contact → choc)"],
+  ["ABO et Rhésus sont-ils liés ?", "Non, indépendants. Sur des chromosomes différents (chr 9 vs chr 1) → loi 2 de Mendel"],
+  ["Combien de groupes sanguins au total (ABO + Rh) ?", "4 × 2 = 8 groupes (A+, A−, B+, B−, AB+, AB−, O+, O−)"],
+  ["Si parents O × O, quels groupes pour les enfants ?", "Forcément O (ii × ii ne peut donner que ii)"],
+  ["Si parent A × parent O, quels groupes pour les enfants ?", "A ou O (jamais B ni AB)"],
+  ["Si parent AB × parent O, quels groupes pour les enfants ?", "A ou B (jamais AB ni O — surprenant !)"],
+  ["Pourquoi parent AB × O ne peut JAMAIS donner AB ?", "Le parent O ne transmet que i (pas Iᴮ ou Iᴬ). L'enfant aura donc forcément un i, donc pas IᴬIᴮ"],
+  ["Si l'enfant est O, que sait-on des parents ?", "Les 2 parents portent au moins 1 allèle i (donc A hétérozygote, B hétérozygote, ou O)"],
+  ["Probabilité d'avoir un enfant O à partir de Iᴬi × Iᴮi", "1/4 (25%) — il faut i du père ET i de la mère"]
+];
+
+const grid = document.getElementById('flashcardGrid');
+flashcards.forEach(([front, back]) => {
+  const card = document.createElement('div');
+  card.className = 'flashcard';
+  card.innerHTML = `
+    <div class="flashcard-inner">
+      <div class="flashcard-face flashcard-front"><span class="flashcard-hint">Clic pour retourner</span>${front}</div>
+      <div class="flashcard-face flashcard-back">${back}</div>
+    </div>`;
+  card.addEventListener('click', () => card.classList.toggle('flipped'));
+  grid.appendChild(card);
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>J15 — Codominance & dominance incomplète | ARES 2026</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #FAFAF7; --bg-card: #FFFFFF; --bg-soft: #F1EFE8;
+    --ink: #1F1F1D; --ink-soft: #4A4A47; --muted: #8A8A85;
+    --line: rgba(0,0,0,0.08); --line-strong: rgba(0,0,0,0.18);
+    --primary: #2E75B6; --primary-soft: #E6F1FB;
+    --accent: #0F6E56; --accent-soft: #E1F5EE;
+    --warn: #BA7517; --warn-soft: #FAEEDA;
+    --danger: #A32D2D; --danger-soft: #FCEBEB;
+    --mnemo: #534AB7; --mnemo-soft: #EEEDFE;
+    --pink: #993556; --pink-soft: #FBEAF0;
+    --font-display: Georgia, 'Times New Roman', serif;
+    --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    --font-mono: 'SF Mono', Menlo, Consolas, monospace;
+    --radius: 12px; --radius-sm: 8px;
+    --shadow-soft: 0 1px 3px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.04);
+    --shadow-card: 0 2px 8px rgba(0,0,0,0.06), 0 12px 32px rgba(0,0,0,0.06);
+  }
+  body { font-family: var(--font-body); color: var(--ink); background: var(--bg); line-height: 1.65; font-size: 16px; min-height: 100vh; }
+  .hero { background: linear-gradient(135deg, #993556 0%, #534AB7 100%); color: white; padding: 48px 32px 80px; position: relative; overflow: hidden; }
+  .hero::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(circle at 20% 30%, rgba(255,255,255,0.08) 0%, transparent 40%), radial-gradient(circle at 80% 70%, rgba(255,255,255,0.06) 0%, transparent 35%); pointer-events: none; }
+  .hero-inner { max-width: 1100px; margin: 0 auto; position: relative; }
+  .hero-eyebrow { font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.85; margin-bottom: 14px; font-weight: 500; }
+  .hero h1 { font-family: var(--font-display); font-size: clamp(34px, 5vw, 52px); font-weight: 700; line-height: 1.1; margin-bottom: 16px; letter-spacing: -0.02em; }
+  .hero p { font-size: 18px; opacity: 0.92; max-width: 680px; }
+  .hero-meta { display: flex; gap: 24px; flex-wrap: wrap; margin-top: 28px; font-size: 14px; opacity: 0.85; }
+  .hero-meta span::before { content: "→ "; opacity: 0.6; margin-right: 4px; }
+  .tabs-wrap { max-width: 1100px; margin: -40px auto 0; padding: 0 32px; position: relative; z-index: 2; }
+  .tabs { background: var(--bg-card); border-radius: var(--radius); box-shadow: var(--shadow-card); display: flex; gap: 0; padding: 6px; overflow-x: auto; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab-btn { flex: 1 1 auto; min-width: 130px; padding: 14px 18px; border: none; background: transparent; cursor: pointer; border-radius: var(--radius-sm); font-family: var(--font-body); font-size: 14px; font-weight: 500; color: var(--ink-soft); transition: all 0.2s ease; white-space: nowrap; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .tab-btn:hover { background: var(--bg-soft); color: var(--ink); }
+  .tab-btn.active { background: var(--ink); color: white; }
+  main { max-width: 1100px; margin: 32px auto 80px; padding: 0 32px; }
+  .panel { display: none; animation: fadeIn 0.35s ease; }
+  .panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  .panel h2 { font-family: var(--font-display); font-size: 32px; font-weight: 700; color: var(--ink); margin: 32px 0 12px; letter-spacing: -0.01em; }
+  .panel h2:first-child { margin-top: 0; }
+  .panel h3 { font-family: var(--font-display); font-size: 22px; font-weight: 600; color: var(--ink); margin: 28px 0 10px; }
+  .panel h4 { font-size: 16px; font-weight: 600; color: var(--ink); margin: 20px 0 8px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .panel p { margin-bottom: 14px; color: var(--ink-soft); }
+  .panel p strong, .panel li strong { color: var(--ink); font-weight: 600; }
+  .lead { font-size: 18px; color: var(--ink); margin-bottom: 24px; line-height: 1.55; }
+  .card { background: var(--bg-card); border-radius: var(--radius); padding: 28px; margin: 20px 0; box-shadow: var(--shadow-soft); border: 1px solid var(--line); }
+  .callout { border-radius: var(--radius); padding: 20px 24px; margin: 20px 0; border-left: 4px solid; }
+  .callout-title { font-weight: 600; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; font-size: 15px; }
+  .callout-title .icon { font-size: 20px; }
+  .callout p { margin-bottom: 6px; color: inherit; }
+  .callout ul { margin-left: 18px; }
+  .callout li { margin-bottom: 4px; }
+  .callout-warn { background: var(--warn-soft); border-color: var(--warn); color: #5C3909; }
+  .callout-info { background: var(--primary-soft); border-color: var(--primary); color: #0C447C; }
+  .callout-success { background: var(--accent-soft); border-color: var(--accent); color: #04342C; }
+  .callout-danger { background: var(--danger-soft); border-color: var(--danger); color: #501313; }
+  .callout-mnemo { background: var(--mnemo-soft); border-color: var(--mnemo); color: #26215C; }
+  .callout-pink { background: var(--pink-soft); border-color: var(--pink); color: #5C1A30; }
+  .table-wrap { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--line); margin: 20px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  thead { background: var(--ink); color: white; }
+  th { text-align: left; padding: 14px 16px; font-weight: 500; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; }
+  td { padding: 14px 16px; border-top: 1px solid var(--line); vertical-align: top; }
+  tbody tr:nth-child(even) { background: #FAFAF7; }
+  tbody tr:hover { background: #F1EFE8; }
+  .schema { background: white; border-radius: var(--radius); padding: 24px; margin: 24px 0; box-shadow: var(--shadow-soft); border: 1px solid var(--line); }
+  .schema img { width: 100%; height: auto; display: block; border-radius: var(--radius-sm); }
+  .schema-caption { font-size: 13px; color: var(--muted); text-align: center; margin-top: 12px; font-style: italic; }
+  .mnemo-big { background: linear-gradient(135deg, var(--mnemo-soft) 0%, #F4F2FE 100%); border-radius: var(--radius); padding: 32px; margin: 20px 0; text-align: center; border: 2px solid var(--mnemo); }
+  .mnemo-big .label { font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--mnemo); font-weight: 600; margin-bottom: 12px; }
+  .mnemo-big .formula { font-family: var(--font-display); font-size: 38px; font-weight: 700; color: var(--mnemo); margin-bottom: 16px; letter-spacing: 0.02em; }
+  .mnemo-big .detail { color: #3C3489; font-size: 15px; line-height: 1.6; }
+  .flashcard-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin: 24px 0; }
+  .flashcard { perspective: 1000px; height: 200px; cursor: pointer; }
+  .flashcard-inner { position: relative; width: 100%; height: 100%; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); transform-style: preserve-3d; }
+  .flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+  .flashcard-face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: var(--radius); padding: 20px; display: flex; align-items: center; justify-content: center; text-align: center; box-shadow: var(--shadow-soft); }
+  .flashcard-front { background: var(--bg-card); border: 2px solid var(--line); color: var(--ink); font-weight: 500; font-size: 15px; }
+  .flashcard-back { background: var(--mnemo); color: white; transform: rotateY(180deg); font-size: 14px; line-height: 1.5; }
+  .flashcard-hint { position: absolute; top: 8px; right: 12px; font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.5; }
+  .blocs { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin: 24px 0; }
+  .bloc { border-radius: var(--radius); padding: 24px; border-top: 4px solid; }
+  .bloc h3 { margin: 0 0 12px 0; font-size: 18px; }
+  .bloc-time { font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px; font-weight: 600; }
+  .bloc ul { list-style: none; padding: 0; margin-top: 12px; }
+  .bloc li { padding: 6px 0; font-size: 14px; border-bottom: 1px solid rgba(0,0,0,0.06); }
+  .bloc li::before { content: "✓ "; margin-right: 6px; font-weight: bold; }
+  .bloc-a { background: var(--primary-soft); border-color: var(--primary); color: #0C447C; }
+  .bloc-b { background: var(--accent-soft); border-color: var(--accent); color: #04342C; }
+  .bloc-c { background: var(--warn-soft); border-color: var(--warn); color: #5C3909; }
+  .pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--bg-soft); color: var(--ink); }
+  .pill-success { background: var(--accent-soft); color: var(--accent); }
+  .pill-warn { background: var(--warn-soft); color: var(--warn); }
+  .pill-danger { background: var(--danger-soft); color: var(--danger); }
+  .pill-info { background: var(--primary-soft); color: var(--primary); }
+  .pill-pink { background: var(--pink-soft); color: var(--pink); }
+  ul.clean { list-style: none; padding-left: 0; }
+  ul.clean li { padding: 8px 0; border-bottom: 1px solid var(--line); }
+  ul.clean li:last-child { border: none; }
+  ul.clean li::before { content: "▸ "; color: var(--mnemo); font-weight: bold; margin-right: 6px; }
+  .video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 20px 0; }
+  .video-card { background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; text-decoration: none; color: inherit; transition: all 0.2s; display: flex; gap: 14px; align-items: flex-start; }
+  .video-card:hover { border-color: var(--mnemo); transform: translateY(-2px); box-shadow: var(--shadow-card); }
+  .video-thumb { width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, #FF0000, #CC0000); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: white; font-size: 20px; }
+  .video-title { font-weight: 600; font-size: 14px; margin-bottom: 4px; line-height: 1.3; }
+  .video-meta { font-size: 12px; color: var(--muted); }
+  .case-card { background: var(--bg-card); border-radius: var(--radius); padding: 24px; margin: 20px 0; box-shadow: var(--shadow-soft); border-left: 6px solid; }
+  .case-card h3 { margin-top: 0; font-family: var(--font-display); }
+  .case-mendel { border-left-color: #185FA5; background: #EEF4FB; }
+  .case-mendel h3 { color: #0C447C; }
+  .case-incomplete { border-left-color: #993556; background: #FBEAF0; }
+  .case-incomplete h3 { color: #5C1A30; }
+  .case-codom { border-left-color: #0F6E56; background: #E1F5EE; }
+  .case-codom h3 { color: #04342C; }
+  .case-poly { border-left-color: #BA7517; background: #FAEEDA; }
+  .case-poly h3 { color: #5C3909; }
+  .vs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
+  .vs-card { padding: 20px; border-radius: var(--radius); border: 2px solid; }
+  .vs-card h4 { font-size: 16px; margin-bottom: 10px; text-transform: none; letter-spacing: 0; }
+  .vs-card.left { background: var(--pink-soft); border-color: var(--pink); }
+  .vs-card.left h4 { color: var(--pink); }
+  .vs-card.right { background: var(--accent-soft); border-color: var(--accent); }
+  .vs-card.right h4 { color: var(--accent); }
+  @media (max-width: 600px) { .vs-grid { grid-template-columns: 1fr; } }
+  .equation { background: var(--mnemo-soft); border: 2px solid var(--mnemo); border-radius: var(--radius); padding: 20px; text-align: center; font-family: var(--font-display); font-size: 18px; color: #26215C; margin: 16px 0; }
+  .equation strong { color: var(--mnemo); font-size: 22px; }
+  .ratio-pill { display: inline-block; padding: 6px 16px; border-radius: 999px; font-weight: 700; font-size: 18px; font-family: var(--font-display); background: var(--danger-soft); color: var(--danger); margin: 4px; }
+  .ratio-pill.geno { background: var(--accent-soft); color: var(--accent); }
+  .ratio-pill.pink { background: var(--pink-soft); color: var(--pink); }
+  .punnett-mini { display: inline-grid; gap: 0; margin: 16px 0; border: 2px solid var(--ink); border-radius: 8px; overflow: hidden; }
+  .punnett-mini > div { padding: 12px 16px; text-align: center; font-weight: 500; border: 1px solid rgba(0,0,0,0.1); min-width: 60px; font-family: var(--font-mono); font-size: 16px; }
+  .punnett-mini .header { background: var(--ink); color: white; font-weight: 700; }
+  .punnett-mini .corner { background: var(--bg-soft); }
+  .punnett-mini .red { background: #FCE4E4; color: #7A1F1F; }
+  .punnett-mini .pink { background: #FBEAF0; color: #993556; }
+  .punnett-mini .white-cell { background: #F8F8F8; color: #444; }
+  footer { text-align: center; padding: 40px 20px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); margin-top: 60px; }
+  @media (max-width: 640px) {
+    .hero { padding: 32px 20px 60px; }
+    .hero h1 { font-size: 28px; }
+    .tabs-wrap, main { padding: 0 16px; }
+    .tab-btn { min-width: 100px; padding: 10px 12px; font-size: 13px; }
+    .card { padding: 20px; }
+    .panel h2 { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+<style>
+.ares-nav{position:sticky;top:0;z-index:99999;background:rgba(255,255,255,0.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,0,0,0.09);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;}
+.ares-nav-inner{max-width:1100px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.ares-nav-home{font-weight:700;font-size:15px;color:#1F1F1D;text-decoration:none;letter-spacing:-0.01em;}
+.ares-nav-links{display:flex;gap:4px;flex-wrap:wrap;}
+.ares-nav-links a{font-size:13.5px;font-weight:600;color:#4A4A47;text-decoration:none;padding:6px 14px;border-radius:999px;transition:all .15s ease;}
+.ares-nav-links a:hover{background:rgba(0,0,0,0.06);color:#1F1F1D;}
+.ares-nav-links a.active{background:#1F1F1D;color:#fff;}
+@media (max-width:600px){.ares-nav-inner{padding:8px 16px;}.ares-nav-home{font-size:14px;}.ares-nav-links a{padding:5px 10px;font-size:12.5px;}}
+</style>
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="../../index.html">🧬 Biologie · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../../../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <a href="../../index.html">Accueil</a>
+    <a href="../../Module%20A/Th%C3%A9orie/index/Index.html">Module A</a>
+    <a href="index.html" class="active">Module B</a>
+    <a href="../../Module%20C/Theory/index.html">Module C</a>
+  </div>
+</div></nav>
+
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Module B · Génétique · J15</div>
+    <h1>Codominance & dominance incomplète</h1>
+    <p>Les exceptions au schéma de Mendel. Que se passe-t-il quand la dominance n'est pas absolue ? Quand 2 allèles sont aussi forts l'un que l'autre ? Tu vas découvrir 3 phénomènes essentiels avant d'attaquer les groupes sanguins.</p>
+    <div class="hero-meta">
+      <span>Durée estimée : 5–6 h</span>
+      <span>Méthode 3R</span>
+      <span>Prérequis pour J16 (ABO) ⭐</span>
+    </div>
+  </div>
+</header>
+
+<div class="tabs-wrap">
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="cours" role="tab"><span>📖</span>Cours</button>
+    <button class="tab-btn" data-tab="schemas" role="tab"><span>🎨</span>Schémas</button>
+    <button class="tab-btn" data-tab="mnemos" role="tab"><span>🧠</span>Mnémos</button>
+    <button class="tab-btn" data-tab="exercices" role="tab"><span>🧮</span>Exercices</button>
+    <button class="tab-btn" data-tab="flashcards" role="tab"><span>🃏</span>Flashcards</button>
+    <button class="tab-btn" data-tab="plan" role="tab"><span>🎯</span>Plan du jour</button>
+  </nav>
+</div>
+
+<main>
+
+<!-- ============ COURS ============ -->
+<section class="panel active" id="cours" role="tabpanel">
+
+<h2>1. Pourquoi ce chapitre ?</h2>
+<p class="lead">Tu as appris au J13 le ratio <strong>3:1</strong> de Mendel. Il fonctionne uniquement quand <strong>un allèle domine totalement l'autre</strong> (dominance complète). Mais dans la nature, ce n'est pas toujours le cas. Voici les 3 phénomènes qui sortent du cadre Mendel classique.</p>
+
+<div class="callout callout-info">
+  <div class="callout-title"><span class="icon">📌</span>Vue d'ensemble</div>
+  <ul>
+    <li><strong>Dominance incomplète</strong> : l'hétérozygote a un phénotype <strong>intermédiaire</strong> (mélange)</li>
+    <li><strong>Codominance</strong> : les 2 allèles s'expriment <strong>en même temps</strong> (sans se mélanger)</li>
+    <li><strong>Polyallélisme</strong> : un gène possède <strong>plus de 2 allèles</strong> dans la population</li>
+  </ul>
+</div>
+
+<h2>2. La dominance incomplète</h2>
+
+<div class="case-card case-incomplete">
+  <h3>Définition</h3>
+  <p style="color:#5C1A30;">La <strong>dominance incomplète</strong> (= dominance partielle) survient quand le phénotype de l'hétérozygote est un <strong>mélange physique</strong> des 2 phénotypes parentaux : il existe un <strong>3ᵉ phénotype intermédiaire</strong>.</p>
+  <p style="color:#5C1A30;"><strong>Aucun allèle ne domine totalement l'autre</strong> → ils s'« atténuent » mutuellement.</p>
+</div>
+
+<h3>Exemple classique : le muflier (Antirrhinum)</h3>
+<p>Croisement d'une lignée pure à fleurs <strong>rouges (RR)</strong> × lignée pure à fleurs <strong>blanches (rr)</strong> :</p>
+
+<div class="equation">
+  P : RR (rouge) × rr (blanc)<br>
+  <strong>F1 : 100% Rr → tous ROSES</strong> (intermédiaire)
+</div>
+
+<p>En F1, on obtient un nouveau phénotype : le <strong>rose</strong>, qui n'existait chez aucun des parents. C'est le mélange physique du rouge et du blanc.</p>
+
+<h4>F1 × F1 → quels résultats en F2 ?</h4>
+<p>On croise 2 fleurs roses (Rr × Rr) entre elles :</p>
+
+<div style="overflow-x:auto;">
+<div class="punnett-mini" style="grid-template-columns: 60px 60px 60px;">
+  <div class="corner"></div>
+  <div class="header">R</div>
+  <div class="header">r</div>
+  <div class="header">R</div>
+  <div class="red"><strong>RR</strong><br><em style="font-size:11px;">rouge</em></div>
+  <div class="pink"><strong>Rr</strong><br><em style="font-size:11px;">rose</em></div>
+  <div class="header">r</div>
+  <div class="pink"><strong>Rr</strong><br><em style="font-size:11px;">rose</em></div>
+  <div class="white-cell"><strong>rr</strong><br><em style="font-size:11px;">blanc</em></div>
+</div>
+</div>
+
+<p><strong>Proportions phénotypiques F2 :</strong> <span class="ratio-pill pink">1 rouge : 2 roses : 1 blanc</span> (ratio 1:2:1)</p>
+
+<div class="callout callout-pink">
+  <div class="callout-title"><span class="icon">⚡</span>Spécificité de la dominance incomplète</div>
+  <p>En dominance incomplète, le <strong>ratio phénotypique = ratio génotypique</strong> (1:2:1 dans les 2 cas).</p>
+  <p>Pourquoi ? Parce que <strong>chaque génotype donne un phénotype distinct</strong> (RR rouge, Rr rose, rr blanc). Pas d'ambiguïté → on peut deviner le génotype rien qu'en regardant la fleur.</p>
+</div>
+
+<h2>3. La codominance</h2>
+
+<div class="case-card case-codom">
+  <h3>Définition</h3>
+  <p style="color:#04342C;">La <strong>codominance</strong> survient quand les <strong>2 allèles sont dominants</strong> et s'expriment <strong>tous les deux</strong> chez l'hétérozygote, <strong>sans se mélanger</strong>.</p>
+  <p style="color:#04342C;">Les 2 caractères sont <strong>visibles séparément</strong> chez l'hétérozygote (zones distinctes, pas de fusion).</p>
+</div>
+
+<h3>Exemple classique : robe des bovins</h3>
+<p>Croisement d'une vache <strong>blanche (BB)</strong> × taureau <strong>noir (NN)</strong> :</p>
+
+<div class="equation">
+  P : BB (blanc) × NN (noir)<br>
+  <strong>F1 : 100% BN → veau TACHETÉ noir et blanc</strong>
+</div>
+
+<p>Le veau n'est ni gris (mélange), ni noir, ni blanc : il est <strong>tacheté</strong>. Certaines zones de poils sont blanches (allèle B exprimé), d'autres noires (allèle N exprimé). Les 2 allèles sont actifs en même temps mais <strong>localement séparés</strong>.</p>
+
+<div class="callout callout-warn">
+  <div class="callout-title"><span class="icon">📝</span>Notation de la codominance</div>
+  <p>Quand 2 allèles sont codominants, <strong>les 2 sont écrits en MAJUSCULE</strong> (puisque les 2 sont dominants). Pas de minuscule.</p>
+  <p>Exemple : <code>BN</code> (et non Bn ou bN). Pour les groupes sanguins (J16) : <code>I<sup>A</sup>I<sup>B</sup></code>.</p>
+</div>
+
+<h2>4. Différence ESSENTIELLE : dominance incomplète vs codominance</h2>
+
+<p class="lead">C'est <strong>LA</strong> question piège du concours. À ne JAMAIS confondre.</p>
+
+<div class="vs-grid">
+  <div class="vs-card left">
+    <h4>DOMINANCE INCOMPLÈTE</h4>
+    <p style="color:#5C1A30;"><strong>Mélange physique</strong> des 2 phénotypes</p>
+    <p style="color:#5C1A30;">→ <strong>nouveau phénotype intermédiaire</strong></p>
+    <p style="color:#5C1A30;">Exemple : rouge + blanc = ROSE</p>
+    <p style="color:#5C1A30;"><em>Image : on a versé de la peinture rouge dans de la peinture blanche → uniformément rose</em></p>
+  </div>
+  <div class="vs-card right">
+    <h4>CODOMINANCE</h4>
+    <p style="color:#04342C;"><strong>Coexistence séparée</strong> des 2 phénotypes</p>
+    <p style="color:#04342C;">→ les 2 caractères sont visibles, sans mélange</p>
+    <p style="color:#04342C;">Exemple : noir et blanc = TACHETÉ</p>
+    <p style="color:#04342C;"><em>Image : on a posé des taches blanches sur un fond noir → 2 couleurs distinctes</em></p>
+  </div>
+</div>
+
+<div class="callout callout-danger">
+  <div class="callout-title"><span class="icon">⚠️</span>Test rapide pour différencier</div>
+  <p>Question à te poser face à un hétérozygote :</p>
+  <ul>
+    <li>Le phénotype est-il un <strong>mélange uniforme</strong> (couleur intermédiaire) ? → <strong>dominance incomplète</strong></li>
+    <li>Les 2 phénotypes sont-ils visibles <strong>simultanément mais séparément</strong> ? → <strong>codominance</strong></li>
+  </ul>
+</div>
+
+<h2>5. Le polyallélisme</h2>
+
+<div class="case-card case-poly">
+  <h3>Définition</h3>
+  <p style="color:#5C3909;">Le <strong>polyallélisme</strong> est l'existence de <strong>plus de 2 allèles</strong> pour un même gène <strong>dans la population</strong>.</p>
+  <p style="color:#5C3909;">⚠️ <strong>Attention</strong> : un individu donné n'en porte toujours QUE 2 (un sur chaque chromosome homologue de la paire). Mais la population, elle, peut en compter 3, 4 ou plus.</p>
+</div>
+
+<h3>Exemple 1 : le pelage du lapin (4 allèles)</h3>
+<p>Le gène de la couleur du pelage du lapin possède <strong>4 allèles</strong> avec une <strong>hiérarchie de dominance</strong> :</p>
+
+<div class="equation" style="font-family:Georgia,serif;">
+  <strong>C &gt; c<sup>ch</sup> &gt; c<sup>h</sup> &gt; c</strong>
+</div>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Allèle</th><th>Phénotype</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><code>C</code></td><td><strong>Brun (sauvage)</strong></td><td>Dominant sur les 3 autres</td></tr>
+<tr><td><code>c<sup>ch</sup></code></td><td><strong>Chinchilla</strong> (gris clair)</td><td>Dominant sur c<sup>h</sup> et c</td></tr>
+<tr><td><code>c<sup>h</sup></code></td><td><strong>Himalayen</strong> (blanc avec extrémités foncées)</td><td>Dominant uniquement sur c</td></tr>
+<tr><td><code>c</code></td><td><strong>Blanc</strong> (albinos)</td><td>Récessif sur tous les autres</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="callout callout-success">
+  <div class="callout-title"><span class="icon">💡</span>Lecture d'un génotype polyallélique</div>
+  <p>Génotype <code>c<sup>ch</sup>c</code> → c<sup>ch</sup> domine c → phénotype = <strong>chinchilla</strong>.</p>
+  <p>Génotype <code>Cc<sup>h</sup></code> → C domine c<sup>h</sup> → phénotype = <strong>brun</strong>.</p>
+  <p>Génotype <code>cc</code> → seul homozygote récessif → phénotype = <strong>blanc</strong>.</p>
+  <p><em>Astuce : repérer l'allèle le PLUS dominant dans le génotype, c'est lui qui s'exprime.</em></p>
+</div>
+
+<h3>Exemple 2 : les groupes sanguins ABO chez l'humain</h3>
+<p>Le système ABO combine <strong>polyallélisme ET codominance</strong>. Il y a <strong>3 allèles</strong> :</p>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Allèle</th><th>Effet</th><th>Type</th></tr></thead>
+<tbody>
+<tr><td><code>I<sup>A</sup></code></td><td>Synthétise l'antigène A</td><td>Codominant avec I<sup>B</sup>, dominant sur i</td></tr>
+<tr><td><code>I<sup>B</sup></code></td><td>Synthétise l'antigène B</td><td>Codominant avec I<sup>A</sup>, dominant sur i</td></tr>
+<tr><td><code>i</code></td><td>Pas d'antigène</td><td>Récessif sur les 2 autres</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="callout callout-info">
+  <div class="callout-title"><span class="icon">▶️</span>Lien avec J16</div>
+  <p>Le système ABO sera détaillé demain (J16). Ce qu'il faut retenir aujourd'hui : c'est <strong>l'exemple parfait combinant polyallélisme + codominance</strong>. Iᴬ et Iᴮ sont codominants entre eux ; tous deux sont dominants sur i.</p>
+</div>
+
+<h2>6. Polyallélisme vs polygénie : ne pas confondre !</h2>
+
+<div class="callout callout-danger">
+  <div class="callout-title"><span class="icon">⚠️</span>Distinction lexicale fréquemment piégée</div>
+  <ul>
+    <li><strong>Polyallélisme</strong> : <strong>1 SEUL gène</strong> avec PLUSIEURS allèles dans la population. Exemple : ABO, pelage du lapin.</li>
+    <li><strong>Polygénie</strong> : <strong>PLUSIEURS gènes différents</strong> contribuent au même caractère. Exemple : taille humaine, couleur de la peau.</li>
+  </ul>
+  <p style="margin-top:10px;">Mnémo : poly-<strong>ALLÉL</strong>isme = plusieurs <strong>allèles</strong> ; poly-<strong>GÉN</strong>ie = plusieurs <strong>gènes</strong>.</p>
+</div>
+
+<h2>7. Synthèse des ratios F2</h2>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Mode</th><th>F1 (RR × rr)</th><th>F2 phéno (F1 × F1)</th><th>F2 géno</th></tr></thead>
+<tbody>
+<tr><td><strong>Dominance complète</strong></td><td>100% Rr — phéno dominant</td><td><span class="ratio-pill">3 : 1</span></td><td>1:2:1</td></tr>
+<tr><td><strong>Dominance incomplète</strong></td><td>100% Rr — phéno intermédiaire</td><td><span class="ratio-pill pink">1 : 2 : 1</span></td><td>1:2:1 (= phéno !)</td></tr>
+<tr><td><strong>Codominance</strong></td><td>100% Rr — les 2 phéno coexistent</td><td><span class="ratio-pill geno">1 : 2 : 1</span></td><td>1:2:1 (= phéno !)</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="callout callout-mnemo">
+  <div class="callout-title"><span class="icon">🎯</span>Les 5 trucs à retenir absolument</div>
+  <ol style="margin-left:20px; margin-top:8px;">
+    <li><strong>Dominance incomplète = MÉLANGE</strong> uniforme (rose). Ratio F2 = 1:2:1 (3 phéno).</li>
+    <li><strong>Codominance = COEXISTENCE</strong> séparée (tacheté). Ratio F2 = 1:2:1 (3 phéno).</li>
+    <li><strong>Polyallélisme = + de 2 allèles</strong> dans la pop, mais 2 max par individu.</li>
+    <li><strong>Notation codominance</strong> : 2 majuscules (BN, Iᴬ Iᴮ).</li>
+    <li><strong>Polyallélisme ≠ polygénie</strong> (un gène à plusieurs allèles vs plusieurs gènes).</li>
+  </ol>
+</div>
+
+<div class="callout callout-info">
+  <div class="callout-title"><span class="icon">▶️</span>Préparation au J16</div>
+  <p>Demain (J16), on attaque les <strong>groupes sanguins ABO + Rhésus</strong>. C'est le <strong>chapitre prioritaire</strong> du Module B (très souvent à l'ARES). Tu retrouveras :</p>
+  <ul>
+    <li>Le <strong>polyallélisme</strong> (3 allèles : Iᴬ, Iᴮ, i)</li>
+    <li>La <strong>codominance</strong> (entre Iᴬ et Iᴮ)</li>
+    <li>Les <strong>règles de transfusion</strong> (qui peut donner à qui)</li>
+  </ul>
+  <p>Si J15 est bien acquis, le J16 sera <strong>50% plus facile</strong>. Ne le bâcle pas.</p>
+</div>
+
+</section>
+
+<!-- ============ SCHEMAS ============ -->
+<section class="panel" id="schemas" role="tabpanel">
+  <h2>Schémas visuels</h2>
+  <p class="lead">4 schémas-clés pour visualiser les 3 modes de transmission. Le schéma 1 est l'image-clé à imprimer dans ta tête.</p>
+
+  <div class="schema">
+    <h3 style="margin-top:0; text-align:center;">1. Comparaison des 3 modes (RR × rr) — vue d'ensemble</h3>
+    <img src="schema1_comparaison.png" alt="Comparaison Mendel/dominance incomplète/codominance">
+    <p class="schema-caption">Même croisement RR × rr → 3 résultats radicalement différents (rouge, rose ou tacheté)</p>
+  </div>
+
+  <div class="schema">
+    <h3 style="margin-top:0; text-align:center;">2. Punnett complet — dominance incomplète (muflier)</h3>
+    <img src="schema2_punnett_dominance_incomplete.png" alt="Punnett dominance incomplète Rr × Rr">
+    <p class="schema-caption">F1 × F1 → ratio phéno 1:2:1 (1 rouge, 2 roses, 1 blanc) = ratio géno</p>
+  </div>
+
+  <div class="schema">
+    <h3 style="margin-top:0; text-align:center;">3. Codominance — exemple bovins</h3>
+    <img src="schema3_codominance_bovins.png" alt="Codominance vache blanche × taureau noir">
+    <p class="schema-caption">Vache blanche (BB) × taureau noir (NN) → veau tacheté (BN), à NE PAS confondre avec gris (mélange)</p>
+  </div>
+
+  <div class="schema">
+    <h3 style="margin-top:0; text-align:center;">4. Polyallélisme — pelage du lapin et système ABO</h3>
+    <img src="schema4_polyallelisme.png" alt="Polyallélisme lapin et ABO">
+    <p class="schema-caption">Hiérarchie de dominance C &gt; cᶜʰ &gt; cʰ &gt; c (lapin) + tableau des génotypes ABO</p>
+  </div>
+</section>
+
+<!-- ============ MNEMOS ============ -->
+<section class="panel" id="mnemos" role="tabpanel">
+  <h2>Astuces mnémotechniques</h2>
+  <p class="lead">5 mnémos pour différencier sans hésiter les modes de transmission.</p>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 1 — La règle d'or</div>
+    <div class="formula">Mélange · Coexistence</div>
+    <div class="detail">
+      <strong>Dominance incomplète</strong> = <strong>M</strong>élange (rouge + blanc = rose, peinture mélangée)<br>
+      <strong>Codominance</strong> = <strong>C</strong>oexistence (rouge ET blanc, taches séparées)<br>
+      <small>Si tu hésites au concours, pose-toi la question : « est-ce mélangé ou séparé ? »</small>
+    </div>
+  </div>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 2 — Les ratios à graver</div>
+    <div class="formula">3:1 vs 1:2:1</div>
+    <div class="detail">
+      <strong>Mendel classique</strong> (dominance complète) → ratio phéno F2 = <strong>3:1</strong><br>
+      <strong>Dominance incomplète OU codominance</strong> → ratio phéno F2 = <strong>1:2:1</strong><br>
+      <small>Dans ces 2 derniers cas : ratio phéno = ratio géno (chaque génotype = 1 phénotype distinct)</small>
+    </div>
+  </div>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 3 — Notation</div>
+    <div class="formula">Co-dom = 2 MAJ / Mendel = MAJ + min</div>
+    <div class="detail">
+      <strong>Codominance</strong> → 2 majuscules (BN, Iᴬ Iᴮ) car les 2 dominent<br>
+      <strong>Mendel classique / dominance incomplète</strong> → 1 maj + 1 min (Rr)<br>
+      <small>La notation seule te dit le mode de transmission !</small>
+    </div>
+  </div>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 4 — Polyallélisme vs polygénie</div>
+    <div class="formula">ALLÉL = allèles · GÉN = gènes</div>
+    <div class="detail">
+      <strong>Poly-ALLÉL-isme</strong> = plusieurs <strong>ALLÈLES</strong> pour 1 gène (ABO, lapin)<br>
+      <strong>Poly-GÉN-ie</strong> = plusieurs <strong>GÈNES</strong> pour 1 caractère (taille, peau)<br>
+      <small>Lis bien la racine du mot, c'est l'indice direct</small>
+    </div>
+  </div>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 5 — Lecture d'un génotype polyallélique</div>
+    <div class="formula">Cherche le PLUS DOMINANT</div>
+    <div class="detail">
+      Génotype c<sup>ch</sup>c<sup>h</sup> → quel phénotype ?<br>
+      Hiérarchie : C &gt; c<sup>ch</sup> &gt; c<sup>h</sup> &gt; c<br>
+      → c<sup>ch</sup> domine c<sup>h</sup> → phénotype <strong>chinchilla</strong><br>
+      <small>Toujours repérer la position dans la hiérarchie de dominance</small>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXERCICES ============ -->
+<section class="panel" id="exercices" role="tabpanel">
+  <h2>Exercices types résolus</h2>
+  <p class="lead">5 exercices d'application avec démarche détaillée. Fais-les <strong>seul</strong> avant la correction.</p>
+
+  <div class="card">
+    <h3>Exercice 1 — Identifier le mode de transmission</h3>
+    <p><strong>Énoncé :</strong> Le croisement de 2 plantes à fleurs roses donne une descendance composée de 25% de fleurs rouges, 50% de fleurs roses et 25% de fleurs blanches. De quel mode de transmission s'agit-il ?</p>
+
+    <h4>Démarche pas à pas</h4>
+    <ol style="margin-left:20px;">
+      <li>Le ratio observé est <strong>1:2:1</strong> en F2</li>
+      <li>Il y a <strong>3 phénotypes différents</strong> (pas 2 comme dans Mendel classique)</li>
+      <li>La fleur rose est un <strong>phénotype intermédiaire</strong> (mélange physique apparent rouge/blanc)</li>
+      <li>Donc → <strong>dominance incomplète</strong> (pas codominance, car on parle de "mélange" couleur, pas de "taches")</li>
+    </ol>
+
+    <div class="callout callout-pink">
+      <div class="callout-title"><span class="icon">✅</span>Réponse : dominance incomplète</div>
+      <p>Génotypes : RR (rouge), Rr (rose), rr (blanc). Phénotype rose = mélange physique rouge + blanc.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Exercice 2 — Différencier mélange et tacheté</h3>
+    <p><strong>Énoncé :</strong> Une vache blanche est croisée avec un taureau noir. Le veau obtenu présente un pelage <strong>tacheté noir et blanc</strong>. De quel mode de transmission s'agit-il ?</p>
+
+    <h4>Démarche pas à pas</h4>
+    <ol style="margin-left:20px;">
+      <li>Le veau a 2 couleurs visibles SÉPARÉMENT (taches noires + taches blanches)</li>
+      <li>Pas de mélange uniforme (sinon, il serait gris)</li>
+      <li>Les 2 allèles s'expriment INDÉPENDAMMENT chez l'hétérozygote</li>
+      <li>Donc → <strong>codominance</strong></li>
+    </ol>
+
+    <div class="callout callout-success">
+      <div class="callout-title"><span class="icon">✅</span>Réponse : codominance</div>
+      <p>Notation : génotype BN (les 2 allèles dominants, en MAJ). Si le veau avait été gris, ce serait de la dominance incomplète.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Exercice 3 — Lecture polyallélique</h3>
+    <p><strong>Énoncé :</strong> Chez le lapin, hiérarchie : C &gt; c<sup>ch</sup> &gt; c<sup>h</sup> &gt; c. Quel est le phénotype d'un lapin de génotype <code>c<sup>ch</sup>c<sup>h</sup></code> ?</p>
+
+    <h4>Démarche pas à pas</h4>
+    <ol style="margin-left:20px;">
+      <li>Identifier les 2 allèles présents : c<sup>ch</sup> et c<sup>h</sup></li>
+      <li>Comparer leur position dans la hiérarchie</li>
+      <li>c<sup>ch</sup> > c<sup>h</sup> → c<sup>ch</sup> domine c<sup>h</sup></li>
+      <li>L'allèle exprimé est c<sup>ch</sup></li>
+    </ol>
+
+    <div class="callout callout-success">
+      <div class="callout-title"><span class="icon">✅</span>Réponse : phénotype chinchilla</div>
+      <p>Le c<sup>h</sup> est masqué par c<sup>ch</sup>. Le lapin sera donc gris-clair (chinchilla).</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Exercice 4 — Calcul F2 dominance incomplète</h3>
+    <p><strong>Énoncé :</strong> On croise 2 mufliers roses entre eux (Rr × Rr). Sur 80 graines obtenues, combien attend-on de fleurs <strong>roses</strong> en moyenne ?</p>
+
+    <h4>Démarche pas à pas</h4>
+    <ol style="margin-left:20px;">
+      <li>En dominance incomplète, F2 → ratio 1:2:1</li>
+      <li>Proportion de roses (Rr) = <strong>2/4 = 1/2 = 50%</strong></li>
+      <li>Sur 80 graines : 80 × 0,5 = <strong>40 fleurs roses attendues</strong></li>
+    </ol>
+
+    <div class="callout callout-success">
+      <div class="callout-title"><span class="icon">✅</span>Réponse : 40 fleurs roses (en moyenne)</div>
+      <p>Et : 20 rouges + 40 roses + 20 blanches. C'est une <strong>probabilité</strong>, pas une certitude — sur 80 graines réelles, tu peux obtenir 38 ou 43 roses.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Exercice 5 — Test-cross polyallélique</h3>
+    <p><strong>Énoncé :</strong> Un lapin brun (phénotype) est croisé avec un lapin blanc (génotype <code>cc</code>). La descendance comporte 50% de lapins bruns et 50% de lapins blancs. Quel est le génotype du lapin brun parent ?</p>
+
+    <h4>Démarche pas à pas</h4>
+    <ol style="margin-left:20px;">
+      <li>Le lapin blanc est <code>cc</code> (homozygote récessif). C'est un test-cross.</li>
+      <li>Le lapin brun a au moins un C (allèle dominant donnant brun). Il peut être : CC, Cc<sup>ch</sup>, Cc<sup>h</sup>, ou Cc.</li>
+      <li>Apparition de blancs (~50%) → l'autre allèle est forcément <strong>c</strong> (le seul qui donne du blanc en se combinant à c).</li>
+      <li>Donc le lapin brun = <strong>Cc</strong>.</li>
+    </ol>
+
+    <div class="callout callout-success">
+      <div class="callout-title"><span class="icon">✅</span>Réponse : Cc</div>
+      <p>Vérification : Cc × cc → 50% Cc (brun) + 50% cc (blanc). ✓</p>
+    </div>
+    <div class="callout callout-warn">
+      <div class="callout-title"><span class="icon">⚠️</span>Si la réponse avait été 50% bruns + 50% chinchilla</div>
+      <p>Alors le lapin brun aurait été Cc<sup>ch</sup> (et non Cc). Le test-cross « révèle » l'allèle caché. À réutiliser au concours.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FLASHCARDS ============ -->
+<section class="panel" id="flashcards" role="tabpanel">
+  <h2>Flashcards interactives</h2>
+  <p class="lead">Clique sur une carte pour révéler la réponse.</p>
+  <div class="flashcard-grid" id="flashcardGrid"></div>
+</section>
+
+<!-- ============ PLAN ============ -->
+<section class="panel" id="plan" role="tabpanel">
+  <h2>Plan de ta journée — méthode 3R</h2>
+
+  <div class="blocs">
+    <div class="bloc bloc-a">
+      <div class="bloc-time">2 heures</div>
+      <h3>Bloc A — Découverte</h3>
+      <ul>
+        <li>Lire le cours en entier</li>
+        <li>Étudier les 4 schémas (surtout #1 et #3)</li>
+        <li>Noter les 5 mnémos</li>
+        <li>Regarder 1-2 vidéos YouTube</li>
+        <li>Recopier la comparaison Mendel/incomplète/codom</li>
+      </ul>
+    </div>
+    <div class="bloc bloc-b">
+      <div class="bloc-time">1h30</div>
+      <h3>Bloc B — Mémorisation</h3>
+      <ul>
+        <li>Importer les flashcards Anki</li>
+        <li>Réécrire les définitions par cœur</li>
+        <li>Refaire le Punnett dominance incomplète</li>
+        <li>Faire les 5 exercices SANS regarder</li>
+      </ul>
+    </div>
+    <div class="bloc bloc-c">
+      <div class="bloc-time">1–2 heures</div>
+      <h3>Bloc C — Application</h3>
+      <ul>
+        <li>15 QCM (chrono 20 min)</li>
+        <li>Corriger avec corrigé détaillé</li>
+        <li>Identifier les pièges (mélange vs tacheté !)</li>
+        <li>Refaire les QCM ratés</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 style="margin-top:32px;">📺 Vidéos YouTube recommandées</h3>
+  <div class="video-grid">
+    <a href="https://www.youtube.com/results?search_query=dominance+incompl%C3%A8te+codominance" target="_blank" class="video-card">
+      <div class="video-thumb">▶</div>
+      <div>
+        <div class="video-title">Recherche : « dominance incomplète codominance »</div>
+        <div class="video-meta">Comparaisons visuelles claires</div>
+      </div>
+    </a>
+    <a href="https://www.youtube.com/results?search_query=multiple+alleles+rabbit+coat+colour" target="_blank" class="video-card">
+      <div class="video-thumb">▶</div>
+      <div>
+        <div class="video-title">Recherche : « multiple alleles rabbit » (EN)</div>
+        <div class="video-meta">Polyallélisme du lapin (en anglais, animations claires)</div>
+      </div>
+    </a>
+    <a href="https://www.youtube.com/results?search_query=muflier+antirrhinum+g%C3%A9n%C3%A9tique" target="_blank" class="video-card">
+      <div class="video-thumb">▶</div>
+      <div>
+        <div class="video-title">Recherche : « muflier antirrhinum génétique »</div>
+        <div class="video-meta">Exemple classique de la dominance incomplète</div>
+      </div>
+    </a>
+  </div>
+
+  <div class="callout callout-danger" style="margin-top:24px;">
+    <div class="callout-title"><span class="icon">⚡</span>Stratégie ARES (-0,33 par mauvaise réponse)</div>
+    <ul>
+      <li>Pour ce chapitre : <strong>maîtrise la distinction mélange/tacheté par cœur</strong></li>
+      <li>Si une question parle de « phénotype intermédiaire » → dominance incomplète</li>
+      <li>Si elle parle de « 2 phénotypes coexistant » → codominance</li>
+      <li>Si elle parle de « plusieurs versions d'un gène » → polyallélisme</li>
+      <li>Si elle parle de « plusieurs gènes pour un caractère » → polygénie (à NE PAS confondre)</li>
+    </ul>
+  </div>
+
+  <div style="text-align:center; margin-top:40px;">
+    <a href="J15_QCM_Interactif.html" style="display:inline-block; padding:14px 28px; background:var(--mnemo); color:white; text-decoration:none; border-radius:var(--radius-sm); font-weight:600;">🎯 Lancer le QCM →</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  J15 — Codominance, dominance incomplète & polyallélisme · Module B · Concours ARES Médecine/Dentisterie 2026
+</footer>
+
+<script>
+const tabBtns = document.querySelectorAll('.tab-btn');
+const panels = document.querySelectorAll('.panel');
+tabBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const target = btn.dataset.tab;
+    tabBtns.forEach(b => b.classList.toggle('active', b === btn));
+    panels.forEach(p => p.classList.toggle('active', p.id === target));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+
+const flashcards = [
+  ["Définition de la dominance incomplète", "L'hétérozygote présente un phénotype INTERMÉDIAIRE (mélange physique des 2 phénotypes parentaux). Aucun allèle ne domine totalement"],
+  ["Définition de la codominance", "Les 2 allèles sont DOMINANTS et s'expriment ensemble chez l'hétérozygote, sans se mélanger. 2 phénotypes coexistent (zones distinctes)"],
+  ["Différence dominance incomplète vs codominance", "Incomplète = MÉLANGE uniforme (rose). Codominance = COEXISTENCE séparée (tacheté)"],
+  ["Exemple type de dominance incomplète", "Muflier (Antirrhinum) : RR rouge × rr blanc → 100% Rr roses (mélange)"],
+  ["Exemple type de codominance", "Bovins : BB blanche × NN noir → 100% BN tachetés noir/blanc"],
+  ["Notation de la codominance", "2 majuscules (les 2 sont dominants). Ex : BN, Iᴬ Iᴮ"],
+  ["Ratio phénotypique F2 — dominance incomplète", "1:2:1 (3 phénotypes distincts : 1 rouge / 2 roses / 1 blanc)"],
+  ["Ratio phénotypique F2 — codominance", "1:2:1 (3 phénotypes : 1 RR / 2 hybrides / 1 rr)"],
+  ["Ratio phéno vs ratio géno en dominance incomplète", "Ils sont IDENTIQUES (1:2:1 dans les 2 cas). Chaque génotype donne un phénotype distinct"],
+  ["Pourquoi le ratio devient 1:2:1 au lieu de 3:1 ?", "Parce que l'hétérozygote (Rr) a un phénotype DIFFÉRENT des homozygotes (RR ou rr). On ne peut plus le grouper avec RR"],
+  ["Définition du polyallélisme", "Existence de PLUS DE 2 allèles pour un même gène DANS LA POPULATION. Mais chaque individu n'en porte que 2"],
+  ["Polyallélisme — exemple lapin", "4 allèles : C (brun) > cᶜʰ (chinchilla) > cʰ (himalayen) > c (blanc)"],
+  ["Polyallélisme — exemple humain", "Groupes sanguins ABO : 3 allèles (Iᴬ, Iᴮ, i)"],
+  ["Polyallélisme vs polygénie", "Poly-ALLÉLISME = 1 gène, plusieurs allèles. Poly-GÉNIE = plusieurs gènes pour 1 caractère"],
+  ["Phénotype d'un lapin cᶜʰc", "Chinchilla (cᶜʰ domine c)"],
+  ["Phénotype d'un lapin cᶜʰcʰ", "Chinchilla (cᶜʰ > cʰ dans la hiérarchie)"],
+  ["Phénotype d'un lapin Cc", "Brun sauvage (C est dominant sur tous les autres allèles)"],
+  ["Phénotype d'un lapin cc", "Blanc / albinos (homozygote récessif)"],
+  ["Combien d'allèles maximum un INDIVIDU porte-t-il pour un gène autosomique ?", "Toujours 2 (un par chromosome homologue), même s'il existe 4 allèles dans la population"],
+  ["Système ABO : type combiné", "Polyallélisme (3 allèles) ET codominance (entre Iᴬ et Iᴮ)"],
+  ["Allèle de groupe sanguin O", "i (récessif sur Iᴬ et Iᴮ)"],
+  ["Génotypes possibles du groupe sanguin A", "Iᴬ Iᴬ ou Iᴬ i"],
+  ["Génotype unique du groupe sanguin AB", "Iᴬ Iᴮ (codominance)"],
+  ["Génotype unique du groupe sanguin O", "ii (homozygote récessif)"],
+  ["Test-cross en cas de polyallélisme", "Croiser avec un homozygote récessif (cc chez le lapin, ii pour ABO). La descendance révèle le 2e allèle du parent inconnu"]
+];
+
+const grid = document.getElementById('flashcardGrid');
+flashcards.forEach(([front, back]) => {
+  const card = document.createElement('div');
+  card.className = 'flashcard';
+  card.innerHTML = `
+    <div class="flashcard-inner">
+      <div class="flashcard-face flashcard-front"><span class="flashcard-hint">Clic pour retourner</span>${front}</div>
+      <div class="flashcard-face flashcard-back">${back}</div>
+    </div>`;
+  card.addEventListener('click', () => card.classList.toggle('flipped'));
+  grid.appendChild(card);
+});
+</script>
+
+</body>
+</html>

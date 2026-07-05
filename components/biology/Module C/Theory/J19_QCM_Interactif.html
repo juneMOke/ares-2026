@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QCM J19 — Évolution Lamarck/Darwin | ARES 2026</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #FAFAF7; --bg-card: #FFFFFF; --bg-soft: #F1EFE8;
+    --ink: #1F1F1D; --ink-soft: #4A4A47; --muted: #8A8A85;
+    --line: rgba(0,0,0,0.08);
+    --primary: #2E75B6; --primary-soft: #E6F1FB;
+    --success: #1D9E75; --success-bg: #E1F5EE; --success-deep: #04342C;
+    --error: #D14545; --error-bg: #FCEBEB; --error-deep: #501313;
+    --warn: #BA7517; --warn-bg: #FAEEDA;
+    --mnemo: #534AB7; --mnemo-bg: #EEEDFE;
+    --font-display: Georgia, 'Times New Roman', serif;
+    --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    --radius: 12px; --radius-sm: 8px;
+    --shadow: 0 2px 8px rgba(0,0,0,0.06), 0 12px 32px rgba(0,0,0,0.06);
+  }
+  body { font-family: var(--font-body); color: var(--ink); background: var(--bg); line-height: 1.6; min-height: 100vh; }
+  header { background: linear-gradient(135deg, #534AB7 0%, #A32D2D 100%); color: white; padding: 36px 24px; text-align: center; }
+  header h1 { font-family: var(--font-display); font-size: clamp(28px, 4vw, 40px); font-weight: 700; }
+  header .subtitle { opacity: 0.85; margin-top: 6px; font-size: 15px; }
+  main { max-width: 820px; margin: 0 auto; padding: 32px 20px 80px; }
+  .progress-wrap { background: var(--bg-card); border-radius: var(--radius); padding: 20px 24px; margin-bottom: 24px; box-shadow: var(--shadow); position: sticky; top: 16px; z-index: 10; }
+  .progress-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .progress-label { font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); font-weight: 600; }
+  .progress-stats { display: flex; gap: 16px; font-size: 14px; font-weight: 500; }
+  .stat-good { color: var(--success); }
+  .stat-bad { color: var(--error); }
+  .stat-skip { color: var(--muted); }
+  .progress-bar { height: 6px; background: var(--bg-soft); border-radius: 3px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--mnemo), var(--success)); transition: width 0.4s ease; width: 0%; }
+  .question { background: var(--bg-card); border-radius: var(--radius); padding: 28px 32px; margin-bottom: 24px; box-shadow: var(--shadow); border-left: 4px solid var(--ink); transition: border-color 0.3s; }
+  .question.answered-correct { border-left-color: var(--success); }
+  .question.answered-wrong { border-left-color: var(--error); }
+  .question.answered-skipped { border-left-color: var(--warn); }
+  .q-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; gap: 12px; }
+  .q-number { background: var(--ink); color: white; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; flex-shrink: 0; font-size: 14px; }
+  .q-text { font-size: 17px; font-weight: 500; color: var(--ink); line-height: 1.5; }
+  .options { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+  .option { display: flex; align-items: flex-start; gap: 14px; padding: 14px 18px; border: 2px solid var(--line); border-radius: var(--radius-sm); background: var(--bg-card); cursor: pointer; transition: all 0.15s ease; font-size: 15px; color: var(--ink-soft); }
+  .option:hover:not(.disabled) { border-color: var(--mnemo); background: var(--mnemo-bg); color: var(--ink); }
+  .option.disabled { cursor: not-allowed; pointer-events: none; }
+  .option-letter { width: 28px; height: 28px; border-radius: 50%; background: var(--bg-soft); color: var(--ink); display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 13px; flex-shrink: 0; }
+  .option-text { flex: 1; line-height: 1.45; }
+  .option.correct { border-color: var(--success); background: var(--success-bg); color: var(--success-deep); }
+  .option.correct .option-letter { background: var(--success); color: white; }
+  .option.wrong { border-color: var(--error); background: var(--error-bg); color: var(--error-deep); }
+  .option.wrong .option-letter { background: var(--error); color: white; }
+  .actions { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+  .btn { padding: 10px 18px; border: none; border-radius: var(--radius-sm); font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer; transition: all 0.15s; }
+  .btn-skip { background: var(--bg-soft); color: var(--ink-soft); }
+  .btn-skip:hover { background: var(--warn-bg); color: var(--warn); }
+  .btn-skip:disabled { opacity: 0.4; cursor: not-allowed; }
+  .feedback { margin-top: 18px; padding: 18px 22px; border-radius: var(--radius-sm); border-left: 4px solid; font-size: 14.5px; line-height: 1.6; display: none; animation: slideIn 0.3s ease; }
+  .feedback.show { display: block; }
+  @keyframes slideIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+  .feedback-header { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; margin-bottom: 10px; }
+  .feedback-correct { background: var(--success-bg); border-color: var(--success); color: var(--success-deep); }
+  .feedback-wrong { background: var(--error-bg); border-color: var(--error); color: var(--error-deep); }
+  .feedback-skip { background: var(--warn-bg); border-color: var(--warn); color: #5C3909; }
+  .feedback-trap { background: rgba(255,255,255,0.6); padding: 10px 14px; border-radius: 6px; margin-top: 12px; font-size: 13.5px; border-left: 3px solid var(--mnemo); }
+  .feedback-trap::before { content: "🪤 Piège : "; font-weight: 600; color: var(--mnemo); }
+  .breakdown { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(0,0,0,0.1); }
+  .breakdown-title { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: inherit; opacity: 0.7; margin-bottom: 10px; font-weight: 600; }
+  .breakdown-item { display: flex; gap: 10px; padding: 8px 0; font-size: 13.5px; line-height: 1.5; }
+  .breakdown-letter { font-weight: 700; flex-shrink: 0; width: 22px; }
+  .final-card { background: var(--bg-card); border-radius: var(--radius); padding: 40px; box-shadow: var(--shadow); text-align: center; display: none; margin-top: 32px; }
+  .final-card.show { display: block; }
+  .final-card h2 { font-family: var(--font-display); font-size: 32px; margin-bottom: 12px; }
+  .score-big { font-family: var(--font-display); font-size: 72px; font-weight: 700; margin: 20px 0; line-height: 1; }
+  .score-out-of { font-size: 24px; color: var(--muted); font-weight: 400; }
+  .score-points { font-size: 16px; color: var(--ink-soft); margin-bottom: 24px; }
+  .score-points strong { font-size: 22px; color: var(--ink); }
+  .verdict { display: inline-block; padding: 8px 20px; border-radius: 999px; font-weight: 600; margin-bottom: 24px; }
+  .verdict-excellent { background: var(--success-bg); color: var(--success-deep); }
+  .verdict-good { background: var(--primary-soft); color: #0C447C; }
+  .verdict-medium { background: var(--warn-bg); color: #5C3909; }
+  .verdict-low { background: var(--error-bg); color: var(--error-deep); }
+  .breakdown-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 14px; margin: 28px 0; }
+  .stat-card { padding: 16px; border-radius: var(--radius-sm); background: var(--bg-soft); }
+  .stat-num { font-size: 32px; font-weight: 700; line-height: 1; }
+  .stat-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-top: 4px; font-weight: 600; }
+  .restart-btn { background: var(--ink); color: white; padding: 14px 32px; font-size: 15px; font-weight: 600; border-radius: var(--radius-sm); border: none; cursor: pointer; margin-top: 12px; }
+  .intro { background: var(--bg-card); border-radius: var(--radius); padding: 28px 32px; margin-bottom: 24px; box-shadow: var(--shadow); border-left: 4px solid var(--mnemo); }
+  .intro h2 { font-family: var(--font-display); font-size: 22px; margin-bottom: 12px; }
+  .intro ul { margin-left: 20px; margin-top: 8px; }
+  .intro li { margin: 4px 0; font-size: 14.5px; }
+  .intro strong { color: var(--mnemo); }
+  @media (max-width: 600px) {
+    .question { padding: 22px 20px; }
+    .option { padding: 12px 14px; font-size: 14px; }
+    .score-big { font-size: 56px; }
+  }
+</style>
+</head>
+<body>
+<style>
+.ares-nav{position:sticky;top:0;z-index:99999;background:rgba(255,255,255,0.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,0,0,0.09);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;}
+.ares-nav-inner{max-width:1100px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.ares-nav-home{font-weight:700;font-size:15px;color:#1F1F1D;text-decoration:none;letter-spacing:-0.01em;}
+.ares-nav-links{display:flex;gap:4px;flex-wrap:wrap;}
+.ares-nav-links a{font-size:13.5px;font-weight:600;color:#4A4A47;text-decoration:none;padding:6px 14px;border-radius:999px;transition:all .15s ease;}
+.ares-nav-links a:hover{background:rgba(0,0,0,0.06);color:#1F1F1D;}
+.ares-nav-links a.active{background:#1F1F1D;color:#fff;}
+@media (max-width:600px){.ares-nav-inner{padding:8px 16px;}.ares-nav-home{font-size:14px;}.ares-nav-links a{padding:5px 10px;font-size:12.5px;}}
+</style>
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="../../index.html">🧬 Biologie · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../../../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <a href="../../index.html">Accueil</a>
+    <a href="../../Module%20A/Th%C3%A9orie/index/Index.html">Module A</a>
+    <a href="../../Module%20B/Theorie/index.html">Module B</a>
+    <a href="index.html" class="active">Module C</a>
+  </div>
+</div></nav>
+
+
+<header>
+  <h1>QCM J19 — Évolution : Lamarck vs Darwin</h1>
+  <div class="subtitle">15 questions style ARES · Module C · Concours 2026</div>
+</header>
+
+<main>
+
+<div class="intro">
+  <h2>📌 Avant de commencer</h2>
+  <p><strong>Format ARES :</strong> 1 seule bonne réponse par question.</p>
+  <p><strong>Barème :</strong> +1 point bonne réponse · −0,33 mauvaise réponse · 0 sans réponse</p>
+  <ul>
+    <li>Tu hésites entre 2 sans aucune intuition ? <strong>Passe</strong> (espérance = 0)</li>
+    <li>Tu peux éliminer 2 propositions ? <strong>Réponds</strong> (espérance = +0,33)</li>
+    <li>Méfie-toi des verbes-pièges « développe », « acquiert », « s'habitue » → souvent du Lamarck déguisé</li>
+  </ul>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-top">
+    <span class="progress-label">Progression</span>
+    <div class="progress-stats">
+      <span class="stat-good">✓ <span id="countGood">0</span></span>
+      <span class="stat-bad">✗ <span id="countBad">0</span></span>
+      <span class="stat-skip">– <span id="countSkip">0</span></span>
+    </div>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+</div>
+
+<div id="questions"></div>
+
+<div class="final-card" id="finalCard">
+  <h2>🎯 Résultats</h2>
+  <div class="verdict" id="verdict"></div>
+  <div class="score-big"><span id="scoreGood">0</span><span class="score-out-of">/15</span></div>
+  <div class="score-points">Score ARES : <strong id="scorePoints">0</strong> points</div>
+  <div class="breakdown-stats">
+    <div class="stat-card"><div class="stat-num" style="color:var(--success);" id="finalGood">0</div><div class="stat-label">Bonnes</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:var(--error);" id="finalBad">0</div><div class="stat-label">Mauvaises</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:var(--muted);" id="finalSkip">0</div><div class="stat-label">Passées</div></div>
+  </div>
+  <p id="advice" style="color:var(--ink-soft); font-size:15px; max-width:520px; margin:0 auto;"></p>
+  <button class="restart-btn" onclick="location.reload()">🔄 Refaire le QCM</button>
+</div>
+
+</main>
+
+<script>
+const QUESTIONS = [
+  {
+    q: "L'idée que les caractères <strong>acquis au cours de la vie</strong> peuvent être transmis à la descendance est défendue par :",
+    options: [
+      "Charles Darwin",
+      "Jean-Baptiste de Lamarck",
+      "Georges Cuvier",
+      "La théorie synthétique (néodarwinisme)"
+    ],
+    correct: 1,
+    explain: {
+      correct: "C'est l'un des deux piliers du Lamarckisme (1809), avec la loi de l'usage / non-usage. Théorie aujourd'hui RÉFUTÉE.",
+      a: "Faux : Darwin défend que la variabilité PRÉ-EXISTE dans la population. Les caractères transmis sont héréditaires (innés), pas acquis.",
+      c: "Faux : Cuvier est fixiste/catastrophiste. Il ne croit pas à l'évolution.",
+      d: "Faux : le néodarwinisme rejette l'hérédité de l'acquis (intègre Darwin + génétique mendélienne)."
+    },
+    trap: "Question DE BASE. Si tu rates ça, retravaille la chronologie. Mnémo : LAMA-Acquiert."
+  },
+  {
+    q: "Selon Darwin, l'évolution s'explique par :",
+    options: [
+      "Le besoin qui pousse l'organisme à modifier ses organes",
+      "L'usage et le non-usage des organes",
+      "La sélection des individus déjà variables par leur environnement",
+      "Une succession de catastrophes suivies de re-créations"
+    ],
+    correct: 2,
+    explain: {
+      correct: "Darwin (1859) : la variabilité PRÉEXISTE dans la population. L'environnement TRIE les individus les mieux adaptés. Pas de modification active de l'individu.",
+      a: "Faux : c'est du Lamarckisme (1809). Darwin rejette explicitement l'idée que le besoin crée l'organe.",
+      b: "Faux : c'est aussi du Lamarckisme.",
+      d: "Faux : c'est le catastrophisme de Cuvier (vision fixiste pré-Darwin)."
+    },
+    trap: "Piège classique : 'sélection des individus déjà variables' = formulation darwinienne. 'Besoin', 'usage', 'développe pour s'adapter' = formulations lamarckistes."
+  },
+  {
+    q: "À propos du <strong>Néodarwinisme</strong> (théorie synthétique), laquelle de ces propositions est FAUSSE ?",
+    options: [
+      "Il intègre Darwin avec la génétique mendélienne",
+      "L'unité de l'évolution est la population",
+      "Il a été proposé par Darwin lui-même en 1859",
+      "L'évolution se mesure par la variation des fréquences alléliques"
+    ],
+    correct: 2,
+    explain: {
+      correct: "Le Néodarwinisme date des années 1930-1940. Darwin (1859) ne connaissait pas la génétique : Mendel publie ses lois en 1865, redécouvertes vers 1900. Le Néodarwinisme = synthèse posthume de Darwin + génétique + paléontologie + biogéographie + taxinomie.",
+      a: "Vrai : c'est précisément ce qui en fait une 'théorie synthétique'.",
+      b: "Vrai : la POPULATION est l'unité de l'évolution néodarwinienne (pas l'individu).",
+      d: "Vrai : c'est la définition même de la microévolution."
+    },
+    trap: "Attention aux dates : Darwin ≠ Néodarwinisme (70 ans d'écart). Darwin a proposé la sélection naturelle, mais sans connaître les mécanismes génétiques."
+  },
+  {
+    q: "Le <strong>catastrophisme de Cuvier</strong> est :",
+    options: [
+      "Une variante du Darwinisme expliquant les extinctions massives",
+      "Une vision fixiste où des catastrophes successives sont suivies de re-créations",
+      "La théorie selon laquelle les caractères acquis sont transmis",
+      "Le principe de la sélection naturelle stabilisante"
+    ],
+    correct: 1,
+    explain: {
+      correct: "Cuvier (XVIIIᵉ-XIXᵉ s.) défend une vision FIXISTE : les espèces sont immuables, et les changements observés dans les fossiles seraient dus à des catastrophes (« déluges ») suivies de nouvelles créations.",
+      a: "Faux : Cuvier est ANTI-darwinien. Il refuse l'idée d'évolution graduelle.",
+      c: "Faux : c'est du Lamarckisme.",
+      d: "Faux : la sélection stabilisante est un concept darwinien (favorise le phénotype moyen)."
+    },
+    trap: "Cuvier = pré-Darwin, fixiste. Bien que paléontologue brillant, il refusait l'évolution."
+  },
+  {
+    q: "L'exemple de la <strong>phalène du bouleau</strong> pendant la révolution industrielle illustre :",
+    options: [
+      "Une sélection stabilisante",
+      "Une sélection diversifiante",
+      "Une sélection directionnelle",
+      "Une sélection sexuelle"
+    ],
+    correct: 2,
+    explain: {
+      correct: "Au départ, troncs clairs → papillons clairs majoritaires. La suie noircit les troncs → les papillons foncés (un seul phénotype EXTRÊME) deviennent avantagés. La distribution se déplace vers le foncé.",
+      a: "Faux : la stabilisante favorise le moyen, pas un extrême.",
+      b: "Faux : la diversifiante favoriserait à la fois clairs ET foncés (2 extrêmes), pas seulement les foncés.",
+      d: "Faux : la sélection sexuelle porte sur la reproduction (préférence des femelles), pas sur la survie face aux prédateurs."
+    },
+    trap: "Phalène du bouleau = exemple-type de sélection DIRECTIONNELLE. À ne jamais confondre avec les pinsons de Darwin (diversifiante)."
+  },
+  {
+    q: "La <strong>sélection diversifiante</strong> :",
+    options: [
+      "Favorise le phénotype moyen et élimine les extrêmes",
+      "Déplace la distribution vers un extrême",
+      "Favorise les 2 phénotypes extrêmes au détriment du moyen",
+      "Conduit toujours à l'extinction de l'espèce"
+    ],
+    correct: 2,
+    explain: {
+      correct: "La sélection diversifiante (ou disruptive) survient en milieu hétérogène : 2 phénotypes extrêmes sont avantagés, le moyen disparaît. Ex : pinsons de Darwin (gros becs + petits becs, becs moyens éliminés). Peut conduire à une spéciation.",
+      a: "Faux : c'est la définition de la sélection STABILISANTE.",
+      b: "Faux : c'est la définition de la sélection DIRECTIONNELLE.",
+      d: "Faux : au contraire, la sélection diversifiante favorise la biodiversité et peut conduire à de NOUVELLES espèces (spéciation)."
+    },
+    trap: "Mnémo : DIVERSifiante = la cloche se DÉDOUBLE en 2 bosses. STABLE = la cloche se RESSERRE. DIRECTionnelle = la cloche se DÉPLACE."
+  },
+  {
+    q: "La <strong>sélection sexuelle</strong> peut maintenir des caractères qui :",
+    options: [
+      "Améliorent la survie ET la reproduction",
+      "Sont neutres pour la survie mais favorisent la reproduction",
+      "Sont défavorables à la survie mais favorisent fortement la reproduction",
+      "Toutes les réponses ci-dessus sont correctes"
+    ],
+    correct: 3,
+    explain: {
+      correct: "La sélection sexuelle peut maintenir TOUS ces types de caractères. L'exemple le plus frappant est le 3ᵉ : la queue du paon (handicap pour la survie) est conservée car elle augmente massivement le succès reproducteur. Le bilan global doit rester positif.",
+      a: "Vrai isolément (caractère doublement avantageux), mais la question demande tout ce que la sélection sexuelle peut maintenir.",
+      b: "Vrai isolément (ex : couleur préférée des femelles, sans coût de survie).",
+      c: "Vrai isolément (ex : queue du paon)."
+    },
+    trap: "Question 'toutes les réponses' = il faut vérifier CHACUNE. Ne pas se précipiter sur la première qui semble vraie."
+  },
+  {
+    q: "Sur l'expérience des <strong>guppys</strong> (poissons trinités) : sans prédateurs, les mâles tachetés sont avantagés. <strong>Pourquoi</strong> ?",
+    options: [
+      "Les taches améliorent leur camouflage",
+      "Les femelles préfèrent les mâles tachetés (sélection sexuelle)",
+      "Les taches augmentent leur résistance aux maladies",
+      "Les taches améliorent leur capacité à nager"
+    ],
+    correct: 1,
+    explain: {
+      correct: "Sans prédateurs, la sélection sexuelle domine : les femelles préfèrent les mâles colorés. Avec prédateurs, la sélection de survie reprend le dessus : les mâles ternes (camouflés) survivent mieux. Conflit classique des 2 sélections.",
+      a: "Faux : les taches sont au contraire VOYANTES (anti-camouflage). C'est précisément pour ça qu'elles deviennent un handicap quand des prédateurs apparaissent.",
+      c: "Faux : aucun lien avec les maladies.",
+      d: "Faux : pas d'avantage hydrodynamique."
+    },
+    trap: "Le piège est de penser au camouflage. Justement, les taches sont VISIBLES — c'est ce qui rend l'expérience démonstrative du conflit entre sélection sexuelle et sélection de survie."
+  },
+  {
+    q: "Quelle <strong>séquence chronologique</strong> des théories de l'évolution est correcte ?",
+    options: [
+      "Lamarckisme → Fixisme → Darwinisme → Néodarwinisme",
+      "Fixisme → Darwinisme → Lamarckisme → Néodarwinisme",
+      "Fixisme → Lamarckisme → Darwinisme → Néodarwinisme",
+      "Lamarckisme → Darwinisme → Fixisme → Néodarwinisme"
+    ],
+    correct: 2,
+    explain: {
+      correct: "Fixisme/créationnisme (XVIIIᵉ-XIXᵉ s., dominant) → Lamarckisme (1809, premier vrai modèle évolutif) → Darwinisme (1859) → Néodarwinisme (1930-40, théorie synthétique).",
+      a: "Faux : le fixisme PRÉCÈDE Lamarck.",
+      b: "Faux : Lamarck (1809) est avant Darwin (1859).",
+      d: "Faux : le fixisme est PRÉ-évolutionniste, donc avant Lamarck."
+    },
+    trap: "Mémoriser les dates : 1809 (Lamarck) — 1859 (Darwin) — 1930s (Néodarwinisme). Pile 50 ans entre Lamarck et Darwin."
+  },
+  {
+    q: "Pour Darwin, l'<strong>adaptation</strong> est le dispositif qui permet à un organisme de :",
+    options: [
+      "Se modifier au cours de sa vie pour mieux s'ajuster à son milieu",
+      "Survivre dans son environnement",
+      "Survivre ET se reproduire dans son environnement",
+      "Se reproduire le plus possible quel que soit le milieu"
+    ],
+    correct: 2,
+    explain: {
+      correct: "Définition exacte : l'adaptation permet à la fois de SURVIVRE et de SE REPRODUIRE. Les deux composantes sont indissociables (un individu qui survit sans se reproduire ne contribue pas à l'évolution).",
+      a: "Faux : c'est une vision lamarckiste (modification active de l'organisme).",
+      b: "Incomplet : la simple survie ne suffit pas, il faut aussi la transmission génétique via la reproduction.",
+      d: "Incomplet : se reproduire dans n'importe quel milieu n'a pas de sens — c'est l'adaptation à un milieu donné qui compte."
+    },
+    trap: "Piège ARES classique : la moitié des étudiants oublient « ET se reproduire ». La définition complète est obligatoire."
+  },
+  {
+    q: "Concernant la <strong>queue du paon</strong>, laquelle de ces propositions est CORRECTE ?",
+    options: [
+      "C'est un avantage à la fois pour la survie et pour la reproduction",
+      "C'est un handicap de survie maintenu par la sélection sexuelle",
+      "Elle disparaît si la sélection naturelle agit dessus",
+      "Elle illustre la sélection stabilisante"
+    ],
+    correct: 1,
+    explain: {
+      correct: "La queue du paon coûte cher en énergie, attire les prédateurs et gêne la fuite (handicap de survie). Mais comme les femelles la préfèrent, les mâles ornés ont un meilleur succès reproducteur. La sélection sexuelle compense le handicap.",
+      a: "Faux : c'est un HANDICAP de survie (lourde, voyante, coûteuse).",
+      c: "Faux : elle persiste justement parce que la sélection sexuelle (qui est UNE FORME de sélection naturelle) la maintient.",
+      d: "Faux : aucun rapport avec la sélection stabilisante (qui favorise le moyen)."
+    },
+    trap: "Subtilité : la sélection sexuelle EST une forme de sélection naturelle. Donc dire que 'la sélection naturelle élimine la queue du paon' est faux."
+  },
+  {
+    q: "Lequel de ces énoncés correspond à une vision <strong>DARWINIENNE</strong> ?",
+    options: [
+      "Confronté au froid, l'ours développe une fourrure plus épaisse qu'il transmet à ses descendants",
+      "Parmi les ours, ceux qui possèdent déjà une fourrure plus épaisse survivent mieux au froid et se reproduisent davantage",
+      "Le besoin de chaleur entraîne le développement progressif d'une fourrure épaisse",
+      "Les ours fabriquent une fourrure plus épaisse à mesure qu'ils s'habituent au froid"
+    ],
+    correct: 1,
+    explain: {
+      correct: "Formulation darwinienne typique : la variabilité préexiste (« ceux qui possèdent DÉJÀ »), l'environnement trie (« survivent mieux »), avantage reproducteur (« se reproduisent davantage »).",
+      a: "Faux : 'développe... transmet' = lamarckiste pur.",
+      c: "Faux : 'le besoin entraîne le développement' = lamarckiste.",
+      d: "Faux : 'fabriquent... à mesure qu'ils s'habituent' = lamarckiste."
+    },
+    trap: "Test ultime : la modification est-elle CHEZ L'INDIVIDU (Lamarck) ou DANS LA POPULATION (Darwin) ? Verbes-pièges : 'développe', 'acquiert', 's'habitue', 'fabrique' → souvent du Lamarck."
+  },
+  {
+    q: "Lequel de ces phénomènes <strong>NE RELÈVE PAS</strong> de la sélection naturelle au sens darwinien ?",
+    options: [
+      "Une bactérie résistante à un antibiotique survit et prolifère",
+      "Un papillon foncé est moins visible sur un tronc noirci et échappe aux oiseaux",
+      "Un haltérophile très musclé a un enfant naturellement plus musclé que la moyenne",
+      "Les femelles préfèrent les mâles à plumage coloré, qui se reproduisent plus"
+    ],
+    correct: 2,
+    explain: {
+      correct: "C'est l'exemple-type de l'hérédité des caractères ACQUIS, théorie LAMARCKISTE réfutée. La musculature acquise par l'entraînement ne modifie pas l'ADN des cellules germinales et n'est PAS transmise génétiquement.",
+      a: "Vrai phénomène darwinien : variabilité dans la population bactérienne, pression de sélection (antibiotique), survie différentielle, transmission.",
+      b: "Vrai phénomène darwinien : sélection directionnelle (cf. phalène du bouleau).",
+      d: "Vrai phénomène : sélection sexuelle, qui est une forme de sélection naturelle."
+    },
+    trap: "Si tu vois 'caractère acquis transmis' → c'est du Lamarck → faux. Tous les autres exemples sont darwiniens."
+  },
+  {
+    q: "Selon le <strong>néodarwinisme</strong>, l'évolution d'une population se mesure par :",
+    options: [
+      "Le nombre d'individus qui change au fil des générations",
+      "La variation des fréquences alléliques au cours du temps",
+      "L'apparition de nouveaux organes par usage",
+      "La taille moyenne des individus"
+    ],
+    correct: 1,
+    explain: {
+      correct: "Le néodarwinisme intègre la génétique : l'évolution = changement des FRÉQUENCES ALLÉLIQUES dans une population. C'est exactement ce que mesure l'équilibre de Hardy-Weinberg (J20).",
+      a: "Faux : c'est de la démographie, pas de l'évolution. Une population peut grandir/diminuer sans évoluer génétiquement.",
+      c: "Faux : c'est du Lamarckisme.",
+      d: "Faux : la taille moyenne n'est qu'UN trait phénotypique parmi d'autres, pas la mesure de l'évolution."
+    },
+    trap: "Cette définition prépare le J20 (Hardy-Weinberg). Si une population n'évolue PAS, ses fréquences alléliques restent CONSTANTES (équilibre de H-W)."
+  },
+  {
+    q: "<strong>Combinaison vraie/faux</strong> : (1) Lamarck postule l'hérédité des caractères acquis. (2) Darwin reconnaît une variabilité préexistante dans la population. (3) Le fixisme accepte une évolution lente des espèces. (4) Le néodarwinisme intègre la génétique mendélienne.",
+    options: [
+      "1 et 2 sont vraies, 3 et 4 sont fausses",
+      "1, 2 et 4 sont vraies, 3 est fausse",
+      "Toutes sont vraies",
+      "Seule la 4 est vraie"
+    ],
+    correct: 1,
+    explain: {
+      correct: "(1) ✓ Lamarck : pilier de sa théorie. (2) ✓ Darwin : la variabilité préexiste. (3) ✗ Le fixisme nie justement toute évolution. (4) ✓ Néodarwinisme = Darwin + Mendel + paléontologie + biogéographie + taxinomie.",
+      a: "Faux : la 4 est aussi vraie (le néodarwinisme intègre bien Mendel).",
+      c: "Faux : la 3 est fausse (le fixisme refuse l'évolution).",
+      d: "Faux : 1, 2 et 4 sont aussi vraies."
+    },
+    trap: "Question multi-affirmations : vérifier CHAQUE proposition une par une. Le piège classique est l'affirmation 3 — 'fixisme + évolution' est une contradiction logique."
+  }
+];
+
+const container = document.getElementById('questions');
+const state = QUESTIONS.map(() => ({ answered: false, correct: null, skipped: false }));
+
+QUESTIONS.forEach((q, idx) => {
+  const card = document.createElement('div');
+  card.className = 'question';
+  card.id = `q-${idx}`;
+  const optionsHTML = q.options.map((opt, i) => `
+    <div class="option" data-q="${idx}" data-opt="${i}">
+      <div class="option-letter">${String.fromCharCode(65 + i)}</div>
+      <div class="option-text">${opt}</div>
+    </div>`).join('');
+  card.innerHTML = `
+    <div class="q-header">
+      <div class="q-number">${idx + 1}</div>
+      <div class="q-text">${q.q}</div>
+    </div>
+    <div class="options">${optionsHTML}</div>
+    <div class="actions">
+      <button class="btn btn-skip" data-skip="${idx}">Passer (espérance = 0)</button>
+    </div>
+    <div class="feedback" id="feedback-${idx}"></div>`;
+  container.appendChild(card);
+});
+
+container.addEventListener('click', (e) => {
+  const opt = e.target.closest('.option');
+  const skip = e.target.closest('.btn-skip');
+  if (opt) {
+    const qIdx = parseInt(opt.dataset.q);
+    const optIdx = parseInt(opt.dataset.opt);
+    if (state[qIdx].answered) return;
+    handleAnswer(qIdx, optIdx);
+  } else if (skip) {
+    const qIdx = parseInt(skip.dataset.skip);
+    if (state[qIdx].answered) return;
+    handleSkip(qIdx);
+  }
+});
+
+function handleAnswer(qIdx, optIdx) {
+  const q = QUESTIONS[qIdx];
+  const correct = optIdx === q.correct;
+  state[qIdx] = { answered: true, correct, skipped: false };
+  const card = document.getElementById(`q-${qIdx}`);
+  card.classList.add(correct ? 'answered-correct' : 'answered-wrong');
+  card.querySelectorAll('.option').forEach((opt, i) => {
+    opt.classList.add('disabled');
+    if (i === q.correct) opt.classList.add('correct');
+    if (i === optIdx && !correct) opt.classList.add('wrong');
+  });
+  card.querySelector('.btn-skip').disabled = true;
+  showFeedback(qIdx, correct ? 'correct' : 'wrong', optIdx);
+  updateProgress();
+  scrollToNext(qIdx);
+}
+
+function handleSkip(qIdx) {
+  state[qIdx] = { answered: true, correct: null, skipped: true };
+  const card = document.getElementById(`q-${qIdx}`);
+  card.classList.add('answered-skipped');
+  card.querySelectorAll('.option').forEach((opt, i) => {
+    opt.classList.add('disabled');
+    if (i === QUESTIONS[qIdx].correct) opt.classList.add('correct');
+  });
+  card.querySelector('.btn-skip').disabled = true;
+  showFeedback(qIdx, 'skip');
+  updateProgress();
+  scrollToNext(qIdx);
+}
+
+function showFeedback(qIdx, type, optIdx = null) {
+  const q = QUESTIONS[qIdx];
+  const fb = document.getElementById(`feedback-${qIdx}`);
+  const correctLetter = String.fromCharCode(65 + q.correct);
+  let header, headerClass;
+  if (type === 'correct') {
+    header = '✓ Bonne réponse — +1 point';
+    headerClass = 'feedback-correct';
+  } else if (type === 'wrong') {
+    header = `✗ Mauvaise réponse — −0,33 point. La bonne réponse était <strong>${correctLetter}</strong>.`;
+    headerClass = 'feedback-wrong';
+  } else {
+    header = `– Question passée — 0 point. La bonne réponse était <strong>${correctLetter}</strong>.`;
+    headerClass = 'feedback-skip';
+  }
+  const breakdown = q.options.map((opt, i) => {
+    const letter = String.fromCharCode(65 + i);
+    const isCorrect = i === q.correct;
+    const explainKey = isCorrect ? 'correct' : letter.toLowerCase();
+    const explanation = q.explain[explainKey] || '';
+    return `
+      <div class="breakdown-item">
+        <span class="breakdown-letter" style="color:${isCorrect ? 'var(--success)' : 'var(--error)'};">${letter}</span>
+        <div><strong>${isCorrect ? '✓' : '✗'}</strong> ${explanation}</div>
+      </div>`;
+  }).join('');
+  fb.className = `feedback show ${headerClass}`;
+  fb.innerHTML = `
+    <div class="feedback-header">${header}</div>
+    <div><strong>Pourquoi ${correctLetter} :</strong> ${q.explain.correct}</div>
+    ${q.trap ? `<div class="feedback-trap">${q.trap}</div>` : ''}
+    <div class="breakdown">
+      <div class="breakdown-title">Analyse complète des 4 propositions</div>
+      ${breakdown}
+    </div>`;
+}
+
+function updateProgress() {
+  const good = state.filter(s => s.correct === true).length;
+  const bad = state.filter(s => s.correct === false).length;
+  const skip = state.filter(s => s.skipped).length;
+  const total = good + bad + skip;
+  document.getElementById('countGood').textContent = good;
+  document.getElementById('countBad').textContent = bad;
+  document.getElementById('countSkip').textContent = skip;
+  document.getElementById('progressFill').style.width = (total / QUESTIONS.length * 100) + '%';
+  if (total === QUESTIONS.length) showFinal(good, bad, skip);
+}
+
+function showFinal(good, bad, skip) {
+  const points = (good * 1 - bad * 0.33).toFixed(2);
+  const finalCard = document.getElementById('finalCard');
+  document.getElementById('scoreGood').textContent = good;
+  document.getElementById('scorePoints').textContent = points;
+  document.getElementById('finalGood').textContent = good;
+  document.getElementById('finalBad').textContent = bad;
+  document.getElementById('finalSkip').textContent = skip;
+  let verdictText, verdictClass, advice;
+  if (good >= 13) {
+    verdictText = '🏆 Excellent !'; verdictClass = 'verdict-excellent';
+    advice = "Maîtrise excellente de la mitose. Tu peux passer au J6 (méiose) en confiance — il est plus complexe, prépare-toi.";
+  } else if (good >= 10) {
+    verdictText = '👍 Bon niveau'; verdictClass = 'verdict-good';
+    advice = "Bon niveau global. Identifie les questions ratées et refais-les. Maîtrise Lamarck/Darwin et la cytocinèse animale/végétale avant de passer à la suite.";
+  } else if (good >= 7) {
+    verdictText = '📚 Encore du travail'; verdictClass = 'verdict-medium';
+    advice = "La mitose est fondamentale pour comprendre la méiose (J6). Reprends Lamarck/Darwin, les rôles, refais le QCM ce soir.";
+  } else {
+    verdictText = '🔄 À reprendre'; verdictClass = 'verdict-low';
+    advice = "Reprends depuis le début : les 4 phases (Lamarck/Darwin), la cytocinèse, les 4 rôles. Mémorise les mnémos avant de retenter.";
+  }
+  document.getElementById('verdict').textContent = verdictText;
+  document.getElementById('verdict').className = 'verdict ' + verdictClass;
+  document.getElementById('advice').textContent = advice;
+  finalCard.classList.add('show');
+  finalCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function scrollToNext(qIdx) {
+  setTimeout(() => {
+    const next = document.getElementById(`q-${qIdx + 1}`);
+    if (next) next.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 1200);
+}
+</script>
+
+</body>
+</html>

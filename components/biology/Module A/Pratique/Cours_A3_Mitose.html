@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cours A3 · Mitose et cycle cellulaire</title>
+<style>
+  :root {
+    --bg: #fafaf7;
+    --text: #1a1a1a;
+    --muted: #6b6b6b;
+    --accent: #c1272d;
+    --accent-2: #2c5282;
+    --accent-3: #2f7a3f;
+    --warn: #b7791f;
+    --light: #f0ede4;
+    --code-bg: #f5f3ec;
+    --border: #d8d4c7;
+    --module-A: #c1272d;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Charter', 'Iowan Old Style', Georgia, serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    font-size: 16px;
+  }
+  .page-wrap {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 56px 40px 80px;
+  }
+
+  /* HEADER */
+  .cover {
+    border-top: 4px solid var(--accent);
+    border-bottom: 1px solid var(--border);
+    padding: 32px 0 28px;
+    margin-bottom: 40px;
+  }
+  .cover-meta {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', 'SF Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 18px;
+  }
+  .cover h1 {
+    font-size: 42px;
+    line-height: 1.1;
+    margin: 0 0 8px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .cover h1 em {
+    color: var(--accent);
+    font-style: italic;
+  }
+  .cover-sub {
+    font-size: 17px;
+    color: var(--muted);
+    font-style: italic;
+    margin: 8px 0 18px;
+  }
+  .tag {
+    display: inline-block;
+    padding: 3px 10px;
+    background: var(--module-A);
+    color: white;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: 3px;
+    margin-right: 8px;
+  }
+  .tag.priority { background: #1a1a1a; }
+
+  /* SECTIONS */
+  section { margin-bottom: 48px; }
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  h2.section-title {
+    font-size: 28px;
+    font-weight: 600;
+    margin: 0 0 20px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+  h3.subsection-title {
+    font-size: 19px;
+    font-weight: 600;
+    margin: 28px 0 12px;
+    color: var(--accent-2);
+  }
+  h4.minor-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 20px 0 10px;
+  }
+
+  p { margin: 0 0 14px; }
+  ul, ol { padding-left: 22px; margin: 0 0 16px; }
+  li { margin-bottom: 6px; }
+  strong { font-weight: 600; }
+
+  /* OBJECTIFS / PRÉ-REQUIS */
+  .objectifs, .prerequis {
+    background: var(--light);
+    padding: 18px 24px;
+    border-radius: 6px;
+    margin-bottom: 28px;
+  }
+  .objectifs h4, .prerequis h4 {
+    margin-top: 0;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .objectifs ol { margin-bottom: 0; }
+
+  /* TABLES */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0 24px;
+    font-size: 14.5px;
+  }
+  th, td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th {
+    background: var(--code-bg);
+    font-weight: 600;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  tr:hover td { background: rgba(193, 39, 45, 0.03); }
+  td.center, th.center { text-align: center; }
+  td.num { font-family: 'JetBrains Mono', monospace; font-weight: 600; }
+  .interphase { background: rgba(44, 82, 130, 0.05); }
+  .mitose-row { background: rgba(193, 39, 45, 0.05); }
+
+  /* MNEMO BOX */
+  .mnemo {
+    border-left: 4px solid var(--accent-3);
+    background: rgba(47, 122, 63, 0.06);
+    padding: 14px 20px;
+    margin: 20px 0;
+    border-radius: 0 4px 4px 0;
+  }
+  .mnemo .label {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent-3);
+    margin-bottom: 6px;
+  }
+  .mnemo strong { color: var(--accent-3); }
+
+  /* PIEGE BOX */
+  .piege {
+    border-left: 4px solid var(--warn);
+    background: rgba(183, 121, 31, 0.06);
+    padding: 14px 20px;
+    margin: 20px 0;
+    border-radius: 0 4px 4px 0;
+  }
+  .piege .label {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--warn);
+    margin-bottom: 6px;
+  }
+
+  /* SYNTHESE BOX */
+  .synthese {
+    background: #1a1a1a;
+    color: #f0ede4;
+    padding: 24px 28px;
+    border-radius: 6px;
+    margin: 30px 0;
+  }
+  .synthese h4 {
+    color: #f0ede4;
+    margin-top: 0;
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    font-family: 'JetBrains Mono', monospace;
+    border-bottom: 1px solid #444;
+    padding-bottom: 8px;
+  }
+  .synthese ul { padding-left: 20px; }
+  .synthese li { margin-bottom: 8px; }
+  .synthese strong { color: #ffb05a; }
+
+  /* QCM */
+  .qcm {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 18px 22px;
+    margin: 18px 0;
+  }
+  .qcm-header {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .qcm-question {
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .qcm-options {
+    list-style: upper-alpha;
+    padding-left: 28px;
+  }
+  .qcm-options li { margin-bottom: 4px; }
+  .qcm-answer {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border);
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .qcm-answer strong { color: var(--accent-3); }
+
+  /* QCM PILLS */
+  .qcm-pill {
+    display: inline-block;
+    padding: 4px 11px;
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    margin: 3px 4px 3px 0;
+  }
+
+  /* SVG */
+  .schema-wrap {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 20px;
+    margin: 20px 0;
+    text-align: center;
+  }
+  .schema-caption {
+    font-size: 13px;
+    color: var(--muted);
+    font-style: italic;
+    margin-top: 10px;
+  }
+
+  /* AUTO-QUIZ */
+  .auto-quiz {
+    background: rgba(44, 82, 130, 0.05);
+    border: 1px dashed var(--accent-2);
+    padding: 14px 20px;
+    border-radius: 4px;
+    margin: 18px 0;
+    font-style: italic;
+  }
+  .auto-quiz strong {
+    font-style: normal;
+    color: var(--accent-2);
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* RESSOURCES */
+  .ressources {
+    background: var(--code-bg);
+    padding: 18px 24px;
+    border-radius: 6px;
+    font-size: 14.5px;
+  }
+  .ressources strong {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    color: var(--muted);
+  }
+
+  /* PUISSANCES TABLE */
+  .puissances {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin: 18px 0;
+  }
+  .puissances div {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 10px 8px;
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+  }
+  .puissances strong {
+    display: block;
+    color: var(--accent);
+    font-size: 11px;
+    margin-bottom: 4px;
+  }
+
+  hr.fancy {
+    border: none;
+    text-align: center;
+    margin: 50px 0;
+    color: var(--muted);
+  }
+  hr.fancy::before { content: "❦"; font-size: 22px; }
+
+  @media (max-width: 640px) {
+    .page-wrap { padding: 32px 20px 60px; }
+    .cover h1 { font-size: 30px; }
+    h2.section-title { font-size: 22px; }
+    table { font-size: 13px; }
+    th, td { padding: 8px 6px; }
+    .puissances { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>
+</head>
+<body>
+<style>
+.ares-nav{position:sticky;top:0;z-index:99999;background:rgba(255,255,255,0.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,0,0,0.09);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;}
+.ares-nav-inner{max-width:1100px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.ares-nav-home{font-weight:700;font-size:15px;color:#1F1F1D;text-decoration:none;letter-spacing:-0.01em;}
+.ares-nav-links{display:flex;gap:4px;flex-wrap:wrap;}
+.ares-nav-links a{font-size:13.5px;font-weight:600;color:#4A4A47;text-decoration:none;padding:6px 14px;border-radius:999px;transition:all .15s ease;}
+.ares-nav-links a:hover{background:rgba(0,0,0,0.06);color:#1F1F1D;}
+.ares-nav-links a.active{background:#1F1F1D;color:#fff;}
+@media (max-width:600px){.ares-nav-inner{padding:8px 16px;}.ares-nav-home{font-size:14px;}.ares-nav-links a{padding:5px 10px;font-size:12.5px;}}
+</style>
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="../../index.html">🧬 Biologie · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../../../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <a href="../../index.html">Accueil</a>
+    <a href="../Th%C3%A9orie/index/Index.html" class="active">Module A</a>
+    <a href="../../Module%20B/Theorie/index.html">Module B</a>
+    <a href="../../Module%20C/Theory/index.html">Module C</a>
+  </div>
+</div></nav>
+
+<div class="page-wrap">
+
+<!-- COUVERTURE -->
+<header class="cover">
+  <div class="cover-meta">
+    <span>Cours · Module A · Sous-thème A3</span>
+    <span>Coach ARES · Bio 2026</span>
+  </div>
+  <h1><em>Mitose</em><br>et cycle cellulaire</h1>
+  <p class="cover-sub">
+    Pré-requis fondamental d'A4 (méiose). 7 occurrences sur 4 ans. Calculs exponentiels qui doivent devenir <strong>automatiques</strong>.
+  </p>
+  <div>
+    <span class="tag">Module A3</span>
+    <span class="tag priority">Priorité critique</span>
+  </div>
+</header>
+
+<!-- OBJECTIFS -->
+<div class="objectifs">
+  <h4>🎯 Objectifs du cours</h4>
+  <ol>
+    <li>Distinguer les <strong>4 phases du cycle cellulaire</strong> (G1, S, G2, M) et les évènements clés de chacune.</li>
+    <li>Décrire les <strong>4 phases de la mitose</strong> (Pro-MAT) et identifier une cellule à partir d'un schéma.</li>
+    <li>Calculer la <strong>quantité d'ADN, le nombre de chromosomes et de chromatides</strong> à chaque phase.</li>
+    <li>Maîtriser la <strong>réplication semi-conservative</strong> et l'expérience de Meselson-Stahl.</li>
+    <li>Résoudre rapidement les <strong>calculs exponentiels 2<sup>n</sup></strong> (croissance, durée de cycle).</li>
+  </ol>
+</div>
+
+<div class="prerequis">
+  <h4>📚 Pré-requis</h4>
+  <ul style="margin-bottom:0;">
+    <li>Notions de chromosome, ADN, chromatine.</li>
+    <li>Cours A1 (le vivant) et A2 (molécules du vivant — structure de l'ADN).</li>
+    <li>Bases mathématiques : puissances de 2.</li>
+  </ul>
+</div>
+
+<!-- ============================================================ -->
+<!-- 1. POURQUOI LA MITOSE                                        -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 1 · Vue d'ensemble</div>
+  <h2 class="section-title">À quoi sert la mitose</h2>
+
+  <p>La <strong>mitose</strong> est le mode de division des cellules <em>somatiques</em> (toutes les cellules du corps sauf les gamètes). Elle assure trois fonctions vitales :</p>
+
+  <ul>
+    <li><strong>La croissance</strong> — un embryon humain passe d'une seule cellule (zygote) à environ 30 trillions de cellules adultes. Toutes ces divisions sont des mitoses.</li>
+    <li><strong>Le renouvellement</strong> — les cellules mortes sont remplacées (peau, muqueuses, sang). Une cellule de l'épithélium intestinal vit ~ 5 jours avant d'être renouvelée.</li>
+    <li><strong>La réparation</strong> — la cicatrisation d'une plaie ou la régénération du foie reposent sur des mitoses ciblées.</li>
+  </ul>
+
+  <p>La règle d'or : la mitose produit <strong>2 cellules filles génétiquement identiques</strong> à la cellule mère, avec <strong>la même ploïdie</strong>. Une cellule 2n donne 2 cellules 2n. Une cellule n donnerait 2 cellules n.</p>
+
+  <div class="mnemo">
+    <span class="label">🧠 Mnémo central</span>
+    <strong>« MITOSE = MÊME PLOÏDIE, CLONES IDENTIQUES »</strong> — 1 → 2, conservation génétique stricte (sauf mutations rares).
+  </div>
+
+  <p style="font-size:14px; color:var(--muted);"><em>Note : la mitose existe uniquement chez les eucaryotes. Les procaryotes (bactéries) se divisent par <strong>scissiparité</strong> (= fission binaire), un processus plus simple.</em></p>
+</section>
+
+<!-- ============================================================ -->
+<!-- 2. LE CYCLE CELLULAIRE                                       -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 2 · Avant la division</div>
+  <h2 class="section-title">Le cycle cellulaire</h2>
+
+  <p>Une cellule passe l'essentiel de son existence en dehors de la division : c'est l'<strong>interphase</strong>. La mitose elle-même ne représente que 5–10 % du cycle. L'interphase comprend trois sous-phases successives :</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:14%;">Phase</th>
+        <th>Évènements</th>
+        <th class="center" style="width:18%;">ADN</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="interphase">
+        <td><strong>G1</strong><br><em>Growth</em></td>
+        <td>Croissance et différenciation cellulaire. Synthèse intense de protéines, ARN, organites. Phase la <strong>plus longue</strong> du cycle. Certaines cellules y restent bloquées de manière définitive (<strong>neurones, cellules musculaires</strong>) — phase <strong>G0</strong>.</td>
+        <td class="num center">2c</td>
+      </tr>
+      <tr class="interphase">
+        <td><strong>S</strong><br><em>Synthèse</em></td>
+        <td><strong>Réplication de l'ADN</strong> dans le noyau. Chaque chromosome devient bichromatidien (2 chromatides sœurs reliées au centromère). Réplication semi-conservative (cf. § 4).</td>
+        <td class="num center">2c → 4c</td>
+      </tr>
+      <tr class="interphase">
+        <td><strong>G2</strong></td>
+        <td>Préparation à la mitose. Synthèse des protéines du fuseau, duplication des centrosomes, contrôles qualité de l'ADN. Vérification finale avant division.</td>
+        <td class="num center">4c</td>
+      </tr>
+      <tr class="mitose-row">
+        <td><strong>M</strong></td>
+        <td>Mitose : 4 phases (Pro-MAT) + cytocinèse. ADN sous forme de <strong>chromosomes condensés</strong>.</td>
+        <td class="num center">4c → 2c</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 class="subsection-title">Schéma du cycle</h3>
+
+  <div class="schema-wrap">
+    <svg viewBox="0 0 500 320" xmlns="http://www.w3.org/2000/svg" style="max-width:100%; height:auto;">
+      <!-- Cercle du cycle -->
+      <circle cx="250" cy="160" r="110" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+
+      <!-- Arcs colorés pour chaque phase -->
+      <!-- G1 : grand arc (long) -->
+      <path d="M 250 50 A 110 110 0 0 1 360 160" fill="none" stroke="#2c5282" stroke-width="14" stroke-linecap="round"/>
+      <!-- S : arc moyen -->
+      <path d="M 360 160 A 110 110 0 0 1 305 254" fill="none" stroke="#5577a5" stroke-width="14" stroke-linecap="round"/>
+      <!-- G2 : arc court -->
+      <path d="M 305 254 A 110 110 0 0 1 195 254" fill="none" stroke="#7894bf" stroke-width="14" stroke-linecap="round"/>
+      <!-- M : arc court rouge -->
+      <path d="M 195 254 A 110 110 0 0 1 250 50" fill="none" stroke="#c1272d" stroke-width="14" stroke-linecap="round"/>
+
+      <!-- Labels phases -->
+      <text x="320" y="105" font-family="Georgia" font-size="16" font-weight="bold" fill="#2c5282">G1</text>
+      <text x="320" y="123" font-family="Georgia" font-size="11" font-style="italic" fill="#6b6b6b">croissance</text>
+
+      <text x="370" y="200" font-family="Georgia" font-size="16" font-weight="bold" fill="#5577a5">S</text>
+      <text x="370" y="218" font-family="Georgia" font-size="11" font-style="italic" fill="#6b6b6b">réplication</text>
+
+      <text x="240" y="290" font-family="Georgia" font-size="16" font-weight="bold" fill="#7894bf">G2</text>
+      <text x="220" y="305" font-family="Georgia" font-size="11" font-style="italic" fill="#6b6b6b">préparation</text>
+
+      <text x="105" y="155" font-family="Georgia" font-size="16" font-weight="bold" fill="#c1272d">M</text>
+      <text x="80" y="172" font-family="Georgia" font-size="11" font-style="italic" fill="#6b6b6b">mitose</text>
+
+      <!-- Labels Interphase / Mitose -->
+      <text x="250" y="155" text-anchor="middle" font-family="Georgia" font-size="14" font-weight="bold">CYCLE</text>
+      <text x="250" y="175" text-anchor="middle" font-family="Georgia" font-size="14" font-weight="bold">CELLULAIRE</text>
+
+      <!-- Bracket Interphase -->
+      <text x="450" y="160" text-anchor="middle" font-family="Georgia" font-size="11" fill="#2c5282">Interphase</text>
+      <text x="450" y="175" text-anchor="middle" font-family="Georgia" font-size="11" fill="#2c5282">G1+S+G2</text>
+      <text x="450" y="190" text-anchor="middle" font-family="Georgia" font-size="10" fill="#6b6b6b">(~ 90 %)</text>
+
+      <!-- Sens horaire -->
+      <path d="M 250 50 L 260 60" stroke="#1a1a1a" stroke-width="1" marker-end="url(#arrowSm)"/>
+
+      <defs>
+        <marker id="arrowSm" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+          <polygon points="0 0, 6 3, 0 6" fill="#1a1a1a"/>
+        </marker>
+      </defs>
+    </svg>
+    <p class="schema-caption">L'épaisseur de chaque arc reflète sa durée relative. La <strong>mitose</strong> (rouge) est la phase la plus courte ; <strong>G1</strong> est la plus longue.</p>
+  </div>
+
+  <h3 class="subsection-title">Les points de contrôle (checkpoints)</h3>
+
+  <p>Le cycle est régulé par des « points de contrôle » qui vérifient l'intégrité de la cellule avant qu'elle ne passe à la phase suivante :</p>
+
+  <ul>
+    <li><strong>Checkpoint G1/S</strong> — vérifie la taille de la cellule, la disponibilité en nutriments, l'intégrité de l'ADN. <em>Si l'ADN est endommagé : protéine p53 → arrêt du cycle ou apoptose.</em></li>
+    <li><strong>Checkpoint G2/M</strong> — vérifie que la réplication s'est bien terminée et qu'aucune lésion d'ADN n'est restée.</li>
+    <li><strong>Checkpoint M (point de la métaphase)</strong> — vérifie que tous les chromosomes sont correctement attachés au fuseau.</li>
+  </ul>
+
+  <p>Le dérèglement de ces checkpoints (mutation de p53, par exemple) est la signature des <strong>cancers</strong> : les cellules continuent à se diviser même avec un ADN endommagé.</p>
+
+  <div class="mnemo">
+    <span class="label">🧠 Mnémo cycle</span>
+    <strong>« G1 : Growth — S : Synthèse — G2 : Garde (préparation) — M : Mitose »</strong>. Les neurones et cellules musculaires sont bloqués en <strong>G0</strong> (forme dormante de G1).
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 3. LES 4 PHASES DE LA MITOSE                                 -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 3 · Pro-MAT</div>
+  <h2 class="section-title">Les 4 phases de la mitose</h2>
+
+  <p>La mitose se découpe en 4 phases continues, à mémoriser dans l'ordre avec le mnémo PDF UCL : <strong>« Pro-MAT ! »</strong> (Prophase, Métaphase, Anaphase, Télophase).</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:18%;">Phase</th>
+        <th>Évènements clés</th>
+        <th class="center" style="width:24%;">État chromosomique</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="mitose-row">
+        <td><strong>Prophase</strong></td>
+        <td>Condensation de la chromatine en <strong>chromosomes doubles</strong> (à 2 chromatides). Migration des centrosomes aux pôles. Formation du <strong>fuseau mitotique</strong> (microtubules polaires + microtubules kinétochoriens). <strong>Disparition</strong> de l'enveloppe nucléaire et du nucléole.</td>
+        <td class="center">2n chr. à 2 chromatides<br>(46 chr. / 92 chromatides)</td>
+      </tr>
+      <tr class="mitose-row">
+        <td><strong>Métaphase</strong></td>
+        <td>Les chromosomes (à condensation maximale) s'alignent <strong>seuls</strong> sur la <strong>plaque équatoriale</strong>. Chaque chromosome est attaché au fuseau par les deux centromères de ses chromatides. <strong>C'est le moment du caryotype.</strong></td>
+        <td class="center">2n chr. à 2 chromatides<br>en plaque équatoriale</td>
+      </tr>
+      <tr class="mitose-row">
+        <td><strong>Anaphase</strong></td>
+        <td><strong>Séparation des chromatides sœurs</strong>. Chaque chromatide migre vers un pôle par <strong>raccourcissement des microtubules de kinétochore</strong>. Chaque chromatide devient un chromosome simple à part entière.</td>
+        <td class="center">4n chromosomes simples<br>(2 lots de 2n migrent)</td>
+      </tr>
+      <tr class="mitose-row">
+        <td><strong>Télophase</strong></td>
+        <td>Reformation des enveloppes nucléaires autour des deux lots de chromosomes. Décondensation de la chromatine. <strong>Cytocinèse</strong> (ou cytodiérèse) : séparation physique des deux cellules filles (sillon de division chez les animaux, plaque cellulaire chez les végétaux).</td>
+        <td class="center">2 cellules filles<br>2n chr. simples chacune</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="mnemo">
+    <span class="label">🧠 Mnémo phases</span>
+    <strong>« Pro-MAT ! »</strong> — Prophase, Métaphase, Anaphase, Télophase.<br>
+    <strong>« MÉTAphase = MÉTier du caryotype »</strong> — c'est le seul moment où la condensation est maximale et où les chromosomes sont bien individualisés. Technique : on bloque les cellules en métaphase avec de la <strong>colchicine</strong> (poison du fuseau).
+  </div>
+
+  <h3 class="subsection-title">Mitose vs méiose I : la confusion à éviter</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th></th>
+        <th>Mitose (métaphase)</th>
+        <th>Méiose I (métaphase I)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Alignement</strong></td>
+        <td>Chromosomes <strong>seuls</strong>, en file indienne sur la plaque équatoriale</td>
+        <td>Chromosomes <strong>par paires</strong> d'homologues (bivalents/tétrades)</td>
+      </tr>
+      <tr>
+        <td><strong>Anaphase : ce qui se sépare</strong></td>
+        <td>Les <strong>chromatides sœurs</strong> (chromosomes simples migrent)</td>
+        <td>Les <strong>chromosomes homologues</strong> (chromosomes en X migrent)</td>
+      </tr>
+      <tr>
+        <td><strong>Résultat</strong></td>
+        <td>2 cellules <strong>2n</strong> (même ploïdie)</td>
+        <td>2 cellules <strong>n</strong> (à 2 chromatides chacun)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="piege">
+    <span class="label">⚠️ Piège visuel (Q5-2025)</span>
+    <strong>Anaphase de mitose</strong> et <strong>anaphase II de méiose</strong> se ressemblent fortement (chromosomes simples qui migrent). La différence : la cellule en mitose est <strong>2n</strong> (paires d'homologues présentes mais séparées en chromatides), la cellule en méiose II est <strong>n</strong> (un seul exemplaire de chaque chromosome). Sur un schéma : compter les chromosomes par lot et vérifier la présence de paires identiques.
+  </div>
+
+  <h3 class="subsection-title">Cellules animales vs cellules végétales</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th></th>
+        <th>Cellule animale</th>
+        <th>Cellule végétale</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Centrosomes</strong></td>
+        <td>Oui (2 centrioles + aster)</td>
+        <td><strong>Absents</strong> — calottes polaires à la place</td>
+      </tr>
+      <tr>
+        <td><strong>Cytocinèse</strong></td>
+        <td><strong>Sillon de division</strong> (étranglement du milieu de la cellule)</td>
+        <td><strong>Plaque cellulaire</strong> (formation centrifuge d'une nouvelle paroi)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="auto-quiz">
+    <strong>Auto-quiz §3</strong> · 1) Dans quelle phase l'enveloppe nucléaire disparaît-elle ? — 2) En anaphase, qu'est-ce qui se sépare ? — 3) Pourquoi le caryotype se fait-il en métaphase et pas en anaphase ?
+    <br><em>Réponses : 1) prophase — 2) les chromatides sœurs (chacune devient un chromosome) — 3) en anaphase, les chromosomes sont en mouvement et donc difficiles à individualiser. En métaphase, ils sont stables, alignés et au maximum de condensation.</em>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 4. RÉPLICATION SEMI-CONSERVATIVE                            -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 4 · Phase S</div>
+  <h2 class="section-title">La réplication semi-conservative</h2>
+
+  <p>En phase S, l'ADN est <strong>entièrement recopié</strong>. Chaque chromosome simple (à 1 chromatide) devient un chromosome bichromatidien (à 2 chromatides identiques). Quatre points clés à retenir :</p>
+
+  <ol>
+    <li><strong>Lieu</strong> — dans le noyau (cellules eucaryotes).</li>
+    <li><strong>Enzyme</strong> — l'<strong>ADN polymérase</strong>, qui synthétise toujours dans le sens <strong>5' → 3'</strong>.</li>
+    <li><strong>Mode</strong> — <strong>semi-conservatif</strong> : chaque ADN fille contient <em>un brin parental ancien</em> et <em>un brin néosynthétisé</em>.</li>
+    <li><strong>Yeux de réplication</strong> — la réplication démarre simultanément en plusieurs endroits sur chaque chromosome. Les yeux fusionnent jusqu'à recouvrir l'ensemble de l'ADN.</li>
+  </ol>
+
+  <h3 class="subsection-title">L'expérience de Meselson-Stahl (1958)</h3>
+
+  <p>Cette expérience a démontré le caractère semi-conservatif de la réplication. Bactéries cultivées avec azote lourd (<sup>15</sup>N) puis transférées sur azote léger (<sup>14</sup>N). À chaque génération, on mesure la densité de l'ADN.</p>
+
+  <ul>
+    <li><strong>Génération 0</strong> — 100 % d'ADN lourd (bactéries originales).</li>
+    <li><strong>Génération 1</strong> — 100 % d'ADN <em>hybride</em> (1 brin lourd + 1 brin léger). C'est ce qui exclut le modèle <em>conservatif</em> (qui aurait donné 50 % lourd + 50 % léger pur).</li>
+    <li><strong>Génération 2</strong> — 50 % hybride + 50 % léger pur.</li>
+    <li><strong>Génération 3</strong> — 25 % hybride + 75 % léger pur.</li>
+    <li><strong>Génération 4</strong> — 12,5 % hybride + 87,5 % léger pur.</li>
+  </ul>
+
+  <div class="mnemo">
+    <span class="label">🧠 Mnémo Meselson-Stahl</span>
+    <strong>« CHAQUE GÉNÉRATION DIVISE PAR 2 LE % D'ADN HYBRIDE »</strong> — donc 6,25 % = 1/16 = 1/2<sup>4</sup> → 4 générations.
+  </div>
+
+  <div class="piege">
+    <span class="label">⚠️ Piège (Q7-2024)</span>
+    Confondre « ADN parental » (brins anciens) et « ADN hybride » (chromatides à 1 brin ancien + 1 brin neuf). En réplication semi-conservative, à la génération <em>n</em>, le pourcentage de chromatides hybrides = (1/2)<sup>n−1</sup> × 100. Bien lire l'énoncé.
+  </div>
+
+  <h3 class="subsection-title">Loi de Chargaff (rappel)</h3>
+
+  <p>Quel que soit le moment du cycle, les quantités de bases respectent toujours les égalités :</p>
+
+  <p style="text-align:center; font-size:18px; font-family:'JetBrains Mono', monospace; background:var(--code-bg); padding:14px; border-radius:4px;">
+    A = T &nbsp;&nbsp; et &nbsp;&nbsp; G = C
+  </p>
+
+  <p>Cela vaut en G1 (avant réplication), en G2 (après réplication, mais ratio identique car la réplication respecte la complémentarité) et même dans les chromatides séparées en anaphase. <strong>La loi de Chargaff est invariante au cours du cycle</strong> (Q2-2024).</p>
+</section>
+
+<!-- ============================================================ -->
+<!-- 5. CALCULS EXPONENTIELS                                      -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 5 · Maths du concours</div>
+  <h2 class="section-title">Calculs exponentiels — automatismes</h2>
+
+  <p>Les questions de calcul sur les mitoses successives reviennent <strong>à chaque examen</strong>. Tu dois pouvoir y répondre en moins de 60 secondes. La règle est simple :</p>
+
+  <p style="text-align:center; font-size:20px; font-family:'JetBrains Mono', monospace; background:var(--code-bg); padding:18px; border-radius:4px;">
+    <strong>N = 2<sup>n</sup></strong>
+  </p>
+  <p style="text-align:center;">où <em>N</em> = nombre de cellules finales, <em>n</em> = nombre de cycles de mitose, à partir d'<strong>1</strong> cellule initiale.</p>
+
+  <h3 class="subsection-title">Les puissances de 2 à mémoriser (jusqu'à 2<sup>10</sup>)</h3>
+
+  <div class="puissances">
+    <div><strong>2¹</strong>2</div>
+    <div><strong>2²</strong>4</div>
+    <div><strong>2³</strong>8</div>
+    <div><strong>2⁴</strong>16</div>
+    <div><strong>2⁵</strong>32</div>
+    <div><strong>2⁶</strong>64</div>
+    <div><strong>2⁷</strong>128</div>
+    <div><strong>2⁸</strong>256</div>
+    <div><strong>2⁹</strong>512</div>
+    <div><strong>2¹⁰</strong>1024</div>
+  </div>
+
+  <p style="font-size:14px;">Ces 10 valeurs sont à connaître par cœur pour le concours. Avec elles, tu réponds à 95 % des questions de croissance cellulaire.</p>
+
+  <h3 class="subsection-title">Exemple-type (Q11-2022)</h3>
+
+  <p style="background:var(--light); padding:14px 20px; border-radius:4px;"><em>Énoncé :</em> Une cellule donne 256 cellules en 16 heures. Quelle est la durée d'un cycle cellulaire ?</p>
+
+  <ol>
+    <li><strong>Trouver n</strong> : 2<sup>n</sup> = 256 → n = 8 (car 2<sup>8</sup> = 256). <strong>8 mitoses</strong> ont eu lieu.</li>
+    <li><strong>Diviser le temps total par n</strong> : 16 h / 8 = <strong>2 h par cycle</strong>.</li>
+  </ol>
+
+  <p>Réponse : <strong>2 heures</strong>. À noter : un cycle de 2 h est très court — caractéristique de cellules <strong>cancéreuses</strong> ou embryonnaires.</p>
+
+  <div class="piege">
+    <span class="label">⚠️ Piège classique</span>
+    Confondre croissance <strong>linéaire</strong> et croissance <strong>exponentielle</strong>. Une cellule en 16 h ne donne <em>pas</em> 16 cellules — elle en donne 2<sup>n</sup> où n dépend de la durée du cycle. Un étudiant qui calcule 256 / 16 = 16 (faux !) tombe dans le piège typique.
+  </div>
+
+  <h3 class="subsection-title">Tableau récapitulatif ADN/chromosomes (humain 2n=46)</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Phase</th>
+        <th class="center">Ploïdie</th>
+        <th class="center">Nb chromosomes</th>
+        <th class="center">Nb chromatides</th>
+        <th class="center">ADN</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="interphase">
+        <td>G1</td>
+        <td class="center">2n</td>
+        <td class="num center">46</td>
+        <td class="num center">46</td>
+        <td class="num center">2c</td>
+      </tr>
+      <tr class="interphase">
+        <td>S (en cours)</td>
+        <td class="center">2n</td>
+        <td class="num center">46</td>
+        <td class="num center">46 → 92</td>
+        <td class="num center">2c → 4c</td>
+      </tr>
+      <tr class="interphase">
+        <td>G2</td>
+        <td class="center">2n</td>
+        <td class="num center">46</td>
+        <td class="num center">92</td>
+        <td class="num center">4c</td>
+      </tr>
+      <tr class="mitose-row">
+        <td>Prophase / Métaphase</td>
+        <td class="center">2n</td>
+        <td class="num center">46</td>
+        <td class="num center">92</td>
+        <td class="num center">4c</td>
+      </tr>
+      <tr class="mitose-row">
+        <td>Anaphase (en cours)</td>
+        <td class="center">4n*</td>
+        <td class="num center">92*</td>
+        <td class="num center">92</td>
+        <td class="num center">4c</td>
+      </tr>
+      <tr class="mitose-row">
+        <td><strong>Fin télophase</strong> (par cellule fille)</td>
+        <td class="center"><strong>2n</strong></td>
+        <td class="num center"><strong>46</strong></td>
+        <td class="num center"><strong>46</strong></td>
+        <td class="num center"><strong>2c</strong></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p style="font-size:13px; color:var(--muted);"><em>* En anaphase, dès la séparation, chaque chromatide est comptée comme un chromosome simple. La cellule contient transitoirement 92 chromosomes simples avant la cytocinèse.</em></p>
+</section>
+
+<!-- ============================================================ -->
+<!-- 6. APPLICATION CLINIQUE                                      -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 6 · Médecine et cancer</div>
+  <h2 class="section-title">Application clinique</h2>
+
+  <p>Le <strong>cancer</strong> = dérégulation de la mitose. Une cellule normale divise un nombre limité de fois (limite de Hayflick, ~ 50 divisions) puis entre en sénescence. Une cellule cancéreuse échappe à cette régulation et se divise indéfiniment, parfois avec des cycles très courts (1–3 h).</p>
+
+  <ul>
+    <li><strong>Mutations clés</strong> — gènes <em>p53</em>, <em>Rb</em>, <em>BRCA1/2</em>, oncogènes (<em>RAS</em>, <em>MYC</em>). Inactivation des freins du cycle ou activation excessive des accélérateurs.</li>
+    <li><strong>Chimiothérapies cytotoxiques</strong> — ciblent les cellules à division rapide :
+      <ul>
+        <li><strong>Taxanes</strong> (paclitaxel, docétaxel) → bloquent le fuseau mitotique en métaphase.</li>
+        <li><strong>Vinca-alcaloïdes</strong> (vincristine, vinblastine) → empêchent la formation du fuseau.</li>
+        <li><strong>Agents alkylants</strong> (cyclophosphamide) → endommagent l'ADN.</li>
+      </ul>
+    </li>
+    <li><strong>Effets secondaires</strong> — la chimio touche aussi les cellules saines à renouvellement rapide :
+      <ul>
+        <li>Moelle osseuse → anémie, leucopénie.</li>
+        <li>Muqueuses digestives → mucites, diarrhée.</li>
+        <li>Follicules pileux → alopécie.</li>
+      </ul>
+    </li>
+    <li><strong>Marqueurs en pathologie</strong> — l'<strong>indice Ki67</strong> mesure le pourcentage de cellules en cycle dans une tumeur. Un Ki67 élevé = tumeur agressive.</li>
+  </ul>
+
+  <p style="font-size:13px; color:var(--muted);"><em>Sources cliniques : INSERM (fiches cancer), Institut Curie. Pour info : ce niveau de détail dépasse le programme ARES officiel mais aide à donner du sens.</em></p>
+</section>
+
+<!-- ============================================================ -->
+<!-- 7. SYNTHÈSE                                                  -->
+<!-- ============================================================ -->
+<div class="synthese">
+  <h4>📌 Synthèse — Les 10 points à retenir</h4>
+  <ul>
+    <li><strong>Cycle cellulaire</strong> = Interphase (G1 + S + G2) + Mitose. Interphase = 90 % du temps.</li>
+    <li><strong>G1</strong> : croissance, phase la plus longue. <strong>S</strong> : réplication. <strong>G2</strong> : préparation. <strong>M</strong> : mitose.</li>
+    <li><strong>4 phases mitose</strong> : <strong>« Pro-MAT »</strong> = Prophase, Métaphase, Anaphase, Télophase.</li>
+    <li><strong>Caryotype</strong> = en <strong>métaphase</strong> (condensation maximale + alignement). Bloqué avec <strong>colchicine</strong>.</li>
+    <li><strong>Anaphase de mitose</strong> = séparation des <strong>chromatides sœurs</strong>. À distinguer de l'anaphase I (homologues).</li>
+    <li><strong>Mitose conserve la ploïdie</strong> : 2n → 2 × 2n. Concerne <em>aussi</em> les cellules germinales (multiplication avant méiose).</li>
+    <li><strong>Réplication semi-conservative</strong> (Meselson-Stahl) : 1 brin parental + 1 brin néosynthétisé par chromatide. ADN polymérase 5'→3'.</li>
+    <li><strong>Quantité d'ADN</strong> : 2c (G1) → 4c (G2 et toute la mitose jusqu'à la cytocinèse) → 2c (cellules filles).</li>
+    <li><strong>Calculs</strong> : N = 2<sup>n</sup>. Mémoriser 2¹ à 2¹⁰ par cœur (dont 2⁸ = 256).</li>
+    <li><strong>Cellules animales</strong> : centrosomes + sillon de division. <strong>Végétales</strong> : calottes polaires + plaque cellulaire.</li>
+  </ul>
+</div>
+
+<!-- ============================================================ -->
+<!-- 8. QCM                                                       -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 8 · Validation</div>
+  <h2 class="section-title">QCM d'application</h2>
+
+  <h3 class="subsection-title">Questions ARES de référence</h3>
+  <div>
+    <span class="qcm-pill">Q5-2022 (chromatine)</span>
+    <span class="qcm-pill">Q11-2022 (calcul mitoses)</span>
+    <span class="qcm-pill">Q15-2022 (métaphase 92 ADN)</span>
+    <span class="qcm-pill">Q21-2022 (caryotype)</span>
+    <span class="qcm-pill">Q2-2024 (Chargaff)</span>
+    <span class="qcm-pill">Q7-2024 (Meselson-Stahl)</span>
+    <span class="qcm-pill">Q5-2025 (schéma)</span>
+  </div>
+  <p style="margin-top:12px; font-size:14px;">→ Demande-moi la correction de n'importe laquelle (ex : « explique-moi Q11-2022 »).</p>
+
+  <h3 class="subsection-title">QCM nouveaux (rédigés sur le modèle ARES)</h3>
+
+  <!-- QCM 1 -->
+  <div class="qcm">
+    <div class="qcm-header">QCM A3-N1 · ⭐⭐⭐</div>
+    <p class="qcm-question">Une cellule somatique humaine est en métaphase de mitose. Combien contient-elle de molécules d'ADN ?</p>
+    <ol class="qcm-options">
+      <li>23</li>
+      <li>46</li>
+      <li>92</li>
+      <li>184</li>
+    </ol>
+    <div class="qcm-answer">
+      <strong>Réponse : C — 92.</strong> En métaphase de mitose, la cellule a déjà répliqué son ADN (en phase S). Elle contient 46 chromosomes, chacun à 2 chromatides = 92 molécules d'ADN. <em>Piège : confondre nombre de chromosomes (46) et nombre de molécules d'ADN/chromatides (92).</em>
+    </div>
+  </div>
+
+  <!-- QCM 2 -->
+  <div class="qcm">
+    <div class="qcm-header">QCM A3-N2 · ⭐⭐⭐⭐</div>
+    <p class="qcm-question">Une cellule unique se divise par mitoses successives. Au bout de 12 heures, on dénombre 64 cellules. Quelle est la durée d'un cycle cellulaire ?</p>
+    <ol class="qcm-options">
+      <li>1 heure</li>
+      <li>2 heures</li>
+      <li>3 heures</li>
+      <li>4 heures</li>
+    </ol>
+    <div class="qcm-answer">
+      <strong>Réponse : B — 2 heures.</strong>
+      Étape 1 : 2<sup>n</sup> = 64 → n = 6 (car 2<sup>6</sup> = 64). Donc 6 mitoses ont eu lieu.
+      Étape 2 : 12 h / 6 = <strong>2 h par cycle</strong>.
+      <em>Piège A : 12/12 = 1 (qui ne correspond à rien). Piège D : 12 ÷ (64/16) = ... raisonnement faux par division linéaire.</em>
+    </div>
+  </div>
+
+  <!-- QCM 3 -->
+  <div class="qcm">
+    <div class="qcm-header">QCM A3-N3 · ⭐⭐⭐⭐</div>
+    <p class="qcm-question">Une bactérie contenant uniquement de l'ADN <sup>15</sup>N (lourd) est transférée sur un milieu contenant uniquement de l'azote <sup>14</sup>N (léger). Après combien de générations le pourcentage d'ADN <strong>hybride</strong> (un brin lourd + un brin léger) sera-t-il de 12,5 % ?</p>
+    <ol class="qcm-options">
+      <li>2 générations</li>
+      <li>3 générations</li>
+      <li>4 générations</li>
+      <li>5 générations</li>
+    </ol>
+    <div class="qcm-answer">
+      <strong>Réponse : C — 4 générations.</strong>
+      À chaque génération, le pourcentage d'ADN hybride est divisé par 2.
+      G1 : 100 % hybride → G2 : 50 % → G3 : 25 % → G4 : 12,5 %.
+      Astuce : 12,5 % = 1/8 = 1/2<sup>3</sup>, donc on cherche n tel que (1/2)<sup>n−1</sup> = 1/8 → n = 4.
+      <em>Piège A : 12,5 % = 1/8 → tentation de répondre « 3 » directement (mais on parle de la 4<sup>e</sup> génération, pas du 3<sup>e</sup> doublement).</em>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 9. POUR ALLER PLUS LOIN                                      -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 9 · Approfondissement</div>
+  <h2 class="section-title">Pour aller plus loin</h2>
+
+  <div class="ressources">
+    <strong>Vidéos et animations</strong>
+    • <strong>Hans Bio</strong> — « Le cycle cellulaire » et « Cycle cellulaire et cancer ».<br>
+    • <strong>Khan Academy</strong> — section « The cell cycle and division ».<br>
+    • <strong>HHMI BioInteractive</strong> — animation interactive sur l'expérience de Meselson-Stahl.<br>
+  </div>
+
+  <div class="ressources" style="margin-top:14px;">
+    <strong>Lectures</strong>
+    • PDF UCL Bio Module A — chapitre 3 (référence officielle).<br>
+    • <strong>INSERM</strong> — fiches « Cancer » et « Cycle cellulaire ».<br>
+  </div>
+
+  <div class="ressources" style="margin-top:14px;">
+    <strong>Stratégie de révision A3 (90 min + 60 min)</strong>
+    • <strong>Séance 1 — Théorie (90 min)</strong> : lecture du cours + Hans Bio + reproduction du tableau ADN à la main.<br>
+    • <strong>Séance 2 — Calculs (60 min)</strong> : drill sur les puissances de 2 (jusqu'à 2¹⁰), refaire les 7 QCM ARES + 3 nouveaux ci-dessus, chronomètre 60 s par calcul.<br>
+    • <strong>Pont vers A4</strong> : une fois A3 maîtrisé, A4 (méiose) devient beaucoup plus naturelle car tu auras tous les automatismes ADN/chromatides.
+  </div>
+</section>
+
+<hr class="fancy">
+
+<p style="text-align:center; color:var(--muted); font-size:13px; margin-top:30px;">
+  <em>Cours A3 · Mitose et cycle cellulaire — Coach pédagogique ARES Bio 2026<br>
+  Sources : PDFs UCL Bio Module A, rapport stratégique 2022–2025, BDD QCM ARES.</em>
+</p>
+
+</div>
+</body>
+</html>

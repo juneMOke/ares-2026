@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cours C2 · Écologie</title>
+<style>
+  :root {
+    --bg: #fafaf7;
+    --text: #1a1a1a;
+    --muted: #6b6b6b;
+    --accent: #2f7a3f;          /* vert — principal Module C */
+    --accent-2: #2c5282;        /* bleu — pont Module B / sous-titres */
+    --accent-A: #c1272d;        /* rouge — pont Module A */
+    --warn: #b7791f;            /* orange — pièges */
+    --light: #f0ede4;
+    --code-bg: #f5f3ec;
+    --border: #d8d4c7;
+    --module-C: #2f7a3f;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Charter', 'Iowan Old Style', Georgia, serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    font-size: 16px;
+  }
+  .page-wrap {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 56px 40px 80px;
+  }
+
+  /* HEADER */
+  .cover {
+    border-top: 4px solid var(--accent);
+    border-bottom: 1px solid var(--border);
+    padding: 32px 0 28px;
+    margin-bottom: 40px;
+  }
+  .cover-meta {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', 'SF Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 18px;
+  }
+  .cover h1 {
+    font-size: 42px;
+    line-height: 1.1;
+    margin: 0 0 8px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .cover h1 em {
+    color: var(--accent);
+    font-style: italic;
+  }
+  .cover-sub {
+    font-size: 17px;
+    color: var(--muted);
+    font-style: italic;
+    margin: 8px 0 18px;
+  }
+  .tag {
+    display: inline-block;
+    padding: 3px 10px;
+    background: var(--module-C);
+    color: white;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: 3px;
+    margin-right: 8px;
+  }
+  .tag.priority { background: #1a1a1a; }
+  .tag.high { background: var(--warn); }
+
+  /* SECTIONS */
+  section { margin-bottom: 48px; }
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  h2.section-title {
+    font-size: 28px;
+    font-weight: 600;
+    margin: 0 0 20px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+  h3.subsection-title {
+    font-size: 19px;
+    font-weight: 600;
+    margin: 28px 0 12px;
+    color: var(--accent-2);
+  }
+  h4.minor-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 20px 0 10px;
+    color: var(--text);
+  }
+
+  p { margin: 0 0 14px; }
+  ul, ol { padding-left: 22px; margin: 0 0 16px; }
+  li { margin-bottom: 6px; }
+  strong { font-weight: 600; }
+
+  /* OBJECTIFS / PRÉ-REQUIS */
+  .objectifs, .prerequis {
+    background: var(--light);
+    padding: 18px 24px;
+    border-radius: 6px;
+    margin-bottom: 28px;
+  }
+  .objectifs h4, .prerequis h4 {
+    margin-top: 0;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .objectifs ol { margin-bottom: 0; }
+
+  /* TABLES */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0 24px;
+    font-size: 14.5px;
+  }
+  th, td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th {
+    background: var(--code-bg);
+    font-weight: 600;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  tr:hover td { background: rgba(47, 122, 63, 0.04); }
+  td.center, th.center { text-align: center; }
+  td.num { font-family: 'JetBrains Mono', monospace; font-weight: 600; }
+  td.symbol { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 16px; text-align: center; }
+
+  /* Couleurs des relations interspécifiques */
+  .rel-mutu { background: rgba(47, 122, 63, 0.08); }
+  .rel-comm { background: rgba(44, 82, 130, 0.06); }
+  .rel-paras { background: rgba(183, 121, 31, 0.07); }
+  .rel-pred { background: rgba(193, 39, 45, 0.06); }
+  .rel-comp { background: rgba(193, 39, 45, 0.08); }
+  .rel-amen { background: rgba(107, 107, 107, 0.07); }
+  .rel-neutre { background: rgba(107, 107, 107, 0.04); }
+
+  /* MNEMO BOX */
+  .mnemo {
+    border-left: 4px solid var(--accent);
+    background: rgba(47, 122, 63, 0.06);
+    padding: 14px 20px;
+    margin: 20px 0;
+    border-radius: 0 4px 4px 0;
+  }
+  .mnemo .label {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .mnemo strong { color: var(--accent); }
+
+  /* PIEGE BOX */
+  .piege {
+    border-left: 4px solid var(--warn);
+    background: rgba(183, 121, 31, 0.06);
+    padding: 14px 20px;
+    margin: 20px 0;
+    border-radius: 0 4px 4px 0;
+  }
+  .piege .label {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--warn);
+    margin-bottom: 6px;
+  }
+
+  /* PONT vers A (rouge) */
+  .pont-A {
+    background: linear-gradient(90deg, rgba(47, 122, 63, 0.08), rgba(193, 39, 45, 0.08));
+    border-left: 4px solid var(--accent-A);
+    padding: 14px 20px;
+    margin: 20px 0;
+    border-radius: 0 4px 4px 0;
+  }
+  .pont-A .label {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent-A);
+    margin-bottom: 6px;
+  }
+
+  /* PONT vers C1 (vert plus clair, intra-module) */
+  .pont-C1 {
+    background: rgba(47, 122, 63, 0.04);
+    border-left: 4px solid var(--accent);
+    border-style: dashed solid;
+    padding: 14px 20px;
+    margin: 20px 0;
+    border-radius: 0 4px 4px 0;
+  }
+  .pont-C1 .label {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+
+  /* SYNTHESE BOX */
+  .synthese {
+    background: #1a1a1a;
+    color: #f0ede4;
+    padding: 24px 28px;
+    border-radius: 6px;
+    margin: 30px 0;
+  }
+  .synthese h4 {
+    color: #f0ede4;
+    margin-top: 0;
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    font-family: 'JetBrains Mono', monospace;
+    border-bottom: 1px solid #444;
+    padding-bottom: 8px;
+  }
+  .synthese ul { padding-left: 20px; }
+  .synthese li { margin-bottom: 8px; }
+  .synthese strong { color: #ffb05a; }
+
+  /* QCM */
+  .qcm {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 18px 22px;
+    margin: 18px 0;
+  }
+  .qcm-header {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .qcm-question {
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .qcm-options {
+    list-style: upper-alpha;
+    padding-left: 28px;
+  }
+  .qcm-options li { margin-bottom: 4px; }
+  .qcm-answer {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border);
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .qcm-answer strong { color: var(--accent); }
+
+  /* QCM PILLS */
+  .qcm-pill {
+    display: inline-block;
+    padding: 4px 11px;
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    margin: 3px 4px 3px 0;
+  }
+
+  /* SVG */
+  .schema-wrap {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 20px;
+    margin: 20px 0;
+    text-align: center;
+  }
+  .schema-caption {
+    font-size: 13px;
+    color: var(--muted);
+    font-style: italic;
+    margin-top: 10px;
+  }
+
+  /* AUTO-QUIZ */
+  .auto-quiz {
+    background: rgba(44, 82, 130, 0.05);
+    border: 1px dashed var(--accent-2);
+    padding: 14px 20px;
+    border-radius: 4px;
+    margin: 18px 0;
+    font-style: italic;
+  }
+  .auto-quiz strong {
+    font-style: normal;
+    color: var(--accent-2);
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* RESSOURCES */
+  .ressources {
+    background: var(--code-bg);
+    padding: 18px 24px;
+    border-radius: 6px;
+    font-size: 14.5px;
+  }
+  .ressources strong {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    color: var(--muted);
+  }
+
+  hr.fancy {
+    border: none;
+    text-align: center;
+    margin: 50px 0;
+    color: var(--muted);
+  }
+  hr.fancy::before { content: "❦"; font-size: 22px; }
+
+  @media (max-width: 640px) {
+    .page-wrap { padding: 32px 20px 60px; }
+    .cover h1 { font-size: 30px; }
+    h2.section-title { font-size: 22px; }
+    table { font-size: 13px; }
+    th, td { padding: 8px 6px; }
+  }
+</style>
+</head>
+<body>
+<style>
+.ares-nav{position:sticky;top:0;z-index:99999;background:rgba(255,255,255,0.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,0,0,0.09);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;}
+.ares-nav-inner{max-width:1100px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.ares-nav-home{font-weight:700;font-size:15px;color:#1F1F1D;text-decoration:none;letter-spacing:-0.01em;}
+.ares-nav-links{display:flex;gap:4px;flex-wrap:wrap;}
+.ares-nav-links a{font-size:13.5px;font-weight:600;color:#4A4A47;text-decoration:none;padding:6px 14px;border-radius:999px;transition:all .15s ease;}
+.ares-nav-links a:hover{background:rgba(0,0,0,0.06);color:#1F1F1D;}
+.ares-nav-links a.active{background:#1F1F1D;color:#fff;}
+@media (max-width:600px){.ares-nav-inner{padding:8px 16px;}.ares-nav-home{font-size:14px;}.ares-nav-links a{padding:5px 10px;font-size:12.5px;}}
+</style>
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="../../index.html">🧬 Biologie · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../../../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <a href="../../index.html">Accueil</a>
+    <a href="../../Module%20A/Th%C3%A9orie/index/Index.html">Module A</a>
+    <a href="../../Module%20B/Theorie/index.html">Module B</a>
+    <a href="../Theory/index.html" class="active">Module C</a>
+  </div>
+</div></nav>
+
+<div class="page-wrap">
+
+<!-- COUVERTURE -->
+<header class="cover">
+  <div class="cover-meta">
+    <span>Cours · Module C · Sous-thème C2</span>
+    <span>Coach ARES · Bio 2026</span>
+  </div>
+  <h1><em>Écologie</em><br>et écosystèmes</h1>
+  <p class="cover-sub">
+    Le sous-thème <strong>le plus testé du Module C</strong> (7 occurrences sur 4 ans). Vocabulaire à connaître par cœur — chaque mot est un piège potentiel.
+  </p>
+  <div>
+    <span class="tag">Module C2</span>
+    <span class="tag high">Priorité haute</span>
+  </div>
+</header>
+
+<!-- OBJECTIFS -->
+<div class="objectifs">
+  <h4>🎯 Objectifs du cours</h4>
+  <ol>
+    <li>Maîtriser le <strong>tableau des 7 relations interspécifiques</strong> avec un exemple type pour chacune (cœur du sous-thème).</li>
+    <li>Distinguer les <strong>3 modes de nutrition hétérotrophes</strong> : prédateur, parasite, saprophyte (« vivant / vivant / mort »).</li>
+    <li>Définir précisément <strong>biosphère</strong>, <strong>écosystème</strong>, <strong>biocénose</strong>, <strong>biotope</strong> et <strong>niche écologique</strong> sans confondre.</li>
+    <li>Tracer une <strong>chaîne trophique</strong> et identifier producteurs, consommateurs, décomposeurs.</li>
+    <li>Définir l'<strong>empreinte écologique</strong> (surface en hectares globaux) sans la confondre avec l'empreinte carbone.</li>
+    <li>Comprendre l'<strong>exclusion compétitive</strong> (Gause) et le rôle des <strong>espèces invasives</strong>.</li>
+  </ol>
+</div>
+
+<div class="prerequis">
+  <h4>📚 Pré-requis</h4>
+  <ul style="margin-bottom:0;">
+    <li><strong>Cours A1</strong> — modes de nutrition (autotrophie / hétérotrophie), classification des règnes, niveaux d'organisation du vivant.</li>
+    <li><strong>Cours A4 / A5</strong> — métabolisme : photosynthèse (chloroplaste, autotrophie) vs respiration cellulaire (mitochondrie, hétérotrophie).</li>
+    <li><strong>Cours C1</strong> — la sélection naturelle agit dans le contexte écologique. Les relations entre espèces sont les pressions sélectives.</li>
+  </ul>
+</div>
+
+<!-- ============================================================ -->
+<!-- 1. VOCABULAIRE FONDAMENTAL                                    -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 1 · Vocabulaire fondamental</div>
+  <h2 class="section-title">Niveaux d'organisation du vivant</h2>
+
+  <p>L'écologie est la science des <strong>interactions</strong> entre les êtres vivants et leur milieu. Pour parler clairement, il faut une terminologie précise. La <strong>Q4-2022</strong> teste directement ces définitions.</p>
+
+  <h3 class="subsection-title">Du plus petit au plus grand</h3>
+
+  <div class="schema-wrap">
+    <svg viewBox="0 0 720 280" xmlns="http://www.w3.org/2000/svg" style="max-width:100%; height:auto;">
+      <!-- 7 niveaux emboîtés en cascade -->
+      <text x="60" y="30" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#1a1a1a" font-weight="bold">INDIVIDU</text>
+      <circle cx="60" cy="80" r="22" fill="#fef0f1" stroke="#c1272d" stroke-width="2"/>
+      <text x="60" y="84" text-anchor="middle" font-family="Georgia" font-size="11" fill="#c1272d">1</text>
+
+      <text x="60" y="125" text-anchor="middle" font-family="Georgia" font-size="9" font-style="italic" fill="#6b6b6b">un être vivant</text>
+
+      <!-- Flèche -->
+      <path d="M 90 80 L 150 80" stroke="#1a1a1a" stroke-width="1.5" fill="none" marker-end="url(#arrowC2)"/>
+
+      <text x="180" y="30" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#1a1a1a" font-weight="bold">POPULATION</text>
+      <circle cx="180" cy="80" r="22" fill="#fef0f1" stroke="#c1272d" stroke-width="1"/>
+      <circle cx="170" cy="75" r="6" fill="#c1272d"/>
+      <circle cx="190" cy="75" r="6" fill="#c1272d"/>
+      <circle cx="180" cy="90" r="6" fill="#c1272d"/>
+      <text x="180" y="125" text-anchor="middle" font-family="Georgia" font-size="9" font-style="italic" fill="#6b6b6b">même espèce</text>
+      <text x="180" y="138" text-anchor="middle" font-family="Georgia" font-size="9" font-style="italic" fill="#6b6b6b">même milieu</text>
+
+      <path d="M 210 80 L 270 80" stroke="#1a1a1a" stroke-width="1.5" fill="none" marker-end="url(#arrowC2)"/>
+
+      <text x="300" y="30" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#1a1a1a" font-weight="bold">COMMUNAUTÉ</text>
+      <circle cx="300" cy="80" r="26" fill="#eaf3ec" stroke="#2f7a3f" stroke-width="1"/>
+      <circle cx="290" cy="75" r="5" fill="#c1272d"/>
+      <circle cx="305" cy="72" r="5" fill="#2c5282"/>
+      <circle cx="295" cy="88" r="5" fill="#b7791f"/>
+      <circle cx="310" cy="88" r="5" fill="#2f7a3f"/>
+      <text x="300" y="125" text-anchor="middle" font-family="Georgia" font-size="9" font-style="italic" fill="#6b6b6b">= biocénose</text>
+      <text x="300" y="138" text-anchor="middle" font-family="Georgia" font-size="9" font-style="italic" fill="#6b6b6b">plusieurs espèces</text>
+
+      <path d="M 335 80 L 395 80" stroke="#1a1a1a" stroke-width="1.5" fill="none" marker-end="url(#arrowC2)"/>
+
+      <text x="430" y="30" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#1a1a1a" font-weight="bold">ÉCOSYSTÈME</text>
+      <rect x="405" y="58" width="50" height="50" fill="#eaf3ec" stroke="#2f7a3f" stroke-width="2" rx="3"/>
+      <circle cx="418" cy="74" r="4" fill="#c1272d"/>
+      <circle cx="438" cy="74" r="4" fill="#2c5282"/>
+      <circle cx="430" cy="92" r="4" fill="#b7791f"/>
+      <text x="430" y="103" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" fill="#6b6b6b">+ biotope</text>
+      <text x="430" y="125" text-anchor="middle" font-family="Georgia" font-size="9" font-style="italic" fill="#6b6b6b">biocénose +</text>
+      <text x="430" y="138" text-anchor="middle" font-family="Georgia" font-size="9" font-style="italic" fill="#6b6b6b">biotope + interactions</text>
+
+      <path d="M 460 80 L 520 80" stroke="#1a1a1a" stroke-width="1.5" fill="none" marker-end="url(#arrowC2)"/>
+
+      <text x="560" y="30" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#1a1a1a" font-weight="bold">BIOME</text>
+      <rect x="535" y="58" width="55" height="50" fill="#fbf3e3" stroke="#b7791f" stroke-width="2" rx="3"/>
+      <text x="563" y="86" text-anchor="middle" font-family="Georgia" font-size="14" fill="#b7791f">🌳</text>
+      <text x="560" y="125" text-anchor="middle" font-family="Georgia" font-size="9" font-style="italic" fill="#6b6b6b">ensemble d'écosystèmes</text>
+      <text x="560" y="138" text-anchor="middle" font-family="Georgia" font-size="9" font-style="italic" fill="#6b6b6b">d'une zone (forêt, désert)</text>
+
+      <path d="M 595 80 L 655 80" stroke="#1a1a1a" stroke-width="1.5" fill="none" marker-end="url(#arrowC2)"/>
+
+      <text x="685" y="30" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#1a1a1a" font-weight="bold">BIOSPHÈRE</text>
+      <circle cx="685" cy="80" r="26" fill="#d8e6f3" stroke="#2c5282" stroke-width="2"/>
+      <text x="685" y="86" text-anchor="middle" font-family="Georgia" font-size="18">🌍</text>
+      <text x="685" y="125" text-anchor="middle" font-family="Georgia" font-size="9" font-style="italic" fill="#6b6b6b">toute la zone de vie</text>
+      <text x="685" y="138" text-anchor="middle" font-family="Georgia" font-size="9" font-style="italic" fill="#6b6b6b">de la Terre</text>
+
+      <!-- Note bas -->
+      <line x1="50" y1="180" x2="720" y2="180" stroke="#d8d4c7" stroke-width="1" stroke-dasharray="4 4"/>
+      <text x="385" y="210" text-anchor="middle" font-family="Georgia" font-size="13" font-weight="bold" fill="#1a1a1a">Logique en poupées russes : chaque niveau contient le précédent</text>
+      <text x="385" y="230" text-anchor="middle" font-family="Georgia" font-size="11" font-style="italic" fill="#6b6b6b">Écosystème = biocénose (le vivant) + biotope (le milieu) + leurs interactions</text>
+      <text x="385" y="248" text-anchor="middle" font-family="Georgia" font-size="11" font-style="italic" fill="#6b6b6b">Biosphère ≠ atmosphère ≠ ensemble des organismes — c'est la PARTIE de la Terre où la vie existe</text>
+
+      <defs>
+        <marker id="arrowC2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+          <polygon points="0 0, 8 4, 0 8" fill="#1a1a1a"/>
+        </marker>
+      </defs>
+    </svg>
+    <p class="schema-caption">Les 7 niveaux d'organisation du vivant, du plus simple (individu) au plus global (biosphère).</p>
+  </div>
+
+  <h3 class="subsection-title">Définitions à mémoriser textuellement</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:22%;">Terme</th>
+        <th>Définition précise</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Population</strong></td>
+        <td>Ensemble d'individus de la <strong>même espèce</strong> vivant dans un <strong>même milieu</strong> et pouvant se reproduire entre eux.</td>
+      </tr>
+      <tr>
+        <td><strong>Communauté</strong> (= biocénose)</td>
+        <td>Ensemble des organismes <strong>de différentes espèces</strong> vivant dans un même milieu — <em>le vivant</em>.</td>
+      </tr>
+      <tr>
+        <td><strong>Biotope</strong></td>
+        <td>Le <strong>milieu physico-chimique</strong> dans lequel vit la biocénose — <em>le non-vivant</em> (sol, eau, climat, lumière).</td>
+      </tr>
+      <tr>
+        <td><strong>Écosystème</strong></td>
+        <td><strong>Biocénose + biotope + interactions</strong> entre les deux. Une mare, une forêt, un récif corallien sont des écosystèmes.</td>
+      </tr>
+      <tr>
+        <td><strong>Biome</strong></td>
+        <td>Ensemble d'écosystèmes <strong>caractéristiques d'une zone biogéographique</strong>. Exemples : forêt tropicale, toundra, désert, savane.</td>
+      </tr>
+      <tr>
+        <td><strong>Biosphère</strong></td>
+        <td><strong>Région de la Terre où la vie est présente</strong> (atmosphère basse + hydrosphère + lithosphère superficielle). Inclut le vivant ET les milieux qu'il occupe.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="mnemo">
+    <span class="label">🧠 Mnémo niveaux</span>
+    <strong>« INDIVIDU → POPULATION → COMMUNAUTÉ → ÉCOSYSTÈME → BIOME → BIOSPHÈRE »</strong><br>
+    Et pour les composants d'un écosystème : <strong>« VIVANT (biocénose) + NON-VIVANT (biotope) + INTERACTIONS »</strong>.
+  </div>
+
+  <div class="piege">
+    <span class="label">⚠️ Piège majeur (Q4-2022)</span>
+    Le mot « <strong>biosphère</strong> » prête à confusion. Il <em>ne désigne pas</em> :
+    <ul>
+      <li>L'<strong>atmosphère</strong> (= la couche de gaz qui entoure la Terre — distracteur A).</li>
+      <li>L'<strong>ensemble des écosystèmes</strong> (proche mais pas exact — distracteur C).</li>
+      <li>L'<strong>ensemble des organismes</strong> seuls (= biocénose planétaire — distracteur D).</li>
+    </ul>
+    La biosphère est la <strong>région de la planète où la vie est présente</strong> (incluant les milieux ET les organismes).
+  </div>
+
+  <div class="auto-quiz">
+    <strong>Auto-quiz §1</strong> · 1) Différence entre biocénose et écosystème ? — 2) Une mare avec ses poissons, ses plantes, son eau et ses sédiments est un… ? — 3) La savane africaine est un… ?
+    <br><em>Réponses : 1) la biocénose = le vivant seul ; l'écosystème = vivant + milieu + interactions — 2) écosystème — 3) biome.</em>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 2. MODES DE NUTRITION                                         -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 2 · Comment chaque organisme se nourrit</div>
+  <h2 class="section-title">Modes de nutrition</h2>
+
+  <p>Tous les êtres vivants ont besoin de <strong>matière</strong> et d'<strong>énergie</strong>. La manière dont ils se les procurent définit deux grandes catégories.</p>
+
+  <h3 class="subsection-title">Autotrophes vs hétérotrophes</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th></th>
+        <th class="center">Autotrophes</th>
+        <th class="center">Hétérotrophes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Source de carbone</strong></td>
+        <td>CO₂ atmosphérique (carbone <em>inorganique</em>)</td>
+        <td>Matière organique préexistante (autres êtres vivants)</td>
+      </tr>
+      <tr>
+        <td><strong>Mécanisme</strong></td>
+        <td>Photosynthèse (cycle de Calvin) ou chimiosynthèse</td>
+        <td>Ingestion + digestion + absorption</td>
+      </tr>
+      <tr>
+        <td><strong>Exemples</strong></td>
+        <td>Plantes vertes, algues, cyanobactéries</td>
+        <td>Animaux, champignons, la plupart des bactéries</td>
+      </tr>
+      <tr>
+        <td><strong>Rôle écologique</strong></td>
+        <td><strong>Producteurs primaires</strong> (1ᵉʳ niveau trophique)</td>
+        <td>Consommateurs ou décomposeurs</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="pont-A">
+    <span class="label">🌉 Pont vers A4-A5 et A7</span>
+    Les autotrophes ne « créent » pas la matière à partir de rien — ils <strong>fixent le CO₂</strong> dans les <strong>chloroplastes</strong> via la photosynthèse (cours A5). L'équation : <em>6 CO₂ + 6 H₂O + énergie lumineuse → C₆H₁₂O₆ + 6 O₂</em>. Inversement, les hétérotrophes oxydent ce glucose dans les <strong>mitochondries</strong> via la respiration cellulaire pour libérer l'énergie sous forme d'ATP. <strong>Photosynthèse et respiration sont les deux faces du flux énergétique de la biosphère</strong>.
+  </div>
+
+  <h3 class="subsection-title">Les 3 types d'hétérotrophes (à ne JAMAIS confondre)</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Source alimentaire</th>
+        <th>Exemples</th>
+        <th>Rôle</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr style="background: rgba(193, 39, 45, 0.05);">
+        <td><strong>Prédateurs / Consommateurs</strong></td>
+        <td>Êtres vivants tués (proies)</td>
+        <td>Lion, loup, baleine bleue</td>
+        <td>Régulent les populations de proies</td>
+      </tr>
+      <tr style="background: rgba(183, 121, 31, 0.05);">
+        <td><strong>Parasites</strong></td>
+        <td>Êtres <strong>vivants</strong> non tués (hôtes maintenus en vie)</td>
+        <td>Ténia, Plasmodium (paludisme), tiques</td>
+        <td>Affaiblissent les hôtes sans les tuer rapidement</td>
+      </tr>
+      <tr style="background: rgba(107, 107, 107, 0.06);">
+        <td><strong>Saprophytes / Détritivores</strong></td>
+        <td>Matière organique <strong>morte</strong></td>
+        <td>Champignons, bactéries du sol, vers de terre</td>
+        <td><strong>Décomposeurs</strong> — recyclent la matière en éléments minéraux</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="mnemo">
+    <span class="label">🧠 Mnémo discriminant (Q13-2022, Q16-2022)</span>
+    <strong>« VICTIME VIVANTE = PARASITE ; VICTIME MORTE et tuée = PRÉDATEUR ; MATIÈRE déjà MORTE = SAPROPHYTE »</strong><br>
+    Le mot-clé <em>« compost »</em>, <em>« cadavre »</em>, <em>« déchet »</em>, <em>« litière »</em> dans un énoncé impose <strong>saprophyte</strong>. Le mot-clé <em>« hôte »</em>, <em>« vivant »</em> impose <strong>parasite</strong>.
+  </div>
+
+  <div class="piege">
+    <span class="label">⚠️ Piège (Q13-2022 — champignons de Paris)</span>
+    Les champignons sont <strong>hétérotrophes saprophytes</strong>. Pas autotrophes (ils n'ont pas de chlorophylle), pas producteurs (ce sont les autotrophes). Confusion classique : penser que « les champignons sont comme des plantes » → <strong>FAUX</strong>. Ils forment un règne à part.
+  </div>
+
+  <div class="piege">
+    <span class="label">⚠️ Piège (Q16-2022 — la rhysse persuasoria)</span>
+    Une larve qui se nourrit d'une autre larve <em>en préservant ses organes vitaux pour ne pas la tuer</em> est un <strong>parasitoïde</strong> (un type de parasite), pas un prédateur. Le mot-clé est <strong>« préserver vivant »</strong>. La rhysse n'est ni prédatrice (elle ne tue pas), ni commensale (elle nuit), ni symbiotique (l'hôte ne bénéficie de rien).
+  </div>
+
+  <div class="auto-quiz">
+    <strong>Auto-quiz §2</strong> · 1) Une plante verte est autotrophe ou hétérotrophe ? — 2) Un champignon de Paris se nourrit de fumier : il est… ? — 3) Différence essentielle parasite/prédateur ?
+    <br><em>Réponses : 1) autotrophe (photosynthèse) — 2) saprophyte (matière morte) — 3) parasite garde l'hôte vivant ; prédateur tue.</em>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 3. LES 7 RELATIONS INTERSPÉCIFIQUES                           -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 3 · Le cœur du sous-thème</div>
+  <h2 class="section-title">Les 7 relations interspécifiques</h2>
+
+  <p>C'est <strong>la pièce maîtresse</strong> de C2 — testée par la moitié des questions du sous-thème. Tu dois pouvoir, en 5 secondes, classer une relation à partir d'un énoncé. Le système est simple : <strong>+ / 0 / −</strong> selon que chaque partenaire est <em>avantagé</em>, <em>indifférent</em> ou <em>lésé</em>.</p>
+
+  <div class="schema-wrap">
+    <svg viewBox="0 0 720 320" xmlns="http://www.w3.org/2000/svg" style="max-width:100%; height:auto;">
+      <text x="360" y="25" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" fill="#1a1a1a" font-weight="bold">LES 7 RELATIONS — repère visuel</text>
+
+      <!-- Mutualisme : ++ -->
+      <g transform="translate(60, 55)">
+        <rect x="0" y="0" width="160" height="100" fill="#eaf3ec" stroke="#2f7a3f" stroke-width="2" rx="6"/>
+        <text x="80" y="22" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="bold" fill="#2f7a3f">MUTUALISME</text>
+        <text x="80" y="50" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="22" font-weight="bold" fill="#2f7a3f">+ / +</text>
+        <text x="80" y="72" text-anchor="middle" font-family="Georgia" font-size="10" font-style="italic" fill="#1a1a1a">les 2 gagnent</text>
+        <text x="80" y="88" text-anchor="middle" font-family="Georgia" font-size="9" fill="#6b6b6b">abeille / fleur</text>
+      </g>
+
+      <!-- Commensalisme : +0 -->
+      <g transform="translate(240, 55)">
+        <rect x="0" y="0" width="160" height="100" fill="#e8f0fa" stroke="#2c5282" stroke-width="2" rx="6"/>
+        <text x="80" y="22" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="bold" fill="#2c5282">COMMENSALISME</text>
+        <text x="80" y="50" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="22" font-weight="bold" fill="#2c5282">+ / 0</text>
+        <text x="80" y="72" text-anchor="middle" font-family="Georgia" font-size="10" font-style="italic" fill="#1a1a1a">1 gagne, 1 indifférent</text>
+        <text x="80" y="88" text-anchor="middle" font-family="Georgia" font-size="9" fill="#6b6b6b">rémora / requin</text>
+      </g>
+
+      <!-- Parasitisme : +- -->
+      <g transform="translate(420, 55)">
+        <rect x="0" y="0" width="160" height="100" fill="#fbf3e3" stroke="#b7791f" stroke-width="2" rx="6"/>
+        <text x="80" y="22" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="bold" fill="#b7791f">PARASITISME</text>
+        <text x="80" y="50" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="22" font-weight="bold" fill="#b7791f">+ / −</text>
+        <text x="80" y="72" text-anchor="middle" font-family="Georgia" font-size="10" font-style="italic" fill="#1a1a1a">hôte VIVANT</text>
+        <text x="80" y="88" text-anchor="middle" font-family="Georgia" font-size="9" fill="#6b6b6b">ténia / humain</text>
+      </g>
+
+      <!-- Prédation : +- -->
+      <g transform="translate(60, 175)">
+        <rect x="0" y="0" width="160" height="100" fill="#fef0f1" stroke="#c1272d" stroke-width="2" rx="6"/>
+        <text x="80" y="22" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="bold" fill="#c1272d">PRÉDATION</text>
+        <text x="80" y="50" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="22" font-weight="bold" fill="#c1272d">+ / −</text>
+        <text x="80" y="72" text-anchor="middle" font-family="Georgia" font-size="10" font-style="italic" fill="#1a1a1a">proie TUÉE</text>
+        <text x="80" y="88" text-anchor="middle" font-family="Georgia" font-size="9" fill="#6b6b6b">lion / gazelle</text>
+      </g>
+
+      <!-- Compétition : -- -->
+      <g transform="translate(240, 175)">
+        <rect x="0" y="0" width="160" height="100" fill="#fef0f1" stroke="#c1272d" stroke-width="2" rx="6"/>
+        <text x="80" y="22" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="bold" fill="#c1272d">COMPÉTITION</text>
+        <text x="80" y="50" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="22" font-weight="bold" fill="#c1272d">− / −</text>
+        <text x="80" y="72" text-anchor="middle" font-family="Georgia" font-size="10" font-style="italic" fill="#1a1a1a">les 2 perdent</text>
+        <text x="80" y="88" text-anchor="middle" font-family="Georgia" font-size="9" fill="#6b6b6b">2 plantes pour 1 sol</text>
+      </g>
+
+      <!-- Amensalisme : 0- -->
+      <g transform="translate(420, 175)">
+        <rect x="0" y="0" width="160" height="100" fill="#f5f3ec" stroke="#6b6b6b" stroke-width="2" rx="6"/>
+        <text x="80" y="22" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="bold" fill="#6b6b6b">AMENSALISME</text>
+        <text x="80" y="50" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="22" font-weight="bold" fill="#6b6b6b">0 / −</text>
+        <text x="80" y="72" text-anchor="middle" font-family="Georgia" font-size="10" font-style="italic" fill="#1a1a1a">1 indifférent, 1 lésé</text>
+        <text x="80" y="88" text-anchor="middle" font-family="Georgia" font-size="9" fill="#6b6b6b">noyer (juglone) / herbes</text>
+      </g>
+
+      <!-- Neutralisme : 00 -->
+      <g transform="translate(600, 175)">
+        <rect x="0" y="0" width="100" height="100" fill="#f5f3ec" stroke="#d8d4c7" stroke-width="2" rx="6"/>
+        <text x="50" y="22" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="bold" fill="#6b6b6b">NEUTRALISME</text>
+        <text x="50" y="50" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="22" font-weight="bold" fill="#6b6b6b">0 / 0</text>
+        <text x="50" y="72" text-anchor="middle" font-family="Georgia" font-size="10" font-style="italic" fill="#1a1a1a">aucune</text>
+        <text x="50" y="88" text-anchor="middle" font-family="Georgia" font-size="9" fill="#6b6b6b">interaction</text>
+      </g>
+
+      <text x="360" y="305" text-anchor="middle" font-family="Georgia" font-size="11" font-style="italic" fill="#6b6b6b">3 « gagnant-gagnant » ou neutres (haut), 4 « avec perdant » (bas).</text>
+    </svg>
+    <p class="schema-caption">Vue cartographique des 7 relations à connaître par cœur.</p>
+  </div>
+
+  <h3 class="subsection-title">Tableau de référence (à savoir par cœur)</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Relation</th>
+        <th class="center" style="width:14%;">Symboles</th>
+        <th>Description</th>
+        <th>Exemple type</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="rel-mutu">
+        <td><strong>Mutualisme</strong> (= symbiose au sens ARES)</td>
+        <td class="symbol">+ / +</td>
+        <td>Les deux espèces tirent un bénéfice. Souvent obligatoire ; chacune ne peut survivre sans l'autre.</td>
+        <td>Abeille (nourriture) ↔ fleur (pollinisation). Lichen (algue + champignon). Mycorhizes (champignon + racines).</td>
+      </tr>
+      <tr class="rel-comm">
+        <td><strong>Commensalisme</strong></td>
+        <td class="symbol">+ / 0</td>
+        <td>L'un bénéficie, l'autre n'est ni aidé ni lésé.</td>
+        <td>Rémora (transport gratuit, restes) ↔ requin (indifférent). Borrelia ↔ tique avant infection humaine. Pic-bœuf et grands herbivores (parfois mutualisme).</td>
+      </tr>
+      <tr class="rel-paras">
+        <td><strong>Parasitisme</strong></td>
+        <td class="symbol">+ / −</td>
+        <td>L'un bénéficie aux dépens de l'autre, qui est <strong>maintenu vivant</strong>. Relation durable.</td>
+        <td>Ténia ↔ humain. Plasmodium ↔ humain (paludisme). Tique ↔ chien. Gui ↔ pommier.</td>
+      </tr>
+      <tr class="rel-pred">
+        <td><strong>Prédation</strong></td>
+        <td class="symbol">+ / −</td>
+        <td>L'un tire bénéfice en <strong>tuant</strong> l'autre rapidement. Relation ponctuelle.</td>
+        <td>Lion ↔ gazelle. Coccinelle ↔ puceron. Hérisson ↔ lombric.</td>
+      </tr>
+      <tr class="rel-comp">
+        <td><strong>Compétition</strong></td>
+        <td class="symbol">− / −</td>
+        <td>Les deux espèces se disputent une même ressource limitée (eau, lumière, partenaires…) → toutes deux pénalisées.</td>
+        <td>Deux espèces de plantes sur le même sol. Lions et hyènes pour les charognes.</td>
+      </tr>
+      <tr class="rel-amen">
+        <td><strong>Amensalisme</strong></td>
+        <td class="symbol">0 / −</td>
+        <td>L'une est lésée, l'autre n'a ni avantage ni inconvénient. Souvent par <em>libération de toxines</em>.</td>
+        <td>Noyer (sécrète la juglone) inhibe les plantes alentour. Penicillium (libère pénicilline) tue bactéries autour.</td>
+      </tr>
+      <tr class="rel-neutre">
+        <td><strong>Neutralisme</strong></td>
+        <td class="symbol">0 / 0</td>
+        <td>Aucune interaction notable entre deux espèces partageant le même milieu.</td>
+        <td>Tigre et fourmi dans la même forêt — pas d'interaction directe.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="mnemo">
+    <span class="label">🧠 Mnémo de classement</span>
+    Pose-toi <em>2 questions</em> dans l'ordre :<br>
+    <strong>1. Y a-t-il un perdant ?</strong> → si non : mutualisme (++) ou commensalisme (+0) ou neutralisme (00).<br>
+    <strong>2. Si oui, est-ce un seul ou les deux ?</strong> → un seul : parasitisme/prédation/amensalisme. Les deux : compétition (−−).<br>
+    Et pour parasitisme vs prédation : <strong>« VICTIME VIVANTE = PARASITE ; VICTIME MORTE = PRÉDATEUR »</strong>.
+  </div>
+
+  <h3 class="subsection-title">Cas-école : la maladie de Lyme (Q5-2024)</h3>
+
+  <p>La maladie de Lyme est causée par la bactérie <em>Borrelia burgdorferi</em>, transmise par la <strong>tique Ixodes</strong>. Trois relations différentes coexistent dans cette histoire :</p>
+
+  <ul>
+    <li><strong>Tique ↔ humain</strong> = <strong>parasitisme</strong> (+/−). La tique se nourrit de sang, l'humain est lésé (perte de sang + risque infectieux).</li>
+    <li><strong>Borrelia ↔ tique</strong> = <strong>commensalisme</strong> (+/0). La bactérie utilise la tique comme vecteur sans lui nuire ; la tique n'est ni aidée ni gênée.</li>
+    <li><strong>Borrelia ↔ humain</strong> = <strong>parasitisme</strong> (+/−). La bactérie se développe dans les tissus humains et provoque la maladie.</li>
+  </ul>
+
+  <div class="piege">
+    <span class="label">⚠️ Piège (Q5-2024)</span>
+    Beaucoup d'étudiants classent <em>Borrelia ↔ tique</em> comme du parasitisme par réflexe « bactérie = parasite ». <strong>Faux</strong> : Borrelia ne nuit pas à la tique. C'est un <strong>commensalisme</strong>. Toujours analyser <em>chaque couple d'espèces séparément</em>.
+  </div>
+
+  <p style="font-size:13px; color:var(--muted);"><em>Note vocabulaire : le mot « <strong>symbiose</strong> » est utilisé en deux sens. (1) Sens strict : <em>toute</em> association durable de deux espèces, qu'elle soit mutualiste, commensale ou parasitaire. (2) Sens courant ARES : synonyme de mutualisme. Pour l'examen, traite « symbiose » et « mutualisme » comme équivalents.</em></p>
+
+  <div class="auto-quiz">
+    <strong>Auto-quiz §3</strong> · 1) Symboles du commensalisme ? — 2) Lion et gazelle = ? — 3) Lichen (algue + champignon) = ? — 4) Borrelia dans une tique = ?
+    <br><em>Réponses : 1) +/0 — 2) prédation — 3) mutualisme — 4) commensalisme.</em>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 4. NICHE ÉCOLOGIQUE                                           -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 4 · Le concept central</div>
+  <h2 class="section-title">Niche écologique et exclusion compétitive</h2>
+
+  <h3 class="subsection-title">Définition</h3>
+
+  <p>La <strong>niche écologique</strong> d'une espèce est l'ensemble des <strong>conditions et ressources</strong> qu'elle utilise dans un écosystème : où elle vit (habitat), ce qu'elle mange, ses partenaires, ses prédateurs, son rythme d'activité, sa température optimale, etc. C'est sa <em>« profession »</em> écologique.</p>
+
+  <p>À ne pas confondre avec l'<strong>habitat</strong> qui est seulement <em>le lieu</em> où l'espèce vit. Analogie : l'habitat est l'<em>adresse</em>, la niche est le <em>métier</em>.</p>
+
+  <h3 class="subsection-title">Le principe de Gause (1934) — exclusion compétitive</h3>
+
+  <p>Le biologiste russe Gause a démontré expérimentalement (avec deux espèces de paramécies) que <strong>deux espèces qui occupent exactement la même niche écologique ne peuvent pas coexister durablement</strong>. À long terme :</p>
+
+  <ul>
+    <li>L'espèce <em>la plus efficace</em> pour exploiter la ressource l'emporte (élimine l'autre).</li>
+    <li>OU bien les deux espèces <em>divergent</em> (différenciation de niches) et se spécialisent sur des sous-niches.</li>
+  </ul>
+
+  <div class="mnemo">
+    <span class="label">🧠 Mnémo Gause</span>
+    <strong>« NICHES IDENTIQUES = COMPÉTITION = EXCLUSION (ou DIVERGENCE) »</strong> — deux espèces ne peuvent pas faire le même métier au même endroit indéfiniment.
+  </div>
+
+  <div class="pont-C1">
+    <span class="label">🌉 Pont vers C1 (intra-Module C)</span>
+    L'exclusion compétitive est une <strong>pression de sélection naturelle</strong> très puissante (cf. cours C1). Elle pousse les populations à diverger pour exploiter des sous-niches différentes — c'est l'un des moteurs de la <strong>spéciation</strong>. Exemple emblématique : les <strong>pinsons des Galápagos</strong> de Darwin, dont les becs se sont spécialisés (graines dures, insectes, fruits…) pour éviter la compétition directe.
+  </div>
+
+  <h3 class="subsection-title">Espèces invasives (espèces exotiques envahissantes — EEE)</h3>
+
+  <p>Une <strong>espèce invasive</strong> est une espèce introduite hors de son aire de répartition naturelle qui s'établit, prolifère et <strong>évince les espèces locales</strong>. C'est la <strong>3ᵉ cause d'extinction mondiale</strong> selon l'UICN, après la destruction d'habitats et le changement climatique.</p>
+
+  <p>Mécanisme principal : <strong>l'EEE entre en compétition avec les espèces indigènes</strong> pour les mêmes ressources, et elle gagne souvent car elle n'a pas de prédateurs locaux ni de pathogènes adaptés. Application directe du principe de Gause.</p>
+
+  <p>Exemples notables : <em>frelon asiatique</em> (Vespa velutina) en Europe, <em>écrevisse de Louisiane</em>, <em>renouée du Japon</em>, <em>jussie</em>, <em>perche du Nil</em> dans le lac Victoria…</p>
+
+  <div class="piege">
+    <span class="label">⚠️ Piège (Q4-2025)</span>
+    Une espèce invasive n'est pas forcément <em>toxique</em> ou <em>dangereuse</em>. Son impact passe avant tout par la <strong>compétition pour les ressources</strong>, et non par la toxicité. Inversement, une espèce <em>toxique</em> n'est pas forcément invasive (l'érable sycomore est toxique pour les chevaux mais reste indigène en Europe).
+  </div>
+
+  <div class="auto-quiz">
+    <strong>Auto-quiz §4</strong> · 1) Habitat ou niche : « la grenouille vit dans la mare » ? — 2) Que dit le principe de Gause ? — 3) Mécanisme principal de l'invasion biologique ?
+    <br><em>Réponses : 1) habitat (le lieu) — 2) deux espèces aux niches identiques ne coexistent pas durablement — 3) compétition pour les ressources.</em>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 5. CHAÎNES TROPHIQUES ET FLUX D'ÉNERGIE                       -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 5 · L'énergie circule, la matière recycle</div>
+  <h2 class="section-title">Chaînes trophiques et flux d'énergie</h2>
+
+  <p>Dans tout écosystème, deux flux coexistent : un flux d'<strong>énergie</strong> qui circule à sens unique (perdue à chaque étape sous forme de chaleur), et un flux de <strong>matière</strong> qui boucle (cycles biogéochimiques).</p>
+
+  <h3 class="subsection-title">Les 3 niveaux trophiques fondamentaux</h3>
+
+  <div class="schema-wrap">
+    <svg viewBox="0 0 720 280" xmlns="http://www.w3.org/2000/svg" style="max-width:100%; height:auto;">
+      <!-- Soleil -->
+      <circle cx="60" cy="60" r="22" fill="#fbe5b8" stroke="#b7791f" stroke-width="2"/>
+      <text x="60" y="65" text-anchor="middle" font-size="22">☀️</text>
+      <text x="60" y="98" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#6b6b6b">énergie</text>
+
+      <!-- Producteurs -->
+      <path d="M 88 70 L 145 90" stroke="#b7791f" stroke-width="2" fill="none" marker-end="url(#arrowProd)"/>
+      <rect x="150" y="60" width="120" height="80" fill="#eaf3ec" stroke="#2f7a3f" stroke-width="2" rx="4"/>
+      <text x="210" y="82" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="bold" fill="#2f7a3f">PRODUCTEURS</text>
+      <text x="210" y="100" text-anchor="middle" font-family="Georgia" font-size="11" fill="#1a1a1a">autotrophes</text>
+      <text x="210" y="116" text-anchor="middle" font-family="Georgia" font-size="10" font-style="italic" fill="#6b6b6b">plantes vertes,</text>
+      <text x="210" y="130" text-anchor="middle" font-family="Georgia" font-size="10" font-style="italic" fill="#6b6b6b">algues</text>
+
+      <!-- Cons primaires -->
+      <path d="M 275 100 L 320 100" stroke="#1a1a1a" stroke-width="2" fill="none" marker-end="url(#arrowEnergy)"/>
+      <rect x="325" y="60" width="120" height="80" fill="#fef0f1" stroke="#c1272d" stroke-width="2" rx="4"/>
+      <text x="385" y="82" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="bold" fill="#c1272d">CONSOMMATEURS</text>
+      <text x="385" y="100" text-anchor="middle" font-family="Georgia" font-size="11" fill="#1a1a1a">hétérotrophes</text>
+      <text x="385" y="116" text-anchor="middle" font-family="Georgia" font-size="10" font-style="italic" fill="#6b6b6b">herbivores → carnivores</text>
+      <text x="385" y="130" text-anchor="middle" font-family="Georgia" font-size="10" font-style="italic" fill="#6b6b6b">(C1, C2, C3…)</text>
+
+      <!-- Décomposeurs -->
+      <path d="M 450 100 L 495 100" stroke="#1a1a1a" stroke-width="2" fill="none" marker-end="url(#arrowEnergy)"/>
+      <rect x="500" y="60" width="160" height="80" fill="#f5f3ec" stroke="#6b6b6b" stroke-width="2" rx="4"/>
+      <text x="580" y="82" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="bold" fill="#6b6b6b">DÉCOMPOSEURS</text>
+      <text x="580" y="100" text-anchor="middle" font-family="Georgia" font-size="11" fill="#1a1a1a">saprophytes</text>
+      <text x="580" y="116" text-anchor="middle" font-family="Georgia" font-size="10" font-style="italic" fill="#6b6b6b">champignons,</text>
+      <text x="580" y="130" text-anchor="middle" font-family="Georgia" font-size="10" font-style="italic" fill="#6b6b6b">bactéries du sol</text>
+
+      <!-- Recyclage matière (boucle vers producteurs) -->
+      <path d="M 580 145 Q 580 220, 400 220 Q 210 220, 210 145" stroke="#2f7a3f" stroke-width="2" fill="none" stroke-dasharray="6 4" marker-end="url(#arrowMatiere)"/>
+      <text x="395" y="240" text-anchor="middle" font-family="Georgia" font-size="11" fill="#2f7a3f" font-style="italic" font-weight="bold">recyclage de la matière minérale</text>
+      <text x="395" y="255" text-anchor="middle" font-family="Georgia" font-size="10" fill="#6b6b6b" font-style="italic">(NO₃⁻, NH₄⁺, CO₂…)</text>
+
+      <!-- Légende énergie -->
+      <text x="335" y="42" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#6b6b6b">flux d'énergie →</text>
+      <text x="335" y="22" text-anchor="middle" font-family="Georgia" font-size="9" font-style="italic" fill="#6b6b6b">(sens unique, perdue en chaleur à chaque étape)</text>
+
+      <defs>
+        <marker id="arrowProd" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+          <polygon points="0 0, 10 5, 0 10" fill="#b7791f"/>
+        </marker>
+        <marker id="arrowEnergy" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+          <polygon points="0 0, 10 5, 0 10" fill="#1a1a1a"/>
+        </marker>
+        <marker id="arrowMatiere" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+          <polygon points="0 0, 10 5, 0 10" fill="#2f7a3f"/>
+        </marker>
+      </defs>
+    </svg>
+    <p class="schema-caption">Énergie : flux unidirectionnel (soleil → producteurs → consommateurs → décomposeurs, dissipée). Matière : cycle fermé (décomposeurs → producteurs).</p>
+  </div>
+
+  <h3 class="subsection-title">Pourquoi les chaînes ont rarement plus de 4-5 niveaux ?</h3>
+
+  <p>À chaque passage entre deux niveaux trophiques, environ <strong>90 % de l'énergie est perdue</strong> (respiration, chaleur, déchets non assimilés). Seuls ~10 % de l'énergie d'un niveau passe au suivant. C'est la <strong>règle écologique des 10 %</strong>. Au-delà de 4-5 niveaux, il n'y a plus assez d'énergie pour soutenir une population.</p>
+
+  <p>Conséquence : les <strong>pyramides écologiques</strong> (de biomasse, d'énergie) sont quasi toujours <em>décroissantes</em> du bas vers le haut. Il faut beaucoup d'herbe pour nourrir une vache, et beaucoup de vaches pour nourrir un humain.</p>
+
+  <h3 class="subsection-title">Exemple de chaîne trophique simple</h3>
+
+  <p style="background:var(--code-bg); padding:14px 18px; border-radius:6px; font-family:'JetBrains Mono', monospace; font-size:14px;">
+    Herbe (producteur) → Lapin (C1, herbivore) → Renard (C2, carnivore) → Aigle (C3, super-prédateur) → [Champignons, bactéries — décomposeurs]
+  </p>
+
+  <p>Les <strong>réseaux trophiques</strong> réels sont bien plus complexes : un même organisme peut occuper plusieurs niveaux (omnivore comme l'humain), et chaque niveau comporte de multiples espèces interconnectées.</p>
+
+  <div class="mnemo">
+    <span class="label">🧠 Mnémo écosystème</span>
+    <strong>« AUTO + HÉTÉRO + DÉCOMPO »</strong> — les 3 grands rôles : producteurs (autotrophes), consommateurs (hétérotrophes), décomposeurs (saprophytes). Sans décomposeurs, l'écosystème s'asphyxie sous les déchets.
+  </div>
+
+  <div class="auto-quiz">
+    <strong>Auto-quiz §5</strong> · 1) L'énergie circule en cycle ou en flux unidirectionnel ? — 2) La matière, elle ? — 3) Pourquoi pas de 8ᵉ niveau trophique ?
+    <br><em>Réponses : 1) flux unidirectionnel — 2) cycle (recyclée par les décomposeurs) — 3) règle des 10 % : trop peu d'énergie disponible.</em>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 6. CYCLES BIOGÉOCHIMIQUES                                     -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 6 · Le recyclage de la matière</div>
+  <h2 class="section-title">Cycles biogéochimiques : carbone et azote</h2>
+
+  <p>La matière (atomes de C, N, O, P, etc.) <strong>circule en boucles fermées</strong> entre les compartiments biotiques (vivants) et abiotiques (sol, eau, atmosphère) de la biosphère. Deux cycles particulièrement testés en ARES : <strong>carbone</strong> et <strong>azote</strong>.</p>
+
+  <h3 class="subsection-title">Cycle du carbone (vue simplifiée)</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Étape</th>
+        <th>Mécanisme</th>
+        <th>Acteurs</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Fixation du CO₂</strong> (atmosphère → vivant)</td>
+        <td>Photosynthèse : 6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂</td>
+        <td>Plantes, algues, cyanobactéries</td>
+      </tr>
+      <tr>
+        <td><strong>Transfert</strong> dans la chaîne trophique</td>
+        <td>Ingestion (consommateurs)</td>
+        <td>Herbivores, carnivores</td>
+      </tr>
+      <tr>
+        <td><strong>Restitution</strong> du CO₂</td>
+        <td>Respiration cellulaire : C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O + ATP</td>
+        <td>Tous les êtres vivants (24h/24)</td>
+      </tr>
+      <tr>
+        <td><strong>Décomposition</strong></td>
+        <td>Minéralisation de la matière organique morte</td>
+        <td>Champignons, bactéries</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 class="subsection-title">Cycle de l'azote — particularité majeure</h3>
+
+  <p>L'atmosphère est composée à <strong>78 % de N₂</strong> (diazote), mais cette molécule très stable (triple liaison) est <strong>inutilisable directement par la plupart des organismes</strong>. Il faut d'abord la <strong>fixer</strong> (la transformer en NH₃ ou NO₃⁻).</p>
+
+  <div class="pont-A">
+    <span class="label">🌉 Pont vers A1 et A8 (Q7-2022, Q22-2022)</span>
+    <strong>La fixation de l'azote atmosphérique (N₂ → NH₃) est une capacité EXCLUSIVE de certaines bactéries</strong>, grâce à l'enzyme <em>nitrogénase</em>. Les plantes ne fixent <em>pas</em> le N₂ directement — elles l'<strong>absorbent</strong> sous forme de nitrates (NO₃⁻) ou d'ammonium (NH₄⁺) déjà fixés par les bactéries. Les animaux récupèrent leur azote en mangeant des plantes ou d'autres animaux. Sans bactéries fixatrices (Rhizobium, cyanobactéries), aucun écosystème terrestre ne fonctionnerait.
+  </div>
+
+  <p>Les principales étapes :</p>
+  <ul>
+    <li><strong>Fixation</strong> — bactéries spécialisées (<em>Rhizobium</em> dans les nodules des légumineuses, cyanobactéries) : N₂ → NH₃.</li>
+    <li><strong>Nitrification</strong> — bactéries du sol : NH₃ → NO₂⁻ → NO₃⁻ (forme assimilable par les plantes).</li>
+    <li><strong>Assimilation</strong> — plantes absorbent NO₃⁻ et NH₄⁺ → synthèse d'acides aminés et protéines.</li>
+    <li><strong>Décomposition</strong> — décomposeurs : matière organique morte → NH₃ (ammonification).</li>
+    <li><strong>Dénitrification</strong> — bactéries anaérobies : NO₃⁻ → N₂ atmosphérique (boucle fermée).</li>
+  </ul>
+
+  <div class="mnemo">
+    <span class="label">🧠 Mnémo azote</span>
+    <strong>« AZOTE = AFFAIRE DE BACTÉRIES »</strong> — seules les bactéries fixent N₂. Les plantes l'absorbent sous forme de nitrates. C'est pourquoi l'agriculture utilise les engrais azotés ou la rotation avec des légumineuses.
+  </div>
+
+  <div class="piege">
+    <span class="label">⚠️ Piège classique (Q22-2022)</span>
+    « Les chloroplastes peuvent fixer l'azote atmosphérique. » → <strong>FAUX</strong>. Les chloroplastes fixent le <em>carbone</em> (CO₂ via le cycle de Calvin), pas l'azote. La fixation de N₂ exige la <em>nitrogénase</em>, enzyme bactérienne. Confusion fréquente entre fixation du C et fixation du N.
+  </div>
+
+  <div class="auto-quiz">
+    <strong>Auto-quiz §6</strong> · 1) Qui fixe le N₂ atmosphérique ? — 2) Sous quelle forme les plantes absorbent-elles l'azote ? — 3) Le chloroplaste fixe le carbone ou l'azote ?
+    <br><em>Réponses : 1) certaines bactéries (Rhizobium, cyanobactéries) — 2) NO₃⁻ ou NH₄⁺ — 3) le carbone (CO₂).</em>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 7. EMPREINTE ÉCOLOGIQUE                                       -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 7 · Le concept éco-citoyen testé en ARES</div>
+  <h2 class="section-title">Empreinte écologique</h2>
+
+  <p>L'<strong>empreinte écologique</strong> (Mathis Wackernagel, 1990s) est la <strong>superficie biologiquement productive</strong> nécessaire pour fournir les ressources consommées par une population et absorber ses déchets.</p>
+
+  <p>Unité : <strong>hectares globaux (gha)</strong>. C'est une <strong>SURFACE</strong>, pas une émission ni une durée.</p>
+
+  <h3 class="subsection-title">Concepts apparentés à ne pas confondre (Q1-2023)</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Concept</th>
+        <th>Ce que ça mesure</th>
+        <th>Unité</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr style="background: rgba(47, 122, 63, 0.06);">
+        <td><strong>Empreinte écologique</strong></td>
+        <td>Surface productive nécessaire pour soutenir un mode de vie</td>
+        <td><strong>hectares globaux</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Empreinte carbone</strong></td>
+        <td>Quantité de CO₂ équivalent émise (sous-composante de l'empreinte écologique)</td>
+        <td>tonnes de CO₂eq</td>
+      </tr>
+      <tr>
+        <td><strong>Biocapacité</strong></td>
+        <td>Surface productive <em>disponible</em> sur la planète (offre)</td>
+        <td>hectares globaux</td>
+      </tr>
+      <tr>
+        <td><strong>Jour du dépassement</strong> (Earth Overshoot Day)</td>
+        <td>Date à laquelle l'humanité a consommé toutes les ressources de l'année</td>
+        <td>une date</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>Quand l'<strong>empreinte écologique</strong> mondiale dépasse la <strong>biocapacité</strong> de la planète (cas depuis 1971), on parle de <em>dépassement écologique</em>.</p>
+
+  <div class="mnemo">
+    <span class="label">🧠 Mnémo</span>
+    <strong>« EMPREINTE = SURFACE en hectares globaux »</strong> — pas une émission de CO₂, pas un délai en jours.
+  </div>
+
+  <div class="piege">
+    <span class="label">⚠️ Piège (Q1-2023)</span>
+    Trois distracteurs classiques pour ce concept :
+    <ul>
+      <li>« quantité de CO₂ émise » → <strong>empreinte carbone</strong>, pas écologique (mais ça en fait partie).</li>
+      <li>« quantité de ressources consommées » → c'est ce que mesure l'empreinte, mais elle l'<em>exprime</em> en surface.</li>
+      <li>« nombre de jours avant épuisement » → <strong>jour du dépassement</strong>, concept différent.</li>
+    </ul>
+    Toujours retenir : <strong>l'empreinte est une CONVERSION en SURFACE</strong>.
+  </div>
+
+  <div class="auto-quiz">
+    <strong>Auto-quiz §7</strong> · 1) Unité de l'empreinte écologique ? — 2) Différence empreinte écologique / empreinte carbone ? — 3) Que se passe-t-il quand empreinte > biocapacité ?
+    <br><em>Réponses : 1) hectares globaux (surface) — 2) carbone = CO₂ uniquement, écologique = toutes ressources convertes en surface — 3) dépassement écologique.</em>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 8. SYNTHÈSE                                                  -->
+<!-- ============================================================ -->
+<div class="synthese">
+  <h4>📌 Synthèse — Les 12 points à retenir</h4>
+  <ul>
+    <li><strong>Niveaux d'organisation</strong> : individu → population → communauté (= biocénose) → écosystème → biome → biosphère.</li>
+    <li><strong>Écosystème = biocénose + biotope + interactions</strong>. <strong>Biosphère = la PARTIE de la Terre où la vie existe</strong>, pas l'atmosphère.</li>
+    <li><strong>Autotrophes (producteurs)</strong> = fixent le CO₂. <strong>Hétérotrophes</strong> = mangent du vivant ou du mort.</li>
+    <li><strong>3 hétérotrophes</strong> : prédateurs (tuent), parasites (gardent vivant), saprophytes (matière morte).</li>
+    <li><strong>7 relations interspécifiques</strong> : mutualisme (++), commensalisme (+0), parasitisme (+−), prédation (+−), compétition (−−), amensalisme (0−), neutralisme (00).</li>
+    <li><strong>Discriminant parasite/prédateur</strong> : « <strong>victime vivante = parasite ; victime morte = prédateur</strong> ».</li>
+    <li><strong>Niche écologique</strong> = ensemble des conditions et ressources utilisées (≠ habitat = lieu).</li>
+    <li><strong>Principe de Gause</strong> : 2 niches identiques → exclusion compétitive ou divergence.</li>
+    <li><strong>Espèces invasives</strong> = 3ᵉ cause d'extinction. Mécanisme = compétition (pas forcément toxicité).</li>
+    <li><strong>Énergie</strong> = flux unidirectionnel (soleil → producteurs → … → chaleur). <strong>Matière</strong> = cycle (recyclage par décomposeurs).</li>
+    <li><strong>Règle des 10 %</strong> : 90 % de l'énergie perdue à chaque niveau trophique → max 4-5 niveaux.</li>
+    <li><strong>Fixation N₂ = bactéries SEULES</strong> (Rhizobium, cyanobactéries). Plantes absorbent NO₃⁻ ou NH₄⁺. <strong>Empreinte écologique = SURFACE en gha</strong>.</li>
+  </ul>
+</div>
+
+<!-- ============================================================ -->
+<!-- 9. QCM                                                       -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 8 · Validation</div>
+  <h2 class="section-title">QCM d'application</h2>
+
+  <h3 class="subsection-title">Questions ARES de référence (à refaire impérativement)</h3>
+  <div>
+    <span class="qcm-pill">Q4-2022 (biosphère)</span>
+    <span class="qcm-pill">Q7-2022 (azote = bactéries)</span>
+    <span class="qcm-pill">Q13-2022 (saprophyte)</span>
+    <span class="qcm-pill">Q16-2022 (parasite rhysse)</span>
+    <span class="qcm-pill">Q22-2022 (chloroplaste pas N₂)</span>
+    <span class="qcm-pill">Q1-2023 (empreinte écologique)</span>
+    <span class="qcm-pill">Q5-2024 (Lyme commensalisme)</span>
+    <span class="qcm-pill">Q4-2025 (espèces invasives)</span>
+  </div>
+  <p style="margin-top:12px; font-size:14px;">→ Tu peux me demander la correction détaillée d'une question précise (ex : « explique-moi Q5-2024 »).</p>
+
+  <h3 class="subsection-title">QCM nouveaux (rédigés sur le modèle ARES)</h3>
+
+  <!-- QCM 1 -->
+  <div class="qcm">
+    <div class="qcm-header">QCM C2-N1 · ⭐⭐⭐</div>
+    <p class="qcm-question">Le poisson rémora se fixe sur le ventre d'un requin grâce à une ventouse dorsale. Il se nourrit des restes de proies que le requin laisse s'échapper et bénéficie d'un transport gratuit. Le requin n'est ni gêné ni aidé par sa présence. Comment qualifier cette relation ?</p>
+    <ol class="qcm-options">
+      <li>Mutualisme.</li>
+      <li>Commensalisme.</li>
+      <li>Parasitisme.</li>
+      <li>Prédation.</li>
+    </ol>
+    <div class="qcm-answer">
+      <strong>Réponse : B — Commensalisme (+/0).</strong>
+      Le rémora gagne (nourriture + transport), le requin n'est ni aidé ni lésé → +/0 = commensalisme.
+      A faux : pour le mutualisme (+/+), il faudrait que le requin aussi y gagne (ex. nettoyage des parasites — ce qui n'est PAS le cas du rémora).
+      C faux : pas de préjudice pour le requin → pas parasitisme.
+      D faux : pas de mise à mort.
+      <em>Mémoriser : rémora/requin = exemple-école du commensalisme.</em>
+    </div>
+  </div>
+
+  <!-- QCM 2 -->
+  <div class="qcm">
+    <div class="qcm-header">QCM C2-N2 · ⭐⭐⭐⭐</div>
+    <p class="qcm-question">On observe expérimentalement deux espèces de paramécies (<em>Paramecium aurelia</em> et <em>Paramecium caudatum</em>) cultivées dans un même milieu avec une seule source de nourriture. Au bout de 16 jours, <em>P. caudatum</em> a complètement disparu tandis que <em>P. aurelia</em> prospère. Quel principe écologique illustre le mieux cette observation ?</p>
+    <ol class="qcm-options">
+      <li>Sélection naturelle de <em>P. aurelia</em> par mutation favorable.</li>
+      <li>Parasitisme de <em>P. aurelia</em> sur <em>P. caudatum</em>.</li>
+      <li>Principe d'exclusion compétitive (Gause).</li>
+      <li>Effet fondateur en faveur de <em>P. aurelia</em>.</li>
+    </ol>
+    <div class="qcm-answer">
+      <strong>Réponse : C — Principe d'exclusion compétitive.</strong>
+      Deux espèces partageant la même niche écologique (mêmes besoins, même ressource) ne peuvent pas coexister durablement : la plus efficace élimine l'autre par compétition. C'est exactement l'expérience historique de Gause (1934).
+      A faux : pas de mutation décrite ; la sélection naturelle agit ici, mais pas par mutation nouvelle — par <em>compétition</em> entre espèces.
+      B faux : <em>P. aurelia</em> ne se nourrit pas de <em>P. caudatum</em>, elles se concurrencent pour la même nourriture.
+      D faux : effet fondateur = phénomène de dérive génétique en petite population (cf. cours C1), rien à voir ici.
+      <em>Lien avec C1 : ce type de pression compétitive est l'un des moteurs de la spéciation par divergence de niches.</em>
+    </div>
+  </div>
+
+  <!-- QCM 3 -->
+  <div class="qcm">
+    <div class="qcm-header">QCM C2-N3 · ⭐⭐⭐⭐</div>
+    <p class="qcm-question">Concernant le cycle de l'azote dans un écosystème, laquelle des affirmations suivantes est correcte ?</p>
+    <ol class="qcm-options">
+      <li>Les plantes vertes fixent directement l'azote atmosphérique (N₂) grâce à leurs chloroplastes.</li>
+      <li>Seules certaines bactéries (par exemple <em>Rhizobium</em>) sont capables de transformer N₂ atmosphérique en NH₃ assimilable.</li>
+      <li>Les animaux herbivores fixent l'azote en mangeant les plantes.</li>
+      <li>Le cycle de l'azote ne fait pas intervenir l'atmosphère, uniquement le sol.</li>
+    </ol>
+    <div class="qcm-answer">
+      <strong>Réponse : B.</strong>
+      La fixation de N₂ atmosphérique (rupture de la triple liaison N≡N pour donner NH₃) est une réaction réservée à certaines bactéries possédant la <strong>nitrogénase</strong> : Rhizobium dans les nodules des légumineuses, cyanobactéries libres.
+      A faux : les chloroplastes fixent le <em>carbone</em> (CO₂ → glucose via cycle de Calvin), pas l'azote. Confusion classique.
+      C faux : les animaux ne <em>fixent</em> pas l'azote, ils l'<em>assimilent</em> sous forme d'acides aminés en consommant des plantes ou d'autres animaux.
+      D faux : 78 % de l'atmosphère est du N₂ — l'atmosphère est le réservoir principal du cycle.
+      <em>Pont avec A1/A7 : seul le procaryote (bactérie) a cette enzyme. Encore une « affaire de bactéries ».</em>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 10. POUR ALLER PLUS LOIN                                     -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 9 · Approfondissement</div>
+  <h2 class="section-title">Pour aller plus loin</h2>
+
+  <div class="ressources">
+    <strong>Vidéos (compatibles style visuel)</strong>
+    • <strong>Hans Bio</strong> — vidéos « Les relations interspécifiques », « Cycle du carbone », « Cycle de l'azote ». Tableaux clairs, exactement le format ARES.<br>
+    • <strong>Khan Academy</strong> — section « Ecology », notamment « Trophic levels » et « Symbiosis ».<br>
+    • <strong>Documentaire BBC « Parasites »</strong> — exemples vivants de parasitisme et parasitoïdisme.<br>
+    • <strong>Crash Course Biology</strong> (YouTube, ST en anglais) — épisodes Ecology, courts et bien faits.
+  </div>
+
+  <div class="ressources" style="margin-top:14px;">
+    <strong>Lectures et fiches institutionnelles</strong>
+    • PDF UCL Bio Module C — section Écologie (référence officielle du programme).<br>
+    • <strong>INPN</strong> (Inventaire National du Patrimoine Naturel, France) — fiches sur les <em>espèces exotiques envahissantes</em>.<br>
+    • <strong>OMS</strong> — fiches sur les zoonoses et maladies à vecteur (Lyme, paludisme, dengue).<br>
+    • <strong>Global Footprint Network</strong> — calculer son empreinte écologique personnelle (footprintcalculator.org).<br>
+    • <strong>MNHN</strong> — dossiers pédagogiques sur les écosystèmes et la biodiversité.
+  </div>
+
+  <div class="ressources" style="margin-top:14px;">
+    <strong>Stratégie de révision C2 recommandée (priorité haute)</strong>
+    • <strong>Séance 1 (90 min)</strong> — Vocabulaire et relations interspécifiques. Lire ce cours (§ 1 à 3). <strong>Mémoriser le tableau des 7 relations par cœur</strong> avec un exemple pour chacune. Refaire le tableau de tête à la fin de la séance.<br>
+    • <strong>Séance 2 (60 min)</strong> — Niches, chaînes trophiques, cycles, empreinte (§ 4 à 7). Tracer un schéma d'écosystème complet de mémoire (producteurs → consommateurs → décomposeurs).<br>
+    • <strong>Séance d'application (45 min)</strong> — Refaire les 8 QCM ARES de référence + les 3 QCM nouveaux ci-dessus. Chronométrer 60 s/Q. Sur les questions où tu hésites, identifier le piège exact.<br>
+    • <strong>Révision J+10</strong> — Auto-quiz oral des 7 relations interspécifiques (1 exemple à donner pour chacune, en moins de 30 s par relation). Relire les pièges « Lyme », « champignon de Paris », « rhysse persuasoria », « empreinte écologique ».
+  </div>
+</section>
+
+<hr class="fancy">
+
+<p style="text-align:center; color:var(--muted); font-size:13px; margin-top:30px;">
+  <em>Cours C2 · Écologie — Coach pédagogique ARES Bio 2026<br>
+  Sources : PDFs UCL Bio Module C, rapport stratégique 2022–2025, BDD QCM ARES.<br>
+  Ressources externes citées : Hans Bio, Khan Academy, BBC, Crash Course Biology, MNHN, INPN, OMS, Global Footprint Network.</em>
+</p>
+
+</div>
+</body>
+</html>

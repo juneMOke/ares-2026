@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cours C1 · Évolution</title>
+<style>
+  :root {
+    --bg: #fafaf7;
+    --text: #1a1a1a;
+    --muted: #6b6b6b;
+    --accent: #2f7a3f;          /* vert — principal Module C */
+    --accent-2: #2c5282;        /* bleu — pont Module B / sous-titres */
+    --accent-A: #c1272d;        /* rouge — pont Module A */
+    --warn: #b7791f;            /* orange — pièges */
+    --light: #f0ede4;
+    --code-bg: #f5f3ec;
+    --border: #d8d4c7;
+    --module-C: #2f7a3f;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Charter', 'Iowan Old Style', Georgia, serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    font-size: 16px;
+  }
+  .page-wrap {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 56px 40px 80px;
+  }
+
+  /* HEADER */
+  .cover {
+    border-top: 4px solid var(--accent);
+    border-bottom: 1px solid var(--border);
+    padding: 32px 0 28px;
+    margin-bottom: 40px;
+  }
+  .cover-meta {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', 'SF Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 18px;
+  }
+  .cover h1 {
+    font-size: 42px;
+    line-height: 1.1;
+    margin: 0 0 8px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .cover h1 em {
+    color: var(--accent);
+    font-style: italic;
+  }
+  .cover-sub {
+    font-size: 17px;
+    color: var(--muted);
+    font-style: italic;
+    margin: 8px 0 18px;
+  }
+  .tag {
+    display: inline-block;
+    padding: 3px 10px;
+    background: var(--module-C);
+    color: white;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: 3px;
+    margin-right: 8px;
+  }
+  .tag.priority { background: #1a1a1a; }
+  .tag.critical { background: var(--accent-A); }
+
+  /* SECTIONS */
+  section { margin-bottom: 48px; }
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  h2.section-title {
+    font-size: 28px;
+    font-weight: 600;
+    margin: 0 0 20px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+  h3.subsection-title {
+    font-size: 19px;
+    font-weight: 600;
+    margin: 28px 0 12px;
+    color: var(--accent-2);
+  }
+  h4.minor-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 20px 0 10px;
+    color: var(--text);
+  }
+
+  p { margin: 0 0 14px; }
+  ul, ol { padding-left: 22px; margin: 0 0 16px; }
+  li { margin-bottom: 6px; }
+  strong { font-weight: 600; }
+
+  /* OBJECTIFS / PRÉ-REQUIS */
+  .objectifs, .prerequis {
+    background: var(--light);
+    padding: 18px 24px;
+    border-radius: 6px;
+    margin-bottom: 28px;
+  }
+  .objectifs h4, .prerequis h4 {
+    margin-top: 0;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .objectifs ol { margin-bottom: 0; }
+
+  /* TABLES */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0 24px;
+    font-size: 14.5px;
+  }
+  th, td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th {
+    background: var(--code-bg);
+    font-weight: 600;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  tr:hover td { background: rgba(47, 122, 63, 0.04); }
+  td.center, th.center { text-align: center; }
+  td.num { font-family: 'JetBrains Mono', monospace; font-weight: 600; }
+  .row-darwin { background: rgba(47, 122, 63, 0.06); }
+  .row-lamarck { background: rgba(193, 39, 45, 0.05); }
+
+  /* MNEMO BOX */
+  .mnemo {
+    border-left: 4px solid var(--accent);
+    background: rgba(47, 122, 63, 0.06);
+    padding: 14px 20px;
+    margin: 20px 0;
+    border-radius: 0 4px 4px 0;
+  }
+  .mnemo .label {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .mnemo strong { color: var(--accent); }
+
+  /* PIEGE BOX */
+  .piege {
+    border-left: 4px solid var(--warn);
+    background: rgba(183, 121, 31, 0.06);
+    padding: 14px 20px;
+    margin: 20px 0;
+    border-radius: 0 4px 4px 0;
+  }
+  .piege .label {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--warn);
+    margin-bottom: 6px;
+  }
+
+  /* PONT vers A (rouge) */
+  .pont-A {
+    background: linear-gradient(90deg, rgba(47, 122, 63, 0.08), rgba(193, 39, 45, 0.08));
+    border-left: 4px solid var(--accent-A);
+    padding: 14px 20px;
+    margin: 20px 0;
+    border-radius: 0 4px 4px 0;
+  }
+  .pont-A .label {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent-A);
+    margin-bottom: 6px;
+  }
+
+  /* PONT vers B (bleu) */
+  .pont-B {
+    background: linear-gradient(90deg, rgba(47, 122, 63, 0.08), rgba(44, 82, 130, 0.08));
+    border-left: 4px solid var(--accent-2);
+    padding: 14px 20px;
+    margin: 20px 0;
+    border-radius: 0 4px 4px 0;
+  }
+  .pont-B .label {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent-2);
+    margin-bottom: 6px;
+  }
+
+  /* SYNTHESE BOX */
+  .synthese {
+    background: #1a1a1a;
+    color: #f0ede4;
+    padding: 24px 28px;
+    border-radius: 6px;
+    margin: 30px 0;
+  }
+  .synthese h4 {
+    color: #f0ede4;
+    margin-top: 0;
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    font-family: 'JetBrains Mono', monospace;
+    border-bottom: 1px solid #444;
+    padding-bottom: 8px;
+  }
+  .synthese ul { padding-left: 20px; }
+  .synthese li { margin-bottom: 8px; }
+  .synthese strong { color: #ffb05a; }
+
+  /* QCM */
+  .qcm {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 18px 22px;
+    margin: 18px 0;
+  }
+  .qcm-header {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .qcm-question {
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .qcm-options {
+    list-style: upper-alpha;
+    padding-left: 28px;
+  }
+  .qcm-options li { margin-bottom: 4px; }
+  .qcm-answer {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border);
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .qcm-answer strong { color: var(--accent); }
+
+  /* QCM PILLS */
+  .qcm-pill {
+    display: inline-block;
+    padding: 4px 11px;
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    margin: 3px 4px 3px 0;
+  }
+
+  /* SVG */
+  .schema-wrap {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 20px;
+    margin: 20px 0;
+    text-align: center;
+  }
+  .schema-caption {
+    font-size: 13px;
+    color: var(--muted);
+    font-style: italic;
+    margin-top: 10px;
+  }
+
+  /* AUTO-QUIZ */
+  .auto-quiz {
+    background: rgba(44, 82, 130, 0.05);
+    border: 1px dashed var(--accent-2);
+    padding: 14px 20px;
+    border-radius: 4px;
+    margin: 18px 0;
+    font-style: italic;
+  }
+  .auto-quiz strong {
+    font-style: normal;
+    color: var(--accent-2);
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* RESSOURCES */
+  .ressources {
+    background: var(--code-bg);
+    padding: 18px 24px;
+    border-radius: 6px;
+    font-size: 14.5px;
+  }
+  .ressources strong {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    color: var(--muted);
+  }
+
+  hr.fancy {
+    border: none;
+    text-align: center;
+    margin: 50px 0;
+    color: var(--muted);
+  }
+  hr.fancy::before { content: "❦"; font-size: 22px; }
+
+  @media (max-width: 640px) {
+    .page-wrap { padding: 32px 20px 60px; }
+    .cover h1 { font-size: 30px; }
+    h2.section-title { font-size: 22px; }
+    table { font-size: 13px; }
+    th, td { padding: 8px 6px; }
+  }
+</style>
+</head>
+<body>
+<style>
+.ares-nav{position:sticky;top:0;z-index:99999;background:rgba(255,255,255,0.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,0,0,0.09);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;}
+.ares-nav-inner{max-width:1100px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.ares-nav-home{font-weight:700;font-size:15px;color:#1F1F1D;text-decoration:none;letter-spacing:-0.01em;}
+.ares-nav-links{display:flex;gap:4px;flex-wrap:wrap;}
+.ares-nav-links a{font-size:13.5px;font-weight:600;color:#4A4A47;text-decoration:none;padding:6px 14px;border-radius:999px;transition:all .15s ease;}
+.ares-nav-links a:hover{background:rgba(0,0,0,0.06);color:#1F1F1D;}
+.ares-nav-links a.active{background:#1F1F1D;color:#fff;}
+@media (max-width:600px){.ares-nav-inner{padding:8px 16px;}.ares-nav-home{font-size:14px;}.ares-nav-links a{padding:5px 10px;font-size:12.5px;}}
+</style>
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="../../index.html">🧬 Biologie · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../../../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <a href="../../index.html">Accueil</a>
+    <a href="../../Module%20A/Th%C3%A9orie/index/Index.html">Module A</a>
+    <a href="../../Module%20B/Theorie/index.html">Module B</a>
+    <a href="../Theory/index.html" class="active">Module C</a>
+  </div>
+</div></nav>
+
+<div class="page-wrap">
+
+<!-- COUVERTURE -->
+<header class="cover">
+  <div class="cover-meta">
+    <span>Cours · Module C · Sous-thème C1</span>
+    <span>Coach ARES · Bio 2026</span>
+  </div>
+  <h1><em>Évolution</em><br>du vivant</h1>
+  <p class="cover-sub">
+    Sous-thème <strong>présent dans tous les examens 2022–2025</strong> (6 occurrences). Le module où la nuance est reine — chaque distracteur teste une distinction conceptuelle fine.
+  </p>
+  <div>
+    <span class="tag">Module C1</span>
+    <span class="tag critical">Priorité critique</span>
+  </div>
+</header>
+
+<!-- OBJECTIFS -->
+<div class="objectifs">
+  <h4>🎯 Objectifs du cours</h4>
+  <ol>
+    <li>Énoncer les <strong>3 piliers de la théorie darwinienne</strong> (variation, hérédité, sélection) et les opposer au lamarckisme.</li>
+    <li>Distinguer rigoureusement <strong>sélection naturelle</strong> (orientée) et <strong>dérive génétique</strong> (aléatoire) — distracteur n°1 de C1.</li>
+    <li>Appliquer le <strong>concept biologique de l'espèce</strong> (Mayr) à des cas concrets (mulet, hybrides).</li>
+    <li>Différencier <strong>convergence (analogie)</strong> et <strong>homologie</strong> avec exemples canoniques.</li>
+    <li>Identifier une espèce de <strong>vertébré</strong> à partir de ses caractères diagnostiques (clé dichotomique).</li>
+    <li>Replacer les grands événements de l'histoire de la vie sur une <strong>frise chronologique</strong> (Grande Oxydation, explosion cambrienne, K-T).</li>
+  </ol>
+</div>
+
+<div class="prerequis">
+  <h4>📚 Pré-requis (modules A et B déjà traités)</h4>
+  <ul style="margin-bottom:0;">
+    <li><strong>Cours A1</strong> — caractéristiques du vivant, classification (domaines, règnes), procaryotes vs eucaryotes.</li>
+    <li><strong>Cours A4</strong> — méiose et brassages génétiques (source de variabilité = matière première de l'évolution).</li>
+    <li><strong>Cours A8</strong> — mutations spontanées, antibiorésistance comme exemple ULTIME de sélection naturelle.</li>
+    <li><strong>Cours B3</strong> — fréquences alléliques en population, équilibre de Hardy-Weinberg (cadre formel).</li>
+  </ul>
+</div>
+
+<!-- ============================================================ -->
+<!-- 1. VUE D'ENSEMBLE                                             -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 1 · Vue d'ensemble</div>
+  <h2 class="section-title">Qu'est-ce que l'évolution ?</h2>
+
+  <p>L'<strong>évolution biologique</strong> est la modification, au fil des générations, des caractères héréditaires d'une population d'êtres vivants. Trois précisions cruciales :</p>
+
+  <ul>
+    <li>L'évolution s'observe à l'échelle de la <strong>population</strong>, pas de l'individu. Un individu naît avec un génotype donné et meurt avec ce même génotype — il n'évolue pas.</li>
+    <li>Elle agit sur les <strong>fréquences alléliques</strong> (proportions des allèles dans la population). C'est la définition opérationnelle utilisée en génétique des populations (cf. cours B3).</li>
+    <li>Elle se produit toujours sur <strong>plusieurs générations</strong>. Pas d'évolution en une vie.</li>
+  </ul>
+
+  <h3 class="subsection-title">Les 4 mécanismes (ou « moteurs ») de l'évolution</h3>
+
+  <p>La théorie synthétique de l'évolution (Darwin + génétique mendélienne, années 1930-1940) identifie quatre forces qui modifient les fréquences alléliques d'une population :</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:22%;">Mécanisme</th>
+        <th>Mode d'action</th>
+        <th class="center" style="width:18%;">Caractère</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Mutations</strong></td>
+        <td>Créent de nouveaux allèles (matière première). Cf. cours A8.</td>
+        <td class="center">Aléatoire</td>
+      </tr>
+      <tr>
+        <td><strong>Sélection naturelle</strong></td>
+        <td>Filtre les individus selon leur adaptation à l'environnement (fitness reproductive).</td>
+        <td class="center">⚡ <strong>Orientée</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Dérive génétique</strong></td>
+        <td>Variation aléatoire des fréquences alléliques due à l'échantillonnage des gamètes (effet de loterie).</td>
+        <td class="center">Aléatoire</td>
+      </tr>
+      <tr>
+        <td><strong>Migrations</strong> (flux de gènes)</td>
+        <td>Échanges d'allèles entre populations par déplacement d'individus reproducteurs.</td>
+        <td class="center">Variable</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="mnemo">
+    <span class="label">🧠 Mnémo central</span>
+    <strong>« 4 moteurs : MUTATIONS, SÉLECTION, DÉRIVE, MIGRATIONS »</strong> — un seul est <em>orienté</em> par l'environnement (la sélection). Tous les autres sont aléatoires ou neutres.
+  </div>
+
+  <div class="piege">
+    <span class="label">⚠️ Piège fréquent (Q6-2022)</span>
+    « La sélection naturelle est le <strong>seul</strong> facteur d'évolution. » → <strong>FAUX</strong>. C'est l'un des quatre. Méfie-toi systématiquement des mots <em>absolutistes</em> (« seul », « tous », « jamais », « toujours ») dans les énoncés ARES — ils sont presque toujours faux.
+  </div>
+
+  <h3 class="subsection-title">Analogie pour fixer l'idée</h3>
+
+  <p>Imagine une boutique qui vend des t-shirts. Chaque jour, le fournisseur livre des modèles légèrement différents (= <em>mutations</em>, qui créent la diversité). Les clients achètent ceux qu'ils préfèrent (= <em>sélection naturelle</em>, orientée par leur goût). Parfois, des erreurs de stock font qu'un modèle disparaît même s'il aurait pu plaire (= <em>dérive génétique</em>, aléatoire). Et de temps en temps, des t-shirts de la boutique d'à côté arrivent par erreur (= <em>migrations</em>). Au bout d'un an, le rayon a changé : c'est l'<strong>évolution</strong>.</p>
+
+  <div class="auto-quiz">
+    <strong>Auto-quiz §1</strong> · 1) L'évolution agit-elle sur l'individu ou la population ? — 2) Cite les 4 mécanismes d'évolution. — 3) Lequel est <em>orienté</em> ?
+    <br><em>Réponses : 1) population — 2) mutations, sélection, dérive, migrations — 3) sélection naturelle.</em>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 2. VARIATION GÉNÉTIQUE                                        -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 2 · Source de la diversité</div>
+  <h2 class="section-title">D'où vient la variation génétique ?</h2>
+
+  <p>Pour que la sélection ait quelque chose à <em>trier</em>, il faut d'abord que les individus d'une population <strong>diffèrent</strong> entre eux. La variation génétique est la <em>matière première</em> de l'évolution. Deux sources principales :</p>
+
+  <h3 class="subsection-title">Source 1 — Les mutations (création de nouveaux allèles)</h3>
+
+  <p>Une mutation est un changement dans la séquence d'ADN. Elles surviennent <strong>aléatoirement</strong>, par erreur de réplication ou sous l'effet de mutagènes (UV, radiations, certains produits chimiques). Détails dans le cours A8.</p>
+
+  <p>Point critique pour C1 : les mutations sont <strong>indépendantes du besoin</strong> de l'organisme. Une bactérie ne mute pas <em>parce que</em> l'antibiotique arrive. Les mutations <em>préexistent</em>, et l'antibiotique ne fait que sélectionner les bactéries déjà mutantes. Ce point est testé directement par <strong>Q7-2023</strong>.</p>
+
+  <h3 class="subsection-title">Source 2 — Les brassages de la méiose (recombinaison)</h3>
+
+  <p>Chez les organismes à reproduction sexuée, la méiose génère à elle seule une diversité combinatoire colossale :</p>
+
+  <ul>
+    <li><strong>Brassage intrachromosomique</strong> (crossing-over en prophase I) — recombine les allèles entre chromatides non-sœurs d'homologues.</li>
+    <li><strong>Brassage interchromosomique</strong> (anaphase I) — répartit aléatoirement les homologues paternels et maternels. <strong>2<sup>n</sup> combinaisons</strong> possibles, soit ≈ 8,4 millions chez l'humain (n = 23).</li>
+    <li>+ <strong>Fécondation aléatoire</strong> qui multiplie encore par 8,4 millions le nombre de zygotes possibles → ≈ 70 × 10<sup>12</sup> combinaisons par couple.</li>
+  </ul>
+
+  <div class="pont-A">
+    <span class="label">🌉 Pont vers A4 et A8</span>
+    L'évolution ne « crée » rien : elle sélectionne <em>parmi</em> la diversité existante. Cette diversité a deux sources, toutes deux étudiées en Module A : (1) les <strong>mutations</strong> (cours A8) qui apportent de la nouveauté allélique aléatoirement ; (2) les <strong>brassages méiotiques</strong> (cours A4) qui recombinent les allèles existants. Sans méiose et sans mutation, pas d'évolution. Retiens cette chaîne : <strong>A8 (mutations) + A4 (méiose) → C1 (matériau évolutif)</strong>.
+  </div>
+
+  <div class="pont-B">
+    <span class="label">🌉 Pont vers B3</span>
+    En génétique des populations (cours B3), la <strong>fréquence allélique</strong> p ou q est l'unité de mesure de l'évolution. Un allèle dont la fréquence change au fil des générations = population qui évolue. L'équilibre de <strong>Hardy-Weinberg</strong> décrit la situation théorique d'une population qui <em>n'évolue pas</em> (5 conditions : pas de mutation, pas de sélection, pas de dérive, pas de migration, panmixie). Toute déviation = un des 4 moteurs à l'œuvre.
+  </div>
+
+  <div class="auto-quiz">
+    <strong>Auto-quiz §2</strong> · 1) Les mutations apparaissent-elles avant ou après la pression de sélection ? — 2) Combien de combinaisons théoriques produit le brassage interchromosomique chez l'humain ?
+    <br><em>Réponses : 1) avant (préexistantes) — 2) 2<sup>23</sup> ≈ 8,4 millions.</em>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 3. SÉLECTION NATURELLE                                        -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 3 · Le moteur orienté</div>
+  <h2 class="section-title">La sélection naturelle (Darwin, 1859)</h2>
+
+  <p>Charles Darwin publie <em>L'Origine des espèces</em> en 1859. Sa théorie repose sur trois observations + une déduction :</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:30%;">Observation / Déduction</th>
+        <th>Contenu</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Observation 1 — Variation</strong></td>
+        <td>Les individus d'une population ne sont jamais identiques (variabilité phénotypique).</td>
+      </tr>
+      <tr>
+        <td><strong>Observation 2 — Hérédité</strong></td>
+        <td>Une partie de cette variation est <em>héritable</em> (les enfants ressemblent à leurs parents).</td>
+      </tr>
+      <tr>
+        <td><strong>Observation 3 — Surnatalité</strong></td>
+        <td>Plus d'individus naissent qu'il n'en peut survivre dans un environnement aux ressources limitées (concurrence).</td>
+      </tr>
+      <tr>
+        <td><strong>Déduction — Sélection</strong></td>
+        <td>Les individus présentant les variations <strong>les plus adaptées</strong> à leur environnement survivent et se reproduisent davantage. Leurs allèles deviennent plus fréquents au fil des générations.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="mnemo">
+    <span class="label">🧠 Mnémo Darwin</span>
+    <strong>« VARIATION + HÉRÉDITÉ + SÉLECTION = ADAPTATION »</strong> — les 3 piliers, dans cet ordre. Sans variation, rien à sélectionner. Sans hérédité, rien à transmettre. Sans pression, pas de tri.
+  </div>
+
+  <h3 class="subsection-title">Le mot-clé : <em>fitness</em> (valeur sélective)</h3>
+
+  <p>La <strong>fitness</strong> d'un individu mesure son <em>succès reproducteur</em> dans un environnement donné. Ce n'est pas la force, ni la beauté, ni la longévité : c'est la <strong>capacité à transmettre ses allèles</strong> à la génération suivante. Un individu très adapté qui ne se reproduit pas a une fitness nulle.</p>
+
+  <p>Conséquence : la fitness est <strong>relative à un environnement</strong>. Si l'environnement change, la hiérarchie des fitness change aussi. Un allèle « avantageux » aujourd'hui peut devenir désavantageux demain.</p>
+
+  <h3 class="subsection-title">Schéma : sélection naturelle en action</h3>
+
+  <div class="schema-wrap">
+    <svg viewBox="0 0 720 280" xmlns="http://www.w3.org/2000/svg" style="max-width:100%; height:auto;">
+      <!-- Génération 0 : population variée -->
+      <text x="80" y="25" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="bold" fill="#2f7a3f">GÉN. 0</text>
+      <text x="80" y="40" text-anchor="middle" font-family="Georgia" font-size="10" font-style="italic" fill="#6b6b6b">population variée</text>
+      <!-- 8 individus de couleurs différentes -->
+      <circle cx="50" cy="80" r="11" fill="#2f7a3f"/>
+      <circle cx="80" cy="80" r="11" fill="#c1272d"/>
+      <circle cx="110" cy="80" r="11" fill="#2c5282"/>
+      <circle cx="50" cy="110" r="11" fill="#2f7a3f"/>
+      <circle cx="80" cy="110" r="11" fill="#b7791f"/>
+      <circle cx="110" cy="110" r="11" fill="#2f7a3f"/>
+      <circle cx="50" cy="140" r="11" fill="#c1272d"/>
+      <circle cx="80" cy="140" r="11" fill="#2c5282"/>
+      <circle cx="110" cy="140" r="11" fill="#2f7a3f"/>
+
+      <!-- Flèche : pression de sélection -->
+      <path d="M 145 110 L 245 110" stroke="#1a1a1a" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+      <text x="195" y="98" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="bold" fill="#1a1a1a">pression</text>
+      <text x="195" y="125" text-anchor="middle" font-family="Georgia" font-size="10" font-style="italic" fill="#6b6b6b">verts = + adaptés</text>
+
+      <!-- Génération 1 : verts dominent (5 verts, 2 autres) -->
+      <text x="320" y="25" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="bold" fill="#2f7a3f">GÉN. 1</text>
+      <text x="320" y="40" text-anchor="middle" font-family="Georgia" font-size="10" font-style="italic" fill="#6b6b6b">verts privilégiés</text>
+      <circle cx="290" cy="80" r="11" fill="#2f7a3f"/>
+      <circle cx="320" cy="80" r="11" fill="#2f7a3f"/>
+      <circle cx="350" cy="80" r="11" fill="#c1272d"/>
+      <circle cx="290" cy="110" r="11" fill="#2f7a3f"/>
+      <circle cx="320" cy="110" r="11" fill="#2c5282"/>
+      <circle cx="350" cy="110" r="11" fill="#2f7a3f"/>
+      <circle cx="290" cy="140" r="11" fill="#2f7a3f"/>
+      <circle cx="320" cy="140" r="11" fill="#2f7a3f"/>
+      <circle cx="350" cy="140" r="11" fill="#2f7a3f"/>
+
+      <!-- Flèche -->
+      <path d="M 385 110 L 485 110" stroke="#1a1a1a" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+      <text x="435" y="98" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="bold" fill="#1a1a1a">+ générations</text>
+
+      <!-- Génération N : population presque entièrement verte -->
+      <text x="560" y="25" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="bold" fill="#2f7a3f">GÉN. N</text>
+      <text x="560" y="40" text-anchor="middle" font-family="Georgia" font-size="10" font-style="italic" fill="#6b6b6b">population adaptée</text>
+      <circle cx="530" cy="80" r="11" fill="#2f7a3f"/>
+      <circle cx="560" cy="80" r="11" fill="#2f7a3f"/>
+      <circle cx="590" cy="80" r="11" fill="#2f7a3f"/>
+      <circle cx="530" cy="110" r="11" fill="#2f7a3f"/>
+      <circle cx="560" cy="110" r="11" fill="#2f7a3f"/>
+      <circle cx="590" cy="110" r="11" fill="#2f7a3f"/>
+      <circle cx="530" cy="140" r="11" fill="#2f7a3f"/>
+      <circle cx="560" cy="140" r="11" fill="#2f7a3f"/>
+      <circle cx="590" cy="140" r="11" fill="#c1272d"/>
+
+      <!-- Légende -->
+      <text x="360" y="200" text-anchor="middle" font-family="Georgia" font-size="13" font-weight="bold" fill="#1a1a1a">La fréquence de l'allèle "vert" augmente au fil des générations</text>
+      <text x="360" y="220" text-anchor="middle" font-family="Georgia" font-size="11" font-style="italic" fill="#6b6b6b">→ la POPULATION évolue, pas les individus</text>
+      <text x="360" y="240" text-anchor="middle" font-family="Georgia" font-size="11" font-style="italic" fill="#6b6b6b">→ les allèles non adaptés (rouge, bleu, orange) sont éliminés ou raréfiés</text>
+
+      <defs>
+        <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+          <polygon points="0 0, 8 4, 0 8" fill="#1a1a1a"/>
+        </marker>
+      </defs>
+    </svg>
+    <p class="schema-caption">La sélection naturelle ne <em>modifie</em> pas les individus — elle <strong>filtre</strong> les fréquences alléliques au fil des générations.</p>
+  </div>
+
+  <h3 class="subsection-title">Exemple canonique : l'antibiorésistance</h3>
+
+  <p>Une population de bactéries contient, par mutation aléatoire, quelques individus résistants à un antibiotique donné. Lorsqu'on administre l'antibiotique :</p>
+  <ol>
+    <li>Les bactéries sensibles meurent.</li>
+    <li>Les résistantes survivent et se multiplient (avantage reproductif).</li>
+    <li>En quelques générations, la population devient majoritairement résistante.</li>
+  </ol>
+
+  <p>Point critique : <strong>l'antibiotique n'a PAS créé les mutations</strong>. Elles préexistaient dans la population. L'antibiotique a seulement <em>sélectionné</em> les individus déjà résistants. C'est l'erreur lamarckienne classique testée dans <strong>Q7-2023</strong>.</p>
+
+  <div class="piege">
+    <span class="label">⚠️ Piège majeur (Q6-2022)</span>
+    « La sélection naturelle <strong>modifie</strong> le génotype des individus sous la pression de l'environnement. » → <strong>FAUX</strong>. Un individu garde son génotype toute sa vie. La sélection agit sur les <em>phénotypes</em> (ce qui est observable et donc filtrable) et change les <em>fréquences alléliques dans la population</em>, génération après génération.
+  </div>
+
+  <div class="mnemo">
+    <span class="label">🧠 Mnémo</span>
+    <strong>« SÉLECTION = TRI ORIENTÉ »</strong> — pas un changement individuel, pas un hasard. L'environnement <em>trie</em> ; les meilleurs allèles se propagent.
+  </div>
+
+  <div class="auto-quiz">
+    <strong>Auto-quiz §3</strong> · 1) Sur quoi agit directement la sélection : génotype ou phénotype ? — 2) Vrai ou faux : la fitness peut varier selon l'environnement. — 3) L'antibiotique <em>induit-il</em> les mutations de résistance ?
+    <br><em>Réponses : 1) phénotype — 2) vrai — 3) non, il les sélectionne (elles préexistent).</em>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 4. DÉRIVE GÉNÉTIQUE                                           -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 4 · Le moteur aléatoire</div>
+  <h2 class="section-title">La dérive génétique</h2>
+
+  <p>La <strong>dérive génétique</strong> est la variation <em>aléatoire</em> des fréquences alléliques d'une génération à l'autre, due au caractère <strong>stochastique de l'échantillonnage des gamètes</strong>. Sur les millions de gamètes produits par une population, seuls quelques-uns participent effectivement à la fécondation — c'est un tirage au sort.</p>
+
+  <p>L'allèle qui « gagne » (devient plus fréquent ou se fixe) n'est pas forcément le plus adaptatif. Il peut même être désavantageux. La dérive est <em>aveugle</em> à la fitness.</p>
+
+  <h3 class="subsection-title">Loi fondamentale : effet de la taille de population</h3>
+
+  <p>Plus la population est <strong>petite</strong>, plus la dérive génétique a d'<strong>impact</strong>. Analogie : tirer 5 boules d'une urne contenant 50 % rouges / 50 % bleues. Sur 10 tirages, on a une bonne chance d'obtenir une déviation marquée (3-2, 4-1, voire 5-0). Sur 1 000 tirages, on retombera très près du 50/50.</p>
+
+  <div class="schema-wrap">
+    <svg viewBox="0 0 700 220" xmlns="http://www.w3.org/2000/svg" style="max-width:100%; height:auto;">
+      <!-- Petite population : trajectoire chaotique -->
+      <text x="170" y="25" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="bold" fill="#c1272d">PETITE POPULATION</text>
+      <text x="170" y="40" text-anchor="middle" font-family="Georgia" font-size="10" font-style="italic" fill="#6b6b6b">N = 20 → dérive forte</text>
+      <line x1="50" y1="170" x2="290" y2="170" stroke="#1a1a1a" stroke-width="1"/>
+      <line x1="50" y1="60" x2="50" y2="170" stroke="#1a1a1a" stroke-width="1"/>
+      <text x="40" y="170" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9" fill="#6b6b6b">0</text>
+      <text x="40" y="115" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9" fill="#6b6b6b">0,5</text>
+      <text x="40" y="65" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9" fill="#6b6b6b">1</text>
+      <!-- Trajectoire 1 : finit fixée à 1 -->
+      <path d="M 50 115 L 80 90 L 110 100 L 140 75 L 170 80 L 200 65 L 230 60 L 260 60 L 290 60" stroke="#c1272d" stroke-width="2" fill="none"/>
+      <!-- Trajectoire 2 : finit perdue à 0 -->
+      <path d="M 50 115 L 80 130 L 110 110 L 140 140 L 170 155 L 200 165 L 230 170 L 260 170 L 290 170" stroke="#2c5282" stroke-width="2" fill="none"/>
+      <text x="170" y="200" text-anchor="middle" font-family="Georgia" font-size="10" font-style="italic" fill="#6b6b6b">générations →</text>
+
+      <!-- Grande population : trajectoire stable -->
+      <text x="540" y="25" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="bold" fill="#2f7a3f">GRANDE POPULATION</text>
+      <text x="540" y="40" text-anchor="middle" font-family="Georgia" font-size="10" font-style="italic" fill="#6b6b6b">N = 10 000 → dérive faible</text>
+      <line x1="420" y1="170" x2="660" y2="170" stroke="#1a1a1a" stroke-width="1"/>
+      <line x1="420" y1="60" x2="420" y2="170" stroke="#1a1a1a" stroke-width="1"/>
+      <text x="410" y="170" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9" fill="#6b6b6b">0</text>
+      <text x="410" y="115" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9" fill="#6b6b6b">0,5</text>
+      <text x="410" y="65" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9" fill="#6b6b6b">1</text>
+      <!-- Trajectoires : presque plates autour de 0,5 -->
+      <path d="M 420 115 L 450 113 L 480 117 L 510 114 L 540 116 L 570 113 L 600 115 L 630 117 L 660 116" stroke="#c1272d" stroke-width="2" fill="none"/>
+      <path d="M 420 115 L 450 117 L 480 113 L 510 116 L 540 114 L 570 117 L 600 115 L 630 113 L 660 114" stroke="#2c5282" stroke-width="2" fill="none"/>
+      <text x="540" y="200" text-anchor="middle" font-family="Georgia" font-size="10" font-style="italic" fill="#6b6b6b">générations →</text>
+    </svg>
+    <p class="schema-caption">Trajectoires de fréquence allélique simulées : à gauche, en petite population, les allèles dérivent vite (l'un fixé, l'autre perdu) ; à droite, en grande population, les fréquences restent stables.</p>
+  </div>
+
+  <h3 class="subsection-title">Deux situations qui amplifient la dérive</h3>
+
+  <ul>
+    <li><strong>Effet fondateur</strong> — un petit groupe d'individus colonise un nouvel espace. Leur pool génétique n'est pas représentatif de la population d'origine. Exemple en santé publique : la communauté <em>Amish</em> aux États-Unis présente une fréquence anormalement élevée du syndrome d'Ellis-Van Creveld (nanisme) car l'un des fondateurs portait l'allèle.</li>
+    <li><strong>Goulot d'étranglement</strong> (bottleneck) — une catastrophe (chasse intensive, maladie, catastrophe naturelle) réduit drastiquement la taille d'une population. Les survivants sont un échantillon réduit et aléatoire. Exemple : le guépard a perdu énormément de diversité génétique lors d'un goulot d'étranglement il y a ~10 000 ans, ce qui le rend aujourd'hui vulnérable aux maladies.</li>
+  </ul>
+
+  <div class="mnemo">
+    <span class="label">🧠 Mnémo</span>
+    <strong>« DÉRIVE = TIRAGE AU SORT »</strong> — comme tirer des boules d'une urne. Le résultat est imprévisible, et plus l'urne est petite, plus le résultat dévie de la moyenne.
+  </div>
+
+  <div class="pont-B">
+    <span class="label">🌉 Pont vers B3</span>
+    En B3 (génétique des populations), Hardy-Weinberg suppose une <strong>population infinie</strong>. C'est précisément cette condition qui annule la dérive génétique. Toute population réelle est finie → la dérive opère <em>toujours</em>, mais avec une intensité d'autant plus faible que N est grand. Pour les calculs HW, on néglige la dérive uniquement si la taille effective est très grande.
+  </div>
+
+  <h3 class="subsection-title">Distinction critique : sélection vs dérive</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th></th>
+        <th class="center">Sélection naturelle</th>
+        <th class="center">Dérive génétique</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Caractère</strong></td>
+        <td class="center">Orientée</td>
+        <td class="center">Aléatoire</td>
+      </tr>
+      <tr>
+        <td><strong>Cause</strong></td>
+        <td>Pression environnementale (différentielle de fitness)</td>
+        <td>Échantillonnage stochastique des gamètes</td>
+      </tr>
+      <tr>
+        <td><strong>Résultat à long terme</strong></td>
+        <td>Adaptation de la population à son milieu</td>
+        <td>Imprévisible — peut fixer un allèle <em>même désavantageux</em></td>
+      </tr>
+      <tr>
+        <td><strong>Effet de la taille N</strong></td>
+        <td>Peu sensible (dès que N est suffisant)</td>
+        <td>Très sensible (forte si N petit)</td>
+      </tr>
+      <tr>
+        <td><strong>Exemples</strong></td>
+        <td>Antibiorésistance, mélanisme industriel, bec de Darwin</td>
+        <td>Effet fondateur (Amish), goulot du guépard, Tay-Sachs chez les Ashkénazes</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="piege">
+    <span class="label">⚠️ Piège (Q9-2022)</span>
+    « La dérive génétique fixe toujours les allèles les plus avantageux. » → <strong>FAUX</strong>. La dérive est <em>aveugle</em> à la valeur adaptative. Elle peut fixer un allèle désavantageux par pur hasard, surtout en petite population. C'est même <em>la</em> propriété qui la distingue de la sélection.
+  </div>
+
+  <div class="auto-quiz">
+    <strong>Auto-quiz §4</strong> · 1) Plus la population est ____, plus la dérive est forte. — 2) Effet fondateur : exemple ? — 3) La dérive peut-elle fixer un allèle désavantageux ?
+    <br><em>Réponses : 1) petite — 2) Amish (Ellis-Van Creveld), Ashkénazes (Tay-Sachs) — 3) oui, c'est sa propriété distinctive.</em>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 5. DARWIN VS LAMARCK                                          -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 5 · Le piège classique</div>
+  <h2 class="section-title">Darwin vs Lamarck — distinction fondamentale</h2>
+
+  <p>Avant Darwin, Jean-Baptiste de Lamarck (1744–1829) avait proposé une théorie évolutive concurrente, aujourd'hui <strong>réfutée</strong> mais qui survit dans le langage courant et dans les distracteurs ARES. Comprendre la différence est <strong>indispensable</strong>.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th></th>
+        <th class="center">Lamarck (1809) — réfuté</th>
+        <th class="center">Darwin (1859) — validé</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Origine de la variation</strong></td>
+        <td class="row-lamarck">Le caractère apparaît au cours de la vie en réponse à un <em>besoin</em> de l'organisme.</td>
+        <td class="row-darwin">Les variations apparaissent <strong>aléatoirement</strong> (mutations) <em>avant</em> toute pression.</td>
+      </tr>
+      <tr>
+        <td><strong>Transmission</strong></td>
+        <td class="row-lamarck">Les caractères <strong>acquis</strong> au cours de la vie sont transmis à la descendance.</td>
+        <td class="row-darwin">Seuls les caractères <strong>héritables</strong> (codés dans l'ADN germinal) sont transmis.</td>
+      </tr>
+      <tr>
+        <td><strong>Mécanisme</strong></td>
+        <td class="row-lamarck">L'usage renforce un organe, le non-usage l'atrophie. L'environnement <em>induit</em> directement le changement.</td>
+        <td class="row-darwin">L'environnement <strong>sélectionne</strong> parmi des variations préexistantes. Aucune induction.</td>
+      </tr>
+      <tr>
+        <td><strong>Exemple — la girafe</strong></td>
+        <td class="row-lamarck">Les girafes ont étiré leur cou en cherchant à atteindre les feuilles hautes. Cet allongement acquis s'est transmis.</td>
+        <td class="row-darwin">Les girafes naissaient avec des cous de longueurs variables (mutations). Celles à cou plus long avaient plus de chances de manger et de se reproduire en cas de sécheresse. Leurs allèles se sont propagés.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="mnemo">
+    <span class="label">🧠 Mnémo Darwin ≠ Lamarck</span>
+    <strong>« LAMARCK = BESOIN PUIS CHANGEMENT (faux). DARWIN = HASARD PUIS TRI (vrai). »</strong><br>
+    Ou plus court : <strong>« HASARD vs BESOIN »</strong>. Si une proposition dit qu'un organisme « développe » un caractère <em>parce qu'il en a besoin</em>, c'est lamarckien → faux.
+  </div>
+
+  <h3 class="subsection-title">Comment repérer un piège lamarckien dans un QCM</h3>
+
+  <p>Cherche ces formulations qui trahissent une vision lamarckienne :</p>
+  <ul>
+    <li>« L'antibiotique <em>provoque</em> / <em>induit</em> / <em>cause</em> des mutations chez la bactérie. » → <strong>Faux</strong> : il les sélectionne.</li>
+    <li>« Le poisson <em>développe</em> des nageoires <em>pour</em> mieux nager. » → <strong>Faux</strong> : finalisme, contraire à Darwin.</li>
+    <li>« Le système immunitaire <em>s'adapte</em> à un nouveau virus et transmet cette adaptation. » → <strong>Faux</strong> : adaptation somatique, non transmise.</li>
+    <li>« L'environnement <em>modifie</em> le génotype des individus. » → <strong>Faux</strong> : il filtre, il ne modifie pas.</li>
+  </ul>
+
+  <div class="piege">
+    <span class="label">⚠️ Piège majeur (Q7-2023, Q9-2025)</span>
+    Le piège n°1 de C1 est de choisir une proposition qui semble logique mais qui sous-entend que <strong>l'environnement induit le changement génétique</strong>. C'est <em>toujours</em> faux. L'environnement <strong>trie</strong>, point. Lis chaque proposition deux fois en te demandant : « est-ce que ça suppose que l'organisme a "voulu" ou "a eu besoin de" changer ? »
+  </div>
+
+  <p style="font-size:13px; color:var(--muted);"><em>Note historique : on parle parfois de « néo-lamarckisme » à propos de l'épigénétique (modifications de l'expression des gènes transmises sur quelques générations). Cette nuance est <strong>hors-programme ARES</strong> et ne doit pas semer la confusion. Pour l'examen, retiens : Darwin = vrai, Lamarck = faux.</em></p>
+
+  <div class="auto-quiz">
+    <strong>Auto-quiz §5</strong> · 1) Pour Darwin, les variations apparaissent ____ la pression de sélection. — 2) Pour Lamarck, les caractères ____ sont transmis. — 3) « Le moustique développe une résistance à l'insecticide » est une formulation Darwin ou Lamarck ?
+    <br><em>Réponses : 1) avant — 2) acquis — 3) ambiguë mais à éviter ; reformuler en « les moustiques résistants ont été sélectionnés par l'insecticide » (darwinien).</em>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 6. SPÉCIATION ET CONCEPT D'ESPÈCE                             -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 6 · Le concept d'espèce</div>
+  <h2 class="section-title">Espèce et spéciation</h2>
+
+  <h3 class="subsection-title">Le concept biologique de l'espèce (Mayr, 1942)</h3>
+
+  <p>Une <strong>espèce biologique</strong> est un ensemble d'individus qui (1) <strong>se reproduisent effectivement entre eux</strong> en milieu naturel ET (2) produisent une <strong>descendance fertile</strong>.</p>
+
+  <p>Les deux conditions sont nécessaires. La fertilité de la descendance est <strong>le critère discriminant</strong>.</p>
+
+  <h3 class="subsection-title">Le cas du mulet</h3>
+
+  <p>Le <strong>mulet</strong> est l'hybride du croisement entre un âne (<em>Equus asinus</em>, 2n = 62) et une jument (<em>Equus caballus</em>, 2n = 64). Le mulet existe, vit normalement, est même très utilisé pour le travail. Mais il a 2n = 63 chromosomes, soit un nombre <strong>impair</strong> qui empêche un appariement correct des homologues en méiose. <strong>Le mulet est stérile</strong>.</p>
+
+  <p>Conclusion appliquée : <strong>cheval ≠ âne</strong>, ce sont deux espèces distinctes selon le critère de Mayr. Le simple fait qu'ils puissent se reproduire ne suffit pas — il faut une descendance <em>fertile</em>.</p>
+
+  <div class="pont-A">
+    <span class="label">🌉 Pont vers A4</span>
+    Pourquoi un nombre impair de chromosomes empêche-t-il la méiose ? En prophase I, chaque chromosome doit s'apparier avec son homologue (synapsis → bivalent). Si un chromosome n'a pas d'homologue à apparier (cas du mulet : 63 chromosomes = 31 paires + 1 isolé), la machinerie échoue. Pas de gamètes fonctionnels = stérilité. Tu retrouves là directement le mécanisme du cours A4.
+  </div>
+
+  <div class="mnemo">
+    <span class="label">🧠 Mnémo Mayr</span>
+    <strong>« ESPÈCE = DESCENDANCE FERTILE »</strong> — pas seulement « reproductible ». Le mulet vit mais ne se reproduit pas → cheval ≠ âne.
+  </div>
+
+  <h3 class="subsection-title">Comment naissent de nouvelles espèces ? — La spéciation</h3>
+
+  <p>La <strong>spéciation</strong> est l'apparition d'une nouvelle espèce. Elle requiert une <strong>isolement reproductif</strong> entre deux groupes d'une population ancestrale, qui les empêche d'échanger des gènes. Avec le temps, mutations + sélection + dérive font diverger les deux groupes au point que, même remis en contact, ils ne pourront plus produire de descendance fertile.</p>
+
+  <p>Mécanismes d'isolement classiques : géographique (rivière, montagne, île — <em>spéciation allopatrique</em>), écologique (habitats différents dans une même zone), comportemental (signaux de cour différents), temporel (périodes de reproduction décalées), mécanique ou génétique (incompatibilité directe).</p>
+
+  <p>Exemple emblématique : les <strong>pinsons des Galápagos</strong> étudiés par Darwin. Une population ancestrale a colonisé l'archipel ; isolés sur des îles différentes avec des ressources différentes (graines dures, insectes, fruits…), les groupes ont divergé jusqu'à former 13 espèces aux becs spécialisés.</p>
+
+  <div class="auto-quiz">
+    <strong>Auto-quiz §6</strong> · 1) Le mulet est-il une espèce ? — 2) Cite les 2 conditions du concept de Mayr. — 3) Qu'est-ce que la spéciation allopatrique ?
+    <br><em>Réponses : 1) non, c'est un hybride stérile — 2) reproduction effective + descendance fertile — 3) spéciation par isolement géographique.</em>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 7. CONVERGENCE VS HOMOLOGIE                                   -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 7 · Ressemblance et parenté</div>
+  <h2 class="section-title">Convergence évolutive vs homologie</h2>
+
+  <p>Deux structures qui se ressemblent peuvent avoir deux origines très différentes. Les confondre est l'erreur principale en phylogénie.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th></th>
+        <th class="center">Homologie</th>
+        <th class="center">Analogie (= convergence)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Origine</strong></td>
+        <td>Ancêtre commun récent (caractère hérité)</td>
+        <td>Évolution indépendante sous pressions similaires</td>
+      </tr>
+      <tr>
+        <td><strong>Indique</strong></td>
+        <td>Une <strong>parenté</strong> évolutive</td>
+        <td><strong>Aucune parenté</strong> directe</td>
+      </tr>
+      <tr>
+        <td><strong>Structure interne</strong></td>
+        <td>Plan d'organisation similaire (même squelette de base)</td>
+        <td>Plans souvent très différents en interne</td>
+      </tr>
+      <tr>
+        <td><strong>Exemples</strong></td>
+        <td>Membre antérieur des tétrapodes : aile d'oiseau, patte de cheval, nageoire de baleine, bras humain — <em>même squelette : humérus, radius, cubitus, doigts</em>.</td>
+        <td>Forme fuselée des cétacés (mammifères) et des poissons. Aile de l'insecte vs aile de l'oiseau. Œil du poulpe vs œil du vertébré.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 class="subsection-title">Le cas-école : cétacés vs poissons (Q23-2022)</h3>
+
+  <p>Les <strong>cétacés</strong> (baleines, dauphins) sont des <strong>mammifères</strong> : ils ont des poumons, allaitent leurs petits, sont homéothermes. Leur ancêtre est terrestre — proche de l'hippopotame, sur la lignée des artiodactyles. Pourtant, leur silhouette ressemble fortement à celle des poissons : corps fuselé, nageoires.</p>
+
+  <p>Pourquoi ? Parce que les contraintes <strong>physiques de la vie aquatique</strong> (résistance hydrodynamique de l'eau) <em>imposent</em> ce plan corporel à tout animal qui veut nager efficacement. La sélection naturelle a façonné indépendamment cette forme chez les poissons et chez les ancêtres des cétacés. C'est de la <strong>convergence évolutive</strong>.</p>
+
+  <p>Cette ressemblance ne dit <em>rien</em> d'une parenté évolutive entre les deux groupes. Leur dernier ancêtre commun remonte à environ 400 millions d'années — bien avant la divergence des mammifères.</p>
+
+  <div class="mnemo">
+    <span class="label">🧠 Mnémo</span>
+    <strong>« MÊMES CONTRAINTES → MÊMES SOLUTIONS = CONVERGENCE »</strong> — la sélection naturelle façonne indépendamment des formes similaires sous des pressions similaires. Aucune parenté requise.
+  </div>
+
+  <div class="piege">
+    <span class="label">⚠️ Piège (Q23-2022)</span>
+    Devant deux espèces qui se ressemblent, ne conclus <strong>jamais</strong> à une parenté évolutive sans preuve. La <em>fonction</em> commune ne dit rien de l'<em>origine</em>. Toujours se demander : « la ressemblance vient-elle du squelette interne (homologie) ou seulement de la forme extérieure (analogie) ? »
+  </div>
+
+  <h3 class="subsection-title">Autres exemples célèbres de convergence</h3>
+  <ul>
+    <li><strong>Yeux des vertébrés et des céphalopodes</strong> (poulpes, calmars) — œil-caméra apparu deux fois indépendamment, mais avec des plans internes différents (rétine inversée chez les vertébrés, non inversée chez les céphalopodes).</li>
+    <li><strong>Vol</strong> apparu indépendamment 4 fois : insectes, ptérosaures, oiseaux, chauves-souris.</li>
+    <li><strong>Loup placentaire</strong> (Eurasie) vs <strong>loup marsupial</strong> (Tasmanie, éteint au XX<sup>e</sup> s.) — silhouettes presque identiques, lignées séparées depuis ~150 MA.</li>
+    <li><strong>Cactus</strong> (Amériques) vs <strong>euphorbes</strong> (Afrique) — plantes succulentes très ressemblantes, lignées éloignées.</li>
+  </ul>
+
+  <div class="auto-quiz">
+    <strong>Auto-quiz §7</strong> · 1) Aile d'oiseau vs aile d'insecte : homologie ou analogie ? — 2) Bras humain vs nageoire de baleine ? — 3) Pourquoi les cétacés ressemblent-ils aux poissons ?
+    <br><em>Réponses : 1) analogie (origines distinctes) — 2) homologie (membre antérieur de tétrapode) — 3) convergence évolutive sous pression aquatique.</em>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 8. CLASSIFICATION DES VERTÉBRÉS                               -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 8 · Phylogénie appliquée</div>
+  <h2 class="section-title">Classification des vertébrés</h2>
+
+  <p>Les vertébrés (squelette interne avec colonne vertébrale et crâne) sont l'embranchement le plus testé. La biologie moderne les classe par <strong>clé dichotomique</strong> : à chaque embranchement, un caractère diagnostique permet de trancher.</p>
+
+  <h3 class="subsection-title">Arbre phylogénétique simplifié</h3>
+
+  <div class="schema-wrap">
+    <svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" style="max-width:100%; height:auto;">
+      <!-- Racine -->
+      <text x="50" y="180" text-anchor="middle" font-family="Georgia" font-size="11" font-weight="bold" fill="#1a1a1a">VERTÉBRÉS</text>
+      <text x="50" y="195" text-anchor="middle" font-family="Georgia" font-size="9" font-style="italic" fill="#6b6b6b">crâne + colonne</text>
+
+      <!-- Niveau 1 : poissons cartilagineux vs autres -->
+      <line x1="95" y1="180" x2="180" y2="180" stroke="#1a1a1a" stroke-width="1.5"/>
+      <line x1="180" y1="180" x2="180" y2="60" stroke="#1a1a1a" stroke-width="1.5"/>
+      <line x1="180" y1="180" x2="180" y2="280" stroke="#1a1a1a" stroke-width="1.5"/>
+      <text x="125" y="173" font-family="JetBrains Mono, monospace" font-size="9" fill="#6b6b6b" font-style="italic">squelette ?</text>
+
+      <!-- Branche poissons cartilagineux -->
+      <line x1="180" y1="280" x2="290" y2="280" stroke="#2c5282" stroke-width="1.5"/>
+      <text x="225" y="273" font-family="JetBrains Mono, monospace" font-size="9" fill="#6b6b6b" font-style="italic">cartilage</text>
+      <rect x="295" y="266" width="155" height="28" rx="3" fill="#e8f0fa" stroke="#2c5282" stroke-width="1"/>
+      <text x="372" y="285" text-anchor="middle" font-family="Georgia" font-size="11" fill="#2c5282" font-weight="bold">CHONDRICHTHYENS</text>
+      <text x="565" y="284" font-family="Georgia" font-size="10" fill="#6b6b6b">requin, raie</text>
+
+      <!-- Niveau 2 : os, puis nageoires à rayons vs tétrapode -->
+      <line x1="180" y1="60" x2="240" y2="60" stroke="#1a1a1a" stroke-width="1.5"/>
+      <line x1="240" y1="60" x2="240" y2="120" stroke="#1a1a1a" stroke-width="1.5"/>
+      <line x1="240" y1="60" x2="240" y2="20" stroke="#1a1a1a" stroke-width="1.5"/>
+      <text x="200" y="53" font-family="JetBrains Mono, monospace" font-size="9" fill="#6b6b6b" font-style="italic">os</text>
+
+      <!-- Actinoptérygiens -->
+      <line x1="240" y1="120" x2="290" y2="120" stroke="#2c5282" stroke-width="1.5"/>
+      <text x="265" y="113" font-family="JetBrains Mono, monospace" font-size="9" fill="#6b6b6b" font-style="italic">rayons</text>
+      <rect x="295" y="106" width="155" height="28" rx="3" fill="#e8f0fa" stroke="#2c5282" stroke-width="1"/>
+      <text x="372" y="125" text-anchor="middle" font-family="Georgia" font-size="11" fill="#2c5282" font-weight="bold">ACTINOPTÉRYGIENS</text>
+      <text x="565" y="124" font-family="Georgia" font-size="10" fill="#6b6b6b">thon, sardine</text>
+
+      <!-- Tétrapodes : 4 branches -->
+      <line x1="240" y1="20" x2="295" y2="20" stroke="#1a1a1a" stroke-width="1.5"/>
+      <line x1="295" y1="20" x2="295" y2="240" stroke="#1a1a1a" stroke-width="1.5"/>
+      <text x="265" y="13" font-family="JetBrains Mono, monospace" font-size="9" fill="#6b6b6b" font-style="italic">4 membres</text>
+
+      <!-- Lissamphibiens -->
+      <line x1="295" y1="240" x2="350" y2="240" stroke="#2f7a3f" stroke-width="1.5"/>
+      <text x="320" y="233" font-family="JetBrains Mono, monospace" font-size="9" fill="#6b6b6b" font-style="italic">peau humide</text>
+      <rect x="355" y="226" width="135" height="28" rx="3" fill="#eaf3ec" stroke="#2f7a3f" stroke-width="1"/>
+      <text x="422" y="245" text-anchor="middle" font-family="Georgia" font-size="11" fill="#2f7a3f" font-weight="bold">AMPHIBIENS</text>
+      <text x="565" y="244" font-family="Georgia" font-size="10" fill="#6b6b6b">grenouille, salamandre</text>
+
+      <!-- Squamates -->
+      <line x1="295" y1="200" x2="350" y2="200" stroke="#b7791f" stroke-width="1.5"/>
+      <text x="320" y="193" font-family="JetBrains Mono, monospace" font-size="9" fill="#6b6b6b" font-style="italic">écailles, ectotherme</text>
+      <rect x="355" y="186" width="135" height="28" rx="3" fill="#fbf3e3" stroke="#b7791f" stroke-width="1"/>
+      <text x="422" y="205" text-anchor="middle" font-family="Georgia" font-size="11" fill="#b7791f" font-weight="bold">REPTILES</text>
+      <text x="565" y="204" font-family="Georgia" font-size="10" fill="#6b6b6b">lézard, serpent, tortue</text>
+
+      <!-- Oiseaux -->
+      <line x1="295" y1="100" x2="350" y2="100" stroke="#c1272d" stroke-width="1.5"/>
+      <text x="320" y="93" font-family="JetBrains Mono, monospace" font-size="9" fill="#6b6b6b" font-style="italic">plumes, bec</text>
+      <rect x="355" y="86" width="135" height="28" rx="3" fill="#fef0f1" stroke="#c1272d" stroke-width="1"/>
+      <text x="422" y="105" text-anchor="middle" font-family="Georgia" font-size="11" fill="#c1272d" font-weight="bold">OISEAUX</text>
+      <text x="565" y="104" font-family="Georgia" font-size="10" fill="#6b6b6b">aigle, autruche</text>
+
+      <!-- Mammifères -->
+      <line x1="295" y1="40" x2="350" y2="40" stroke="#2f7a3f" stroke-width="1.5" stroke-dasharray="0"/>
+      <text x="320" y="33" font-family="JetBrains Mono, monospace" font-size="9" fill="#2f7a3f" font-style="italic" font-weight="bold">poils + pavillons</text>
+      <rect x="355" y="26" width="135" height="28" rx="3" fill="#eaf3ec" stroke="#2f7a3f" stroke-width="2"/>
+      <text x="422" y="45" text-anchor="middle" font-family="Georgia" font-size="11" fill="#2f7a3f" font-weight="bold">MAMMIFÈRES</text>
+      <text x="565" y="44" font-family="Georgia" font-size="10" fill="#6b6b6b">souris, chauve-souris, baleine, humain</text>
+
+      <!-- Note sous l'arbre -->
+      <text x="360" y="335" text-anchor="middle" font-family="Georgia" font-size="11" font-style="italic" fill="#6b6b6b">À chaque nœud, un caractère diagnostique permet de trancher (clé dichotomique).</text>
+    </svg>
+    <p class="schema-caption">Arbre simplifié des vertébrés. La classification ARES s'arrête à ces 5 grands groupes ; les nuances de la classification phylogénétique moderne (qui inclut les oiseaux dans les reptiles) sont hors-programme.</p>
+  </div>
+
+  <h3 class="subsection-title">Les 5 classes : tableau diagnostique</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Classe</th>
+        <th>Caractères diagnostiques</th>
+        <th class="center">Exclusif ?</th>
+        <th>Exemples</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Mammifères</strong></td>
+        <td>Poils, glandes <strong>mammaires</strong>, <strong>pavillons externes</strong> de l'oreille, 3 osselets, homéothermie</td>
+        <td class="center">⚡ Pavillons externes : <strong>OUI</strong></td>
+        <td>chien, baleine, humain</td>
+      </tr>
+      <tr>
+        <td><strong>Oiseaux</strong></td>
+        <td>Plumes, bec sans dents, ovipares, ailes (membres antérieurs modifiés), homéothermie, gésier</td>
+        <td class="center">Plumes : oui</td>
+        <td>aigle, manchot, autruche</td>
+      </tr>
+      <tr>
+        <td><strong>Reptiles</strong> (squamates, chéloniens, crocodiliens)</td>
+        <td>Écailles cornées sèches, ectothermes (poïkilothermes), ovipares à œuf parcheminé</td>
+        <td class="center">Écailles cornées : oui</td>
+        <td>lézard, serpent, tortue, crocodile</td>
+      </tr>
+      <tr>
+        <td><strong>Poissons</strong> (chondrichtyens + actinoptérygiens)</td>
+        <td>Écailles, nageoires, branchies, ectothermes, vie aquatique</td>
+        <td class="center">Branchies + nageoires</td>
+        <td>requin (cartilagineux), thon (osseux)</td>
+      </tr>
+      <tr>
+        <td><strong>Amphibiens</strong></td>
+        <td>Peau nue humide, ectothermes, larves aquatiques (têtard) avec métamorphose, ovipares à œuf sans coquille</td>
+        <td class="center">Peau humide nue : oui</td>
+        <td>grenouille, crapaud, salamandre</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="mnemo">
+    <span class="label">🧠 Mnémo signature</span>
+    <strong>« PAVILLONS EXTERNES = MAMMIFÈRES »</strong> — caractère <em>exclusif</em>. Si tu vois des oreilles externes, c'est forcément un mammifère. Aucune autre classe n'en a.<br>
+    Et pour les autres : <strong>plumes = oiseau</strong>, <strong>écailles cornées sèches = reptile</strong>, <strong>peau humide nue = amphibien</strong>, <strong>branchies + nageoires = poisson</strong>.
+  </div>
+
+  <div class="piege">
+    <span class="label">⚠️ Piège (Q7-2025)</span>
+    Attention aux exceptions visuelles : la <strong>baleine</strong> n'a pas de pavillons externes apparents (réduits, cachés sous la peau pour l'hydrodynamisme), mais c'est <em>quand même</em> un mammifère car elle <strong>allaite</strong> et a des <strong>poils</strong> à la naissance. Ne juge pas seulement sur la silhouette extérieure.
+  </div>
+
+  <h3 class="subsection-title">Homéothermie vs poïkilothermie</h3>
+
+  <p>Distinction classique souvent testée :</p>
+  <ul>
+    <li><strong>Homéothermes</strong> (= endothermes, « sang chaud ») — maintiennent leur température corporelle constante par leur métabolisme. <strong>Mammifères et oiseaux</strong>.</li>
+    <li><strong>Poïkilothermes</strong> (= ectothermes, « sang froid ») — leur température varie avec le milieu. <strong>Poissons, amphibiens, reptiles</strong>.</li>
+  </ul>
+
+  <div class="auto-quiz">
+    <strong>Auto-quiz §8</strong> · 1) Caractère exclusif des mammifères ? — 2) Quel groupe est ovipare et homéotherme ? — 3) Reptile = sang chaud ou froid ?
+    <br><em>Réponses : 1) pavillons externes (+ glandes mammaires) — 2) oiseaux — 3) sang froid (poïkilothermes).</em>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 9. HISTOIRE DE LA VIE                                         -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 9 · Repères chronologiques</div>
+  <h2 class="section-title">Histoire de la vie sur Terre</h2>
+
+  <p>Les questions sur la chronologie sont fréquentes (Q6-2025). Quelques dates-clés à mémoriser, pas plus.</p>
+
+  <div class="schema-wrap">
+    <svg viewBox="0 0 720 280" xmlns="http://www.w3.org/2000/svg" style="max-width:100%; height:auto;">
+      <!-- Axe -->
+      <line x1="50" y1="160" x2="680" y2="160" stroke="#1a1a1a" stroke-width="2"/>
+      <polygon points="680 160, 670 156, 670 164" fill="#1a1a1a"/>
+      <text x="690" y="164" font-family="Georgia" font-size="11" font-style="italic" fill="#6b6b6b">aujourd'hui</text>
+
+      <!-- Graduations et dates -->
+      <line x1="80" y1="155" x2="80" y2="165" stroke="#1a1a1a" stroke-width="1.5"/>
+      <text x="80" y="180" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#1a1a1a" font-weight="bold">−4,6 Ga</text>
+      <text x="80" y="195" text-anchor="middle" font-family="Georgia" font-size="10" fill="#6b6b6b">formation Terre</text>
+      <text x="80" y="208" text-anchor="middle" font-family="Georgia" font-size="9" font-style="italic" fill="#6b6b6b">accrétion, 2000 °C</text>
+      <text x="80" y="220" text-anchor="middle" font-family="Georgia" font-size="9" font-style="italic" fill="#6b6b6b">pas d'O₂</text>
+
+      <line x1="190" y1="155" x2="190" y2="165" stroke="#1a1a1a" stroke-width="1.5"/>
+      <text x="190" y="180" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#2c5282" font-weight="bold">−3,8 Ga</text>
+      <text x="190" y="195" text-anchor="middle" font-family="Georgia" font-size="10" fill="#6b6b6b">océan primitif</text>
+      <text x="190" y="208" text-anchor="middle" font-family="Georgia" font-size="9" font-style="italic" fill="#6b6b6b">apparition vie</text>
+
+      <!-- Stromatolites -->
+      <line x1="290" y1="155" x2="290" y2="165" stroke="#1a1a1a" stroke-width="1.5"/>
+      <text x="290" y="180" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#2f7a3f" font-weight="bold">−2,7 Ga</text>
+      <text x="290" y="195" text-anchor="middle" font-family="Georgia" font-size="10" fill="#6b6b6b">stromatolites</text>
+      <text x="290" y="208" text-anchor="middle" font-family="Georgia" font-size="9" font-style="italic" fill="#6b6b6b">cyanobactéries</text>
+
+      <!-- Grande Oxydation -->
+      <line x1="380" y1="155" x2="380" y2="165" stroke="#1a1a1a" stroke-width="1.5"/>
+      <text x="380" y="180" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#2f7a3f" font-weight="bold">−2,4 Ga</text>
+      <text x="380" y="195" text-anchor="middle" font-family="Georgia" font-size="10" fill="#6b6b6b">Grande Oxydation</text>
+      <text x="380" y="208" text-anchor="middle" font-family="Georgia" font-size="9" font-style="italic" fill="#6b6b6b">O₂ atmosphère</text>
+      <text x="380" y="220" text-anchor="middle" font-family="Georgia" font-size="9" font-style="italic" fill="#6b6b6b">→ couche O₃</text>
+
+      <!-- Cambrien -->
+      <line x1="490" y1="155" x2="490" y2="165" stroke="#1a1a1a" stroke-width="1.5"/>
+      <text x="490" y="180" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#c1272d" font-weight="bold">−540 Ma</text>
+      <text x="490" y="195" text-anchor="middle" font-family="Georgia" font-size="10" fill="#6b6b6b">explosion</text>
+      <text x="490" y="208" text-anchor="middle" font-family="Georgia" font-size="10" fill="#6b6b6b">cambrienne</text>
+      <text x="490" y="220" text-anchor="middle" font-family="Georgia" font-size="9" font-style="italic" fill="#6b6b6b">animaux complexes</text>
+
+      <!-- K-T -->
+      <line x1="600" y1="155" x2="600" y2="165" stroke="#1a1a1a" stroke-width="1.5"/>
+      <text x="600" y="180" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#c1272d" font-weight="bold">−66 Ma</text>
+      <text x="600" y="195" text-anchor="middle" font-family="Georgia" font-size="10" fill="#6b6b6b">extinction K-T</text>
+      <text x="600" y="208" text-anchor="middle" font-family="Georgia" font-size="9" font-style="italic" fill="#6b6b6b">fin dinosaures</text>
+      <text x="600" y="220" text-anchor="middle" font-family="Georgia" font-size="9" font-style="italic" fill="#6b6b6b">→ essor mammifères</text>
+
+      <!-- Bandeaux atmosphère au-dessus -->
+      <text x="50" y="80" font-family="JetBrains Mono, monospace" font-size="11" fill="#1a1a1a" font-weight="bold">Atmosphère :</text>
+      <rect x="50" y="95" width="270" height="20" fill="#fbe5b8" stroke="#b7791f" stroke-width="1"/>
+      <text x="185" y="109" text-anchor="middle" font-family="Georgia" font-size="10" fill="#1a1a1a">CO₂ dominant, pas d'O₂</text>
+      <rect x="320" y="95" width="80" height="20" fill="#cce4cf" stroke="#2f7a3f" stroke-width="1"/>
+      <text x="360" y="109" text-anchor="middle" font-family="Georgia" font-size="10" fill="#1a1a1a">O₂ ↑↑</text>
+      <rect x="400" y="95" width="280" height="20" fill="#d8e6f3" stroke="#2c5282" stroke-width="1"/>
+      <text x="540" y="109" text-anchor="middle" font-family="Georgia" font-size="10" fill="#1a1a1a">atmosphère oxygénée + O₃ (UV bloqués)</text>
+
+      <text x="360" y="260" text-anchor="middle" font-family="Georgia" font-size="11" font-style="italic" fill="#6b6b6b">Échelle non linéaire — les milliards d'années sont compressés à gauche.</text>
+    </svg>
+    <p class="schema-caption">Frise simplifiée. Note la séquence atmosphérique : <strong>CO₂ → O₂ (par photosynthèse des cyanobactéries) → O₃ (par photolyse de O₂)</strong>.</p>
+  </div>
+
+  <h3 class="subsection-title">Les dates absolument à retenir</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th class="center" style="width:18%;">Date</th>
+        <th>Événement</th>
+        <th>Pourquoi c'est important</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="center num"><strong>−4,6 Ga</strong></td>
+        <td>Formation de la Terre par accrétion</td>
+        <td>Pas d'atmosphère, 2000 °C, 0 % d'O₂</td>
+      </tr>
+      <tr>
+        <td class="center num"><strong>−3,8 Ga</strong></td>
+        <td>Océan primitif, premières formes de vie probables</td>
+        <td>Vie aquatique, anaérobie</td>
+      </tr>
+      <tr>
+        <td class="center num"><strong>−2,7 Ga</strong></td>
+        <td>Stromatolites (cyanobactéries) — premiers fossiles non ambigus</td>
+        <td>Photosynthèse oxygénique commence</td>
+      </tr>
+      <tr>
+        <td class="center num"><strong>−2,4 Ga</strong></td>
+        <td>Grande Oxydation — O₂ s'accumule dans l'atmosphère</td>
+        <td>Crise écologique majeure (O₂ toxique pour les anaérobies). Permet ensuite la formation de la couche d'O₃.</td>
+      </tr>
+      <tr>
+        <td class="center num"><strong>−540 Ma</strong></td>
+        <td>Explosion cambrienne</td>
+        <td>Diversification massive des animaux à plan d'organisation complexe</td>
+      </tr>
+      <tr>
+        <td class="center num"><strong>−66 Ma</strong></td>
+        <td>Extinction K-T (fin Crétacé)</td>
+        <td>Fin des dinosaures non aviaires → radiation des mammifères</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="mnemo">
+    <span class="label">🧠 Mnémo atmosphère (Q6-2025)</span>
+    <strong>« CO₂ → O₂ → O₃ »</strong> — l'O₃ se forme <em>après</em> O₂, par photolyse UV (3 O₂ → 2 O₃). Donc pas d'ozone avant l'apparition de la photosynthèse oxygénique. La couche d'ozone est ce qui a finalement permis la <strong>vie terrestre</strong> (en bloquant les UV).
+  </div>
+
+  <h3 class="subsection-title">Les 5 grandes extinctions de masse</h3>
+
+  <p>La biosphère a connu 5 extinctions massives, dont la plus connue est la dernière (K-T). Liste de la plus ancienne à la plus récente : Ordovicien (-440 Ma), Dévonien (-370 Ma), Permien (-250 Ma, la plus sévère, ~96 % des espèces marines), Trias (-200 Ma), Crétacé/K-T (-66 Ma, fin dinosaures).</p>
+
+  <p>Chaque extinction est suivie d'une <strong>radiation évolutive</strong> : les groupes survivants se diversifient massivement pour occuper les niches écologiques libérées. Exemple emblématique : après K-T, les mammifères (jusque-là discrets, écrasés par les dinosaures) ont colonisé tous les milieux et ont diversifié leur taille de la souris à la baleine.</p>
+
+  <div class="piege">
+    <span class="label">⚠️ Piège</span>
+    L'<strong>ozone (O₃)</strong> ne s'est <em>pas</em> formé avant l'O₂. C'est le contraire : O₂ apparaît par photosynthèse, puis se transforme en O₃ par photolyse UV. Distracteur classique : « la couche d'ozone existait dès la formation de la Terre » → faux.
+  </div>
+
+  <div class="auto-quiz">
+    <strong>Auto-quiz §9</strong> · 1) Quel gaz est apparu en premier dans l'atmosphère terrestre : O₂ ou O₃ ? — 2) Quelle extinction a éliminé les dinosaures non aviaires ? — 3) Quels organismes ont rendu l'atmosphère oxygénée ?
+    <br><em>Réponses : 1) O₂ (puis O₃ par photolyse) — 2) K-T à -66 Ma — 3) cyanobactéries (photosynthèse oxygénique).</em>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 10. SYNTHÈSE                                                  -->
+<!-- ============================================================ -->
+<div class="synthese">
+  <h4>📌 Synthèse — Les 12 points à retenir</h4>
+  <ul>
+    <li>L'évolution agit sur les <strong>fréquences alléliques d'une population</strong>, pas sur les individus, et sur <strong>plusieurs générations</strong>.</li>
+    <li><strong>4 mécanismes</strong> : mutations, sélection, dérive, migrations. <strong>Un seul est orienté</strong> (sélection).</li>
+    <li>La <strong>variation génétique</strong> (matière première) vient des <strong>mutations</strong> + des <strong>brassages méiotiques</strong>.</li>
+    <li><strong>Sélection naturelle</strong> = filtre des individus les plus <strong>adaptés</strong> (fitness reproductive). Agit sur le <strong>phénotype</strong>, pas sur le génotype d'un individu.</li>
+    <li><strong>Dérive génétique</strong> = variation <strong>aléatoire</strong> des fréquences. Forte en <strong>petite population</strong> (effet fondateur, goulot).</li>
+    <li><strong>Lamarck (faux)</strong> = caractères acquis transmis. <strong>Darwin (vrai)</strong> = mutations préexistantes filtrées. <em>« HASARD vs BESOIN »</em>.</li>
+    <li>L'antibiorésistance illustre la sélection naturelle : <strong>les antibiotiques n'induisent pas les mutations</strong>, ils les sélectionnent.</li>
+    <li><strong>Espèce biologique (Mayr)</strong> = reproduction effective + descendance <strong>fertile</strong>. Le <strong>mulet est stérile</strong> → cheval ≠ âne.</li>
+    <li><strong>Convergence (analogie)</strong> ≠ <strong>parenté (homologie)</strong>. Cétacés ≈ poissons par convergence ; bras humain et nageoire de baleine = homologie.</li>
+    <li><strong>Pavillons externes = mammifères</strong> (caractère exclusif). Plumes = oiseau, écailles cornées = reptile, peau humide nue = amphibien, branchies = poisson.</li>
+    <li><strong>Mammifères + oiseaux</strong> = homéothermes. <strong>Poissons + amphibiens + reptiles</strong> = poïkilothermes.</li>
+    <li><strong>Atmosphère</strong> : CO₂ → O₂ (cyanobactéries, -2,4 Ga) → O₃ (photolyse UV). Extinction <strong>K-T à -66 Ma</strong> = fin des dinosaures.</li>
+  </ul>
+</div>
+
+<!-- ============================================================ -->
+<!-- 11. QCM                                                       -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 10 · Validation</div>
+  <h2 class="section-title">QCM d'application</h2>
+
+  <h3 class="subsection-title">Questions ARES de référence (à refaire impérativement)</h3>
+  <div>
+    <span class="qcm-pill">Q6-2022 (sélection naturelle)</span>
+    <span class="qcm-pill">Q9-2022 (dérive génétique)</span>
+    <span class="qcm-pill">Q23-2022 (convergence cétacés)</span>
+    <span class="qcm-pill">Q7-2023 (antibiorésistance)</span>
+    <span class="qcm-pill">Q8-2024 (espèce biologique)</span>
+    <span class="qcm-pill">Q6-2025 (atmosphère terrestre)</span>
+    <span class="qcm-pill">Q7-2025 (mammifères pavillons)</span>
+    <span class="qcm-pill">Q9-2025 (sélection au hasard)</span>
+  </div>
+  <p style="margin-top:12px; font-size:14px;">→ Tu peux me demander la correction détaillée d'une question précise (ex : « explique-moi Q9-2022 »).</p>
+
+  <h3 class="subsection-title">QCM nouveaux (rédigés sur le modèle ARES)</h3>
+
+  <!-- QCM 1 -->
+  <div class="qcm">
+    <div class="qcm-header">QCM C1-N1 · ⭐⭐⭐</div>
+    <p class="qcm-question">Concernant les mécanismes de l'évolution, laquelle des affirmations suivantes est correcte ?</p>
+    <ol class="qcm-options">
+      <li>La sélection naturelle est le seul mécanisme d'évolution capable de modifier les fréquences alléliques d'une population.</li>
+      <li>La dérive génétique a un effet d'autant plus important que la population est de grande taille.</li>
+      <li>Les mutations apparaissent de manière aléatoire, indépendamment de leur utilité pour l'organisme.</li>
+      <li>La sélection naturelle modifie directement le génotype de chaque individu pour l'adapter à son environnement.</li>
+    </ol>
+    <div class="qcm-answer">
+      <strong>Réponse : C.</strong>
+      A faux : sélection est UN des 4 mécanismes (avec mutations, dérive, migrations) — méfie-toi du mot « seul ».
+      B faux : c'est l'inverse, la dérive est forte en PETITE population.
+      D faux : la sélection agit sur les <em>phénotypes</em> et change les fréquences alléliques de la <em>population</em>, pas le génotype d'un individu (formulation lamarckienne).
+      <em>Piège : les distracteurs A et D sont les deux erreurs canoniques de C1.</em>
+    </div>
+  </div>
+
+  <!-- QCM 2 -->
+  <div class="qcm">
+    <div class="qcm-header">QCM C1-N2 · ⭐⭐⭐⭐</div>
+    <p class="qcm-question">Une petite population de manchots colonise une île isolée et y prospère. Quelques générations plus tard, on observe que la fréquence d'un allèle codant pour une coloration plus claire — neutre vis-à-vis de la survie — a fortement augmenté par rapport à la population mère continentale. Quel mécanisme évolutif explique le mieux cette observation ?</p>
+    <ol class="qcm-options">
+      <li>Sélection naturelle directionnelle en faveur de la coloration claire.</li>
+      <li>Effet fondateur (dérive génétique).</li>
+      <li>Adaptation lamarckienne au nouvel environnement insulaire.</li>
+      <li>Flux migratoire constant entre l'île et le continent.</li>
+    </ol>
+    <div class="qcm-answer">
+      <strong>Réponse : B.</strong>
+      L'allèle est <em>neutre</em> (pas d'avantage adaptatif) → la sélection ne peut pas être en cause (élimine A). Le groupe colonisateur est <em>petit</em> et <em>isolé</em> → conditions classiques de l'<strong>effet fondateur</strong>, une forme de dérive génétique. Par hasard, l'allèle clair était surreprésenté chez les fondateurs.
+      C faux : Lamarck (caractère acquis transmis) est réfuté.
+      D faux : l'énoncé dit que l'île est <em>isolée</em>, pas de flux migratoire.
+      <em>Piège : ne pas confondre dérive (cause aléatoire) et sélection (cause adaptative). Mots-clés de l'énoncé : « petite », « isolée », « neutre » → tous pointent vers la dérive.</em>
+    </div>
+  </div>
+
+  <!-- QCM 3 -->
+  <div class="qcm">
+    <div class="qcm-header">QCM C1-N3 · ⭐⭐⭐⭐</div>
+    <p class="qcm-question">Parmi les exemples suivants, lequel illustre une <em>homologie</em> et non une convergence évolutive ?</p>
+    <ol class="qcm-options">
+      <li>L'aile de la chauve-souris et l'aile de l'insecte.</li>
+      <li>L'œil du poulpe et l'œil de l'humain.</li>
+      <li>La main de l'humain et la nageoire pectorale de la baleine.</li>
+      <li>La forme fuselée du dauphin et celle du thon.</li>
+    </ol>
+    <div class="qcm-answer">
+      <strong>Réponse : C.</strong>
+      Main humaine et nageoire de baleine sont des <strong>membres antérieurs de tétrapodes</strong> : même squelette de base (humérus, radius, cubitus, doigts) hérité d'un ancêtre commun → <em>homologie</em>.
+      A faux : aile chauve-souris (mammifère, membre antérieur modifié) vs aile insecte (extension du tégument) = origines totalement différentes → analogie/convergence.
+      B faux : œil du poulpe et œil humain sont apparus indépendamment (deux évolutions de l'œil-caméra) → convergence.
+      D faux : dauphin (mammifère) et thon (poisson osseux) ont divergé il y a ~400 MA → convergence sous pression aquatique.
+      <em>Piège : tous les distracteurs « se ressemblent » donc on est tenté de tous les classer pareil. La clé est de regarder le <strong>squelette interne</strong> et l'<strong>ascendance commune</strong>.</em>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 12. POUR ALLER PLUS LOIN                                      -->
+<!-- ============================================================ -->
+<section>
+  <div class="section-num">§ 11 · Approfondissement</div>
+  <h2 class="section-title">Pour aller plus loin</h2>
+
+  <div class="ressources">
+    <strong>Vidéos (compatibles style visuel)</strong>
+    • <strong>Hans Bio</strong> — vidéos « La sélection naturelle expliquée », « La dérive génétique », « Darwin vs Lamarck » (excellent visuel et concision).<br>
+    • <strong>PBS Eons</strong> (YouTube, en anglais) — « When Whales Walked », « How the Cambrian Explosion Changed Everything ». Documentaires courts et rigoureux.<br>
+    • <strong>Khan Academy</strong> — section « Evolution and natural selection », avec exercices interactifs.<br>
+    • <strong>HHMI BioInteractive</strong> — animation « The Making of the Fittest: Natural Selection » (anglais, gratuit, niveau universitaire).
+  </div>
+
+  <div class="ressources" style="margin-top:14px;">
+    <strong>Lectures et fiches institutionnelles</strong>
+    • PDF UCL Bio Module C — Évolution (référence officielle du programme).<br>
+    • <strong>MNHN</strong> (Muséum National d'Histoire Naturelle, Paris) — fiches pédagogiques sur les classes de vertébrés et la classification phylogénétique. Excellente source visuelle.<br>
+    • <strong>INSERM</strong> — fiches santé sur l'antibiorésistance (cas concret de sélection naturelle).<br>
+    • <strong>Institut Pasteur</strong> — pages sur l'évolution des virus et des bactéries.
+  </div>
+
+  <div class="ressources" style="margin-top:14px;">
+    <strong>Stratégie de révision C1 recommandée (priorité critique)</strong>
+    • <strong>Séance 1 (90 min)</strong> — Théorie de l'évolution. Lire ce cours (§ 1 à 5) + visionner Hans Bio « Sélection » et « Dérive ». Refaire le tableau Sélection vs Dérive à la main, sans regarder. Résumer Darwin vs Lamarck en 5 lignes.<br>
+    • <strong>Séance 2 (90 min)</strong> — Espèces, classification, histoire de la vie (§ 6 à 9). Reproduire l'arbre des vertébrés de mémoire. Mémoriser la frise chronologique avec les 6 dates clés.<br>
+    • <strong>Séance d'application (60 min)</strong> — Refaire les 8 QCM ARES de référence + les 3 QCM nouveaux ci-dessus, chronométrés (75 s/Q max). Analyser les erreurs et identifier les pièges récurrents.<br>
+    • <strong>Révision J+10</strong> — Auto-explication à voix haute des 5 mnémos clés. Refaire les QCM ARES sans regarder les réponses. Vérifier que tu peux distinguer instantanément homologie / analogie sur 5 exemples au choix.
+  </div>
+</section>
+
+<hr class="fancy">
+
+<p style="text-align:center; color:var(--muted); font-size:13px; margin-top:30px;">
+  <em>Cours C1 · Évolution — Coach pédagogique ARES Bio 2026<br>
+  Sources : PDFs UCL Bio Module C, rapport stratégique 2022–2025, BDD QCM ARES.<br>
+  Ressources externes citées : Hans Bio, PBS Eons, Khan Academy, HHMI BioInteractive, MNHN, INSERM, Institut Pasteur.</em>
+</p>
+
+</div>
+</body>
+</html>

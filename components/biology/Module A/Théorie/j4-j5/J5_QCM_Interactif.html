@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QCM J5 — Mitose | ARES 2026</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #FAFAF7; --bg-card: #FFFFFF; --bg-soft: #F1EFE8;
+    --ink: #1F1F1D; --ink-soft: #4A4A47; --muted: #8A8A85;
+    --line: rgba(0,0,0,0.08);
+    --primary: #2E75B6; --primary-soft: #E6F1FB;
+    --success: #1D9E75; --success-bg: #E1F5EE; --success-deep: #04342C;
+    --error: #D14545; --error-bg: #FCEBEB; --error-deep: #501313;
+    --warn: #BA7517; --warn-bg: #FAEEDA;
+    --mnemo: #534AB7; --mnemo-bg: #EEEDFE;
+    --font-display: Georgia, 'Times New Roman', serif;
+    --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    --radius: 12px; --radius-sm: 8px;
+    --shadow: 0 2px 8px rgba(0,0,0,0.06), 0 12px 32px rgba(0,0,0,0.06);
+  }
+  body { font-family: var(--font-body); color: var(--ink); background: var(--bg); line-height: 1.6; min-height: 100vh; }
+  header { background: linear-gradient(135deg, #534AB7 0%, #A32D2D 100%); color: white; padding: 36px 24px; text-align: center; }
+  header h1 { font-family: var(--font-display); font-size: clamp(28px, 4vw, 40px); font-weight: 700; }
+  header .subtitle { opacity: 0.85; margin-top: 6px; font-size: 15px; }
+  main { max-width: 820px; margin: 0 auto; padding: 32px 20px 80px; }
+  .progress-wrap { background: var(--bg-card); border-radius: var(--radius); padding: 20px 24px; margin-bottom: 24px; box-shadow: var(--shadow); position: sticky; top: 16px; z-index: 10; }
+  .progress-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .progress-label { font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); font-weight: 600; }
+  .progress-stats { display: flex; gap: 16px; font-size: 14px; font-weight: 500; }
+  .stat-good { color: var(--success); }
+  .stat-bad { color: var(--error); }
+  .stat-skip { color: var(--muted); }
+  .progress-bar { height: 6px; background: var(--bg-soft); border-radius: 3px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--mnemo), var(--success)); transition: width 0.4s ease; width: 0%; }
+  .question { background: var(--bg-card); border-radius: var(--radius); padding: 28px 32px; margin-bottom: 24px; box-shadow: var(--shadow); border-left: 4px solid var(--ink); transition: border-color 0.3s; }
+  .question.answered-correct { border-left-color: var(--success); }
+  .question.answered-wrong { border-left-color: var(--error); }
+  .question.answered-skipped { border-left-color: var(--warn); }
+  .q-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; gap: 12px; }
+  .q-number { background: var(--ink); color: white; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; flex-shrink: 0; font-size: 14px; }
+  .q-text { font-size: 17px; font-weight: 500; color: var(--ink); line-height: 1.5; }
+  .options { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+  .option { display: flex; align-items: flex-start; gap: 14px; padding: 14px 18px; border: 2px solid var(--line); border-radius: var(--radius-sm); background: var(--bg-card); cursor: pointer; transition: all 0.15s ease; font-size: 15px; color: var(--ink-soft); }
+  .option:hover:not(.disabled) { border-color: var(--mnemo); background: var(--mnemo-bg); color: var(--ink); }
+  .option.disabled { cursor: not-allowed; pointer-events: none; }
+  .option-letter { width: 28px; height: 28px; border-radius: 50%; background: var(--bg-soft); color: var(--ink); display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 13px; flex-shrink: 0; }
+  .option-text { flex: 1; line-height: 1.45; }
+  .option.correct { border-color: var(--success); background: var(--success-bg); color: var(--success-deep); }
+  .option.correct .option-letter { background: var(--success); color: white; }
+  .option.wrong { border-color: var(--error); background: var(--error-bg); color: var(--error-deep); }
+  .option.wrong .option-letter { background: var(--error); color: white; }
+  .actions { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+  .btn { padding: 10px 18px; border: none; border-radius: var(--radius-sm); font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer; transition: all 0.15s; }
+  .btn-skip { background: var(--bg-soft); color: var(--ink-soft); }
+  .btn-skip:hover { background: var(--warn-bg); color: var(--warn); }
+  .btn-skip:disabled { opacity: 0.4; cursor: not-allowed; }
+  .feedback { margin-top: 18px; padding: 18px 22px; border-radius: var(--radius-sm); border-left: 4px solid; font-size: 14.5px; line-height: 1.6; display: none; animation: slideIn 0.3s ease; }
+  .feedback.show { display: block; }
+  @keyframes slideIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+  .feedback-header { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; margin-bottom: 10px; }
+  .feedback-correct { background: var(--success-bg); border-color: var(--success); color: var(--success-deep); }
+  .feedback-wrong { background: var(--error-bg); border-color: var(--error); color: var(--error-deep); }
+  .feedback-skip { background: var(--warn-bg); border-color: var(--warn); color: #5C3909; }
+  .feedback-trap { background: rgba(255,255,255,0.6); padding: 10px 14px; border-radius: 6px; margin-top: 12px; font-size: 13.5px; border-left: 3px solid var(--mnemo); }
+  .feedback-trap::before { content: "🪤 Piège : "; font-weight: 600; color: var(--mnemo); }
+  .breakdown { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(0,0,0,0.1); }
+  .breakdown-title { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: inherit; opacity: 0.7; margin-bottom: 10px; font-weight: 600; }
+  .breakdown-item { display: flex; gap: 10px; padding: 8px 0; font-size: 13.5px; line-height: 1.5; }
+  .breakdown-letter { font-weight: 700; flex-shrink: 0; width: 22px; }
+  .final-card { background: var(--bg-card); border-radius: var(--radius); padding: 40px; box-shadow: var(--shadow); text-align: center; display: none; margin-top: 32px; }
+  .final-card.show { display: block; }
+  .final-card h2 { font-family: var(--font-display); font-size: 32px; margin-bottom: 12px; }
+  .score-big { font-family: var(--font-display); font-size: 72px; font-weight: 700; margin: 20px 0; line-height: 1; }
+  .score-out-of { font-size: 24px; color: var(--muted); font-weight: 400; }
+  .score-points { font-size: 16px; color: var(--ink-soft); margin-bottom: 24px; }
+  .score-points strong { font-size: 22px; color: var(--ink); }
+  .verdict { display: inline-block; padding: 8px 20px; border-radius: 999px; font-weight: 600; margin-bottom: 24px; }
+  .verdict-excellent { background: var(--success-bg); color: var(--success-deep); }
+  .verdict-good { background: var(--primary-soft); color: #0C447C; }
+  .verdict-medium { background: var(--warn-bg); color: #5C3909; }
+  .verdict-low { background: var(--error-bg); color: var(--error-deep); }
+  .breakdown-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 14px; margin: 28px 0; }
+  .stat-card { padding: 16px; border-radius: var(--radius-sm); background: var(--bg-soft); }
+  .stat-num { font-size: 32px; font-weight: 700; line-height: 1; }
+  .stat-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-top: 4px; font-weight: 600; }
+  .restart-btn { background: var(--ink); color: white; padding: 14px 32px; font-size: 15px; font-weight: 600; border-radius: var(--radius-sm); border: none; cursor: pointer; margin-top: 12px; }
+  .intro { background: var(--bg-card); border-radius: var(--radius); padding: 28px 32px; margin-bottom: 24px; box-shadow: var(--shadow); border-left: 4px solid var(--mnemo); }
+  .intro h2 { font-family: var(--font-display); font-size: 22px; margin-bottom: 12px; }
+  .intro ul { margin-left: 20px; margin-top: 8px; }
+  .intro li { margin: 4px 0; font-size: 14.5px; }
+  .intro strong { color: var(--mnemo); }
+  @media (max-width: 600px) {
+    .question { padding: 22px 20px; }
+    .option { padding: 12px 14px; font-size: 14px; }
+    .score-big { font-size: 56px; }
+  }
+</style>
+</head>
+<body>
+<style>
+.ares-nav{position:sticky;top:0;z-index:99999;background:rgba(255,255,255,0.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,0,0,0.09);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;}
+.ares-nav-inner{max-width:1100px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.ares-nav-home{font-weight:700;font-size:15px;color:#1F1F1D;text-decoration:none;letter-spacing:-0.01em;}
+.ares-nav-links{display:flex;gap:4px;flex-wrap:wrap;}
+.ares-nav-links a{font-size:13.5px;font-weight:600;color:#4A4A47;text-decoration:none;padding:6px 14px;border-radius:999px;transition:all .15s ease;}
+.ares-nav-links a:hover{background:rgba(0,0,0,0.06);color:#1F1F1D;}
+.ares-nav-links a.active{background:#1F1F1D;color:#fff;}
+@media (max-width:600px){.ares-nav-inner{padding:8px 16px;}.ares-nav-home{font-size:14px;}.ares-nav-links a{padding:5px 10px;font-size:12.5px;}}
+</style>
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="../../../index.html">🧬 Biologie · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../../../../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <a href="../../../index.html">Accueil</a>
+    <a href="../index/Index.html" class="active">Module A</a>
+    <a href="../../../Module%20B/Theorie/index.html">Module B</a>
+    <a href="../../../Module%20C/Theory/index.html">Module C</a>
+  </div>
+</div></nav>
+
+
+<header>
+  <h1>QCM J5 — La Mitose</h1>
+  <div class="subtitle">15 questions style ARES · Module A · Concours 2026</div>
+</header>
+
+<main>
+
+<div class="intro">
+  <h2>📌 Avant de commencer</h2>
+  <p><strong>Format ARES :</strong> 1 seule bonne réponse par question.</p>
+  <p><strong>Barème :</strong> +1 point bonne réponse · −0,33 mauvaise réponse · 0 sans réponse</p>
+  <ul>
+    <li>Tu hésites entre 2 sans aucune intuition ? <strong>Passe</strong> (espérance = 0)</li>
+    <li>Tu peux éliminer 2 propositions ? <strong>Réponds</strong> (espérance = +0,33)</li>
+    <li>Méfie-toi des inversions Métaphase/Anaphase, animale/végétale, simple/double</li>
+  </ul>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-top">
+    <span class="progress-label">Progression</span>
+    <div class="progress-stats">
+      <span class="stat-good">✓ <span id="countGood">0</span></span>
+      <span class="stat-bad">✗ <span id="countBad">0</span></span>
+      <span class="stat-skip">– <span id="countSkip">0</span></span>
+    </div>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+</div>
+
+<div id="questions"></div>
+
+<div class="final-card" id="finalCard">
+  <h2>🎯 Résultats</h2>
+  <div class="verdict" id="verdict"></div>
+  <div class="score-big"><span id="scoreGood">0</span><span class="score-out-of">/15</span></div>
+  <div class="score-points">Score ARES : <strong id="scorePoints">0</strong> points</div>
+  <div class="breakdown-stats">
+    <div class="stat-card"><div class="stat-num" style="color:var(--success);" id="finalGood">0</div><div class="stat-label">Bonnes</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:var(--error);" id="finalBad">0</div><div class="stat-label">Mauvaises</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:var(--muted);" id="finalSkip">0</div><div class="stat-label">Passées</div></div>
+  </div>
+  <p id="advice" style="color:var(--ink-soft); font-size:15px; max-width:520px; margin:0 auto;"></p>
+  <button class="restart-btn" onclick="location.reload()">🔄 Refaire le QCM</button>
+</div>
+
+</main>
+
+<script>
+const QUESTIONS = [
+  {
+    q: "L'<strong>ordre correct</strong> des 4 phases de la mitose est :",
+    options: [
+      "Prophase → Anaphase → Métaphase → Télophase",
+      "Prophase → Métaphase → Anaphase → Télophase",
+      "Métaphase → Prophase → Anaphase → Télophase",
+      "Prophase → Métaphase → Télophase → Anaphase"
+    ],
+    correct: 1,
+    explain: {
+      correct: "L'ordre est Pro-MAT : Prophase → Métaphase → Anaphase → Télophase. Mnémo officiel UCL.",
+      a: "Faux : la Métaphase vient AVANT l'Anaphase (alignement avant séparation).",
+      c: "Faux : la Prophase commence toujours en premier.",
+      d: "Faux : la Télophase est la dernière phase, après l'Anaphase."
+    },
+    trap: "C'est LA question fondamentale. Si tu rates ça, retravaille tout le chapitre. Mnémo : Pro-MAT."
+  },
+  {
+    q: "Lors de la <strong>prophase</strong>, on observe :",
+    options: [
+      "L'alignement des chromosomes sur la plaque équatoriale",
+      "La condensation de l'ADN en chromosomes doubles",
+      "La migration des chromatides vers les pôles",
+      "La reformation de l'enveloppe nucléaire"
+    ],
+    correct: 1,
+    explain: {
+      correct: "En prophase, l'ADN se condense en chromosomes doubles (X), les centrosomes migrent, le fuseau mitotique se forme et l'enveloppe nucléaire disparaît.",
+      a: "Faux : c'est la métaphase.",
+      c: "Faux : c'est l'anaphase.",
+      d: "Faux : c'est la télophase (qui REFORME l'enveloppe). En prophase, elle DISPARAÎT."
+    },
+    trap: "Astuce : Pro = avant la division, donc préparation = condensation."
+  },
+  {
+    q: "La <strong>plaque équatoriale</strong> est caractéristique de quelle phase ?",
+    options: ["Prophase", "Métaphase", "Anaphase", "Télophase"],
+    correct: 1,
+    explain: {
+      correct: "En métaphase, les chromosomes s'alignent sur la plaque équatoriale (au milieu de la cellule). Mnémo : Méta = Milieu.",
+      a: "Faux : en prophase, les chromosomes ne sont pas encore alignés.",
+      c: "Faux : en anaphase, les chromatides quittent l'équateur pour migrer aux pôles.",
+      d: "Faux : en télophase, les chromosomes sont aux pôles, plus à l'équateur."
+    },
+    trap: "Point ultra-classique des QCM. Plaque équatoriale = METAPHASE, jamais autre chose."
+  },
+  {
+    q: "Pendant l'<strong>anaphase</strong>, le mécanisme de migration des chromatides est :",
+    options: [
+      "L'allongement des microtubules polaires",
+      "Le raccourcissement des microtubules kinétochoriens",
+      "L'activité des ribosomes",
+      "La contraction de la membrane plasmique"
+    ],
+    correct: 1,
+    explain: {
+      correct: "Les microtubules kinétochoriens (attachés au centromère) se RACCOURCISSENT, tirant les chromatides vers les pôles opposés.",
+      a: "Faux : les microtubules polaires s'allongent (étirement de la cellule), ce n'est pas le moteur de la migration des chromatides.",
+      c: "Faux : les ribosomes synthétisent des protéines, n'interviennent pas ici.",
+      d: "Faux : la contraction membranaire est la cytocinèse animale (anneau contractile), différent."
+    },
+    trap: "Distinction microtubules POLAIRES (allongent la cellule) vs KINÉTOCHORIENS (tirent les chromatides). Question fréquente."
+  },
+  {
+    q: "À la fin de l'<strong>anaphase</strong>, chaque pôle reçoit :",
+    options: [
+      "Des chromosomes doubles (en X)",
+      "Des chromatides qui sont devenues des chromosomes simples",
+      "La moitié de chaque chromatide",
+      "L'ensemble des chromosomes de la cellule mère"
+    ],
+    correct: 1,
+    explain: {
+      correct: "Pendant l'anaphase, chaque chromatide d'un chromosome double migre vers un pôle. Une fois séparée de sa sœur, elle devient un chromosome simple (monochromatidien).",
+      a: "Faux : les chromosomes doubles (X) ne migrent pas entiers, ils se SÉPARENT en 2 chromatides.",
+      c: "Faux : les chromatides ne sont pas coupées en deux, elles se séparent intactes.",
+      d: "Faux : c'est la mitose justement, qui partage équitablement le matériel."
+    },
+    trap: "Une chromatide qui a migré vers un pôle = un chromosome simple. Avant elle était une chromatide D'un chromosome double."
+  },
+  {
+    q: "La <strong>télophase</strong> est caractérisée par :",
+    options: [
+      "La disparition de l'enveloppe nucléaire",
+      "La condensation maximale des chromosomes",
+      "La reformation de l'enveloppe nucléaire et la décondensation des chromosomes",
+      "La duplication de l'ADN"
+    ],
+    correct: 2,
+    explain: {
+      correct: "En télophase : arrivée des chromosomes monochromatidiens aux pôles, REFORMATION de l'enveloppe nucléaire, DÉCONDENSATION en chromatine, fin de la cytocinèse (animale).",
+      a: "Faux : c'est en prophase que l'enveloppe disparaît.",
+      b: "Faux : la condensation maximale est en métaphase.",
+      d: "Faux : la duplication de l'ADN a lieu en phase S de l'interphase, bien avant la mitose."
+    },
+    trap: "Télo = fin → on REFAIT ce qu'on avait défait : noyau, chromatine. Symétrie avec la prophase."
+  },
+  {
+    q: "La <strong>cytocinèse</strong> chez la cellule <strong>animale</strong> :",
+    options: [
+      "Construit une nouvelle paroi à l'équateur",
+      "S'effectue par étranglement via un anneau contractile (actine + myosine)",
+      "Commence après la télophase",
+      "N'existe pas chez les animaux"
+    ],
+    correct: 1,
+    explain: {
+      correct: "La cellule animale n'a pas de paroi rigide → un anneau contractile (actine + myosine = microfilaments) étrangle la cellule à l'équateur. Démarre en fin d'anaphase.",
+      a: "Faux : c'est la cellule VÉGÉTALE qui construit une nouvelle paroi (à cause de la paroi rigide).",
+      c: "Faux : la cytocinèse animale commence en FIN d'ANAPHASE, pas après la télophase.",
+      d: "Faux : la cytocinèse existe chez les deux types cellulaires."
+    },
+    trap: "Animal-Anneau / Végétal-Vraie paroi. Animal = pas de paroi rigide → étranglement direct."
+  },
+  {
+    q: "La <strong>cytocinèse</strong> chez la cellule <strong>végétale</strong> :",
+    options: [
+      "S'effectue par étranglement",
+      "Construit une nouvelle paroi à l'équateur, après la télophase",
+      "Commence en fin d'anaphase comme chez les animaux",
+      "N'a pas lieu, elle est remplacée par la calotte polaire"
+    ],
+    correct: 1,
+    explain: {
+      correct: "La cellule végétale a une paroi rigide qui empêche l'étranglement. Elle construit donc une NOUVELLE PAROI (phragmoplaste) à l'équateur, APRÈS la télophase.",
+      a: "Faux : c'est l'inverse — l'étranglement, c'est la cellule animale.",
+      c: "Faux : la cytocinèse végétale commence APRÈS la télophase (pas en anaphase).",
+      d: "Faux : la calotte polaire concerne les centrosomes (J4), pas la cytocinèse."
+    },
+    trap: "Animale = anneau dès l'anaphase | Végétale = nouvelle paroi APRÈS télophase. Timing inversé."
+  },
+  {
+    q: "À la fin de la mitose, on obtient :",
+    options: [
+      "1 cellule fille tétraploïde (4n)",
+      "2 cellules filles haploïdes (n) génétiquement différentes",
+      "2 cellules filles diploïdes (2n) génétiquement identiques à la cellule mère",
+      "4 cellules filles haploïdes (n)"
+    ],
+    correct: 2,
+    explain: {
+      correct: "La mitose produit 2 cellules filles diploïdes (2n) génétiquement IDENTIQUES (clones) à la cellule mère. C'est le principe même de la mitose.",
+      a: "Faux : on obtient 2 cellules, pas une, et elles sont 2n (pas 4n).",
+      b: "Faux : c'est la méiose qui produit des cellules haploïdes différentes (= gamètes).",
+      d: "Faux : 4 cellules haploïdes, c'est la méiose (2 divisions)."
+    },
+    trap: "MITOSE : 1 → 2 cellules 2n IDENTIQUES (chapitre J5). MÉIOSE : 1 → 4 cellules n DIFFÉRENTES (chapitre J6). À ne JAMAIS confondre."
+  },
+  {
+    q: "Parmi ces fonctions, laquelle <strong>n'est PAS</strong> un rôle de la mitose ?",
+    options: [
+      "La croissance et le développement (zygote → adulte)",
+      "Le renouvellement cellulaire (cicatrisation)",
+      "La production des gamètes (cellules sexuelles)",
+      "La reproduction asexuée des unicellulaires"
+    ],
+    correct: 2,
+    explain: {
+      correct: "La production des gamètes (spermatozoïdes, ovules) relève de la MÉIOSE, pas de la mitose. La mitose produit des cellules identiques, alors que les gamètes doivent être haploïdes et variés.",
+      a: "Vrai : c'est le rôle 1 de la mitose.",
+      b: "Vrai : c'est le rôle 2 de la mitose.",
+      d: "Vrai : c'est le rôle 3 (bactéries, paramécies)."
+    },
+    trap: "Piège classique. La mitose ne produit JAMAIS de gamètes — c'est strictement le rôle de la méiose."
+  },
+  {
+    q: "Quelles cellules <strong>ne se divisent plus</strong> par mitose à l'âge adulte ?",
+    options: [
+      "Cellules de la peau",
+      "Cellules sanguines",
+      "Neurones et cellules musculaires cardiaques",
+      "Cellules de l'épithélium intestinal"
+    ],
+    correct: 2,
+    explain: {
+      correct: "Les neurones et les cellules musculaires cardiaques sont bloqués en G1 et ne se divisent plus → c'est pourquoi un AVC ou un infarctus laissent des séquelles permanentes.",
+      a: "Faux : la peau se renouvelle activement par mitose (kératinocytes).",
+      b: "Faux : les cellules sanguines sont produites en continu (moelle osseuse).",
+      d: "Faux : l'épithélium intestinal se renouvelle tous les 3-5 jours par mitose."
+    },
+    trap: "Cœur et cerveau = pas de renouvellement → c'est pour ça que les lésions sont irréversibles."
+  },
+  {
+    q: "Si une cellule passe par <strong>n générations</strong> de mitose, le nombre de cellules obtenues est :",
+    options: ["n", "2n", "n²", "2ⁿ"],
+    correct: 3,
+    explain: {
+      correct: "Chaque génération double le nombre de cellules : 1 → 2 → 4 → 8... Soit 2^n après n générations.",
+      a: "Faux : ce serait une croissance linéaire, pas exponentielle.",
+      b: "Faux : 2n c'est juste 2×n, pas la formule.",
+      c: "Faux : n² serait quadratique, mais c'est exponentielle (2 puissance n)."
+    },
+    trap: "Croissance EXPONENTIELLE : à chaque cycle, la population DOUBLE. 10 générations = 1024 cellules."
+  },
+  {
+    q: "La <strong>reproduction végétative</strong> :",
+    options: [
+      "Implique deux parents (reproduction sexuée)",
+      "Produit une descendance génétiquement identique au parent (clones)",
+      "Concerne uniquement les animaux",
+      "Implique la méiose et la formation de gamètes"
+    ],
+    correct: 1,
+    explain: {
+      correct: "La reproduction végétative est ASEXUÉE (un seul parent) et basée sur la mitose → elle produit des CLONES génétiquement identiques. Exemples : stolons, boutures, plantules.",
+      a: "Faux : c'est asexuée, un seul parent.",
+      c: "Faux : c'est spécifique aux VÉGÉTAUX (d'où le nom 'végétative').",
+      d: "Faux : pas de méiose, pas de gamètes — uniquement de la mitose."
+    },
+    trap: "Reproduction VÉGÉTATIVE = mitose chez les plantes. Reproduction ASEXUÉE des unicellulaires = mitose chez les microbes. Les deux donnent des clones."
+  },
+  {
+    q: "Le <strong>fuseau mitotique</strong> :",
+    options: [
+      "Apparaît en métaphase et disparaît en anaphase",
+      "Est constitué de microtubules et apparaît dès la prophase",
+      "Existe uniquement chez les cellules végétales",
+      "Est le résultat de la cytocinèse"
+    ],
+    correct: 1,
+    explain: {
+      correct: "Le fuseau mitotique se forme DÈS LA PROPHASE par polymérisation de microtubules à partir des centrosomes (animales) ou des calottes polaires (végétales). Il dirige le mouvement des chromosomes pendant toute la mitose.",
+      a: "Faux : il apparaît en prophase et disparaît en télophase.",
+      c: "Faux : il existe chez TOUS les eucaryotes (animaux et végétaux), avec des structures origines différentes.",
+      d: "Faux : la cytocinèse est la conséquence finale, pas la cause du fuseau."
+    },
+    trap: "Le fuseau démarre en PROPHASE. Confusion possible avec la métaphase (où il est PLEINEMENT formé)."
+  },
+  {
+    q: "Une cellule mère humaine (2n = 46) entre en mitose. Combien de chromosomes auront les cellules filles ?",
+    options: [
+      "23 chromosomes simples chacune",
+      "46 chromosomes simples chacune",
+      "92 chromosomes doubles chacune",
+      "46 chromosomes doubles chacune"
+    ],
+    correct: 1,
+    explain: {
+      correct: "La mitose conserve le nombre chromosomique : 46 (2n) → 46 (2n) dans CHAQUE cellule fille. Et ce sont des chromosomes SIMPLES, car les chromatides ont été séparées en anaphase.",
+      a: "Faux : 23 c'est haploïde (n), c'est le résultat de la MÉIOSE, pas de la mitose.",
+      c: "Faux : 92 chromosomes c'est ce qu'on a en G2 (46 doubles = 46×2=92 chromatides), mais ce ne sont pas 92 chromosomes doubles.",
+      d: "Faux : à la FIN de la mitose, les chromosomes sont SIMPLES (les chromatides ont été séparées)."
+    },
+    trap: "Piège fréquent : confondre 'chromatide' et 'chromosome'. Après mitose : 46 chromosomes simples = 46 chromatides = 46 molécules d'ADN."
+  }
+];
+
+const container = document.getElementById('questions');
+const state = QUESTIONS.map(() => ({ answered: false, correct: null, skipped: false }));
+
+QUESTIONS.forEach((q, idx) => {
+  const card = document.createElement('div');
+  card.className = 'question';
+  card.id = `q-${idx}`;
+  const optionsHTML = q.options.map((opt, i) => `
+    <div class="option" data-q="${idx}" data-opt="${i}">
+      <div class="option-letter">${String.fromCharCode(65 + i)}</div>
+      <div class="option-text">${opt}</div>
+    </div>`).join('');
+  card.innerHTML = `
+    <div class="q-header">
+      <div class="q-number">${idx + 1}</div>
+      <div class="q-text">${q.q}</div>
+    </div>
+    <div class="options">${optionsHTML}</div>
+    <div class="actions">
+      <button class="btn btn-skip" data-skip="${idx}">Passer (espérance = 0)</button>
+    </div>
+    <div class="feedback" id="feedback-${idx}"></div>`;
+  container.appendChild(card);
+});
+
+container.addEventListener('click', (e) => {
+  const opt = e.target.closest('.option');
+  const skip = e.target.closest('.btn-skip');
+  if (opt) {
+    const qIdx = parseInt(opt.dataset.q);
+    const optIdx = parseInt(opt.dataset.opt);
+    if (state[qIdx].answered) return;
+    handleAnswer(qIdx, optIdx);
+  } else if (skip) {
+    const qIdx = parseInt(skip.dataset.skip);
+    if (state[qIdx].answered) return;
+    handleSkip(qIdx);
+  }
+});
+
+function handleAnswer(qIdx, optIdx) {
+  const q = QUESTIONS[qIdx];
+  const correct = optIdx === q.correct;
+  state[qIdx] = { answered: true, correct, skipped: false };
+  const card = document.getElementById(`q-${qIdx}`);
+  card.classList.add(correct ? 'answered-correct' : 'answered-wrong');
+  card.querySelectorAll('.option').forEach((opt, i) => {
+    opt.classList.add('disabled');
+    if (i === q.correct) opt.classList.add('correct');
+    if (i === optIdx && !correct) opt.classList.add('wrong');
+  });
+  card.querySelector('.btn-skip').disabled = true;
+  showFeedback(qIdx, correct ? 'correct' : 'wrong', optIdx);
+  updateProgress();
+  scrollToNext(qIdx);
+}
+
+function handleSkip(qIdx) {
+  state[qIdx] = { answered: true, correct: null, skipped: true };
+  const card = document.getElementById(`q-${qIdx}`);
+  card.classList.add('answered-skipped');
+  card.querySelectorAll('.option').forEach((opt, i) => {
+    opt.classList.add('disabled');
+    if (i === QUESTIONS[qIdx].correct) opt.classList.add('correct');
+  });
+  card.querySelector('.btn-skip').disabled = true;
+  showFeedback(qIdx, 'skip');
+  updateProgress();
+  scrollToNext(qIdx);
+}
+
+function showFeedback(qIdx, type, optIdx = null) {
+  const q = QUESTIONS[qIdx];
+  const fb = document.getElementById(`feedback-${qIdx}`);
+  const correctLetter = String.fromCharCode(65 + q.correct);
+  let header, headerClass;
+  if (type === 'correct') {
+    header = '✓ Bonne réponse — +1 point';
+    headerClass = 'feedback-correct';
+  } else if (type === 'wrong') {
+    header = `✗ Mauvaise réponse — −0,33 point. La bonne réponse était <strong>${correctLetter}</strong>.`;
+    headerClass = 'feedback-wrong';
+  } else {
+    header = `– Question passée — 0 point. La bonne réponse était <strong>${correctLetter}</strong>.`;
+    headerClass = 'feedback-skip';
+  }
+  const breakdown = q.options.map((opt, i) => {
+    const letter = String.fromCharCode(65 + i);
+    const isCorrect = i === q.correct;
+    const explainKey = isCorrect ? 'correct' : letter.toLowerCase();
+    const explanation = q.explain[explainKey] || '';
+    return `
+      <div class="breakdown-item">
+        <span class="breakdown-letter" style="color:${isCorrect ? 'var(--success)' : 'var(--error)'};">${letter}</span>
+        <div><strong>${isCorrect ? '✓' : '✗'}</strong> ${explanation}</div>
+      </div>`;
+  }).join('');
+  fb.className = `feedback show ${headerClass}`;
+  fb.innerHTML = `
+    <div class="feedback-header">${header}</div>
+    <div><strong>Pourquoi ${correctLetter} :</strong> ${q.explain.correct}</div>
+    ${q.trap ? `<div class="feedback-trap">${q.trap}</div>` : ''}
+    <div class="breakdown">
+      <div class="breakdown-title">Analyse complète des 4 propositions</div>
+      ${breakdown}
+    </div>`;
+}
+
+function updateProgress() {
+  const good = state.filter(s => s.correct === true).length;
+  const bad = state.filter(s => s.correct === false).length;
+  const skip = state.filter(s => s.skipped).length;
+  const total = good + bad + skip;
+  document.getElementById('countGood').textContent = good;
+  document.getElementById('countBad').textContent = bad;
+  document.getElementById('countSkip').textContent = skip;
+  document.getElementById('progressFill').style.width = (total / QUESTIONS.length * 100) + '%';
+  if (total === QUESTIONS.length) showFinal(good, bad, skip);
+}
+
+function showFinal(good, bad, skip) {
+  const points = (good * 1 - bad * 0.33).toFixed(2);
+  const finalCard = document.getElementById('finalCard');
+  document.getElementById('scoreGood').textContent = good;
+  document.getElementById('scorePoints').textContent = points;
+  document.getElementById('finalGood').textContent = good;
+  document.getElementById('finalBad').textContent = bad;
+  document.getElementById('finalSkip').textContent = skip;
+  let verdictText, verdictClass, advice;
+  if (good >= 13) {
+    verdictText = '🏆 Excellent !'; verdictClass = 'verdict-excellent';
+    advice = "Maîtrise excellente de la mitose. Tu peux passer au J6 (méiose) en confiance — il est plus complexe, prépare-toi.";
+  } else if (good >= 10) {
+    verdictText = '👍 Bon niveau'; verdictClass = 'verdict-good';
+    advice = "Bon niveau global. Identifie les questions ratées et refais-les. Maîtrise Pro-MAT et la cytocinèse animale/végétale avant de passer à la suite.";
+  } else if (good >= 7) {
+    verdictText = '📚 Encore du travail'; verdictClass = 'verdict-medium';
+    advice = "La mitose est fondamentale pour comprendre la méiose (J6). Reprends Pro-MAT, les rôles, refais le QCM ce soir.";
+  } else {
+    verdictText = '🔄 À reprendre'; verdictClass = 'verdict-low';
+    advice = "Reprends depuis le début : les 4 phases (Pro-MAT), la cytocinèse, les 4 rôles. Mémorise les mnémos avant de retenter.";
+  }
+  document.getElementById('verdict').textContent = verdictText;
+  document.getElementById('verdict').className = 'verdict ' + verdictClass;
+  document.getElementById('advice').textContent = advice;
+  finalCard.classList.add('show');
+  finalCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function scrollToNext(qIdx) {
+  setTimeout(() => {
+    const next = document.getElementById(`q-${qIdx + 1}`);
+    if (next) next.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 1200);
+}
+</script>
+
+</body>
+</html>

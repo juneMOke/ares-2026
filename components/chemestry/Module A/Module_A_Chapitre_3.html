@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A3 · Conversions n ↔ m ↔ N — Chimie ARES 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..900,0..100&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAF6F0; --bg-card:#F4EEE3; --bg-elevated:#FFFCF7; --bg-warm:#EFE6D6;
+  --ink:#1A1612; --ink-soft:#3D3833; --ink-muted:#7A736B; --ink-faint:#B5AEA4;
+  --accent:#1B3A4B; --accent-soft:#2D5366; --accent-tint:#E0E8EC;
+  --warn:#B14E3A; --warn-soft:#D17A66; --warn-tint:#F5E2DC;
+  --valid:#4F6E55; --valid-soft:#7A9180; --valid-tint:#E3EBE2;
+  --gold:#A68B3F; --gold-tint:#F2E9CC; --crit:#8B2F1E;
+  --rule:rgba(26,22,18,0.10); --rule-soft:rgba(26,22,18,0.04);
+  --shadow:0 1px 2px rgba(26,22,18,0.04),0 4px 16px rgba(26,22,18,0.04);
+  --shadow-lg:0 4px 12px rgba(26,22,18,0.06),0 24px 48px rgba(26,22,18,0.08);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:'IBM Plex Sans',system-ui,sans-serif;font-weight:400;line-height:1.65;
+  text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(circle at 18% 8%,rgba(27,58,75,0.04) 0%,transparent 48%),radial-gradient(circle at 85% 92%,rgba(177,78,58,0.03) 0%,transparent 50%);
+  min-height:100vh;padding-bottom:4rem;
+}
+.container{max-width:960px;margin:0 auto;padding:0 clamp(1.25rem,4vw,2.5rem)}
+.display-lg{font-family:'Fraunces',Georgia,serif;font-weight:400;font-variation-settings:"opsz" 96;font-size:clamp(2rem,4.5vw,3.2rem);line-height:1.05;letter-spacing:-0.02em;color:var(--ink)}
+.display-md{font-family:'Fraunces',Georgia,serif;font-weight:500;font-variation-settings:"opsz" 48;font-size:clamp(1.5rem,2.8vw,2.1rem);line-height:1.15;letter-spacing:-0.015em;color:var(--ink)}
+.display-sm{font-family:'Fraunces',Georgia,serif;font-weight:500;font-variation-settings:"opsz" 24;font-size:1.35rem;line-height:1.25;letter-spacing:-0.01em;color:var(--ink)}
+.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:0.72rem;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:var(--ink-muted)}
+.lede{font-family:'Fraunces',Georgia,serif;font-weight:300;font-variation-settings:"opsz" 18;font-size:1.2rem;line-height:1.5;color:var(--ink-soft)}
+p{margin-bottom:1.1rem;color:var(--ink-soft);font-size:1.01rem}
+p:last-child{margin-bottom:0}
+strong{color:var(--ink);font-weight:600}
+em{color:var(--accent-soft);font-style:italic}
+.mono{font-family:'IBM Plex Mono',monospace;font-size:0.88em;background:var(--bg-warm);padding:0.1em 0.4em;border-radius:3px;color:var(--accent)}
+h3.sub{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:1.25rem;color:var(--ink);margin:2.2rem 0 0.9rem;letter-spacing:-0.01em}
+h4.sub{font-family:'IBM Plex Sans';font-weight:600;font-size:1.02rem;color:var(--ink);margin:1.4rem 0 0.6rem}
+
+.hero{padding:clamp(2.5rem,6vw,4.5rem) 0 2rem;border-bottom:1px solid var(--rule);position:relative}
+.hero::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--crit),transparent)}
+.crumb{display:flex;gap:0.5rem;align-items:center;font-family:'IBM Plex Mono',monospace;font-size:0.74rem;color:var(--ink-muted);margin-bottom:1.4rem;flex-wrap:wrap}
+.crumb a{color:var(--accent);text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.crit-badge{display:inline-flex;align-items:center;gap:0.45rem;font-family:'IBM Plex Mono',monospace;font-size:0.7rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;padding:0.35rem 0.7rem;border-radius:3px;background:var(--crit);color:#FAF6F0}
+.crit-badge .dot{width:0.5rem;height:0.5rem;border-radius:50%;background:#FAF6F0}
+.hero h1{margin:1.1rem 0 0.9rem}
+.hero-sub{font-family:'Fraunces',Georgia,serif;font-weight:300;font-variation-settings:"opsz" 24;font-style:italic;font-size:clamp(1rem,1.8vw,1.25rem);color:var(--ink-soft);line-height:1.4;max-width:620px}
+
+.tabs{position:sticky;top:0;z-index:40;background:rgba(250,246,240,0.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule);margin-bottom:2.5rem}
+.tabs-inner{max-width:960px;margin:0 auto;padding:0 clamp(1.25rem,4vw,2.5rem);display:flex;gap:0.25rem;overflow-x:auto;scrollbar-width:none}
+.tabs-inner::-webkit-scrollbar{display:none}
+.tab-btn{flex:none;background:none;border:none;cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:0.78rem;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-muted);padding:1rem 0.9rem;border-bottom:2px solid transparent;transition:color .15s,border-color .15s;white-space:nowrap}
+.tab-btn:hover{color:var(--ink)}
+.tab-btn.active{color:var(--accent);border-bottom-color:var(--accent)}
+.panel{display:none;animation:fade .4s ease}
+.panel.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.formula{background:var(--ink);color:#F2E9CC;border-radius:8px;padding:1.4rem 1.6rem;margin:1.4rem 0;box-shadow:var(--shadow-lg);position:relative;overflow:hidden}
+.formula::before{content:"";position:absolute;top:0;left:0;width:50px;height:50px;background:linear-gradient(135deg,var(--accent) 0%,transparent 70%);opacity:0.35}
+.formula .f-label{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);margin-bottom:0.6rem}
+.formula .f-eq{font-family:'IBM Plex Mono',monospace;font-size:1.35rem;font-weight:500;color:#FFFCF7;line-height:1.5;letter-spacing:0.01em}
+.formula .f-eq sub,.formula .f-eq sup{font-size:0.65em}
+.formula .f-note{font-family:'IBM Plex Mono',monospace;font-size:0.8rem;color:#C9C0AF;margin-top:0.7rem;line-height:1.6}
+.formula .f-note b{color:#F2E9CC;font-weight:500}
+.formula.light{background:var(--bg-elevated);color:var(--ink-soft);border:1px solid var(--rule)}
+.formula.light .f-eq{color:var(--accent)}
+.formula.light .f-note{color:var(--ink-muted)}
+.formula.light .f-note b{color:var(--ink)}
+.formula.light .f-label{color:var(--accent-soft)}
+
+.diagram-wrap{background:var(--bg-elevated);border:1px solid var(--rule);border-radius:10px;padding:1.5rem;margin:1.8rem 0;box-shadow:var(--shadow)}
+.diagram-wrap svg{width:100%;height:auto;display:block}
+.diagram-cap{font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-muted);text-align:center;margin-top:0.8rem}
+
+.table-wrap{overflow-x:auto;margin:1.6rem 0;border-radius:6px;background:var(--bg-elevated);border:1px solid var(--rule);box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;font-size:0.92rem}
+thead{background:var(--accent);color:#FAF6F0}
+th{padding:0.8rem 1rem;text-align:left;font-family:'IBM Plex Mono',monospace;font-size:0.68rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;white-space:nowrap}
+td{padding:0.75rem 1rem;border-bottom:1px solid var(--rule-soft);color:var(--ink-soft);vertical-align:top}
+tbody tr:hover{background:var(--bg-warm)}
+tbody tr:last-child td{border-bottom:none}
+tbody td:first-child{font-weight:500;color:var(--ink)}
+.num{font-family:'IBM Plex Mono',monospace;font-weight:500;font-variant-numeric:tabular-nums;color:var(--accent)}
+.table-caption{font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:0.6rem}
+
+.callout{background:var(--accent-tint);border-left:4px solid var(--accent);padding:1.1rem 1.4rem;border-radius:0 6px 6px 0;margin:1.5rem 0}
+.callout p{margin:0;color:var(--accent-soft);font-size:0.96rem}
+.callout p strong{color:var(--accent)}
+.warn-box{background:var(--warn-tint);border-left:4px solid var(--warn);padding:1.1rem 1.4rem;border-radius:0 6px 6px 0;margin:1.5rem 0}
+.warn-box p{margin:0;color:var(--ink-soft);font-size:0.96rem}
+.warn-box strong{color:var(--warn)}
+.warn-box .wt{font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--warn);display:block;margin-bottom:0.4rem}
+.tip-box{background:var(--valid-tint);border-left:4px solid var(--valid);padding:1.1rem 1.4rem;border-radius:0 6px 6px 0;margin:1.5rem 0}
+.tip-box p{margin:0;color:var(--ink-soft);font-size:0.96rem}
+.tip-box strong{color:var(--valid)}
+.tip-box .wt{font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--valid);display:block;margin-bottom:0.4rem}
+
+ul.clean{list-style:none;padding:0;margin:1rem 0}
+ul.clean li{position:relative;padding-left:1.4rem;margin-bottom:0.55rem;color:var(--ink-soft);line-height:1.55}
+ul.clean li::before{content:"";position:absolute;left:0;top:0.7em;width:0.55rem;height:1px;background:var(--accent)}
+ul.clean li strong{color:var(--ink)}
+
+.example{background:var(--bg-elevated);border:1px solid var(--rule);border-radius:8px;padding:1.5rem 1.6rem;margin-bottom:1.4rem;box-shadow:var(--shadow)}
+.example-head{display:flex;align-items:baseline;gap:0.85rem;margin-bottom:0.9rem;padding-bottom:0.7rem;border-bottom:1px solid var(--rule)}
+.example-num{font-family:'Fraunces',Georgia,serif;font-weight:400;font-variation-settings:"opsz" 48;font-size:1.7rem;color:var(--accent);line-height:1}
+.example-title{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:1.1rem;color:var(--ink);flex:1}
+.example-tag{font-family:'IBM Plex Mono',monospace;font-size:0.66rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-muted);background:var(--bg-warm);padding:0.25rem 0.55rem;border-radius:3px;white-space:nowrap}
+.statement{font-size:0.98rem;color:var(--ink-soft);margin-bottom:0.4rem}
+.solution{margin-top:1rem}
+.sol-step{display:grid;grid-template-columns:1.6rem 1fr;gap:0.8rem;margin-bottom:0.75rem;align-items:start}
+.sol-step .s-n{font-family:'IBM Plex Mono',monospace;font-size:0.78rem;font-weight:500;color:#FAF6F0;background:var(--accent);width:1.6rem;height:1.6rem;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-top:0.1rem}
+.sol-step .s-txt{font-size:0.96rem;color:var(--ink-soft)}
+.sol-step .s-txt .calc{font-family:'IBM Plex Mono',monospace;font-size:0.9rem;color:var(--accent);display:block;margin-top:0.25rem;background:var(--bg-warm);padding:0.5rem 0.7rem;border-radius:4px}
+.answer{margin-top:0.9rem;padding:0.8rem 1.1rem;background:var(--valid-tint);border-radius:6px;font-size:0.98rem;color:var(--ink);border-left:3px solid var(--valid)}
+.answer strong{color:var(--valid)}
+
+details.ex{background:var(--bg-elevated);border:1px solid var(--rule);border-radius:8px;margin-bottom:1rem;box-shadow:var(--shadow);overflow:hidden}
+details.ex summary{cursor:pointer;padding:1.1rem 1.4rem;list-style:none;display:flex;gap:0.85rem;align-items:flex-start;font-size:0.98rem;color:var(--ink);transition:background .15s}
+details.ex summary::-webkit-details-marker{display:none}
+details.ex summary:hover{background:var(--bg-warm)}
+details.ex summary .ex-n{font-family:'IBM Plex Mono',monospace;font-weight:500;color:var(--accent);flex:none}
+details.ex summary .ex-q{flex:1}
+details.ex summary .ex-toggle{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-muted);flex:none;align-self:center}
+details.ex[open] summary .ex-toggle::after{content:"Masquer"}
+details.ex:not([open]) summary .ex-toggle::after{content:"Voir corrigé"}
+.ex-body{padding:0 1.4rem 1.3rem;border-top:1px solid var(--rule)}
+.ex-body .corr-label{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--valid);margin:1rem 0 0.5rem}
+.ex-body .calc{font-family:'IBM Plex Mono',monospace;font-size:0.88rem;color:var(--accent);background:var(--bg-warm);padding:0.6rem 0.8rem;border-radius:4px;margin:0.5rem 0;line-height:1.7;white-space:pre-wrap}
+.ex-body p{font-size:0.95rem;margin-bottom:0.7rem}
+
+.qcm{background:var(--bg-elevated);border:1px solid var(--rule);border-radius:8px;padding:1.5rem 1.6rem;margin-bottom:1.4rem;box-shadow:var(--shadow)}
+.qcm-head{display:flex;gap:0.8rem;align-items:baseline;margin-bottom:1rem}
+.qcm-n{font-family:'IBM Plex Mono',monospace;font-size:0.72rem;font-weight:500;color:#FAF6F0;background:var(--accent);padding:0.3rem 0.6rem;border-radius:3px;flex:none}
+.qcm-src{font-family:'IBM Plex Mono',monospace;font-size:0.66rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-muted);margin-left:auto}
+.qcm-q{font-size:1rem;color:var(--ink);font-weight:500;line-height:1.5}
+.qcm-opts{margin-top:1rem;display:flex;flex-direction:column;gap:0.55rem}
+.qcm-opt{display:flex;gap:0.75rem;align-items:flex-start;padding:0.75rem 1rem;background:var(--bg);border:1px solid var(--rule);border-radius:6px;cursor:pointer;transition:all .15s;font-size:0.95rem;color:var(--ink-soft)}
+.qcm-opt:hover{border-color:var(--accent-soft);background:var(--bg-warm)}
+.qcm-opt .opt-l{font-family:'IBM Plex Mono',monospace;font-weight:500;color:var(--accent);flex:none}
+.qcm-opt.correct{background:var(--valid-tint);border-color:var(--valid);color:var(--ink)}
+.qcm-opt.correct .opt-l{color:var(--valid)}
+.qcm-opt.wrong{background:var(--warn-tint);border-color:var(--warn);color:var(--ink)}
+.qcm-opt.wrong .opt-l{color:var(--warn)}
+.qcm-opt.disabled{cursor:default;opacity:0.7}
+.qcm-opt.disabled:hover{border-color:var(--rule);background:var(--bg)}
+.qcm-opt.correct.disabled:hover{background:var(--valid-tint);border-color:var(--valid)}
+.qcm-exp{margin-top:1rem;padding:0.9rem 1.1rem;background:var(--accent-tint);border-left:3px solid var(--accent);border-radius:0 6px 6px 0;font-size:0.93rem;color:var(--accent-soft);display:none}
+.qcm-exp.show{display:block;animation:fade .3s ease}
+.qcm-exp strong{color:var(--accent)}
+.qcm-exp .calc{font-family:'IBM Plex Mono',monospace;font-size:0.86rem;display:block;margin-top:0.4rem;color:var(--accent)}
+
+.mnemo{background:var(--gold-tint);border:1px solid var(--gold);border-radius:8px;padding:1.4rem 1.6rem;margin-bottom:1.3rem;box-shadow:var(--shadow)}
+.mnemo h4{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:1.1rem;color:var(--ink);margin-bottom:0.6rem;display:flex;align-items:center;gap:0.6rem}
+.mnemo h4 .ic{font-size:1.2rem}
+.mnemo p{font-size:0.96rem;color:var(--ink-soft)}
+.mnemo .ladder{font-family:'IBM Plex Mono',monospace;font-size:0.82rem;background:var(--bg-elevated);border-radius:6px;padding:0.9rem 1.1rem;margin-top:0.7rem;color:var(--ink-soft);line-height:1.9;overflow-x:auto}
+.mnemo .ladder b{color:var(--accent)}
+.mnemo svg{width:160px;height:auto;display:block;margin:0.5rem auto 0}
+
+.divider{margin:2.5rem auto;width:50px;height:1px;background:var(--rule);position:relative}
+.divider::after{content:"§";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--bg);padding:0 0.6rem;font-family:'Fraunces',Georgia,serif;color:var(--ink-faint)}
+
+footer{margin-top:3.5rem;padding:2.5rem 0;border-top:1px solid var(--rule);text-align:center}
+footer p{font-family:'IBM Plex Mono',monospace;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-muted);margin:0}
+.navfoot{display:flex;justify-content:space-between;gap:1rem;margin-top:1.5rem;flex-wrap:wrap}
+.navfoot a{font-family:'IBM Plex Mono',monospace;font-size:0.78rem;color:var(--accent);text-decoration:none;padding:0.6rem 1rem;border:1px solid var(--rule);border-radius:6px;transition:background .15s}
+.navfoot a:hover{background:var(--bg-warm)}
+</style>
+</head>
+<body>
+<style>
+.ares-nav{position:static;background:#FFFCF7;border-bottom:1px solid rgba(26,22,18,0.10);font-family:'IBM Plex Sans',system-ui,sans-serif;}
+.ares-nav-inner{max-width:1080px;margin:0 auto;padding:9px clamp(1rem,4vw,2rem);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+.ares-nav-home{font-weight:600;font-size:14.5px;color:#1A1612;text-decoration:none;letter-spacing:-0.01em;display:flex;align-items:center;gap:7px;}
+.ares-nav-links{display:flex;gap:3px;flex-wrap:wrap;align-items:center;}
+.ares-nav-links .sep{color:#B5AEA4;font-size:12px;padding:0 3px;}
+.ares-nav-links a{font-size:13px;font-weight:600;color:#3D3833;text-decoration:none;padding:5px 11px;border-radius:999px;transition:background .15s ease,color .15s ease;line-height:1.1;}
+.ares-nav-links a:hover{background:#EFE6D6;color:#1A1612;}
+.ares-nav-links a.active{background:#1B3A4B;color:#FFFCF7;}
+.ares-nav-links a.ares-home-link{color:#1B3A4B;}
+@media (max-width:640px){.ares-nav-inner{padding:8px 14px;gap:8px;}.ares-nav-home{font-size:13.5px;}.ares-nav-links a{padding:5px 9px;font-size:12.5px;}}
+</style>
+
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="../index.html">⚗️ Chimie · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <span class="sep">·</span>
+    <a class="ares-home-link" href="../index.html">Accueil</a>
+    <span class="sep">·</span>
+    <a href="Module_A_index.html" class="active" title="Module A — Fondamentaux & grandeurs">A</a>
+    <a href="../Module%20B/Module_B_index.html" title="Module B — Structure de la matière">B</a>
+    <a href="../Module%20C/Module_C_index.html" title="Module C — États de la matière & gaz">C</a>
+    <a href="../Module%20D/Module_D_index.html" title="Module D — Solutions & électrolytes">D</a>
+    <a href="../Module%20E/Module_E_index.html" title="Module E — Nomenclature & fonctions chimiques">E</a>
+    <a href="../Module%20F/Module_F_index.html" title="Module F — Réaction chimique — aspect qualitatif">F</a>
+    <a href="../Module%20G/Module_G_index.html" title="Module G — Réaction chimique — aspect quantitatif">G</a>
+    <a href="../Module%20H/module-H-index.html" title="Module H — Équilibre chimique">H</a>
+  </div>
+</div></nav>
+
+
+<header class="hero">
+  <div class="container">
+    <div class="crumb">
+      <a href="Module_A_index.html">Module A · Fondamentaux</a>
+      <span>›</span>
+      <span>Chapitre 3</span>
+    </div>
+    <div class="crit-badge"><span class="dot"></span>Criticité critique</div>
+    <h1 class="display-lg">Conversions<br>n ↔ m ↔ N</h1>
+    <p class="hero-sub">Le réflexe le plus testé du concours (notion n°5, présente à chaque édition). Passer sans hésiter entre quantité de matière, masse et nombre d'entités : c'est la compétence qui débloque toute la stœchiométrie.</p>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="tabs-inner">
+    <button class="tab-btn active" data-tab="cours">01 · Cours</button>
+    <button class="tab-btn" data-tab="formules">02 · Formules</button>
+    <button class="tab-btn" data-tab="exemples">03 · Exemples résolus</button>
+    <button class="tab-btn" data-tab="exos">04 · Exercices</button>
+    <button class="tab-btn" data-tab="qcm">05 · QCM</button>
+    <button class="tab-btn" data-tab="astuces">06 · Astuces & mnémo</button>
+  </div>
+</nav>
+
+<main class="container">
+
+<!-- ════════ COURS ════════ -->
+<section class="panel active" id="cours">
+  <p class="lede">Trois façons de décrire « combien il y a » d'une substance : sa masse (g), sa quantité de matière (mol), son nombre d'entités. Ce chapitre installe le réflexe qui les relie. Une fois automatisé, il rend triviales des questions qui paraissent compliquées.</p>
+
+  <h3 class="sub">1 · Les trois grandeurs et leurs deux ponts</h3>
+  <p>On manipule trois descriptions d'une même réalité, reliées par deux constantes :</p>
+  <ul class="clean">
+    <li><strong>m</strong> — la <strong>masse</strong>, en grammes (g) : ce qu'on pèse.</li>
+    <li><strong>n</strong> — la <strong>quantité de matière</strong>, en moles (mol) : le « nombre de paquets ».</li>
+    <li><strong>N</strong> — le <strong>nombre d'entités</strong> (atomes, molécules, ions) : le comptage réel.</li>
+  </ul>
+  <p>Les deux ponts sont la <strong>masse molaire M</strong> (g/mol, qui relie m et n) et la <strong>constante d'Avogadro N_A</strong> (mol⁻¹, qui relie n et N). Toute conversion passe par la quantité de matière n, qui joue le rôle de <strong>plaque tournante</strong>.</p>
+
+  <div class="diagram-wrap">
+    <svg viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schéma de conversion entre masse, quantité de matière et nombre d'entités">
+      <defs>
+        <marker id="arr" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="#1B3A4B"/></marker>
+        <marker id="arrG" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="#A68B3F"/></marker>
+      </defs>
+      <!-- center node n -->
+      <circle cx="360" cy="170" r="62" fill="#1B3A4B"/>
+      <text x="360" y="160" text-anchor="middle" font-family="Fraunces,serif" font-size="34" fill="#FAF6F0">n</text>
+      <text x="360" y="190" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="13" fill="#C9C0AF">moles</text>
+      <!-- left node m -->
+      <rect x="40" y="130" width="150" height="80" rx="10" fill="#FFFCF7" stroke="#1B3A4B" stroke-width="1.5"/>
+      <text x="115" y="165" text-anchor="middle" font-family="Fraunces,serif" font-size="28" fill="#1A1612">m</text>
+      <text x="115" y="190" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="12" fill="#7A736B">masse (g)</text>
+      <!-- right node N -->
+      <rect x="530" y="130" width="150" height="80" rx="10" fill="#FFFCF7" stroke="#1B3A4B" stroke-width="1.5"/>
+      <text x="605" y="165" text-anchor="middle" font-family="Fraunces,serif" font-size="28" fill="#1A1612">N</text>
+      <text x="605" y="190" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="12" fill="#7A736B">entités</text>
+      <!-- bottom node V -->
+      <rect x="285" y="270" width="150" height="56" rx="10" fill="#F2E9CC" stroke="#A68B3F" stroke-width="1.5"/>
+      <text x="360" y="298" text-anchor="middle" font-family="Fraunces,serif" font-size="22" fill="#1A1612">V (gaz)</text>
+      <text x="360" y="316" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="#7A736B">litres · CNTP</text>
+      <!-- arrows m <-> n -->
+      <line x1="195" y1="155" x2="293" y2="155" stroke="#1B3A4B" stroke-width="2" marker-end="url(#arr)"/>
+      <text x="244" y="146" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="12" fill="#1B3A4B">÷ M</text>
+      <line x1="293" y1="188" x2="195" y2="188" stroke="#1B3A4B" stroke-width="2" marker-end="url(#arr)"/>
+      <text x="244" y="206" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="12" fill="#1B3A4B">× M</text>
+      <!-- arrows n <-> N -->
+      <line x1="427" y1="155" x2="525" y2="155" stroke="#1B3A4B" stroke-width="2" marker-end="url(#arr)"/>
+      <text x="476" y="146" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="12" fill="#1B3A4B">× N_A</text>
+      <line x1="525" y1="188" x2="427" y2="188" stroke="#1B3A4B" stroke-width="2" marker-end="url(#arr)"/>
+      <text x="476" y="206" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="12" fill="#1B3A4B">÷ N_A</text>
+      <!-- arrows n <-> V -->
+      <line x1="345" y1="230" x2="345" y2="268" stroke="#A68B3F" stroke-width="2" marker-end="url(#arrG)"/>
+      <text x="312" y="252" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="#A68B3F">× Vm</text>
+      <line x1="378" y1="268" x2="378" y2="230" stroke="#A68B3F" stroke-width="2" marker-end="url(#arrG)"/>
+      <text x="410" y="252" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="#A68B3F">÷ Vm</text>
+    </svg>
+    <div class="diagram-cap">La quantité de matière n est la plaque tournante de toutes les conversions</div>
+  </div>
+  <p style="font-size:0.93rem;color:var(--ink-muted)"><em>Le pont vers le volume gazeux (V_m = 22,4 L/mol aux CNTP) est rappelé ici pour la vue d'ensemble ; il est développé au Module C.</em></p>
+
+  <h3 class="sub">2 · Le pont masse ↔ moles : la relation reine</h3>
+  <p>C'est la relation la plus utilisée de toute la chimie. Elle se présente sous trois formes équivalentes (un même « triangle ») :</p>
+  <div class="formula">
+    <div class="f-label">Masse · quantité de matière · masse molaire</div>
+    <div class="f-eq">n = m / M &nbsp;&nbsp;|&nbsp;&nbsp; m = n × M &nbsp;&nbsp;|&nbsp;&nbsp; M = m / n</div>
+    <div class="f-note"><b>n</b> en mol &nbsp;·&nbsp; <b>m</b> en g &nbsp;·&nbsp; <b>M</b> en g/mol. Vérifie toujours l'unité : (g) / (g/mol) = mol. ✓</div>
+  </div>
+  <div class="callout"><p><strong>Le triangle magique.</strong> Place m en haut, n et M en bas. Masque la grandeur cherchée : si tu masques m, il reste n × M côte à côte (produit) ; si tu masques n, il reste m au-dessus de M (quotient m/M). Un schéma à dessiner mentalement à chaque question.</p></div>
+
+  <h3 class="sub">3 · Le pont moles ↔ nombre d'entités</h3>
+  <div class="formula">
+    <div class="f-label">Quantité de matière · nombre d'entités</div>
+    <div class="f-eq">N = n × N_A &nbsp;&nbsp;|&nbsp;&nbsp; n = N / N_A</div>
+    <div class="f-note">N_A = 6,022 × 10²³ mol⁻¹. <b>N</b> est un nombre pur (sans unité).</div>
+  </div>
+
+  <h3 class="sub">4 · Enchaîner : de la masse au nombre d'entités</h3>
+  <p>Quand l'énoncé donne une masse et demande un nombre d'entités (ou l'inverse), on <strong>enchaîne les deux ponts en passant par n</strong> :</p>
+  <div class="formula light">
+    <div class="f-label">Conversions composées</div>
+    <div class="f-eq">N = (m / M) × N_A<br>m = (N / N_A) × M</div>
+    <div class="f-note">Toujours <b>calculer n d'abord</b>, puis appliquer le second pont. Ne jamais sauter l'étape des moles.</div>
+  </div>
+
+  <h3 class="sub">5 · Compter un atome précis dans une molécule</h3>
+  <p>Beaucoup de questions demandent non pas le nombre de molécules, mais le nombre d'un <strong>atome donné</strong>. Il suffit d'une étape supplémentaire : multiplier par l'indice de cet atome dans la formule.</p>
+  <div class="formula light">
+    <div class="f-label">Nombre d'atomes d'un élément</div>
+    <div class="f-eq">N(atome X) = N(molécules) × (indice de X)</div>
+    <div class="f-note">Exemple : dans CO₂, chaque molécule a 2 O → N(O) = 2 × N(molécules).</div>
+  </div>
+  <div class="warn-box"><p><span class="wt">⚠ Le piège « atomes vs molécules »</span>Lis très attentivement : « combien de <strong>molécules</strong> » et « combien d'<strong>atomes d'oxygène</strong> » donnent des réponses différentes d'un facteur égal à l'indice. C'est une distinction que les annales exploitent systématiquement.</p></div>
+
+  <div class="table-wrap">
+    <div class="table-caption" style="padding:0.8rem 1rem 0">Mémo : quelle opération pour quelle conversion ?</div>
+    <table>
+      <thead><tr><th>On a…</th><th>On veut…</th><th>Opération</th></tr></thead>
+      <tbody>
+        <tr><td>masse m</td><td>moles n</td><td class="num">÷ M</td></tr>
+        <tr><td>moles n</td><td>masse m</td><td class="num">× M</td></tr>
+        <tr><td>moles n</td><td>entités N</td><td class="num">× N_A</td></tr>
+        <tr><td>entités N</td><td>moles n</td><td class="num">÷ N_A</td></tr>
+        <tr><td>masse m</td><td>entités N</td><td class="num">÷ M puis × N_A</td></tr>
+        <tr><td>entités N</td><td>masse m</td><td class="num">÷ N_A puis × M</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sub">6 · Méthode universelle en 4 temps</h3>
+  <ul class="clean">
+    <li><strong>① Unités</strong> — convertir toute masse en grammes (mg, kg, µg → g) avant tout calcul.</li>
+    <li><strong>② Masse molaire</strong> — calculer M de l'espèce concernée (chapitre A2).</li>
+    <li><strong>③ Passer par n</strong> — calculer la quantité de matière, plaque tournante.</li>
+    <li><strong>④ Conclure</strong> — appliquer le bon pont vers la grandeur demandée, et vérifier l'unité et l'ordre de grandeur.</li>
+  </ul>
+
+  <div class="divider"></div>
+  <h3 class="sub">Synthèse : ce qu'il faut absolument savoir faire</h3>
+  <ul class="clean">
+    <li>Réciter le <strong>triangle</strong> n = m/M, m = n×M, M = m/n sans hésiter.</li>
+    <li>Passer de moles à entités et inversement via <strong>N_A</strong>.</li>
+    <li><strong>Enchaîner</strong> les deux ponts en passant systématiquement par n.</li>
+    <li>Compter un <strong>atome précis</strong> en multipliant par son indice.</li>
+    <li>Détecter et neutraliser le piège <strong>unités</strong> (mg/kg → g) et le piège <strong>atomes vs molécules</strong>.</li>
+  </ul>
+</section>
+
+<!-- ════════ FORMULES ════════ -->
+<section class="panel" id="formules">
+  <p class="lede">Toutes les relations du chapitre, à connaître par cœur dans les deux sens.</p>
+
+  <h3 class="sub">Pont masse ↔ moles</h3>
+  <div class="formula">
+    <div class="f-label">Le triangle reine</div>
+    <div class="f-eq">n = m / M<br>m = n × M<br>M = m / n</div>
+    <div class="f-note">n (mol) · m (g) · M (g/mol). Contrôle dimensionnel : g ÷ (g/mol) = mol.</div>
+  </div>
+
+  <h3 class="sub">Pont moles ↔ entités</h3>
+  <div class="formula">
+    <div class="f-label">Via la constante d'Avogadro</div>
+    <div class="f-eq">N = n × N_A<br>n = N / N_A</div>
+    <div class="f-note">N_A = 6,022 × 10²³ mol⁻¹. N est sans unité.</div>
+  </div>
+
+  <h3 class="sub">Conversions composées</h3>
+  <div class="formula light">
+    <div class="f-label">Masse ↔ entités (par n)</div>
+    <div class="f-eq">N = (m / M) × N_A<br>m = (N / N_A) × M</div>
+    <div class="f-note">Toujours calculer n en intermédiaire.</div>
+  </div>
+
+  <h3 class="sub">Comptage d'un atome précis</h3>
+  <div class="formula light">
+    <div class="f-label">Indice dans la formule</div>
+    <div class="f-eq">N(X) = N(molécules) × indice de X<br>n(X) = n(molécules) × indice de X</div>
+    <div class="f-note">Ex. CaCO₃ : n(O) = 3 × n(CaCO₃).</div>
+  </div>
+
+  <h3 class="sub">Extension gazeuse (rappel, voir Module C)</h3>
+  <div class="formula light">
+    <div class="f-label">Volume molaire aux CNTP</div>
+    <div class="f-eq">n = V / V_m &nbsp; avec &nbsp; V_m = 22,4 L/mol (CNTP)</div>
+    <div class="f-note">Valable uniquement pour un gaz, aux conditions normales (0 °C, 1 atm).</div>
+  </div>
+</section>
+
+<!-- ════════ EXEMPLES ════════ -->
+<section class="panel" id="exemples">
+  <p class="lede">Six exemples couvrant chaque flèche du schéma, du cas direct au piège. Masses molaires : H=1, C=12, O=16, Na=23, S=32, Cl=35,5, Ca=40 ; N_A = 6,022 × 10²³ mol⁻¹.</p>
+
+  <div class="example">
+    <div class="example-head"><span class="example-num">1</span><span class="example-title">Masse → moles</span><span class="example-tag">Inspiré 2017-Q1</span></div>
+    <p class="statement">Quelle quantité de matière représentent <strong>49 g</strong> d'acide sulfurique H₂SO₄ ?</p>
+    <div class="solution">
+      <div class="sol-step"><span class="s-n">1</span><span class="s-txt">Masse molaire : M(H₂SO₄) = 2+32+64 = 98 g/mol.</span></div>
+      <div class="sol-step"><span class="s-n">2</span><span class="s-txt">Appliquer n = m / M.<span class="calc">n = 49 / 98 = 0,50 mol</span></span></div>
+      <div class="answer"><strong>Réponse :</strong> 0,50 mol. Contrôle : (g)/(g/mol) = mol. ✓</div>
+    </div>
+  </div>
+
+  <div class="example">
+    <div class="example-head"><span class="example-num">2</span><span class="example-title">Moles → masse</span><span class="example-tag">Inspiré 2022-Q17</span></div>
+    <p class="statement">Quelle est la masse de <strong>0,50 mol</strong> de chlorure de sodium NaCl ?</p>
+    <div class="solution">
+      <div class="sol-step"><span class="s-n">1</span><span class="s-txt">M(NaCl) = 23 + 35,5 = 58,5 g/mol.</span></div>
+      <div class="sol-step"><span class="s-n">2</span><span class="s-txt">Appliquer m = n × M.<span class="calc">m = 0,50 × 58,5 = 29,25 g</span></span></div>
+      <div class="answer"><strong>Réponse :</strong> 29,25 g (≈ 29,3 g).</div>
+    </div>
+  </div>
+
+  <div class="example">
+    <div class="example-head"><span class="example-num">3</span><span class="example-title">Masse → nombre de molécules</span><span class="example-tag">Inspiré 2022-Q25</span></div>
+    <p class="statement">Combien de molécules y a-t-il dans <strong>9,0 g</strong> d'eau H₂O ?</p>
+    <div class="solution">
+      <div class="sol-step"><span class="s-n">1</span><span class="s-txt">M(H₂O) = 18 g/mol → calculer n d'abord.<span class="calc">n = 9,0 / 18 = 0,50 mol</span></span></div>
+      <div class="sol-step"><span class="s-n">2</span><span class="s-txt">Passer aux molécules : N = n × N_A.<span class="calc">N = 0,50 × 6,022×10²³ = 3,0 × 10²³ molécules</span></span></div>
+      <div class="answer"><strong>Réponse :</strong> 3,0 × 10²³ molécules d'eau.</div>
+    </div>
+  </div>
+
+  <div class="example">
+    <div class="example-head"><span class="example-num">4</span><span class="example-title">Nombre d'entités → masse</span><span class="example-tag">Sens inverse</span></div>
+    <p class="statement">Quelle est la masse de <strong>1,5 × 10²³ molécules</strong> de CO₂ ? (M(CO₂) = 44 g/mol.)</p>
+    <div class="solution">
+      <div class="sol-step"><span class="s-n">1</span><span class="s-txt">Convertir en moles : n = N / N_A.<span class="calc">n = 1,5×10²³ / 6,022×10²³ = 0,25 mol</span></span></div>
+      <div class="sol-step"><span class="s-n">2</span><span class="s-txt">Passer à la masse : m = n × M.<span class="calc">m = 0,25 × 44 = 11 g</span></span></div>
+      <div class="answer"><strong>Réponse :</strong> 11 g. On passe bien par les moles à l'étape intermédiaire.</div>
+    </div>
+  </div>
+
+  <div class="example">
+    <div class="example-head"><span class="example-num">5</span><span class="example-title">Compter un atome précis</span><span class="example-tag">Piège atomes vs molécules</span></div>
+    <p class="statement">Combien d'<strong>atomes d'oxygène</strong> contiennent <strong>20 g</strong> de carbonate de calcium CaCO₃ ? (M = 100 g/mol.)</p>
+    <div class="solution">
+      <div class="sol-step"><span class="s-n">1</span><span class="s-txt">Moles de CaCO₃ : n = m / M.<span class="calc">n = 20 / 100 = 0,20 mol</span></span></div>
+      <div class="sol-step"><span class="s-n">2</span><span class="s-txt">Chaque unité contient 3 O → moles de O.<span class="calc">n(O) = 3 × 0,20 = 0,60 mol</span></span></div>
+      <div class="sol-step"><span class="s-n">3</span><span class="s-txt">Passer aux atomes : N = n × N_A.<span class="calc">N(O) = 0,60 × 6,022×10²³ = 3,6 × 10²³ atomes</span></span></div>
+      <div class="answer"><strong>Réponse :</strong> 3,6 × 10²³ atomes d'oxygène. Oublier le facteur 3 donnerait 1,2 × 10²³ (réponse piège).</div>
+    </div>
+  </div>
+
+  <div class="example">
+    <div class="example-head"><span class="example-num">6</span><span class="example-title">Avec piège d'unité (mg)</span><span class="example-tag">Inspiré 2022-Q19 / 2024-Q5</span></div>
+    <p class="statement">Une gélule contient <strong>250 mg</strong> de NaCl. À combien de moles cela correspond-il ? (M = 58,5 g/mol.)</p>
+    <div class="solution">
+      <div class="sol-step"><span class="s-n">1</span><span class="s-txt">Convertir d'abord la masse en grammes !<span class="calc">250 mg = 0,250 g</span></span></div>
+      <div class="sol-step"><span class="s-n">2</span><span class="s-txt">Appliquer n = m / M.<span class="calc">n = 0,250 / 58,5 = 4,27 × 10⁻³ mol</span></span></div>
+      <div class="answer"><strong>Réponse :</strong> ≈ 4,3 × 10⁻³ mol (soit 4,3 mmol). Oublier la conversion mg→g donnerait un résultat 1000× trop grand.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ EXERCICES ════════ -->
+<section class="panel" id="exos">
+  <p class="lede">Huit exercices, du direct au composé. Masses molaires : H=1, C=12, N=14, O=16, Na=23, Mg=24, S=32, Cl=35,5, Ca=40, Fe=56 ; N_A = 6,022 × 10²³ mol⁻¹.</p>
+
+  <details class="ex">
+    <summary><span class="ex-n">E1</span><span class="ex-q">Combien de moles dans : (a) 36 g d'eau H₂O — (b) 8,0 g de dioxygène O₂ ?</span><span class="ex-toggle"></span></summary>
+    <div class="ex-body">
+      <div class="corr-label">Corrigé</div>
+      <div class="calc">(a) M(H₂O)=18 → n = 36/18 = 2,0 mol
+(b) M(O₂)=32 → n = 8,0/32 = 0,25 mol</div>
+    </div>
+  </details>
+
+  <details class="ex">
+    <summary><span class="ex-n">E2</span><span class="ex-q">Quelle est la masse de : (a) 3,0 mol de CO₂ — (b) 0,10 mol de glucose C₆H₁₂O₆ ?</span><span class="ex-toggle"></span></summary>
+    <div class="ex-body">
+      <div class="corr-label">Corrigé</div>
+      <div class="calc">(a) M(CO₂)=44 → m = 3,0×44 = 132 g
+(b) M(glucose)=180 → m = 0,10×180 = 18 g</div>
+    </div>
+  </details>
+
+  <details class="ex">
+    <summary><span class="ex-n">E3</span><span class="ex-q">Combien de molécules dans 4,0 g de méthane CH₄ ? (M = 16 g/mol.)</span><span class="ex-toggle"></span></summary>
+    <div class="ex-body">
+      <div class="corr-label">Corrigé</div>
+      <div class="calc">n = 4,0/16 = 0,25 mol
+N = 0,25 × 6,022×10²³ = 1,5 × 10²³ molécules</div>
+    </div>
+  </details>
+
+  <details class="ex">
+    <summary><span class="ex-n">E4</span><span class="ex-q">À combien de moles correspondent 1,5 × 10²⁴ atomes de fer ?</span><span class="ex-toggle"></span></summary>
+    <div class="ex-body">
+      <div class="corr-label">Corrigé</div>
+      <div class="calc">n = N / N_A = 1,5×10²⁴ / 6,022×10²³
+= 2,5 mol</div>
+      <p>Repère : 1,5 × 10²⁴ ≈ 2,5 × (6,022 × 10²³).</p>
+    </div>
+  </details>
+
+  <details class="ex">
+    <summary><span class="ex-n">E5</span><span class="ex-q">Une dose contient 500 mg de CaCO₃. Combien de moles ? (M = 100 g/mol.) Attention aux unités.</span><span class="ex-toggle"></span></summary>
+    <div class="ex-body">
+      <div class="corr-label">Corrigé</div>
+      <div class="calc">500 mg = 0,500 g
+n = 0,500/100 = 5,0 × 10⁻³ mol</div>
+      <p>Convertir mg → g <em>avant</em> de diviser : sinon erreur de facteur 1000.</p>
+    </div>
+  </details>
+
+  <details class="ex">
+    <summary><span class="ex-n">E6</span><span class="ex-q">Combien d'ions Na⁺ dans 11,7 g de NaCl entièrement dissous ? (M = 58,5 g/mol.)</span><span class="ex-toggle"></span></summary>
+    <div class="ex-body">
+      <div class="corr-label">Corrigé</div>
+      <div class="calc">n(NaCl) = 11,7/58,5 = 0,200 mol
+NaCl → 1 Na⁺ par unité → n(Na⁺) = 0,200 mol
+N(Na⁺) = 0,200 × 6,022×10²³ = 1,2 × 10²³ ions</div>
+      <p>Ici l'indice de Na est 1 ; le facteur serait différent pour, par ex., un ion provenant de Na₂SO₄.</p>
+    </div>
+  </details>
+
+  <details class="ex">
+    <summary><span class="ex-n">E7</span><span class="ex-q">Quelle est la masse de 3,011 × 10²³ molécules de O₂ ? (M = 32 g/mol.)</span><span class="ex-toggle"></span></summary>
+    <div class="ex-body">
+      <div class="corr-label">Corrigé</div>
+      <div class="calc">n = 3,011×10²³ / 6,022×10²³ = 0,500 mol
+m = 0,500 × 32 = 16 g</div>
+    </div>
+  </details>
+
+  <details class="ex">
+    <summary><span class="ex-n">E8</span><span class="ex-q">Combien d'atomes d'hydrogène dans 90 g de glucose C₆H₁₂O₆ ? (M = 180 g/mol.)</span><span class="ex-toggle"></span></summary>
+    <div class="ex-body">
+      <div class="corr-label">Corrigé</div>
+      <div class="calc">n(glucose) = 90/180 = 0,50 mol
+12 H par molécule → n(H) = 12×0,50 = 6,0 mol
+N(H) = 6,0 × 6,022×10²³ = 3,6 × 10²⁴ atomes</div>
+      <p>Trois étapes : masse → moles de molécules → moles d'atomes → nombre d'atomes.</p>
+    </div>
+  </details>
+</section>
+
+<!-- ════════ QCM ════════ -->
+<section class="panel" id="qcm">
+  <p class="lede">Sept questions au format ARES (une seule bonne réponse). Clique pour révéler la correction et le détail du calcul.</p>
+  <div id="qcm-zone"></div>
+</section>
+
+<!-- ════════ ASTUCES ════════ -->
+<section class="panel" id="astuces">
+  <p class="lede">Les réflexes qui transforment ces conversions en automatismes — et les pièges à neutraliser.</p>
+
+  <div class="mnemo">
+    <h4><span class="ic">🔺</span>Le triangle magique</h4>
+    <p>Dessine un triangle : <strong>m</strong> en haut, <strong>n</strong> et <strong>M</strong> en bas. Masque la grandeur cherchée avec le doigt — la disposition des deux autres te donne la formule (côte à côte = produit, l'un sur l'autre = quotient).</p>
+    <svg viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="80,12 148,108 12,108" fill="none" stroke="#1B3A4B" stroke-width="2"/>
+      <line x1="32" y1="68" x2="128" y2="68" stroke="#1B3A4B" stroke-width="1.5"/>
+      <line x1="80" y1="68" x2="80" y2="108" stroke="#1B3A4B" stroke-width="1.5"/>
+      <text x="80" y="52" text-anchor="middle" font-family="Fraunces,serif" font-size="26" fill="#1A1612">m</text>
+      <text x="54" y="98" text-anchor="middle" font-family="Fraunces,serif" font-size="22" fill="#1B3A4B">n</text>
+      <text x="106" y="98" text-anchor="middle" font-family="Fraunces,serif" font-size="22" fill="#1B3A4B">M</text>
+    </svg>
+  </div>
+
+  <div class="mnemo">
+    <h4><span class="ic">🎯</span>Tout passe par les moles</h4>
+    <p>La quantité de matière n est la <strong>gare centrale</strong>. Aucune conversion ne saute cette étape : masse → <em>n</em> → entités, jamais directement de la masse au nombre. Si tu te sens perdu·e, reviens toujours à « combien de moles ? ».</p>
+  </div>
+
+  <div class="mnemo">
+    <h4><span class="ic">⚖️</span>Unités d'abord, toujours</h4>
+    <p>Premier geste avant tout calcul : <strong>convertir la masse en grammes</strong> (mg → g, kg → g, µg → g). Le piège des annales est presque toujours là — pas dans le raisonnement, mais dans une masse laissée en mg.</p>
+  </div>
+
+  <div class="mnemo">
+    <h4><span class="ic">🔬</span>« Molécules » ou « atomes » ?</h4>
+    <p>Souligne le mot exact de l'énoncé. « Combien de molécules de CaCO₃ » ≠ « combien d'atomes d'oxygène ». Le second exige de multiplier par l'<strong>indice</strong> de l'atome dans la formule.</p>
+  </div>
+
+  <div class="tip-box"><p><span class="wt">Repères d'ordre de grandeur</span>Une masse de quelques grammes ↔ quelques dixièmes de mole ↔ ~10²³ entités. Si tu trouves 10²³ « molécules » pour une masse minuscule, ou une masse de plusieurs kg pour 0,1 mol, relis : il y a une erreur de pont ou d'unité.</p></div>
+
+  <div class="mnemo">
+    <h4><span class="ic">🧮</span>Astuce mentale avec N_A</h4>
+    <p>Mémorise quelques équivalences directes : <strong>6,022 × 10²³ = 1 mol</strong> ; <strong>3,011 × 10²³ = 0,5 mol</strong> ; <strong>1,204 × 10²⁴ = 2 mol</strong>. Reconnaître ces multiples évite une division au concours.</p>
+  </div>
+</section>
+
+<footer class="container">
+  <div class="navfoot">
+    <a href="Module_A_Chapitre_2.html">← Chapitre 2 · La mole</a>
+    <a href="Module_A_Chapitre_4.html">Chapitre 4 · Masse volumique →</a>
+  </div>
+  <p style="margin-top:1.5rem">Chimie ARES · Module A · Chapitre 3 — Préparation Concours Médecine 2026</p>
+</footer>
+
+</main>
+
+<script>
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+
+const QCM=[
+  {src:"Inspiré 2017-Q1",q:"Combien de moles dans 20 g d'hydroxyde de sodium NaOH ? (M = 40 g/mol)",
+   opts:["0,25 mol","0,50 mol","2,0 mol","800 mol"],
+   correct:1,
+   exp:"n = m / M = 20 / 40 = 0,50 mol. Le piège 800 correspond à m × M au lieu de m / M."},
+  {src:"Inspiré 2022-Q17",q:"Quelle est la masse de 0,20 mol d'acide sulfurique H₂SO₄ ? (M = 98 g/mol)",
+   opts:["19,6 g","98 g","490 g","0,49 g"],
+   correct:0,
+   exp:"m = n × M = 0,20 × 98 = 19,6 g. Contrôle : mol × g/mol = g. ✓"},
+  {src:"Inspiré 2022-Q19 (unités)",q:"250 mg de glucose C₆H₁₂O₆ (M = 180 g/mol) correspondent à :",
+   opts:["1,39 mol","1,39 × 10⁻³ mol","45 mol","0,72 mol"],
+   correct:1,
+   exp:"D'abord 250 mg = 0,250 g, puis n = 0,250 / 180 = 1,39 × 10⁻³ mol. Oublier mg→g donne 1,39 mol (1000× trop)."},
+  {src:"Comptage d'atomes",q:"Combien d'atomes d'oxygène dans 0,50 mol d'acide sulfurique H₂SO₄ ?",
+   opts:["3,0 × 10²³","6,0 × 10²³","1,2 × 10²⁴","2,0 mol"],
+   correct:2,
+   exp:"H₂SO₄ a 4 O : n(O) = 4 × 0,50 = 2,0 mol ; N(O) = 2,0 × 6,022×10²³ = 1,2 × 10²⁴ atomes. Oublier le facteur 4 donne 3,0×10²³."},
+  {src:"Inspiré 2022-Q25",q:"Combien de molécules dans 16 g de dioxygène O₂ ? (M = 32 g/mol)",
+   opts:["3,011 × 10²³","6,022 × 10²³","1,2 × 10²⁴","16 × 10²³"],
+   correct:0,
+   exp:"n = 16 / 32 = 0,50 mol ; N = 0,50 × 6,022×10²³ = 3,011 × 10²³ molécules."},
+  {src:"Sens inverse",q:"Quelle est la masse de 1,2 × 10²⁴ molécules d'eau ? (M = 18 g/mol)",
+   opts:["18 g","36 g","9 g","2,0 g"],
+   correct:1,
+   exp:"n = 1,2×10²⁴ / 6,022×10²³ = 2,0 mol ; m = 2,0 × 18 = 36 g."},
+  {src:"Inspiré 2024-Q5",q:"On dispose de 0,25 mol de CaCO₃ (M = 100 g/mol). Parmi ces affirmations, laquelle est CORRECTE ?",
+   opts:["Sa masse est 400 g","Elle contient 0,25 mol d'atomes de carbone","Elle contient 1,5 × 10²³ unités formulaires de masse 25 g","Elle contient 0,25 mol d'atomes d'oxygène"],
+   correct:1,
+   exp:"CaCO₃ a 1 C par unité → 0,25 mol de C (correct). Masse = 0,25×100 = 25 g (pas 400). Unités formulaires : 0,25 × N_A = 1,5×10²³ mais leur « masse » individuelle n'est pas 25 g. O : 3 par unité → 0,75 mol, pas 0,25."}
+];
+
+const zone=document.getElementById('qcm-zone');
+QCM.forEach((item,i)=>{
+  const card=document.createElement('div');card.className='qcm';
+  const letters=['A','B','C','D','E'];
+  card.innerHTML=`<div class="qcm-head"><span class="qcm-n">Q${i+1}</span><span class="qcm-q">${item.q}</span><span class="qcm-src">${item.src}</span></div>`;
+  const optWrap=document.createElement('div');optWrap.className='qcm-opts';
+  item.opts.forEach((o,j)=>{
+    const opt=document.createElement('div');opt.className='qcm-opt';
+    opt.innerHTML=`<span class="opt-l">${letters[j]}</span><span>${o}</span>`;
+    opt.addEventListener('click',()=>{
+      if(card.dataset.done)return;
+      card.dataset.done="1";
+      optWrap.querySelectorAll('.qcm-opt').forEach((el,k)=>{
+        el.classList.add('disabled');
+        if(k===item.correct)el.classList.add('correct');
+      });
+      if(j!==item.correct)opt.classList.add('wrong');
+      card.querySelector('.qcm-exp').classList.add('show');
+    });
+    optWrap.appendChild(opt);
+  });
+  card.appendChild(optWrap);
+  const exp=document.createElement('div');exp.className='qcm-exp';
+  exp.innerHTML=`<strong>Réponse : ${letters[item.correct]}.</strong> ${item.exp}`;
+  card.appendChild(exp);
+  zone.appendChild(card);
+});
+</script>
+</body>
+</html>

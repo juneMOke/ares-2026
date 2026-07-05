@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E2 · Identification des fonctions organiques — Module E · ARES 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..900,0..100&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAF6F0;--bg-card:#F4EEE3;--bg-elevated:#FFFCF7;--bg-warm:#EFE6D6;
+  --ink:#1A1612;--ink-soft:#3D3833;--ink-muted:#7A736B;--ink-faint:#B5AEA4;
+  --accent:#1B3A4B;--accent-soft:#2D5366;--accent-tint:#E0E8EC;
+  --warn:#B14E3A;--warn-soft:#D17A66;--warn-tint:#F5E2DC;
+  --valid:#4F6E55;--valid-soft:#7A9180;--valid-tint:#E3EBE2;
+  --gold:#A68B3F;--gold-tint:#F2E9CC;
+  --crit:#8B2F1E;--crit-tint:#F2DAD3;
+  --rule:rgba(26,22,18,0.10);--rule-soft:rgba(26,22,18,0.04);
+  --shadow:0 1px 2px rgba(26,22,18,0.04),0 4px 16px rgba(26,22,18,0.04);
+  --shadow-lg:0 4px 12px rgba(26,22,18,0.06),0 24px 48px rgba(26,22,18,0.08);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(circle at 15% 5%,rgba(139,47,30,0.05) 0%,transparent 45%),radial-gradient(circle at 85% 95%,rgba(27,58,75,0.04) 0%,transparent 45%);min-height:100vh}
+.display-lg{font-family:'Fraunces',Georgia,serif;font-weight:400;font-variation-settings:"opsz" 96;font-size:clamp(2rem,4.5vw,3.2rem);line-height:1.05;letter-spacing:-0.02em}
+.display-md{font-family:'Fraunces',Georgia,serif;font-weight:500;font-variation-settings:"opsz" 48;font-size:clamp(1.4rem,2.6vw,2rem);line-height:1.15;letter-spacing:-0.015em;color:var(--ink)}
+.display-sm{font-family:'Fraunces',Georgia,serif;font-weight:500;font-variation-settings:"opsz" 24;font-size:1.3rem;line-height:1.2;color:var(--ink)}
+.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:0.72rem;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:var(--ink-muted)}
+.lede{font-family:'Fraunces',Georgia,serif;font-weight:300;font-variation-settings:"opsz" 18;font-size:1.2rem;line-height:1.5;color:var(--ink-soft)}
+.container{max-width:880px;margin:0 auto;padding:0 clamp(1.25rem,4vw,2.5rem)}
+p{margin-bottom:1.15rem;color:var(--ink-soft)}
+strong{color:var(--ink);font-weight:600}
+em{color:var(--accent-soft);font-style:italic}
+.fml{font-family:'IBM Plex Mono',monospace;background:var(--bg-warm);padding:0.08em 0.4em;border-radius:3px;color:var(--accent);font-size:0.9em;white-space:nowrap}
+
+.topbar{background:var(--bg-elevated);border-bottom:1px solid var(--rule)}
+.topbar-inner{max-width:880px;margin:0 auto;padding:0.9rem clamp(1.25rem,4vw,2.5rem);display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.crumb{font-family:'IBM Plex Mono',monospace;font-size:0.78rem;color:var(--ink-muted);text-decoration:none;transition:color .15s}
+.crumb:hover{color:var(--accent)}
+.crumb-sep{color:var(--ink-faint)}
+.badge{font-family:'IBM Plex Mono',monospace;font-size:0.64rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;padding:0.3rem 0.6rem;border-radius:3px;margin-left:auto}
+.badge-crit{background:var(--crit);color:#FAF6F0}
+
+.chap-hero{padding:clamp(2rem,5vw,3.5rem) 0 clamp(1.5rem,3vw,2rem);border-bottom:1px solid var(--rule)}
+.chap-kicker{display:flex;align-items:baseline;gap:1rem;margin-bottom:0.5rem}
+.chap-id{font-family:'Fraunces',Georgia,serif;font-weight:300;font-variation-settings:"opsz" 144;font-size:clamp(2.5rem,6vw,4rem);color:var(--crit);line-height:0.85;letter-spacing:-0.03em}
+
+.tabs{position:sticky;top:0;z-index:40;background:rgba(250,246,240,0.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.tabs-inner{max-width:880px;margin:0 auto;padding:0 clamp(1.25rem,4vw,2.5rem);display:flex;gap:0.25rem;overflow-x:auto;scrollbar-width:none}
+.tabs-inner::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;background:none;border:none;cursor:pointer;padding:0.9rem 0.85rem;font-family:'IBM Plex Mono',monospace;font-size:0.74rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-muted);border-bottom:2px solid transparent;transition:color .15s,border-color .15s;white-space:nowrap}
+.tab:hover{color:var(--ink)}
+.tab.active{color:var(--crit);border-bottom-color:var(--crit);font-weight:500}
+.tab-num{color:var(--ink-faint);margin-right:0.35rem}
+.tab.active .tab-num{color:var(--crit)}
+
+.panel{display:none;padding:clamp(2rem,4vw,3rem) 0 4rem;animation:fade .4s ease}
+.panel.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+h3.sec{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:1.5rem;color:var(--ink);margin:2.5rem 0 1rem;letter-spacing:-0.01em}
+h3.sec:first-child{margin-top:0}
+h4.sub{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:1.12rem;color:var(--ink);margin:1.75rem 0 0.6rem}
+
+.fbox{background:var(--ink);color:#E8E2D6;border-radius:8px;padding:1.5rem 1.75rem;margin:1.5rem 0;box-shadow:var(--shadow-lg);position:relative;overflow:hidden}
+.fbox::before{content:"";position:absolute;top:0;left:0;width:56px;height:56px;background:linear-gradient(135deg,var(--crit) 0%,transparent 70%);opacity:0.4}
+.fbox-label{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);margin-bottom:0.75rem}
+.fbox-body{font-family:'IBM Plex Mono',monospace;font-size:0.9rem;line-height:1.95;color:#E8E2D6;overflow-x:auto}
+.fbox-body strong{color:#F2E9CC;font-weight:600}
+.fbox-body em{color:var(--warn-soft);font-style:normal;font-weight:500}
+.fbox .rule-line{display:block;margin:0.1rem 0;white-space:pre}
+.fbox hr{border:none;border-top:1px solid rgba(232,226,214,0.18);margin:0.9rem 0}
+
+.callout{background:var(--accent-tint);border-left:4px solid var(--accent);padding:1.1rem 1.4rem;border-radius:0 6px 6px 0;margin:1.5rem 0}
+.callout p{margin:0;color:var(--accent-soft);font-size:0.95rem}
+.callout p strong{color:var(--accent)}
+.warnbox{background:var(--warn-tint);border-left:4px solid var(--warn);padding:1.1rem 1.4rem;border-radius:0 6px 6px 0;margin:1.5rem 0}
+.warnbox p{margin:0;color:var(--ink-soft);font-size:0.95rem}
+.warnbox p strong{color:var(--warn)}
+.critbox{background:var(--crit-tint);border-left:4px solid var(--crit);padding:1.1rem 1.4rem;border-radius:0 6px 6px 0;margin:1.5rem 0}
+.critbox p{margin:0;color:var(--ink-soft);font-size:0.95rem}
+.critbox p strong{color:var(--crit)}
+.tip{background:var(--valid-tint);border-left:4px solid var(--valid);padding:1.1rem 1.4rem;border-radius:0 6px 6px 0;margin:1.5rem 0}
+.tip p{margin:0;color:var(--ink-soft);font-size:0.95rem}
+.tip p strong{color:var(--valid)}
+
+.table-wrap{overflow-x:auto;margin:1.5rem 0;border-radius:6px;background:var(--bg-elevated);border:1px solid var(--rule);box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;font-size:0.9rem}
+thead{background:var(--accent);color:#FAF6F0}
+thead.crit{background:var(--crit)}
+th{padding:0.8rem 0.9rem;text-align:left;font-family:'IBM Plex Mono',monospace;font-size:0.66rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;white-space:nowrap}
+td{padding:0.7rem 0.9rem;border-bottom:1px solid var(--rule-soft);color:var(--ink-soft);vertical-align:top}
+tbody tr:hover{background:var(--bg-warm)}
+tbody tr:last-child td{border-bottom:none}
+tbody td:first-child{font-weight:500;color:var(--ink)}
+td .fml{background:var(--bg-warm)}
+.tcap{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:0.6rem}
+
+ul.clean{list-style:none;padding:0;margin:1rem 0}
+ul.clean li{position:relative;padding-left:1.4rem;margin-bottom:0.55rem;color:var(--ink-soft);line-height:1.5}
+ul.clean li::before{content:"";position:absolute;left:0;top:0.65em;width:0.5rem;height:1px;background:var(--crit)}
+
+.ex{background:var(--bg-elevated);border:1px solid var(--rule);border-radius:8px;padding:1.5rem 1.65rem;margin-bottom:1.5rem;box-shadow:var(--shadow)}
+.ex-head{display:flex;align-items:baseline;gap:0.75rem;margin-bottom:0.9rem;padding-bottom:0.65rem;border-bottom:1px solid var(--rule)}
+.ex-num{font-family:'IBM Plex Mono',monospace;font-size:0.7rem;font-weight:500;letter-spacing:0.1em;color:#FAF6F0;background:var(--crit);padding:0.25rem 0.6rem;border-radius:3px}
+.ex-title{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:1.08rem;color:var(--ink)}
+.ex-q{font-size:0.96rem;color:var(--ink);margin-bottom:0.9rem}
+.ex-sol{font-size:0.94rem}
+.ex-sol .step{margin-bottom:0.5rem}
+.ex-sol .step b{color:var(--accent-soft);font-family:'IBM Plex Mono',monospace;font-size:0.82rem;margin-right:0.3rem}
+.ex-ans{margin-top:0.9rem;padding:0.7rem 1rem;background:var(--valid-tint);border-left:3px solid var(--valid);border-radius:0 4px 4px 0;font-size:0.94rem;color:var(--ink)}
+.ex-ans strong{color:var(--valid)}
+
+.exo{background:var(--bg-elevated);border:1px solid var(--rule);border-radius:8px;padding:1.35rem 1.6rem;margin-bottom:1.1rem;box-shadow:var(--shadow)}
+.exo-q{font-size:0.96rem;color:var(--ink)}
+.exo-q b{color:var(--crit);font-family:'IBM Plex Mono',monospace;font-size:0.8rem;margin-right:0.4rem}
+details{margin-top:0.85rem}
+summary{cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:0.74rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent);padding:0.45rem 0.8rem;background:var(--accent-tint);border-radius:4px;display:inline-block;transition:background .15s;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸ ";color:var(--accent-soft)}
+details[open] summary::before{content:"▾ "}
+summary:hover{background:#d4e0e5}
+.exo-sol{margin-top:0.9rem;padding:0.9rem 1.1rem;background:var(--bg-warm);border-radius:6px;font-size:0.92rem;color:var(--ink-soft);line-height:1.7}
+.exo-sol strong{color:var(--ink)}
+
+.qcm-score{position:sticky;top:48px;z-index:30;background:var(--bg-elevated);border:1px solid var(--rule);border-radius:8px;padding:0.85rem 1.2rem;margin-bottom:1.75rem;display:flex;align-items:center;gap:1rem;box-shadow:var(--shadow);flex-wrap:wrap}
+.qcm-score .sc-label{font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-muted)}
+.qcm-score .sc-val{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:1.5rem;color:var(--crit)}
+.qcm-bar{flex:1;min-width:120px;height:6px;background:var(--bg-warm);border-radius:3px;overflow:hidden}
+.qcm-bar-fill{height:100%;width:0;background:var(--crit);transition:width .4s ease}
+.qcm-reset{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--warn);background:none;border:1px solid var(--warn);padding:0.35rem 0.7rem;border-radius:4px;cursor:pointer;transition:background .15s}
+.qcm-reset:hover{background:var(--warn-tint)}
+.qcm-q{background:var(--bg-elevated);border:1px solid var(--rule);border-radius:8px;padding:1.4rem 1.6rem;margin-bottom:1.25rem;box-shadow:var(--shadow)}
+.qcm-q .q-num{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:0.5rem}
+.qcm-q .q-text{font-size:1rem;color:var(--ink);margin-bottom:1rem;font-weight:500}
+.qcm-opt{display:block;width:100%;text-align:left;background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:0.7rem 1rem;margin-bottom:0.55rem;font-family:inherit;font-size:0.94rem;color:var(--ink-soft);cursor:pointer;transition:background .15s,border-color .15s}
+.qcm-opt:hover:not(:disabled){background:var(--bg-warm);border-color:var(--accent-soft)}
+.qcm-opt:disabled{cursor:default}
+.qcm-opt.correct{background:var(--valid-tint);border-color:var(--valid);color:var(--ink);font-weight:500}
+.qcm-opt.wrong{background:var(--warn-tint);border-color:var(--warn);color:var(--ink)}
+.qcm-opt .opt-key{font-family:'IBM Plex Mono',monospace;font-weight:500;color:var(--accent);margin-right:0.6rem}
+.qcm-exp{margin-top:0.75rem;padding:0.85rem 1.1rem;background:var(--accent-tint);border-left:3px solid var(--accent);border-radius:0 5px 5px 0;font-size:0.9rem;color:var(--accent-soft);display:none}
+.qcm-exp.show{display:block;animation:fade .3s ease}
+.qcm-exp strong{color:var(--accent)}
+
+.pager{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;padding-top:1.75rem;border-top:1px solid var(--rule)}
+.pager a{font-family:'IBM Plex Mono',monospace;font-size:0.76rem;letter-spacing:0.06em;text-decoration:none;color:var(--accent);padding:0.7rem 1.1rem;border:1px solid var(--rule);border-radius:6px;transition:background .15s;background:var(--bg-elevated)}
+.pager a:hover{background:var(--accent-tint)}
+
+footer{padding:2.5rem 0 3.5rem;background:var(--ink);color:#A8A095;text-align:center;margin-top:2rem}
+footer p{font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:#A8A095;margin:0}
+footer p+p{margin-top:0.5rem;color:#7A736B}
+</style>
+</head>
+<body>
+<style>
+.ares-nav{position:static;background:#FFFCF7;border-bottom:1px solid rgba(26,22,18,0.10);font-family:'IBM Plex Sans',system-ui,sans-serif;}
+.ares-nav-inner{max-width:1080px;margin:0 auto;padding:9px clamp(1rem,4vw,2rem);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+.ares-nav-home{font-weight:600;font-size:14.5px;color:#1A1612;text-decoration:none;letter-spacing:-0.01em;display:flex;align-items:center;gap:7px;}
+.ares-nav-links{display:flex;gap:3px;flex-wrap:wrap;align-items:center;}
+.ares-nav-links .sep{color:#B5AEA4;font-size:12px;padding:0 3px;}
+.ares-nav-links a{font-size:13px;font-weight:600;color:#3D3833;text-decoration:none;padding:5px 11px;border-radius:999px;transition:background .15s ease,color .15s ease;line-height:1.1;}
+.ares-nav-links a:hover{background:#EFE6D6;color:#1A1612;}
+.ares-nav-links a.active{background:#1B3A4B;color:#FFFCF7;}
+.ares-nav-links a.ares-home-link{color:#1B3A4B;}
+@media (max-width:640px){.ares-nav-inner{padding:8px 14px;gap:8px;}.ares-nav-home{font-size:13.5px;}.ares-nav-links a{padding:5px 9px;font-size:12.5px;}}
+</style>
+
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="../index.html">⚗️ Chimie · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <span class="sep">·</span>
+    <a class="ares-home-link" href="../index.html">Accueil</a>
+    <span class="sep">·</span>
+    <a href="../Module%20A/Module_A_index.html" title="Module A — Fondamentaux & grandeurs">A</a>
+    <a href="../Module%20B/Module_B_index.html" title="Module B — Structure de la matière">B</a>
+    <a href="../Module%20C/Module_C_index.html" title="Module C — États de la matière & gaz">C</a>
+    <a href="../Module%20D/Module_D_index.html" title="Module D — Solutions & électrolytes">D</a>
+    <a href="Module_E_index.html" class="active" title="Module E — Nomenclature & fonctions chimiques">E</a>
+    <a href="../Module%20F/Module_F_index.html" title="Module F — Réaction chimique — aspect qualitatif">F</a>
+    <a href="../Module%20G/Module_G_index.html" title="Module G — Réaction chimique — aspect quantitatif">G</a>
+    <a href="../Module%20H/module-H-index.html" title="Module H — Équilibre chimique">H</a>
+  </div>
+</div></nav>
+
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <a class="crumb" href="Module_E_index.html">← Module E</a>
+    <span class="crumb-sep">/</span>
+    <span class="crumb" style="color:var(--ink)">E2 · Fonctions organiques</span>
+    <span class="badge badge-crit">Criticité critique</span>
+  </div>
+</div>
+
+<header class="chap-hero">
+  <div class="container">
+    <div class="chap-kicker">
+      <span class="chap-id">E2</span>
+      <div>
+        <div class="eyebrow">Module E · Chapitre 2 · Notion n°9</div>
+        <h1 class="display-lg">Identification des fonctions organiques</h1>
+      </div>
+    </div>
+    <p class="lede" style="margin-top:1rem">La notion la plus testée du module — <em>5 questions</em> sur les annales 2017-2025. Apprendre à repérer une fonction d'un coup d'œil, et à ne jamais confondre les pièges classiques : éther/ester, cétone/amide, alcène/alcyne.</p>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="tabs-inner">
+    <button class="tab active" data-tab="cours"><span class="tab-num">01</span>Cours</button>
+    <button class="tab" data-tab="reperes"><span class="tab-num">02</span>Repères visuels</button>
+    <button class="tab" data-tab="exemples"><span class="tab-num">03</span>Exemples résolus</button>
+    <button class="tab" data-tab="exercices"><span class="tab-num">04</span>Exercices</button>
+    <button class="tab" data-tab="qcm"><span class="tab-num">05</span>QCM</button>
+    <button class="tab" data-tab="astuces"><span class="tab-num">06</span>Astuces &amp; mnémo</button>
+  </div>
+</nav>
+
+<main class="container">
+
+<!-- ============ 01 COURS ============ -->
+<section class="panel active" id="cours">
+
+  <h3 class="sec">1 · Qu'est-ce qu'une « fonction » ?</h3>
+  <p>Une molécule organique est constituée d'un <strong>squelette hydrocarboné</strong> (atomes de C et H) sur lequel se greffent un ou plusieurs <strong>hétéroatomes</strong> — tout atome autre que C et H : oxygène (O), azote (N), soufre (S), halogènes (F, Cl, Br, I)…</p>
+  <p>Selon le syllabus : <em>l'ensemble constitué par l'hétéroatome et ses voisins immédiats s'appelle un groupement fonctionnel, ou</em> <strong>FONCTION</strong>. Une même fonction confère à toutes les molécules qui la portent un ensemble de propriétés physiques et chimiques analogues. Identifier les fonctions, c'est donc lire le comportement d'une molécule.</p>
+  <div class="critbox"><p><strong>Pourquoi c'est critique.</strong> Aux annales, on te montre une formule développée et on demande quelles fonctions elle contient (2017-Q16/Q17, 2022-Q13/Q27, 2023-Q7). Les erreurs viennent presque toujours de <em>confusions entre fonctions voisines</em>. Ce chapitre est construit autour de ces confusions.</p></div>
+
+  <h3 class="sec">2 · La méthode de repérage (3 temps)</h3>
+  <div class="fbox">
+    <div class="fbox-label">Le réflexe à appliquer sur toute molécule</div>
+    <div class="fbox-body">
+<span class="rule-line"><strong>1 ·</strong> Repérer TOUS les hétéroatomes (O, N, S, halogènes)</span>
+<span class="rule-line"><strong>2 ·</strong> Pour chaque hétéroatome, regarder ses voisins immédiats :</span>
+<span class="rule-line">     y a-t-il un C=O à côté ? un H ? un autre C ?</span>
+<span class="rule-line"><strong>3 ·</strong> Nommer la fonction d'après cet environnement</span>
+<hr>
+<span class="rule-line"><em>Une molécule peut porter plusieurs fonctions : les compter toutes.</em></span>
+    </div>
+  </div>
+  <p>La clé n°1 : repérer la présence (ou l'absence) d'un <strong>groupe carbonyle</strong> <span class="fml">C=O</span>. C'est lui qui sépare la grande famille des fonctions carbonylées des autres.</p>
+
+  <h3 class="sec">3 · La famille carbonyle (C=O) — le cœur des pièges</h3>
+  <p>Cinq fonctions contiennent le groupe <span class="fml">C=O</span>. Elles se distinguent <strong>uniquement par ce qui est lié à l'autre côté du carbone</strong>.</p>
+  <div class="fbox">
+    <div class="fbox-label">Ce qui suit le carbonyle décide de la fonction</div>
+    <div class="fbox-body">
+<span class="rule-line">      O           O           O            O             O</span>
+<span class="rule-line">      ‖           ‖           ‖            ‖             ‖</span>
+<span class="rule-line"> R — C — H   R — C — R   R — C — OH   R — C — O — R   R — C — N</span>
+<span class="rule-line"> <strong>ALDÉHYDE</strong>    <strong>CÉTONE</strong>      <strong>ACIDE</strong>        <strong>ESTER</strong>         <strong>AMIDE</strong></span>
+<hr>
+<span class="rule-line"><em>C=O + H</em>        → aldéhyde &nbsp;(R–CHO, en bout de chaîne)</span>
+<span class="rule-line"><em>C=O + 2 C</em>      → cétone &nbsp;&nbsp;&nbsp;(R–CO–R, au milieu)</span>
+<span class="rule-line"><em>C=O + OH</em>       → acide carboxylique (–COOH)</span>
+<span class="rule-line"><em>C=O + O–R</em>      → ester &nbsp;&nbsp;&nbsp;&nbsp;(–CO–O–R)</span>
+<span class="rule-line"><em>C=O + N</em>        → amide &nbsp;&nbsp;&nbsp;&nbsp;(–CO–N)</span>
+    </div>
+  </div>
+  <div class="table-wrap"><table>
+    <thead class="crit"><tr><th>Fonction</th><th>Groupe caractéristique</th><th>Comment la reconnaître</th></tr></thead>
+    <tbody>
+      <tr><td>Aldéhyde</td><td><span class="fml">R–CHO</span></td><td>C=O <strong>en bout</strong> de chaîne (porte un H)</td></tr>
+      <tr><td>Cétone</td><td><span class="fml">R–CO–R</span></td><td>C=O <strong>encadré par deux carbones</strong></td></tr>
+      <tr><td>Acide carboxylique</td><td><span class="fml">R–COOH</span></td><td>C=O + OH sur le <strong>même</strong> carbone</td></tr>
+      <tr><td>Ester</td><td><span class="fml">R–CO–O–R</span></td><td>C=O suivi d'un <strong>O relié à un C</strong></td></tr>
+      <tr><td>Amide</td><td><span class="fml">R–CO–NR₂</span></td><td>C=O directement lié à un <strong>azote</strong></td></tr>
+    </tbody>
+  </table></div>
+  <div class="critbox"><p><strong>⚠ Piège n°1 des annales — éther vs ester.</strong> Un simple oxygène entre deux carbones (<span class="fml">R–O–R</span>) est un <strong>éther</strong>. Un ester exige le motif complet <span class="fml">R–C(=O)–O–R</span> : il faut le <em>C=O</em>. Pas de carbonyle = pas d'ester (2022-Q27, 2023-Q7).</p></div>
+  <div class="critbox"><p><strong>⚠ Piège n°2 — cétone vs amide.</strong> Les deux ont un C=O. La cétone a le carbonyle entre deux <em>carbones</em> ; l'amide a le carbonyle lié à un <em>azote</em> (<span class="fml">N–C=O</span>). Dès qu'un N touche le C=O, c'est un amide (2017-Q16).</p></div>
+
+  <h3 class="sec">4 · Les fonctions oxygénées sans carbonyle</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Fonction</th><th>Groupe</th><th>Reconnaissance</th></tr></thead>
+    <tbody>
+      <tr><td>Alcool</td><td><span class="fml">–OH</span></td><td>OH porté par un C <strong>aliphatique</strong> (chaîne, pas de cycle aromatique)</td></tr>
+      <tr><td>Phénol</td><td><span class="fml">Ar–OH</span></td><td>OH porté directement par un <strong>cycle benzénique</strong></td></tr>
+      <tr><td>Éther</td><td><span class="fml">R–O–R</span></td><td>O <strong>entre deux carbones</strong>, sans C=O, sans H</td></tr>
+    </tbody>
+  </table></div>
+  <div class="critbox"><p><strong>⚠ Piège n°3 — alcool vs phénol.</strong> Même groupe –OH, mais le phénol a son OH <em>directement sur le cycle aromatique</em>. Un –OH sur une chaîne carbonée = alcool. Un –CH₂–OH accroché à un cycle reste un alcool (le OH n'est pas sur le cycle).</p></div>
+
+  <h4 class="sub">4.1 · Alcools : primaire, secondaire, tertiaire</h4>
+  <p>Le syllabus distingue trois classes d'alcool selon le <strong>carbone qui porte le –OH</strong> :</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Classe</th><th>Le C porteur du OH est lié à…</th><th>Exemple</th></tr></thead>
+    <tbody>
+      <tr><td>Primaire</td><td>1 seul autre carbone</td><td><span class="fml">R–CH₂–OH</span></td></tr>
+      <tr><td>Secondaire</td><td>2 autres carbones</td><td><span class="fml">R₂CH–OH</span></td></tr>
+      <tr><td>Tertiaire</td><td>3 autres carbones</td><td><span class="fml">R₃C–OH</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="sec">5 · Les fonctions azotées</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Fonction</th><th>Groupe</th><th>Reconnaissance</th></tr></thead>
+    <tbody>
+      <tr><td>Amine primaire</td><td><span class="fml">R–NH₂</span></td><td>N portant <strong>1</strong> carbone (et pas de C=O)</td></tr>
+      <tr><td>Amine secondaire</td><td><span class="fml">R₂NH</span></td><td>N portant <strong>2</strong> carbones</td></tr>
+      <tr><td>Amine tertiaire</td><td><span class="fml">R₃N</span></td><td>N portant <strong>3</strong> carbones</td></tr>
+      <tr><td>Amide</td><td><span class="fml">R–CO–NR₂</span></td><td>N <strong>lié à un C=O</strong> (≠ amine !)</td></tr>
+    </tbody>
+  </table></div>
+  <div class="warnbox"><p><strong>Attention au critère.</strong> Les <em>alcools</em> se classent (1aire/2aire/3aire) selon le carbone porteur du OH ; les <em>amines</em> se classent selon le nombre de carbones portés par l'azote. Critères différents — ne pas mélanger.</p></div>
+
+  <h3 class="sec">6 · Soufre &amp; insaturations</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Fonction</th><th>Groupe</th><th>Reconnaissance</th></tr></thead>
+    <tbody>
+      <tr><td>Thiol</td><td><span class="fml">–SH</span></td><td>l'« alcool du soufre » : SH au lieu de OH</td></tr>
+      <tr><td>Thioéther (sulfure)</td><td><span class="fml">R–S–R</span></td><td>S entre deux carbones (« éther du soufre »)</td></tr>
+      <tr><td>Alcène</td><td><span class="fml">C=C</span></td><td>une double liaison carbone-carbone</td></tr>
+      <tr><td>Alcyne</td><td><span class="fml">C≡C</span></td><td>une triple liaison carbone-carbone</td></tr>
+      <tr><td>Dérivé halogéné</td><td><span class="fml">R–X</span></td><td>un halogène (F, Cl, Br, I) sur la chaîne</td></tr>
+    </tbody>
+  </table></div>
+  <div class="critbox"><p><strong>⚠ Piège n°4 — alcène / alcyne / aromatique.</strong> Alcène = <em>une</em> double liaison (<span class="fml">C=C</span>) ; alcyne = <em>une</em> triple liaison (<span class="fml">C≡C</span>). Le <strong>cycle benzénique</strong> (alternance de doubles liaisons dans un cycle à 6 C) n'est <em>pas</em> un simple alcène : c'est un cycle aromatique, à traiter à part (2017-Q16/Q17).</p></div>
+
+  <h3 class="sec">7 · Molécules polyfonctionnelles</h3>
+  <p>Une molécule réelle porte souvent plusieurs fonctions. La méthode ne change pas : repérer chaque hétéroatome et qualifier son environnement. L'exemple du syllabus combine sur un seul squelette : un <strong>alcool secondaire</strong>, un <strong>aldéhyde</strong>, une <strong>amine primaire</strong>, un <strong>thioéther</strong>, une <strong>cétone</strong> et un <strong>ester</strong>.</p>
+  <div class="warnbox"><p><strong>Faux amis « organiques ».</strong> Le syllabus le rappelle : <span class="fml">CO</span>, <span class="fml">CO₂</span>, les carbonates (<span class="fml">Na₂CO₃</span>) et les cyanures (<span class="fml">NaCN</span>) contiennent du carbone mais sont classés parmi les composés <strong>minéraux</strong>, pas organiques.</p></div>
+
+</section>
+
+<!-- ============ 02 REPÈRES ============ -->
+<section class="panel" id="reperes">
+  <p class="lede" style="margin-bottom:1.5rem">La carte mentale complète des fonctions, organisée par hétéroatome. À photographier dans ta tête.</p>
+
+  <div class="fbox">
+    <div class="fbox-label">Carte des fonctions par hétéroatome</div>
+    <div class="fbox-body">
+<span class="rule-line"><strong>OXYGÈNE (O)</strong></span>
+<span class="rule-line"> sans C=O : –OH chaîne → <strong>alcool</strong> · –OH sur cycle → <strong>phénol</strong></span>
+<span class="rule-line">            R–O–R → <strong>éther</strong></span>
+<span class="rule-line"> avec C=O : +H → <strong>aldéhyde</strong> · +2C → <strong>cétone</strong></span>
+<span class="rule-line">            +OH → <strong>acide</strong> · +O–R → <strong>ester</strong></span>
+<hr>
+<span class="rule-line"><strong>AZOTE (N)</strong></span>
+<span class="rule-line"> sans C=O : R–NH₂ / R₂NH / R₃N → <strong>amine</strong> (1/2/3aire)</span>
+<span class="rule-line"> avec C=O : N–C=O → <strong>amide</strong></span>
+<hr>
+<span class="rule-line"><strong>SOUFRE (S)</strong></span>
+<span class="rule-line"> –SH → <strong>thiol</strong> · R–S–R → <strong>thioéther</strong></span>
+<hr>
+<span class="rule-line"><strong>LIAISONS C–C</strong></span>
+<span class="rule-line"> C=C → <strong>alcène</strong> · C≡C → <strong>alcyne</strong> · cycle → <strong>aromatique</strong></span>
+    </div>
+  </div>
+
+  <div class="fbox">
+    <div class="fbox-label">Les 4 pièges à mémoriser</div>
+    <div class="fbox-body">
+<span class="rule-line"><em>1.</em> éther R–O–R &nbsp;≠&nbsp; ester R–CO–O–R &nbsp;(l'ester a le C=O)</span>
+<span class="rule-line"><em>2.</em> cétone C–CO–C &nbsp;≠&nbsp; amide N–CO &nbsp;(l'amide a un N)</span>
+<span class="rule-line"><em>3.</em> alcool (OH chaîne) ≠ phénol (OH sur cycle)</span>
+<span class="rule-line"><em>4.</em> alcène C=C ≠ alcyne C≡C ≠ cycle aromatique</span>
+    </div>
+  </div>
+
+  <div class="fbox">
+    <div class="fbox-label">Classer 1aire / 2aire / 3aire</div>
+    <div class="fbox-body">
+<span class="rule-line"><strong>ALCOOL</strong> → compter les C liés au carbone <em>porteur du OH</em></span>
+<span class="rule-line"><strong>AMINE</strong> &nbsp;→ compter les C liés à l'<em>azote</em></span>
+<span class="rule-line">   1 C = primaire · 2 C = secondaire · 3 C = tertiaire</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 EXEMPLES RÉSOLUS ============ -->
+<section class="panel" id="exemples">
+  <p class="lede" style="margin-bottom:1.5rem">Six identifications, des plus simples aux molécules polyfonctionnelles.</p>
+
+  <div class="ex">
+    <div class="ex-head"><span class="ex-num">EX 1</span><span class="ex-title">Éther ou ester ?</span></div>
+    <div class="ex-q">Identifie la fonction dans (a) <span class="fml">CH₃–O–CH₃</span> et (b) <span class="fml">CH₃–CO–O–CH₃</span>.</div>
+    <div class="ex-sol">
+      <div class="step"><b>a.</b> Un O entre deux C, pas de C=O → c'est un <strong>éther</strong> (diméthyléther).</div>
+      <div class="step"><b>b.</b> On a C=O suivi d'un O lié à un C : motif R–CO–O–R complet → <strong>ester</strong> (acétate de méthyle).</div>
+    </div>
+    <div class="ex-ans"><strong>Réponses :</strong> (a) éther · (b) ester. Le carbonyle fait toute la différence.</div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-head"><span class="ex-num">EX 2</span><span class="ex-title">Aldéhyde ou cétone ?</span></div>
+    <div class="ex-q">Distingue <span class="fml">CH₃–CH₂–CHO</span> de <span class="fml">CH₃–CO–CH₃</span>.</div>
+    <div class="ex-sol">
+      <div class="step"><b>1.</b> <span class="fml">CH₃–CH₂–CHO</span> : le C=O est en bout de chaîne, il porte un H → <strong>aldéhyde</strong> (propanal).</div>
+      <div class="step"><b>2.</b> <span class="fml">CH₃–CO–CH₃</span> : le C=O est encadré par deux carbones → <strong>cétone</strong> (propanone / acétone).</div>
+    </div>
+    <div class="ex-ans"><strong>Réponses :</strong> aldéhyde (bout de chaîne) · cétone (milieu de chaîne).</div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-head"><span class="ex-num">EX 3</span><span class="ex-title">Cétone ou amide ?</span></div>
+    <div class="ex-q">Quelle fonction porte <span class="fml">CH₃–CO–NH₂</span> ?</div>
+    <div class="ex-sol">
+      <div class="step"><b>1.</b> Il y a un C=O. Que porte l'autre côté du carbone ? Un azote (NH₂).</div>
+      <div class="step"><b>2.</b> C=O lié à N → ce n'est pas une cétone (qui exigerait 2 carbones) mais un <strong>amide</strong> (éthanamide).</div>
+    </div>
+    <div class="ex-ans"><strong>Réponse :</strong> amide. Règle : dès qu'un N touche le C=O → amide.</div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-head"><span class="ex-num">EX 4</span><span class="ex-title">Classer un alcool</span></div>
+    <div class="ex-q">Classe l'alcool <span class="fml">(CH₃)₂CH–OH</span> (propan-2-ol).</div>
+    <div class="ex-sol">
+      <div class="step"><b>1.</b> Repérer le carbone porteur du –OH : c'est le C central.</div>
+      <div class="step"><b>2.</b> Ce carbone est lié à deux autres carbones (les deux CH₃).</div>
+      <div class="step"><b>3.</b> 2 carbones voisins → alcool <strong>secondaire</strong>.</div>
+    </div>
+    <div class="ex-ans"><strong>Réponse :</strong> alcool secondaire.</div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-head"><span class="ex-num">EX 5</span><span class="ex-title">Alcool ou phénol ?</span></div>
+    <div class="ex-q">Le groupe –OH du <span class="fml">C₆H₅–OH</span> et celui du <span class="fml">C₆H₅–CH₂–OH</span> portent-ils la même fonction ?</div>
+    <div class="ex-sol">
+      <div class="step"><b>1.</b> <span class="fml">C₆H₅–OH</span> : le OH est <em>directement</em> sur le cycle benzénique → <strong>phénol</strong>.</div>
+      <div class="step"><b>2.</b> <span class="fml">C₆H₅–CH₂–OH</span> : le OH est sur un CH₂ (chaîne), pas sur le cycle → <strong>alcool</strong> (alcool benzylique).</div>
+    </div>
+    <div class="ex-ans"><strong>Réponse :</strong> non — phénol vs alcool. Ce qui compte : le OH est-il <em>sur</em> le cycle ?</div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-head"><span class="ex-num">EX 6</span><span class="ex-title">Molécule polyfonctionnelle</span></div>
+    <div class="ex-q">Identifie toutes les fonctions de l'acide lactique : <span class="fml">CH₃–CH(OH)–COOH</span>.</div>
+    <div class="ex-sol">
+      <div class="step"><b>1.</b> Hétéroatomes : trois O.</div>
+      <div class="step"><b>2.</b> Le –OH sur le C central (lié à 2 C) → alcool <strong>secondaire</strong>.</div>
+      <div class="step"><b>3.</b> Le motif –COOH (C=O + OH sur le même C) → <strong>acide carboxylique</strong>.</div>
+    </div>
+    <div class="ex-ans"><strong>Réponse :</strong> deux fonctions — un alcool secondaire et un acide carboxylique.</div>
+  </div>
+</section>
+
+<!-- ============ 04 EXERCICES ============ -->
+<section class="panel" id="exercices">
+  <p class="lede" style="margin-bottom:1.5rem">Huit exercices ciblés sur les confusions des annales.</p>
+
+  <div class="exo">
+    <div class="exo-q"><b>1.</b> Nomme la fonction : (a) <span class="fml">R–COOH</span> · (b) <span class="fml">R–CHO</span> · (c) <span class="fml">R–O–R</span> · (d) <span class="fml">R–CO–R</span>.</div>
+    <details><summary>Correction</summary><div class="exo-sol">
+      (a) acide carboxylique · (b) aldéhyde · (c) éther · (d) cétone.
+    </div></details>
+  </div>
+
+  <div class="exo">
+    <div class="exo-q"><b>2.</b> Parmi ces molécules, lesquelles contiennent un ester ? (a) <span class="fml">CH₃–O–C₂H₅</span> · (b) <span class="fml">CH₃–COO–C₂H₅</span> · (c) <span class="fml">CH₃–CH₂–OH</span> · (d) <span class="fml">HCOO–CH₃</span>.</div>
+    <details><summary>Correction</summary><div class="exo-sol">
+      Esters = <strong>(b) et (d)</strong> : toutes deux ont le motif C(=O)–O–C. (a) est un éther (pas de C=O), (c) est un alcool.
+    </div></details>
+  </div>
+
+  <div class="exo">
+    <div class="exo-q"><b>3.</b> Classe chaque amine : (a) <span class="fml">CH₃–NH₂</span> · (b) <span class="fml">(CH₃)₂NH</span> · (c) <span class="fml">(CH₃)₃N</span>.</div>
+    <details><summary>Correction</summary><div class="exo-sol">
+      On compte les carbones portés par l'azote : (a) 1 C → amine <strong>primaire</strong> · (b) 2 C → <strong>secondaire</strong> · (c) 3 C → <strong>tertiaire</strong>.
+    </div></details>
+  </div>
+
+  <div class="exo">
+    <div class="exo-q"><b>4.</b> Vrai ou faux : « <span class="fml">CH₃–CO–NH–CH₃</span> est une cétone ». Justifie.</div>
+    <details><summary>Correction</summary><div class="exo-sol">
+      <strong>Faux.</strong> Le C=O est lié à un azote → c'est un <strong>amide</strong> (N-méthyléthanamide), pas une cétone. Une cétone aurait le C=O entre deux carbones.
+    </div></details>
+  </div>
+
+  <div class="exo">
+    <div class="exo-q"><b>5.</b> Identifie toutes les fonctions de la glycine : <span class="fml">H₂N–CH₂–COOH</span>.</div>
+    <details><summary>Correction</summary><div class="exo-sol">
+      Deux fonctions : une <strong>amine primaire</strong> (–NH₂, l'azote porte 1 C) et un <strong>acide carboxylique</strong> (–COOH). C'est un acide aminé.
+    </div></details>
+  </div>
+
+  <div class="exo">
+    <div class="exo-q"><b>6.</b> Distingue les insaturations : (a) <span class="fml">CH₂=CH₂</span> · (b) <span class="fml">CH≡CH</span> · (c) le benzène <span class="fml">C₆H₆</span>.</div>
+    <details><summary>Correction</summary><div class="exo-sol">
+      (a) une double liaison C=C → <strong>alcène</strong> (éthène). (b) une triple liaison C≡C → <strong>alcyne</strong> (éthyne). (c) cycle à 6 C avec doubles liaisons délocalisées → <strong>aromatique</strong> (≠ alcène simple).
+    </div></details>
+  </div>
+
+  <div class="exo">
+    <div class="exo-q"><b>7.</b> Combien de fonctions différentes dans le paracétamol <span class="fml">HO–C₆H₄–NH–CO–CH₃</span> ? Nomme-les.</div>
+    <details><summary>Correction</summary><div class="exo-sol">
+      Deux fonctions : un <strong>phénol</strong> (OH directement sur le cycle benzénique) et un <strong>amide</strong> (N–C=O). Le N ici est lié à un C=O → amide, pas amine.
+    </div></details>
+  </div>
+
+  <div class="exo">
+    <div class="exo-q"><b>8.</b> Une seule proposition est correcte. Laquelle ? (a) <span class="fml">R–S–R</span> est un thiol. (b) un –OH sur un cycle aromatique est un alcool. (c) <span class="fml">R–CHO</span> est un aldéhyde. (d) <span class="fml">CO₂</span> est une fonction organique.</div>
+    <details><summary>Correction</summary><div class="exo-sol">
+      <strong>(c) correcte.</strong> R–CHO = aldéhyde. (a) faux : R–S–R est un thioéther (le thiol c'est –SH). (b) faux : OH sur cycle = phénol. (d) faux : CO₂ est un composé minéral.
+    </div></details>
+  </div>
+</section>
+
+<!-- ============ 05 QCM ============ -->
+<section class="panel" id="qcm">
+  <p class="lede" style="margin-bottom:1.25rem">Neuf questions interactives, calibrées sur la notion n°9. Clique : correction + explication immédiates.</p>
+
+  <div class="qcm-score">
+    <span class="sc-label">Score</span>
+    <span class="sc-val"><span id="sc-now">0</span> / <span id="sc-tot">9</span></span>
+    <div class="qcm-bar"><div class="qcm-bar-fill" id="sc-bar"></div></div>
+    <button class="qcm-reset" id="sc-reset">Recommencer</button>
+  </div>
+
+  <div id="qcm-list"></div>
+</section>
+
+<!-- ============ 06 ASTUCES ============ -->
+<section class="panel" id="astuces">
+  <p class="lede" style="margin-bottom:1.5rem">Les automatismes qui éliminent les confusions le jour J.</p>
+
+  <h3 class="sec">La question à se poser en premier : « y a-t-il un C=O ? »</h3>
+  <div class="tip"><p><strong>Le carbonyle trie tout.</strong> Devant un oxygène, demande-toi d'abord s'il fait partie d'un C=O. Si oui → famille carbonyle (aldéhyde/cétone/acide/ester/amide). Si non → alcool, phénol ou éther. Cette seule question résout la moitié des pièges.</p></div>
+
+  <h3 class="sec">Mémo de la famille carbonyle</h3>
+  <div class="fbox">
+    <div class="fbox-label">« Ce qui est à droite du C=O »</div>
+    <div class="fbox-body">
+<span class="rule-line"><strong>H</strong>  → al<strong>déhyde</strong> &nbsp;&nbsp;(H comme « Hop, en bout »)</span>
+<span class="rule-line"><strong>C</strong>  → <strong>cétone</strong> &nbsp;&nbsp;&nbsp;&nbsp;(Coincé entre deux Carbones)</span>
+<span class="rule-line"><strong>OH</strong> → <strong>acide</strong> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(le OH rend acide)</span>
+<span class="rule-line"><strong>OR</strong> → <strong>ester</strong> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(O + R = estER)</span>
+<span class="rule-line"><strong>N</strong>  → a<strong>mide</strong> &nbsp;&nbsp;&nbsp;&nbsp;(N comme amiNe… mais collée au C=O)</span>
+    </div>
+  </div>
+
+  <h3 class="sec">Le piège éther / ester en une phrase</h3>
+  <div class="callout"><p><strong>« Pas de C=O, pas d'ester. »</strong> Si tu ne vois qu'un oxygène entre deux carbones, c'est un éther. L'ester réclame toujours le carbonyle <span class="fml">C=O</span> avant l'oxygène.</p></div>
+
+  <h3 class="sec">Primaire / secondaire / tertiaire</h3>
+  <div class="tip"><p><strong>Deux critères à ne pas confondre.</strong> Alcool → on regarde le <em>carbone du OH</em>. Amine → on regarde l'<em>azote</em>. Dans les deux cas : compter les carbones voisins (1 = primaire, 2 = secondaire, 3 = tertiaire).</p></div>
+
+  <h3 class="sec">Ne pas tomber dans les faux amis</h3>
+  <div class="warnbox"><p><strong>Carbone ≠ organique.</strong> <span class="fml">CO</span>, <span class="fml">CO₂</span>, carbonates et cyanures contiennent du carbone mais sont <em>minéraux</em>. Et le cycle benzénique n'est pas un « alcène ».</p></div>
+
+  <h3 class="sec">La routine sur une molécule complexe</h3>
+  <div class="fbox">
+    <div class="fbox-label">3 passes</div>
+    <div class="fbox-body">
+<span class="rule-line">Passe 1 : entourer chaque O, N, S, halogène.</span>
+<span class="rule-line">Passe 2 : pour chaque O, vérifier s'il y a un C=O à côté.</span>
+<span class="rule-line">Passe 3 : qualifier chaque environnement → lister toutes</span>
+<span class="rule-line">          les fonctions (ne pas s'arrêter à la première).</span>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <div class="pager">
+    <a href="Module_E_Chapitre_1.html">← E1 · Nomenclature inorganique</a>
+    <a href="Module_E_Chapitre_3.html">E3 · Nomenclature organique →</a>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <p>Module E · Chapitre 2 — Identification des fonctions organiques</p>
+  <p>Concours ARES Médecine 2026 · Chimie · Notion n°9</p>
+</footer>
+
+<script>
+const tabs=document.querySelectorAll('.tab');
+const panels=document.querySelectorAll('.panel');
+tabs.forEach(t=>t.addEventListener('click',()=>{
+  tabs.forEach(x=>x.classList.remove('active'));
+  panels.forEach(p=>p.classList.remove('active'));
+  t.classList.add('active');
+  document.getElementById(t.dataset.tab).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}));
+
+const QCM=[
+  {
+    q:"Quelle fonction porte la molécule CH₃–CH₂–OH ?",
+    opts:["Éther","Alcool primaire","Aldéhyde","Acide carboxylique"],
+    correct:1,
+    exp:"Un –OH sur une chaîne carbonée = alcool. Le carbone porteur du OH n'est lié qu'à un seul autre carbone → alcool primaire (éthanol)."
+  },
+  {
+    q:"Laquelle de ces molécules est un ESTER ?",
+    opts:["CH₃–O–CH₃","CH₃–CO–CH₃","CH₃–CO–O–CH₃","CH₃–CH₂–OH"],
+    correct:2,
+    exp:"L'ester exige le motif complet C(=O)–O–C. CH₃–CO–O–CH₃ le possède. CH₃–O–CH₃ est un éther (pas de C=O), CH₃–CO–CH₃ une cétone, CH₃CH₂OH un alcool."
+  },
+  {
+    q:"La molécule CH₃–CO–NH₂ contient :",
+    opts:["une cétone","une amine","un amide","un acide carboxylique"],
+    correct:2,
+    exp:"Le groupe C=O est directement lié à un azote → c'est un amide. Une cétone aurait le C=O entre deux carbones ; une amine n'a pas de C=O."
+  },
+  {
+    q:"Le groupe caractéristique –COOH correspond à :",
+    opts:["un alcool","un aldéhyde","une cétone","un acide carboxylique"],
+    correct:3,
+    exp:"–COOH = C=O et OH portés par le même carbone = acide carboxylique. C'est ce groupe qui peut céder un proton H⁺."
+  },
+  {
+    q:"L'alcool (CH₃)₃C–OH est :",
+    opts:["primaire","secondaire","tertiaire","ce n'est pas un alcool"],
+    correct:2,
+    exp:"Le carbone porteur du OH est lié à trois autres carbones (les trois CH₃) → alcool tertiaire (2-méthylpropan-2-ol)."
+  },
+  {
+    q:"Dans CH₃–CH₂–CHO, le groupe CHO indique :",
+    opts:["une cétone (C=O au milieu)","un aldéhyde (C=O en bout, avec H)","un éther","un alcool"],
+    correct:1,
+    exp:"–CHO : le carbonyle est en bout de chaîne et porte un hydrogène → aldéhyde (propanal). Une cétone aurait le C=O encadré par deux carbones."
+  },
+  {
+    q:"Le groupe –OH du phénol C₆H₅–OH se distingue d'un alcool parce que :",
+    opts:["il contient un atome de soufre","il est porté directement par le cycle aromatique","il possède un C=O","ce n'est pas un hétéroatome"],
+    correct:1,
+    exp:"Phénol = –OH directement fixé sur le cycle benzénique. Un –OH sur une chaîne carbonée (même reliée à un cycle, comme C₆H₅–CH₂–OH) reste un alcool."
+  },
+  {
+    q:"Quelle paire est correctement distinguée ?",
+    opts:[
+      "C=C est un alcyne, C≡C est un alcène",
+      "C=C est un alcène, C≡C est un alcyne",
+      "le benzène est un alcène simple",
+      "alcène et alcyne sont synonymes"
+    ],
+    correct:1,
+    exp:"Double liaison C=C → alcène ; triple liaison C≡C → alcyne. Le cycle benzénique est aromatique, à distinguer d'un alcène simple."
+  },
+  {
+    q:"Combien de fonctions distinctes porte l'acide lactique CH₃–CH(OH)–COOH ?",
+    opts:["Une seule","Deux (alcool + acide carboxylique)","Deux (éther + cétone)","Trois"],
+    correct:1,
+    exp:"Le –OH sur le carbone central (lié à 2 C) est un alcool secondaire ; le –COOH est un acide carboxylique. Soit deux fonctions."
+  }
+];
+
+const list=document.getElementById('qcm-list');
+let score=0;
+const answered=new Array(QCM.length).fill(false);
+document.getElementById('sc-tot').textContent=QCM.length;
+function render(){
+  list.innerHTML='';
+  const keys=['A','B','C','D','E'];
+  QCM.forEach((item,i)=>{
+    const card=document.createElement('div');
+    card.className='qcm-q';
+    let html=`<div class="q-num">Question ${i+1}</div><div class="q-text">${item.q}</div>`;
+    item.opts.forEach((o,j)=>{html+=`<button class="qcm-opt" data-q="${i}" data-o="${j}"><span class="opt-key">${keys[j]}</span>${o}</button>`;});
+    html+=`<div class="qcm-exp" id="exp-${i}"><strong>Explication.</strong> ${item.exp}</div>`;
+    card.innerHTML=html;
+    list.appendChild(card);
+  });
+  bind();
+}
+function bind(){
+  document.querySelectorAll('.qcm-opt').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const qi=+btn.dataset.q,oi=+btn.dataset.o;
+      if(answered[qi])return;
+      answered[qi]=true;
+      const correct=QCM[qi].correct;
+      list.querySelectorAll(`.qcm-opt[data-q="${qi}"]`).forEach(o=>{
+        o.disabled=true;const j=+o.dataset.o;
+        if(j===correct)o.classList.add('correct');
+        if(j===oi&&oi!==correct)o.classList.add('wrong');
+      });
+      if(oi===correct)score++;
+      document.getElementById('exp-'+qi).classList.add('show');
+      update();
+    });
+  });
+}
+function update(){
+  document.getElementById('sc-now').textContent=score;
+  const done=answered.filter(Boolean).length;
+  document.getElementById('sc-bar').style.width=(done/QCM.length*100)+'%';
+}
+document.getElementById('sc-reset').addEventListener('click',()=>{score=0;answered.fill(false);render();update();});
+render();
+</script>
+</body>
+</html>

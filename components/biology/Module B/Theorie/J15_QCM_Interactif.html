@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QCM J15 — Codominance & dominance incomplète | ARES 2026</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #FAFAF7; --bg-card: #FFFFFF; --bg-soft: #F1EFE8;
+    --ink: #1F1F1D; --ink-soft: #4A4A47; --muted: #8A8A85;
+    --line: rgba(0,0,0,0.08);
+    --primary: #2E75B6; --primary-soft: #E6F1FB;
+    --success: #1D9E75; --success-bg: #E1F5EE; --success-deep: #04342C;
+    --error: #D14545; --error-bg: #FCEBEB; --error-deep: #501313;
+    --warn: #BA7517; --warn-bg: #FAEEDA;
+    --mnemo: #534AB7; --mnemo-bg: #EEEDFE;
+    --font-display: Georgia, 'Times New Roman', serif;
+    --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    --radius: 12px; --radius-sm: 8px;
+    --shadow: 0 2px 8px rgba(0,0,0,0.06), 0 12px 32px rgba(0,0,0,0.06);
+  }
+  body { font-family: var(--font-body); color: var(--ink); background: var(--bg); line-height: 1.6; min-height: 100vh; }
+  header { background: linear-gradient(135deg, #993556 0%, #534AB7 100%); color: white; padding: 36px 24px; text-align: center; }
+  header h1 { font-family: var(--font-display); font-size: clamp(28px, 4vw, 40px); font-weight: 700; }
+  header .subtitle { opacity: 0.85; margin-top: 6px; font-size: 15px; }
+  main { max-width: 820px; margin: 0 auto; padding: 32px 20px 80px; }
+  .progress-wrap { background: var(--bg-card); border-radius: var(--radius); padding: 20px 24px; margin-bottom: 24px; box-shadow: var(--shadow); position: sticky; top: 16px; z-index: 10; }
+  .progress-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .progress-label { font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); font-weight: 600; }
+  .progress-stats { display: flex; gap: 16px; font-size: 14px; font-weight: 500; }
+  .stat-good { color: var(--success); }
+  .stat-bad { color: var(--error); }
+  .stat-skip { color: var(--muted); }
+  .progress-bar { height: 6px; background: var(--bg-soft); border-radius: 3px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--mnemo), var(--success)); transition: width 0.4s ease; width: 0%; }
+  .question { background: var(--bg-card); border-radius: var(--radius); padding: 28px 32px; margin-bottom: 24px; box-shadow: var(--shadow); border-left: 4px solid var(--ink); transition: border-color 0.3s; }
+  .question.answered-correct { border-left-color: var(--success); }
+  .question.answered-wrong { border-left-color: var(--error); }
+  .question.answered-skipped { border-left-color: var(--warn); }
+  .q-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; gap: 12px; }
+  .q-number { background: var(--ink); color: white; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; flex-shrink: 0; font-size: 14px; }
+  .q-text { font-size: 17px; font-weight: 500; color: var(--ink); line-height: 1.5; }
+  .q-text code { background: var(--bg-soft); padding: 2px 6px; border-radius: 4px; font-size: 15px; font-family: monospace; }
+  .options { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+  .option { display: flex; align-items: flex-start; gap: 14px; padding: 14px 18px; border: 2px solid var(--line); border-radius: var(--radius-sm); background: var(--bg-card); cursor: pointer; transition: all 0.15s ease; font-size: 15px; color: var(--ink-soft); }
+  .option:hover:not(.disabled) { border-color: var(--mnemo); background: var(--mnemo-bg); color: var(--ink); }
+  .option.disabled { cursor: not-allowed; pointer-events: none; }
+  .option-letter { width: 28px; height: 28px; border-radius: 50%; background: var(--bg-soft); color: var(--ink); display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 13px; flex-shrink: 0; }
+  .option-text { flex: 1; line-height: 1.45; }
+  .option-text code { background: rgba(0,0,0,0.05); padding: 1px 5px; border-radius: 3px; font-family: monospace; }
+  .option.correct { border-color: var(--success); background: var(--success-bg); color: var(--success-deep); }
+  .option.correct .option-letter { background: var(--success); color: white; }
+  .option.wrong { border-color: var(--error); background: var(--error-bg); color: var(--error-deep); }
+  .option.wrong .option-letter { background: var(--error); color: white; }
+  .actions { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+  .btn { padding: 10px 18px; border: none; border-radius: var(--radius-sm); font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer; transition: all 0.15s; }
+  .btn-skip { background: var(--bg-soft); color: var(--ink-soft); }
+  .btn-skip:hover { background: var(--warn-bg); color: var(--warn); }
+  .btn-skip:disabled { opacity: 0.4; cursor: not-allowed; }
+  .feedback { margin-top: 18px; padding: 18px 22px; border-radius: var(--radius-sm); border-left: 4px solid; font-size: 14.5px; line-height: 1.6; display: none; animation: slideIn 0.3s ease; }
+  .feedback.show { display: block; }
+  @keyframes slideIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+  .feedback-header { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; margin-bottom: 10px; }
+  .feedback-correct { background: var(--success-bg); border-color: var(--success); color: var(--success-deep); }
+  .feedback-wrong { background: var(--error-bg); border-color: var(--error); color: var(--error-deep); }
+  .feedback-skip { background: var(--warn-bg); border-color: var(--warn); color: #5C3909; }
+  .feedback-trap { background: rgba(255,255,255,0.6); padding: 10px 14px; border-radius: 6px; margin-top: 12px; font-size: 13.5px; border-left: 3px solid var(--mnemo); }
+  .feedback-trap::before { content: "🪤 Piège : "; font-weight: 600; color: var(--mnemo); }
+  .breakdown { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(0,0,0,0.1); }
+  .breakdown-title { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: inherit; opacity: 0.7; margin-bottom: 10px; font-weight: 600; }
+  .breakdown-item { display: flex; gap: 10px; padding: 8px 0; font-size: 13.5px; line-height: 1.5; }
+  .breakdown-letter { font-weight: 700; flex-shrink: 0; width: 22px; }
+  .final-card { background: var(--bg-card); border-radius: var(--radius); padding: 40px; box-shadow: var(--shadow); text-align: center; display: none; margin-top: 32px; }
+  .final-card.show { display: block; }
+  .final-card h2 { font-family: var(--font-display); font-size: 32px; margin-bottom: 12px; }
+  .score-big { font-family: var(--font-display); font-size: 72px; font-weight: 700; margin: 20px 0; line-height: 1; }
+  .score-out-of { font-size: 24px; color: var(--muted); font-weight: 400; }
+  .score-points { font-size: 16px; color: var(--ink-soft); margin-bottom: 24px; }
+  .score-points strong { font-size: 22px; color: var(--ink); }
+  .verdict { display: inline-block; padding: 8px 20px; border-radius: 999px; font-weight: 600; margin-bottom: 24px; }
+  .verdict-excellent { background: var(--success-bg); color: var(--success-deep); }
+  .verdict-good { background: var(--primary-soft); color: #0C447C; }
+  .verdict-medium { background: var(--warn-bg); color: #5C3909; }
+  .verdict-low { background: var(--error-bg); color: var(--error-deep); }
+  .breakdown-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 14px; margin: 28px 0; }
+  .stat-card { padding: 16px; border-radius: var(--radius-sm); background: var(--bg-soft); }
+  .stat-num { font-size: 32px; font-weight: 700; line-height: 1; }
+  .stat-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-top: 4px; font-weight: 600; }
+  .restart-btn { background: var(--ink); color: white; padding: 14px 32px; font-size: 15px; font-weight: 600; border-radius: var(--radius-sm); border: none; cursor: pointer; margin-top: 12px; }
+  .intro { background: var(--bg-card); border-radius: var(--radius); padding: 28px 32px; margin-bottom: 24px; box-shadow: var(--shadow); border-left: 4px solid var(--mnemo); }
+  .intro h2 { font-family: var(--font-display); font-size: 22px; margin-bottom: 12px; }
+  .intro ul { margin-left: 20px; margin-top: 8px; }
+  .intro li { margin: 4px 0; font-size: 14.5px; }
+  .intro strong { color: var(--mnemo); }
+  @media (max-width: 600px) {
+    .question { padding: 22px 20px; }
+    .option { padding: 12px 14px; font-size: 14px; }
+    .score-big { font-size: 56px; }
+  }
+</style>
+</head>
+<body>
+<style>
+.ares-nav{position:sticky;top:0;z-index:99999;background:rgba(255,255,255,0.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,0,0,0.09);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;}
+.ares-nav-inner{max-width:1100px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.ares-nav-home{font-weight:700;font-size:15px;color:#1F1F1D;text-decoration:none;letter-spacing:-0.01em;}
+.ares-nav-links{display:flex;gap:4px;flex-wrap:wrap;}
+.ares-nav-links a{font-size:13.5px;font-weight:600;color:#4A4A47;text-decoration:none;padding:6px 14px;border-radius:999px;transition:all .15s ease;}
+.ares-nav-links a:hover{background:rgba(0,0,0,0.06);color:#1F1F1D;}
+.ares-nav-links a.active{background:#1F1F1D;color:#fff;}
+@media (max-width:600px){.ares-nav-inner{padding:8px 16px;}.ares-nav-home{font-size:14px;}.ares-nav-links a{padding:5px 10px;font-size:12.5px;}}
+</style>
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="../../index.html">🧬 Biologie · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../../../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <a href="../../index.html">Accueil</a>
+    <a href="../../Module%20A/Th%C3%A9orie/index/Index.html">Module A</a>
+    <a href="index.html" class="active">Module B</a>
+    <a href="../../Module%20C/Theory/index.html">Module C</a>
+  </div>
+</div></nav>
+
+
+<header>
+  <h1>QCM J15 — Codominance & dominance incomplète</h1>
+  <div class="subtitle">15 questions style ARES · Module B · Concours 2026</div>
+</header>
+
+<main>
+
+<div class="intro">
+  <h2>📌 Avant de commencer</h2>
+  <p><strong>Format ARES :</strong> 1 seule bonne réponse par question.</p>
+  <p><strong>Barème :</strong> +1 point bonne réponse · −0,33 mauvaise réponse · 0 sans réponse</p>
+  <ul>
+    <li>Distinction-clé du chapitre : <strong>mélange (incomplète)</strong> vs <strong>coexistence (codom)</strong></li>
+    <li>Ne confonds pas <strong>polyallélisme</strong> (1 gène, plusieurs allèles) et <strong>polygénie</strong> (plusieurs gènes)</li>
+    <li>Pour les exercices de calcul : note bien que le ratio F2 est <strong>1:2:1</strong> (et non 3:1)</li>
+  </ul>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-top">
+    <span class="progress-label">Progression</span>
+    <div class="progress-stats">
+      <span class="stat-good">✓ <span id="countGood">0</span></span>
+      <span class="stat-bad">✗ <span id="countBad">0</span></span>
+      <span class="stat-skip">– <span id="countSkip">0</span></span>
+    </div>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+</div>
+
+<div id="questions"></div>
+
+<div class="final-card" id="finalCard">
+  <h2>🎯 Résultats</h2>
+  <div class="verdict" id="verdict"></div>
+  <div class="score-big"><span id="scoreGood">0</span><span class="score-out-of">/15</span></div>
+  <div class="score-points">Score ARES : <strong id="scorePoints">0</strong> points</div>
+  <div class="breakdown-stats">
+    <div class="stat-card"><div class="stat-num" style="color:var(--success);" id="finalGood">0</div><div class="stat-label">Bonnes</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:var(--error);" id="finalBad">0</div><div class="stat-label">Mauvaises</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:var(--muted);" id="finalSkip">0</div><div class="stat-label">Passées</div></div>
+  </div>
+  <p id="advice" style="color:var(--ink-soft); font-size:15px; max-width:520px; margin:0 auto;"></p>
+  <button class="restart-btn" onclick="location.reload()">🔄 Refaire le QCM</button>
+</div>
+
+</main>
+
+<script>
+const QUESTIONS = [
+  {
+    q: "Dans le cas de la <strong>dominance incomplète</strong>, le phénotype de l'hétérozygote :",
+    options: [
+      "Est identique à celui de l'homozygote dominant",
+      "Est intermédiaire entre les 2 phénotypes parentaux (mélange physique)",
+      "Présente les 2 caractères des parents en zones séparées",
+      "Est totalement nouveau et imprévisible"
+    ],
+    correct: 1,
+    explain: {
+      correct: "C'est la définition exacte. Exemple : muflier rouge (RR) × blanc (rr) → rose (Rr) = mélange physique uniforme.",
+      a: "Faux : c'est la dominance COMPLÈTE (Mendel classique) qui donne ce résultat.",
+      c: "Faux : c'est la CODOMINANCE (zones séparées comme un veau tacheté).",
+      d: "Faux : il est parfaitement prévisible et résulte du mélange des 2 phénotypes parentaux."
+    },
+    trap: "Ne confonds pas dominance incomplète (mélange uniforme) et codominance (coexistence séparée). C'est LA distinction du chapitre."
+  },
+  {
+    q: "Dans la <strong>codominance</strong>, les 2 allèles de l'hétérozygote :",
+    options: [
+      "Sont tous les deux récessifs",
+      "Se mélangent pour donner un phénotype intermédiaire",
+      "Sont tous les deux dominants et s'expriment ensemble sans se mélanger",
+      "S'annulent mutuellement"
+    ],
+    correct: 2,
+    explain: {
+      correct: "Exact : les 2 allèles dominent et s'expriment SIMULTANÉMENT, mais en zones distinctes (ex : taches noires et blanches sur le veau).",
+      a: "Faux : ce serait un homozygote récessif, pas une codominance.",
+      b: "Faux : c'est la dominance INCOMPLÈTE (mélange).",
+      d: "Faux : ils ne s'annulent pas, ils s'expriment TOUS LES DEUX."
+    },
+    trap: "Mnémo : codominance = co-existence (les 2 allèles sont 'collègues', ils travaillent ensemble sans se chevaucher)."
+  },
+  {
+    q: "Le croisement RR (rouge) × rr (blanc) donne en F1 <strong>100% de fleurs roses</strong>. Il s'agit donc :",
+    options: [
+      "D'une dominance complète (Mendel classique)",
+      "D'une dominance incomplète",
+      "D'une codominance",
+      "D'un polyallélisme"
+    ],
+    correct: 1,
+    explain: {
+      correct: "Phénotype intermédiaire (rose = mélange rouge + blanc) → dominance incomplète typique.",
+      a: "Faux : en dominance complète, F1 serait 100% rouge ou 100% blanc, pas rose.",
+      c: "Faux : en codominance, on aurait des fleurs avec des zones rouges ET des zones blanches (tachetées), pas roses.",
+      d: "Faux : le polyallélisme concerne le nombre d'allèles dans la population, pas le mode de transmission."
+    },
+    trap: "Test rapide : si phénotype F1 = mélange uniforme → incomplète. Si F1 = 2 phénotypes coexistant → codominance."
+  },
+  {
+    q: "Une vache blanche (BB) croisée avec un taureau noir (NN) donne un veau au pelage <strong>tacheté noir et blanc</strong>. Il s'agit :",
+    options: [
+      "De dominance complète (le noir domine totalement)",
+      "De dominance incomplète",
+      "De codominance",
+      "D'un polyallélisme à 2 allèles"
+    ],
+    correct: 2,
+    explain: {
+      correct: "Les 2 allèles s'expriment SÉPARÉMENT (zones noires + zones blanches) → codominance. Génotype = BN.",
+      a: "Faux : si dominance complète, le veau serait totalement noir (ou totalement blanc).",
+      b: "Faux : si incomplète, le veau serait gris (mélange uniforme).",
+      d: "Faux : 'polyallélisme à 2 allèles' n'est pas du polyallélisme (il en faut 3 ou plus)."
+    },
+    trap: "Image-clé : 'veau gris' = dominance incomplète, 'veau tacheté' = codominance. Cette image te suit toute ta vie."
+  },
+  {
+    q: "Le croisement de 2 mufliers roses (Rr × Rr) donne en F2 <strong>combien de génotypes différents</strong> ?",
+    options: [
+      "1 (tous identiques)",
+      "2 (RR et rr)",
+      "3 (RR, Rr et rr)",
+      "4 (RR, RR, Rr et rr)"
+    ],
+    correct: 2,
+    explain: {
+      correct: "Punnett Rr × Rr donne 4 cases : RR + Rr + Rr + rr → 3 génotypes distincts (1/4 RR, 2/4 Rr, 1/4 rr).",
+      a: "Faux : il y a 3 génotypes distincts (et 4 cases dans le Punnett).",
+      b: "Faux : il y a aussi des Rr (50% en fait).",
+      d: "Faux : 'RR + RR' n'est pas correct. Il y a 1 RR, 2 Rr, 1 rr."
+    },
+    trap: "Pas de différence entre dominance complète et incomplète au niveau GÉNOTYPIQUE : toujours 3 génotypes distincts en F2 (1:2:1). La différence est au niveau PHÉNOTYPIQUE (3:1 vs 1:2:1)."
+  },
+  {
+    q: "En cas de <strong>dominance incomplète</strong>, le ratio phénotypique F2 (F1 × F1) est :",
+    options: [
+      "3:1",
+      "9:3:3:1",
+      "1:2:1",
+      "1:1"
+    ],
+    correct: 2,
+    explain: {
+      correct: "F2 = 1/4 RR (rouge) + 2/4 Rr (rose) + 1/4 rr (blanc) = ratio 1:2:1. Ratio phéno = ratio géno car chaque génotype donne un phénotype distinct.",
+      a: "Faux : 3:1 c'est dominance complète (Mendel classique).",
+      b: "Faux : 9:3:3:1 c'est dihybridisme (2 caractères).",
+      d: "Faux : 1:1 c'est un test-cross."
+    },
+    trap: "C'est LA spécificité de la dominance incomplète et de la codominance : 3 phénotypes distincts en F2 (et non 2). Ratio phéno = ratio géno = 1:2:1."
+  },
+  {
+    q: "Le <strong>polyallélisme</strong> désigne :",
+    options: [
+      "L'existence de plusieurs gènes contribuant au même caractère",
+      "L'existence de plus de 2 allèles pour un même gène dans la population",
+      "Le fait qu'un individu porte plus de 2 allèles pour un gène",
+      "Une mutation rare touchant plusieurs allèles"
+    ],
+    correct: 1,
+    explain: {
+      correct: "Exact. Plus de 2 allèles existent dans la population (ex : 4 chez le lapin), mais chaque individu n'en porte toujours que 2 (ses 2 chromosomes homologues).",
+      a: "Faux : c'est la définition de la POLYGÉNIE (à ne pas confondre).",
+      c: "Faux : un individu porte TOUJOURS exactement 2 allèles par gène autosomique. Pas plus.",
+      d: "Faux : aucun rapport avec une mutation."
+    },
+    trap: "Distinction clé : poly-ALLÉLISME = plusieurs ALLÈLES pour 1 gène ; poly-GÉNIE = plusieurs GÈNES pour 1 caractère. La racine du mot t'aide."
+  },
+  {
+    q: "Chez le lapin, hiérarchie de dominance : <strong>C &gt; cᶜʰ &gt; cʰ &gt; c</strong>. Quel est le phénotype d'un lapin de génotype <code>cᶜʰc</code> ?",
+    options: [
+      "Brun (sauvage)",
+      "Chinchilla (gris clair)",
+      "Himalayen (extrémités foncées)",
+      "Blanc (albinos)"
+    ],
+    correct: 1,
+    explain: {
+      correct: "Allèles présents : cᶜʰ et c. cᶜʰ domine c → l'allèle exprimé est cᶜʰ → phénotype CHINCHILLA.",
+      a: "Faux : il n'y a pas d'allèle C dans ce génotype, donc pas de brun.",
+      c: "Faux : il n'y a pas d'allèle cʰ. De plus cʰ ne s'exprimerait pas en présence de cᶜʰ.",
+      d: "Faux : pour être blanc, il faudrait être cc (homozygote récessif). Ici on a cᶜʰ qui est dominant sur c."
+    },
+    trap: "Méthode : repère l'allèle le PLUS DOMINANT du génotype dans la hiérarchie, c'est lui qui s'exprime. cᶜʰ > c → cᶜʰ gagne."
+  },
+  {
+    q: "Combien d'allèles maximum un individu peut-il porter pour un gène autosomique, sachant qu'il existe 4 allèles dans la population ?",
+    options: [
+      "1",
+      "2",
+      "4",
+      "Tous les allèles existants"
+    ],
+    correct: 1,
+    explain: {
+      correct: "Toujours 2 (un sur chaque chromosome homologue de la paire). C'est valable pour TOUS les gènes autosomiques, peu importe le nombre d'allèles dans la population.",
+      a: "Faux : 1 c'est le cas haploïde (gamètes seulement).",
+      c: "Faux : impossible, un individu ne porte que 2 chromosomes par paire (donc 2 allèles).",
+      d: "Faux : conceptuellement impossible (il n'a que 2 emplacements chromosomiques)."
+    },
+    trap: "Le polyallélisme concerne la POPULATION, pas l'INDIVIDU. Cette distinction est fréquemment piégée à l'ARES."
+  },
+  {
+    q: "Le système ABO chez l'humain est un exemple :",
+    options: [
+      "De polyallélisme uniquement",
+      "De codominance uniquement",
+      "De polyallélisme ET de codominance combinés",
+      "De dominance incomplète"
+    ],
+    correct: 2,
+    explain: {
+      correct: "ABO combine les 2 phénomènes : polyallélisme (3 allèles : Iᴬ, Iᴮ, i) ET codominance (entre Iᴬ et Iᴮ qui s'expriment ensemble dans le groupe AB).",
+      a: "Faux : il y a aussi codominance entre Iᴬ et Iᴮ (sans elle, AB n'existerait pas).",
+      b: "Faux : il y a aussi polyallélisme (3 allèles dans la population).",
+      d: "Faux : aucune dominance incomplète (pas de phénotype 'mélangé entre A et B')."
+    },
+    trap: "Le groupe AB est la PREUVE de la codominance ABO : un individu Iᴬ Iᴮ a les antigènes A ET B sur ses globules rouges, sans mélange. À retenir pour J16."
+  },
+  {
+    q: "Un croisement de 2 fleurs roses donne 25% rouges, 50% roses, 25% blanches. Quel est le génotype des parents ?",
+    options: [
+      "RR × rr",
+      "Rr × Rr",
+      "RR × Rr",
+      "RR × RR"
+    ],
+    correct: 1,
+    explain: {
+      correct: "Ratio 1:2:1 + parents roses + descendance variée → parents hétérozygotes Rr × Rr (cas classique F1 × F1 en dominance incomplète).",
+      a: "Faux : RR × rr donnerait 100% Rr (rose). Pas de variation dans la descendance.",
+      c: "Faux : RR × Rr donnerait 50% RR (rouge) + 50% Rr (rose). Pas de blancs.",
+      d: "Faux : RR × RR donnerait 100% RR (rouge). Pas de roses ni de blancs."
+    },
+    trap: "Astuce : si tu vois les 3 phénotypes apparaître dans la descendance avec ratio 1:2:1, les 2 parents sont forcément hétérozygotes (les hybrides)."
+  },
+  {
+    q: "<strong>Polygénie</strong> et <strong>polyallélisme</strong> sont 2 concepts à différencier. La polygénie désigne :",
+    options: [
+      "Plusieurs allèles pour un même gène",
+      "Plusieurs gènes différents contribuant au même caractère",
+      "Plusieurs caractères codés par un même gène",
+      "Plusieurs mutations sur un même gène"
+    ],
+    correct: 1,
+    explain: {
+      correct: "Polygénie = poly (plusieurs) + gènes. Plusieurs gènes différents contribuent au même caractère (ex : taille humaine, couleur de peau).",
+      a: "Faux : c'est le POLYALLÉLISME.",
+      c: "Faux : c'est la pléiotropie (un gène a plusieurs effets).",
+      d: "Faux : aucun rapport avec les mutations."
+    },
+    trap: "Mnémos : poly-ALLÈLES (plusieurs versions d'1 gène) vs poly-GÈNES (plusieurs gènes pour 1 caractère). La racine te dit tout."
+  },
+  {
+    q: "Un croisement entre une fleur rouge (RR) et une fleur rose (Rr) en dominance incomplète donne :",
+    options: [
+      "50% rouges + 50% roses",
+      "100% roses",
+      "75% rouges + 25% roses",
+      "25% rouges + 50% roses + 25% blanches"
+    ],
+    correct: 0,
+    explain: {
+      correct: "Punnett RR × Rr : RR donne R (100%), Rr donne 50% R + 50% r. Résultat : 50% RR (rouge) + 50% Rr (rose). Pas de blancs (car aucun parent ne porte d'allèle r... non attends, Rr en a un).",
+      b: "Faux : il y aura aussi des homozygotes RR (rouges).",
+      c: "Faux : c'est un ratio 3:1 qu'on ne retrouve pas ici (pas de F1 × F1).",
+      d: "Faux : il faudrait Rr × Rr pour avoir des blancs (1/4 rr)."
+    },
+    trap: "Quand un parent est homozygote dominant (RR), il ne peut JAMAIS y avoir de phénotype récessif dans la descendance (le R est toujours présent)."
+  },
+  {
+    q: "Un lapin <strong>brun</strong> est croisé avec un lapin <strong>blanc</strong> (génotype cc). La descendance comporte 50% bruns et 50% chinchillas. Quel est le génotype du lapin brun parent ?",
+    options: [
+      "CC (homozygote dominant)",
+      "Ccᶜʰ (hétérozygote brun/chinchilla)",
+      "Cc (hétérozygote brun/blanc)",
+      "cᶜʰcᶜʰ (homozygote chinchilla)"
+    ],
+    correct: 1,
+    explain: {
+      correct: "Test-cross du lapin brun : descendance 50% bruns + 50% chinchillas → l'autre allèle du parent est cᶜʰ. Donc Ccᶜʰ.",
+      a: "Faux : CC × cc donnerait 100% Cc → tous bruns. Pas de chinchilla.",
+      c: "Faux : Cc × cc donnerait 50% bruns (Cc) + 50% blancs (cc). Pas de chinchilla.",
+      d: "Faux : cᶜʰcᶜʰ serait chinchilla, pas brun."
+    },
+    trap: "Le test-cross révèle le 2e allèle. Si chinchilla apparaît dans la descendance, le parent brun cachait un allèle cᶜʰ. Si du blanc apparaissait, ce serait un Cc."
+  },
+  {
+    q: "On croise un veau tacheté (BN) avec une vache blanche (BB). Quelle est la <strong>proportion phénotypique</strong> attendue dans la descendance ?",
+    options: [
+      "100% tachetés",
+      "50% blancs + 50% tachetés",
+      "75% blancs + 25% tachetés",
+      "25% blancs + 50% tachetés + 25% noirs"
+    ],
+    correct: 1,
+    explain: {
+      correct: "Punnett BN × BB : BN produit B + N (50/50), BB produit B (100%). Résultat : 50% BB (blanc) + 50% BN (tacheté).",
+      a: "Faux : il y aura aussi des BB (blancs) homozygotes.",
+      c: "Faux : ratio 3:1 ne s'applique pas ici (pas un F1 × F1 standard).",
+      d: "Faux : aucun parent ne porte 2 allèles N, donc pas de noirs (NN) possibles."
+    },
+    trap: "En codominance, le test du croisement avec un homozygote (ici BB) reste utile pour identifier les hétérozygotes. La descendance sera toujours 50/50 entre les 2 phénotypes."
+  }
+];
+
+const questionsContainer = document.getElementById('questions');
+const finalCard = document.getElementById('finalCard');
+const progressFill = document.getElementById('progressFill');
+const countGood = document.getElementById('countGood');
+const countBad = document.getElementById('countBad');
+const countSkip = document.getElementById('countSkip');
+
+let stats = { good: 0, bad: 0, skip: 0 };
+
+QUESTIONS.forEach((q, i) => {
+  const div = document.createElement('div');
+  div.className = 'question';
+  div.id = `q-${i}`;
+  const letters = ['A', 'B', 'C', 'D'];
+  div.innerHTML = `
+    <div class="q-header">
+      <div class="q-number">${i+1}</div>
+      <div class="q-text">${q.q}</div>
+    </div>
+    <div class="options">
+      ${q.options.map((opt, j) => `
+        <div class="option" data-q="${i}" data-idx="${j}">
+          <div class="option-letter">${letters[j]}</div>
+          <div class="option-text">${opt}</div>
+        </div>
+      `).join('')}
+    </div>
+    <div class="actions">
+      <button class="btn btn-skip" onclick="skipQuestion(${i})">Passer (0 point)</button>
+    </div>
+    <div class="feedback" id="fb-${i}"></div>
+  `;
+  questionsContainer.appendChild(div);
+});
+
+document.querySelectorAll('.option').forEach(opt => {
+  opt.addEventListener('click', () => {
+    const qi = parseInt(opt.dataset.q);
+    const idx = parseInt(opt.dataset.idx);
+    answerQuestion(qi, idx);
+  });
+});
+
+function answerQuestion(qi, idx) {
+  const q = QUESTIONS[qi];
+  const qDiv = document.getElementById(`q-${qi}`);
+  const opts = qDiv.querySelectorAll('.option');
+  opts.forEach(o => o.classList.add('disabled'));
+  qDiv.querySelector('.btn-skip').disabled = true;
+
+  const isCorrect = idx === q.correct;
+  opts[idx].classList.add(isCorrect ? 'correct' : 'wrong');
+  if (!isCorrect) opts[q.correct].classList.add('correct');
+
+  qDiv.classList.add(isCorrect ? 'answered-correct' : 'answered-wrong');
+
+  const fb = document.getElementById(`fb-${qi}`);
+  const letters = ['A', 'B', 'C', 'D'];
+  const explainKeys = ['a', 'b', 'c', 'd'];
+
+  let breakdownHTML = '<div class="breakdown"><div class="breakdown-title">Détail des propositions</div>';
+  q.options.forEach((_, j) => {
+    if (j === q.correct) {
+      breakdownHTML += `<div class="breakdown-item"><span class="breakdown-letter">${letters[j]}.</span><span><strong>VRAI :</strong> ${q.explain.correct}</span></div>`;
+    } else {
+      breakdownHTML += `<div class="breakdown-item"><span class="breakdown-letter">${letters[j]}.</span><span>${q.explain[explainKeys[j]]}</span></div>`;
+    }
+  });
+  breakdownHTML += '</div>';
+
+  if (isCorrect) {
+    fb.className = 'feedback feedback-correct show';
+    fb.innerHTML = `
+      <div class="feedback-header">✅ Bonne réponse — +1 point</div>
+      <p>${q.explain.correct}</p>
+      ${q.trap ? `<div class="feedback-trap">${q.trap}</div>` : ''}
+      ${breakdownHTML}
+    `;
+    stats.good++;
+  } else {
+    fb.className = 'feedback feedback-wrong show';
+    fb.innerHTML = `
+      <div class="feedback-header">❌ Mauvaise réponse — −0,33 point · La bonne réponse était ${letters[q.correct]}</div>
+      <p><strong>Pourquoi ${letters[q.correct]} :</strong> ${q.explain.correct}</p>
+      ${q.trap ? `<div class="feedback-trap">${q.trap}</div>` : ''}
+      ${breakdownHTML}
+    `;
+    stats.bad++;
+  }
+
+  updateStats();
+  checkComplete();
+}
+
+function skipQuestion(qi) {
+  const q = QUESTIONS[qi];
+  const qDiv = document.getElementById(`q-${qi}`);
+  const opts = qDiv.querySelectorAll('.option');
+  opts.forEach(o => o.classList.add('disabled'));
+  opts[q.correct].classList.add('correct');
+  qDiv.querySelector('.btn-skip').disabled = true;
+  qDiv.classList.add('answered-skipped');
+
+  const fb = document.getElementById(`fb-${qi}`);
+  const letters = ['A', 'B', 'C', 'D'];
+  fb.className = 'feedback feedback-skip show';
+  fb.innerHTML = `
+    <div class="feedback-header">⏭️ Question passée — 0 point</div>
+    <p><strong>La bonne réponse était ${letters[q.correct]} :</strong> ${q.explain.correct}</p>
+    ${q.trap ? `<div class="feedback-trap">${q.trap}</div>` : ''}
+  `;
+  stats.skip++;
+  updateStats();
+  checkComplete();
+}
+
+function updateStats() {
+  countGood.textContent = stats.good;
+  countBad.textContent = stats.bad;
+  countSkip.textContent = stats.skip;
+  const total = stats.good + stats.bad + stats.skip;
+  progressFill.style.width = `${(total / QUESTIONS.length) * 100}%`;
+}
+
+function checkComplete() {
+  const total = stats.good + stats.bad + stats.skip;
+  if (total === QUESTIONS.length) {
+    setTimeout(showFinalCard, 600);
+  }
+}
+
+function showFinalCard() {
+  const score = stats.good - 0.33 * stats.bad;
+  const scoreRound = Math.round(score * 100) / 100;
+  document.getElementById('scoreGood').textContent = stats.good;
+  document.getElementById('scorePoints').textContent = scoreRound;
+  document.getElementById('finalGood').textContent = stats.good;
+  document.getElementById('finalBad').textContent = stats.bad;
+  document.getElementById('finalSkip').textContent = stats.skip;
+
+  const verdict = document.getElementById('verdict');
+  const advice = document.getElementById('advice');
+  const pct = (stats.good / QUESTIONS.length) * 100;
+  if (pct >= 85) {
+    verdict.className = 'verdict verdict-excellent';
+    verdict.textContent = '🌟 Excellent !';
+    advice.textContent = "Tu maîtrises codominance, dominance incomplète et polyallélisme. Tu peux passer au J16 (groupes sanguins ABO) avec confiance.";
+  } else if (pct >= 70) {
+    verdict.className = 'verdict verdict-good';
+    verdict.textContent = '👍 Bon niveau';
+    advice.textContent = "Bon travail. Refais une session demain matin et concentre-toi sur la distinction mélange/tacheté.";
+  } else if (pct >= 50) {
+    verdict.className = 'verdict verdict-medium';
+    verdict.textContent = '⚠️ À consolider';
+    advice.textContent = "Le chapitre n'est pas encore solide. Reprends les schémas 1 et 3, refais les 5 exercices, puis ce QCM.";
+  } else {
+    verdict.className = 'verdict verdict-low';
+    verdict.textContent = '🔁 À retravailler';
+    advice.textContent = "Le J16 (groupes sanguins) repose sur ce chapitre. Il est CRITIQUE de bien comprendre codominance et polyallélisme avant. Reprends tout depuis le début.";
+  }
+  finalCard.classList.add('show');
+  finalCard.scrollIntoView({ behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>

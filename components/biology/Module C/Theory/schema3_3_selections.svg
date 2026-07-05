@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" font-family="-apple-system, 'Segoe UI', sans-serif">
+  <style>
+    .title { font-size: 26px; font-weight: 700; fill: #1F1F1D; }
+    .subtitle { font-size: 14px; fill: #8A8A85; }
+    .col-title { font-size: 17px; font-weight: 700; }
+    .col-sub { font-size: 12px; }
+    .label { font-size: 11px; fill: #4A4A47; }
+    .gen { font-size: 11px; font-weight: 600; fill: #4A4A47; }
+  </style>
+
+  <text x="600" y="40" text-anchor="middle" class="title">Les 3 types de sélection naturelle</text>
+  <text x="600" y="62" text-anchor="middle" class="subtitle">Selon la pression du milieu, la courbe phénotypique évolue différemment</text>
+
+  <!-- 3 colonnes -->
+  <!-- ===== COL 1 : DIRECTIONNELLE ===== -->
+  <g transform="translate(40,90)">
+    <rect width="360" height="540" rx="14" fill="#FCEBEB" stroke="#A32D2D" stroke-width="2"/>
+    <rect width="360" height="50" rx="14" fill="#A32D2D"/>
+    <text x="180" y="32" text-anchor="middle" fill="white" class="col-title">DIRECTIONNELLE</text>
+
+    <text x="180" y="78" text-anchor="middle" class="col-sub" fill="#501313">Un seul phénotype EXTRÊME est avantagé</text>
+
+    <!-- Génération 1 (avant) -->
+    <text x="20" y="110" class="gen">Génération initiale (cloche normale)</text>
+    <g transform="translate(20,118)">
+      <line x1="0" y1="80" x2="320" y2="80" stroke="#4A4A47"/>
+      <line x1="0" y1="80" x2="0" y2="0" stroke="#4A4A47"/>
+      <path d="M 0,80 Q 80,80 130,30 Q 160,5 190,30 Q 240,80 320,80" fill="#A32D2D" fill-opacity="0.35" stroke="#A32D2D" stroke-width="1.5"/>
+      <text x="160" y="95" text-anchor="middle" class="label">phénotype (ex : taille du cou)</text>
+    </g>
+
+    <!-- Flèche pression -->
+    <g transform="translate(180,240)">
+      <path d="M -60,0 L 60,0" stroke="#A32D2D" stroke-width="3"/>
+      <polygon points="60,0 50,-7 50,7" fill="#A32D2D"/>
+      <text x="0" y="-8" text-anchor="middle" font-size="12" font-weight="600" fill="#A32D2D">Pression : milieu favorise les GRANDS</text>
+    </g>
+
+    <!-- Génération n -->
+    <text x="20" y="290" class="gen">Plusieurs générations plus tard</text>
+    <g transform="translate(20,298)">
+      <line x1="0" y1="80" x2="320" y2="80" stroke="#4A4A47"/>
+      <line x1="0" y1="80" x2="0" y2="0" stroke="#4A4A47"/>
+      <!-- Cloche déplacée à droite -->
+      <path d="M 0,80 Q 100,80 200,30 Q 240,5 270,30 Q 310,80 320,80" fill="#A32D2D" fill-opacity="0.55" stroke="#A32D2D" stroke-width="1.5"/>
+      <line x1="240" y1="0" x2="240" y2="80" stroke="#A32D2D" stroke-dasharray="3,3"/>
+      <!-- Cloche origine grisée -->
+      <path d="M 0,80 Q 80,80 130,40 Q 160,20 190,40 Q 240,80 320,80" fill="none" stroke="#8A8A85" stroke-width="1" stroke-dasharray="3,3"/>
+    </g>
+
+    <!-- Exemple -->
+    <g transform="translate(20,420)">
+      <rect width="320" height="100" rx="10" fill="white" stroke="#A32D2D"/>
+      <text x="14" y="22" font-size="13" font-weight="700" fill="#501313">🌳 EXEMPLE — Phalène du bouleau</text>
+      <foreignObject x="14" y="28" width="290" height="70">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:11.5px; color:#501313; line-height:1.4;">
+          Pendant la révolution industrielle, la suie noircit les troncs.<br/>
+          → Les papillons <b>foncés</b> (avant rares) deviennent invisibles aux oiseaux et l'emportent. Le phénotype clair s'effondre.
+        </div>
+      </foreignObject>
+    </g>
+  </g>
+
+  <!-- ===== COL 2 : STABILISANTE ===== -->
+  <g transform="translate(420,90)">
+    <rect width="360" height="540" rx="14" fill="#E1F5EE" stroke="#0F6E56" stroke-width="2"/>
+    <rect width="360" height="50" rx="14" fill="#0F6E56"/>
+    <text x="180" y="32" text-anchor="middle" fill="white" class="col-title">STABILISANTE</text>
+
+    <text x="180" y="78" text-anchor="middle" class="col-sub" fill="#04342C">Le phénotype MOYEN est avantagé · les extrêmes éliminés</text>
+
+    <text x="20" y="110" class="gen">Génération initiale (cloche large)</text>
+    <g transform="translate(20,118)">
+      <line x1="0" y1="80" x2="320" y2="80" stroke="#4A4A47"/>
+      <line x1="0" y1="80" x2="0" y2="0" stroke="#4A4A47"/>
+      <path d="M 0,80 Q 60,75 130,30 Q 160,10 190,30 Q 260,75 320,80" fill="#0F6E56" fill-opacity="0.35" stroke="#0F6E56" stroke-width="1.5"/>
+      <text x="160" y="95" text-anchor="middle" class="label">phénotype</text>
+    </g>
+
+    <g transform="translate(180,240)">
+      <path d="M -60,0 L 60,0" stroke="#0F6E56" stroke-width="3"/>
+      <polygon points="60,0 50,-7 50,7" fill="#0F6E56"/>
+      <text x="0" y="-8" text-anchor="middle" font-size="12" font-weight="600" fill="#0F6E56">Pression : extrêmes éliminés</text>
+    </g>
+
+    <text x="20" y="290" class="gen">Plusieurs générations plus tard</text>
+    <g transform="translate(20,298)">
+      <line x1="0" y1="80" x2="320" y2="80" stroke="#4A4A47"/>
+      <line x1="0" y1="80" x2="0" y2="0" stroke="#4A4A47"/>
+      <!-- Cloche resserrée + plus haute -->
+      <path d="M 0,80 Q 110,80 145,15 Q 160,-5 175,15 Q 210,80 320,80" fill="#0F6E56" fill-opacity="0.55" stroke="#0F6E56" stroke-width="1.5"/>
+      <line x1="160" y1="0" x2="160" y2="80" stroke="#0F6E56" stroke-dasharray="3,3"/>
+      <path d="M 0,80 Q 60,75 130,40 Q 160,20 190,40 Q 260,75 320,80" fill="none" stroke="#8A8A85" stroke-width="1" stroke-dasharray="3,3"/>
+    </g>
+
+    <g transform="translate(20,420)">
+      <rect width="320" height="100" rx="10" fill="white" stroke="#0F6E56"/>
+      <text x="14" y="22" font-size="13" font-weight="700" fill="#04342C">👶 EXEMPLE — Poids des nouveaux-nés</text>
+      <foreignObject x="14" y="28" width="290" height="70">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:11.5px; color:#04342C; line-height:1.4;">
+          Bébés trop petits : fragiles · trop gros : accouchement risqué.<br/>
+          → Les bébés <b>de poids moyen</b> ont la meilleure survie. La courbe se resserre autour de la moyenne.
+        </div>
+      </foreignObject>
+    </g>
+  </g>
+
+  <!-- ===== COL 3 : DIVERSIFIANTE ===== -->
+  <g transform="translate(800,90)">
+    <rect width="360" height="540" rx="14" fill="#EEEDFE" stroke="#534AB7" stroke-width="2"/>
+    <rect width="360" height="50" rx="14" fill="#534AB7"/>
+    <text x="180" y="32" text-anchor="middle" fill="white" class="col-title">DIVERSIFIANTE (disruptive)</text>
+
+    <text x="180" y="78" text-anchor="middle" class="col-sub" fill="#26215C">Les 2 EXTRÊMES sont avantagés · le moyen disparaît</text>
+
+    <text x="20" y="110" class="gen">Génération initiale</text>
+    <g transform="translate(20,118)">
+      <line x1="0" y1="80" x2="320" y2="80" stroke="#4A4A47"/>
+      <line x1="0" y1="80" x2="0" y2="0" stroke="#4A4A47"/>
+      <path d="M 0,80 Q 80,80 130,30 Q 160,5 190,30 Q 240,80 320,80" fill="#534AB7" fill-opacity="0.35" stroke="#534AB7" stroke-width="1.5"/>
+      <text x="160" y="95" text-anchor="middle" class="label">phénotype</text>
+    </g>
+
+    <g transform="translate(180,240)">
+      <path d="M -60,0 L 60,0" stroke="#534AB7" stroke-width="3"/>
+      <polygon points="60,0 50,-7 50,7" fill="#534AB7"/>
+      <text x="0" y="-8" text-anchor="middle" font-size="12" font-weight="600" fill="#534AB7">Pression : milieu hétérogène</text>
+    </g>
+
+    <text x="20" y="290" class="gen">Plusieurs générations plus tard</text>
+    <g transform="translate(20,298)">
+      <line x1="0" y1="80" x2="320" y2="80" stroke="#4A4A47"/>
+      <line x1="0" y1="80" x2="0" y2="0" stroke="#4A4A47"/>
+      <!-- Deux bosses -->
+      <path d="M 0,80 Q 30,80 60,20 Q 75,5 90,20 Q 120,80 160,80 Q 200,80 230,20 Q 245,5 260,20 Q 290,80 320,80" fill="#534AB7" fill-opacity="0.55" stroke="#534AB7" stroke-width="1.5"/>
+      <path d="M 0,80 Q 80,80 130,40 Q 160,20 190,40 Q 240,80 320,80" fill="none" stroke="#8A8A85" stroke-width="1" stroke-dasharray="3,3"/>
+    </g>
+
+    <g transform="translate(20,420)">
+      <rect width="320" height="100" rx="10" fill="white" stroke="#534AB7"/>
+      <text x="14" y="22" font-size="13" font-weight="700" fill="#26215C">🐦 EXEMPLE — Pinsons de Darwin</text>
+      <foreignObject x="14" y="28" width="290" height="70">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:11.5px; color:#26215C; line-height:1.4;">
+          Sur une île, certains aliments durs (gros becs avantagés), d'autres mous (petits becs avantagés).<br/>
+          → 2 phénotypes coexistent, les becs « moyens » disparaissent.
+        </div>
+      </foreignObject>
+    </g>
+  </g>
+
+  <!-- Bandeau astuce mémoire -->
+  <g transform="translate(40,650)">
+    <rect width="1120" height="50" rx="10" fill="#FAFAF7" stroke="#1F1F1D"/>
+    <text x="560" y="32" text-anchor="middle" font-size="14" fill="#1F1F1D">
+      <tspan font-weight="700">🧠 Mémo visuel : </tspan>
+      <tspan fill="#A32D2D" font-weight="700">DIRECT</tspan>ionnelle = la cloche se déplace ·
+      <tspan fill="#0F6E56" font-weight="700">STABILIS</tspan>ante = la cloche se rétrécit ·
+      <tspan fill="#534AB7" font-weight="700">DIVERS</tspan>ifiante = la cloche se dédouble
+    </text>
+  </g>
+</svg>

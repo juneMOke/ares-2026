@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module H · Ch.3 — Équilibres acide-base | ARES Chimie 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<style>
+:root{
+  --bg:#FAF6F0; --bg-card:#F4EEE3; --bg-elevated:#FFFCF7; --bg-warm:#EFE6D6;
+  --ink:#1A1612; --ink-soft:#3D3833; --ink-muted:#7A736B; --ink-faint:#B5AEA4;
+  --accent:#1B3A4B; --accent-soft:#2D5366; --accent-tint:#E0E8EC;
+  --warn:#B14E3A; --warn-tint:#F5E2DC;
+  --valid:#4F6E55; --valid-tint:#E3EBE2;
+  --gold:#A68B3F; --gold-tint:#F2E9CC;
+  --radius:12px; --radius-sm:8px; --radius-lg:18px;
+  --shadow-sm:0 1px 3px rgba(26,22,18,.06);
+  --shadow-md:0 4px 14px rgba(26,22,18,.08);
+  --shadow-lg:0 12px 30px rgba(26,22,18,.10);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'IBM Plex Sans',sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;font-weight:400;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,h5{font-family:'Fraunces',serif;font-weight:600;line-height:1.2;color:var(--accent)}
+code,.mono{font-family:'IBM Plex Mono',monospace}
+.chap-header{position:relative;overflow:hidden;background:linear-gradient(135deg,#1B3A4B 0%,#2D5366 100%);color:#FAF6F0;padding:54px 24px 46px}
+.chap-header .bigletter{position:absolute;right:-20px;top:-60px;font-family:'Fraunces',serif;font-weight:700;font-size:340px;line-height:1;color:rgba(255,255,255,.05);pointer-events:none;user-select:none}
+.chap-header .inner{max-width:920px;margin:0 auto;position:relative;z-index:2}
+.chap-header .crumb{font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:#A9C2CE;font-weight:500;margin-bottom:14px}
+.chap-header h1{color:#FFFCF7;font-size:2.5rem;margin-bottom:12px;font-weight:700}
+.chap-header .lede{font-size:1.12rem;color:#D8E5EA;max-width:680px;font-weight:300}
+.chap-header .badges{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap}
+.badge{font-size:.78rem;font-weight:600;padding:5px 13px;border-radius:30px;letter-spacing:.02em}
+.badge.crit{background:rgba(177,78,58,.92);color:#fff}
+.badge.tab5{background:rgba(255,255,255,.14);color:#EAF1F4}
+.badge.pond{background:rgba(166,139,63,.92);color:#241d08}
+.tabs{position:sticky;top:0;z-index:50;background:rgba(250,246,240,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--bg-warm);display:flex;gap:4px;padding:8px max(16px,calc((100% - 920px)/2));overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab-btn{flex:0 0 auto;border:none;background:transparent;font-family:'IBM Plex Sans',sans-serif;font-size:.92rem;font-weight:600;color:var(--ink-muted);padding:10px 16px;border-radius:var(--radius-sm);cursor:pointer;transition:all .18s;display:flex;align-items:center;gap:7px;white-space:nowrap}
+.tab-btn:hover{background:var(--bg-card);color:var(--ink-soft)}
+.tab-btn.active{background:var(--accent);color:#FFFCF7}
+.tab-btn .ic{font-size:1.05rem}
+main{max-width:920px;margin:0 auto;padding:34px 24px 60px}
+.tab-pane{display:none;animation:fade .35s ease}
+.tab-pane.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.theory-section{margin-bottom:42px}
+.theory-section>h2{font-size:1.55rem;padding-bottom:10px;margin-bottom:18px;border-bottom:2px solid var(--gold);display:flex;align-items:baseline;gap:12px}
+.theory-section>h2 .num{font-size:1.05rem;color:var(--gold);font-weight:700;font-family:'IBM Plex Mono',monospace}
+.theory-section h3{font-size:1.16rem;margin:22px 0 10px;color:var(--accent-soft)}
+.theory-section p{margin-bottom:13px;color:var(--ink-soft)}
+.theory-section ul,.theory-section ol{margin:0 0 14px 24px;color:var(--ink-soft)}
+.theory-section li{margin-bottom:7px}
+strong{color:var(--ink);font-weight:600}
+.hl{background:linear-gradient(transparent 60%,var(--gold-tint) 60%);padding:0 2px;font-weight:500}
+.formula-box{background:var(--gold-tint);border:1px solid #E0CE97;border-radius:var(--radius);padding:18px 20px;margin:18px 0;text-align:center;box-shadow:var(--shadow-sm)}
+.formula-box .lbl{font-size:.74rem;text-transform:uppercase;letter-spacing:.08em;color:#8a722f;font-weight:600;margin-bottom:8px}
+.formula-box.pivot{background:var(--accent-tint);border-color:#B9CDD6;position:relative}
+.formula-box.pivot::before{content:"★";position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--accent);color:#fff;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.8rem}
+.formula-box.pivot .lbl{color:var(--accent-soft)}
+.example-box{background:var(--valid-tint);border-left:4px solid var(--valid);border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:15px 18px;margin:16px 0}
+.example-box .lbl{font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;color:var(--valid);font-weight:700;margin-bottom:7px}
+.callout{background:var(--bg-elevated);border:1px solid var(--accent-tint);border-radius:var(--radius);padding:17px 20px;margin:18px 0;box-shadow:var(--shadow-sm)}
+.callout .lbl{font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);font-weight:700;margin-bottom:9px;display:flex;align-items:center;gap:7px}
+.callout ul{margin-bottom:0}
+.trap-box{background:var(--warn-tint);border-left:4px solid var(--warn);border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:14px 18px;margin:16px 0}
+.trap-box .lbl{font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;color:var(--warn);font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.trap-box .lbl::before{content:"⚠";font-size:1rem}
+.med-context{background:repeating-linear-gradient(45deg,#FFFCF7,#FFFCF7 12px,#FBF7EF 12px,#FBF7EF 24px);border:1.5px dashed var(--accent-soft);border-radius:var(--radius);padding:16px 19px;margin:18px 0}
+.med-context .lbl{font-size:.76rem;text-transform:uppercase;letter-spacing:.05em;color:var(--accent-soft);font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.med-context .lbl::before{content:"🩺";font-size:1.05rem}
+.med-context p{margin-bottom:8px;font-size:.96rem}
+.data-table{width:100%;border-collapse:collapse;margin:16px 0;font-size:.94rem;background:var(--bg-elevated);border-radius:var(--radius-sm);overflow:hidden;box-shadow:var(--shadow-sm)}
+.data-table th{background:var(--accent);color:#FFFCF7;padding:10px 13px;text-align:left;font-weight:600;font-size:.88rem}
+.data-table td{padding:9px 13px;border-top:1px solid var(--bg-warm);color:var(--ink-soft)}
+.data-table tr:nth-child(even) td{background:var(--bg-card)}
+.schema-block{margin-bottom:34px}
+.schema-title{font-size:1.12rem;color:var(--accent);margin-bottom:6px;font-weight:600}
+.schema-svg{background:var(--bg-elevated);border:1px solid var(--bg-warm);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow-sm);overflow-x:auto}
+.schema-svg svg{display:block;margin:0 auto;max-width:100%;height:auto}
+.schema-caption{font-style:italic;color:var(--ink-muted);font-size:.9rem;margin-top:9px;padding-left:4px}
+.exo-card{background:var(--bg-elevated);border:1px solid var(--bg-warm);border-radius:var(--radius);padding:20px 22px;margin-bottom:22px;box-shadow:var(--shadow-sm)}
+.exo-header{display:flex;align-items:center;gap:11px;margin-bottom:13px;flex-wrap:wrap}
+.exo-num{font-family:'Fraunces',serif;font-weight:700;font-size:1.2rem;color:var(--accent);background:var(--accent-tint);width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center}
+.exo-stars{color:var(--gold);font-size:.95rem;letter-spacing:1px}
+.exo-tag{font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em;padding:3px 10px;border-radius:20px;background:var(--bg-warm);color:var(--ink-muted)}
+.exo-tag.med{background:var(--accent);color:#fff}
+.exo-statement{color:var(--ink-soft);margin-bottom:8px}
+.exo-statement p{margin-bottom:9px}
+details{margin-top:13px;border-top:1px dashed var(--ink-faint);padding-top:12px}
+summary{cursor:pointer;font-weight:600;color:var(--valid);font-size:.94rem;list-style:none;display:flex;align-items:center;gap:8px;user-select:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▶";font-size:.7rem;transition:transform .2s;color:var(--valid)}
+details[open] summary::before{transform:rotate(90deg)}
+.solution{margin-top:14px;padding:15px 17px;background:var(--valid-tint);border-radius:var(--radius-sm);font-size:.95rem}
+.solution h5{color:var(--valid);font-size:.92rem;margin:13px 0 6px;text-transform:uppercase;letter-spacing:.04em;font-weight:700}
+.solution h5:first-child{margin-top:0}
+.solution p{margin-bottom:9px;color:var(--ink-soft)}
+.qcm-intro{background:var(--accent-tint);border-radius:var(--radius);padding:15px 19px;margin-bottom:24px;font-size:.95rem;color:var(--accent-soft)}
+.qcm-card{background:var(--bg-elevated);border:1px solid var(--bg-warm);border-radius:var(--radius);padding:19px 21px;margin-bottom:18px;box-shadow:var(--shadow-sm)}
+.qcm-q{font-weight:600;color:var(--ink);margin-bottom:14px;display:flex;gap:10px}
+.qcm-q .qn{color:var(--gold);font-family:'IBM Plex Mono',monospace;font-weight:700;flex:0 0 auto}
+.qcm-opts{display:flex;flex-direction:column;gap:9px}
+.qcm-opt{display:flex;align-items:flex-start;gap:11px;padding:11px 14px;border:1.5px solid var(--bg-warm);border-radius:var(--radius-sm);cursor:pointer;transition:all .15s;background:var(--bg);font-size:.95rem;color:var(--ink-soft)}
+.qcm-opt:hover{border-color:var(--accent-soft);background:var(--bg-card)}
+.qcm-opt .key{font-weight:700;font-family:'IBM Plex Mono',monospace;color:var(--accent);flex:0 0 auto}
+.qcm-opt.correct{background:var(--valid-tint);border-color:var(--valid)}
+.qcm-opt.wrong{background:var(--warn-tint);border-color:var(--warn)}
+.qcm-opt.locked{cursor:default;opacity:.92}
+.qcm-feedback{margin-top:13px;padding:13px 16px;border-radius:var(--radius-sm);font-size:.92rem;display:none}
+.qcm-feedback.show{display:block}
+.qcm-feedback.ok{background:var(--valid-tint);border-left:3px solid var(--valid);color:var(--ink-soft)}
+.qcm-feedback.ko{background:var(--warn-tint);border-left:3px solid var(--warn);color:var(--ink-soft)}
+.qcm-feedback strong{color:var(--accent)}
+.qcm-reset{margin-top:8px;background:var(--accent);color:#fff;border:none;padding:11px 22px;border-radius:var(--radius-sm);font-family:'IBM Plex Sans',sans-serif;font-weight:600;font-size:.92rem;cursor:pointer;transition:background .18s}
+.qcm-reset:hover{background:var(--accent-soft)}
+.mnemo-card{border-radius:var(--radius);padding:18px 20px;margin-bottom:18px;box-shadow:var(--shadow-sm);border-left:5px solid}
+.mnemo-card.classique{background:var(--gold-tint);border-color:var(--gold)}
+.mnemo-card.reflexe{background:var(--warn-tint);border-color:var(--warn)}
+.mnemo-card.essentiel{background:var(--valid-tint);border-color:var(--valid)}
+.mnemo-card .mtag{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.mnemo-card.classique .mtag{color:#8a722f}
+.mnemo-card.reflexe .mtag{color:var(--warn)}
+.mnemo-card.essentiel .mtag{color:var(--valid)}
+.mnemo-card h4{font-size:1.1rem;margin-bottom:8px}
+.mnemo-card p{color:var(--ink-soft);font-size:.96rem;margin-bottom:7px}
+.recap-title{font-size:1.3rem;margin:34px 0 18px;padding-bottom:8px;border-bottom:2px solid var(--warn)}
+.trap-num{counter-reset:trap}
+.trap-num .trap-box{position:relative;padding-left:46px}
+.trap-num .trap-box::after{counter-increment:trap;content:counter(trap);position:absolute;left:14px;top:14px;background:var(--warn);color:#fff;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:700;font-family:'IBM Plex Mono',monospace}
+.chap-footer{max-width:920px;margin:0 auto;padding:24px;display:flex;justify-content:space-between;gap:14px;border-top:1px solid var(--bg-warm)}
+.nav-link{flex:1;text-decoration:none;padding:15px 18px;border-radius:var(--radius);background:var(--bg-elevated);border:1px solid var(--bg-warm);transition:all .18s;box-shadow:var(--shadow-sm)}
+.nav-link:hover{box-shadow:var(--shadow-md);transform:translateY(-1px)}
+.nav-link .dir{font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-muted);font-weight:600}
+.nav-link .ti{color:var(--accent);font-weight:600;margin-top:3px;font-size:.95rem}
+.nav-link.next{text-align:right}
+.nav-link.disabled{opacity:.4;pointer-events:none}
+.katex{font-size:1.04em}
+@media(max-width:640px){.chap-header h1{font-size:1.9rem}.chap-header .bigletter{font-size:220px}main{padding:26px 16px 50px}.theory-section>h2{font-size:1.3rem}}
+</style>
+</head>
+<body>
+<style>
+.ares-nav{position:static;background:#FFFCF7;border-bottom:1px solid rgba(26,22,18,0.10);font-family:'IBM Plex Sans',system-ui,sans-serif;}
+.ares-nav-inner{max-width:1080px;margin:0 auto;padding:9px clamp(1rem,4vw,2rem);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+.ares-nav-home{font-weight:600;font-size:14.5px;color:#1A1612;text-decoration:none;letter-spacing:-0.01em;display:flex;align-items:center;gap:7px;}
+.ares-nav-links{display:flex;gap:3px;flex-wrap:wrap;align-items:center;}
+.ares-nav-links .sep{color:#B5AEA4;font-size:12px;padding:0 3px;}
+.ares-nav-links a{font-size:13px;font-weight:600;color:#3D3833;text-decoration:none;padding:5px 11px;border-radius:999px;transition:background .15s ease,color .15s ease;line-height:1.1;}
+.ares-nav-links a:hover{background:#EFE6D6;color:#1A1612;}
+.ares-nav-links a.active{background:#1B3A4B;color:#FFFCF7;}
+.ares-nav-links a.ares-home-link{color:#1B3A4B;}
+@media (max-width:640px){.ares-nav-inner{padding:8px 14px;gap:8px;}.ares-nav-home{font-size:13.5px;}.ares-nav-links a{padding:5px 9px;font-size:12.5px;}}
+</style>
+
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="../index.html">⚗️ Chimie · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <span class="sep">·</span>
+    <a class="ares-home-link" href="../index.html">Accueil</a>
+    <span class="sep">·</span>
+    <a href="../Module%20A/Module_A_index.html" title="Module A — Fondamentaux & grandeurs">A</a>
+    <a href="../Module%20B/Module_B_index.html" title="Module B — Structure de la matière">B</a>
+    <a href="../Module%20C/Module_C_index.html" title="Module C — États de la matière & gaz">C</a>
+    <a href="../Module%20D/Module_D_index.html" title="Module D — Solutions & électrolytes">D</a>
+    <a href="../Module%20E/Module_E_index.html" title="Module E — Nomenclature & fonctions chimiques">E</a>
+    <a href="../Module%20F/Module_F_index.html" title="Module F — Réaction chimique — aspect qualitatif">F</a>
+    <a href="../Module%20G/Module_G_index.html" title="Module G — Réaction chimique — aspect quantitatif">G</a>
+    <a href="module-H-index.html" class="active" title="Module H — Équilibre chimique">H</a>
+  </div>
+</div></nav>
+
+<header class="chap-header">
+  <div class="bigletter">H</div>
+  <div class="inner">
+    <div class="crumb">Module H · Équilibre chimique — Chapitre 3</div>
+    <h1>Équilibres acide-base quantitatifs</h1>
+    <p class="lede">pH, Ke, acides et bases forts et faibles, Ka et pKa, relation Ka·Kb=Ke, et les tampons physiologiques. La synthèse quantitative des Modules F, G et H.</p>
+    <div class="badges">
+      <span class="badge crit">Chapitre critique</span>
+      <span class="badge pond">Synthèse F + G + H</span>
+      <span class="badge tab5">5 onglets · 4 exos · 10 QCM</span>
+    </div>
+  </div>
+</header>
+<nav class="tabs" id="tabs">
+  <button class="tab-btn active" data-tab="theorie"><span class="ic">📖</span>Théorie</button>
+  <button class="tab-btn" data-tab="schemas"><span class="ic">📐</span>Schémas</button>
+  <button class="tab-btn" data-tab="exercices"><span class="ic">✏️</span>Exercices</button>
+  <button class="tab-btn" data-tab="qcm"><span class="ic">✓</span>QCM</button>
+  <button class="tab-btn" data-tab="mnemo"><span class="ic">🧠</span>Mnémo</button>
+</nav>
+<main>
+  <div class="tab-pane active" id="theorie">
+    <section class="theory-section">
+      <h2><span class="num">§1</span>L'autoprotolyse de l'eau, $K_e$ et le pH</h2>
+      <p>L'eau est très faiblement dissociée selon un équilibre, l'<strong>autoprotolyse</strong> : $2\,\text{H}_2\text{O} \rightleftharpoons \text{H}_3\text{O}^+ + \text{OH}^-$. Sa constante est le <span class="hl">produit ionique de l'eau</span> :</p>
+      <div class="formula-box pivot">
+        <div class="lbl">Produit ionique de l'eau (à 25 °C)</div>
+        <p style="font-size:1.2rem">$$K_e = [\text{H}_3\text{O}^+]\,[\text{OH}^-] = 10^{-14}$$</p>
+      </div>
+      <p>On définit le pH et le pOH par :</p>
+      <div class="formula-box">
+        <div class="lbl">Définitions</div>
+        <p style="font-size:1.12rem">$\text{pH} = -\log[\text{H}_3\text{O}^+] \qquad \text{pOH} = -\log[\text{OH}^-] \qquad \boxed{\text{pH} + \text{pOH} = 14}$</p>
+      </div>
+      <ul>
+        <li>solution <strong>acide</strong> : $[\text{H}_3\text{O}^+] > [\text{OH}^-]$, pH < 7 ;</li>
+        <li>solution <strong>neutre</strong> : $[\text{H}_3\text{O}^+] = [\text{OH}^-] = 10^{-7}$, pH = 7 ;</li>
+        <li>solution <strong>basique</strong> : $[\text{H}_3\text{O}^+] < [\text{OH}^-]$, pH > 7.</li>
+      </ul>
+      <div class="trap-box">
+        <div class="lbl">Piège</div>
+        <p>La valeur $K_e = 10^{-14}$ et « pH neutre = 7 » ne sont vraies qu'à <strong>25 °C</strong>. $K_e$ dépend de la température (l'autoprotolyse est endothermique : $K_e$ augmente avec T).</p>
+      </div>
+    </section>
+
+    <section class="theory-section">
+      <h2><span class="num">§2</span>Acides et bases <em>forts</em> (rappel Module F)</h2>
+      <p>Un acide fort (HCl, HNO₃, H₂SO₄…) ou une base forte (NaOH, KOH…) se dissocie <strong>totalement</strong> dans l'eau ($\tau = 100\%$). Il n'y a pas d'équilibre à proprement parler : tout le réactif est consommé.</p>
+      <div class="formula-box">
+        <div class="lbl">pH d'un monoacide fort / d'une monobase forte (concentration $C$)</div>
+        <p style="font-size:1.1rem">Acide fort : $\;\text{pH} = -\log C \qquad$ Base forte : $\;\text{pOH} = -\log C \;\Rightarrow\; \text{pH} = 14 + \log C$</p>
+      </div>
+      <div class="example-box">
+        <div class="lbl">Exemple</div>
+        <p>HCl à $10^{-2}$ mol/L : $[\text{H}_3\text{O}^+] = 10^{-2}$ → pH = 2. <br>NaOH à $10^{-2}$ mol/L : $[\text{OH}^-] = 10^{-2}$ → pOH = 2 → pH = 12.</p>
+      </div>
+      <div class="med-context">
+        <div class="lbl">Ancrage médical — l'acide gastrique</div>
+        <p>L'estomac sécrète du HCl (acide fort) qui maintient le suc gastrique à un <strong>pH ≈ 1,5–2</strong>, indispensable à la digestion et à la barrière anti-microbienne. Les anti-acides et les inhibiteurs de la pompe à protons agissent en réduisant cette acidité.</p>
+      </div>
+    </section>
+
+    <section class="theory-section">
+      <h2><span class="num">§3</span>Acides <em>faibles</em>, $K_a$ et $\text{p}K_a$</h2>
+      <p>Un acide faible ne se dissocie que <strong>partiellement</strong> : il s'établit un véritable <strong>équilibre</strong>.</p>
+      <p style="text-align:center">$\text{HA} + \text{H}_2\text{O} \rightleftharpoons \text{H}_3\text{O}^+ + \text{A}^-$</p>
+      <div class="formula-box pivot">
+        <div class="lbl">Constante d'acidité</div>
+        <p style="font-size:1.2rem">$$K_a = \dfrac{[\text{H}_3\text{O}^+]\,[\text{A}^-]}{[\text{HA}]} \qquad \text{p}K_a = -\log K_a$$</p>
+      </div>
+      <p>(L'eau, solvant, est exclue — cf. Ch.1.) La force d'un acide se lit sur le $\text{p}K_a$ :</p>
+      <div class="callout">
+        <div class="lbl">📌 Plus le $\text{p}K_a$ est petit, plus l'acide est fort</div>
+        <p>$K_a$ grand (donc $\text{p}K_a$ petit) → acide fortement dissocié → acide <strong>fort</strong>. $K_a$ petit ($\text{p}K_a$ grand) → acide <strong>faible</strong>.</p>
+      </div>
+      <div class="trap-box">
+        <div class="lbl">Piège ARES</div>
+        <p>Ne pas inverser : un $\text{p}K_a$ <strong>élevé</strong> correspond à un acide <strong>faible</strong> (peu dissocié). L'intuition « grand nombre = grande force » est trompeuse ici.</p>
+      </div>
+    </section>
+
+    <section class="theory-section">
+      <h2><span class="num">§4</span>Calculer le pH d'un acide faible</h2>
+      <p>On dresse un tableau d'avancement (méthode I-V-É du Ch.1) pour $\text{HA}$ de concentration $C_a$, en posant $x = [\text{H}_3\text{O}^+]$ formé :</p>
+      <p style="text-align:center">$K_a = \dfrac{x \cdot x}{C_a - x} = \dfrac{x^2}{C_a - x}$</p>
+      <p>Si l'acide est faiblement dissocié ($x \ll C_a$, soit $C_a - x \approx C_a$), on simplifie :</p>
+      <div class="formula-box pivot">
+        <div class="lbl">pH d'un acide faible (approximation usuelle)</div>
+        <p style="font-size:1.15rem">$$[\text{H}_3\text{O}^+] = \sqrt{K_a\,C_a} \qquad \Longrightarrow \qquad \text{pH} = \tfrac{1}{2}\big(\text{p}K_a - \log C_a\big)$$</p>
+      </div>
+      <div class="example-box">
+        <div class="lbl">Exemple — acide acétique</div>
+        <p>$C_a = 0{,}10$ mol/L, $K_a = 1{,}8\times10^{-5}$ ($\text{p}K_a = 4{,}75$). <br>$[\text{H}_3\text{O}^+] = \sqrt{1{,}8\times10^{-5} \times 0{,}10} = \sqrt{1{,}8\times10^{-6}} \approx 1{,}3\times10^{-3}$ → <strong>pH ≈ 2,9</strong>.</p>
+      </div>
+      <div class="trap-box">
+        <div class="lbl">Conditions de validité</div>
+        <p>L'approximation $x \ll C_a$ n'est valable que si l'acide est suffisamment peu dissocué et pas trop dilué (en pratique, dissociation < 10 %). Pour un acide trop dilué ou trop fort, il faut résoudre l'équation du second degré complète.</p>
+      </div>
+    </section>
+
+    <section class="theory-section">
+      <h2><span class="num">§5</span>Couples conjugués : la relation $K_a \cdot K_b = K_e$</h2>
+      <p>À chaque acide faible HA correspond sa base conjuguée A⁻ (qui réagit avec l'eau : $\text{A}^- + \text{H}_2\text{O} \rightleftharpoons \text{HA} + \text{OH}^-$, constante $K_b$). Pour un <strong>couple conjugué</strong> :</p>
+      <div class="formula-box pivot">
+        <div class="lbl">Relation maîtresse (à 25 °C)</div>
+        <p style="font-size:1.2rem">$$K_a \cdot K_b = K_e = 10^{-14} \qquad \Longleftrightarrow \qquad \text{p}K_a + \text{p}K_b = 14$$</p>
+      </div>
+      <p>Conséquence importante : plus un acide est fort (petit $\text{p}K_a$), plus sa base conjuguée est faible (grand $\text{p}K_b$), et inversement.</p>
+      <div class="example-box">
+        <div class="lbl">Exemple — couple $\text{NH}_4^+ / \text{NH}_3$</div>
+        <p>$K_a(\text{NH}_4^+) = 5{,}6\times10^{-10}$ → $K_b(\text{NH}_3) = \dfrac{10^{-14}}{5{,}6\times10^{-10}} \approx 1{,}8\times10^{-5}$. L'ammoniac est donc une base faible comparable (en force) à l'acide acétique comme acide.</p>
+      </div>
+    </section>
+
+    <section class="theory-section">
+      <h2><span class="num">§6</span>Tampons & Henderson-Hasselbalch (pont Module G)</h2>
+      <p>Une solution <strong>tampon</strong> contient un acide faible et sa base conjuguée en quantités comparables. Son pH varie peu lors d'un ajout modéré d'acide ou de base. Son pH se calcule par :</p>
+      <div class="formula-box pivot">
+        <div class="lbl">Équation de Henderson-Hasselbalch</div>
+        <p style="font-size:1.2rem">$$\text{pH} = \text{p}K_a + \log\dfrac{[\text{base}]}{[\text{acide}]} = \text{p}K_a + \log\dfrac{[\text{A}^-]}{[\text{HA}]}$$</p>
+      </div>
+      <p>Le <strong>pont avec le Module G (titrages)</strong> : lors du titrage d'un acide faible par une base forte, à la <span class="hl">demi-équivalence</span>, la moitié de l'acide est neutralisée, donc $[\text{HA}] = [\text{A}^-]$ → $\log(1) = 0$ → <strong>pH = $\text{p}K_a$</strong>. C'est la méthode graphique de lecture du $\text{p}K_a$ vue au Module G.</p>
+      <div class="med-context">
+        <div class="lbl">Ancrage médical — le tampon bicarbonate du sang</div>
+        <p>Le couple $\text{H}_2\text{CO}_3 / \text{HCO}_3^-$ ($\text{p}K_a \approx 6{,}1$) maintient le pH sanguin à 7,4. D'après Henderson-Hasselbalch : $\text{pH} = 6{,}1 + \log\dfrac{[\text{HCO}_3^-]}{[\text{CO}_2]} = 6{,}1 + \log(20) = 7{,}4$. Le rapport physiologique base/acide est donc d'environ <strong>20:1</strong> — déséquilibré, mais c'est ce qui permet de tamponner efficacement les acides produits par le métabolisme.</p>
+      </div>
+      <div class="callout">
+        <div class="lbl">✅ Auto-test — sais-tu…</div>
+        <ul>
+          <li>…utiliser $K_e$, pH, pOH et la neutralité (pH = 7 à 25 °C) ?</li>
+          <li>…calculer le pH d'un acide fort et d'une base forte ?</li>
+          <li>…écrire $K_a$ et relier $\text{p}K_a$ à la force d'un acide ?</li>
+          <li>…calculer le pH d'un acide faible par $\sqrt{K_a C_a}$ ?</li>
+          <li>…utiliser $K_a \cdot K_b = K_e$ et $\text{p}K_a + \text{p}K_b = 14$ ?</li>
+          <li>…appliquer Henderson-Hasselbalch et relier demi-équivalence et $\text{p}K_a$ ?</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+  <div class="tab-pane" id="schemas">
+    <div class="schema-block">
+      <div class="schema-title">① L'échelle de pH et quelques repères physiologiques</div>
+      <div class="schema-svg">
+        <svg viewBox="0 0 720 220" xmlns="http://www.w3.org/2000/svg" font-family="'IBM Plex Sans',sans-serif">
+          <defs>
+            <linearGradient id="phgrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#B14E3A"/><stop offset="50%" stop-color="#A68B3F"/><stop offset="100%" stop-color="#1B3A4B"/>
+            </linearGradient>
+          </defs>
+          <rect x="60" y="70" width="600" height="34" rx="6" fill="url(#phgrad)"/>
+          <!-- ticks 0..14 -->
+          <g font-size="12" fill="#3D3833" text-anchor="middle">
+            <text x="60" y="122">0</text><text x="146" y="122">2</text><text x="232" y="122">4</text>
+            <text x="360" y="122">7</text><text x="488" y="122">10</text><text x="574" y="122">12</text><text x="660" y="122">14</text>
+          </g>
+          <line x1="360" y1="64" x2="360" y2="110" stroke="#FFFCF7" stroke-width="2" stroke-dasharray="4 3"/>
+          <text x="100" y="55" font-size="13" fill="#B14E3A" font-weight="600" text-anchor="middle">ACIDE</text>
+          <text x="360" y="55" font-size="13" fill="#3D3833" font-weight="600" text-anchor="middle">NEUTRE (7)</text>
+          <text x="620" y="55" font-size="13" fill="#1B3A4B" font-weight="600" text-anchor="middle">BASIQUE</text>
+          <!-- markers -->
+          <g font-size="11" fill="#3D3833">
+            <line x1="125" y1="104" x2="125" y2="150" stroke="#7A736B"/><text x="125" y="165" text-anchor="middle">suc gastrique</text><text x="125" y="178" text-anchor="middle">~1,5</text>
+            <line x1="360" y1="104" x2="360" y2="150" stroke="#7A736B"/><text x="360" y="165" text-anchor="middle">eau pure</text><text x="360" y="178" text-anchor="middle">7,0</text>
+            <line x1="378" y1="104" x2="378" y2="135" stroke="#7A736B"/><text x="430" y="150" text-anchor="middle">sang 7,4</text>
+            <line x1="488" y1="104" x2="488" y2="150" stroke="#7A736B"/><text x="488" y="165" text-anchor="middle">bicarbonate</text><text x="488" y="178" text-anchor="middle">~10</text>
+          </g>
+        </svg>
+      </div>
+      <div class="schema-caption">Le pH s'étend de 0 (très acide) à 14 (très basique), 7 étant neutre à 25 °C. Le sang (7,4) est très légèrement basique ; le suc gastrique est l'un des milieux les plus acides de l'organisme.</div>
+    </div>
+
+    <div class="schema-block">
+      <div class="schema-title">② Diagramme de prédominance d'un couple HA / A⁻</div>
+      <div class="schema-svg">
+        <svg viewBox="0 0 720 200" xmlns="http://www.w3.org/2000/svg" font-family="'IBM Plex Sans',sans-serif">
+          <line x1="60" y1="120" x2="660" y2="120" stroke="#3D3833" stroke-width="2"/>
+          <text x="668" y="125" font-size="14" fill="#3D3833">pH</text>
+          <!-- pKa marker center -->
+          <line x1="360" y1="70" x2="360" y2="150" stroke="#A68B3F" stroke-width="3"/>
+          <circle cx="360" cy="120" r="6" fill="#A68B3F"/>
+          <text x="360" y="60" font-size="15" fill="#A68B3F" font-weight="700" text-anchor="middle">pH = pKa</text>
+          <text x="360" y="172" font-size="12" fill="#A68B3F" text-anchor="middle">[HA] = [A⁻] (demi-équivalence)</text>
+          <!-- left zone -->
+          <rect x="90" y="100" width="230" height="40" rx="6" fill="#F5E2DC"/>
+          <text x="205" y="125" font-size="15" fill="#B14E3A" font-weight="700" text-anchor="middle">HA prédomine</text>
+          <text x="205" y="90" font-size="12" fill="#B14E3A" text-anchor="middle">pH &lt; pKa (forme acide)</text>
+          <!-- right zone -->
+          <rect x="400" y="100" width="230" height="40" rx="6" fill="#E0E8EC"/>
+          <text x="515" y="125" font-size="15" fill="#1B3A4B" font-weight="700" text-anchor="middle">A⁻ prédomine</text>
+          <text x="515" y="90" font-size="12" fill="#1B3A4B" text-anchor="middle">pH &gt; pKa (forme basique)</text>
+        </svg>
+      </div>
+      <div class="schema-caption">Règle simple : si pH &lt; pKa, la forme acide (HA) domine ; si pH &gt; pKa, la forme basique (A⁻) domine ; à pH = pKa, les deux sont en quantités égales.</div>
+    </div>
+
+    <div class="schema-block">
+      <div class="schema-title">③ Titrage d'un acide faible par une base forte (pont Module G)</div>
+      <div class="schema-svg">
+        <svg viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg" font-family="'IBM Plex Sans',sans-serif">
+          <line x1="80" y1="300" x2="660" y2="300" stroke="#3D3833" stroke-width="2"/>
+          <line x1="80" y1="300" x2="80" y2="40" stroke="#3D3833" stroke-width="2"/>
+          <text x="600" y="325" font-size="13" fill="#3D3833">V base ajouté</text>
+          <text x="50" y="50" font-size="13" fill="#3D3833" transform="rotate(-90 50 50)" text-anchor="end">pH</text>
+          <!-- titration curve: starts ~3, gentle rise (buffer), steep jump at equivalence ~point, plateau high -->
+          <path d="M80,250 C150,235 200,225 260,215 C310,207 330,200 360,190 C390,178 400,120 420,90 C440,70 470,62 540,58 L640,54" fill="none" stroke="#1B3A4B" stroke-width="3"/>
+          <!-- half-equivalence -->
+          <line x1="260" y1="215" x2="260" y2="300" stroke="#A68B3F" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <line x1="80" y1="215" x2="260" y2="215" stroke="#A68B3F" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <circle cx="260" cy="215" r="5" fill="#A68B3F"/>
+          <text x="270" y="208" font-size="12" fill="#A68B3F" font-weight="600">demi-équivalence : pH = pKa</text>
+          <text x="260" y="318" font-size="11" fill="#A68B3F" text-anchor="middle">V_éq / 2</text>
+          <!-- equivalence -->
+          <line x1="410" y1="105" x2="410" y2="300" stroke="#B14E3A" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <circle cx="410" cy="105" r="5" fill="#B14E3A"/>
+          <text x="420" y="100" font-size="12" fill="#B14E3A" font-weight="600">équivalence (saut de pH)</text>
+          <text x="410" y="318" font-size="11" fill="#B14E3A" text-anchor="middle">V_éq</text>
+          <!-- buffer zone label -->
+          <text x="170" y="245" font-size="11" fill="#4F6E55" font-style="italic">zone tampon</text>
+        </svg>
+      </div>
+      <div class="schema-caption">Avant l'équivalence, la solution est un tampon (pH varie peu). À la demi-équivalence, pH = pKa — la lecture graphique du pKa. À l'équivalence, saut brutal de pH (méthode É-D-É-P-V du Module G).</div>
+    </div>
+  </div>
+  <div class="tab-pane" id="exercices">
+    <div class="exo-card">
+      <div class="exo-header">
+        <span class="exo-num">1</span>
+        <span class="exo-stars">★★★☆☆</span>
+        <span class="exo-tag">Acide / base forts</span>
+      </div>
+      <div class="exo-statement">
+        <p>Calcule le pH des solutions suivantes (à 25 °C) :</p>
+        <p>(a) acide chlorhydrique HCl à $1{,}0\times10^{-2}$ mol/L ; (b) hydroxyde de sodium NaOH à $1{,}0\times10^{-2}$ mol/L.</p>
+      </div>
+      <details>
+        <summary>Voir la solution</summary>
+        <div class="solution">
+          <h5>(a) HCl, acide fort</h5>
+          <p>Dissociation totale : $[\text{H}_3\text{O}^+] = C = 10^{-2}$ mol/L. <br>$\text{pH} = -\log(10^{-2}) = \mathbf{2}$.</p>
+          <h5>(b) NaOH, base forte</h5>
+          <p>Dissociation totale : $[\text{OH}^-] = C = 10^{-2}$ mol/L → $\text{pOH} = 2$. <br>$\text{pH} = 14 - \text{pOH} = 14 - 2 = \mathbf{12}$.</p>
+          <h5>Réflexe</h5>
+          <p>Pour une base, on passe par le pOH (ou par $[\text{H}_3\text{O}^+] = K_e/[\text{OH}^-] = 10^{-14}/10^{-2} = 10^{-12}$, qui redonne pH = 12).</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="exo-card">
+      <div class="exo-header">
+        <span class="exo-num">2</span>
+        <span class="exo-stars">★★★★☆</span>
+        <span class="exo-tag">pH d'un acide faible</span>
+      </div>
+      <div class="exo-statement">
+        <p>On prépare une solution d'acide acétique CH₃COOH à $C_a = 0{,}10$ mol/L. On donne $K_a = 1{,}8\times10^{-5}$.</p>
+        <p>Calcule le pH, puis vérifie que l'approximation utilisée est légitime.</p>
+      </div>
+      <details>
+        <summary>Voir la solution</summary>
+        <div class="solution">
+          <h5>1. Approximation acide faible</h5>
+          <p>$[\text{H}_3\text{O}^+] = \sqrt{K_a\,C_a} = \sqrt{1{,}8\times10^{-5} \times 0{,}10} = \sqrt{1{,}8\times10^{-6}} \approx 1{,}34\times10^{-3}$ mol/L.</p>
+          <h5>2. pH</h5>
+          <p>$\text{pH} = -\log(1{,}34\times10^{-3}) \approx \mathbf{2{,}87}$.</p>
+          <p><em>(Via la formule directe : $\text{pH} = \tfrac{1}{2}(\text{p}K_a - \log C_a) = \tfrac{1}{2}(4{,}75 + 1) = 2{,}87$. ✓)</em></p>
+          <h5>3. Validité de l'approximation</h5>
+          <p>Taux de dissociation : $\dfrac{[\text{H}_3\text{O}^+]}{C_a} = \dfrac{1{,}34\times10^{-3}}{0{,}10} = 1{,}3\%$. C'est bien $< 10\%$ → l'approximation $C_a - x \approx C_a$ est légitime.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="exo-card">
+      <div class="exo-header">
+        <span class="exo-num">3</span>
+        <span class="exo-stars">★★★★☆</span>
+        <span class="exo-tag">Relation Ka·Kb & base faible</span>
+      </div>
+      <div class="exo-statement">
+        <p>Pour le couple $\text{NH}_4^+ / \text{NH}_3$, on donne $K_a(\text{NH}_4^+) = 5{,}6\times10^{-10}$.</p>
+        <p>(a) Calcule $K_b(\text{NH}_3)$ et $\text{p}K_b$. (b) Calcule le pH d'une solution d'ammoniac à $0{,}10$ mol/L.</p>
+      </div>
+      <details>
+        <summary>Voir la solution</summary>
+        <div class="solution">
+          <h5>(a) Kb et pKb</h5>
+          <p>$K_b = \dfrac{K_e}{K_a} = \dfrac{10^{-14}}{5{,}6\times10^{-10}} \approx 1{,}8\times10^{-5}$. <br>$\text{p}K_b = -\log(1{,}8\times10^{-5}) \approx 4{,}75$ (et $\text{p}K_a + \text{p}K_b = 9{,}25 + 4{,}75 = 14$ ✓).</p>
+          <h5>(b) pH de la solution de base faible</h5>
+          <p>$[\text{OH}^-] = \sqrt{K_b\,C_b} = \sqrt{1{,}8\times10^{-5} \times 0{,}10} = \sqrt{1{,}8\times10^{-6}} \approx 1{,}34\times10^{-3}$ mol/L.</p>
+          <p>$\text{pOH} = -\log(1{,}34\times10^{-3}) \approx 2{,}87$ → $\text{pH} = 14 - 2{,}87 = \mathbf{11{,}13}$.</p>
+          <p>Cohérent : une base faible donne un pH basique mais bien inférieur à celui d'une base forte de même concentration (qui donnerait pH = 13).</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="exo-card">
+      <div class="exo-header">
+        <span class="exo-num">4</span>
+        <span class="exo-stars">★★★★★</span>
+        <span class="exo-tag med">Dimension médicale</span>
+      </div>
+      <div class="exo-statement">
+        <p>L'aspirine (acide acétylsalicylique) est un acide faible de $\text{p}K_a \approx 3{,}5$. Sa forme neutre HA traverse facilement les membranes (liposoluble), tandis que sa forme ionisée A⁻ les traverse mal (« piégeage ionique »).</p>
+        <p>En utilisant Henderson-Hasselbalch, calcule le rapport $[\text{A}^-]/[\text{HA}]$ (a) dans l'estomac (pH ≈ 2,0) et (b) dans le sang (pH ≈ 7,4). Déduis-en où l'aspirine est principalement absorbée.</p>
+      </div>
+      <details>
+        <summary>Voir la solution</summary>
+        <div class="solution">
+          <h5>(a) Estomac, pH = 2,0</h5>
+          <p>$\text{pH} = \text{p}K_a + \log\dfrac{[\text{A}^-]}{[\text{HA}]} \Rightarrow \log\dfrac{[\text{A}^-]}{[\text{HA}]} = \text{pH} - \text{p}K_a = 2{,}0 - 3{,}5 = -1{,}5$.</p>
+          <p>$\dfrac{[\text{A}^-]}{[\text{HA}]} = 10^{-1{,}5} \approx 0{,}03$ → la forme <strong>neutre HA domine</strong> (≈ 97 %).</p>
+          <h5>(b) Sang, pH = 7,4</h5>
+          <p>$\log\dfrac{[\text{A}^-]}{[\text{HA}]} = 7{,}4 - 3{,}5 = 3{,}9 \Rightarrow \dfrac{[\text{A}^-]}{[\text{HA}]} = 10^{3{,}9} \approx 7900$ → la forme <strong>ionisée A⁻ domine</strong> (≈ 99,99 %).</p>
+          <h5>Conclusion physiologique</h5>
+          <p>Dans l'estomac acide, l'aspirine est majoritairement <strong>neutre (HA)</strong> et liposoluble → elle est <strong>absorbée à travers la muqueuse gastrique</strong>. Une fois dans le sang (pH 7,4), elle s'ionise et reste « piégée » dans le compartiment sanguin. Ce raisonnement de <em>pH-partition</em> explique l'absorption gastrique des acides faibles — un principe central en pharmacocinétique.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+  <div class="tab-pane" id="qcm">
+    <div class="qcm-intro"><strong>10 questions niveau ARES.</strong> Réponds, verrouille, lis le feedback. Tes réponses sont sauvegardées automatiquement. Dernière question = type « toutes vraies » classique ARES.</div>
+    <div id="qcm-list">
+      <div class="qcm-card" data-q="q1" data-correct="A">
+        <div class="qcm-q"><span class="qn">Q1</span><span>À 25 °C, le produit ionique de l'eau vérifie :</span></div>
+        <div class="qcm-opts">
+          <div class="qcm-opt" data-key="A"><span class="key">A</span><span>$K_e = [\text{H}_3\text{O}^+][\text{OH}^-] = 10^{-14}$ et pH + pOH = 14.</span></div>
+          <div class="qcm-opt" data-key="B"><span class="key">B</span><span>$K_e = 10^{-7}$.</span></div>
+          <div class="qcm-opt" data-key="C"><span class="key">C</span><span>$K_e$ dépend de la concentration des espèces dissoutes.</span></div>
+          <div class="qcm-opt" data-key="D"><span class="key">D</span><span>pH + pOH = 7.</span></div>
+        </div>
+        <div class="qcm-feedback"><strong>Réponse : A.</strong> $K_e = 10^{-14}$ à 25 °C, d'où pH + pOH = 14. (Pour l'eau pure neutre, pH = pOH = 7.)</div>
+      </div>
+
+      <div class="qcm-card" data-q="q2" data-correct="B">
+        <div class="qcm-q"><span class="qn">Q2</span><span>Le pH d'une solution de HCl (acide fort) à $10^{-2}$ mol/L vaut :</span></div>
+        <div class="qcm-opts">
+          <div class="qcm-opt" data-key="A"><span class="key">A</span><span>1</span></div>
+          <div class="qcm-opt" data-key="B"><span class="key">B</span><span>2</span></div>
+          <div class="qcm-opt" data-key="C"><span class="key">C</span><span>12</span></div>
+          <div class="qcm-opt" data-key="D"><span class="key">D</span><span>7</span></div>
+        </div>
+        <div class="qcm-feedback"><strong>Réponse : B.</strong> Acide fort → dissociation totale → $[\text{H}_3\text{O}^+] = 10^{-2}$ → pH = $-\log(10^{-2}) = 2$.</div>
+      </div>
+
+      <div class="qcm-card" data-q="q3" data-correct="C">
+        <div class="qcm-q"><span class="qn">Q3</span><span>Pour un acide faible HA, la constante d'acidité $K_a$ s'écrit :</span></div>
+        <div class="qcm-opts">
+          <div class="qcm-opt" data-key="A"><span class="key">A</span><span>$[\text{HA}] / ([\text{H}_3\text{O}^+][\text{A}^-])$</span></div>
+          <div class="qcm-opt" data-key="B"><span class="key">B</span><span>$[\text{H}_3\text{O}^+][\text{HA}] / [\text{A}^-]$</span></div>
+          <div class="qcm-opt" data-key="C"><span class="key">C</span><span>$[\text{H}_3\text{O}^+][\text{A}^-] / [\text{HA}]$</span></div>
+          <div class="qcm-opt" data-key="D"><span class="key">D</span><span>$[\text{H}_3\text{O}^+] / [\text{A}^-]$</span></div>
+        </div>
+        <div class="qcm-feedback"><strong>Réponse : C.</strong> Produits ($\text{H}_3\text{O}^+$ et $\text{A}^-$) au numérateur, acide HA au dénominateur ; l'eau (solvant) est exclue.</div>
+      </div>
+
+      <div class="qcm-card" data-q="q4" data-correct="D">
+        <div class="qcm-q"><span class="qn">Q4</span><span>Pour un couple acide/base conjugué, la relation entre $K_a$ et $K_b$ (à 25 °C) est :</span></div>
+        <div class="qcm-opts">
+          <div class="qcm-opt" data-key="A"><span class="key">A</span><span>$K_a + K_b = 14$</span></div>
+          <div class="qcm-opt" data-key="B"><span class="key">B</span><span>$K_a = K_b$</span></div>
+          <div class="qcm-opt" data-key="C"><span class="key">C</span><span>$K_a \cdot K_b = 1$</span></div>
+          <div class="qcm-opt" data-key="D"><span class="key">D</span><span>$K_a \cdot K_b = K_e = 10^{-14}$</span></div>
+        </div>
+        <div class="qcm-feedback"><strong>Réponse : D.</strong> $K_a \cdot K_b = K_e$, soit $\text{p}K_a + \text{p}K_b = 14$. (A confond avec la forme en « p ».)</div>
+      </div>
+
+      <div class="qcm-card" data-q="q5" data-correct="B">
+        <div class="qcm-q"><span class="qn">Q5</span><span>Le pH d'un acide faible de concentration $C_a$ (avec les approximations usuelles) vaut :</span></div>
+        <div class="qcm-opts">
+          <div class="qcm-opt" data-key="A"><span class="key">A</span><span>$\text{pH} = -\log C_a$</span></div>
+          <div class="qcm-opt" data-key="B"><span class="key">B</span><span>$\text{pH} = \tfrac{1}{2}(\text{p}K_a - \log C_a)$</span></div>
+          <div class="qcm-opt" data-key="C"><span class="key">C</span><span>$\text{pH} = \text{p}K_a + \log C_a$</span></div>
+          <div class="qcm-opt" data-key="D"><span class="key">D</span><span>$\text{pH} = 14 - \tfrac{1}{2}\,\text{p}K_a$</span></div>
+        </div>
+        <div class="qcm-feedback"><strong>Réponse : B.</strong> De $[\text{H}_3\text{O}^+] = \sqrt{K_a C_a}$, on tire $\text{pH} = \tfrac12(\text{p}K_a - \log C_a)$. (A correspond à un acide <em>fort</em>.)</div>
+      </div>
+      <div class="qcm-card" data-q="q6" data-correct="C">
+        <div class="qcm-q"><span class="qn">Q6</span><span>Lors du titrage d'un acide faible par une base forte, à la <strong>demi-équivalence</strong> :</span></div>
+        <div class="qcm-opts">
+          <div class="qcm-opt" data-key="A"><span class="key">A</span><span>pH = 7</span></div>
+          <div class="qcm-opt" data-key="B"><span class="key">B</span><span>pH = pKa + 1</span></div>
+          <div class="qcm-opt" data-key="C"><span class="key">C</span><span>pH = pKa</span></div>
+          <div class="qcm-opt" data-key="D"><span class="key">D</span><span>pH = ½ pKa</span></div>
+        </div>
+        <div class="qcm-feedback"><strong>Réponse : C.</strong> À la demi-équivalence, $[\text{HA}] = [\text{A}^-]$ → $\log(1) = 0$ → pH = pKa. C'est la lecture graphique du pKa (Module G).</div>
+      </div>
+
+      <div class="qcm-card" data-q="q7" data-correct="A">
+        <div class="qcm-q"><span class="qn">Q7</span><span>L'équation de Henderson-Hasselbalch pour une solution tampon s'écrit :</span></div>
+        <div class="qcm-opts">
+          <div class="qcm-opt" data-key="A"><span class="key">A</span><span>$\text{pH} = \text{p}K_a + \log\dfrac{[\text{base}]}{[\text{acide}]}$</span></div>
+          <div class="qcm-opt" data-key="B"><span class="key">B</span><span>$\text{pH} = \text{p}K_a - \log\dfrac{[\text{base}]}{[\text{acide}]}$</span></div>
+          <div class="qcm-opt" data-key="C"><span class="key">C</span><span>$\text{pH} = \text{p}K_a + \log\dfrac{[\text{acide}]}{[\text{base}]}$</span></div>
+          <div class="qcm-opt" data-key="D"><span class="key">D</span><span>$\text{pH} = \text{p}K_e + \log\dfrac{[\text{base}]}{[\text{acide}]}$</span></div>
+        </div>
+        <div class="qcm-feedback"><strong>Réponse : A.</strong> $\text{pH} = \text{p}K_a + \log\frac{[\text{A}^-]}{[\text{HA}]}$. Attention au sens du rapport : la <em>base</em> conjuguée est au numérateur (C l'inverse, piège fréquent).</div>
+      </div>
+
+      <div class="qcm-card" data-q="q8" data-correct="B">
+        <div class="qcm-q"><span class="qn">Q8</span><span>Une solution d'acide acétique à $0{,}10$ mol/L ($K_a = 1{,}8\times10^{-5}$) a un pH d'environ :</span></div>
+        <div class="qcm-opts">
+          <div class="qcm-opt" data-key="A"><span class="key">A</span><span>1,0</span></div>
+          <div class="qcm-opt" data-key="B"><span class="key">B</span><span>2,9</span></div>
+          <div class="qcm-opt" data-key="C"><span class="key">C</span><span>5,0</span></div>
+          <div class="qcm-opt" data-key="D"><span class="key">D</span><span>7,0</span></div>
+        </div>
+        <div class="qcm-feedback"><strong>Réponse : B.</strong> $[\text{H}_3\text{O}^+] = \sqrt{1{,}8\times10^{-5}\times0{,}10} \approx 1{,}3\times10^{-3}$ → pH ≈ 2,9. (Le piège A = 1,0 serait le cas d'un acide fort à 0,1 M.)</div>
+      </div>
+
+      <div class="qcm-card" data-q="q9" data-correct="C">
+        <div class="qcm-q"><span class="qn">Q9</span><span>Pour un couple HA/A⁻ de $\text{p}K_a = 4{,}8$, dans une solution à pH = 7 :</span></div>
+        <div class="qcm-opts">
+          <div class="qcm-opt" data-key="A"><span class="key">A</span><span>la forme acide HA prédomine.</span></div>
+          <div class="qcm-opt" data-key="B"><span class="key">B</span><span>HA et A⁻ sont en quantités égales.</span></div>
+          <div class="qcm-opt" data-key="C"><span class="key">C</span><span>la base conjuguée A⁻ prédomine.</span></div>
+          <div class="qcm-opt" data-key="D"><span class="key">D</span><span>il n'y a ni HA ni A⁻.</span></div>
+        </div>
+        <div class="qcm-feedback"><strong>Réponse : C.</strong> pH (7) > pKa (4,8) → on est du côté basique du diagramme de prédominance → A⁻ domine.</div>
+      </div>
+
+      <div class="qcm-card" data-q="q10" data-correct="D">
+        <div class="qcm-q"><span class="qn">Q10</span><span>Parmi les affirmations suivantes, lesquelles sont <strong>correctes</strong> ?<br>(i) À 25 °C, pH + pOH = 14.<br>(ii) Plus le pKa est petit, plus l'acide est fort.<br>(iii) À la demi-équivalence (acide faible / base forte), pH = pKa.<br>(iv) Pour un couple conjugué, pKa + pKb = 14 (à 25 °C).</span></div>
+        <div class="qcm-opts">
+          <div class="qcm-opt" data-key="A"><span class="key">A</span><span>(i) et (ii) seulement</span></div>
+          <div class="qcm-opt" data-key="B"><span class="key">B</span><span>(ii) et (iii) seulement</span></div>
+          <div class="qcm-opt" data-key="C"><span class="key">C</span><span>(i), (iii) et (iv) seulement</span></div>
+          <div class="qcm-opt" data-key="D"><span class="key">D</span><span>Les quatre affirmations sont correctes</span></div>
+        </div>
+        <div class="qcm-feedback"><strong>Réponse : D.</strong> Les quatre sont vraies : (i) à 25 °C ; (ii) petit pKa = grand Ka = acide fort ; (iii) lecture du pKa ; (iv) $\text{p}K_a + \text{p}K_b = \text{p}K_e = 14$. Méfie-toi du « toutes vraies / toutes fausses ».</div>
+      </div>
+    </div>
+    <button class="qcm-reset" id="qcm-reset">↺ Réinitialiser mes réponses</button>
+  </div>
+  <div class="tab-pane" id="mnemo">
+    <div class="mnemo-card classique">
+      <div class="mtag">🎴 Mnémo classique — les formules de pH</div>
+      <h4>Quatre cas, quatre formules</h4>
+      <p><strong>Acide fort :</strong> $\text{pH} = -\log C_a$ · <strong>Base forte :</strong> $\text{pH} = 14 + \log C_b$</p>
+      <p><strong>Acide faible :</strong> $\text{pH} = \tfrac12(\text{p}K_a - \log C_a)$ · <strong>Base faible :</strong> $\text{pOH} = \tfrac12(\text{p}K_b - \log C_b)$ puis $\text{pH} = 14 - \text{pOH}$.</p>
+      <p>Réflexe « fort vs faible » : fort → dissociation totale (pas de racine) ; faible → équilibre → racine carrée.</p>
+    </div>
+
+    <div class="mnemo-card reflexe">
+      <div class="mtag">⚡ Mnémo réflexe — prédominance & demi-équivalence</div>
+      <h4>« pH par rapport à pKa »</h4>
+      <p>$\text{pH} < \text{p}K_a$ → forme <strong>acide (HA)</strong> domine.<br>$\text{pH} > \text{p}K_a$ → forme <strong>basique (A⁻)</strong> domine.<br>$\text{pH} = \text{p}K_a$ → 50/50 = <strong>demi-équivalence</strong>.</p>
+      <p>Truc : « l'espèce qui domine est celle du côté où l'on penche » — pH au-dessus du pKa = côté basique.</p>
+    </div>
+
+    <div class="mnemo-card essentiel">
+      <div class="mtag">🎯 Mnémo essentiel — les 3 relations à connaître par cœur</div>
+      <h4>Ke, couples conjugués, tampon</h4>
+      <p>① $K_a \cdot K_b = K_e = 10^{-14}$ → $\text{p}K_a + \text{p}K_b = 14$.<br>② Plus $\text{p}K_a$ <strong>petit</strong> → acide <strong>fort</strong> (et base conjuguée faible).<br>③ Henderson : $\text{pH} = \text{p}K_a + \log\dfrac{[\text{base}]}{[\text{acide}]}$ (base au numérateur).</p>
+    </div>
+
+    <h3 class="recap-title">Récapitulatif — 6 pièges ARES du chapitre</h3>
+    <div class="trap-num">
+      <div class="trap-box"><div class="lbl">Traiter un acide faible comme un acide fort</div><p>Acide fort : $\text{pH} = -\log C_a$. Acide faible : $\text{pH} = \tfrac12(\text{p}K_a - \log C_a)$ — il faut le $K_a$ et la racine. Ne pas confondre.</p></div>
+      <div class="trap-box"><div class="lbl">Oublier de passer par le pOH pour une base</div><p>Pour une base, on calcule d'abord $[\text{OH}^-]$ ou le pOH, puis $\text{pH} = 14 - \text{pOH}$.</p></div>
+      <div class="trap-box"><div class="lbl">Inverser le rapport dans Henderson</div><p>C'est $\log\frac{[\text{base}]}{[\text{acide}]}$ — la <strong>base conjuguée au numérateur</strong>. Inverser le rapport change le signe du log.</p></div>
+      <div class="trap-box"><div class="lbl">Confondre demi-équivalence et équivalence</div><p>Demi-équivalence : pH = pKa (zone tampon). Équivalence : saut de pH, et pour un acide faible le pH à l'équivalence est <strong>basique</strong> (> 7).</p></div>
+      <div class="trap-box"><div class="lbl">Inverser le sens « pKa ↔ force »</div><p>Plus le $\text{p}K_a$ est <strong>grand</strong>, plus l'acide est <strong>faible</strong>. L'intuition « grand = fort » est fausse ici.</p></div>
+      <div class="trap-box"><div class="lbl">Oublier que Ke et « pH = 7 » dépendent de T</div><p>$K_e = 10^{-14}$ et la neutralité à pH 7 ne valent qu'à <strong>25 °C</strong>.</p></div>
+    </div>
+
+    <div class="callout">
+      <div class="lbl">💡 Notion-clé du chapitre</div>
+      <p>Les équilibres acide-base sont l'application quantitative de tout le module : $K_a$, $K_b$, $K_e$ sont des <strong>constantes d'équilibre</strong> (Ch.1), une perturbation déplace l'équilibre selon Le Chatelier (Ch.2), et la demi-équivalence relie ce chapitre aux titrages du Module G. Garde le triptyque en tête : <strong>$K_a\cdot K_b = K_e$</strong>, <strong>prédominance autour du pKa</strong>, <strong>Henderson pour les tampons</strong>. Le Ch.4 étendra la logique des constantes d'équilibre aux équilibres de solubilité ($K_s$).</p>
+    </div>
+  </div>
+</main>
+<footer class="chap-footer">
+  <a class="nav-link" href="module-H-chapitre-2-le-chatelier.html"><span class="dir">← Précédent</span><div class="ti">Ch.2 — Principe de Le Chatelier</div></a>
+  <a class="nav-link next" href="module-H-chapitre-4-solubilite-ks.html"><span class="dir">Suivant →</span><div class="ti">Ch.4 — Équilibres de solubilité (Ks)</div></a>
+</footer>
+<script>
+const MODKEY='ares-modH-ch3';
+const tabs=document.querySelectorAll('.tab-btn');
+const panes=document.querySelectorAll('.tab-pane');
+function activateTab(name){
+  tabs.forEach(b=>b.classList.toggle('active',b.dataset.tab===name));
+  panes.forEach(p=>p.classList.toggle('active',p.id===name));
+  try{localStorage.setItem(MODKEY+'-tab',name);}catch(e){}
+}
+tabs.forEach(b=>b.addEventListener('click',()=>activateTab(b.dataset.tab)));
+try{const t=localStorage.getItem(MODKEY+'-tab');if(t)activateTab(t);}catch(e){}
+function loadAnswers(){try{return JSON.parse(localStorage.getItem(MODKEY+'-qcm')||'{}');}catch(e){return{};}}
+function saveAnswers(a){try{localStorage.setItem(MODKEY+'-qcm',JSON.stringify(a));}catch(e){}}
+let answers=loadAnswers();
+function lockCard(card,chosen){
+  const correct=card.dataset.correct;
+  card.querySelectorAll('.qcm-opt').forEach(o=>{
+    o.classList.add('locked');
+    const k=o.dataset.key;
+    if(k===correct)o.classList.add('correct');
+    else if(k===chosen)o.classList.add('wrong');
+  });
+  const fb=card.querySelector('.qcm-feedback');
+  if(fb){fb.classList.add('show');fb.classList.add(chosen===correct?'ok':'ko');}
+}
+document.querySelectorAll('.qcm-card').forEach(card=>{
+  const id=card.dataset.q;
+  card.querySelectorAll('.qcm-opt').forEach(opt=>{
+    opt.addEventListener('click',()=>{
+      if(card.querySelector('.qcm-opt.locked'))return;
+      const chosen=opt.dataset.key;
+      answers[id]=chosen;saveAnswers(answers);
+      lockCard(card,chosen);
+    });
+  });
+  if(answers[id])lockCard(card,answers[id]);
+});
+document.getElementById('qcm-reset').addEventListener('click',()=>{
+  if(!confirm('Réinitialiser toutes tes réponses du QCM de ce chapitre ?'))return;
+  answers={};saveAnswers(answers);
+  try{localStorage.removeItem(MODKEY+'-qcm');}catch(e){}
+  location.reload();
+});
+document.addEventListener('DOMContentLoaded',()=>{
+  if(window.renderMathInElement){
+    renderMathInElement(document.body,{delimiters:[
+      {left:'$$',right:'$$',display:true},
+      {left:'$',right:'$',display:false}
+    ],throwOnError:false});
+  }
+});
+</script>
+</body>
+</html>

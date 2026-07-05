@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📚 Module C — Tableau de bord ARES 2026</title>
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg: #FAFAF7;
+            --bg-card: #FFFFFF;
+            --bg-soft: #F1EFE8;
+            --ink: #1F1F1D;
+            --ink-soft: #4A4A47;
+            --muted: #8A8A85;
+            --line: rgba(0, 0, 0, 0.08);
+            --primary: #2E75B6;
+            --primary-soft: #E6F1FB;
+            --accent: #0F6E56;
+            --accent-soft: #E1F5EE;
+            --warn: #BA7517;
+            --warn-soft: #FAEEDA;
+            --danger: #A32D2D;
+            --danger-soft: #FCEBEB;
+            --mnemo: #534AB7;
+            --mnemo-soft: #EEEDFE;
+            --font-display: Georgia, 'Times New Roman', serif;
+            --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            --radius: 12px;
+            --radius-sm: 8px;
+            --shadow-soft: 0 1px 3px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.04);
+            --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.06), 0 12px 32px rgba(0, 0, 0, 0.06);
+            --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--ink);
+            background: var(--bg);
+            line-height: 1.6;
+            font-size: 16px;
+            min-height: 100vh;
+        }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(135deg, #0F6E56 0%, #2E75B6 50%, #534AB7 100%);
+            color: white;
+            padding: 60px 32px 100px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(circle at 15% 25%, rgba(255, 255, 255, 0.12) 0%, transparent 40%),
+            radial-gradient(circle at 85% 75%, rgba(255, 255, 255, 0.08) 0%, transparent 35%),
+            radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.06) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .hero-eyebrow {
+            font-size: 13px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            opacity: 0.85;
+            margin-bottom: 14px;
+            font-weight: 500;
+        }
+
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: clamp(36px, 5vw, 56px);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 16px;
+            letter-spacing: -0.02em;
+        }
+
+        .hero .subtitle {
+            font-size: 19px;
+            opacity: 0.92;
+            max-width: 780px;
+        }
+
+        /* STATS */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 16px;
+            margin-top: 32px;
+            max-width: 760px;
+        }
+
+        .stat {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 16px 20px;
+            border-radius: var(--radius-sm);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .stat-num {
+            font-size: 28px;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            opacity: 0.85;
+            margin-top: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        /* MAIN */
+        main {
+            max-width: 1200px;
+            margin: -50px auto 80px;
+            padding: 0 32px;
+            position: relative;
+            z-index: 2;
+        }
+
+        section {
+            margin-bottom: 56px;
+        }
+
+        section:first-of-type {
+            margin-top: 0;
+        }
+
+        .section-h {
+            display: flex;
+            align-items: baseline;
+            gap: 14px;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--line);
+        }
+
+        .section-h h2 {
+            font-family: var(--font-display);
+            font-size: 30px;
+            font-weight: 700;
+            color: var(--ink);
+            letter-spacing: -0.01em;
+        }
+
+        .section-h .badge {
+            background: var(--mnemo-soft);
+            color: var(--mnemo);
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        /* DAY CARDS - Grand format */
+        .days-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 24px;
+        }
+
+        .day-card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-card);
+            overflow: hidden;
+            border: 1px solid var(--line);
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .day-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .day-header {
+            padding: 24px 24px 18px;
+            color: white;
+            position: relative;
+        }
+
+        .day-header.j19 {
+            background: linear-gradient(135deg, #0F6E56 0%, #064D3B 100%);
+        }
+
+        .day-header.j20 {
+            background: linear-gradient(135deg, #2E75B6 0%, #534AB7 100%);
+        }
+
+        .day-header.j21 {
+            background: linear-gradient(135deg, #BA7517 0%, #0F6E56 100%);
+        }
+
+        .day-tag {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.25);
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .day-title {
+            font-family: var(--font-display);
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            line-height: 1.2;
+        }
+
+        .day-subtitle {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+
+        .day-body {
+            padding: 22px 24px;
+        }
+
+        .day-keys {
+            list-style: none;
+            margin-bottom: 18px;
+        }
+
+        .day-keys li {
+            padding: 5px 0;
+            font-size: 13px;
+            color: var(--ink-soft);
+            padding-left: 22px;
+            position: relative;
+        }
+
+        .day-keys li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--mnemo);
+            font-weight: 700;
+        }
+
+        .day-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid var(--line);
+        }
+
+        .day-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 10px 12px;
+            border-radius: var(--radius-sm);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.2s;
+            border: 1px solid transparent;
+        }
+
+        .day-btn-primary {
+            background: var(--ink);
+            color: white;
+            grid-column: 1 / -1;
+        }
+
+        .day-btn-primary:hover {
+            background: var(--mnemo);
+        }
+
+        .day-btn-secondary {
+            background: var(--bg-soft);
+            color: var(--ink);
+            border-color: var(--line);
+        }
+
+        .day-btn-secondary:hover {
+            background: var(--mnemo-soft);
+            color: var(--mnemo);
+            border-color: var(--mnemo);
+        }
+
+        /* SCHEMAS GALLERY */
+        .schemas-tabs {
+            display: flex;
+            gap: 6px;
+            background: var(--bg-card);
+            padding: 6px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-soft);
+            margin-bottom: 24px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .schemas-tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .schema-tab-btn {
+            flex: 1 1 auto;
+            min-width: 100px;
+            padding: 12px 18px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            border-radius: var(--radius-sm);
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ink-soft);
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .schema-tab-btn:hover {
+            background: var(--bg-soft);
+            color: var(--ink);
+        }
+
+        .schema-tab-btn.active {
+            background: var(--ink);
+            color: white;
+        }
+
+        .schema-panel {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .schema-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .schemas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 18px;
+        }
+
+        .schema-card {
+            background: var(--bg-card);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 18px;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.2s;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .schema-card:hover {
+            border-color: var(--mnemo);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-card);
+        }
+
+        .schema-thumb {
+            width: 100%;
+            height: 90px;
+            background: linear-gradient(135deg, var(--mnemo-soft) 0%, var(--primary-soft) 100%);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+        }
+
+        .schema-num {
+            font-size: 11px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: var(--mnemo);
+        }
+
+        .schema-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--ink);
+            line-height: 1.3;
+        }
+
+        /* QUICK ACCESS */
+        .quick-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        .quick-card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 22px;
+            box-shadow: var(--shadow-soft);
+            border-left: 4px solid;
+            transition: all 0.2s;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .quick-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-card);
+        }
+
+        .quick-card.cours {
+            border-left-color: var(--accent);
+        }
+
+        .quick-card.qcm {
+            border-left-color: var(--danger);
+        }
+
+        .quick-card.flash {
+            border-left-color: var(--mnemo);
+        }
+
+        .quick-card.synth {
+            border-left-color: var(--warn);
+        }
+
+        .quick-icon {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .quick-title {
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .quick-desc {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        /* COUNTDOWN */
+        .countdown {
+            background: linear-gradient(135deg, #1F1F1D 0%, #3C3489 100%);
+            color: white;
+            border-radius: var(--radius);
+            padding: 32px;
+            text-align: center;
+            margin-bottom: 40px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .countdown-label {
+            font-size: 12px;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            opacity: 0.7;
+            margin-bottom: 12px;
+        }
+
+        .countdown-value {
+            font-family: var(--font-display);
+            font-size: clamp(40px, 6vw, 64px);
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .countdown-date {
+            font-size: 14px;
+            opacity: 0.85;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--muted);
+            font-size: 13px;
+            border-top: 1px solid var(--line);
+            margin-top: 60px;
+        }
+
+        @media (max-width: 640px) {
+            .hero {
+                padding: 40px 20px 80px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            main {
+                padding: 0 16px;
+                margin-top: -40px;
+            }
+
+            .section-h h2 {
+                font-size: 24px;
+            }
+
+            .day-actions {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<style>
+.ares-nav{position:sticky;top:0;z-index:1000;background:rgba(255,255,255,0.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,0,0,0.09);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;}
+.ares-nav-inner{max-width:1100px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.ares-nav-home{font-weight:700;font-size:15px;color:#1F1F1D;text-decoration:none;letter-spacing:-0.01em;}
+.ares-nav-links{display:flex;gap:4px;flex-wrap:wrap;}
+.ares-nav-links a{font-size:13.5px;font-weight:600;color:#4A4A47;text-decoration:none;padding:6px 14px;border-radius:999px;transition:all .15s ease;}
+.ares-nav-links a:hover{background:rgba(0,0,0,0.06);color:#1F1F1D;}
+.ares-nav-links a.active{background:#1F1F1D;color:#fff;}
+@media (max-width:600px){.ares-nav-inner{padding:8px 16px;}.ares-nav-home{font-size:14px;}.ares-nav-links a{padding:5px 10px;font-size:12.5px;}}
+</style>
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="../../index.html">🧬 Biologie · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../../../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <a href="../../index.html">Accueil</a>
+    <a href="../../Module%20A/Th%C3%A9orie/index/Index.html">Module A</a>
+    <a href="../../Module%20B/Theorie/index.html">Module B</a>
+    <a href="index.html" class="active">Module C</a>
+  </div>
+</div></nav>
+
+<header class="hero">
+    <div class="hero-inner">
+        <div class="hero-eyebrow">📚 Tableau de bord · ARES Médecine/Dentisterie 2026</div>
+        <h1>Module C — Évolution &amp; Écologie</h1>
+        <p class="subtitle">Toutes tes ressources en un seul endroit. 3 jours de cours, 14 schémas SVG, 45 questions
+            QCM, 81 flashcards Anki et la grande synthèse Module C.</p>
+
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-num">3</div>
+                <div class="stat-label">Jours bouclés</div>
+            </div>
+            <div class="stat">
+                <div class="stat-num">14</div>
+                <div class="stat-label">Schémas SVG</div>
+            </div>
+            <div class="stat">
+                <div class="stat-num">45</div>
+                <div class="stat-label">QCM ARES</div>
+            </div>
+            <div class="stat">
+                <div class="stat-num">87</div>
+                <div class="stat-label">Flashcards</div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main>
+
+    <!-- COMPTE À REBOURS -->
+    <div class="countdown">
+        <div class="countdown-label">⏱ Compte à rebours concours ARES</div>
+        <div class="countdown-value" id="countdown">— jours</div>
+        <div class="countdown-date">Jeudi 27 août 2026 · Brussels Expo</div>
+    </div>
+
+    <!-- LES 3 JOURS -->
+    <section>
+        <div class="section-h">
+            <h2>📖 Les 3 jours du Module C</h2>
+            <span class="badge">Tout est ici</span>
+        </div>
+
+        <div class="days-grid">
+            <!-- J19 -->
+            <article class="day-card">
+                <div class="day-header j19">
+                    <span class="day-tag">JOUR 19</span>
+                    <h3 class="day-title">Théories de l'évolution</h3>
+                    <p class="day-subtitle">Lamarck · Darwin · Néodarwinisme · 3 sélections</p>
+                </div>
+                <div class="day-body">
+                    <ul class="day-keys">
+                        <li>Fixisme → Lamarckisme (1809) → Darwinisme (1859)</li>
+                        <li>Néodarwinisme = Darwin + génétique des populations</li>
+                        <li>3 sélections : directionnelle, stabilisante, diversifiante</li>
+                        <li>Sélection sexuelle (paon, guppys)</li>
+                    </ul>
+                    <div class="day-actions">
+                        <a href="J19_Site_Cours.html" class="day-btn day-btn-primary">📖 Site de cours</a>
+                        <a href="J19_QCM_Interactif.html" class="day-btn day-btn-secondary">❓ QCM</a>
+                        <a href="J19_Anki_Flashcards.csv" class="day-btn day-btn-secondary">🃏 Anki</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- J20 -->
+            <article class="day-card">
+                <div class="day-header j20">
+                    <span class="day-tag">JOUR 20</span>
+                    <h3 class="day-title">Hardy-Weinberg &amp; spéciation</h3>
+                    <p class="day-subtitle">Génétique des populations · dérive · espèces</p>
+                </div>
+                <div class="day-body">
+                    <ul class="day-keys">
+                        <li>Équations p+q=1 · p²+2pq+q²=1 (5 conditions)</li>
+                        <li>4 mécanismes : mutations · sélection · flux · dérive</li>
+                        <li>Étranglement (guépard) vs fondateur (Amish)</li>
+                        <li>Spéciation allopatrique vs sympatrique</li>
+                    </ul>
+                    <div class="day-actions">
+                        <a href="J20_Site_Cours.html" class="day-btn day-btn-primary">📖 Site de cours</a>
+                        <a href="J20_QCM_Interactif.html" class="day-btn day-btn-secondary">❓ QCM</a>
+                        <a href="J20_Anki_Flashcards.csv" class="day-btn day-btn-secondary">🃏 Anki</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- J21 -->
+            <article class="day-card">
+                <div class="day-header j21">
+                    <span class="day-tag">JOUR 21 · Bouclage</span>
+                    <h3 class="day-title">Origine de la vie · l'Homme</h3>
+                    <p class="day-subtitle">Pasteur · Miller-Urey · phylogénie · Sapiens</p>
+                </div>
+                <div class="day-body">
+                    <ul class="day-keys">
+                        <li>Pasteur (1862) biogenèse · Miller-Urey (1953) abiogenèse</li>
+                        <li>LUCA · endosymbiose (4 étapes)</li>
+                        <li>Arbres phylogénétiques · 5 grandes extinctions</li>
+                        <li>Lignée humaine : 7 Ma → H. sapiens (315 000 ans)</li>
+                    </ul>
+                    <div class="day-actions">
+                        <a href="J21_Site_Cours.html" class="day-btn day-btn-primary">📖 Site de cours</a>
+                        <a href="J21_QCM_Interactif.html" class="day-btn day-btn-secondary">❓ QCM</a>
+                        <a href="J21_Anki_Flashcards.csv" class="day-btn day-btn-secondary">🃏 Anki</a>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- ACCÈS RAPIDES -->
+    <section>
+        <div class="section-h">
+            <h2>⚡ Accès rapides</h2>
+        </div>
+
+        <div class="quick-grid">
+            <a href="J21_Evolution/J21_Site_Cours.html#synthese" class="quick-card synth">
+                <div class="quick-icon">🎯</div>
+                <div class="quick-title">Synthèse Module C</div>
+                <div class="quick-desc">Vue unifiée des 3 jours — l'onglet à ouvrir avant le concours</div>
+            </a>
+            <a href="J19_Evolution/J19_QCM_Interactif.html" class="quick-card qcm">
+                <div class="quick-icon">❓</div>
+                <div class="quick-title">QCM J19 (15 Q)</div>
+                <div class="quick-desc">Lamarck/Darwin/sélections</div>
+            </a>
+            <a href="J20_Evolution/J20_QCM_Interactif.html" class="quick-card qcm">
+                <div class="quick-icon">❓</div>
+                <div class="quick-title">QCM J20 (15 Q)</div>
+                <div class="quick-desc">Hardy-Weinberg + dérive</div>
+            </a>
+            <a href="J21_Evolution/J21_QCM_Interactif.html" class="quick-card qcm">
+                <div class="quick-icon">❓</div>
+                <div class="quick-title">QCM J21 (15 Q)</div>
+                <div class="quick-desc">Origine vie + Homme + bouclage</div>
+            </a>
+            <a href="J20_Evolution/J20_Site_Cours.html#calculs" class="quick-card cours">
+                <div class="quick-icon">🧮</div>
+                <div class="quick-title">Calculs Hardy-Weinberg</div>
+                <div class="quick-desc">5 exos chiffrés progressifs</div>
+            </a>
+            <a href="J19_Evolution/J19_Anki_Flashcards.csv" class="quick-card flash">
+                <div class="quick-icon">🃏</div>
+                <div class="quick-title">Anki J19</div>
+                <div class="quick-desc">25 flashcards évolution</div>
+            </a>
+            <a href="J20_Evolution/J20_Anki_Flashcards.csv" class="quick-card flash">
+                <div class="quick-icon">🃏</div>
+                <div class="quick-title">Anki J20</div>
+                <div class="quick-desc">31 flashcards H-W</div>
+            </a>
+            <a href="J21_Evolution/J21_Anki_Flashcards.csv" class="quick-card flash">
+                <div class="quick-icon">🃏</div>
+                <div class="quick-title">Anki J21</div>
+                <div class="quick-desc">31 flashcards bouclage</div>
+            </a>
+        </div>
+    </section>
+
+    <!-- GALERIE DES SCHÉMAS -->
+    <section>
+        <div class="section-h">
+            <h2>🎨 Galerie des 14 schémas</h2>
+            <span class="badge">Cliquables</span>
+        </div>
+
+        <div class="schemas-tabs" role="tablist">
+            <button class="schema-tab-btn active" data-tab="all">Tous (14)</button>
+            <button class="schema-tab-btn" data-tab="j19">J19 (4)</button>
+            <button class="schema-tab-btn" data-tab="j20">J20 (5)</button>
+            <button class="schema-tab-btn" data-tab="j21">J21 (5)</button>
+        </div>
+
+        <!-- TOUS -->
+        <div class="schema-panel active" id="all">
+            <div class="schemas-grid">
+                <!-- J19 -->
+                <a href="J19_Evolution/schema1_chronologie.svg" target="_blank" class="schema-card">
+                    <div class="schema-thumb">📅</div>
+                    <div class="schema-num">J19 · Schéma 1</div>
+                    <div class="schema-title">Chronologie des théories de l'évolution</div>
+                </a>
+                <a href="J19_Evolution/schema2_lamarck_vs_darwin.svg" target="_blank" class="schema-card">
+                    <div class="schema-thumb">⚖️</div>
+                    <div class="schema-num">J19 · Schéma 2</div>
+                    <div class="schema-title">Lamarck vs Darwin (l'exemple de la girafe)</div>
+                </a>
+                <a href="J19_Evolution/schema3_3_selections.svg" target="_blank" class="schema-card">
+                    <div class="schema-thumb">📊</div>
+                    <div class="schema-num">J19 · Schéma 3</div>
+                    <div class="schema-title">Les 3 types de sélection naturelle</div>
+                </a>
+                <a href="J19_Evolution/schema4_mecanisme.svg" target="_blank" class="schema-card">
+                    <div class="schema-thumb">🔬</div>
+                    <div class="schema-num">J19 · Schéma 4</div>
+                    <div class="schema-title">Mécanisme de la sélection naturelle (4 étapes)</div>
+                </a>
+                <!-- J20 -->
+                <a href="J20_Evolution/schema1_hardy_weinberg.svg" target="_blank" class="schema-card">
+                    <div class="schema-thumb">📐</div>
+                    <div class="schema-num">J20 · Schéma 1 ⭐</div>
+                    <div class="schema-title">Hardy-Weinberg : équations + 5 conditions</div>
+                </a>
+                <a href="J20_Evolution/schema2_methode_hw.svg" target="_blank" class="schema-card">
+                    <div class="schema-thumb">🧮</div>
+                    <div class="schema-num">J20 · Schéma 2 ⭐</div>
+                    <div class="schema-title">Méthode H-W en 5 étapes (drépanocytose)</div>
+                </a>
+                <a href="J20_Evolution/schema3_derive.svg" target="_blank" class="schema-card">
+                    <div class="schema-thumb">🎲</div>
+                    <div class="schema-num">J20 · Schéma 3</div>
+                    <div class="schema-title">Dérive : étranglement vs fondateur</div>
+                </a>
+                <a href="J20_Evolution/schema4_4_mecanismes.svg" target="_blank" class="schema-card">
+                    <div class="schema-thumb">⚙️</div>
+                    <div class="schema-num">J20 · Schéma 4</div>
+                    <div class="schema-title">Les 4 mécanismes d'évolution</div>
+                </a>
+                <a href="J20_Evolution/schema5_speciation.svg" target="_blank" class="schema-card">
+                    <div class="schema-thumb">🌿</div>
+                    <div class="schema-num">J20 · Schéma 5</div>
+                    <div class="schema-title">Spéciation : allopatrique vs sympatrique</div>
+                </a>
+                <!-- J21 -->
+                <a href="J21_Evolution/schema1_origine_vie.svg" target="_blank" class="schema-card">
+                    <div class="schema-thumb">🧪</div>
+                    <div class="schema-num">J21 · Schéma 1</div>
+                    <div class="schema-title">Pasteur (1862) vs Miller-Urey (1953)</div>
+                </a>
+                <a href="J21_Evolution/schema2_premieres_formes_vie.svg" target="_blank" class="schema-card">
+                    <div class="schema-thumb">⏱</div>
+                    <div class="schema-num">J21 · Schéma 2 ⭐</div>
+                    <div class="schema-title">Frise de la vie + endosymbiose (4 étapes)</div>
+                </a>
+                <a href="J21_Evolution/schema3_arbre_extinctions.svg" target="_blank" class="schema-card">
+                    <div class="schema-thumb">🌳</div>
+                    <div class="schema-num">J21 · Schéma 3</div>
+                    <div class="schema-title">Arbre phylo + 5 grandes extinctions</div>
+                </a>
+                <a href="J21_Evolution/schema4_evolution_homme.svg" target="_blank" class="schema-card">
+                    <div class="schema-thumb">🧍</div>
+                    <div class="schema-num">J21 · Schéma 4 ⭐</div>
+                    <div class="schema-title">Évolution de l'Homme (7 Ma → Sapiens)</div>
+                </a>
+                <a href="J21_Evolution/schema5_regnes.svg" target="_blank" class="schema-card">
+                    <div class="schema-thumb">🦠</div>
+                    <div class="schema-num">J21 · Schéma 5</div>
+                    <div class="schema-title">Tableau récapitulatif des règnes du vivant</div>
+                </a>
+            </div>
+        </div>
+
+        <!-- J19 -->
+        <div class="schema-panel" id="j19">
+            <div class="schemas-grid">
+                <a href="J19_Evolution/schema1_chronologie.svg" target="_blank" class="schema-card">
+                    <div class="schema-thumb">📅</div>
+                    <div class="schema-num">J19 · Schéma 1</div>
+                    <div class="schema-title">Chronologie des théories de l'évolution</div>
+                </a>
+                <a href="J19_Evolution/schema2_lamarck_vs_darwin.svg" target="_blank" class="schema-card">
+                    <div class="schema-thumb">⚖️</div>
+                    <div class="schema-num">J19 · Schéma 2</div>
+                    <div class="schema-title">Lamarck vs Darwin (l'exemple de la girafe)</div>
+                </a>
+                <a href="J19_Evolution/schema3_3_selections.svg" target="_blank" class="schema-card">
+                    <div class="schema-thumb">📊</div>
+                    <div class="schema-num">J19 · Schéma 3</div>
+                    <div class="schema-title">Les 3 types de sélection naturelle</div>
+                </a>
+                <a href="J19_Evolution/schema4_mecanisme.svg" target="_blank" class="schema-card">
+                    <div class="schema-thumb">🔬</div>
+                    <div class="schema-num">J19 · Schéma 4</div>
+                    <div class="schema-title">Mécanisme de la sélection naturelle (4 étapes)</div>
+                </a>
+            </div>
+        </div>
+
+        <!-- J20 -->
+        <div class="schema-panel" id="j20">
+            <div class="schemas-grid">
+                <a href="J20_Evolution/schema1_hardy_weinberg.svg" target="_blank" class="schema-card">
+                    <div class="schema-thumb">📐</div>
+                    <div class="schema-num">J20 · Schéma 1 ⭐</div>
+                    <div class="schema-title">Hardy-Weinberg : équations + 5 conditions</div>
+                </a>
+                <a href="J20_Evolution/schema2_methode_hw.svg" target="_blank" class="schema-card">
+                    <div class="schema-thumb">🧮</div>
+                    <div class="schema-num">J20 · Schéma 2 ⭐</div>
+                    <div class="schema-title">Méthode H-W en 5 étapes (drépanocytose)</div>
+                </a>
+                <a href="J20_Evolution/schema3_derive.svg" target="_blank" class="schema-card">
+                    <div class="schema-thumb">🎲</div>
+                    <div class="schema-num">J20 · Schéma 3</div>
+                    <div class="schema-title">Dérive : étranglement vs fondateur</div>
+                </a>
+                <a href="J20_Evolution/schema4_4_mecanismes.svg" target="_blank" class="schema-card">
+                    <div class="schema-thumb">⚙️</div>
+                    <div class="schema-num">J20 · Schéma 4</div>
+                    <div class="schema-title">Les 4 mécanismes d'évolution</div>
+                </a>
+                <a href="J20_Evolution/schema5_speciation.svg" target="_blank" class="schema-card">
+                    <div class="schema-thumb">🌿</div>
+                    <div class="schema-num">J20 · Schéma 5</div>
+                    <div class="schema-title">Spéciation : allopatrique vs sympatrique</div>
+                </a>
+            </div>
+        </div>
+
+        <!-- J21 -->
+        <div class="schema-panel" id="j21">
+            <div class="schemas-grid">
+                <a href="J21_Evolution/schema1_origine_vie.svg" target="_blank" class="schema-card">
+                    <div class="schema-thumb">🧪</div>
+                    <div class="schema-num">J21 · Schéma 1</div>
+                    <div class="schema-title">Pasteur (1862) vs Miller-Urey (1953)</div>
+                </a>
+                <a href="J21_Evolution/schema2_premieres_formes_vie.svg" target="_blank" class="schema-card">
+                    <div class="schema-thumb">⏱</div>
+                    <div class="schema-num">J21 · Schéma 2 ⭐</div>
+                    <div class="schema-title">Frise de la vie + endosymbiose (4 étapes)</div>
+                </a>
+                <a href="J21_Evolution/schema3_arbre_extinctions.svg" target="_blank" class="schema-card">
+                    <div class="schema-thumb">🌳</div>
+                    <div class="schema-num">J21 · Schéma 3</div>
+                    <div class="schema-title">Arbre phylo + 5 grandes extinctions</div>
+                </a>
+                <a href="J21_Evolution/schema4_evolution_homme.svg" target="_blank" class="schema-card">
+                    <div class="schema-thumb">🧍</div>
+                    <div class="schema-num">J21 · Schéma 4 ⭐</div>
+                    <div class="schema-title">Évolution de l'Homme (7 Ma → Sapiens)</div>
+                </a>
+                <a href="J21_Evolution/schema5_regnes.svg" target="_blank" class="schema-card">
+                    <div class="schema-thumb">🦠</div>
+                    <div class="schema-num">J21 · Schéma 5</div>
+                    <div class="schema-title">Tableau récapitulatif des règnes du vivant</div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    📚 Module C — Évolution &amp; Écologie · Concours ARES Médecine/Dentisterie 2026 · Brussels Expo · 27 août 2026
+</footer>
+
+<script>
+    // Compte à rebours
+    function updateCountdown() {
+        const target = new Date('2026-08-27T08:00:00');
+        const now = new Date();
+        const diff = target - now;
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        document.getElementById('countdown').textContent = days + (days > 1 ? ' jours' : ' jour');
+    }
+
+    updateCountdown();
+
+    // Tabs schémas
+    document.querySelectorAll('.schema-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const target = btn.dataset.tab;
+            document.querySelectorAll('.schema-tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+            document.querySelectorAll('.schema-panel').forEach(p => p.classList.toggle('active', p.id === target));
+        });
+    });
+</script>
+</body>
+</html>

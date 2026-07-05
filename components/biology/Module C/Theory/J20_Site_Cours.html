@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>J20 — Hardy-Weinberg, dérive &amp; spéciation | ARES 2026</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #FAFAF7; --bg-card: #FFFFFF; --bg-soft: #F1EFE8;
+    --ink: #1F1F1D; --ink-soft: #4A4A47; --muted: #8A8A85;
+    --line: rgba(0,0,0,0.08); --line-strong: rgba(0,0,0,0.18);
+    --primary: #2E75B6; --primary-soft: #E6F1FB;
+    --accent: #0F6E56; --accent-soft: #E1F5EE;
+    --warn: #BA7517; --warn-soft: #FAEEDA;
+    --danger: #A32D2D; --danger-soft: #FCEBEB;
+    --mnemo: #534AB7; --mnemo-soft: #EEEDFE;
+    --font-display: Georgia, 'Times New Roman', serif;
+    --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    --font-mono: 'SF Mono', Menlo, Consolas, monospace;
+    --radius: 12px; --radius-sm: 8px;
+    --shadow-soft: 0 1px 3px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.04);
+    --shadow-card: 0 2px 8px rgba(0,0,0,0.06), 0 12px 32px rgba(0,0,0,0.06);
+  }
+  body { font-family: var(--font-body); color: var(--ink); background: var(--bg); line-height: 1.65; font-size: 16px; min-height: 100vh; }
+  .hero { background: linear-gradient(135deg, #2E75B6 0%, #534AB7 100%); color: white; padding: 48px 32px 80px; position: relative; overflow: hidden; }
+  .hero::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(circle at 20% 30%, rgba(255,255,255,0.08) 0%, transparent 40%), radial-gradient(circle at 80% 70%, rgba(255,255,255,0.06) 0%, transparent 35%); pointer-events: none; }
+  .hero-inner { max-width: 1100px; margin: 0 auto; position: relative; }
+  .hero-eyebrow { font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.85; margin-bottom: 14px; font-weight: 500; }
+  .hero h1 { font-family: var(--font-display); font-size: clamp(34px, 5vw, 52px); font-weight: 700; line-height: 1.1; margin-bottom: 16px; letter-spacing: -0.02em; }
+  .hero p { font-size: 18px; opacity: 0.92; max-width: 720px; }
+  .hero-meta { display: flex; gap: 24px; flex-wrap: wrap; margin-top: 28px; font-size: 14px; opacity: 0.85; }
+  .hero-meta span::before { content: "→ "; opacity: 0.6; margin-right: 4px; }
+  .tabs-wrap { max-width: 1100px; margin: -40px auto 0; padding: 0 32px; position: relative; z-index: 2; }
+  .tabs { background: var(--bg-card); border-radius: var(--radius); box-shadow: var(--shadow-card); display: flex; gap: 0; padding: 6px; overflow-x: auto; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab-btn { flex: 1 1 auto; min-width: 110px; padding: 14px 14px; border: none; background: transparent; cursor: pointer; border-radius: var(--radius-sm); font-family: var(--font-body); font-size: 13.5px; font-weight: 500; color: var(--ink-soft); transition: all 0.2s ease; white-space: nowrap; display: flex; align-items: center; justify-content: center; gap: 6px; }
+  .tab-btn:hover { background: var(--bg-soft); color: var(--ink); }
+  .tab-btn.active { background: var(--ink); color: white; }
+  main { max-width: 1100px; margin: 32px auto 80px; padding: 0 32px; }
+  .panel { display: none; animation: fadeIn 0.35s ease; }
+  .panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  .panel h2 { font-family: var(--font-display); font-size: 32px; font-weight: 700; color: var(--ink); margin: 32px 0 12px; letter-spacing: -0.01em; }
+  .panel h2:first-child { margin-top: 0; }
+  .panel h3 { font-family: var(--font-display); font-size: 22px; font-weight: 600; color: var(--ink); margin: 28px 0 10px; }
+  .panel h4 { font-size: 16px; font-weight: 600; color: var(--ink); margin: 20px 0 8px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .panel p { margin-bottom: 14px; color: var(--ink-soft); }
+  .panel p strong, .panel li strong { color: var(--ink); font-weight: 600; }
+  .lead { font-size: 18px; color: var(--ink); margin-bottom: 24px; line-height: 1.55; }
+
+  .callout { border-radius: var(--radius); padding: 20px 24px; margin: 20px 0; border-left: 4px solid; }
+  .callout-title { font-weight: 600; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; font-size: 15px; }
+  .callout-title .icon { font-size: 20px; }
+  .callout p { margin-bottom: 6px; color: inherit; }
+  .callout ul { margin-left: 18px; }
+  .callout li { margin-bottom: 4px; }
+  .callout-warn { background: var(--warn-soft); border-color: var(--warn); color: #5C3909; }
+  .callout-info { background: var(--primary-soft); border-color: var(--primary); color: #0C447C; }
+  .callout-success { background: var(--accent-soft); border-color: var(--accent); color: #04342C; }
+  .callout-danger { background: var(--danger-soft); border-color: var(--danger); color: #501313; }
+  .callout-mnemo { background: var(--mnemo-soft); border-color: var(--mnemo); color: #26215C; }
+  .table-wrap { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--line); margin: 20px 0; }
+  table { width: 100%; border-collapse: collapse; background: white; }
+  th, td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--line); font-size: 14px; }
+  th { background: var(--bg-soft); font-weight: 600; }
+  td:first-child { font-weight: 500; }
+
+  .schema { background: white; border-radius: var(--radius); padding: 24px; margin: 24px 0; box-shadow: var(--shadow-soft); border: 1px solid var(--line); }
+  .schema svg { width: 100%; height: auto; display: block; border-radius: var(--radius-sm); }
+  .schema-caption { font-size: 13px; color: var(--muted); text-align: center; margin-top: 12px; font-style: italic; }
+
+  .mnemo-big { background: linear-gradient(135deg, var(--mnemo-soft) 0%, #F4F2FE 100%); border-radius: var(--radius); padding: 32px; margin: 20px 0; text-align: center; border: 2px solid var(--mnemo); }
+  .mnemo-big .label { font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--mnemo); font-weight: 600; margin-bottom: 12px; }
+  .mnemo-big .formula { font-family: var(--font-display); font-size: 38px; font-weight: 700; color: var(--mnemo); margin-bottom: 16px; letter-spacing: 0.02em; }
+  .mnemo-big .detail { color: #3C3489; font-size: 15px; line-height: 1.6; }
+
+  .flashcard-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin: 24px 0; }
+  .flashcard { perspective: 1000px; height: 220px; cursor: pointer; }
+  .flashcard-inner { position: relative; width: 100%; height: 100%; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); transform-style: preserve-3d; }
+  .flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+  .flashcard-face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: var(--radius); padding: 20px; display: flex; align-items: center; justify-content: center; text-align: center; box-shadow: var(--shadow-soft); }
+  .flashcard-front { background: var(--bg-card); border: 2px solid var(--line); color: var(--ink); font-weight: 500; font-size: 15px; }
+  .flashcard-back { background: var(--mnemo); color: white; transform: rotateY(180deg); font-size: 13.5px; line-height: 1.5; }
+  .flashcard-hint { position: absolute; top: 8px; right: 12px; font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.5; }
+
+  .blocs { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin: 24px 0; }
+  .bloc { border-radius: var(--radius); padding: 24px; border-top: 4px solid; }
+  .bloc h3 { margin: 0 0 12px 0; font-size: 18px; }
+  .bloc-time { font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px; font-weight: 600; }
+  .bloc ul { list-style: none; padding: 0; margin-top: 12px; }
+  .bloc li { padding: 6px 0; font-size: 14px; border-bottom: 1px solid rgba(0,0,0,0.06); }
+  .bloc li::before { content: "✓ "; margin-right: 6px; font-weight: bold; }
+  .bloc-a { background: var(--primary-soft); border-color: var(--primary); color: #0C447C; }
+  .bloc-b { background: var(--accent-soft); border-color: var(--accent); color: #04342C; }
+  .bloc-c { background: var(--warn-soft); border-color: var(--warn); color: #5C3909; }
+
+  .pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--bg-soft); color: var(--ink); }
+  .pill-success { background: var(--accent-soft); color: var(--accent); }
+  .pill-warn { background: var(--warn-soft); color: var(--warn); }
+  .pill-danger { background: var(--danger-soft); color: var(--danger); }
+  .pill-info { background: var(--primary-soft); color: var(--primary); }
+
+  ul.clean { list-style: none; padding-left: 0; }
+  ul.clean li { padding: 8px 0; border-bottom: 1px solid var(--line); }
+  ul.clean li:last-child { border: none; }
+  ul.clean li::before { content: "▸ "; color: var(--mnemo); font-weight: bold; margin-right: 6px; }
+
+  .video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 20px 0; }
+  .video-card { background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; text-decoration: none; color: inherit; transition: all 0.2s; display: flex; gap: 14px; align-items: flex-start; }
+  .video-card:hover { border-color: var(--mnemo); transform: translateY(-2px); box-shadow: var(--shadow-card); }
+  .video-thumb { width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, #FF0000, #CC0000); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: white; font-size: 20px; }
+  .video-title { font-weight: 600; font-size: 14px; margin-bottom: 4px; line-height: 1.3; }
+  .video-meta { font-size: 12px; color: var(--muted); }
+
+  .concept-card { background: var(--bg-card); border-radius: var(--radius); padding: 24px; margin: 20px 0; box-shadow: var(--shadow-soft); border-left: 6px solid; }
+  .concept-card h3 { margin-top: 0; font-family: var(--font-display); }
+  .concept-hw { border-left-color: #2E75B6; background: #E6F1FB; }
+  .concept-hw h3 { color: #0C447C; }
+  .concept-mut { border-left-color: #BA7517; background: #FAEEDA; }
+  .concept-mut h3 { color: #5C3909; }
+  .concept-flux { border-left-color: #2E75B6; background: #E6F1FB; }
+  .concept-flux h3 { color: #0C447C; }
+  .concept-derive { border-left-color: #A32D2D; background: #FCEBEB; }
+  .concept-derive h3 { color: #501313; }
+  .concept-spe { border-left-color: #534AB7; background: #EEEDFE; }
+  .concept-spe h3 { color: #26215C; }
+
+  .formula-box { background: linear-gradient(135deg, #E6F1FB 0%, #DCE9F7 100%); border: 2px solid var(--primary); border-radius: var(--radius); padding: 24px; margin: 20px 0; text-align: center; }
+  .formula-box .label { font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--primary); font-weight: 600; margin-bottom: 12px; }
+  .formula-box .formula { font-family: var(--font-display); font-size: 32px; font-weight: 700; color: #0C447C; margin: 12px 0; }
+
+  .exo { background: white; border-radius: var(--radius); border: 1px solid var(--line); padding: 24px; margin: 20px 0; box-shadow: var(--shadow-soft); }
+  .exo-num { display: inline-block; background: var(--mnemo); color: white; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; margin-bottom: 12px; }
+  .exo-q { font-size: 16px; font-weight: 500; color: var(--ink); margin-bottom: 16px; line-height: 1.6; }
+  .exo-toggle { background: var(--mnemo-soft); color: var(--mnemo); border: 1px solid var(--mnemo); padding: 8px 16px; border-radius: var(--radius-sm); cursor: pointer; font-family: inherit; font-weight: 600; font-size: 13px; }
+  .exo-toggle:hover { background: var(--mnemo); color: white; }
+  .exo-sol { display: none; margin-top: 16px; padding: 16px; background: var(--bg-soft); border-radius: var(--radius-sm); border-left: 4px solid var(--accent); font-size: 14px; line-height: 1.7; }
+  .exo-sol.visible { display: block; }
+  .exo-sol code { background: white; padding: 2px 6px; border-radius: 4px; font-family: var(--font-mono); font-size: 13px; }
+
+  footer { text-align: center; padding: 40px 20px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); margin-top: 60px; }
+
+  @media (max-width: 640px) {
+    .hero { padding: 32px 20px 60px; }
+    .hero h1 { font-size: 28px; }
+    .tabs-wrap, main { padding: 0 16px; }
+    .tab-btn { min-width: 80px; padding: 10px 10px; font-size: 12px; }
+    .panel h2 { font-size: 24px; }
+    .formula-box .formula { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+<style>
+.ares-nav{position:sticky;top:0;z-index:99999;background:rgba(255,255,255,0.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,0,0,0.09);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;}
+.ares-nav-inner{max-width:1100px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.ares-nav-home{font-weight:700;font-size:15px;color:#1F1F1D;text-decoration:none;letter-spacing:-0.01em;}
+.ares-nav-links{display:flex;gap:4px;flex-wrap:wrap;}
+.ares-nav-links a{font-size:13.5px;font-weight:600;color:#4A4A47;text-decoration:none;padding:6px 14px;border-radius:999px;transition:all .15s ease;}
+.ares-nav-links a:hover{background:rgba(0,0,0,0.06);color:#1F1F1D;}
+.ares-nav-links a.active{background:#1F1F1D;color:#fff;}
+@media (max-width:600px){.ares-nav-inner{padding:8px 16px;}.ares-nav-home{font-size:14px;}.ares-nav-links a{padding:5px 10px;font-size:12.5px;}}
+</style>
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="../../index.html">🧬 Biologie · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../../../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <a href="../../index.html">Accueil</a>
+    <a href="../../Module%20A/Th%C3%A9orie/index/Index.html">Module A</a>
+    <a href="../../Module%20B/Theorie/index.html">Module B</a>
+    <a href="index.html" class="active">Module C</a>
+  </div>
+</div></nav>
+
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Module C · Génétique des populations · J20</div>
+    <h1>Hardy-Weinberg, dérive &amp; spéciation</h1>
+    <p>L'équilibre théorique d'une population qui n'évolue pas, le hasard qui change tout (dérive), et la naissance de nouvelles espèces. Avec exos H-W chiffrés et la subtile distinction allopatrique / sympatrique.</p>
+    <div class="hero-meta">
+      <span>Durée estimée : 5–6 h</span>
+      <span>Méthode 3R</span>
+      <span>Pivot du Module C ⭐</span>
+    </div>
+  </div>
+</header>
+
+<div class="tabs-wrap">
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="cours" role="tab"><span>📖</span>Cours</button>
+    <button class="tab-btn" data-tab="schemas" role="tab"><span>🎨</span>Schémas</button>
+    <button class="tab-btn" data-tab="calculs" role="tab"><span>🧮</span>Calculs H-W</button>
+    <button class="tab-btn" data-tab="mnemos" role="tab"><span>🧠</span>Mnémos</button>
+    <button class="tab-btn" data-tab="flashcards" role="tab"><span>🃏</span>Flashcards</button>
+    <button class="tab-btn" data-tab="plan" role="tab"><span>🎯</span>Plan du jour</button>
+  </nav>
+</div>
+
+<main>
+
+<!-- ============ COURS ============ -->
+<section class="panel active" id="cours" role="tabpanel">
+
+<h2>1. Microévolution &amp; pool génétique</h2>
+<p class="lead">Pour le néodarwinisme, l'évolution se mesure dans une <strong>population</strong> par le changement des <strong>fréquences alléliques</strong> au fil des générations.</p>
+
+<div class="callout callout-info">
+  <div class="callout-title"><span class="icon">📚</span>Vocabulaire à fixer</div>
+  <ul>
+    <li><strong>Population</strong> : ensemble d'individus de la même espèce vivant dans la même zone et pouvant se reproduire entre eux</li>
+    <li><strong>Pool génétique</strong> : ensemble de tous les allèles présents dans la population, à un moment donné</li>
+    <li><strong>Fréquence allélique</strong> : proportion d'un allèle donné dans le pool génétique total (entre 0 et 1)</li>
+    <li><strong>Microévolution</strong> : variation des fréquences alléliques dans une population au cours du temps</li>
+  </ul>
+</div>
+
+<h2>2. L'équilibre de Hardy-Weinberg (1908)</h2>
+<p class="lead">Modèle théorique fondamental : il décrit une population qui <strong>N'évolue PAS</strong>. C'est la « ligne de base » à laquelle on compare la réalité.</p>
+
+<div class="concept-card concept-hw">
+  <h3>L'idée centrale</h3>
+  <p style="color:#0C447C;">Si une population satisfait <strong>5 conditions strictes</strong>, alors les fréquences alléliques restent <strong>constantes</strong> de génération en génération, et les fréquences génotypiques se stabilisent dès la 1ʳᵉ génération.</p>
+</div>
+
+<div class="formula-box">
+  <div class="label">📐 Les 2 équations à connaître par cœur</div>
+  <div class="formula">p + q = 1</div>
+  <div style="font-size:13px; color:#0C447C; margin-bottom:18px;">somme des fréquences alléliques (allèles A et a)</div>
+  <div class="formula">p² + 2pq + q² = 1</div>
+  <div style="font-size:13px; color:#0C447C;">somme des fréquences génotypiques (AA, Aa, aa)</div>
+</div>
+
+<h4>Lire les formules sans paniquer</h4>
+<div class="table-wrap">
+<table>
+  <tr><th>Symbole</th><th>Signification</th><th>Cas typique en exo</th></tr>
+  <tr><td><strong>p</strong></td><td>Fréquence de l'allèle dominant (A)</td><td>Allèle « sain » (souvent inconnue au départ)</td></tr>
+  <tr><td><strong>q</strong></td><td>Fréquence de l'allèle récessif (a)</td><td>Allèle « malade » (à calculer via √q²)</td></tr>
+  <tr><td><strong>p²</strong></td><td>Fréquence des homozygotes dominants (AA)</td><td>Sains non-porteurs</td></tr>
+  <tr><td><strong>2pq</strong></td><td>Fréquence des hétérozygotes (Aa)</td><td>Porteurs SAINS de la maladie récessive</td></tr>
+  <tr><td><strong>q²</strong></td><td>Fréquence des homozygotes récessifs (aa)</td><td>MALADES → souvent la donnée de l'énoncé</td></tr>
+</table>
+</div>
+
+<div class="callout callout-mnemo">
+  <div class="callout-title"><span class="icon">🎯</span>Astuce ARES n°1 — la racine carrée</div>
+  <p>Dans 90 % des exos H-W, l'énoncé donne la <strong>prévalence de la maladie</strong> (par exemple : « 1 personne sur 10 000 est malade »). Cette prévalence est <strong>q²</strong>.</p>
+  <p>👉 Réflexe : <code>q = √(prévalence des malades)</code>, puis <code>p = 1 − q</code>, puis <code>2pq</code> pour les porteurs sains.</p>
+</div>
+
+<h2>3. Les 5 conditions STRICTES de Hardy-Weinberg</h2>
+<p class="lead">Si UNE seule condition manque → la population évolue → l'équilibre de H-W ne s'applique plus. Les 5 conditions sont les 5 façons dont une population peut évoluer.</p>
+
+<div class="callout callout-warn">
+  <div class="callout-title"><span class="icon">⚠️</span>Les 5 conditions</div>
+  <ol style="margin-left:24px; line-height:1.8;">
+    <li><strong>① Pas de mutation</strong> → aucun nouvel allèle ne se crée</li>
+    <li><strong>② Pas de flux génétique</strong> → population isolée, ni migration entrante ni sortante</li>
+    <li><strong>③ Pas de sélection naturelle</strong> → tous les génotypes ont la même fitness</li>
+    <li><strong>④ Population de très grande taille</strong> → effectif suffisant pour que le hasard soit négligeable (= pas de dérive)</li>
+    <li><strong>⑤ Croisements aléatoires</strong> (panmixie) → pas d'autofécondation, pas de choix du partenaire</li>
+  </ol>
+</div>
+
+<div class="callout callout-info">
+  <div class="callout-title"><span class="icon">💡</span>Une population réelle est-elle jamais à l'équilibre H-W ?</div>
+  <p>Quasiment jamais ! Toute population réelle a des mutations, subit une certaine sélection, et a une taille finie. Hardy-Weinberg est un <strong>modèle théorique idéal</strong>, qui sert de référence pour <em>détecter</em> qu'une population évolue : si les fréquences observées s'écartent des fréquences prédites par H-W, c'est qu'au moins une condition est violée.</p>
+</div>
+
+<h2>4. Les 4 mécanismes qui font évoluer une population</h2>
+<p class="lead">Si H-W ne tient pas, l'évolution agit. Les mécanismes correspondent en miroir aux conditions violées.</p>
+
+<div class="concept-card concept-mut">
+  <h3>① Mutations — la source primaire de variabilité</h3>
+  <ul class="clean">
+    <li><strong>Origine :</strong> erreurs de copie de l'ADN au fil des divisions cellulaires</li>
+    <li><strong>Spontanées et aléatoires</strong> — pas dirigées par le besoin (point clé contre Lamarck)</li>
+    <li>Fréquence faible mais ↗ par <strong>agents mutagènes</strong> : UV, rayons X, rayons γ, radioactivité</li>
+    <li>Conséquences <strong>imprévisibles</strong> : néfastes / bénéfiques / neutres</li>
+    <li>Seules les mutations dans les cellules <strong>germinales</strong> (lignée gamétique) sont transmissibles</li>
+  </ul>
+</div>
+
+<div class="concept-card" style="border-left-color:#0F6E56; background:#E1F5EE;">
+  <h3 style="color:#04342C;">② Sélection naturelle — cf. J19</h3>
+  <p style="color:#04342C;">Tri des génotypes par leur fitness. 3 formes : directionnelle, stabilisante, diversifiante. Inclut la sélection sexuelle.</p>
+</div>
+
+<div class="concept-card concept-flux">
+  <h3>③ Flux génétique (migration)</h3>
+  <ul class="clean">
+    <li><strong>Définition :</strong> échange d'allèles entre 2 populations différentes via la migration et la reproduction</li>
+    <li><strong>Effet 1 :</strong> ↗ <strong>variabilité allélique</strong> dans chaque population (apport d'allèles nouveaux)</li>
+    <li><strong>Effet 2 :</strong> ↘ <strong>différences génétiques</strong> entre les 2 populations (elles s'homogénéisent)</li>
+    <li><strong>⚠ Effet inverse de la dérive</strong></li>
+  </ul>
+</div>
+
+<div class="concept-card concept-derive">
+  <h3>④ Dérive génétique — le hasard prend le dessus</h3>
+  <p style="color:#501313;"><strong>Définition :</strong> modification <strong>ALÉATOIRE</strong> des fréquences alléliques, sans rapport avec la valeur sélective des allèles. Forte quand la population est <strong>petite</strong>.</p>
+
+  <h4 style="color:#501313;">Cause 1 — Effet d'étranglement (bottleneck)</h4>
+  <p style="color:#501313;">Réduction <strong>brutale et massive</strong> de la population suite à une catastrophe (chasse, épidémie, modification de l'environnement). Les survivants ne représentent qu'un échantillon aléatoire de la diversité initiale → perte d'allèles par hasard.</p>
+  <p style="color:#501313;"><em>Exemple : le guépard, dont la population a chuté drastiquement il y a ~10 000 ans → diversité génétique extrêmement faible aujourd'hui.</em></p>
+
+  <h4 style="color:#501313;">Cause 2 — Effet fondateur (founder)</h4>
+  <p style="color:#501313;">Un <strong>petit groupe d'individus colonise</strong> une nouvelle région (île, communauté isolée). Si l'un d'eux porte un allèle rare, cet allèle peut devenir <strong>très fréquent</strong> dans la nouvelle population, juste par hasard.</p>
+  <p style="color:#501313;"><em>Exemple emblématique : le syndrome d'Ellis-van Creveld chez les Amish de Pennsylvanie. Leur communauté descend d'un petit groupe de fondateurs dont l'un était porteur de l'allèle. Aujourd'hui, la maladie y est environ 50× plus fréquente qu'ailleurs.</em></p>
+  <p style="color:#501313;"><em>Autre exemple : les moustiques du métro de Londres — émergence rapide d'une nouvelle espèce à partir d'un petit groupe colonisateur.</em></p>
+</div>
+
+<div class="callout callout-warn">
+  <div class="callout-title"><span class="icon">⚠️</span>Piège ARES n°2 : flux génétique vs dérive</div>
+  <p>Ces deux mécanismes ont des effets <strong>opposés</strong> sur la diversité génétique :</p>
+  <ul>
+    <li><strong>Flux</strong> = mélange entre populations → ↗ diversité, ↘ différences entre populations</li>
+    <li><strong>Dérive</strong> = perte aléatoire d'allèles dans une petite population → ↘ diversité, ↗ différences entre populations isolées</li>
+  </ul>
+</div>
+
+<h2>5. Cas particuliers : croisements non aléatoires &amp; polymorphisme équilibré</h2>
+
+<div class="concept-card" style="border-left-color:#BA7517; background:#FAEEDA;">
+  <h3 style="color:#5C3909;">Croisements non aléatoires : l'autofécondation</h3>
+  <p style="color:#5C3909;">Chez certaines plantes, l'<strong>autofécondation</strong> (un individu se reproduit avec lui-même) viole la condition n°5. Conséquence : <strong>↗ fréquence des homozygotes</strong>, ↘ fréquence des hétérozygotes. Les fréquences alléliques (p, q) restent inchangées, mais leur répartition entre AA/Aa/aa est déformée — donc on n'est plus en H-W.</p>
+</div>
+
+<div class="concept-card" style="border-left-color:#534AB7; background:#EEEDFE;">
+  <h3 style="color:#26215C;">Polymorphisme équilibré : drépanocytose &amp; paludisme</h3>
+  <p style="color:#26215C;">Phénomène où un <strong>allèle néfaste est maintenu</strong> dans une population alors qu'il devrait être éliminé par la sélection. Pourquoi ? Parce que les <strong>hétérozygotes ont un avantage sélectif</strong> sur les homozygotes sains.</p>
+  <p style="color:#26215C;"><strong>Exemple emblématique</strong> : la drépanocytose (allèle a) en Afrique sub-saharienne :</p>
+  <ul class="clean" style="color:#26215C;">
+    <li><strong>AA</strong> (sains non porteurs) → sensibles au paludisme</li>
+    <li><strong>Aa</strong> (porteurs sains) → résistants au paludisme, ne sont pas drépanocytaires → AVANTAGÉS</li>
+    <li><strong>aa</strong> (drépanocytaires) → meurent jeunes</li>
+  </ul>
+  <p style="color:#26215C;">Bilan : l'allèle a est maintenu dans la population à fréquence stable car les Aa l'emportent sur les AA en zone d'endémie palustre. C'est aussi un exemple de <strong>sélection stabilisante</strong>.</p>
+</div>
+
+<h2>6. Macroévolution &amp; spéciation</h2>
+<p class="lead">La <strong>microévolution</strong> agit dans une population. La <strong>macroévolution</strong> agit à l'échelle des espèces et au-delà.</p>
+
+<div class="callout callout-info">
+  <div class="callout-title"><span class="icon">🔍</span>Définitions</div>
+  <ul>
+    <li><strong>Macroévolution</strong> = soit succession de microévolutions sur des temps géologiques, soit mutations dans des <strong>gènes de développement</strong> (gènes homéotiques) ou <strong>remaniements chromosomiques</strong> majeurs (ex : polyploïdie). Émergence de nouvelles espèces, voire de nouveaux genres/familles.</li>
+    <li><strong>Spéciation</strong> = processus de formation d'une nouvelle espèce, suite à un <strong>isolement reproductif</strong>. Sans isolement, le flux génétique homogénéise et empêche toute divergence.</li>
+  </ul>
+</div>
+
+<h3>Spéciation allopatrique vs sympatrique</h3>
+<div class="table-wrap">
+<table>
+  <tr><th>Critère</th><th>Allopatrique</th><th>Sympatrique</th></tr>
+  <tr><td><strong>Étymologie</strong></td><td>« allo » = autre · « patris » = patrie</td><td>« sym » = ensemble · « patris » = patrie</td></tr>
+  <tr><td><strong>Localisation</strong></td><td>Populations <strong>séparées géographiquement</strong></td><td>Populations dans la <strong>MÊME zone</strong></td></tr>
+  <tr><td><strong>Mécanisme</strong></td><td>Barrière physique (montagne, océan, glacier) → divergence génétique</td><td>Polyploïdie ou sélection diversifiante</td></tr>
+  <tr><td><strong>Exemple</strong></td><td>Pinsons des Galápagos (1 espèce/île)</td><td>Plantes polyploïdes (espèce née en 1 génération)</td></tr>
+  <tr><td><strong>Vitesse</strong></td><td>Généralement lente</td><td>Peut être très rapide (polyploïdie)</td></tr>
+</table>
+</div>
+
+<h3>Les barrières d'isolement reproductif</h3>
+
+<div class="concept-card" style="border-left-color:#0F6E56; background:#E1F5EE;">
+  <h3 style="color:#04342C;">🚫 Isolements PRÉzygotiques (avant la fécondation)</h3>
+  <p style="color:#04342C;">Empêchent la formation du zygote. <strong>6 types</strong> à mémoriser :</p>
+  <ol style="margin-left:24px; color:#04342C; line-height:1.8;">
+    <li><strong>Géographique</strong> — séparation physique (chaîne de montagnes, mer)</li>
+    <li><strong>Écologique</strong> — habitats différents dans la même région (canopée vs sous-bois)</li>
+    <li><strong>Temporelle</strong> — périodes de reproduction décalées (floraison à différents mois)</li>
+    <li><strong>Comportementale</strong> — chants nuptiaux différents, parades, signaux propres à chaque espèce (oiseaux)</li>
+    <li><strong>Structurale</strong> — organes reproducteurs incompatibles (anatomie)</li>
+    <li><strong>Compatibilité des gamètes</strong> — fécondation chimiquement impossible (récepteurs différents)</li>
+  </ol>
+</div>
+
+<div class="concept-card" style="border-left-color:#A32D2D; background:#FCEBEB;">
+  <h3 style="color:#501313;">⚠ Isolement POSTzygotique (après la fécondation)</h3>
+  <p style="color:#501313;">La fécondation a lieu, mais le résultat est un échec. <strong>Les hybrides obtenus sont généralement stériles</strong> (parfois peu viables ou faibles).</p>
+  <p style="color:#501313;"><strong>Exemple emblématique :</strong> 🐎 Cheval (♀) × 🫏 Âne (♂) = <strong>Mulet/Mule</strong>, vivant mais stérile. Conclusion : cheval et âne sont 2 espèces distinctes selon la définition biologique de l'espèce (descendance féconde).</p>
+</div>
+
+<div class="callout callout-warn">
+  <div class="callout-title"><span class="icon">⚠️</span>Piège ARES n°3 : la polyploïdie</div>
+  <p>La <strong>polyploïdie</strong> (duplication du nombre de chromosomes entiers : 2n → 4n) est un cas particulier crucial :</p>
+  <ul>
+    <li>Très fréquente chez les <strong>plantes</strong> (ex : blé tendre = hexaploïde 6n)</li>
+    <li>Crée une nouvelle espèce <strong>en UNE seule génération</strong> (vitesse record !)</li>
+    <li>Cause principale de spéciation <strong>SYMPATRIQUE</strong></li>
+    <li>L'individu polyploïde est isolé reproductivement de ses parents (différence du nombre de chromosomes → hybrides stériles)</li>
+  </ul>
+</div>
+
+<h2>7. Synthèse</h2>
+<div class="callout callout-mnemo">
+  <div class="callout-title"><span class="icon">🔄</span>Le J20 en 5 phrases</div>
+  <ul>
+    <li><strong>H-W</strong> = modèle théorique d'une population qui n'évolue pas (5 conditions, 2 équations)</li>
+    <li><strong>q² = malades</strong> dans 90 % des exos → q = √q² → p = 1 − q → 2pq = porteurs sains</li>
+    <li><strong>4 mécanismes d'évolution</strong> : mutations, sélection, flux, dérive (+ croisements non aléatoires)</li>
+    <li><strong>Dérive</strong> = aléatoire, forte en petite pop ; 2 causes types : étranglement (catastrophe) et fondateur (colonisation)</li>
+    <li><strong>Spéciation</strong> = nouvelle espèce via isolement reproductif. Allopatrique (séparation géo) vs sympatrique (même zone, polyploïdie)</li>
+  </ul>
+</div>
+
+</section>
+
+<!-- ============ SCHÉMAS ============ -->
+<section class="panel" id="schemas" role="tabpanel">
+  <h2>Schémas visuels</h2>
+  <p class="lead">Cinq schémas-clés du J20. Le <strong>schéma 1</strong> (les 2 équations + 5 conditions) et le <strong>schéma 2</strong> (méthode de calcul) sont à savoir restituer de mémoire — ils suffisent à 80 % des QCM.</p>
+
+  <div class="schema">
+    <h3 style="margin-top:0; text-align:center;">1. Hardy-Weinberg : équations + 5 conditions ⭐</h3>
+    <p class="schema-caption">Le schéma de référence : p+q=1, p²+2pq+q²=1, et les 5 conditions strictes</p>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" font-family="-apple-system, 'Segoe UI', sans-serif">
+  <style>
+    .title { font-size: 28px; font-weight: 700; fill: #1F1F1D; }
+    .subtitle { font-size: 14px; fill: #8A8A85; }
+    .formula { font-family: Georgia, serif; font-size: 36px; font-weight: 700; }
+    .cond-num { font-size: 22px; font-weight: 700; fill: white; }
+    .cond-title { font-size: 15px; font-weight: 700; }
+  </style>
+
+  <!-- Titre -->
+  <text x="600" y="40" text-anchor="middle" class="title">L'équilibre de Hardy-Weinberg</text>
+  <text x="600" y="62" text-anchor="middle" class="subtitle">Le modèle théorique de la population qui N'évolue PAS — base de la génétique des populations</text>
+
+  <!-- Bloc équations -->
+  <g transform="translate(60,90)">
+    <rect width="1080" height="160" rx="14" fill="#E6F1FB" stroke="#2E75B6" stroke-width="2"/>
+    <rect width="1080" height="40" rx="14" fill="#2E75B6"/>
+    <text x="540" y="27" text-anchor="middle" fill="white" font-size="16" font-weight="700">📐 LES 2 ÉQUATIONS À CONNAÎTRE PAR CŒUR</text>
+
+    <!-- Équation 1 : alléliques -->
+    <g transform="translate(60,60)">
+      <text x="0" y="20" font-size="13" font-weight="700" fill="#0C447C">FRÉQUENCES ALLÉLIQUES (somme des allèles)</text>
+      <text x="0" y="65" font-family="Georgia, serif" font-size="32" font-weight="700" fill="#0C447C">p + q = 1</text>
+      <text x="0" y="90" font-size="12" fill="#0C447C">avec p = fréq. allèle dominant (A) · q = fréq. allèle récessif (a)</text>
+    </g>
+
+    <!-- Équation 2 : génotypiques -->
+    <g transform="translate(540,60)">
+      <text x="0" y="20" font-size="13" font-weight="700" fill="#0C447C">FRÉQUENCES GÉNOTYPIQUES (somme des individus)</text>
+      <text x="0" y="65" font-family="Georgia, serif" font-size="32" font-weight="700" fill="#0C447C">p² + 2pq + q² = 1</text>
+      <text x="0" y="90" font-size="12" fill="#0C447C">p² = AA homozygotes dominants · 2pq = Aa hétérozygotes · q² = aa homozygotes récessifs</text>
+    </g>
+  </g>
+
+  <!-- Damier de Punnett illustrant le développement -->
+  <g transform="translate(60,275)">
+    <rect width="430" height="240" rx="14" fill="#FAFAF7" stroke="#1F1F1D" stroke-width="1.5"/>
+    <text x="215" y="28" text-anchor="middle" font-size="15" font-weight="700" fill="#1F1F1D">Origine : tableau de Punnett des gamètes</text>
+    <text x="215" y="48" text-anchor="middle" font-size="12" fill="#8A8A85">Si chaque parent produit p A + q a, alors :</text>
+
+    <!-- Tableau 3x3 -->
+    <g transform="translate(70,65)">
+      <!-- En-tête colonnes -->
+      <rect x="80" y="0" width="100" height="40" fill="#534AB7"/>
+      <text x="130" y="20" text-anchor="middle" fill="white" font-size="14" font-weight="700">A (p)</text>
+      <text x="130" y="34" text-anchor="middle" fill="white" font-size="11">spermatozoïde</text>
+      <rect x="180" y="0" width="100" height="40" fill="#534AB7"/>
+      <text x="230" y="20" text-anchor="middle" fill="white" font-size="14" font-weight="700">a (q)</text>
+      <text x="230" y="34" text-anchor="middle" fill="white" font-size="11">spermatozoïde</text>
+
+      <!-- En-tête ligne -->
+      <rect x="0" y="40" width="80" height="60" fill="#534AB7"/>
+      <text x="40" y="65" text-anchor="middle" fill="white" font-size="14" font-weight="700">A (p)</text>
+      <text x="40" y="80" text-anchor="middle" fill="white" font-size="11">ovule</text>
+      <rect x="0" y="100" width="80" height="60" fill="#534AB7"/>
+      <text x="40" y="125" text-anchor="middle" fill="white" font-size="14" font-weight="700">a (q)</text>
+      <text x="40" y="140" text-anchor="middle" fill="white" font-size="11">ovule</text>
+
+      <!-- Cases -->
+      <rect x="80" y="40" width="100" height="60" fill="#E1F5EE" stroke="#0F6E56"/>
+      <text x="130" y="65" text-anchor="middle" font-size="16" font-weight="700" fill="#04342C">AA</text>
+      <text x="130" y="85" text-anchor="middle" font-size="14" fill="#04342C">p × p = p²</text>
+
+      <rect x="180" y="40" width="100" height="60" fill="#FAEEDA" stroke="#BA7517"/>
+      <text x="230" y="65" text-anchor="middle" font-size="16" font-weight="700" fill="#5C3909">Aa</text>
+      <text x="230" y="85" text-anchor="middle" font-size="14" fill="#5C3909">p × q = pq</text>
+
+      <rect x="80" y="100" width="100" height="60" fill="#FAEEDA" stroke="#BA7517"/>
+      <text x="130" y="125" text-anchor="middle" font-size="16" font-weight="700" fill="#5C3909">aA</text>
+      <text x="130" y="145" text-anchor="middle" font-size="14" fill="#5C3909">q × p = pq</text>
+
+      <rect x="180" y="100" width="100" height="60" fill="#FCEBEB" stroke="#A32D2D"/>
+      <text x="230" y="125" text-anchor="middle" font-size="16" font-weight="700" fill="#501313">aa</text>
+      <text x="230" y="145" text-anchor="middle" font-size="14" fill="#501313">q × q = q²</text>
+    </g>
+
+    <text x="215" y="225" text-anchor="middle" font-size="12" fill="#1F1F1D">Total : <tspan font-weight="700">p² + 2pq + q² = 1</tspan></text>
+  </g>
+
+  <!-- Mnémo "p² la pomme" -->
+  <g transform="translate(510,275)">
+    <rect width="630" height="240" rx="14" fill="#EEEDFE" stroke="#534AB7" stroke-width="2"/>
+    <rect width="630" height="40" rx="14" fill="#534AB7"/>
+    <text x="315" y="27" text-anchor="middle" fill="white" font-size="16" font-weight="700">🧠 LIRE LES FORMULES — astuces ARES</text>
+
+    <foreignObject x="20" y="60" width="590" height="170">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:13.5px; color:#26215C; line-height:1.7;">
+        🎯 <b>« q² = la maladie »</b> dans la majorité des exos ARES, l'allèle récessif (a) est la forme malade.<br/>
+        → Si on te donne le <b>nombre de malades</b> dans une population, c'est <b>q²</b>.<br/><br/>
+        🎯 <b>Ordre de calcul</b> classique :<br/>
+        1️⃣ Données : prévalence des malades (aa) → <b>q² connu</b><br/>
+        2️⃣ Calculer <b>q = √q²</b><br/>
+        3️⃣ Calculer <b>p = 1 − q</b><br/>
+        4️⃣ Calculer <b>2pq</b> (porteurs sains, hétérozygotes)<br/>
+        5️⃣ Vérifier <b>p² + 2pq + q² = 1</b><br/><br/>
+        ⚠ Hétérozygotes = porteurs sains MAIS PAS malades (allèle récessif). C'est souvent <b>2pq</b> qui surprend.
+      </div>
+    </foreignObject>
+  </g>
+
+  <!-- 5 conditions strictes -->
+  <g transform="translate(60,540)">
+    <text x="0" y="0" font-size="20" font-weight="700" fill="#1F1F1D">⚠ Les 5 conditions STRICTES de l'équilibre H-W</text>
+    <text x="0" y="22" font-size="13" fill="#8A8A85">Si UNE SEULE condition manque → la population évolue → H-W ne s'applique plus</text>
+  </g>
+
+  <g transform="translate(60,580)">
+    <!-- Condition 1 -->
+    <g transform="translate(0,0)">
+      <rect width="200" height="160" rx="10" fill="#FCEBEB" stroke="#A32D2D" stroke-width="2"/>
+      <circle cx="30" cy="30" r="18" fill="#A32D2D"/>
+      <text x="30" y="38" text-anchor="middle" class="cond-num">1</text>
+      <text x="58" y="36" class="cond-title" fill="#501313">PAS de</text>
+      <text x="58" y="55" class="cond-title" fill="#501313">MUTATION</text>
+      <foreignObject x="14" y="75" width="172" height="80">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:12px; color:#501313; line-height:1.45;">
+          Aucune nouvelle mutation ne crée d'allèle nouveau.<br/>
+          <i>En réalité : impossible.</i>
+        </div>
+      </foreignObject>
+    </g>
+
+    <!-- Condition 2 -->
+    <g transform="translate(216,0)">
+      <rect width="200" height="160" rx="10" fill="#FAEEDA" stroke="#BA7517" stroke-width="2"/>
+      <circle cx="30" cy="30" r="18" fill="#BA7517"/>
+      <text x="30" y="38" text-anchor="middle" class="cond-num">2</text>
+      <text x="58" y="36" class="cond-title" fill="#5C3909">PAS de</text>
+      <text x="58" y="55" class="cond-title" fill="#5C3909">FLUX GÉNÉTIQUE</text>
+      <foreignObject x="14" y="75" width="172" height="80">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:12px; color:#5C3909; line-height:1.45;">
+          Population <b>isolée</b>, ni migration entrante ni sortante.<br/>
+          <i>= pas de mélange avec d'autres pops.</i>
+        </div>
+      </foreignObject>
+    </g>
+
+    <!-- Condition 3 -->
+    <g transform="translate(432,0)">
+      <rect width="200" height="160" rx="10" fill="#E1F5EE" stroke="#0F6E56" stroke-width="2"/>
+      <circle cx="30" cy="30" r="18" fill="#0F6E56"/>
+      <text x="30" y="38" text-anchor="middle" class="cond-num">3</text>
+      <text x="58" y="36" class="cond-title" fill="#04342C">PAS de</text>
+      <text x="58" y="55" class="cond-title" fill="#04342C">SÉLECTION</text>
+      <foreignObject x="14" y="75" width="172" height="80">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:12px; color:#04342C; line-height:1.45;">
+          Aucun génotype n'a d'avantage.<br/>
+          Tous ont la <b>même fitness</b>.
+        </div>
+      </foreignObject>
+    </g>
+
+    <!-- Condition 4 -->
+    <g transform="translate(648,0)">
+      <rect width="200" height="160" rx="10" fill="#E6F1FB" stroke="#2E75B6" stroke-width="2"/>
+      <circle cx="30" cy="30" r="18" fill="#2E75B6"/>
+      <text x="30" y="38" text-anchor="middle" class="cond-num">4</text>
+      <text x="58" y="36" class="cond-title" fill="#0C447C">GRANDE</text>
+      <text x="58" y="55" class="cond-title" fill="#0C447C">POPULATION</text>
+      <foreignObject x="14" y="75" width="172" height="80">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:12px; color:#0C447C; line-height:1.45;">
+          Effectif <b>très grand</b> → pas de dérive génétique (hasard négligeable).
+        </div>
+      </foreignObject>
+    </g>
+
+    <!-- Condition 5 -->
+    <g transform="translate(864,0)">
+      <rect width="216" height="160" rx="10" fill="#EEEDFE" stroke="#534AB7" stroke-width="2"/>
+      <circle cx="30" cy="30" r="18" fill="#534AB7"/>
+      <text x="30" y="38" text-anchor="middle" class="cond-num">5</text>
+      <text x="58" y="36" class="cond-title" fill="#26215C">CROISEMENTS</text>
+      <text x="58" y="55" class="cond-title" fill="#26215C">ALÉATOIRES</text>
+      <foreignObject x="14" y="75" width="188" height="80">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:12px; color:#26215C; line-height:1.45;">
+          Pas de choix du partenaire (panmixie).<br/>
+          ⛔ <b>Pas d'autofécondation</b>, pas de préférence sexuelle.
+        </div>
+      </foreignObject>
+    </g>
+  </g>
+
+  <!-- Mnémo bandeau bas -->
+  <g transform="translate(60,750)">
+    <text x="540" y="0" text-anchor="middle" font-size="13" font-weight="700" fill="#534AB7" letter-spacing="0.1em">🧠 MNÉMO : « MUTATION · FLUX · SÉLECTION · DÉRIVE · NON-PANMIXIE = les 5 façons d'évoluer »</text>
+  </g>
+</svg>
+
+  </div>
+
+  <div class="schema">
+    <h3 style="margin-top:0; text-align:center;">2. Méthode de calcul H-W en 5 étapes (drépanocytose)</h3>
+    <p class="schema-caption">L'algorithme pas à pas : q² → q → p → 2pq → vérification</p>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" font-family="-apple-system, 'Segoe UI', sans-serif">
+  <style>
+    .title { font-size: 26px; font-weight: 700; fill: #1F1F1D; }
+    .subtitle { font-size: 14px; fill: #8A8A85; }
+    .step-num { font-size: 24px; font-weight: 700; fill: white; }
+    .step-h { font-size: 16px; font-weight: 700; }
+    .calc { font-family: 'SF Mono', Menlo, Consolas, monospace; font-size: 13px; }
+  </style>
+
+  <text x="600" y="40" text-anchor="middle" class="title">Méthode pas à pas pour résoudre un exo Hardy-Weinberg</text>
+  <text x="600" y="62" text-anchor="middle" class="subtitle">Exemple : la drépanocytose touche 1 personne sur 400 dans une population. Calculer toutes les fréquences.</text>
+
+  <!-- ÉNONCÉ -->
+  <g transform="translate(60,90)">
+    <rect width="1080" height="80" rx="10" fill="#FAFAF7" stroke="#1F1F1D" stroke-width="1.5"/>
+    <text x="20" y="28" font-size="14" font-weight="700" fill="#1F1F1D">📌 ÉNONCÉ</text>
+    <foreignObject x="20" y="34" width="1040" height="50">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:13px; color:#1F1F1D; line-height:1.5;">
+        La drépanocytose est une maladie <b>autosomique récessive</b>. Dans une population, <b>1 personne sur 400</b> est malade. <br/>
+        On suppose la population à l'équilibre de Hardy-Weinberg. Calculer : (a) la fréquence de l'allèle malade q, (b) la fréquence de l'allèle sain p, (c) la proportion de porteurs sains (hétérozygotes).
+      </div>
+    </foreignObject>
+  </g>
+
+  <!-- ÉTAPE 1 -->
+  <g transform="translate(60,190)">
+    <rect width="1080" height="100" rx="10" fill="#E1F5EE" stroke="#0F6E56" stroke-width="2"/>
+    <circle cx="40" cy="50" r="22" fill="#0F6E56"/>
+    <text x="40" y="58" text-anchor="middle" class="step-num">1</text>
+    <text x="80" y="32" class="step-h" fill="#04342C">IDENTIFIER : qui est qui ?</text>
+    <foreignObject x="80" y="38" width="980" height="60">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:13px; color:#04342C; line-height:1.55;">
+        Maladie <b>récessive</b> → seuls les <b>homozygotes aa (= q²)</b> sont malades. Les hétérozygotes Aa (= 2pq) sont <b>porteurs SAINS</b>. Les AA (= p²) sont sains non-porteurs.<br/>
+        🎯 <b>Donnée de l'énoncé :</b> 1/400 malades = <b>q² = 1/400 = 0,0025</b>
+      </div>
+    </foreignObject>
+  </g>
+
+  <!-- ÉTAPE 2 -->
+  <g transform="translate(60,310)">
+    <rect width="1080" height="100" rx="10" fill="#E6F1FB" stroke="#2E75B6" stroke-width="2"/>
+    <circle cx="40" cy="50" r="22" fill="#2E75B6"/>
+    <text x="40" y="58" text-anchor="middle" class="step-num">2</text>
+    <text x="80" y="32" class="step-h" fill="#0C447C">CALCULER q (fréq. allèle récessif)</text>
+    <foreignObject x="80" y="38" width="980" height="60">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:13px; color:#0C447C; line-height:1.55;">
+        Comme q² = 0,0025 → <b>q = √0,0025 = 0,05</b><br/>
+        ✓ L'allèle malade « a » a une fréquence de <b>5 %</b> dans la population. <i>(C'est la racine carrée du nombre de malades, retiens-le.)</i>
+      </div>
+    </foreignObject>
+  </g>
+
+  <!-- ÉTAPE 3 -->
+  <g transform="translate(60,430)">
+    <rect width="1080" height="100" rx="10" fill="#FAEEDA" stroke="#BA7517" stroke-width="2"/>
+    <circle cx="40" cy="50" r="22" fill="#BA7517"/>
+    <text x="40" y="58" text-anchor="middle" class="step-num">3</text>
+    <text x="80" y="32" class="step-h" fill="#5C3909">CALCULER p (fréq. allèle dominant)</text>
+    <foreignObject x="80" y="38" width="980" height="60">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:13px; color:#5C3909; line-height:1.55;">
+        Équation 1 : <b>p + q = 1</b> → <b>p = 1 − q = 1 − 0,05 = 0,95</b><br/>
+        ✓ L'allèle sain « A » a une fréquence de <b>95 %</b>. (C'est l'allèle majoritaire, c'est cohérent.)
+      </div>
+    </foreignObject>
+  </g>
+
+  <!-- ÉTAPE 4 -->
+  <g transform="translate(60,550)">
+    <rect width="1080" height="100" rx="10" fill="#FCEBEB" stroke="#A32D2D" stroke-width="2"/>
+    <circle cx="40" cy="50" r="22" fill="#A32D2D"/>
+    <text x="40" y="58" text-anchor="middle" class="step-num">4</text>
+    <text x="80" y="32" class="step-h" fill="#501313">CALCULER 2pq (porteurs sains hétérozygotes)</text>
+    <foreignObject x="80" y="38" width="980" height="60">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:13px; color:#501313; line-height:1.55;">
+        <b>2pq = 2 × 0,95 × 0,05 = 0,095</b><br/>
+        ✓ Environ <b>9,5 % de la population</b> est porteuse saine = <b>1 personne sur 10,5</b>. <i>Beaucoup plus que les malades !</i>
+      </div>
+    </foreignObject>
+  </g>
+
+  <!-- ÉTAPE 5 -->
+  <g transform="translate(60,670)">
+    <rect width="1080" height="80" rx="10" fill="#EEEDFE" stroke="#534AB7" stroke-width="2"/>
+    <circle cx="40" cy="40" r="22" fill="#534AB7"/>
+    <text x="40" y="48" text-anchor="middle" class="step-num">5</text>
+    <text x="80" y="28" class="step-h" fill="#26215C">VÉRIFIER avec p² + 2pq + q² = 1</text>
+    <foreignObject x="80" y="34" width="980" height="50">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:13px; color:#26215C; line-height:1.5;">
+        <b>p² = 0,9025 · 2pq = 0,095 · q² = 0,0025 → total = 1,000 ✓</b> Cohérent. Réponse finale validée.
+      </div>
+    </foreignObject>
+  </g>
+</svg>
+
+  </div>
+
+  <div class="schema">
+    <h3 style="margin-top:0; text-align:center;">3. Dérive génétique : étranglement vs fondateur</h3>
+    <p class="schema-caption">Les 2 mécanismes types — guépard vs Amish</p>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" font-family="-apple-system, 'Segoe UI', sans-serif">
+  <style>
+    .title { font-size: 26px; font-weight: 700; fill: #1F1F1D; }
+    .subtitle { font-size: 14px; fill: #8A8A85; }
+    .col-title { font-size: 18px; font-weight: 700; }
+    .label { font-size: 11px; fill: #4A4A47; }
+    .step-label { font-size: 12px; font-weight: 700; }
+  </style>
+
+  <text x="600" y="40" text-anchor="middle" class="title">Dérive génétique — modification ALÉATOIRE des fréquences alléliques</text>
+  <text x="600" y="62" text-anchor="middle" class="subtitle">Le hasard prend le dessus quand la population est petite — 2 mécanismes types</text>
+
+  <!-- Définition centrale -->
+  <g transform="translate(60,90)">
+    <rect width="1080" height="80" rx="10" fill="#FAFAF7" stroke="#1F1F1D" stroke-width="1.5"/>
+    <text x="540" y="32" text-anchor="middle" font-size="14" font-weight="700" fill="#1F1F1D">📌 DÉFINITION</text>
+    <foreignObject x="20" y="40" width="1040" height="40">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:13px; color:#1F1F1D; line-height:1.5; text-align:center;">
+        La <b>dérive génétique</b> est une modification <b>ALÉATOIRE (= due au hasard)</b> de la fréquence allélique d'une population, sans rapport avec la valeur sélective des allèles. Elle est d'autant plus forte que la population est <b>petite</b>.
+      </div>
+    </foreignObject>
+  </g>
+
+  <!-- ===== EFFET D'ÉTRANGLEMENT ===== -->
+  <g transform="translate(60,200)">
+    <rect width="540" height="540" rx="14" fill="#FCEBEB" stroke="#A32D2D" stroke-width="2"/>
+    <rect width="540" height="50" rx="14" fill="#A32D2D"/>
+    <text x="270" y="32" text-anchor="middle" fill="white" class="col-title">⚠ EFFET D'ÉTRANGLEMENT (Bottleneck)</text>
+
+    <text x="270" y="78" text-anchor="middle" font-size="13" fill="#501313">
+      <tspan font-weight="700">Cause :</tspan> réduction <tspan font-weight="700">brutale et massive</tspan> de la population
+    </text>
+    <text x="270" y="96" text-anchor="middle" font-size="11" fill="#501313" font-style="italic">(catastrophe naturelle, chasse, épidémie, modification de l'environnement)</text>
+
+    <!-- ÉTAPE 1 : grande population -->
+    <g transform="translate(40,120)">
+      <text x="0" y="0" class="step-label" fill="#501313">1️⃣ Grande population initiale (diversité ↑)</text>
+      <ellipse cx="225" cy="45" rx="220" ry="40" fill="#FCEBEB" stroke="#A32D2D"/>
+      <!-- Ronds de couleurs variées -->
+      <g>
+        <circle cx="40"  cy="35" r="6" fill="#A32D2D"/>
+        <circle cx="65"  cy="55" r="6" fill="#0F6E56"/>
+        <circle cx="90"  cy="35" r="6" fill="#2E75B6"/>
+        <circle cx="115" cy="55" r="6" fill="#BA7517"/>
+        <circle cx="140" cy="35" r="6" fill="#534AB7"/>
+        <circle cx="165" cy="55" r="6" fill="#A32D2D"/>
+        <circle cx="190" cy="35" r="6" fill="#0F6E56"/>
+        <circle cx="215" cy="55" r="6" fill="#2E75B6"/>
+        <circle cx="240" cy="35" r="6" fill="#534AB7"/>
+        <circle cx="265" cy="55" r="6" fill="#BA7517"/>
+        <circle cx="290" cy="35" r="6" fill="#A32D2D"/>
+        <circle cx="315" cy="55" r="6" fill="#2E75B6"/>
+        <circle cx="340" cy="35" r="6" fill="#0F6E56"/>
+        <circle cx="365" cy="55" r="6" fill="#534AB7"/>
+        <circle cx="390" cy="35" r="6" fill="#BA7517"/>
+        <circle cx="415" cy="55" r="6" fill="#A32D2D"/>
+      </g>
+    </g>
+
+    <!-- Goulot -->
+    <g transform="translate(140,225)">
+      <text x="125" y="0" text-anchor="middle" font-size="13" font-weight="700" fill="#501313">⚡ CATASTROPHE</text>
+      <path d="M 0,10 L 100,40 L 100,80 L 150,80 L 150,40 L 250,10 L 250,90 L 0,90 Z" fill="#A32D2D" fill-opacity="0.3" stroke="#A32D2D" stroke-width="1.5"/>
+      <text x="125" y="60" text-anchor="middle" font-size="11" fill="#501313" font-style="italic">goulot d'étranglement</text>
+    </g>
+
+    <!-- ÉTAPE 2 : petite population aléatoire -->
+    <g transform="translate(40,335)">
+      <text x="0" y="0" class="step-label" fill="#501313">2️⃣ Survivants tirés au hasard (diversité ↓)</text>
+      <ellipse cx="225" cy="45" rx="100" ry="35" fill="#FCEBEB" stroke="#A32D2D"/>
+      <!-- Quelques ronds, peu variés (hasard) -->
+      <circle cx="170" cy="40" r="6" fill="#A32D2D"/>
+      <circle cx="195" cy="50" r="6" fill="#A32D2D"/>
+      <circle cx="220" cy="35" r="6" fill="#534AB7"/>
+      <circle cx="245" cy="55" r="6" fill="#A32D2D"/>
+      <circle cx="270" cy="40" r="6" fill="#A32D2D"/>
+      <text x="225" y="100" text-anchor="middle" font-size="11" fill="#501313" font-style="italic">→ certains allèles ont disparu par hasard</text>
+    </g>
+
+    <!-- Exemple concret -->
+    <g transform="translate(40,460)">
+      <rect width="460" height="60" rx="8" fill="white" stroke="#A32D2D"/>
+      <text x="14" y="22" font-size="13" font-weight="700" fill="#501313">🐆 EXEMPLE — Le guépard</text>
+      <foreignObject x="14" y="28" width="436" height="40">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:11.5px; color:#501313; line-height:1.4;">
+          Il y a ~10 000 ans, la population de guépards a chuté drastiquement. Aujourd'hui, leur diversité génétique est si faible que tous les individus se ressemblent quasi génétiquement.
+        </div>
+      </foreignObject>
+    </g>
+  </g>
+
+  <!-- ===== EFFET FONDATEUR ===== -->
+  <g transform="translate(620,200)">
+    <rect width="520" height="540" rx="14" fill="#EEEDFE" stroke="#534AB7" stroke-width="2"/>
+    <rect width="520" height="50" rx="14" fill="#534AB7"/>
+    <text x="260" y="32" text-anchor="middle" fill="white" class="col-title">🏝 EFFET FONDATEUR (Founder)</text>
+
+    <text x="260" y="78" text-anchor="middle" font-size="13" fill="#26215C">
+      <tspan font-weight="700">Cause :</tspan> <tspan font-weight="700">colonisation</tspan> d'une nouvelle région par un petit groupe
+    </text>
+    <text x="260" y="96" text-anchor="middle" font-size="11" fill="#26215C" font-style="italic">(île, région isolée, communauté religieuse fermée)</text>
+
+    <!-- ÉTAPE 1 : population mère -->
+    <g transform="translate(40,120)">
+      <text x="0" y="0" class="step-label" fill="#26215C">1️⃣ Population MÈRE (continent)</text>
+      <ellipse cx="220" cy="45" rx="215" ry="40" fill="#EEEDFE" stroke="#534AB7"/>
+      <!-- Ronds variés -->
+      <g>
+        <circle cx="40"  cy="35" r="6" fill="#A32D2D"/>
+        <circle cx="65"  cy="55" r="6" fill="#0F6E56"/>
+        <circle cx="90"  cy="35" r="6" fill="#2E75B6"/>
+        <circle cx="115" cy="55" r="6" fill="#BA7517"/>
+        <circle cx="140" cy="35" r="6" fill="#534AB7"/>
+        <circle cx="165" cy="55" r="6" fill="#A32D2D"/>
+        <circle cx="190" cy="35" r="6" fill="#0F6E56"/>
+        <circle cx="215" cy="55" r="6" fill="#2E75B6"/>
+        <circle cx="240" cy="35" r="6" fill="#534AB7"/>
+        <circle cx="265" cy="55" r="6" fill="#BA7517"/>
+        <circle cx="290" cy="35" r="6" fill="#A32D2D"/>
+        <circle cx="315" cy="55" r="6" fill="#2E75B6"/>
+        <circle cx="340" cy="35" r="6" fill="#0F6E56"/>
+        <circle cx="365" cy="55" r="6" fill="#534AB7"/>
+        <circle cx="390" cy="35" r="6" fill="#BA7517"/>
+        <!-- 1 allele rare entouré -->
+        <circle cx="100" cy="55" r="8" fill="#FFD700" stroke="#1F1F1D" stroke-width="2"/>
+        <text x="100" y="58" text-anchor="middle" font-size="9" font-weight="700">!</text>
+      </g>
+      <text x="100" y="85" text-anchor="middle" font-size="10" fill="#501313" font-style="italic">allèle rare</text>
+    </g>
+
+    <!-- Flèche colonisation -->
+    <g transform="translate(150,225)">
+      <text x="110" y="0" text-anchor="middle" font-size="13" font-weight="700" fill="#26215C">🏝 COLONISATION</text>
+      <path d="M 60,30 Q 100,10 160,30 L 160,70 Q 100,50 60,70 Z" fill="#534AB7" fill-opacity="0.3" stroke="#534AB7" stroke-width="1.5"/>
+      <text x="110" y="55" text-anchor="middle" font-size="11" fill="#26215C" font-style="italic">petit groupe, dont le porteur</text>
+      <text x="110" y="68" text-anchor="middle" font-size="11" fill="#26215C" font-style="italic">de l'allèle rare !</text>
+    </g>
+
+    <!-- ÉTAPE 2 : nouvelle pop -->
+    <g transform="translate(40,335)">
+      <text x="0" y="0" class="step-label" fill="#26215C">2️⃣ Nouvelle population isolée (allèle rare ↑↑)</text>
+      <ellipse cx="220" cy="45" rx="100" ry="35" fill="#EEEDFE" stroke="#534AB7"/>
+      <circle cx="170" cy="40" r="6" fill="#0F6E56"/>
+      <circle cx="195" cy="50" r="8" fill="#FFD700" stroke="#1F1F1D" stroke-width="2"/>
+      <text x="195" y="53" text-anchor="middle" font-size="9" font-weight="700">!</text>
+      <circle cx="220" cy="35" r="6" fill="#534AB7"/>
+      <circle cx="245" cy="55" r="6" fill="#0F6E56"/>
+      <circle cx="270" cy="40" r="8" fill="#FFD700" stroke="#1F1F1D" stroke-width="2"/>
+      <text x="270" y="43" text-anchor="middle" font-size="9" font-weight="700">!</text>
+      <text x="220" y="100" text-anchor="middle" font-size="11" fill="#26215C" font-style="italic">→ allèle rare devient majoritaire par hasard</text>
+    </g>
+
+    <!-- Exemple concret -->
+    <g transform="translate(40,460)">
+      <rect width="440" height="60" rx="8" fill="white" stroke="#534AB7"/>
+      <text x="14" y="22" font-size="13" font-weight="700" fill="#26215C">👨‍👩 EXEMPLE — Les Amish &amp; syndrome d'Ellis-van Creveld</text>
+      <foreignObject x="14" y="28" width="416" height="40">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:11.5px; color:#26215C; line-height:1.4;">
+          La communauté amish de Pennsylvanie descend d'un petit groupe de fondateurs. L'un d'eux portait un allèle rare → fréquence de la maladie y est ~50× plus élevée qu'ailleurs.
+        </div>
+      </foreignObject>
+    </g>
+  </g>
+</svg>
+
+  </div>
+
+  <div class="schema">
+    <h3 style="margin-top:0; text-align:center;">4. Les 4 mécanismes d'évolution + flux vs dérive</h3>
+    <p class="schema-caption">Mutations · Sélection · Flux génétique · Dérive — avec le tableau de comparaison flux/dérive</p>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" font-family="-apple-system, 'Segoe UI', sans-serif">
+  <style>
+    .title { font-size: 26px; font-weight: 700; fill: #1F1F1D; }
+    .subtitle { font-size: 14px; fill: #8A8A85; }
+    .card-h { font-size: 17px; font-weight: 700; }
+    .card-text { font-size: 12.5px; }
+  </style>
+
+  <text x="600" y="40" text-anchor="middle" class="title">Les 4 mécanismes qui font évoluer une population</text>
+  <text x="600" y="62" text-anchor="middle" class="subtitle">Si une population n'est PAS à l'équilibre H-W, c'est qu'au moins un de ces 4 mécanismes agit (+ croisements non aléatoires)</text>
+
+  <!-- 4 cartes en grille 2x2 -->
+  <!-- 1 : MUTATIONS -->
+  <g transform="translate(60,90)">
+    <rect width="540" height="200" rx="14" fill="#FAEEDA" stroke="#BA7517" stroke-width="2"/>
+    <rect width="540" height="44" rx="14" fill="#BA7517"/>
+    <text x="20" y="30" fill="white" class="card-h">① MUTATIONS</text>
+    <text x="520" y="30" text-anchor="end" fill="white" font-size="13" font-style="italic">source primaire de variabilité</text>
+    <foreignObject x="20" y="58" width="500" height="135">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:13px; color:#5C3909; line-height:1.55;">
+        <b>📌 Définition :</b> erreur de copie dans la séquence ADN au fil des divisions cellulaires, créant un <b>nouvel allèle</b>.<br/><br/>
+        <b>📌 Caractéristiques :</b><br/>
+        • <b>Spontanées et aléatoires</b> (pas dirigées par le besoin)<br/>
+        • Fréquence faible, mais ↗ par <b>agents mutagènes</b> (UV, rayons X, γ, radioactivité)<br/>
+        • Conséquences : <b>néfastes / bénéfiques / neutres</b> (imprévisible)<br/>
+        • Seules les mutations dans les cellules <b>germinales</b> sont transmissibles
+      </div>
+    </foreignObject>
+  </g>
+
+  <!-- 2 : SÉLECTION NATURELLE -->
+  <g transform="translate(620,90)">
+    <rect width="540" height="200" rx="14" fill="#E1F5EE" stroke="#0F6E56" stroke-width="2"/>
+    <rect width="540" height="44" rx="14" fill="#0F6E56"/>
+    <text x="20" y="30" fill="white" class="card-h">② SÉLECTION NATURELLE</text>
+    <text x="520" y="30" text-anchor="end" fill="white" font-size="13" font-style="italic">trie les variations</text>
+    <foreignObject x="20" y="58" width="500" height="135">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:13px; color:#04342C; line-height:1.55;">
+        <b>📌 Définition :</b> certains génotypes ont une <b>meilleure fitness</b> (succès reproducteur) → leurs allèles deviennent plus fréquents.<br/><br/>
+        <b>📌 3 formes (cf. J19) :</b><br/>
+        • Directionnelle (un extrême gagne)<br/>
+        • Stabilisante (le moyen gagne)<br/>
+        • Diversifiante (les 2 extrêmes gagnent)<br/>
+        <b>📌 Sélection sexuelle</b> = forme particulière, focus sur la reproduction
+      </div>
+    </foreignObject>
+  </g>
+
+  <!-- 3 : FLUX GÉNÉTIQUE -->
+  <g transform="translate(60,310)">
+    <rect width="540" height="200" rx="14" fill="#E6F1FB" stroke="#2E75B6" stroke-width="2"/>
+    <rect width="540" height="44" rx="14" fill="#2E75B6"/>
+    <text x="20" y="30" fill="white" class="card-h">③ FLUX GÉNÉTIQUE (migration)</text>
+    <text x="520" y="30" text-anchor="end" fill="white" font-size="13" font-style="italic">homogénéise les populations</text>
+    <foreignObject x="20" y="58" width="500" height="135">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:13px; color:#0C447C; line-height:1.55;">
+        <b>📌 Définition :</b> échange génétique entre 2 populations différentes via la migration et la reproduction.<br/><br/>
+        <b>📌 2 effets principaux :</b><br/>
+        • ↗ <b>variabilité allélique</b> dans chaque population<br/>
+        • ↘ <b>différences génétiques</b> entre les 2 populations (elles se ressemblent davantage)<br/><br/>
+        ⚠ <b>Effet inverse de la dérive</b> : la dérive isole, le flux mélange.
+      </div>
+    </foreignObject>
+  </g>
+
+  <!-- 4 : DÉRIVE GÉNÉTIQUE -->
+  <g transform="translate(620,310)">
+    <rect width="540" height="200" rx="14" fill="#FCEBEB" stroke="#A32D2D" stroke-width="2"/>
+    <rect width="540" height="44" rx="14" fill="#A32D2D"/>
+    <text x="20" y="30" fill="white" class="card-h">④ DÉRIVE GÉNÉTIQUE</text>
+    <text x="520" y="30" text-anchor="end" fill="white" font-size="13" font-style="italic">le hasard prend le dessus</text>
+    <foreignObject x="20" y="58" width="500" height="135">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:13px; color:#501313; line-height:1.55;">
+        <b>📌 Définition :</b> modification <b>ALÉATOIRE</b> de la fréquence allélique. Forte quand la population est <b>petite</b>.<br/><br/>
+        <b>📌 2 causes-types :</b><br/>
+        • <b>Étranglement</b> (bottleneck) : catastrophe → grosse perte d'effectif<br/>
+        • <b>Fondateur</b> : petit groupe colonise une nouvelle région<br/><br/>
+        💡 Peut figer un allèle rare ou en éliminer un fréquent — sans aucun rapport avec sa valeur sélective.
+      </div>
+    </foreignObject>
+  </g>
+
+  <!-- TABLEAU DE COMPARAISON FLUX vs DÉRIVE -->
+  <g transform="translate(60,540)">
+    <rect width="1100" height="160" rx="14" fill="#FAFAF7" stroke="#1F1F1D" stroke-width="1.5"/>
+    <text x="550" y="32" text-anchor="middle" font-size="16" font-weight="700" fill="#1F1F1D">⚖ Le piège : ne JAMAIS confondre flux génétique et dérive</text>
+
+    <!-- Header tableau -->
+    <rect x="20" y="50" width="280" height="35" fill="#1F1F1D"/>
+    <rect x="300" y="50" width="390" height="35" fill="#2E75B6"/>
+    <rect x="690" y="50" width="390" height="35" fill="#A32D2D"/>
+    <text x="160" y="72" text-anchor="middle" fill="white" font-size="14" font-weight="700">Critère</text>
+    <text x="495" y="72" text-anchor="middle" fill="white" font-size="14" font-weight="700">Flux génétique</text>
+    <text x="885" y="72" text-anchor="middle" fill="white" font-size="14" font-weight="700">Dérive génétique</text>
+
+    <!-- Ligne 1 -->
+    <rect x="20" y="85" width="280" height="35" fill="#F1EFE8"/>
+    <rect x="300" y="85" width="390" height="35" fill="#E6F1FB"/>
+    <rect x="690" y="85" width="390" height="35" fill="#FCEBEB"/>
+    <text x="32" y="107" font-size="13" font-weight="600" fill="#1F1F1D">Origine</text>
+    <text x="312" y="107" font-size="12.5" fill="#0C447C">Migration entre populations</text>
+    <text x="702" y="107" font-size="12.5" fill="#501313">Hasard (petite population)</text>
+
+    <!-- Ligne 2 -->
+    <rect x="20" y="120" width="280" height="35" fill="#FAFAF7"/>
+    <rect x="300" y="120" width="390" height="35" fill="#E6F1FB"/>
+    <rect x="690" y="120" width="390" height="35" fill="#FCEBEB"/>
+    <text x="32" y="142" font-size="13" font-weight="600" fill="#1F1F1D">Effet sur la diversité</text>
+    <text x="312" y="142" font-size="12.5" fill="#0C447C">↗ augmente (apport d'allèles nouveaux)</text>
+    <text x="702" y="142" font-size="12.5" fill="#501313">↘ diminue (perte aléatoire d'allèles)</text>
+  </g>
+</svg>
+
+  </div>
+
+  <div class="schema">
+    <h3 style="margin-top:0; text-align:center;">5. Spéciation : allopatrique vs sympatrique + isolements pré/postzygotiques</h3>
+    <p class="schema-caption">Les 6 barrières prézygotiques + l'exemple cheval × âne pour la postzygotique</p>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" font-family="-apple-system, 'Segoe UI', sans-serif">
+  <style>
+    .title { font-size: 26px; font-weight: 700; fill: #1F1F1D; }
+    .subtitle { font-size: 14px; fill: #8A8A85; }
+    .h-cell { font-size: 15px; font-weight: 700; }
+    .col-title { font-size: 17px; font-weight: 700; }
+  </style>
+
+  <text x="600" y="40" text-anchor="middle" class="title">Spéciation — la formation d'une nouvelle espèce</text>
+  <text x="600" y="62" text-anchor="middle" class="subtitle">Sans isolement, le flux génétique maintient la population homogène. Avec isolement → 2 destins divergents.</text>
+
+  <!-- DÉFINITION -->
+  <g transform="translate(60,90)">
+    <rect width="1080" height="70" rx="10" fill="#FAFAF7" stroke="#1F1F1D" stroke-width="1.5"/>
+    <foreignObject x="20" y="14" width="1040" height="56">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:13px; color:#1F1F1D; line-height:1.5;">
+        <b>📌 Espèce</b> (rappel J1) = ensemble d'individus pouvant donner une descendance <b>FÉCONDE</b>.<br/>
+        <b>📌 Spéciation</b> = processus de formation d'une nouvelle espèce suite à un <b>isolement reproductif</b>. ⚠ Sans isolement, le flux génétique tend toujours à maintenir la population homogène — pas de nouvelle espèce possible.
+      </div>
+    </foreignObject>
+  </g>
+
+  <!-- ===== ALLOPATRIQUE vs SYMPATRIQUE ===== -->
+  <!-- COL 1 : Allopatrique -->
+  <g transform="translate(60,180)">
+    <rect width="540" height="280" rx="14" fill="#E6F1FB" stroke="#2E75B6" stroke-width="2"/>
+    <rect width="540" height="44" rx="14" fill="#2E75B6"/>
+    <text x="270" y="30" text-anchor="middle" fill="white" class="col-title">⛰ Spéciation ALLOPATRIQUE</text>
+
+    <text x="270" y="68" text-anchor="middle" font-size="13" font-style="italic" fill="#0C447C">
+      « allo » = autre · « patris » = patrie → AUTRES TERRITOIRES
+    </text>
+
+    <!-- Schéma : 2 populations séparées par une montagne -->
+    <g transform="translate(40,90)">
+      <ellipse cx="100" cy="50" rx="80" ry="30" fill="#E6F1FB" stroke="#2E75B6"/>
+      <text x="100" y="55" text-anchor="middle" font-size="13" font-weight="700" fill="#0C447C">Pop. A</text>
+      <!-- Montagne -->
+      <polygon points="200,80 240,30 280,80" fill="#8A8A85"/>
+      <polygon points="240,80 270,40 300,80" fill="#A0826D"/>
+      <text x="245" y="100" text-anchor="middle" font-size="11" fill="#4A4A47">⛰ chaîne de montagnes</text>
+      <ellipse cx="380" cy="50" rx="80" ry="30" fill="#E6F1FB" stroke="#2E75B6"/>
+      <text x="380" y="55" text-anchor="middle" font-size="13" font-weight="700" fill="#0C447C">Pop. B</text>
+
+      <!-- Flèche temps -->
+      <path d="M 240,140 L 240,165" stroke="#0C447C" stroke-width="2"/>
+      <polygon points="240,165 234,158 246,158" fill="#0C447C"/>
+      <text x="260" y="155" font-size="11" fill="#0C447C">temps</text>
+    </g>
+
+    <foreignObject x="20" y="180" width="500" height="100">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:12.5px; color:#0C447C; line-height:1.55;">
+        <b>📌 Mécanisme :</b> 2 populations séparées <b>physiquement</b> (montagne, océan, glacier) → plus d'échange génétique → évolution divergente → 2 espèces distinctes.<br/><br/>
+        <b>📌 Exemple typique :</b> les pinsons des Galápagos (chaque île a son espèce, isolement géographique).
+      </div>
+    </foreignObject>
+  </g>
+
+  <!-- COL 2 : Sympatrique -->
+  <g transform="translate(620,180)">
+    <rect width="540" height="280" rx="14" fill="#EEEDFE" stroke="#534AB7" stroke-width="2"/>
+    <rect width="540" height="44" rx="14" fill="#534AB7"/>
+    <text x="270" y="30" text-anchor="middle" fill="white" class="col-title">🌿 Spéciation SYMPATRIQUE</text>
+
+    <text x="270" y="68" text-anchor="middle" font-size="13" font-style="italic" fill="#26215C">
+      « sym » = ensemble · « patris » = patrie → MÊME TERRITOIRE
+    </text>
+
+    <!-- Schéma : 2 populations dans la même zone -->
+    <g transform="translate(40,90)">
+      <rect x="0" y="20" width="460" height="80" rx="40" fill="#EEEDFE" stroke="#534AB7"/>
+      <text x="230" y="14" text-anchor="middle" font-size="11" fill="#26215C" font-style="italic">Même zone géographique</text>
+      <ellipse cx="120" cy="60" rx="80" ry="25" fill="white" stroke="#534AB7" stroke-dasharray="4,3"/>
+      <text x="120" y="65" text-anchor="middle" font-size="12" font-weight="700" fill="#26215C">Pop. A (jour)</text>
+      <ellipse cx="340" cy="60" rx="80" ry="25" fill="white" stroke="#A32D2D" stroke-dasharray="4,3"/>
+      <text x="340" y="65" text-anchor="middle" font-size="12" font-weight="700" fill="#501313">Pop. B (nuit)</text>
+
+      <path d="M 230,130 L 230,155" stroke="#26215C" stroke-width="2"/>
+      <polygon points="230,155 224,148 236,148" fill="#26215C"/>
+      <text x="250" y="145" font-size="11" fill="#26215C">temps</text>
+    </g>
+
+    <foreignObject x="20" y="180" width="500" height="100">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:12.5px; color:#26215C; line-height:1.55;">
+        <b>📌 Mécanisme :</b> isolement reproductif <b>SANS séparation géographique</b>.<br/><br/>
+        <b>📌 2 voies principales :</b><br/>
+        • <b>Polyploïdie</b> (duplication de chromosomes — fréquent chez les plantes, fait apparaître une espèce en UNE génération)<br/>
+        • <b>Sélection diversifiante</b> (cf. J19) en milieu hétérogène
+      </div>
+    </foreignObject>
+  </g>
+
+  <!-- ===== ISOLEMENTS PRÉZYGOTIQUES vs POSTZYGOTIQUES ===== -->
+  <g transform="translate(60,490)">
+    <rect width="1080" height="320" rx="14" fill="#FAFAF7" stroke="#1F1F1D" stroke-width="1.5"/>
+    <text x="540" y="32" text-anchor="middle" font-size="18" font-weight="700" fill="#1F1F1D">Les barrières d'isolement reproductif (qui déclenchent la spéciation)</text>
+    <text x="540" y="52" text-anchor="middle" font-size="12" fill="#8A8A85" font-style="italic">PRÉ-zygotique = avant la fécondation · POST-zygotique = après</text>
+
+    <!-- PRÉZYGOTIQUE -->
+    <g transform="translate(20,70)">
+      <rect width="640" height="240" rx="10" fill="#E1F5EE" stroke="#0F6E56" stroke-width="2"/>
+      <rect width="640" height="34" rx="10" fill="#0F6E56"/>
+      <text x="320" y="22" text-anchor="middle" fill="white" font-size="14" font-weight="700">🚫 ISOLEMENTS PRÉZYGOTIQUES (avant le zygote)</text>
+
+      <foreignObject x="14" y="46" width="612" height="190">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:12.5px; color:#04342C; line-height:1.6;">
+          <b>① Géographique</b> — séparation physique (chaîne de montagnes, mer)<br/>
+          <b>② Écologique</b> — habitats différents dans la même région (canopée vs sous-bois)<br/>
+          <b>③ Temporelle</b> — périodes de reproduction décalées (floraison à différents mois)<br/>
+          <b>④ Comportementale</b> — chants nuptiaux, parades, signaux différents (oiseaux)<br/>
+          <b>⑤ Structurale</b> — organes reproducteurs incompatibles, accouplement physiquement impossible<br/>
+          <b>⑥ Compatibilité des gamètes</b> — fécondation chimiquement impossible (récepteurs différents)<br/><br/>
+          <b>👉 Empêchent la fécondation = pas de zygote du tout.</b>
+        </div>
+      </foreignObject>
+    </g>
+
+    <!-- POSTZYGOTIQUE -->
+    <g transform="translate(680,70)">
+      <rect width="380" height="240" rx="10" fill="#FCEBEB" stroke="#A32D2D" stroke-width="2"/>
+      <rect width="380" height="34" rx="10" fill="#A32D2D"/>
+      <text x="190" y="22" text-anchor="middle" fill="white" font-size="14" font-weight="700">⚠ ISOLEMENT POSTZYGOTIQUE</text>
+
+      <foreignObject x="14" y="46" width="352" height="190">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:12.5px; color:#501313; line-height:1.55;">
+          La fécondation a bien lieu, mais le résultat est un échec.<br/><br/>
+          <b>👉 Hybrides généralement STÉRILES</b> (ne peuvent se reproduire à leur tour).<br/><br/>
+          <b>📌 Exemple emblématique :</b><br/>
+          🐎 Cheval (♀) × 🫏 Âne (♂) = <b>Mulet / Mule</b>, vivant mais STÉRILE → cheval et âne sont 2 espèces distinctes selon la définition biologique.<br/><br/>
+          <b>📌 Autres conséquences possibles :</b> hybrides peu viables, hybrides faibles.
+        </div>
+      </foreignObject>
+    </g>
+  </g>
+</svg>
+
+  </div>
+</section>
+
+<!-- ============ CALCULS H-W ============ -->
+<section class="panel" id="calculs" role="tabpanel">
+  <h2>Exercices Hardy-Weinberg</h2>
+  <p class="lead">5 exercices chiffrés progressifs. Clique sur « Voir la solution » pour révéler la correction détaillée. Essaie d'abord de résoudre seul·e !</p>
+
+  <div class="callout callout-info">
+    <div class="callout-title"><span class="icon">📐</span>Rappel des formules</div>
+    <p style="font-family:Georgia,serif; font-size:18px; font-weight:600; text-align:center; margin:8px 0;">p + q = 1 &nbsp;·&nbsp; p² + 2pq + q² = 1</p>
+    <p style="text-align:center; font-size:13px;">p² = AA · 2pq = Aa (porteurs sains) · q² = aa (malades, allèle récessif)</p>
+  </div>
+
+  <div class="exo">
+    <div class="exo-num">EXO 1 · niveau facile</div>
+    <div class="exo-q">Dans une population à l'équilibre H-W, la fréquence de l'allèle récessif <em>a</em> est <strong>q = 0,3</strong>. Calculer les fréquences des 3 génotypes (AA, Aa, aa).</div>
+    <button class="exo-toggle" onclick="this.nextElementSibling.classList.toggle('visible'); this.textContent = this.nextElementSibling.classList.contains('visible') ? 'Masquer' : 'Voir la solution'">Voir la solution</button>
+    <div class="exo-sol">
+      <strong>Étape 1.</strong> q = 0,3 → p = 1 − q = <code>0,7</code><br>
+      <strong>Étape 2.</strong> AA = p² = 0,7² = <code>0,49</code> (49 %)<br>
+      <strong>Étape 3.</strong> Aa = 2pq = 2 × 0,7 × 0,3 = <code>0,42</code> (42 %)<br>
+      <strong>Étape 4.</strong> aa = q² = 0,3² = <code>0,09</code> (9 %)<br>
+      <strong>Vérification :</strong> 0,49 + 0,42 + 0,09 = 1,00 ✓
+    </div>
+  </div>
+
+  <div class="exo">
+    <div class="exo-num">EXO 2 · classique « maladie récessive »</div>
+    <div class="exo-q">La phénylcétonurie (PCU) est une maladie autosomique récessive. Sa prévalence en Belgique est d'environ <strong>1 nouveau-né sur 10 000</strong>. La population est supposée à l'équilibre H-W. Calculer la fréquence des porteurs sains (hétérozygotes).</div>
+    <button class="exo-toggle" onclick="this.nextElementSibling.classList.toggle('visible'); this.textContent = this.nextElementSibling.classList.contains('visible') ? 'Masquer' : 'Voir la solution'">Voir la solution</button>
+    <div class="exo-sol">
+      <strong>Étape 1.</strong> Maladie récessive → malades = aa = q² = 1/10 000 = <code>0,0001</code><br>
+      <strong>Étape 2.</strong> q = √q² = √0,0001 = <code>0,01</code><br>
+      <strong>Étape 3.</strong> p = 1 − q = <code>0,99</code><br>
+      <strong>Étape 4.</strong> Porteurs sains = Aa = 2pq = 2 × 0,99 × 0,01 ≈ <code>0,0198</code> ≈ <strong>1,98 %</strong> ≈ <strong>1 personne sur 50</strong><br>
+      <strong>Lecture :</strong> il y a ~200× plus de porteurs sains que de malades. C'est typique des maladies récessives rares — une donnée importante pour le conseil génétique.
+    </div>
+  </div>
+
+  <div class="exo">
+    <div class="exo-num">EXO 3 · drépanocytose</div>
+    <div class="exo-q">Dans une région d'Afrique de l'Ouest, la fréquence des homozygotes drépanocytaires (aa) est de <strong>1,6 %</strong>. (a) Calculer la fréquence de l'allèle drépanocytaire <em>a</em>. (b) Calculer la fréquence des porteurs sains (Aa).</div>
+    <button class="exo-toggle" onclick="this.nextElementSibling.classList.toggle('visible'); this.textContent = this.nextElementSibling.classList.contains('visible') ? 'Masquer' : 'Voir la solution'">Voir la solution</button>
+    <div class="exo-sol">
+      <strong>(a)</strong> q² = 0,016 → q = √0,016 ≈ <code>0,126</code> → ~12,6 %<br>
+      <strong>(b)</strong> p = 1 − q = 0,874<br>
+      Aa = 2pq = 2 × 0,874 × 0,126 ≈ <code>0,220</code> → ~<strong>22 %</strong> de porteurs sains<br>
+      <strong>Note importante :</strong> 22 % de porteurs, c'est ÉNORME. C'est le polymorphisme équilibré (J20 cours §5) : les Aa résistent au paludisme, ce qui maintient l'allèle a à fréquence élevée malgré sa toxicité chez les aa.
+    </div>
+  </div>
+
+  <div class="exo">
+    <div class="exo-num">EXO 4 · sens inverse</div>
+    <div class="exo-q">Dans une population, la fréquence de l'allèle <em>A</em> (dominant) est <strong>p = 0,8</strong>. (a) Quelle est la proportion d'individus exprimant le phénotype dominant ? (b) Quelle est la proportion d'individus présentant le phénotype récessif ?</div>
+    <button class="exo-toggle" onclick="this.nextElementSibling.classList.toggle('visible'); this.textContent = this.nextElementSibling.classList.contains('visible') ? 'Masquer' : 'Voir la solution'">Voir la solution</button>
+    <div class="exo-sol">
+      q = 1 − p = 0,2<br>
+      <strong>(a)</strong> Le phénotype dominant est exprimé par <strong>AA + Aa</strong> (les hétérozygotes expriment aussi le phénotype dominant !).<br>
+      Phéno dominant = p² + 2pq = 0,64 + 0,32 = <code>0,96</code> → 96 %<br>
+      <em>Astuce</em> : phéno dominant = 1 − q² = 1 − 0,04 = 0,96 (plus rapide)<br>
+      <strong>(b)</strong> Phéno récessif = aa = q² = 0,2² = <code>0,04</code> → 4 %<br>
+      <strong>⚠ Piège classique :</strong> ne PAS confondre fréquence de l'allèle dominant (p = 0,8) avec fréquence du phénotype dominant (0,96). Ce sont deux choses différentes !
+    </div>
+  </div>
+
+  <div class="exo">
+    <div class="exo-num">EXO 5 · vérifier l'équilibre H-W</div>
+    <div class="exo-q">Dans une population de 1000 individus, on observe : <strong>490 AA · 420 Aa · 90 aa</strong>. La population est-elle à l'équilibre de Hardy-Weinberg ?</div>
+    <button class="exo-toggle" onclick="this.nextElementSibling.classList.toggle('visible'); this.textContent = this.nextElementSibling.classList.contains('visible') ? 'Masquer' : 'Voir la solution'">Voir la solution</button>
+    <div class="exo-sol">
+      <strong>Étape 1 — Calculer les fréquences alléliques observées</strong><br>
+      Allèle A : (2 × 490 + 420) / (2 × 1000) = (980 + 420) / 2000 = 1400/2000 = <code>p = 0,7</code><br>
+      Allèle a : (2 × 90 + 420) / 2000 = (180 + 420) / 2000 = 600/2000 = <code>q = 0,3</code><br>
+      Vérif : p + q = 1 ✓<br><br>
+      <strong>Étape 2 — Calculer les fréquences génotypiques attendues sous H-W</strong><br>
+      AA attendu = p² × 1000 = 0,49 × 1000 = <code>490</code><br>
+      Aa attendu = 2pq × 1000 = 0,42 × 1000 = <code>420</code><br>
+      aa attendu = q² × 1000 = 0,09 × 1000 = <code>90</code><br><br>
+      <strong>Conclusion :</strong> les valeurs observées (490/420/90) correspondent EXACTEMENT aux valeurs attendues sous H-W. La population <strong>est bien à l'équilibre</strong> ✓
+    </div>
+  </div>
+
+  <div class="callout callout-mnemo" style="margin-top:30px;">
+    <div class="callout-title"><span class="icon">🧠</span>Récap : 4 réflexes pour TOUT exo H-W</div>
+    <ol style="margin-left:24px;">
+      <li><strong>Identifier qui est qui</strong> : la maladie récessive = aa = q² ; le porteur sain = Aa = 2pq</li>
+      <li><strong>Toujours commencer par la racine</strong> : si on connaît q² (ou p²), prendre la racine carrée pour isoler q (ou p)</li>
+      <li><strong>Toujours utiliser p + q = 1</strong> pour trouver l'allèle manquant</li>
+      <li><strong>Vérifier en sommant</strong> : p² + 2pq + q² doit donner 1 (à un arrondi près)</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ MNÉMOS ============ -->
+<section class="panel" id="mnemos" role="tabpanel">
+  <h2>Astuces mnémotechniques</h2>
+  <p class="lead">6 mnémos pour tout retenir du J20.</p>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 1 — Les 5 conditions de Hardy-Weinberg (incontournable)</div>
+    <div class="formula">MUTATION · FLUX · SÉLECTION · DÉRIVE · NON-PANMIXIE</div>
+    <div class="detail">
+      Les 5 conditions de H-W sont précisément les 5 façons dont une population peut évoluer.<br>
+      Phrase : <em>« Mes Filles Sont Devenues Nonchalantes »</em><br>
+      <strong>M</strong>utations · <strong>F</strong>lux · <strong>S</strong>élection · <strong>D</strong>érive · <strong>N</strong>on-aléatoires
+    </div>
+  </div>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 2 — Lire les fréquences génotypiques</div>
+    <div class="formula">p² + 2pq + q²</div>
+    <div class="detail">
+      <strong>p²</strong> = homozygote dominant (AA, sain non-porteur)<br>
+      <strong>2pq</strong> = hétérozygote (Aa, <strong>porteur SAIN</strong> !)<br>
+      <strong>q²</strong> = homozygote récessif (aa, <strong>MALADE</strong> dans 90 % des exos)<br>
+      <em>Phrase : « 2 paquets de gènes différents = hétérozygote »</em>
+    </div>
+  </div>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 3 — Le réflexe « racine carrée »</div>
+    <div class="formula">q² → q → p → 2pq → ✓</div>
+    <div class="detail">
+      <strong>1️⃣</strong> Lire l'énoncé : prévalence de la maladie = q²<br>
+      <strong>2️⃣</strong> q = √q²<br>
+      <strong>3️⃣</strong> p = 1 − q<br>
+      <strong>4️⃣</strong> 2pq = porteurs sains<br>
+      <strong>5️⃣</strong> Vérifier : p² + 2pq + q² = 1
+    </div>
+  </div>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 4 — Étranglement vs Fondateur</div>
+    <div class="formula">FOND = colonisation · ÉTR = catastrophe</div>
+    <div class="detail">
+      <strong>FOND</strong>ateur → des <strong>FOND</strong>ateurs partent vers une nouvelle terre 🏝<br>
+      <strong>ÉTR</strong>anglement → l'<strong>ÉTRANGLEUR</strong> a frappé (catastrophe ⚡)<br>
+      <em>Indice de l'énoncé : « petit groupe colonise » = fondateur ; « réduction massive » = étranglement</em>
+    </div>
+  </div>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 5 — Allopatrique vs Sympatrique</div>
+    <div class="formula">ALLO = ailleurs · SYM = ensemble</div>
+    <div class="detail">
+      <strong>ALLO</strong>patrique → comme « ALLO ? T'es où ? Loin ! » → <strong>séparés géographiquement</strong> (allo = autre)<br>
+      <strong>SYM</strong>patrique → SYMpa, on reste ensemble dans la même zone → <strong>même territoire</strong> (sym = ensemble)<br>
+      <em>Cas typique sympatrique : la polyploïdie (chez les plantes, en 1 génération)</em>
+    </div>
+  </div>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 6 — Pré vs Post-zygotique</div>
+    <div class="formula">PRÉ = pas de zygote · POST = zygote raté</div>
+    <div class="detail">
+      <strong>PRÉ</strong>zygotique → empêche la fécondation, AUCUN zygote ne se forme (6 types : géo, éco, temporelle, comportementale, structurale, gamètes)<br>
+      <strong>POST</strong>zygotique → la fécondation a lieu, mais l'hybride est <strong>STÉRILE</strong> (cheval × âne = mulet)<br>
+    </div>
+  </div>
+
+  <div class="callout callout-warn" style="margin-top:30px;">
+    <div class="callout-title"><span class="icon">🎯</span>Le « test ultime » des 4 mécanismes</div>
+    <p>Devant un exo qui décrit un phénomène évolutif, pose-toi 3 questions dans cet ordre :</p>
+    <ol style="margin-left:24px; line-height:1.8;">
+      <li><strong>Y a-t-il un avantage sélectif ?</strong> Oui → <span class="pill pill-success">sélection naturelle</span></li>
+      <li><strong>Y a-t-il une migration entre populations ?</strong> Oui → <span class="pill pill-info">flux génétique</span></li>
+      <li><strong>La population est-elle petite et le changement aléatoire ?</strong> Oui → <span class="pill pill-danger">dérive</span> (préciser : étranglement ou fondateur)</li>
+    </ol>
+    <p style="margin-top:8px;">Si rien de tout ça → vraisemblablement <span class="pill pill-warn">mutation</span> (ou H-W tient).</p>
+  </div>
+</section>
+
+<!-- ============ FLASHCARDS ============ -->
+<section class="panel" id="flashcards" role="tabpanel">
+  <h2>Flashcards — clique pour retourner</h2>
+  <p class="lead">25 flashcards pour ancrer les concepts du J20. Tags Anki : <code>Module-C::Hardy-W</code>, <code>Module-C::Derive</code>, <code>Module-C::Speciation</code>.</p>
+  <div class="flashcard-grid" id="flashcardGrid"></div>
+</section>
+
+<!-- ============ PLAN DU JOUR ============ -->
+<section class="panel" id="plan" role="tabpanel">
+  <h2>Plan du jour — méthode 3R</h2>
+  <p class="lead">Découpage en 3 blocs adaptés à ton emploi du temps fractionné.</p>
+
+  <div class="blocs">
+    <div class="bloc bloc-a">
+      <div class="bloc-time">Bloc A · 2 h · Découverte</div>
+      <h3>Cours + vidéo + schéma</h3>
+      <ul>
+        <li>Lire l'onglet "Cours" en entier (45 min)</li>
+        <li>Vidéo YouTube sur Hardy-Weinberg (15 min)</li>
+        <li>Re-dessiner le schéma 1 (équations + 5 conditions) (30 min)</li>
+        <li>Re-dessiner le schéma 5 (spéciation) (30 min)</li>
+      </ul>
+    </div>
+    <div class="bloc bloc-b">
+      <div class="bloc-time">Bloc B · 1 h 30 · Mémorisation + calculs</div>
+      <h3>Flashcards + exos H-W</h3>
+      <ul>
+        <li>Créer 25 cartes Anki (40 min)</li>
+        <li>Faire les 5 exos H-W de l'onglet "Calculs" (40 min)</li>
+        <li>Récitation : les 5 conditions à voix haute (10 min)</li>
+      </ul>
+    </div>
+    <div class="bloc bloc-c">
+      <div class="bloc-time">Bloc C · 1–2 h · Application</div>
+      <h3>QCM + révision active</h3>
+      <ul>
+        <li>QCM blanc 15 questions (45 min)</li>
+        <li>Correction et compréhension des erreurs (30 min)</li>
+        <li>Re-faire les exos H-W ratés (20 min)</li>
+        <li>Synthèse : tableau flux vs dérive sur ton cahier (15 min)</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 style="margin-top:40px;">📺 Vidéos YouTube recommandées</h2>
+  <div class="video-grid">
+    <a href="https://www.youtube.com/results?search_query=hardy+weinberg+%C3%A9quation+exemple" target="_blank" class="video-card">
+      <div class="video-thumb">▶</div>
+      <div>
+        <div class="video-title">Recherche : « Hardy-Weinberg équation exemple »</div>
+        <div class="video-meta">Démonstration et exemples chiffrés</div>
+      </div>
+    </a>
+    <a href="https://www.youtube.com/results?search_query=d%C3%A9rive+g%C3%A9n%C3%A9tique+effet+fondateur" target="_blank" class="video-card">
+      <div class="video-thumb">▶</div>
+      <div>
+        <div class="video-title">Recherche : « dérive génétique effet fondateur »</div>
+        <div class="video-meta">Animations Amish, guépard</div>
+      </div>
+    </a>
+    <a href="https://www.youtube.com/results?search_query=sp%C3%A9ciation+allopatrique+sympatrique" target="_blank" class="video-card">
+      <div class="video-thumb">▶</div>
+      <div>
+        <div class="video-title">Recherche : « spéciation allopatrique sympatrique »</div>
+        <div class="video-meta">Schémas visuels et exemples</div>
+      </div>
+    </a>
+    <a href="https://www.youtube.com/results?search_query=dr%C3%A9panocytose+paludisme+polymorphisme+%C3%A9quilibr%C3%A9" target="_blank" class="video-card">
+      <div class="video-thumb">▶</div>
+      <div>
+        <div class="video-title">Recherche : « drépanocytose paludisme polymorphisme »</div>
+        <div class="video-meta">Cas d'avantage hétérozygote</div>
+      </div>
+    </a>
+  </div>
+
+  <div class="callout callout-danger" style="margin-top:24px;">
+    <div class="callout-title"><span class="icon">⚡</span>Stratégie ARES (-0,33 par mauvaise réponse)</div>
+    <ul>
+      <li>Calcul H-W : <strong>vérifie systématiquement p² + 2pq + q² = 1</strong> avant de cocher</li>
+      <li>Confusion <strong>fréquence allélique vs fréquence du phénotype</strong> = piège n°1</li>
+      <li>Confusion <strong>flux vs dérive</strong> = piège n°2 (effets opposés sur la diversité)</li>
+      <li>Confusion <strong>allopatrique vs sympatrique</strong> = piège n°3 (lire l'étymologie)</li>
+      <li>Hétérozygotes = porteurs SAINS (ne pas les compter dans les malades !)</li>
+    </ul>
+  </div>
+
+  <div style="text-align:center; margin-top:40px;">
+    <a href="J20_QCM_Interactif.html" style="display:inline-block; padding:14px 28px; background:var(--mnemo); color:white; text-decoration:none; border-radius:var(--radius-sm); font-weight:600;">🎯 Lancer le QCM →</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  J20 — Hardy-Weinberg, dérive &amp; spéciation · Module C · Concours ARES Médecine/Dentisterie 2026
+</footer>
+
+<script>
+const tabBtns = document.querySelectorAll('.tab-btn');
+const panels = document.querySelectorAll('.panel');
+tabBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const target = btn.dataset.tab;
+    tabBtns.forEach(b => b.classList.toggle('active', b === btn));
+    panels.forEach(p => p.classList.toggle('active', p.id === target));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+
+const flashcards = [
+  ["Définition d'une population (génétique)", "Ensemble d'individus de la même espèce, vivant dans la même zone et pouvant se reproduire entre eux"],
+  ["Définition du pool génétique", "Ensemble de tous les allèles présents dans une population à un moment donné"],
+  ["Définition de la microévolution", "Variation des fréquences alléliques dans une population au cours du temps"],
+  ["Les 2 équations de Hardy-Weinberg", "p + q = 1 (fréquences alléliques)<br>p² + 2pq + q² = 1 (fréquences génotypiques)"],
+  ["Que représente q² dans Hardy-Weinberg ?", "Fréquence des homozygotes récessifs (aa). Dans la majorité des exos = fréquence des malades, car les maladies génétiques sont souvent récessives."],
+  ["Que représente 2pq ?", "Fréquence des hétérozygotes (Aa) = porteurs SAINS d'une maladie récessive. Ils ont l'allèle malade mais ne sont pas malades eux-mêmes."],
+  ["Les 5 conditions strictes de Hardy-Weinberg", "① Pas de mutation<br>② Pas de flux génétique<br>③ Pas de sélection<br>④ Grande population<br>⑤ Croisements aléatoires (panmixie)"],
+  ["Pourquoi une population réelle n'est-elle jamais en H-W ?", "Toute population réelle subit des mutations, une certaine sélection, et a une taille finie. H-W est un MODÈLE THÉORIQUE qui sert de référence pour DÉTECTER l'évolution."],
+  ["Mnémo des 5 conditions HW", "MUTATION · FLUX · SÉLECTION · DÉRIVE · NON-PANMIXIE = les 5 façons d'évoluer"],
+  ["Réflexe pour résoudre un exo H-W (5 étapes)", "1) Identifier q² (= malades)<br>2) q = √q²<br>3) p = 1 − q<br>4) 2pq = porteurs sains<br>5) Vérifier p² + 2pq + q² = 1"],
+  ["Définition d'une mutation", "Erreur de copie dans la séquence d'ADN au fil des divisions cellulaires, créant un nouvel allèle. Spontanées et aléatoires (pas dirigées par le besoin)."],
+  ["Citer 4 agents mutagènes", "UV, rayons X, rayons γ, radioactivité"],
+  ["Définition du flux génétique", "Échange génétique entre 2 populations différentes via la migration et la reproduction. Effets : ↗ variabilité dans chaque pop, ↘ différences entre les 2 pops."],
+  ["Définition de la dérive génétique", "Modification ALÉATOIRE (= due au hasard) des fréquences alléliques. Forte quand la population est petite. Sans rapport avec la valeur sélective des allèles."],
+  ["Effet d'étranglement (bottleneck)", "Réduction brutale et massive de la population (catastrophe, chasse, épidémie). Les survivants sont un échantillon aléatoire de la diversité initiale → perte d'allèles. Ex : guépard."],
+  ["Effet fondateur", "Petit groupe d'individus colonise une nouvelle région isolée. Si l'un porte un allèle rare, cet allèle peut devenir très fréquent dans la nouvelle population. Ex : Amish (Ellis-van Creveld), moustiques du métro de Londres."],
+  ["Différence flux génétique / dérive génétique", "Flux = mélange entre populations → ↗ diversité, ↘ différences. Dérive = perte aléatoire dans une petite pop → ↘ diversité, ↗ différences. EFFETS OPPOSÉS."],
+  ["Conséquence de l'autofécondation sur H-W", "Augmente la fréquence des homozygotes (et diminue celle des hétérozygotes). Les fréquences alléliques p et q ne changent pas, mais leur répartition (p², 2pq, q²) est déformée → on n'est plus en H-W."],
+  ["Polymorphisme équilibré (drépanocytose/paludisme)", "Phénomène où un allèle néfaste est maintenu dans une population car les hétérozygotes (Aa) ont un avantage sélectif. Ex : Aa résistent au paludisme, AA y sont sensibles, aa drépanocytaires meurent. Allèle a maintenu en zone palustre."],
+  ["Différence microévolution / macroévolution", "Microévolution = variations des fréquences alléliques dans UNE population. Macroévolution = succession de microévolutions OU mutations dans gènes de développement / remaniements chromosomiques → nouvelles espèces, genres, familles."],
+  ["Définition de la spéciation", "Processus de formation d'une nouvelle espèce suite à un isolement reproductif. Sans isolement, le flux génétique maintient la population homogène — pas de spéciation possible."],
+  ["Spéciation allopatrique vs sympatrique", "Allopatrique : populations séparées GÉOGRAPHIQUEMENT (montagne, mer). Sympatrique : MÊME zone géographique, isolement par polyploïdie ou sélection diversifiante."],
+  ["Les 6 types d'isolement prézygotique", "① Géographique ② Écologique ③ Temporelle ④ Comportementale ⑤ Structurale ⑥ Compatibilité des gamètes"],
+  ["Isolement postzygotique : définition + exemple", "La fécondation a lieu mais l'hybride est généralement STÉRILE. Ex : cheval × âne = mulet/mule, vivant mais stérile → cheval et âne sont 2 espèces distinctes."],
+  ["Polyploïdie : définition et importance", "Duplication du nombre de chromosomes entiers (2n → 4n, 6n…). Très fréquente chez les plantes. Crée une nouvelle espèce en UNE seule génération. Cause principale de spéciation SYMPATRIQUE."]
+];
+
+const grid = document.getElementById('flashcardGrid');
+flashcards.forEach(([q, a]) => {
+  const card = document.createElement('div');
+  card.className = 'flashcard';
+  card.innerHTML = `
+    <div class="flashcard-inner">
+      <div class="flashcard-face flashcard-front">
+        <span class="flashcard-hint">Question</span>
+        ${q}
+      </div>
+      <div class="flashcard-face flashcard-back">
+        <span class="flashcard-hint">Réponse</span>
+        ${a}
+      </div>
+    </div>`;
+  card.addEventListener('click', () => card.classList.toggle('flipped'));
+  grid.appendChild(card);
+});
+</script>
+</body>
+</html>

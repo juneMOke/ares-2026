@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QCM J10 — Métabolisme &amp; Synthèse des protéines | ARES 2026</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #FAFAF7;
+    --bg-card: #FFFFFF;
+    --bg-soft: #F1EFE8;
+    --ink: #1F1F1D;
+    --ink-soft: #4A4A47;
+    --muted: #8A8A85;
+    --line: rgba(0,0,0,0.08);
+
+    --primary: #2E75B6;
+    --primary-soft: #E6F1FB;
+    --success: #1D9E75;
+    --success-bg: #E1F5EE;
+    --success-deep: #04342C;
+    --error: #D14545;
+    --error-bg: #FCEBEB;
+    --error-deep: #501313;
+    --warn: #BA7517;
+    --warn-bg: #FAEEDA;
+    --mnemo: #534AB7;
+    --mnemo-bg: #EEEDFE;
+
+    --font-display: Georgia, 'Times New Roman', serif;
+    --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+
+    --radius: 12px;
+    --radius-sm: 8px;
+    --shadow: 0 2px 8px rgba(0,0,0,0.06), 0 12px 32px rgba(0,0,0,0.06);
+  }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  header {
+    background: linear-gradient(135deg, #6A1B9A 0%, #BA1855 100%);
+    color: white;
+    padding: 36px 24px;
+    text-align: center;
+  }
+  header h1 {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  header .subtitle {
+    opacity: 0.85;
+    margin-top: 6px;
+    font-size: 15px;
+  }
+
+  main {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 32px 20px 80px;
+  }
+
+  .progress-wrap {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 16px;
+    z-index: 10;
+  }
+  .progress-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .progress-label {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .progress-stats { display: flex; gap: 16px; font-size: 14px; font-weight: 500; }
+  .stat-good { color: var(--success); }
+  .stat-bad { color: var(--error); }
+  .stat-skip { color: var(--muted); }
+  .progress-bar {
+    height: 6px;
+    background: var(--bg-soft);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--success));
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+
+  .question {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    padding: 28px 32px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--ink);
+    transition: border-color 0.3s;
+  }
+  .question.answered-correct { border-left-color: var(--success); }
+  .question.answered-wrong { border-left-color: var(--error); }
+  .question.answered-skipped { border-left-color: var(--warn); }
+
+  .q-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 14px;
+    gap: 12px;
+  }
+  .q-number {
+    background: var(--ink);
+    color: white;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    flex-shrink: 0;
+    font-size: 14px;
+  }
+  .q-text {
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .option {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px 18px;
+    border: 2px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--bg-card);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-size: 15px;
+    color: var(--ink-soft);
+  }
+  .option:hover:not(.disabled) {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    color: var(--ink);
+  }
+  .option.disabled { cursor: not-allowed; pointer-events: none; }
+  .option-letter {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--bg-soft);
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+  .option-text { flex: 1; line-height: 1.45; }
+
+  .option.correct {
+    border-color: var(--success);
+    background: var(--success-bg);
+    color: var(--success-deep);
+  }
+  .option.correct .option-letter { background: var(--success); color: white; }
+  .option.wrong {
+    border-color: var(--error);
+    background: var(--error-bg);
+    color: var(--error-deep);
+  }
+  .option.wrong .option-letter { background: var(--error); color: white; }
+
+  .actions { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+  .btn {
+    padding: 10px 18px;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn-skip { background: var(--bg-soft); color: var(--ink-soft); }
+  .btn-skip:hover { background: var(--warn-bg); color: var(--warn); }
+  .btn-skip:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .feedback {
+    margin-top: 18px;
+    padding: 18px 22px;
+    border-radius: var(--radius-sm);
+    border-left: 4px solid;
+    font-size: 14.5px;
+    line-height: 1.6;
+    display: none;
+    animation: slideIn 0.3s ease;
+  }
+  .feedback.show { display: block; }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .feedback-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 10px;
+  }
+  .feedback-correct { background: var(--success-bg); border-color: var(--success); color: var(--success-deep); }
+  .feedback-wrong { background: var(--error-bg); border-color: var(--error); color: var(--error-deep); }
+  .feedback-skip { background: var(--warn-bg); border-color: var(--warn); color: #5C3909; }
+  .feedback-detail { margin-top: 8px; }
+  .feedback-trap {
+    background: rgba(255,255,255,0.6);
+    padding: 10px 14px;
+    border-radius: 6px;
+    margin-top: 12px;
+    font-size: 13.5px;
+    border-left: 3px solid var(--mnemo);
+  }
+  .feedback-trap::before {
+    content: "🪤 Piège : ";
+    font-weight: 600;
+    color: var(--mnemo);
+  }
+
+  .breakdown { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(0,0,0,0.1); }
+  .breakdown-title {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: inherit;
+    opacity: 0.7;
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+  .breakdown-item {
+    display: flex;
+    gap: 10px;
+    padding: 8px 0;
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+  .breakdown-letter { font-weight: 700; flex-shrink: 0; width: 22px; }
+
+  .final-card {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    padding: 40px;
+    box-shadow: var(--shadow);
+    text-align: center;
+    display: none;
+    margin-top: 32px;
+  }
+  .final-card.show { display: block; }
+  .final-card h2 {
+    font-family: var(--font-display);
+    font-size: 32px;
+    margin-bottom: 12px;
+  }
+  .score-big {
+    font-family: var(--font-display);
+    font-size: 72px;
+    font-weight: 700;
+    margin: 20px 0;
+    line-height: 1;
+  }
+  .score-out-of { font-size: 24px; color: var(--muted); font-weight: 400; }
+  .score-points { font-size: 16px; color: var(--ink-soft); margin-bottom: 24px; }
+  .score-points strong { font-size: 22px; color: var(--ink); }
+
+  .verdict {
+    display: inline-block;
+    padding: 8px 20px;
+    border-radius: 999px;
+    font-weight: 600;
+    margin-bottom: 24px;
+  }
+  .verdict-excellent { background: var(--success-bg); color: var(--success-deep); }
+  .verdict-good { background: var(--primary-soft); color: #0C447C; }
+  .verdict-medium { background: var(--warn-bg); color: #5C3909; }
+  .verdict-low { background: var(--error-bg); color: var(--error-deep); }
+
+  .breakdown-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 14px;
+    margin: 28px 0;
+  }
+  .stat-card { padding: 16px; border-radius: var(--radius-sm); background: var(--bg-soft); }
+  .stat-num { font-size: 32px; font-weight: 700; line-height: 1; }
+  .stat-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-top: 4px;
+    font-weight: 600;
+  }
+
+  .restart-btn {
+    background: var(--ink);
+    color: white;
+    padding: 14px 32px;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+    border: none;
+    cursor: pointer;
+    margin-top: 12px;
+  }
+
+  .intro {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    padding: 28px 32px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--mnemo);
+  }
+  .intro h2 {
+    font-family: var(--font-display);
+    font-size: 22px;
+    margin-bottom: 12px;
+  }
+  .intro ul { margin-left: 20px; margin-top: 8px; }
+  .intro li { margin: 4px 0; font-size: 14.5px; }
+  .intro strong { color: var(--mnemo); }
+
+  @media (max-width: 600px) {
+    .question { padding: 22px 20px; }
+    .option { padding: 12px 14px; font-size: 14px; }
+    .score-big { font-size: 56px; }
+  }
+</style>
+</head>
+<body>
+<style>
+.ares-nav{position:sticky;top:0;z-index:99999;background:rgba(255,255,255,0.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,0,0,0.09);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;}
+.ares-nav-inner{max-width:1100px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.ares-nav-home{font-weight:700;font-size:15px;color:#1F1F1D;text-decoration:none;letter-spacing:-0.01em;}
+.ares-nav-links{display:flex;gap:4px;flex-wrap:wrap;}
+.ares-nav-links a{font-size:13.5px;font-weight:600;color:#4A4A47;text-decoration:none;padding:6px 14px;border-radius:999px;transition:all .15s ease;}
+.ares-nav-links a:hover{background:rgba(0,0,0,0.06);color:#1F1F1D;}
+.ares-nav-links a.active{background:#1F1F1D;color:#fff;}
+@media (max-width:600px){.ares-nav-inner{padding:8px 16px;}.ares-nav-home{font-size:14px;}.ares-nav-links a{padding:5px 10px;font-size:12.5px;}}
+</style>
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="../../../index.html">🧬 Biologie · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../../../../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <a href="../../../index.html">Accueil</a>
+    <a href="Index.html" class="active">Module A</a>
+    <a href="../../../Module%20B/Theorie/index.html">Module B</a>
+    <a href="../../../Module%20C/Theory/index.html">Module C</a>
+  </div>
+</div></nav>
+
+
+<header>
+  <h1>QCM J10 — Métabolisme &amp; Synthèse des protéines</h1>
+  <div class="subtitle">15 questions style ARES · Module A · Concours 2026</div>
+</header>
+
+<main>
+
+<div class="intro">
+  <h2>📌 Avant de commencer</h2>
+  <p><strong>Format ARES :</strong> 1 seule bonne réponse par question.</p>
+  <p><strong>Barème :</strong> +1 point bonne réponse · −0,33 mauvaise réponse · 0 sans réponse</p>
+  <ul>
+    <li>Tu hésites entre 2 sans aucune intuition ? <strong>Passe</strong> (espérance = 0)</li>
+    <li>Tu peux éliminer 2 propositions ? <strong>Réponds</strong> (espérance = +0,33)</li>
+    <li>Pièges majeurs J10 : <strong>« catabolisme vs anabolisme »</strong>, <strong>« 3'→5' vs 5'→3' »</strong>, <strong>« faux-sens vs non-sens »</strong></li>
+    <li>Méfie-toi des absolus : <em>« toujours », « jamais », « obligatoirement »</em></li>
+  </ul>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-top">
+    <span class="progress-label">Progression</span>
+    <div class="progress-stats">
+      <span class="stat-good">✓ <span id="countGood">0</span></span>
+      <span class="stat-bad">✗ <span id="countBad">0</span></span>
+      <span class="stat-skip">– <span id="countSkip">0</span></span>
+    </div>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+</div>
+
+<div id="questions"></div>
+
+<div class="final-card" id="finalCard">
+  <h2>🎯 Résultats</h2>
+  <div class="verdict" id="verdict"></div>
+  <div class="score-big">
+    <span id="scoreGood">0</span><span class="score-out-of">/15</span>
+  </div>
+  <div class="score-points">Score ARES : <strong id="scorePoints">0</strong> points</div>
+
+  <div class="breakdown-stats">
+    <div class="stat-card">
+      <div class="stat-num" style="color:var(--success);" id="finalGood">0</div>
+      <div class="stat-label">Bonnes</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" style="color:var(--error);" id="finalBad">0</div>
+      <div class="stat-label">Mauvaises</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" style="color:var(--muted);" id="finalSkip">0</div>
+      <div class="stat-label">Passées</div>
+    </div>
+  </div>
+
+  <p id="advice" style="color:var(--ink-soft); font-size:15px; max-width:520px; margin:0 auto;"></p>
+  <button class="restart-btn" onclick="location.reload()">🔄 Refaire le QCM</button>
+</div>
+
+</main>
+
+<script>
+const QUESTIONS = [
+  {
+    q: "Concernant le <strong>catabolisme</strong>, quelle proposition est correcte ?",
+    options: [
+      "Il assemble de petites molécules en grosses molécules",
+      "Il dégrade des grosses molécules et libère de l'énergie",
+      "Il est endergonique (consomme de l'énergie)",
+      "Il a uniquement lieu chez les plantes"
+    ],
+    correct: 1,
+    explain: {
+      correct: "Le catabolisme est l'ensemble des réactions de DÉGRADATION, exergoniques (libèrent de l'énergie). Exemple typique : la respiration cellulaire qui casse le glucose pour produire de l'ATP.",
+      a: "Faux : c'est l'ANABOLISME (assemblage de molécules).",
+      c: "Faux : le catabolisme est EXERGONIQUE (libère de l'énergie). C'est l'anabolisme qui est endergonique.",
+      d: "Faux : tous les êtres vivants ont un catabolisme (animaux, plantes, bactéries...)."
+    },
+    trap: "Mnémo « CATAstrophe = casser » : catabolisme casse, anabolisme assemble. Ne jamais inverser."
+  },
+  {
+    q: "La <strong>respiration cellulaire</strong> a lieu :",
+    options: [
+      "Uniquement dans le cytosol",
+      "Uniquement dans la mitochondrie",
+      "À la fois dans le cytosol (glycolyse) et dans la mitochondrie (Krebs + phosphorylation oxydative)",
+      "Uniquement dans le réticulum endoplasmique"
+    ],
+    correct: 2,
+    explain: {
+      correct: "La respiration cellulaire commence dans le cytosol (glycolyse, 2 ATP) puis se poursuit dans la mitochondrie : cycle de Krebs (matrice, 2 ATP) et phosphorylation oxydative (crêtes, 32-34 ATP).",
+      a: "Faux : seule la GLYCOLYSE a lieu dans le cytosol. Les 2 autres étapes sont mitochondriales.",
+      b: "Faux : la 1ère étape (glycolyse) est dans le cytosol, pas dans la mitochondrie.",
+      d: "Faux : le RE n'intervient pas dans la respiration cellulaire (rôle dans la synthèse des protéines/lipides)."
+    },
+    trap: "Piège classique : oublier que la glycolyse est cytosolique. Mnémo : les bactéries (sans mitochondrie) peuvent faire de la glycolyse — donc elle est forcément en dehors de la mitochondrie."
+  },
+  {
+    q: "Le bilan énergétique de la respiration cellulaire pour 1 molécule de glucose est d'environ :",
+    options: [
+      "2 ATP",
+      "10 ATP",
+      "36-38 ATP",
+      "100 ATP"
+    ],
+    correct: 2,
+    explain: {
+      correct: "1 glucose donne théoriquement 36-38 ATP (en pratique ~ 30 dû aux pertes). Détail : 2 (glycolyse) + 2 (Krebs) + 32-34 (phosphorylation oxydative).",
+      a: "Faux : 2 ATP, c'est le bilan de la FERMENTATION (glycolyse seule sans O₂).",
+      b: "Faux : sous-estimation. La phosphorylation oxydative à elle seule donne 32-34 ATP.",
+      d: "Faux : 100 ATP serait un rendement irréaliste."
+    },
+    trap: "Repère bien la différence respiration (36-38 ATP) vs fermentation (2 ATP). Le facteur 18-19 entre les deux explique pourquoi nous avons tant besoin d'oxygène."
+  },
+  {
+    q: "Quelle proposition concernant la <strong>fermentation</strong> est correcte ?",
+    options: [
+      "Elle utilise les mitochondries pour produire de l'ATP",
+      "Elle se déroule uniquement dans le cytoplasme et produit 2 ATP par glucose",
+      "Elle nécessite obligatoirement de l'oxygène",
+      "Elle ne concerne que les bactéries"
+    ],
+    correct: 1,
+    explain: {
+      correct: "La fermentation est limitée à la GLYCOLYSE dans le cytoplasme (n'utilise pas les mitochondries). Bilan : 2 ATP. Le pyruvate est transformé en acide lactique (humain) ou en éthanol+CO₂ (levures).",
+      a: "Faux : la fermentation N'utilise PAS les mitochondries. C'est sa différence majeure avec la respiration.",
+      c: "Faux : la fermentation a lieu SANS oxygène (anaérobie). C'est même son intérêt (plan B quand l'O₂ manque).",
+      d: "Faux : la fermentation existe aussi chez les humains (cellules musculaires en effort intense → acide lactique → courbatures)."
+    },
+    trap: "« Fermentation » = anaérobie + cytoplasme + 2 ATP. Si une question parle de mitochondrie ou d'O₂ → ce n'est pas de la fermentation."
+  },
+  {
+    q: "La <strong>photosynthèse</strong> :",
+    options: [
+      "A lieu jour et nuit",
+      "Produit directement 36-38 ATP par molécule de CO₂",
+      "Transforme le minéral (CO₂, H₂O) en organique (glucose), uniquement le jour",
+      "A lieu dans la mitochondrie"
+    ],
+    correct: 2,
+    explain: {
+      correct: "La photosynthèse a besoin de LUMIÈRE (uniquement le jour) et transforme le CO₂ et l'H₂O (minéraux) en glucose (organique) + O₂. Lieu : chloroplastes.",
+      a: "Faux : la photosynthèse a besoin de lumière, donc UNIQUEMENT LE JOUR. La RESPIRATION elle, marche jour et nuit.",
+      b: "Faux : la photosynthèse libère ZÉRO ATP utilisable pour l'organisme. L'énergie est stockée sous forme de glucose.",
+      d: "Faux : la photosynthèse a lieu dans les CHLOROPLASTES (cellules végétales), pas dans la mitochondrie."
+    },
+    trap: "Piège fréquent : « la photosynthèse produit-elle de l'ATP ? » → NON pour la cellule entière. C'est le glucose qui sera ensuite utilisé par la respiration pour produire l'ATP."
+  },
+  {
+    q: "Lors de la <strong>transcription</strong>, le brin d'ADN est lu dans quel sens, et l'ARNm synthétisé dans quel sens ?",
+    options: [
+      "ADN lu 5' → 3' · ARNm synthétisé 3' → 5'",
+      "ADN lu 3' → 5' · ARNm synthétisé 5' → 3'",
+      "ADN lu 5' → 3' · ARNm synthétisé 5' → 3'",
+      "Les deux dans le sens 5' → 3'"
+    ],
+    correct: 1,
+    explain: {
+      correct: "Le brin transcrit (= matrice) est lu dans le sens 3' → 5' par l'ARN polymérase, et l'ARNm est synthétisé dans le sens 5' → 3'. Cela à cause des brins antiparallèles.",
+      a: "Faux : sens INVERSÉS. C'est l'erreur classique du concours.",
+      c: "Faux : l'ADN n'est pas lu 5' → 3'. C'est l'ARNm qui l'est, lors de la TRADUCTION (et qui est aussi écrit dans ce sens en transcription).",
+      d: "Faux : les brins ADN et ARNm sont antiparallèles, donc lus/écrits dans des sens opposés."
+    },
+    trap: "Mnémo « 3 lit, 5 écrit » : l'extrémité 3' est lue (ADN), la 5' est écrite (ARNm). C'est dû à l'orientation antiparallèle."
+  },
+  {
+    q: "L'<strong>ARNm</strong> est traduit par les ribosomes dans le cytoplasme. Quelle proposition est correcte ?",
+    options: [
+      "Le ribosome lit l'ARNm dans le sens 3' → 5'",
+      "Le polypeptide se construit dans le sens C-terminal → N-terminal",
+      "Le ribosome glisse sur l'ARNm dans le sens 5' → 3' et le polypeptide se construit du N-terminal vers le C-terminal (COOH)",
+      "La traduction n'a pas besoin de ribosomes"
+    ],
+    correct: 2,
+    explain: {
+      correct: "Le ribosome glisse sur l'ARNm dans le sens 5' → 3'. Les acides aminés sont assemblés par liaisons peptidiques, du N-terminal (NH₂) vers le C-terminal (COOH).",
+      a: "Faux : l'ARNm est lu dans le sens 5' → 3' (et écrit dans ce sens lors de la transcription).",
+      b: "Faux : sens INVERSE. La protéine se construit du N-terminal vers le C-terminal.",
+      d: "Faux : la traduction est réalisée PAR les ribosomes."
+    },
+    trap: "Sens du polypeptide : N → COOH (de l'amine vers l'acide carboxylique). Inverser ce sens est un piège classique."
+  },
+  {
+    q: "Le <strong>code génétique</strong> est :",
+    options: [
+      "Spécifique à chaque espèce (différent entre humain et bactérie)",
+      "Composé de 20 codons codant pour 64 acides aminés",
+      "Universel et redondant (64 codons codent pour 20 acides aminés)",
+      "Constitué de codons de 2 nucléotides"
+    ],
+    correct: 2,
+    explain: {
+      correct: "Le code génétique est UNIVERSEL (presque tous les êtres vivants utilisent les mêmes codons → permet la transgenèse) et REDONDANT (4³ = 64 codons mais seulement 20 acides aminés → plusieurs codons codent le même a.a).",
+      a: "Faux : le code est UNIVERSEL — c'est ce qui permet d'insérer un gène humain dans une bactérie pour produire de l'insuline humaine, par exemple.",
+      b: "Faux : c'est l'INVERSE. 64 codons (4³) pour 20 acides aminés.",
+      d: "Faux : les codons sont des triplets (3 nucléotides), pas des doublets."
+    },
+    trap: "« Universel » = même code chez tous les êtres vivants. C'est le fondement du génie génétique. Si chaque espèce avait son propre code, la transgenèse serait impossible."
+  },
+  {
+    q: "Une mutation <strong>silencieuse</strong> :",
+    options: [
+      "Change un acide aminé par un autre",
+      "Crée un codon STOP prématuré",
+      "Ne change pas l'acide aminé codé (grâce à la redondance du code génétique)",
+      "Décale tout le cadre de lecture"
+    ],
+    correct: 2,
+    explain: {
+      correct: "Une mutation silencieuse change un nucléotide MAIS pas l'acide aminé codé, grâce à la redondance du code (plusieurs codons codent le même a.a). Aucun effet sur la protéine.",
+      a: "Faux : c'est une mutation FAUX-SENS.",
+      b: "Faux : c'est une mutation NON-SENS (création d'un codon STOP).",
+      d: "Faux : c'est une mutation DE PHASE (addition ou délétion)."
+    },
+    trap: "Mnémo « SI · FAUX · NON » : SIlencieuse (rien) · FAUX-sens (1 a.a différent) · NON-sens (STOP prématuré). Trois substitutions, trois conséquences."
+  },
+  {
+    q: "Une mutation <strong>de phase</strong> (par addition ou délétion d'un nucléotide) :",
+    options: [
+      "N'a aucun effet car le ribosome la corrige",
+      "Modifie un seul codon",
+      "Décale tout le cadre de lecture, modifiant tous les codons après l'erreur",
+      "Crée toujours un codon STOP"
+    ],
+    correct: 2,
+    explain: {
+      correct: "Une mutation de phase (addition/insertion ou délétion) modifie le cadre de lecture. Comme l'ARNm est lu par groupes de 3, retirer ou ajouter 1 nucléotide décale TOUS les codons suivants. Conséquences souvent gravissimes.",
+      a: "Faux : le ribosome ne corrige rien. Il lit ce qui lui est donné.",
+      b: "Faux : si seulement un codon était modifié, ce serait une substitution. Ici toute la séquence en aval est altérée.",
+      d: "Faux : ça PEUT créer un codon STOP en aval, mais pas obligatoirement. La protéine peut être très différente, plus longue ou plus courte."
+    },
+    trap: "« Mutation de phase » = la pire des mutations. Elle ne touche pas qu'un codon, elle décale TOUT. Imaginer en exemple : phrase « LE CHAT VOIT TON ARC » devient « LCH ATV OIT ONA RC » si on enlève le 'E'."
+  },
+  {
+    q: "La <strong>drépanocytose</strong> est causée par :",
+    options: [
+      "Une mutation chromosomique de type trisomie",
+      "Une mutation faux-sens dans le gène de la chaîne β de l'hémoglobine, où l'acide glutamique est remplacé par la valine",
+      "Une mutation non-sens créant un codon STOP",
+      "Une délétion d'un chromosome entier"
+    ],
+    correct: 1,
+    explain: {
+      correct: "La drépanocytose résulte d'une mutation faux-sens : sur le codon 6 du gène de la chaîne β de l'hémoglobine (chromosome 11), GAG → GTG, soit acide glutamique (Glu) → valine (Val). Maladie autosomique récessive, fréquente en Afrique.",
+      a: "Faux : ce n'est PAS une mutation chromosomique. C'est une mutation ponctuelle (1 seul nucléotide changé).",
+      c: "Faux : ce n'est pas un STOP. La protéine est COMPLÈTE mais avec 1 a.a changé sur ~ 146 → forme anormale (HbS).",
+      d: "Faux : pas de délétion chromosomique. Juste 1 nucléotide changé."
+    },
+    trap: "Exemple emblématique de la classe « FAUX-sens » : 1 a.a différent sur 146 → maladie grave. Démontre que même une « petite » mutation peut être dévastatrice."
+  },
+  {
+    q: "Dans la respiration cellulaire, le <strong>cycle de Krebs</strong> a lieu :",
+    options: [
+      "Dans le cytoplasme",
+      "Dans la matrice de la mitochondrie",
+      "Sur les crêtes de la mitochondrie (membrane interne)",
+      "Dans le noyau"
+    ],
+    correct: 1,
+    explain: {
+      correct: "Le cycle de Krebs (= cycle de l'acide citrique) a lieu dans la MATRICE de la mitochondrie, l'espace central encerclé par la membrane interne. Il produit 2 ATP par glucose + des NADH/FADH₂ qui alimenteront la phosphorylation oxydative.",
+      a: "Faux : c'est la GLYCOLYSE qui a lieu dans le cytoplasme.",
+      c: "Faux : c'est la PHOSPHORYLATION OXYDATIVE qui a lieu sur les crêtes (membrane interne).",
+      d: "Faux : aucune étape de la respiration n'a lieu dans le noyau."
+    },
+    trap: "Souviens-toi du schéma : glycolyse (cytosol) → pyruvate entre dans la mitochondrie → cycle de Krebs (matrice) → électrons sur les crêtes (phospho. oxyd.). Localisation = clé du QCM."
+  },
+  {
+    q: "Pour qu'une protéine soit synthétisée puis sécrétée à l'extérieur de la cellule, par quels organites passe-t-elle ?",
+    options: [
+      "Lysosome → noyau → ribosome",
+      "Noyau (transcription) → ribosome attaché au RER (traduction) → Golgi (modifications) → exocytose",
+      "Mitochondrie → noyau → membrane plasmique",
+      "Centrosome → ribosome libre → vacuole"
+    ],
+    correct: 1,
+    explain: {
+      correct: "Voie complète : transcription dans le NOYAU → ARNm sort par les pores → traduction par un RIBOSOME ATTACHÉ AU RER (pour les protéines à exporter) → maturation au RER → vésicules → GOLGI (modifications, tri) → vésicules de sécrétion → EXOCYTOSE.",
+      a: "Faux : ordre absurde. Le lysosome digère, il n'intervient pas dans la synthèse.",
+      c: "Faux : la mitochondrie produit l'ATP, elle ne synthétise pas les protéines à sécréter.",
+      d: "Faux : le centrosome organise les microtubules, il ne participe pas à la sécrétion. Et un ribosome LIBRE fait des protéines pour la cellule elle-même, pas pour la sécrétion."
+    },
+    trap: "Question intégrative qui relie J8 (organites), J9 (transports/exocytose) et J10 (synthèse). Maîtrise cette voie et tu réponds à 30 % des QCM ARES sur la cellule."
+  },
+  {
+    q: "L'<strong>O₂</strong> joue un rôle crucial dans la respiration cellulaire car :",
+    options: [
+      "Il est utilisé pour la glycolyse dans le cytoplasme",
+      "Il sert de réserve d'énergie cellulaire",
+      "Il est le dernier accepteur d'électrons dans la chaîne respiratoire (membrane interne mitochondriale) et est réduit en H₂O",
+      "Il bloque la fermentation lactique"
+    ],
+    correct: 2,
+    explain: {
+      correct: "L'O₂ est l'accepteur final d'électrons dans la phosphorylation oxydative. Sans lui, la chaîne respiratoire s'arrête, plus d'ATP, mort cellulaire en quelques minutes. C'est pour cela que tu respires de l'oxygène en permanence.",
+      a: "Faux : la glycolyse est ANAÉROBIE (sans O₂). Elle a lieu dans le cytosol.",
+      b: "Faux : la réserve d'énergie est l'ATP (et le glycogène, les graisses). L'O₂ n'est pas un stockage d'énergie.",
+      d: "Faux : c'est plutôt l'inverse — quand l'O₂ manque, la cellule passe à la fermentation lactique (donc l'O₂ ne « bloque » rien, son absence FORCE la fermentation)."
+    },
+    trap: "Si l'O₂ est si important, c'est PAS parce qu'il « contient » de l'énergie, mais parce qu'il PERMET aux électrons de continuer à circuler dans la chaîne respiratoire. Sans lui, tout l'ATP s'arrête."
+  },
+  {
+    q: "Concernant les <strong>mutations</strong>, quelle proposition est correcte ?",
+    options: [
+      "Toutes les mutations sont néfastes pour l'organisme",
+      "Les mutations chromosomiques surviennent lors de la réplication de l'ADN",
+      "Les mutations sont spontanées et aléatoires, et leurs conséquences peuvent être néfastes, neutres ou bénéfiques",
+      "Les agents mutagènes (UV, rayons X) protègent l'ADN"
+    ],
+    correct: 2,
+    explain: {
+      correct: "Les mutations sont spontanées et aléatoires. Leurs conséquences sont imprévisibles : néfastes (cancer, drépanocytose), neutres (silencieuses), ou bénéfiques (résistance aux maladies, adaptation = moteur de l'évolution).",
+      a: "Faux : certaines mutations sont neutres (silencieuses) ou bénéfiques. Sans mutations, pas d'évolution !",
+      b: "Faux : les mutations CHROMOSOMIQUES surviennent lors de la DIVISION cellulaire (méiose). Les mutations PONCTUELLES surviennent lors de la réplication.",
+      d: "Faux : les agents mutagènes (UV, rayons X, γ, radioactivité) AUGMENTENT la fréquence des mutations. C'est pourquoi il faut s'en protéger."
+    },
+    trap: "Réflexes : (1) division → chromosomique · réplication → ponctuelle. (2) mutations bénéfiques existent (sinon pas d'évolution). (3) UV = mutagène (d'où le risque de cancer de la peau)."
+  }
+];
+
+// === RENDER ===
+const container = document.getElementById('questions');
+const state = QUESTIONS.map(() => ({ answered: false, correct: null, skipped: false }));
+
+QUESTIONS.forEach((q, idx) => {
+  const card = document.createElement('div');
+  card.className = 'question';
+  card.id = `q-${idx}`;
+
+  const optionsHTML = q.options.map((opt, i) => `
+    <div class="option" data-q="${idx}" data-opt="${i}">
+      <div class="option-letter">${String.fromCharCode(65 + i)}</div>
+      <div class="option-text">${opt}</div>
+    </div>
+  `).join('');
+
+  card.innerHTML = `
+    <div class="q-header">
+      <div class="q-number">${idx + 1}</div>
+      <div class="q-text">${q.q}</div>
+    </div>
+    <div class="options">${optionsHTML}</div>
+    <div class="actions">
+      <button class="btn btn-skip" data-skip="${idx}">Passer (espérance = 0)</button>
+    </div>
+    <div class="feedback" id="feedback-${idx}"></div>
+  `;
+  container.appendChild(card);
+});
+
+container.addEventListener('click', (e) => {
+  const opt = e.target.closest('.option');
+  const skip = e.target.closest('.btn-skip');
+
+  if (opt) {
+    const qIdx = parseInt(opt.dataset.q);
+    const optIdx = parseInt(opt.dataset.opt);
+    if (state[qIdx].answered) return;
+    handleAnswer(qIdx, optIdx);
+  } else if (skip) {
+    const qIdx = parseInt(skip.dataset.skip);
+    if (state[qIdx].answered) return;
+    handleSkip(qIdx);
+  }
+});
+
+function handleAnswer(qIdx, optIdx) {
+  const q = QUESTIONS[qIdx];
+  const correct = optIdx === q.correct;
+  state[qIdx] = { answered: true, correct, skipped: false };
+
+  const card = document.getElementById(`q-${qIdx}`);
+  card.classList.add(correct ? 'answered-correct' : 'answered-wrong');
+
+  card.querySelectorAll('.option').forEach((opt, i) => {
+    opt.classList.add('disabled');
+    if (i === q.correct) opt.classList.add('correct');
+    if (i === optIdx && !correct) opt.classList.add('wrong');
+  });
+  card.querySelector('.btn-skip').disabled = true;
+
+  showFeedback(qIdx, correct ? 'correct' : 'wrong', optIdx);
+  updateProgress();
+  scrollToNext(qIdx);
+}
+
+function handleSkip(qIdx) {
+  state[qIdx] = { answered: true, correct: null, skipped: true };
+  const card = document.getElementById(`q-${qIdx}`);
+  card.classList.add('answered-skipped');
+  card.querySelectorAll('.option').forEach((opt, i) => {
+    opt.classList.add('disabled');
+    if (i === QUESTIONS[qIdx].correct) opt.classList.add('correct');
+  });
+  card.querySelector('.btn-skip').disabled = true;
+
+  showFeedback(qIdx, 'skip');
+  updateProgress();
+  scrollToNext(qIdx);
+}
+
+function showFeedback(qIdx, type, optIdx = null) {
+  const q = QUESTIONS[qIdx];
+  const fb = document.getElementById(`feedback-${qIdx}`);
+  const correctLetter = String.fromCharCode(65 + q.correct);
+
+  let header, headerClass;
+  if (type === 'correct') {
+    header = '✓ Bonne réponse — +1 point';
+    headerClass = 'feedback-correct';
+  } else if (type === 'wrong') {
+    header = `✗ Mauvaise réponse — −0,33 point. La bonne réponse était <strong>${correctLetter}</strong>.`;
+    headerClass = 'feedback-wrong';
+  } else {
+    header = `– Question passée — 0 point. La bonne réponse était <strong>${correctLetter}</strong>.`;
+    headerClass = 'feedback-skip';
+  }
+
+  const breakdown = q.options.map((opt, i) => {
+    const letter = String.fromCharCode(65 + i);
+    const isCorrect = i === q.correct;
+    const explainKey = isCorrect ? 'correct' : letter.toLowerCase();
+    const explanation = q.explain[explainKey] || '';
+    return `
+      <div class="breakdown-item">
+        <span class="breakdown-letter" style="color:${isCorrect ? 'var(--success)' : 'var(--error)'};">${letter}</span>
+        <div><strong>${isCorrect ? '✓' : '✗'}</strong> ${explanation}</div>
+      </div>
+    `;
+  }).join('');
+
+  fb.className = `feedback show ${headerClass}`;
+  fb.innerHTML = `
+    <div class="feedback-header">${header}</div>
+    <div class="feedback-detail"><strong>Pourquoi ${correctLetter} :</strong> ${q.explain.correct}</div>
+    ${q.trap ? `<div class="feedback-trap">${q.trap}</div>` : ''}
+    <div class="breakdown">
+      <div class="breakdown-title">Analyse complète des 4 propositions</div>
+      ${breakdown}
+    </div>
+  `;
+}
+
+function updateProgress() {
+  const good = state.filter(s => s.correct === true).length;
+  const bad = state.filter(s => s.correct === false).length;
+  const skip = state.filter(s => s.skipped).length;
+  const total = good + bad + skip;
+
+  document.getElementById('countGood').textContent = good;
+  document.getElementById('countBad').textContent = bad;
+  document.getElementById('countSkip').textContent = skip;
+  document.getElementById('progressFill').style.width = (total / QUESTIONS.length * 100) + '%';
+
+  if (total === QUESTIONS.length) {
+    showFinal(good, bad, skip);
+  }
+}
+
+function showFinal(good, bad, skip) {
+  const points = (good * 1 - bad * 0.33).toFixed(2);
+  const finalCard = document.getElementById('finalCard');
+
+  document.getElementById('scoreGood').textContent = good;
+  document.getElementById('scorePoints').textContent = points;
+  document.getElementById('finalGood').textContent = good;
+  document.getElementById('finalBad').textContent = bad;
+  document.getElementById('finalSkip').textContent = skip;
+
+  let verdictText, verdictClass, advice;
+  if (good >= 13) {
+    verdictText = '🏆 Excellent !';
+    verdictClass = 'verdict-excellent';
+    advice = "Maîtrise excellente du métabolisme et de la synthèse des protéines. Tu peux maintenant attaquer le QCM blanc complet (J11) en confiance — c'est ta première vraie simulation d'examen.";
+  } else if (good >= 10) {
+    verdictText = '👍 Bon niveau';
+    verdictClass = 'verdict-good';
+    advice = "Bon niveau global. Identifie les 3-5 questions ratées, comprends pourquoi, et refais-les avant de passer au J11. Vérifie surtout les pièges « faux-sens vs non-sens » et les sens 3'/5'.";
+  } else if (good >= 7) {
+    verdictText = '📚 Encore du travail';
+    verdictClass = 'verdict-medium';
+    advice = "Tu as les bases mais ce J10 est dense — il manque de la précision. Relis le cours, refais le QCM ce soir. Étale ce J10 sur 2 jours si besoin avant d'attaquer le J11 (QCM blanc).";
+  } else {
+    verdictText = '🔄 À reprendre';
+    verdictClass = 'verdict-low';
+    advice = "Le cours n'est pas encore assimilé. Reviens au cours, mémorise les 8 mnémos par cœur (surtout « 2+2+34=38 » et « SI · FAUX · NON »), refais les schémas 2 (respiration) et 6 (mutations), puis recommence ce QCM. Ne saute pas au J11 sans avoir 10/15 ici.";
+  }
+
+  document.getElementById('verdict').textContent = verdictText;
+  document.getElementById('verdict').className = 'verdict ' + verdictClass;
+  document.getElementById('advice').textContent = advice;
+
+  finalCard.classList.add('show');
+  finalCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function scrollToNext(qIdx) {
+  setTimeout(() => {
+    const next = document.getElementById(`q-${qIdx + 1}`);
+    if (next) next.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 1200);
+}
+</script>
+
+</body>
+</html>

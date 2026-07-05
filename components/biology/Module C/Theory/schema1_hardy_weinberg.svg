@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" font-family="-apple-system, 'Segoe UI', sans-serif">
+  <style>
+    .title { font-size: 28px; font-weight: 700; fill: #1F1F1D; }
+    .subtitle { font-size: 14px; fill: #8A8A85; }
+    .formula { font-family: Georgia, serif; font-size: 36px; font-weight: 700; }
+    .cond-num { font-size: 22px; font-weight: 700; fill: white; }
+    .cond-title { font-size: 15px; font-weight: 700; }
+  </style>
+
+  <!-- Titre -->
+  <text x="600" y="40" text-anchor="middle" class="title">L'équilibre de Hardy-Weinberg</text>
+  <text x="600" y="62" text-anchor="middle" class="subtitle">Le modèle théorique de la population qui N'évolue PAS — base de la génétique des populations</text>
+
+  <!-- Bloc équations -->
+  <g transform="translate(60,90)">
+    <rect width="1080" height="160" rx="14" fill="#E6F1FB" stroke="#2E75B6" stroke-width="2"/>
+    <rect width="1080" height="40" rx="14" fill="#2E75B6"/>
+    <text x="540" y="27" text-anchor="middle" fill="white" font-size="16" font-weight="700">📐 LES 2 ÉQUATIONS À CONNAÎTRE PAR CŒUR</text>
+
+    <!-- Équation 1 : alléliques -->
+    <g transform="translate(60,60)">
+      <text x="0" y="20" font-size="13" font-weight="700" fill="#0C447C">FRÉQUENCES ALLÉLIQUES (somme des allèles)</text>
+      <text x="0" y="65" font-family="Georgia, serif" font-size="32" font-weight="700" fill="#0C447C">p + q = 1</text>
+      <text x="0" y="90" font-size="12" fill="#0C447C">avec p = fréq. allèle dominant (A) · q = fréq. allèle récessif (a)</text>
+    </g>
+
+    <!-- Équation 2 : génotypiques -->
+    <g transform="translate(540,60)">
+      <text x="0" y="20" font-size="13" font-weight="700" fill="#0C447C">FRÉQUENCES GÉNOTYPIQUES (somme des individus)</text>
+      <text x="0" y="65" font-family="Georgia, serif" font-size="32" font-weight="700" fill="#0C447C">p² + 2pq + q² = 1</text>
+      <text x="0" y="90" font-size="12" fill="#0C447C">p² = AA homozygotes dominants · 2pq = Aa hétérozygotes · q² = aa homozygotes récessifs</text>
+    </g>
+  </g>
+
+  <!-- Damier de Punnett illustrant le développement -->
+  <g transform="translate(60,275)">
+    <rect width="430" height="240" rx="14" fill="#FAFAF7" stroke="#1F1F1D" stroke-width="1.5"/>
+    <text x="215" y="28" text-anchor="middle" font-size="15" font-weight="700" fill="#1F1F1D">Origine : tableau de Punnett des gamètes</text>
+    <text x="215" y="48" text-anchor="middle" font-size="12" fill="#8A8A85">Si chaque parent produit p A + q a, alors :</text>
+
+    <!-- Tableau 3x3 -->
+    <g transform="translate(70,65)">
+      <!-- En-tête colonnes -->
+      <rect x="80" y="0" width="100" height="40" fill="#534AB7"/>
+      <text x="130" y="20" text-anchor="middle" fill="white" font-size="14" font-weight="700">A (p)</text>
+      <text x="130" y="34" text-anchor="middle" fill="white" font-size="11">spermatozoïde</text>
+      <rect x="180" y="0" width="100" height="40" fill="#534AB7"/>
+      <text x="230" y="20" text-anchor="middle" fill="white" font-size="14" font-weight="700">a (q)</text>
+      <text x="230" y="34" text-anchor="middle" fill="white" font-size="11">spermatozoïde</text>
+
+      <!-- En-tête ligne -->
+      <rect x="0" y="40" width="80" height="60" fill="#534AB7"/>
+      <text x="40" y="65" text-anchor="middle" fill="white" font-size="14" font-weight="700">A (p)</text>
+      <text x="40" y="80" text-anchor="middle" fill="white" font-size="11">ovule</text>
+      <rect x="0" y="100" width="80" height="60" fill="#534AB7"/>
+      <text x="40" y="125" text-anchor="middle" fill="white" font-size="14" font-weight="700">a (q)</text>
+      <text x="40" y="140" text-anchor="middle" fill="white" font-size="11">ovule</text>
+
+      <!-- Cases -->
+      <rect x="80" y="40" width="100" height="60" fill="#E1F5EE" stroke="#0F6E56"/>
+      <text x="130" y="65" text-anchor="middle" font-size="16" font-weight="700" fill="#04342C">AA</text>
+      <text x="130" y="85" text-anchor="middle" font-size="14" fill="#04342C">p × p = p²</text>
+
+      <rect x="180" y="40" width="100" height="60" fill="#FAEEDA" stroke="#BA7517"/>
+      <text x="230" y="65" text-anchor="middle" font-size="16" font-weight="700" fill="#5C3909">Aa</text>
+      <text x="230" y="85" text-anchor="middle" font-size="14" fill="#5C3909">p × q = pq</text>
+
+      <rect x="80" y="100" width="100" height="60" fill="#FAEEDA" stroke="#BA7517"/>
+      <text x="130" y="125" text-anchor="middle" font-size="16" font-weight="700" fill="#5C3909">aA</text>
+      <text x="130" y="145" text-anchor="middle" font-size="14" fill="#5C3909">q × p = pq</text>
+
+      <rect x="180" y="100" width="100" height="60" fill="#FCEBEB" stroke="#A32D2D"/>
+      <text x="230" y="125" text-anchor="middle" font-size="16" font-weight="700" fill="#501313">aa</text>
+      <text x="230" y="145" text-anchor="middle" font-size="14" fill="#501313">q × q = q²</text>
+    </g>
+
+    <text x="215" y="225" text-anchor="middle" font-size="12" fill="#1F1F1D">Total : <tspan font-weight="700">p² + 2pq + q² = 1</tspan></text>
+  </g>
+
+  <!-- Mnémo "p² la pomme" -->
+  <g transform="translate(510,275)">
+    <rect width="630" height="240" rx="14" fill="#EEEDFE" stroke="#534AB7" stroke-width="2"/>
+    <rect width="630" height="40" rx="14" fill="#534AB7"/>
+    <text x="315" y="27" text-anchor="middle" fill="white" font-size="16" font-weight="700">🧠 LIRE LES FORMULES — astuces ARES</text>
+
+    <foreignObject x="20" y="60" width="590" height="170">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:13.5px; color:#26215C; line-height:1.7;">
+        🎯 <b>« q² = la maladie »</b> dans la majorité des exos ARES, l'allèle récessif (a) est la forme malade.<br/>
+        → Si on te donne le <b>nombre de malades</b> dans une population, c'est <b>q²</b>.<br/><br/>
+        🎯 <b>Ordre de calcul</b> classique :<br/>
+        1️⃣ Données : prévalence des malades (aa) → <b>q² connu</b><br/>
+        2️⃣ Calculer <b>q = √q²</b><br/>
+        3️⃣ Calculer <b>p = 1 − q</b><br/>
+        4️⃣ Calculer <b>2pq</b> (porteurs sains, hétérozygotes)<br/>
+        5️⃣ Vérifier <b>p² + 2pq + q² = 1</b><br/><br/>
+        ⚠ Hétérozygotes = porteurs sains MAIS PAS malades (allèle récessif). C'est souvent <b>2pq</b> qui surprend.
+      </div>
+    </foreignObject>
+  </g>
+
+  <!-- 5 conditions strictes -->
+  <g transform="translate(60,540)">
+    <text x="0" y="0" font-size="20" font-weight="700" fill="#1F1F1D">⚠ Les 5 conditions STRICTES de l'équilibre H-W</text>
+    <text x="0" y="22" font-size="13" fill="#8A8A85">Si UNE SEULE condition manque → la population évolue → H-W ne s'applique plus</text>
+  </g>
+
+  <g transform="translate(60,580)">
+    <!-- Condition 1 -->
+    <g transform="translate(0,0)">
+      <rect width="200" height="160" rx="10" fill="#FCEBEB" stroke="#A32D2D" stroke-width="2"/>
+      <circle cx="30" cy="30" r="18" fill="#A32D2D"/>
+      <text x="30" y="38" text-anchor="middle" class="cond-num">1</text>
+      <text x="58" y="36" class="cond-title" fill="#501313">PAS de</text>
+      <text x="58" y="55" class="cond-title" fill="#501313">MUTATION</text>
+      <foreignObject x="14" y="75" width="172" height="80">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:12px; color:#501313; line-height:1.45;">
+          Aucune nouvelle mutation ne crée d'allèle nouveau.<br/>
+          <i>En réalité : impossible.</i>
+        </div>
+      </foreignObject>
+    </g>
+
+    <!-- Condition 2 -->
+    <g transform="translate(216,0)">
+      <rect width="200" height="160" rx="10" fill="#FAEEDA" stroke="#BA7517" stroke-width="2"/>
+      <circle cx="30" cy="30" r="18" fill="#BA7517"/>
+      <text x="30" y="38" text-anchor="middle" class="cond-num">2</text>
+      <text x="58" y="36" class="cond-title" fill="#5C3909">PAS de</text>
+      <text x="58" y="55" class="cond-title" fill="#5C3909">FLUX GÉNÉTIQUE</text>
+      <foreignObject x="14" y="75" width="172" height="80">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:12px; color:#5C3909; line-height:1.45;">
+          Population <b>isolée</b>, ni migration entrante ni sortante.<br/>
+          <i>= pas de mélange avec d'autres pops.</i>
+        </div>
+      </foreignObject>
+    </g>
+
+    <!-- Condition 3 -->
+    <g transform="translate(432,0)">
+      <rect width="200" height="160" rx="10" fill="#E1F5EE" stroke="#0F6E56" stroke-width="2"/>
+      <circle cx="30" cy="30" r="18" fill="#0F6E56"/>
+      <text x="30" y="38" text-anchor="middle" class="cond-num">3</text>
+      <text x="58" y="36" class="cond-title" fill="#04342C">PAS de</text>
+      <text x="58" y="55" class="cond-title" fill="#04342C">SÉLECTION</text>
+      <foreignObject x="14" y="75" width="172" height="80">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:12px; color:#04342C; line-height:1.45;">
+          Aucun génotype n'a d'avantage.<br/>
+          Tous ont la <b>même fitness</b>.
+        </div>
+      </foreignObject>
+    </g>
+
+    <!-- Condition 4 -->
+    <g transform="translate(648,0)">
+      <rect width="200" height="160" rx="10" fill="#E6F1FB" stroke="#2E75B6" stroke-width="2"/>
+      <circle cx="30" cy="30" r="18" fill="#2E75B6"/>
+      <text x="30" y="38" text-anchor="middle" class="cond-num">4</text>
+      <text x="58" y="36" class="cond-title" fill="#0C447C">GRANDE</text>
+      <text x="58" y="55" class="cond-title" fill="#0C447C">POPULATION</text>
+      <foreignObject x="14" y="75" width="172" height="80">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:12px; color:#0C447C; line-height:1.45;">
+          Effectif <b>très grand</b> → pas de dérive génétique (hasard négligeable).
+        </div>
+      </foreignObject>
+    </g>
+
+    <!-- Condition 5 -->
+    <g transform="translate(864,0)">
+      <rect width="216" height="160" rx="10" fill="#EEEDFE" stroke="#534AB7" stroke-width="2"/>
+      <circle cx="30" cy="30" r="18" fill="#534AB7"/>
+      <text x="30" y="38" text-anchor="middle" class="cond-num">5</text>
+      <text x="58" y="36" class="cond-title" fill="#26215C">CROISEMENTS</text>
+      <text x="58" y="55" class="cond-title" fill="#26215C">ALÉATOIRES</text>
+      <foreignObject x="14" y="75" width="188" height="80">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:12px; color:#26215C; line-height:1.45;">
+          Pas de choix du partenaire (panmixie).<br/>
+          ⛔ <b>Pas d'autofécondation</b>, pas de préférence sexuelle.
+        </div>
+      </foreignObject>
+    </g>
+  </g>
+
+  <!-- Mnémo bandeau bas -->
+  <g transform="translate(60,750)">
+    <text x="540" y="0" text-anchor="middle" font-size="13" font-weight="700" fill="#534AB7" letter-spacing="0.1em">🧠 MNÉMO : « MUTATION · FLUX · SÉLECTION · DÉRIVE · NON-PANMIXIE = les 5 façons d'évoluer »</text>
+  </g>
+</svg>

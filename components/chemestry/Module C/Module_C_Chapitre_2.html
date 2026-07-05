@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C2 — Le gaz parfait : loi générale &amp; lois dérivées</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..900,0..100&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAF6F0; --bg-card:#F4EEE3; --bg-elevated:#FFFCF7; --bg-warm:#EFE6D6;
+  --ink:#1A1612; --ink-soft:#3D3833; --ink-muted:#7A736B; --ink-faint:#B5AEA4;
+  --accent:#1B3A4B; --accent-soft:#2D5366; --accent-tint:#E0E8EC;
+  --warn:#B14E3A; --warn-soft:#D17A66; --warn-tint:#F5E2DC;
+  --valid:#4F6E55; --valid-soft:#7A9180; --valid-tint:#E3EBE2;
+  --gold:#A68B3F; --gold-tint:#F2E9CC; --crit:#8B2F1E; --crit-tint:#F0D9D2;
+  --rule:rgba(26,22,18,0.10); --rule-soft:rgba(26,22,18,0.04);
+  --shadow:0 1px 2px rgba(26,22,18,0.04),0 4px 16px rgba(26,22,18,0.04);
+  --shadow-lg:0 4px 12px rgba(26,22,18,0.06),0 24px 48px rgba(26,22,18,0.08);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',system-ui,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(circle at 18% 6%,rgba(27,58,75,0.04) 0%,transparent 45%),radial-gradient(circle at 85% 95%,rgba(177,78,58,0.04) 0%,transparent 50%);min-height:100vh}
+.container{max-width:880px;margin:0 auto;padding:0 clamp(1.1rem,4vw,2rem)}
+.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:.72rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-muted)}
+.mono{font-family:'IBM Plex Mono',monospace;font-size:.88em;background:var(--bg-warm);padding:.08em .38em;border-radius:3px;color:var(--accent)}
+h2.dh{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:clamp(1.5rem,3vw,2rem);line-height:1.15;letter-spacing:-.015em;margin:0 0 1rem}
+h3.sh{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:1.3rem;margin:2.2rem 0 .9rem;color:var(--ink);letter-spacing:-.01em}
+h4.mh{font-family:'IBM Plex Sans',sans-serif;font-weight:600;font-size:1.02rem;margin:1.4rem 0 .5rem;color:var(--accent-soft)}
+p{margin-bottom:1.1rem;color:var(--ink-soft)}
+strong{color:var(--ink);font-weight:600} em{color:var(--accent-soft);font-style:italic}
+
+.chero{padding:clamp(2rem,5vw,3.5rem) 0 1.5rem;border-bottom:1px solid var(--rule);position:relative;overflow:hidden}
+.chero::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--warn),transparent)}
+.crumb{display:flex;gap:.5rem;align-items:center;font-family:'IBM Plex Mono',monospace;font-size:.74rem;color:var(--ink-muted);margin-bottom:1.1rem;flex-wrap:wrap}
+.crumb a{color:var(--accent);text-decoration:none}
+.chero-id{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:.8rem}
+.chero-num{font-family:'IBM Plex Mono',monospace;font-size:.82rem;font-weight:500;color:var(--accent);background:var(--accent-tint);padding:.28rem .65rem;border-radius:5px}
+.badge{font-family:'IBM Plex Mono',monospace;font-size:.66rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;padding:.3rem .6rem;border-radius:4px}
+.badge.warn{background:var(--warn-tint);color:var(--warn)}
+.chero h1{font-family:'Fraunces',Georgia,serif;font-weight:300;font-variation-settings:"opsz" 144,"SOFT" 30;font-size:clamp(2.1rem,5.5vw,3.5rem);line-height:1.02;letter-spacing:-.025em}
+.chero h1 em{font-style:italic;color:var(--accent);font-variation-settings:"opsz" 144,"SOFT" 100}
+.chero-sub{font-family:'Fraunces',Georgia,serif;font-weight:300;font-style:italic;font-size:1.1rem;color:var(--ink-soft);max-width:600px;margin-top:.7rem}
+
+.tabs{position:sticky;top:0;z-index:40;background:rgba(250,246,240,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--rule);margin-bottom:2rem}
+.tabs-inner{max-width:880px;margin:0 auto;padding:0 clamp(1.1rem,4vw,2rem);display:flex;gap:.3rem;overflow-x:auto;scrollbar-width:none}
+.tabs-inner::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;background:none;border:none;cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:.76rem;font-weight:500;letter-spacing:.04em;color:var(--ink-muted);padding:1rem .85rem;border-bottom:2px solid transparent;transition:color .15s,border-color .15s;white-space:nowrap}
+.tab:hover{color:var(--ink)}
+.tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.tab .tn{color:var(--ink-faint);margin-right:.35rem}
+.tab.active .tn{color:var(--accent)}
+
+.panel{display:none;animation:fadeUp .4s ease-out both;padding-bottom:3rem}
+.panel.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+ul.clean{list-style:none;padding:0;margin:1rem 0}
+ul.clean li{position:relative;padding-left:1.4rem;margin-bottom:.55rem;color:var(--ink-soft);line-height:1.55}
+ul.clean li::before{content:"";position:absolute;left:0;top:.7em;width:.55rem;height:1px;background:var(--accent)}
+.table-wrap{overflow-x:auto;margin:1.5rem 0;border-radius:8px;background:var(--bg-elevated);border:1px solid var(--rule);box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+thead{background:var(--accent);color:#FAF6F0}
+th{padding:.8rem .85rem;text-align:left;font-family:'IBM Plex Mono',monospace;font-size:.68rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase}
+td{padding:.75rem .85rem;border-bottom:1px solid var(--rule-soft);color:var(--ink-soft);vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:var(--bg-warm)}
+tbody td:first-child{font-weight:500;color:var(--ink)}
+table .num{font-family:'IBM Plex Mono',monospace;font-weight:500;color:var(--accent);font-variant-numeric:tabular-nums}
+
+.callout{background:var(--accent-tint);border-left:4px solid var(--accent);padding:1.1rem 1.3rem;border-radius:0 8px 8px 0;margin:1.5rem 0}
+.callout p{margin:0;color:var(--accent-soft);font-size:.94rem}
+.callout strong{color:var(--accent)}
+.warnbox{background:var(--warn-tint);border-left:4px solid var(--warn);padding:1.1rem 1.3rem;border-radius:0 8px 8px 0;margin:1.5rem 0}
+.warnbox p{margin:0;color:var(--ink-soft);font-size:.94rem}
+.warnbox strong{color:var(--warn)}
+.warnbox .lab{font-family:'IBM Plex Mono',monospace;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--warn);display:block;margin-bottom:.4rem}
+.advbox{background:var(--gold-tint);border-left:4px solid var(--gold);padding:1.1rem 1.3rem;border-radius:0 8px 8px 0;margin:1.5rem 0}
+.advbox p{margin:0;color:var(--ink-soft);font-size:.93rem}
+.advbox strong{color:var(--gold)}
+.advbox .lab{font-family:'IBM Plex Mono',monospace;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:.4rem}
+
+.formula{background:var(--ink);color:#E8E2D6;border-radius:10px;padding:1.5rem 1.6rem;margin:1.4rem 0;box-shadow:var(--shadow-lg);position:relative;overflow:hidden}
+.formula::before{content:"";position:absolute;top:0;left:0;width:60px;height:60px;background:linear-gradient(135deg,var(--accent) 0%,transparent 70%);opacity:.35}
+.formula .flab{font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:.7rem}
+.formula .feq{font-family:'IBM Plex Mono',monospace;font-size:1.3rem;color:#FAF6F0;font-weight:500;line-height:1.5;letter-spacing:.01em}
+.formula .feq small{font-size:.62em;color:#C9C1B4}
+.formula .fnote{margin-top:.8rem;font-size:.85rem;color:#C9C1B4;line-height:1.6}
+.formula .fnote strong{color:#F2E9CC}
+.units{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.9rem}
+.unit{font-family:'IBM Plex Mono',monospace;font-size:.74rem;background:rgba(232,226,214,.1);border:1px solid rgba(232,226,214,.16);color:#D4CDBC;padding:.3rem .6rem;border-radius:4px}
+.unit b{color:#F2E9CC;font-weight:600}
+
+.ex{background:var(--bg-elevated);border:1px solid var(--rule);border-radius:10px;padding:1.4rem 1.5rem;margin-bottom:1.3rem;box-shadow:var(--shadow)}
+.ex-head{display:flex;align-items:baseline;gap:.7rem;margin-bottom:.8rem;padding-bottom:.6rem;border-bottom:1px solid var(--rule)}
+.ex-num{font-family:'IBM Plex Mono',monospace;font-size:.72rem;font-weight:500;color:#FAF6F0;background:var(--accent);padding:.2rem .55rem;border-radius:4px}
+.ex-title{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:1.08rem;color:var(--ink)}
+.ex-q{color:var(--ink-soft);margin-bottom:.9rem}
+.ex-sol{background:var(--bg-warm);border-radius:7px;padding:.9rem 1.1rem}
+.ex-sol .sl{font-family:'IBM Plex Mono',monospace;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--valid);margin-bottom:.5rem}
+.ex-sol p{margin-bottom:.6rem;font-size:.93rem}.ex-sol p:last-child{margin-bottom:0}
+.step{font-family:'IBM Plex Mono',monospace;font-size:.85rem;color:var(--ink-soft);line-height:1.85;white-space:pre-wrap}
+
+details.exo{background:var(--bg-elevated);border:1px solid var(--rule);border-radius:9px;margin-bottom:.9rem;box-shadow:var(--shadow);overflow:hidden}
+details.exo summary{cursor:pointer;padding:1.1rem 1.3rem;font-weight:500;color:var(--ink);list-style:none;display:flex;gap:.7rem;align-items:flex-start;transition:background .15s}
+details.exo summary:hover{background:var(--bg-warm)}
+details.exo summary::-webkit-details-marker{display:none}
+.exo-n{font-family:'IBM Plex Mono',monospace;font-size:.72rem;font-weight:500;color:#FAF6F0;background:var(--gold);padding:.2rem .5rem;border-radius:4px;flex:0 0 auto;margin-top:.1rem}
+.exo-q{flex:1}
+.exo-toggle{font-family:'IBM Plex Mono',monospace;font-size:.7rem;color:var(--accent);flex:0 0 auto;margin-top:.15rem}
+details.exo[open] .exo-toggle::after{content:"−"} details.exo .exo-toggle::after{content:"+"}
+.exo-sol{padding:0 1.3rem 1.2rem;border-top:1px solid var(--rule-soft)}
+.exo-sol .sl{font-family:'IBM Plex Mono',monospace;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--valid);margin:1rem 0 .5rem}
+.exo-sol p{font-size:.92rem;margin-bottom:.6rem}
+.exo-sol .step{font-size:.83rem}
+
+.qcm{background:var(--bg-elevated);border:1px solid var(--rule);border-radius:10px;padding:1.3rem 1.4rem;margin-bottom:1.2rem;box-shadow:var(--shadow)}
+.qcm-meta{font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:.5rem}
+.qcm-q{font-weight:500;color:var(--ink);margin-bottom:.9rem;font-size:1rem}
+.opt{display:flex;gap:.7rem;align-items:flex-start;padding:.7rem .9rem;border:1px solid var(--rule);border-radius:7px;margin-bottom:.5rem;cursor:pointer;transition:background .15s,border-color .15s;background:var(--bg)}
+.opt:hover{background:var(--bg-warm)}
+.opt .lt{font-family:'IBM Plex Mono',monospace;font-size:.8rem;font-weight:500;color:var(--accent);flex:0 0 auto}
+.opt .ot{font-size:.93rem;color:var(--ink-soft)}
+.qcm.answered .opt{cursor:default}
+.opt.correct{background:var(--valid-tint);border-color:var(--valid)}
+.opt.correct .lt{color:var(--valid)}
+.opt.wrong{background:var(--warn-tint);border-color:var(--warn)}
+.opt.wrong .lt{color:var(--warn)}
+.qcm-exp{display:none;margin-top:.8rem;padding:.9rem 1.1rem;background:var(--accent-tint);border-left:3px solid var(--accent);border-radius:0 6px 6px 0;font-size:.9rem;color:var(--accent-soft)}
+.qcm.answered .qcm-exp{display:block}
+.qcm-exp strong{color:var(--accent)}
+
+footer{padding:2.5rem 0 3.5rem;background:var(--ink);color:#A8A095;text-align:center;margin-top:1rem}
+footer p{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;margin:0}
+footer a{color:var(--gold);text-decoration:none}
+footer p+p{margin-top:.4rem;color:#7A736B}
+.navfoot{display:flex;justify-content:space-between;gap:1rem;margin:2rem 0 0;flex-wrap:wrap}
+.navfoot a{font-family:'IBM Plex Mono',monospace;font-size:.8rem;color:var(--accent);text-decoration:none;border:1px solid var(--rule);padding:.6rem 1rem;border-radius:6px;transition:background .15s}
+.navfoot a:hover{background:var(--bg-warm)}
+</style>
+</head>
+<body>
+<style>
+.ares-nav{position:static;background:#FFFCF7;border-bottom:1px solid rgba(26,22,18,0.10);font-family:'IBM Plex Sans',system-ui,sans-serif;}
+.ares-nav-inner{max-width:1080px;margin:0 auto;padding:9px clamp(1rem,4vw,2rem);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+.ares-nav-home{font-weight:600;font-size:14.5px;color:#1A1612;text-decoration:none;letter-spacing:-0.01em;display:flex;align-items:center;gap:7px;}
+.ares-nav-links{display:flex;gap:3px;flex-wrap:wrap;align-items:center;}
+.ares-nav-links .sep{color:#B5AEA4;font-size:12px;padding:0 3px;}
+.ares-nav-links a{font-size:13px;font-weight:600;color:#3D3833;text-decoration:none;padding:5px 11px;border-radius:999px;transition:background .15s ease,color .15s ease;line-height:1.1;}
+.ares-nav-links a:hover{background:#EFE6D6;color:#1A1612;}
+.ares-nav-links a.active{background:#1B3A4B;color:#FFFCF7;}
+.ares-nav-links a.ares-home-link{color:#1B3A4B;}
+@media (max-width:640px){.ares-nav-inner{padding:8px 14px;gap:8px;}.ares-nav-home{font-size:13.5px;}.ares-nav-links a{padding:5px 9px;font-size:12.5px;}}
+</style>
+
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="../index.html">⚗️ Chimie · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <span class="sep">·</span>
+    <a class="ares-home-link" href="../index.html">Accueil</a>
+    <span class="sep">·</span>
+    <a href="../Module%20A/Module_A_index.html" title="Module A — Fondamentaux & grandeurs">A</a>
+    <a href="../Module%20B/Module_B_index.html" title="Module B — Structure de la matière">B</a>
+    <a href="Module_C_index.html" class="active" title="Module C — États de la matière & gaz">C</a>
+    <a href="../Module%20D/Module_D_index.html" title="Module D — Solutions & électrolytes">D</a>
+    <a href="../Module%20E/Module_E_index.html" title="Module E — Nomenclature & fonctions chimiques">E</a>
+    <a href="../Module%20F/Module_F_index.html" title="Module F — Réaction chimique — aspect qualitatif">F</a>
+    <a href="../Module%20G/Module_G_index.html" title="Module G — Réaction chimique — aspect quantitatif">G</a>
+    <a href="../Module%20H/module-H-index.html" title="Module H — Équilibre chimique">H</a>
+  </div>
+</div></nav>
+
+
+<header class="chero">
+  <div class="container">
+    <div class="crumb"><a href="Module_C_index.html">Module C</a> <span>›</span> <strong>Chapitre 2</strong></div>
+    <div class="chero-id">
+      <span class="chero-num">C2</span>
+      <span class="badge warn">Criticité élevée</span>
+    </div>
+    <h1>Le gaz parfait : loi générale &amp; <em>lois dérivées</em></h1>
+    <p class="chero-sub">Le cœur du module et la notion n°4 des annales (7 questions). Tout repose sur PV = nRT et une discipline de fer sur les unités.</p>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="tabs-inner">
+    <button class="tab active" data-p="cours"><span class="tn">01</span>Cours</button>
+    <button class="tab" data-p="formules"><span class="tn">02</span>Formules</button>
+    <button class="tab" data-p="exemples"><span class="tn">03</span>Exemples résolus</button>
+    <button class="tab" data-p="exos"><span class="tn">04</span>Exercices</button>
+    <button class="tab" data-p="qcm"><span class="tn">05</span>QCM</button>
+    <button class="tab" data-p="astuces"><span class="tn">06</span>Astuces &amp; mnémo</button>
+  </div>
+</nav>
+
+<main class="container">
+
+<!-- ════════ 01 COURS ════════ -->
+<section class="panel active" id="cours">
+
+  <h2 class="dh">1. Le modèle du gaz parfait</h2>
+  <p>Le <strong>gaz parfait</strong> est un modèle idéalisé qui décrit très bien les gaz réels à <em>faible pression</em> et <em>température pas trop basse</em>. Ses hypothèses :</p>
+  <ul class="clean">
+    <li>Les particules sont <strong>ponctuelles</strong> (volume propre négligeable devant le volume du récipient).</li>
+    <li>Elles n'ont <strong>aucune interaction</strong> entre elles (ni attraction ni répulsion), sauf lors des chocs.</li>
+    <li>Les <strong>chocs sont élastiques</strong> (pas de perte d'énergie).</li>
+    <li>Leur agitation est purement <strong>thermique</strong> : l'énergie cinétique moyenne ne dépend que de la température (en kelvins).</li>
+  </ul>
+  <p>Conséquence majeure pour le concours : à pression et température données, <strong>une mole de n'importe quel gaz parfait occupe le même volume</strong> — la nature du gaz n'intervient pas dans PV = nRT.</p>
+
+  <h2 class="dh" style="margin-top:2.5rem">2. L'équation d'état : PV = nRT</h2>
+  <p>L'équation des gaz parfaits relie les quatre variables d'état d'un gaz :</p>
+
+  <div class="formula">
+    <div class="flab">Équation des gaz parfaits</div>
+    <div class="feq">P · V = n · R · T</div>
+    <div class="fnote"><strong>P</strong> pression · <strong>V</strong> volume · <strong>n</strong> quantité de matière · <strong>R</strong> constante des gaz parfaits · <strong>T</strong> température <em>en kelvins</em>.</div>
+  </div>
+
+  <p>La valeur de <span class="mono">R</span> dépend des unités choisies. <strong>Les unités de P, V et R doivent être cohérentes entre elles</strong> — c'est le premier réflexe à avoir.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Valeur de R</th><th>P en</th><th>V en</th><th>T en</th></tr></thead>
+      <tbody>
+        <tr><td class="num">8,314 J/(mol·K)</td><td>Pa</td><td>m³</td><td>K</td></tr>
+        <tr><td class="num">0,0821 L·atm/(mol·K)</td><td>atm</td><td>L</td><td>K</td></tr>
+        <tr><td class="num">8,314 kPa·L/(mol·K)</td><td>kPa</td><td>L</td><td>K</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout">
+    <p><strong>Choix pratique pour l'ARES.</strong> Si l'énoncé donne la pression en <em>atm</em> et le volume en <em>L</em> → prends <span class="mono">R = 0,0821</span>. Si tout est en unités SI (Pa, m³) → prends <span class="mono">R = 8,314</span>. <strong>T toujours en kelvins, sans exception.</strong></p>
+  </div>
+
+  <h2 class="dh" style="margin-top:2.5rem">3. CNTP &amp; volume molaire</h2>
+  <p>Les <strong>conditions normales de température et de pression (CNTP)</strong> sont une référence : T = 0 °C = 273,15 K (arrondi <strong>273 K</strong>) et P = 1 atm. Dans ces conditions, une mole de gaz parfait occupe toujours :</p>
+
+  <div class="formula">
+    <div class="flab">Volume molaire aux CNTP</div>
+    <div class="feq">V<small>m</small> = 22,4 L/mol &nbsp;<small>(à 273 K, 1 atm)</small></div>
+    <div class="fnote">D'où, aux CNTP : <strong>V = n × 22,4</strong> (V en litres). Raccourci puissant qui évite de repasser par PV = nRT.</div>
+  </div>
+
+  <div class="warnbox">
+    <span class="lab">⚠ Piège annales · 2023-Q5</span>
+    <p><strong>CNTP = 273 K, pas 298 K.</strong> « Normales » signifie 0 °C. Les conditions <em>standard / ambiantes</em> (25 °C = 298 K) donnent un volume molaire différent (≈ 24,8 L/mol). Lis bien : « normales » → 273 K ; « standard à 25 °C » → 298 K.</p>
+  </div>
+
+  <div class="advbox">
+    <span class="lab">Niveau avancé · nuance IUPAC</span>
+    <p>Depuis 1982, l'IUPAC redéfinit les conditions normales avec P = 1 bar (au lieu de 1 atm), ce qui donne V<sub>m</sub> ≈ <strong>22,7 L/mol</strong>. En pratique, les concours d'entrée utilisent la convention classique <strong>22,4 L/mol à 1 atm</strong>. Garde 22,4 sauf mention explicite de « 1 bar ».</p>
+  </div>
+
+  <h2 class="dh" style="margin-top:2.5rem">4. Les lois dérivées</h2>
+  <p>Quand on transforme un gaz (état 1 → état 2) en gardant <strong>n constant</strong>, PV = nRT se simplifie. Chaque loi fige une variable :</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Loi</th><th>Constant</th><th>Relation</th></tr></thead>
+      <tbody>
+        <tr><td>Boyle-Mariotte</td><td>T (isotherme)</td><td class="num">P₁V₁ = P₂V₂</td></tr>
+        <tr><td>Charles</td><td>P (isobare)</td><td class="num">V₁/T₁ = V₂/T₂</td></tr>
+        <tr><td>Gay-Lussac</td><td>V (isochore)</td><td class="num">P₁/T₁ = P₂/T₂</td></tr>
+        <tr><td>Avogadro</td><td>P et T</td><td class="num">V₁/n₁ = V₂/n₂</td></tr>
+        <tr><td>Loi combinée</td><td>n seul</td><td class="num">P₁V₁/T₁ = P₂V₂/T₂</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout">
+    <p><strong>Tout vient de PV = nRT.</strong> Inutile de mémoriser cinq lois : si nRT est constant, alors PV = cte (Boyle) ; si n, R, P fixes, alors V/T = cte (Charles) ; etc. La <strong>loi combinée</strong> les englobe toutes — c'est elle qu'on garde quand deux variables changent à la fois.</p>
+  </div>
+
+  <h2 class="dh" style="margin-top:2.5rem">5. Masse volumique &amp; densité d'un gaz</h2>
+  <p>En partant de PV = nRT et de n = m/M, on obtient la <strong>masse volumique</strong> d'un gaz :</p>
+
+  <div class="formula">
+    <div class="flab">Masse volumique d'un gaz</div>
+    <div class="feq">ρ = m/V = (M · P) / (R · T)</div>
+    <div class="fnote">À <strong>P constante</strong> : ρ ∝ 1/T → <em>un gaz chaud est moins dense</em> (il monte). Aux CNTP, raccourci : <strong>ρ = M / 22,4</strong> (g/L).</div>
+  </div>
+
+  <p>La <strong>densité relative d'un gaz par rapport à l'air</strong> compare sa masse molaire à celle de l'air (M<sub>air</sub> ≈ 29 g/mol) :</p>
+
+  <div class="formula">
+    <div class="flab">Densité par rapport à l'air</div>
+    <div class="feq">d = M<small>gaz</small> / M<small>air</small> = M<small>gaz</small> / 29</div>
+    <div class="fnote"><strong>d &gt; 1</strong> → plus lourd que l'air (descend : CO₂, SO₂). <strong>d &lt; 1</strong> → plus léger (monte : He, H₂, CH₄, NH₃).</div>
+  </div>
+
+  <div class="callout">
+    <p><strong>Pourquoi 29 ?</strong> L'air est ≈ 80 % N₂ (M=28) + 20 % O₂ (M=32), soit une masse molaire moyenne de 0,8×28 + 0,2×32 ≈ <strong>28,8 ≈ 29 g/mol</strong>. (On reverra le calcul de M moyenne en C3.)</p>
+  </div>
+
+  <h2 class="dh" style="margin-top:2.5rem">6. Le piège transversal : les unités</h2>
+  <div class="warnbox">
+    <span class="lab">⚠ Pièges d'unités · annales 2022 / 2023</span>
+    <p><strong>① °C → K :</strong> toujours T(K) = T(°C) + 273 (2022-Q4, 2023-Q5).<br>
+    <strong>② m³ → L :</strong> 1 m³ = 1000 L (2022-Q6, Q21). 1 dm³ = 1 L ; 1 cm³ = 1 mL.<br>
+    <strong>③ atm ↔ Pa :</strong> 1 atm = 101 325 Pa ≈ 1,013·10⁵ Pa ≈ 1,013 bar (1 bar ≈ 1 atm en approximation).<br>
+    <strong>④ R cohérent :</strong> aligne R sur les unités de P et V <em>avant</em> de calculer.</p>
+  </div>
+
+</section>
+
+<!-- ════════ 02 FORMULES ════════ -->
+<section class="panel" id="formules">
+  <h2 class="dh">Formules &amp; constantes à encadrer</h2>
+
+  <div class="formula">
+    <div class="flab">① Équation des gaz parfaits</div>
+    <div class="feq">P V = n R T</div>
+    <div class="units">
+      <span class="unit"><b>P</b> Pa ou atm</span>
+      <span class="unit"><b>V</b> m³ ou L</span>
+      <span class="unit"><b>n</b> mol</span>
+      <span class="unit"><b>T</b> K</span>
+    </div>
+  </div>
+
+  <div class="formula">
+    <div class="flab">② Constante R selon les unités</div>
+    <div class="feq">R = 8,314 J·mol⁻¹·K⁻¹ &nbsp;<small>(SI : Pa, m³)</small><br>R = 0,0821 L·atm·mol⁻¹·K⁻¹ &nbsp;<small>(atm, L)</small></div>
+    <div class="fnote"><strong>Toujours</strong> aligner R sur les unités de P et V.</div>
+  </div>
+
+  <div class="formula">
+    <div class="flab">③ Conversion de température (impérative)</div>
+    <div class="feq">T(K) = T(°C) + 273</div>
+    <div class="fnote">T en kelvins dans <strong>toutes</strong> les formules de gaz, sans exception.</div>
+  </div>
+
+  <div class="formula">
+    <div class="flab">④ Volume molaire aux CNTP</div>
+    <div class="feq">V<small>m</small> = 22,4 L/mol &nbsp;<small>(273 K, 1 atm)</small><br>V = n × 22,4</div>
+    <div class="fnote">Conditions standard 25 °C (298 K) → ≈ 24,8 L/mol.</div>
+  </div>
+
+  <div class="formula">
+    <div class="flab">⑤ Lois dérivées (n constant)</div>
+    <div class="feq">Boyle &nbsp;&nbsp;&nbsp;P₁V₁ = P₂V₂ &nbsp;<small>(T const)</small><br>Charles &nbsp;V₁/T₁ = V₂/T₂ &nbsp;<small>(P const)</small><br>Gay-Lussac &nbsp;P₁/T₁ = P₂/T₂ &nbsp;<small>(V const)</small><br>Combinée &nbsp;P₁V₁/T₁ = P₂V₂/T₂</div>
+  </div>
+
+  <div class="formula">
+    <div class="flab">⑥ Masse volumique d'un gaz</div>
+    <div class="feq">ρ = M P / (R T) &nbsp;&nbsp;|&nbsp;&nbsp; ρ<small>CNTP</small> = M / 22,4</div>
+    <div class="units">
+      <span class="unit"><b>ρ</b> g/L ou kg/m³</span>
+      <span class="unit"><b>M</b> g/mol</span>
+    </div>
+    <div class="fnote">À P const : <strong>ρ ∝ 1/T</strong> (gaz chaud = moins dense).</div>
+  </div>
+
+  <div class="formula">
+    <div class="flab">⑦ Densité relative par rapport à l'air</div>
+    <div class="feq">d = M<small>gaz</small> / 29</div>
+    <div class="fnote">d &gt; 1 → plus lourd que l'air · d &lt; 1 → plus léger. Grandeur <strong>sans unité</strong>.</div>
+  </div>
+</section>
+
+<!-- ════════ 03 EXEMPLES ════════ -->
+<section class="panel" id="exemples">
+  <h2 class="dh">Exemples résolus</h2>
+
+  <div class="ex">
+    <div class="ex-head"><span class="ex-num">EX 1</span><span class="ex-title">PV = nRT direct (avec conversion °C → K)</span></div>
+    <p class="ex-q">Quel volume occupent 2,0 mol de gaz parfait à 27 °C sous une pression de 1,0 atm ?</p>
+    <div class="ex-sol">
+      <div class="sl">Solution</div>
+      <p class="step">Données : n = 2,0 mol ; T = 27 °C → <strong>300 K</strong> ; P = 1,0 atm.
+P et V en atm/L → R = 0,0821.
+V = nRT / P = (2,0 × 0,0821 × 300) / 1,0
+V = 49,26 ≈ <strong>49,3 L</strong></p>
+      <p>Réflexe : la première chose faite est la conversion 27 + 273 = 300 K.</p>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-head"><span class="ex-num">EX 2</span><span class="ex-title">Loi de Boyle (compression isotherme)</span></div>
+    <p class="ex-q">Un gaz occupe 5,0 L sous 2,0 atm. On le comprime à 1,0 L, à température constante. Quelle est la nouvelle pression ?</p>
+    <div class="ex-sol">
+      <div class="sl">Solution</div>
+      <p class="step">T constante → loi de Boyle : P₁V₁ = P₂V₂.
+P₂ = P₁V₁ / V₂ = (2,0 × 5,0) / 1,0 = <strong>10 atm</strong></p>
+      <p>Cohérence : on réduit le volume → la pression augmente. Logique.</p>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-head"><span class="ex-num">EX 3</span><span class="ex-title">Loi de Charles (chauffage isobare)</span></div>
+    <p class="ex-q">Un ballon contient 3,0 L d'air à 27 °C. On le chauffe à 127 °C sous pression constante. Quel est son nouveau volume ?</p>
+    <div class="ex-sol">
+      <div class="sl">Solution</div>
+      <p class="step">P constante → loi de Charles : V₁/T₁ = V₂/T₂.
+T₁ = 27+273 = 300 K ; T₂ = 127+273 = <strong>400 K</strong>.
+V₂ = V₁ × T₂/T₁ = 3,0 × 400/300 = <strong>4,0 L</strong></p>
+      <p>Piège évité : si on avait gardé les °C (27 et 127), le rapport aurait été faux. Les K sont obligatoires.</p>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-head"><span class="ex-num">EX 4</span><span class="ex-title">Volume molaire aux CNTP</span></div>
+    <p class="ex-q">Quel volume occupent 0,50 mol de N₂ aux CNTP ? Et quelle masse cela représente-t-il ?</p>
+    <div class="ex-sol">
+      <div class="sl">Solution</div>
+      <p class="step">Aux CNTP, V = n × 22,4 = 0,50 × 22,4 = <strong>11,2 L</strong>.
+Masse : M(N₂) = 28 g/mol → m = n × M = 0,50 × 28 = <strong>14 g</strong>.</p>
+      <p>Le raccourci 22,4 évite PV = nRT. À n'utiliser <em>que</em> si l'énoncé est aux CNTP.</p>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-head"><span class="ex-num">EX 5</span><span class="ex-title">Masse volumique d'un gaz</span></div>
+    <p class="ex-q">Calcule la masse volumique du CO₂ (M = 44 g/mol) aux CNTP.</p>
+    <div class="ex-sol">
+      <div class="sl">Solution</div>
+      <p class="step">Méthode raccourci (CNTP) : ρ = M / 22,4 = 44 / 22,4 = <strong>1,96 g/L</strong>.
+Vérification par la formule générale : ρ = MP/(RT) = (44 × 1)/(0,0821 × 273) = 44/22,41 ≈ 1,96 g/L. ✓</p>
+      <p>ρ(CO₂) ≈ 1,96 g/L &gt; ρ(air) ≈ 1,29 g/L → le CO₂ « tombe » au fond (extincteurs).</p>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-head"><span class="ex-num">EX 6</span><span class="ex-title">Densité par rapport à l'air</span></div>
+    <p class="ex-q">Parmi O₂ (M=32), He (M=4) et SO₂ (M=64), lesquels montent et lesquels descendent dans l'air ?</p>
+    <div class="ex-sol">
+      <div class="sl">Solution</div>
+      <p class="step">d = M / 29.
+O₂ : d = 32/29 = 1,10 &gt; 1 → <strong>descend</strong> (légèrement plus lourd).
+He : d = 4/29 = 0,14 &lt; 1 → <strong>monte</strong> (ballons).
+SO₂ : d = 64/29 = 2,2 &gt; 1 → <strong>descend</strong> nettement.</p>
+      <p>Le seuil est M = 29 : tout gaz plus lourd que 29 g/mol coule dans l'air.</p>
+    </div>
+  </div>
+
+</section>
+
+<!-- ════════ 04 EXERCICES ════════ -->
+<section class="panel" id="exos">
+  <h2 class="dh">Exercices</h2>
+  <p>Corrigés dépliables. Travaille sans calculatrice quand c'est possible, comme au concours.</p>
+
+  <details class="exo">
+    <summary><span class="exo-n">EX 1</span><span class="exo-q">Quelle quantité de matière (en mol) contient un récipient de 10 L de gaz parfait sous 2,0 atm à 300 K ?</span><span class="exo-toggle"></span></summary>
+    <div class="exo-sol"><div class="sl">Correction</div>
+      <p class="step">n = PV/(RT) = (2,0 × 10)/(0,0821 × 300) = 20/24,63 = <strong>0,81 mol</strong>.</p></div>
+  </details>
+
+  <details class="exo">
+    <summary><span class="exo-n">EX 2</span><span class="exo-q">Un gaz occupe 24 L sous 1,0 atm. On augmente la pression à 3,0 atm à T constante. Volume final ?</span><span class="exo-toggle"></span></summary>
+    <div class="exo-sol"><div class="sl">Correction</div>
+      <p class="step">Boyle (T const) : V₂ = P₁V₁/P₂ = (1,0 × 24)/3,0 = <strong>8,0 L</strong>. La pression triple → le volume est divisé par 3.</p></div>
+  </details>
+
+  <details class="exo">
+    <summary><span class="exo-n">EX 3</span><span class="exo-q">À pression constante, on chauffe un gaz de 300 K à 600 K. Comment évolue son volume ?</span><span class="exo-toggle"></span></summary>
+    <div class="exo-sol"><div class="sl">Correction</div>
+      <p class="step">Charles : V/T = cte → V₂ = V₁ × T₂/T₁ = V₁ × 600/300 = <strong>2 V₁</strong>. Le volume <strong>double</strong> (car la température absolue double).</p></div>
+  </details>
+
+  <details class="exo">
+    <summary><span class="exo-n">EX 4</span><span class="exo-q">Un récipient rigide (V constant) contient un gaz à 1,0 atm et 273 K. On le chauffe à 546 K. Pression finale ?</span><span class="exo-toggle"></span></summary>
+    <div class="exo-sol"><div class="sl">Correction</div>
+      <p class="step">Gay-Lussac (V const) : P/T = cte → P₂ = P₁ × T₂/T₁ = 1,0 × 546/273 = <strong>2,0 atm</strong>. La température absolue double → la pression double.</p></div>
+  </details>
+
+  <details class="exo">
+    <summary><span class="exo-n">EX 5</span><span class="exo-q">Quelle masse de diazote N₂ occupe 5,6 L aux CNTP ?</span><span class="exo-toggle"></span></summary>
+    <div class="exo-sol"><div class="sl">Correction</div>
+      <p class="step">n = V/22,4 = 5,6/22,4 = 0,25 mol.
+m = n × M = 0,25 × 28 = <strong>7,0 g</strong>.</p></div>
+  </details>
+
+  <details class="exo">
+    <summary><span class="exo-n">EX 6</span><span class="exo-q">Calcule la masse volumique du méthane CH₄ (M=16 g/mol) aux CNTP.</span><span class="exo-toggle"></span></summary>
+    <div class="exo-sol"><div class="sl">Correction</div>
+      <p class="step">ρ = M/22,4 = 16/22,4 = <strong>0,71 g/L</strong>. Bien plus léger que l'air (1,29 g/L) → le méthane monte. d = 16/29 = 0,55 &lt; 1 confirme.</p></div>
+  </details>
+
+  <details class="exo">
+    <summary><span class="exo-n">EX 7</span><span class="exo-q">Le dioxyde de soufre SO₂ (M=64) est-il plus lourd ou plus léger que l'air ? De combien ?</span><span class="exo-toggle"></span></summary>
+    <div class="exo-sol"><div class="sl">Correction</div>
+      <p class="step">d = M/29 = 64/29 = <strong>2,2</strong> &gt; 1 → SO₂ est environ <strong>2,2 fois plus lourd</strong> que l'air. Il s'accumule au ras du sol (danger en cave).</p></div>
+  </details>
+
+  <details class="exo">
+    <summary><span class="exo-n">EX 8</span><span class="exo-q">Piège d'unités. Un gaz occupe 2 m³ à 1 atm et 0 °C. Quel volume occupera-t-il à 2 atm et 273 °C ?</span><span class="exo-toggle"></span></summary>
+    <div class="exo-sol"><div class="sl">Correction</div>
+      <p class="step">Convertir : V₁ = 2 m³ = <strong>2000 L</strong> ; T₁ = 273 K ; T₂ = 273+273 = <strong>546 K</strong>.
+Loi combinée : V₂ = V₁ × (P₁/P₂) × (T₂/T₁)
+V₂ = 2000 × (1/2) × (546/273) = 2000 × 0,5 × 2 = <strong>2000 L = 2 m³</strong>.
+La pression double (÷2 le volume) et la T absolue double (×2 le volume) : les deux effets se compensent.</p></div>
+  </details>
+
+</section>
+
+<!-- ════════ 05 QCM ════════ -->
+<section class="panel" id="qcm">
+  <h2 class="dh">QCM interactif</h2>
+  <p>Questions de style ARES (annales 2017–2025). Clique pour révéler la correction.</p>
+
+  <div class="qcm">
+    <div class="qcm-meta">Question 1 · piège °C → K</div>
+    <div class="qcm-q">2,0 mol de gaz parfait sont à 0 °C sous 1,0 atm. Quel volume occupent-elles ? (R = 0,0821)</div>
+    <div class="opt" data-c="0"><span class="lt">A</span><span class="ot">≈ 0,18 L (en gardant T = 0)</span></div>
+    <div class="opt" data-c="1"><span class="lt">B</span><span class="ot">≈ 44,8 L</span></div>
+    <div class="opt" data-c="0"><span class="lt">C</span><span class="ot">≈ 49,3 L</span></div>
+    <div class="opt" data-c="0"><span class="lt">D</span><span class="ot">≈ 22,4 L</span></div>
+    <div class="qcm-exp"><strong>Réponse : B.</strong> T = 0 °C = 273 K (jamais 0 dans la formule, sinon V = 0 — l'option A est le piège). V = nRT/P = 2,0×0,0821×273/1 = 44,8 L. C'est aussi 2 mol × 22,4 L/mol aux CNTP. L'option C utiliserait 300 K (soit 27 °C).</div>
+  </div>
+
+  <div class="qcm">
+    <div class="qcm-meta">Question 2 · CNTP</div>
+    <div class="qcm-q">Aux conditions normales de température et de pression (CNTP), le volume molaire d'un gaz parfait vaut :</div>
+    <div class="opt" data-c="0"><span class="lt">A</span><span class="ot">24,8 L/mol (à 298 K)</span></div>
+    <div class="opt" data-c="1"><span class="lt">B</span><span class="ot">22,4 L/mol (à 273 K)</span></div>
+    <div class="opt" data-c="0"><span class="lt">C</span><span class="ot">22,4 L/mol (à 298 K)</span></div>
+    <div class="opt" data-c="0"><span class="lt">D</span><span class="ot">1 L/mol</span></div>
+    <div class="qcm-exp"><strong>Réponse : B.</strong> CNTP = 0 °C = 273 K et 1 atm → 22,4 L/mol. À 25 °C (298 K, conditions standard) le volume molaire est ≈ 24,8 L/mol (option A, vraie mais ce ne sont pas les CNTP). Piège classique 2023-Q5.</div>
+  </div>
+
+  <div class="qcm">
+    <div class="qcm-meta">Question 3 · loi de Boyle</div>
+    <div class="qcm-q">À température constante, on double la pression exercée sur un gaz. Son volume :</div>
+    <div class="opt" data-c="0"><span class="lt">A</span><span class="ot">Double également</span></div>
+    <div class="opt" data-c="1"><span class="lt">B</span><span class="ot">Est divisé par 2</span></div>
+    <div class="opt" data-c="0"><span class="lt">C</span><span class="ot">Ne change pas</span></div>
+    <div class="opt" data-c="0"><span class="lt">D</span><span class="ot">Est multiplié par 4</span></div>
+    <div class="qcm-exp"><strong>Réponse : B.</strong> Boyle : PV = cte à T constante. Si P double, V est divisé par 2 (relation inverse).</div>
+  </div>
+
+  <div class="qcm">
+    <div class="qcm-meta">Question 4 · ρ ∝ 1/T</div>
+    <div class="qcm-q">À pression constante, on chauffe un gaz. Sa masse volumique ρ :</div>
+    <div class="opt" data-c="0"><span class="lt">A</span><span class="ot">Augmente proportionnellement à T</span></div>
+    <div class="opt" data-c="1"><span class="lt">B</span><span class="ot">Diminue (le gaz se dilate)</span></div>
+    <div class="opt" data-c="0"><span class="lt">C</span><span class="ot">Reste constante</span></div>
+    <div class="opt" data-c="0"><span class="lt">D</span><span class="ot">Devient nulle</span></div>
+    <div class="qcm-exp"><strong>Réponse : B.</strong> ρ = MP/(RT) → à P constante, ρ ∝ 1/T. Chauffer dilate le gaz (V augmente, m fixe) donc ρ diminue. C'est pourquoi l'air chaud monte (montgolfière).</div>
+  </div>
+
+  <div class="qcm">
+    <div class="qcm-meta">Question 5 · densité / air</div>
+    <div class="qcm-q">Lequel de ces gaz est <strong>plus léger</strong> que l'air (M<sub>air</sub> ≈ 29 g/mol) ?</div>
+    <div class="opt" data-c="0"><span class="lt">A</span><span class="ot">CO₂ (M = 44)</span></div>
+    <div class="opt" data-c="0"><span class="lt">B</span><span class="ot">O₂ (M = 32)</span></div>
+    <div class="opt" data-c="1"><span class="lt">C</span><span class="ot">NH₃ (M = 17)</span></div>
+    <div class="opt" data-c="0"><span class="lt">D</span><span class="ot">Cl₂ (M = 71)</span></div>
+    <div class="qcm-exp"><strong>Réponse : C.</strong> Plus léger que l'air = M &lt; 29. NH₃ (17) &lt; 29 → d = 0,59 &lt; 1 → monte. Les trois autres ont M &gt; 29 → plus lourds.</div>
+  </div>
+
+  <div class="qcm">
+    <div class="qcm-meta">Question 6 · piège m³ → L</div>
+    <div class="qcm-q">Un gaz occupe 0,5 m³ sous 2 atm. Comprimé à 1 m³ à T constante, sa pression devient :</div>
+    <div class="opt" data-c="0"><span class="lt">A</span><span class="ot">4 atm</span></div>
+    <div class="opt" data-c="1"><span class="lt">B</span><span class="ot">1 atm</span></div>
+    <div class="opt" data-c="0"><span class="lt">C</span><span class="ot">2 atm</span></div>
+    <div class="opt" data-c="0"><span class="lt">D</span><span class="ot">0,5 atm</span></div>
+    <div class="qcm-exp"><strong>Réponse : B.</strong> Boyle : P₂ = P₁V₁/V₂ = 2×0,5/1 = 1 atm. Comme P et V sont dans la même équation en rapport, les m³ s'annulent (pas besoin de convertir ici) — mais attention dès qu'on mélange avec PV = nRT. Le volume double → la pression est divisée par 2.</div>
+  </div>
+
+  <div class="qcm">
+    <div class="qcm-meta">Question 7 · « toutes fausses »</div>
+    <div class="qcm-q">À propos du modèle du gaz parfait, quelle affirmation est <strong>vraie</strong> ?</div>
+    <div class="opt" data-c="0"><span class="lt">A</span><span class="ot">Le volume des particules est pris en compte</span></div>
+    <div class="opt" data-c="0"><span class="lt">B</span><span class="ot">Les particules s'attirent fortement entre elles</span></div>
+    <div class="opt" data-c="1"><span class="lt">C</span><span class="ot">À P et T données, une mole de tout gaz occupe le même volume</span></div>
+    <div class="opt" data-c="0"><span class="lt">D</span><span class="ot">Toutes les propositions ci-dessus sont fausses</span></div>
+    <div class="qcm-exp"><strong>Réponse : C.</strong> A est faux (particules ponctuelles), B est faux (aucune interaction), donc C est vraie (conséquence directe de PV = nRT, indépendante de la nature du gaz) — et D est donc faux. Toujours vérifier chaque ligne avant d'éliminer « toutes fausses ».</div>
+  </div>
+
+  <div class="qcm">
+    <div class="qcm-meta">Question 8 · loi combinée</div>
+    <div class="qcm-q">Un gaz passe de (1 atm ; 2 L ; 300 K) à (2 atm ; ? ; 600 K). Quel est le volume final ?</div>
+    <div class="opt" data-c="0"><span class="lt">A</span><span class="ot">1 L</span></div>
+    <div class="opt" data-c="1"><span class="lt">B</span><span class="ot">2 L</span></div>
+    <div class="opt" data-c="0"><span class="lt">C</span><span class="ot">4 L</span></div>
+    <div class="opt" data-c="0"><span class="lt">D</span><span class="ot">0,5 L</span></div>
+    <div class="qcm-exp"><strong>Réponse : B.</strong> Loi combinée : V₂ = V₁ × (P₁/P₂) × (T₂/T₁) = 2 × (1/2) × (600/300) = 2 × 0,5 × 2 = 2 L. La pression double (÷2) et la T absolue double (×2) : effets compensés.</div>
+  </div>
+
+</section>
+
+<!-- ════════ 06 ASTUCES ════════ -->
+<section class="panel" id="astuces">
+  <h2 class="dh">Astuces &amp; moyens mnémotechniques</h2>
+
+  <h3 class="sh">Le réflexe n°1 : convertir AVANT de calculer</h3>
+  <div class="warnbox">
+    <p>Avant toute formule de gaz, fais le « <strong>check unités</strong> » en 3 secondes :<br>
+    <strong>T en K ?</strong> (+273) — <strong>V et P cohérents avec R ?</strong> — <strong>m³ ou L ?</strong><br>
+    La quasi-totalité des erreurs d'annales viennent d'un °C laissé en °C ou d'un m³ pris pour un L.</p>
+  </div>
+
+  <h3 class="sh">Choisir R sans hésiter</h3>
+  <div class="callout">
+    <p><strong>atm + L → 0,0821</strong>. <strong>Pa + m³ → 8,314</strong>. Mémo : « le petit R (0,0821) va avec les petites unités courantes (atm, L) ; le grand R (8,314) va avec le système international ».</p>
+  </div>
+
+  <h3 class="sh">Les lois dérivées sans les mémoriser</h3>
+  <div class="callout">
+    <p>Ne retiens que <strong>PV = nRT</strong> et la <strong>loi combinée P₁V₁/T₁ = P₂V₂/T₂</strong>. Toutes les autres en découlent : fige la variable constante et elle disparaît du rapport (T fixe → P₁V₁ = P₂V₂ ; P fixe → V₁/T₁ = V₂/T₂). Mémo des noms : <strong>B</strong>oyle = <strong>B</strong>loque T ; <strong>C</strong>harles = P <strong>C</strong>onstante (volume).</p>
+  </div>
+
+  <h3 class="sh">CNTP : graver « 273 / 1 / 22,4 »</h3>
+  <div class="warnbox">
+    <p><strong>273 K · 1 atm · 22,4 L/mol.</strong> Le piège est « 298 » : il correspond aux conditions <em>standard</em> (25 °C), pas aux CNTP (0 °C). Si l'énoncé dit « normales » → 273. S'il dit « 25 °C » ou « standard » → 298 et ≈ 24,8 L/mol.</p>
+  </div>
+
+  <h3 class="sh">Densité par rapport à l'air : le seuil 29</h3>
+  <div class="callout">
+    <p>Compare simplement <strong>M du gaz à 29</strong>. <strong>M &lt; 29 → ça monte</strong> (He=4, H₂=2, CH₄=16, NH₃=17, Ne=20). <strong>M &gt; 29 → ça descend</strong> (O₂=32, CO₂=44, Cl₂=71, SO₂=64). Pas besoin de calculer d, le signe suffit.</p>
+  </div>
+
+  <h3 class="sh">ρ ∝ 1/T : « chaud = léger = monte »</h3>
+  <div class="advbox">
+    <span class="lab">Image mentale</span>
+    <p>À pression constante, chauffer un gaz le <strong>dilate</strong> (V monte, masse fixe) → ρ <strong>baisse</strong>. D'où la montgolfière et l'air chaud qui monte au plafond. Inversement, refroidir comprime et densifie.</p>
+  </div>
+
+  <div class="navfoot">
+    <a href="Module_C_Chapitre_1.html">← C1 · États de la matière</a>
+    <a href="Module_C_Chapitre_3.html">C3 · Mélanges gazeux →</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>Chapitre C2 · Le gaz parfait : loi générale &amp; lois dérivées</p>
+  <p><a href="Module_C_index.html">Retour à l'index du Module C</a></p>
+</footer>
+
+<script>
+const tabs=document.querySelectorAll('.tab');
+const panels=document.querySelectorAll('.panel');
+tabs.forEach(t=>t.addEventListener('click',()=>{
+  tabs.forEach(x=>x.classList.remove('active'));
+  panels.forEach(p=>p.classList.remove('active'));
+  t.classList.add('active');
+  document.getElementById(t.dataset.p).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}));
+document.querySelectorAll('.qcm').forEach(q=>{
+  const opts=q.querySelectorAll('.opt');
+  opts.forEach(o=>o.addEventListener('click',()=>{
+    if(q.classList.contains('answered'))return;
+    q.classList.add('answered');
+    opts.forEach(x=>{if(x.dataset.c==='1')x.classList.add('correct');});
+    if(o.dataset.c!=='1')o.classList.add('wrong');
+  }));
+});
+</script>
+</body>
+</html>

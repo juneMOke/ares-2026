@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" font-family="-apple-system, 'Segoe UI', sans-serif">
+  <style>
+    .title { font-size: 26px; font-weight: 700; fill: #1F1F1D; }
+    .subtitle { font-size: 14px; fill: #8A8A85; }
+    .step-num { font-size: 24px; font-weight: 700; fill: white; }
+    .step-h { font-size: 16px; font-weight: 700; }
+    .calc { font-family: 'SF Mono', Menlo, Consolas, monospace; font-size: 13px; }
+  </style>
+
+  <text x="600" y="40" text-anchor="middle" class="title">Méthode pas à pas pour résoudre un exo Hardy-Weinberg</text>
+  <text x="600" y="62" text-anchor="middle" class="subtitle">Exemple : la drépanocytose touche 1 personne sur 400 dans une population. Calculer toutes les fréquences.</text>
+
+  <!-- ÉNONCÉ -->
+  <g transform="translate(60,90)">
+    <rect width="1080" height="80" rx="10" fill="#FAFAF7" stroke="#1F1F1D" stroke-width="1.5"/>
+    <text x="20" y="28" font-size="14" font-weight="700" fill="#1F1F1D">📌 ÉNONCÉ</text>
+    <foreignObject x="20" y="34" width="1040" height="50">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:13px; color:#1F1F1D; line-height:1.5;">
+        La drépanocytose est une maladie <b>autosomique récessive</b>. Dans une population, <b>1 personne sur 400</b> est malade. <br/>
+        On suppose la population à l'équilibre de Hardy-Weinberg. Calculer : (a) la fréquence de l'allèle malade q, (b) la fréquence de l'allèle sain p, (c) la proportion de porteurs sains (hétérozygotes).
+      </div>
+    </foreignObject>
+  </g>
+
+  <!-- ÉTAPE 1 -->
+  <g transform="translate(60,190)">
+    <rect width="1080" height="100" rx="10" fill="#E1F5EE" stroke="#0F6E56" stroke-width="2"/>
+    <circle cx="40" cy="50" r="22" fill="#0F6E56"/>
+    <text x="40" y="58" text-anchor="middle" class="step-num">1</text>
+    <text x="80" y="32" class="step-h" fill="#04342C">IDENTIFIER : qui est qui ?</text>
+    <foreignObject x="80" y="38" width="980" height="60">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:13px; color:#04342C; line-height:1.55;">
+        Maladie <b>récessive</b> → seuls les <b>homozygotes aa (= q²)</b> sont malades. Les hétérozygotes Aa (= 2pq) sont <b>porteurs SAINS</b>. Les AA (= p²) sont sains non-porteurs.<br/>
+        🎯 <b>Donnée de l'énoncé :</b> 1/400 malades = <b>q² = 1/400 = 0,0025</b>
+      </div>
+    </foreignObject>
+  </g>
+
+  <!-- ÉTAPE 2 -->
+  <g transform="translate(60,310)">
+    <rect width="1080" height="100" rx="10" fill="#E6F1FB" stroke="#2E75B6" stroke-width="2"/>
+    <circle cx="40" cy="50" r="22" fill="#2E75B6"/>
+    <text x="40" y="58" text-anchor="middle" class="step-num">2</text>
+    <text x="80" y="32" class="step-h" fill="#0C447C">CALCULER q (fréq. allèle récessif)</text>
+    <foreignObject x="80" y="38" width="980" height="60">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:13px; color:#0C447C; line-height:1.55;">
+        Comme q² = 0,0025 → <b>q = √0,0025 = 0,05</b><br/>
+        ✓ L'allèle malade « a » a une fréquence de <b>5 %</b> dans la population. <i>(C'est la racine carrée du nombre de malades, retiens-le.)</i>
+      </div>
+    </foreignObject>
+  </g>
+
+  <!-- ÉTAPE 3 -->
+  <g transform="translate(60,430)">
+    <rect width="1080" height="100" rx="10" fill="#FAEEDA" stroke="#BA7517" stroke-width="2"/>
+    <circle cx="40" cy="50" r="22" fill="#BA7517"/>
+    <text x="40" y="58" text-anchor="middle" class="step-num">3</text>
+    <text x="80" y="32" class="step-h" fill="#5C3909">CALCULER p (fréq. allèle dominant)</text>
+    <foreignObject x="80" y="38" width="980" height="60">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:13px; color:#5C3909; line-height:1.55;">
+        Équation 1 : <b>p + q = 1</b> → <b>p = 1 − q = 1 − 0,05 = 0,95</b><br/>
+        ✓ L'allèle sain « A » a une fréquence de <b>95 %</b>. (C'est l'allèle majoritaire, c'est cohérent.)
+      </div>
+    </foreignObject>
+  </g>
+
+  <!-- ÉTAPE 4 -->
+  <g transform="translate(60,550)">
+    <rect width="1080" height="100" rx="10" fill="#FCEBEB" stroke="#A32D2D" stroke-width="2"/>
+    <circle cx="40" cy="50" r="22" fill="#A32D2D"/>
+    <text x="40" y="58" text-anchor="middle" class="step-num">4</text>
+    <text x="80" y="32" class="step-h" fill="#501313">CALCULER 2pq (porteurs sains hétérozygotes)</text>
+    <foreignObject x="80" y="38" width="980" height="60">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:13px; color:#501313; line-height:1.55;">
+        <b>2pq = 2 × 0,95 × 0,05 = 0,095</b><br/>
+        ✓ Environ <b>9,5 % de la population</b> est porteuse saine = <b>1 personne sur 10,5</b>. <i>Beaucoup plus que les malades !</i>
+      </div>
+    </foreignObject>
+  </g>
+
+  <!-- ÉTAPE 5 -->
+  <g transform="translate(60,670)">
+    <rect width="1080" height="80" rx="10" fill="#EEEDFE" stroke="#534AB7" stroke-width="2"/>
+    <circle cx="40" cy="40" r="22" fill="#534AB7"/>
+    <text x="40" y="48" text-anchor="middle" class="step-num">5</text>
+    <text x="80" y="28" class="step-h" fill="#26215C">VÉRIFIER avec p² + 2pq + q² = 1</text>
+    <foreignObject x="80" y="34" width="980" height="50">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:13px; color:#26215C; line-height:1.5;">
+        <b>p² = 0,9025 · 2pq = 0,095 · q² = 0,0025 → total = 1,000 ✓</b> Cohérent. Réponse finale validée.
+      </div>
+    </foreignObject>
+  </g>
+</svg>

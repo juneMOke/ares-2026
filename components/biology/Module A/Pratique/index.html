@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module A · Biologie ARES 2026 — Index</title>
+<style>
+  :root {
+    --bg: #fafaf7;
+    --text: #1a1a1a;
+    --muted: #6b6b6b;
+    --accent: #c1272d;
+    --accent-2: #2c5282;
+    --accent-3: #2f7a3f;
+    --warn: #b7791f;
+    --light: #f0ede4;
+    --code-bg: #f5f3ec;
+    --border: #d8d4c7;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Charter', 'Iowan Old Style', Georgia, serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    font-size: 16px;
+  }
+  a { color: inherit; text-decoration: none; }
+  .page-wrap { max-width: 1080px; margin: 0 auto; padding: 50px 32px 80px; }
+
+  /* HEADER */
+  .cover {
+    border-top: 4px solid var(--accent);
+    border-bottom: 1px solid var(--border);
+    padding: 32px 0 28px;
+    margin-bottom: 36px;
+  }
+  .cover-meta {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+  .cover h1 { font-size: 44px; line-height: 1.1; margin: 0 0 10px; font-weight: 600; letter-spacing: -0.02em; }
+  .cover h1 em { color: var(--accent); font-style: italic; }
+  .cover-sub { font-size: 17px; color: var(--muted); font-style: italic; margin: 8px 0 0; max-width: 700px; }
+
+  /* STATS BAR */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+    margin-bottom: 40px;
+  }
+  .stat-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 22px;
+    text-align: left;
+  }
+  .stat-card .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .stat-card .value {
+    font-size: 30px;
+    font-weight: 600;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--accent);
+  }
+  .stat-card .sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* SECTIONS */
+  section { margin-bottom: 50px; }
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+  }
+  .section-header h2 {
+    font-size: 24px;
+    font-weight: 600;
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+  .section-header .num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  /* SORT TOGGLE */
+  .sort-toggle {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 20px;
+  }
+  .sort-btn {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    cursor: pointer;
+    color: var(--text);
+    transition: all 0.15s;
+  }
+  .sort-btn:hover { background: var(--light); }
+  .sort-btn.active { background: var(--accent-2); color: white; border-color: var(--accent-2); }
+
+  /* COURS CARDS */
+  .courses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 16px;
+  }
+  .course-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--border);
+    border-radius: 6px;
+    padding: 20px 22px;
+    transition: all 0.2s;
+    display: block;
+    cursor: pointer;
+    position: relative;
+  }
+  .course-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    border-color: var(--accent);
+    border-left-color: var(--accent);
+  }
+  .course-card.priority-critical { border-left-color: var(--accent); }
+  .course-card.priority-high { border-left-color: var(--warn); }
+  .course-card.priority-medium { border-left-color: #d4a256; }
+  .course-card.priority-low { border-left-color: #6b8e23; }
+
+  .course-id {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .course-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0 0 10px;
+    line-height: 1.3;
+    color: var(--text);
+  }
+  .course-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .priority-tag {
+    display: inline-block;
+    padding: 3px 9px;
+    font-size: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    border-radius: 3px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .priority-tag.critical { background: rgba(193,39,45,0.12); color: var(--accent); }
+  .priority-tag.high { background: rgba(183,121,31,0.15); color: var(--warn); }
+  .priority-tag.medium { background: rgba(212,162,86,0.15); color: #a87530; }
+  .priority-tag.low { background: rgba(107,142,35,0.15); color: #4a6315; }
+  .occ-tag {
+    display: inline-block;
+    padding: 3px 9px;
+    font-size: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    background: var(--code-bg);
+    color: var(--muted);
+    border-radius: 3px;
+    letter-spacing: 0.08em;
+  }
+  .course-desc {
+    font-size: 13.5px;
+    color: var(--muted);
+    margin: 8px 0 12px;
+    line-height: 1.5;
+  }
+  .course-cta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .course-cta::after { content: " →"; transition: transform 0.2s; display: inline-block; }
+  .course-card:hover .course-cta::after { transform: translateX(4px); }
+
+  /* QUIZ CARD (special) */
+  .quiz-banner {
+    background: linear-gradient(135deg, #1a1a1a, #2c2c2c);
+    color: #f0ede4;
+    border-radius: 10px;
+    padding: 28px 32px;
+    margin-bottom: 40px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .quiz-banner-text { flex: 1; min-width: 280px; }
+  .quiz-banner-text h3 {
+    margin: 0 0 8px;
+    color: #ffb05a;
+    font-size: 22px;
+  }
+  .quiz-banner-text p { margin: 0; color: #ccc; font-size: 14.5px; }
+  .quiz-banner-cta {
+    display: inline-block;
+    padding: 12px 22px;
+    background: #ffb05a;
+    color: #1a1a1a;
+    border-radius: 6px;
+    font-weight: 600;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    transition: all 0.15s;
+  }
+  .quiz-banner-cta:hover { background: #ffc97a; transform: translateY(-1px); }
+
+  /* MNEMO CARDS */
+  .mnemo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 12px;
+  }
+  .mnemo-card {
+    background: rgba(47, 122, 63, 0.06);
+    border-left: 3px solid var(--accent-3);
+    padding: 12px 16px;
+    border-radius: 0 4px 4px 0;
+  }
+  .mnemo-card .mnemo-key {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent-3);
+    margin-bottom: 4px;
+  }
+  .mnemo-card .mnemo-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* TIPS BOX */
+  .tips {
+    background: var(--light);
+    padding: 22px 28px;
+    border-radius: 8px;
+  }
+  .tips h3 {
+    margin: 0 0 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .tips ul { padding-left: 20px; margin: 0; }
+  .tips li { margin-bottom: 8px; font-size: 14.5px; }
+  .tips li strong { color: var(--text); }
+
+  hr.fancy {
+    border: none;
+    text-align: center;
+    margin: 50px 0;
+    color: var(--muted);
+  }
+  hr.fancy::before { content: "❦"; font-size: 22px; }
+
+  @media (max-width: 640px) {
+    .page-wrap { padding: 30px 18px 60px; }
+    .cover h1 { font-size: 30px; }
+    .courses-grid { grid-template-columns: 1fr; }
+    .quiz-banner { padding: 20px 22px; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .stat-card { padding: 12px 14px; }
+    .stat-card .value { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<style>
+.ares-nav{position:sticky;top:0;z-index:1000;background:rgba(255,255,255,0.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,0,0,0.09);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;}
+.ares-nav-inner{max-width:1100px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.ares-nav-home{font-weight:700;font-size:15px;color:#1F1F1D;text-decoration:none;letter-spacing:-0.01em;}
+.ares-nav-links{display:flex;gap:4px;flex-wrap:wrap;}
+.ares-nav-links a{font-size:13.5px;font-weight:600;color:#4A4A47;text-decoration:none;padding:6px 14px;border-radius:999px;transition:all .15s ease;}
+.ares-nav-links a:hover{background:rgba(0,0,0,0.06);color:#1F1F1D;}
+.ares-nav-links a.active{background:#1F1F1D;color:#fff;}
+@media (max-width:600px){.ares-nav-inner{padding:8px 16px;}.ares-nav-home{font-size:14px;}.ares-nav-links a{padding:5px 10px;font-size:12.5px;}}
+</style>
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="../../index.html">🧬 Biologie · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../../../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <a href="../../index.html">Accueil</a>
+    <a href="../Th%C3%A9orie/index/Index.html" class="active">Module A</a>
+    <a href="../../Module%20B/Theorie/index.html">Module B</a>
+    <a href="../../Module%20C/Theory/index.html">Module C</a>
+  </div>
+</div></nav>
+
+<div class="page-wrap">
+
+<!-- HEADER -->
+<header class="cover">
+  <div class="cover-meta">
+    <span>Préparation Concours · Bio Module A</span>
+    <span>Coach ARES · 2026</span>
+  </div>
+  <h1>Module A — <em>La cellule</em></h1>
+  <p class="cover-sub">
+    Tableau de bord du Module A complet : 8 cours, 23 QCM nouveaux, 32 questions ARES analysées sur 4 ans (2022-2025). 55 % du concours.
+  </p>
+</header>
+
+<!-- STATS -->
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="label">Cours produits</div>
+    <div class="value">8 / 8</div>
+    <div class="sub">A1 → A8 complets</div>
+  </div>
+  <div class="stat-card">
+    <div class="label">Questions couvertes</div>
+    <div class="value">32</div>
+    <div class="sub">sur 58 annales (55 %)</div>
+  </div>
+  <div class="stat-card">
+    <div class="label">QCM d'entraînement</div>
+    <div class="value">23</div>
+    <div class="sub">+ ~30 références ARES</div>
+  </div>
+  <div class="stat-card">
+    <div class="label">Sous-thèmes critiques</div>
+    <div class="value">3</div>
+    <div class="sub">A3, A4, A8 ⚠️</div>
+  </div>
+</div>
+
+<!-- QUIZ BANNER -->
+<div class="quiz-banner">
+  <div class="quiz-banner-text">
+    <h3>🎯 Quiz d'entraînement Module A complet</h3>
+    <p>23 QCM type ARES, chronométrés et auto-corrigés. Filtrage par sous-thème, scoring détaillé, breakdown par cours.</p>
+  </div>
+  <a href="Quiz_ModuleA_Complet.html" class="quiz-banner-cta">Lancer le quiz →</a>
+</div>
+
+<!-- COURS -->
+<section>
+  <div class="section-header">
+    <span class="num">§ 1 · Bibliothèque</span>
+    <h2>Les 8 cours du Module A</h2>
+  </div>
+
+  <div class="sort-toggle">
+    <button class="sort-btn active" data-sort="number">Par numéro (ordre logique)</button>
+    <button class="sort-btn" data-sort="priority">Par priorité (ordre stratégique)</button>
+  </div>
+
+  <div class="courses-grid" id="coursesGrid">
+    <!-- Generated by JS -->
+  </div>
+</section>
+
+<!-- MNÉMOS TRANSVERSAUX -->
+<section>
+  <div class="section-header">
+    <span class="num">§ 2 · Révision rapide</span>
+    <h2>Mnémos transversaux du Module A</h2>
+  </div>
+  <p style="font-size:14.5px; color:var(--muted); margin-bottom:20px;">
+    Les 12 mnémos les plus puissants pour le Module A, à connaître par cœur. Si tu peux les réciter sans hésiter, tu maîtrises l'essentiel.
+  </p>
+
+  <div class="mnemo-grid">
+    <div class="mnemo-card">
+      <div class="mnemo-key">« VIRUS = PARASITE de RIBOSOMES »</div>
+      <div class="mnemo-desc">A1 — Différence essentielle virus vs procaryote.</div>
+    </div>
+    <div class="mnemo-card">
+      <div class="mnemo-key">« AZOTE = AFFAIRE DE BACTÉRIES »</div>
+      <div class="mnemo-desc">A1 — Seules certaines bactéries fixent N₂ atmosphérique.</div>
+    </div>
+    <div class="mnemo-card">
+      <div class="mnemo-key">« AThée — ClerGé »</div>
+      <div class="mnemo-desc">A2 — Complémentarité ADN : A↔T, C↔G.</div>
+    </div>
+    <div class="mnemo-card">
+      <div class="mnemo-key">« CHROMATINE TOUJOURS PRÉSENTE »</div>
+      <div class="mnemo-desc">A2/A3 — Chromosomes = chromatine ultra-condensée, pas une autre molécule.</div>
+    </div>
+    <div class="mnemo-card">
+      <div class="mnemo-key">« Pro-MAT »</div>
+      <div class="mnemo-desc">A3 — Phases de mitose : Prophase, Métaphase, Anaphase, Télophase.</div>
+    </div>
+    <div class="mnemo-card">
+      <div class="mnemo-key">« MÉTAphase = MÉTier du caryotype »</div>
+      <div class="mnemo-desc">A3 — Le caryotype se fait en métaphase (chromosomes alignés et condensés).</div>
+    </div>
+    <div class="mnemo-card">
+      <div class="mnemo-key">« BRASSAGE INTER vs INTRA »</div>
+      <div class="mnemo-desc">A4 — Inter = méiose I (homologues) ; Intra = prophase I (crossing-over).</div>
+    </div>
+    <div class="mnemo-card">
+      <div class="mnemo-key">« NoMiCh = double membrane »</div>
+      <div class="mnemo-desc">A5 — Noyau, Mitochondrie, Chloroplaste sont les seuls à 2 mb.</div>
+    </div>
+    <div class="mnemo-card">
+      <div class="mnemo-key">« HYPER attire, HYPO lâche »</div>
+      <div class="mnemo-desc">A6 — Sens de l'osmose : eau migre vers le milieu hypertonique.</div>
+    </div>
+    <div class="mnemo-card">
+      <div class="mnemo-key">« GLYCOLYSE = UNIVERSELLE et CYTOSOLIQUE »</div>
+      <div class="mnemo-desc">A7 — Pas de mitochondrie nécessaire, présente chez TOUS les organismes.</div>
+    </div>
+    <div class="mnemo-card">
+      <div class="mnemo-key">« 3 lit, 5 écrit »</div>
+      <div class="mnemo-desc">A8 — Brin matrice ADN lu 3'→5', ARN écrit 5'→3'.</div>
+    </div>
+    <div class="mnemo-card">
+      <div class="mnemo-key">« PURomycine = PROtéine bloquée »</div>
+      <div class="mnemo-desc">A8 — Puromycine = traduction ; Actinomycine = transcription.</div>
+    </div>
+    <div class="mnemo-card">
+      <div class="mnemo-key">« SI · FAUX · NON »</div>
+      <div class="mnemo-desc">A8 — Mutations de substitution : Silencieuse, Faux-sens, Non-sens.</div>
+    </div>
+    <div class="mnemo-card">
+      <div class="mnemo-key">« CODE = DICTIONNAIRE INVARIANT »</div>
+      <div class="mnemo-desc">A8 — Le code génétique est universel ; les mutations changent la séquence, pas le code.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONSEILS -->
+<section>
+  <div class="section-header">
+    <span class="num">§ 3 · Stratégie</span>
+    <h2>Conseils de révision finale</h2>
+  </div>
+
+  <div class="tips">
+    <h3>📋 Ordre de révision recommandé</h3>
+    <ul>
+      <li><strong>Priorité absolue (J-15)</strong> : revoir A4 (méiose), A8 (synthèse protéines), A3 (mitose). À eux trois, ces sous-thèmes représentent <strong>22 questions sur 32</strong> du Module A.</li>
+      <li><strong>Priorité haute (J-10)</strong> : A5 (organites — mnémo NoMiCh), A1 (le vivant — virus, procaryotes).</li>
+      <li><strong>Priorité moyenne (J-7)</strong> : A2 (molécules — Chargaff, reconnaissance de structures), A7 (métabolisme — tableau respiration/fermentation/photosynthèse).</li>
+      <li><strong>Couverture (J-4)</strong> : A6 (transport) — 30 min de relecture suffisent.</li>
+      <li><strong>Veille (J-1)</strong> : refaire le quiz complet en conditions chronométrées (~ 23 min). Objectif : ≥ 80 %.</li>
+    </ul>
+  </div>
+
+  <div class="tips" style="margin-top: 20px; background: rgba(193, 39, 45, 0.05);">
+    <h3 style="color: var(--accent);">⚠️ Erreurs récurrentes à éviter</h3>
+    <ul>
+      <li><strong>Confondre chromosome et chromatine</strong> — c'est la même molécule à des états de condensation différents.</li>
+      <li><strong>Compter les T au lieu des A</strong> pour déterminer le nombre d'U dans l'ARN (Q26-2022).</li>
+      <li><strong>Penser que la glycolyse est mitochondriale</strong> — elle est cytosolique et universelle.</li>
+      <li><strong>Inverser puromycine et actinomycine</strong> — utilise le mnémo « PURO = PROtéine ».</li>
+      <li><strong>Penser que tous les unicellulaires sont procaryotes</strong> — la paramécie est un eucaryote unicellulaire.</li>
+      <li><strong>Inclure le codon STOP dans le polypeptide</strong> — il signale l'arrêt, n'est pas traduit.</li>
+    </ul>
+  </div>
+</section>
+
+<hr class="fancy">
+
+<p style="text-align:center; color:var(--muted); font-size:13px; margin-top:30px;">
+  <em>Module A · Biologie ARES 2026 — Tableau de bord<br>
+  Coach pédagogique · Préparation Concours Médecine Belgique</em>
+</p>
+
+</div>
+
+<script>
+const courses = [
+  {
+    num: 1, file: "Cours_A1_Le_vivant.html",
+    title: "Le vivant",
+    priority: "high", priorityLabel: "Haute",
+    occ: 3,
+    desc: "Caractéristiques du vivant, procaryote/eucaryote/virus, classification, cellules animales vs végétales."
+  },
+  {
+    num: 2, file: "Cours_A2_Molecules_du_vivant.html",
+    title: "Les molécules du vivant",
+    priority: "medium", priorityLabel: "Moyenne",
+    occ: 3,
+    desc: "Eau, glucides, lipides, protéines, ADN/ARN, complémentarité des bases, niveaux de condensation."
+  },
+  {
+    num: 3, file: "Cours_A3_Mitose.html",
+    title: "Mitose et cycle cellulaire",
+    priority: "critical", priorityLabel: "Critique",
+    occ: 7,
+    desc: "Cycle G1/S/G2/M, 4 phases Pro-MAT, réplication semi-conservative, caryotype."
+  },
+  {
+    num: 4, file: "Cours_A4_Meiose.html",
+    title: "Méiose et gamétogenèse",
+    priority: "critical", priorityLabel: "Critique",
+    occ: 8,
+    desc: "Méiose I/II, brassages inter et intra, ADN par phase, spermatogenèse vs ovogenèse."
+  },
+  {
+    num: 5, file: "Cours_A5_Organites.html",
+    title: "Organites cellulaires",
+    priority: "high", priorityLabel: "Haute",
+    occ: 5,
+    desc: "Mnémo NoMiCh, système endomembranaire, théorie endosymbiotique, ribosomes 70S/80S."
+  },
+  {
+    num: 6, file: "Cours_A6_Transport_membranaire.html",
+    title: "Transport membranaire",
+    priority: "low", priorityLabel: "Faible",
+    occ: 0,
+    desc: "Diffusion, osmose (HYPER/HYPO), pompe Na⁺/K⁺, endocytose / exocytose."
+  },
+  {
+    num: 7, file: "Cours_A7_Metabolisme.html",
+    title: "Métabolisme",
+    priority: "medium", priorityLabel: "Moyenne",
+    occ: 1,
+    desc: "Respiration cellulaire (36-38 ATP), fermentation, photosynthèse (phase claire + Calvin)."
+  },
+  {
+    num: 8, file: "Cours_A8_Synthese_proteines.html",
+    title: "Synthèse des protéines",
+    priority: "critical", priorityLabel: "Critique",
+    occ: 7,
+    desc: "Transcription, traduction, code génétique, sites E/P/A, mutations, antibiotiques."
+  }
+];
+
+const priorityOrder = { critical: 0, high: 1, medium: 2, low: 3 };
+
+function renderCourses(sortBy) {
+  const grid = document.getElementById("coursesGrid");
+  grid.innerHTML = "";
+  
+  let sorted = [...courses];
+  if (sortBy === "priority") {
+    sorted.sort((a, b) => {
+      const diff = priorityOrder[a.priority] - priorityOrder[b.priority];
+      if (diff !== 0) return diff;
+      return b.occ - a.occ; // tiebreak par occurrences
+    });
+  } else {
+    sorted.sort((a, b) => a.num - b.num);
+  }
+  
+  sorted.forEach(c => {
+    const card = document.createElement("a");
+    card.href = c.file;
+    card.className = `course-card priority-${c.priority}`;
+    card.innerHTML = `
+      <div class="course-id">Module A${c.num}</div>
+      <h3 class="course-title">A${c.num} · ${c.title}</h3>
+      <div class="course-meta">
+        <span class="priority-tag ${c.priority}">${c.priorityLabel}</span>
+        <span class="occ-tag">${c.occ} occ. ARES</span>
+      </div>
+      <div class="course-desc">${c.desc}</div>
+      <div class="course-cta">Ouvrir le cours</div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+document.querySelectorAll(".sort-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".sort-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderCourses(btn.dataset.sort);
+  });
+});
+
+renderCourses("number");
+</script>
+</body>
+</html>

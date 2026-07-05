@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>J5 — Mitose | ARES 2026</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #FAFAF7; --bg-card: #FFFFFF; --bg-soft: #F1EFE8;
+    --ink: #1F1F1D; --ink-soft: #4A4A47; --muted: #8A8A85;
+    --line: rgba(0,0,0,0.08); --line-strong: rgba(0,0,0,0.18);
+    --primary: #2E75B6; --primary-soft: #E6F1FB;
+    --accent: #0F6E56; --accent-soft: #E1F5EE;
+    --warn: #BA7517; --warn-soft: #FAEEDA;
+    --danger: #A32D2D; --danger-soft: #FCEBEB;
+    --mnemo: #534AB7; --mnemo-soft: #EEEDFE;
+    --font-display: Georgia, 'Times New Roman', serif;
+    --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    --font-mono: 'SF Mono', Menlo, Consolas, monospace;
+    --radius: 12px; --radius-sm: 8px;
+    --shadow-soft: 0 1px 3px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.04);
+    --shadow-card: 0 2px 8px rgba(0,0,0,0.06), 0 12px 32px rgba(0,0,0,0.06);
+  }
+  body { font-family: var(--font-body); color: var(--ink); background: var(--bg); line-height: 1.65; font-size: 16px; min-height: 100vh; }
+  .hero { background: linear-gradient(135deg, #534AB7 0%, #A32D2D 100%); color: white; padding: 48px 32px 80px; position: relative; overflow: hidden; }
+  .hero::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(circle at 20% 30%, rgba(255,255,255,0.08) 0%, transparent 40%), radial-gradient(circle at 80% 70%, rgba(255,255,255,0.06) 0%, transparent 35%); pointer-events: none; }
+  .hero-inner { max-width: 1100px; margin: 0 auto; position: relative; }
+  .hero-eyebrow { font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.85; margin-bottom: 14px; font-weight: 500; }
+  .hero h1 { font-family: var(--font-display); font-size: clamp(34px, 5vw, 52px); font-weight: 700; line-height: 1.1; margin-bottom: 16px; letter-spacing: -0.02em; }
+  .hero p { font-size: 18px; opacity: 0.92; max-width: 640px; }
+  .hero-meta { display: flex; gap: 24px; flex-wrap: wrap; margin-top: 28px; font-size: 14px; opacity: 0.85; }
+  .hero-meta span::before { content: "→ "; opacity: 0.6; margin-right: 4px; }
+  .tabs-wrap { max-width: 1100px; margin: -40px auto 0; padding: 0 32px; position: relative; z-index: 2; }
+  .tabs { background: var(--bg-card); border-radius: var(--radius); box-shadow: var(--shadow-card); display: flex; gap: 0; padding: 6px; overflow-x: auto; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab-btn { flex: 1 1 auto; min-width: 130px; padding: 14px 18px; border: none; background: transparent; cursor: pointer; border-radius: var(--radius-sm); font-family: var(--font-body); font-size: 14px; font-weight: 500; color: var(--ink-soft); transition: all 0.2s ease; white-space: nowrap; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .tab-btn:hover { background: var(--bg-soft); color: var(--ink); }
+  .tab-btn.active { background: var(--ink); color: white; }
+  main { max-width: 1100px; margin: 32px auto 80px; padding: 0 32px; }
+  .panel { display: none; animation: fadeIn 0.35s ease; }
+  .panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  .panel h2 { font-family: var(--font-display); font-size: 32px; font-weight: 700; color: var(--ink); margin: 32px 0 12px; letter-spacing: -0.01em; }
+  .panel h2:first-child { margin-top: 0; }
+  .panel h3 { font-family: var(--font-display); font-size: 22px; font-weight: 600; color: var(--ink); margin: 28px 0 10px; }
+  .panel h4 { font-size: 16px; font-weight: 600; color: var(--ink); margin: 20px 0 8px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .panel p { margin-bottom: 14px; color: var(--ink-soft); }
+  .panel p strong, .panel li strong { color: var(--ink); font-weight: 600; }
+  .lead { font-size: 18px; color: var(--ink); margin-bottom: 24px; line-height: 1.55; }
+  .card { background: var(--bg-card); border-radius: var(--radius); padding: 28px; margin: 20px 0; box-shadow: var(--shadow-soft); border: 1px solid var(--line); }
+  .callout { border-radius: var(--radius); padding: 20px 24px; margin: 20px 0; border-left: 4px solid; }
+  .callout-title { font-weight: 600; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; font-size: 15px; }
+  .callout-title .icon { font-size: 20px; }
+  .callout p { margin-bottom: 6px; color: inherit; }
+  .callout ul { margin-left: 18px; }
+  .callout li { margin-bottom: 4px; }
+  .callout-warn { background: var(--warn-soft); border-color: var(--warn); color: #5C3909; }
+  .callout-info { background: var(--primary-soft); border-color: var(--primary); color: #0C447C; }
+  .callout-success { background: var(--accent-soft); border-color: var(--accent); color: #04342C; }
+  .callout-danger { background: var(--danger-soft); border-color: var(--danger); color: #501313; }
+  .callout-mnemo { background: var(--mnemo-soft); border-color: var(--mnemo); color: #26215C; }
+  .table-wrap { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--line); margin: 20px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  thead { background: var(--ink); color: white; }
+  th { text-align: left; padding: 14px 16px; font-weight: 500; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; }
+  td { padding: 14px 16px; border-top: 1px solid var(--line); vertical-align: top; }
+  tbody tr:nth-child(even) { background: #FAFAF7; }
+  tbody tr:hover { background: #F1EFE8; }
+  .schema { background: white; border-radius: var(--radius); padding: 24px; margin: 24px 0; box-shadow: var(--shadow-soft); border: 1px solid var(--line); }
+  .schema img { width: 100%; height: auto; display: block; border-radius: var(--radius-sm); }
+  .schema-caption { font-size: 13px; color: var(--muted); text-align: center; margin-top: 12px; font-style: italic; }
+  .mnemo-big { background: linear-gradient(135deg, var(--mnemo-soft) 0%, #F4F2FE 100%); border-radius: var(--radius); padding: 32px; margin: 20px 0; text-align: center; border: 2px solid var(--mnemo); }
+  .mnemo-big .label { font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--mnemo); font-weight: 600; margin-bottom: 12px; }
+  .mnemo-big .formula { font-family: var(--font-display); font-size: 38px; font-weight: 700; color: var(--mnemo); margin-bottom: 16px; letter-spacing: 0.02em; }
+  .mnemo-big .detail { color: #3C3489; font-size: 15px; line-height: 1.6; }
+  .flashcard-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin: 24px 0; }
+  .flashcard { perspective: 1000px; height: 200px; cursor: pointer; }
+  .flashcard-inner { position: relative; width: 100%; height: 100%; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); transform-style: preserve-3d; }
+  .flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+  .flashcard-face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: var(--radius); padding: 20px; display: flex; align-items: center; justify-content: center; text-align: center; box-shadow: var(--shadow-soft); }
+  .flashcard-front { background: var(--bg-card); border: 2px solid var(--line); color: var(--ink); font-weight: 500; font-size: 15px; }
+  .flashcard-back { background: var(--mnemo); color: white; transform: rotateY(180deg); font-size: 14px; line-height: 1.5; }
+  .flashcard-hint { position: absolute; top: 8px; right: 12px; font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.5; }
+  .blocs { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin: 24px 0; }
+  .bloc { border-radius: var(--radius); padding: 24px; border-top: 4px solid; }
+  .bloc h3 { margin: 0 0 12px 0; font-size: 18px; }
+  .bloc-time { font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px; font-weight: 600; }
+  .bloc ul { list-style: none; padding: 0; margin-top: 12px; }
+  .bloc li { padding: 6px 0; font-size: 14px; border-bottom: 1px solid rgba(0,0,0,0.06); }
+  .bloc li::before { content: "✓ "; margin-right: 6px; font-weight: bold; }
+  .bloc-a { background: var(--primary-soft); border-color: var(--primary); color: #0C447C; }
+  .bloc-b { background: var(--accent-soft); border-color: var(--accent); color: #04342C; }
+  .bloc-c { background: var(--warn-soft); border-color: var(--warn); color: #5C3909; }
+  .pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--bg-soft); color: var(--ink); }
+  .pill-success { background: var(--accent-soft); color: var(--accent); }
+  .pill-warn { background: var(--warn-soft); color: var(--warn); }
+  .pill-danger { background: var(--danger-soft); color: var(--danger); }
+  .pill-info { background: var(--primary-soft); color: var(--primary); }
+  ul.clean { list-style: none; padding-left: 0; }
+  ul.clean li { padding: 8px 0; border-bottom: 1px solid var(--line); }
+  ul.clean li:last-child { border: none; }
+  ul.clean li::before { content: "▸ "; color: var(--mnemo); font-weight: bold; margin-right: 6px; }
+  .video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 20px 0; }
+  .video-card { background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; text-decoration: none; color: inherit; transition: all 0.2s; display: flex; gap: 14px; align-items: flex-start; }
+  .video-card:hover { border-color: var(--mnemo); transform: translateY(-2px); box-shadow: var(--shadow-card); }
+  .video-thumb { width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, #FF0000, #CC0000); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: white; font-size: 20px; }
+  .video-title { font-weight: 600; font-size: 14px; margin-bottom: 4px; line-height: 1.3; }
+  .video-meta { font-size: 12px; color: var(--muted); }
+  .phase-card { background: var(--bg-card); border-radius: var(--radius); padding: 24px; margin: 20px 0; box-shadow: var(--shadow-soft); border-left: 6px solid; }
+  .phase-card h3 { margin-top: 0; font-family: var(--font-display); }
+  .phase-prophase { border-left-color: #A32D2D; background: #FCEBEB; }
+  .phase-prophase h3 { color: #501313; }
+  .phase-metaphase { border-left-color: #BA7517; background: #FAEEDA; }
+  .phase-metaphase h3 { color: #5C3909; }
+  .phase-anaphase { border-left-color: #0F6E56; background: #E1F5EE; }
+  .phase-anaphase h3 { color: #04342C; }
+  .phase-telophase { border-left-color: #185FA5; background: #E6F1FB; }
+  .phase-telophase h3 { color: #0C447C; }
+  footer { text-align: center; padding: 40px 20px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); margin-top: 60px; }
+  @media (max-width: 640px) {
+    .hero { padding: 32px 20px 60px; }
+    .hero h1 { font-size: 28px; }
+    .tabs-wrap, main { padding: 0 16px; }
+    .tab-btn { min-width: 100px; padding: 10px 12px; font-size: 13px; }
+    .card { padding: 20px; }
+    .panel h2 { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+<style>
+.ares-nav{position:sticky;top:0;z-index:99999;background:rgba(255,255,255,0.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,0,0,0.09);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;}
+.ares-nav-inner{max-width:1100px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.ares-nav-home{font-weight:700;font-size:15px;color:#1F1F1D;text-decoration:none;letter-spacing:-0.01em;}
+.ares-nav-links{display:flex;gap:4px;flex-wrap:wrap;}
+.ares-nav-links a{font-size:13.5px;font-weight:600;color:#4A4A47;text-decoration:none;padding:6px 14px;border-radius:999px;transition:all .15s ease;}
+.ares-nav-links a:hover{background:rgba(0,0,0,0.06);color:#1F1F1D;}
+.ares-nav-links a.active{background:#1F1F1D;color:#fff;}
+@media (max-width:600px){.ares-nav-inner{padding:8px 16px;}.ares-nav-home{font-size:14px;}.ares-nav-links a{padding:5px 10px;font-size:12.5px;}}
+</style>
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="../../../index.html">🧬 Biologie · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../../../../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <a href="../../../index.html">Accueil</a>
+    <a href="Index.html" class="active">Module A</a>
+    <a href="../../../Module%20B/Theorie/index.html">Module B</a>
+    <a href="../../../Module%20C/Theory/index.html">Module C</a>
+  </div>
+</div></nav>
+
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Module A · Biologie cellulaire · J5</div>
+    <h1>La mitose — division cellulaire</h1>
+    <p>Comment une cellule mère se divise-t-elle en 2 cellules filles génétiquement identiques ? Découvre les 4 phases continues de la mitose : Pro-MAT.</p>
+    <div class="hero-meta">
+      <span>Durée estimée : 5–6 h</span>
+      <span>Méthode 3R</span>
+      <span>Chapitre clé ⭐</span>
+    </div>
+  </div>
+</header>
+
+<div class="tabs-wrap">
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="cours" role="tab"><span>📖</span>Cours</button>
+    <button class="tab-btn" data-tab="schemas" role="tab"><span>🎨</span>Schémas</button>
+    <button class="tab-btn" data-tab="mnemos" role="tab"><span>🧠</span>Mnémos</button>
+    <button class="tab-btn" data-tab="flashcards" role="tab"><span>🃏</span>Flashcards</button>
+    <button class="tab-btn" data-tab="plan" role="tab"><span>🎯</span>Plan du jour</button>
+  </nav>
+</div>
+
+<main>
+
+<!-- ============ COURS ============ -->
+<section class="panel active" id="cours" role="tabpanel">
+
+<h2>1. Définition et rôle</h2>
+<p class="lead">La <strong>mitose</strong> est une division cellulaire qui assure à chacune des 2 cellules-filles un <strong>nombre de chromosomes et une information génétique identiques</strong> à ceux de la cellule-mère.</p>
+
+<div class="callout callout-info">
+  <div class="callout-title"><span class="icon">🔑</span>Équation-clé</div>
+  <p style="text-align:center; font-size:18px; font-weight:600;">1 cellule mère (2n) → 2 cellules filles (2n) IDENTIQUES = clones</p>
+  <p style="margin-top:8px;">Pas de variabilité génétique — c'est la <strong>méiose</strong> qui s'en chargera (J6).</p>
+</div>
+
+<h2>2. Les 4 phases continues : Pro-MAT</h2>
+<p>La mitose elle-même se découpe en <strong>4 phases continues</strong>. Le mnémo officiel UCL est <strong>« Pro-MAT »</strong>.</p>
+
+<div class="phase-card phase-prophase">
+  <h3>1. Prophase</h3>
+  <ul class="clean">
+    <li>L'<strong>ADN se condense</strong> en chromosomes doubles (2 chromatides en X)</li>
+    <li>Les <strong>centrosomes migrent</strong> vers chaque pôle de la cellule</li>
+    <li>Fabrication du <strong>fuseau mitotique</strong> (microtubules)</li>
+    <li><strong>Disparition</strong> de l'enveloppe nucléaire et du nucléole</li>
+    <li>2 types de microtubules : <strong>polaires</strong> (entre les pôles) et <strong>kinétochoriens</strong> (attachés au centromère)</li>
+  </ul>
+</div>
+
+<div class="phase-card phase-metaphase">
+  <h3>2. Métaphase</h3>
+  <ul class="clean">
+    <li><strong>Alignement des chromosomes</strong> sur la <strong>plaque équatoriale</strong></li>
+    <li>Chaque <strong>chromatide</strong> d'un chromosome <strong>fait face à un pôle</strong> opposé</li>
+    <li>Le fuseau mitotique est pleinement formé et tendu</li>
+    <li>C'est ici qu'a lieu le <strong>3ᵉ point de contrôle</strong> (vérifie l'attachement des chromosomes)</li>
+  </ul>
+</div>
+
+<div class="phase-card phase-anaphase">
+  <h3>3. Anaphase</h3>
+  <ul class="clean">
+    <li><strong>Migration de chaque chromatide</strong> vers un des pôles opposés</li>
+    <li>Mécanisme : <strong>raccourcissement des microtubules kinétochoriens</strong></li>
+    <li>Chez la cellule animale : <strong>en fin d'anaphase, début de la cytocinèse</strong></li>
+    <li>Les chromatides sont maintenant des chromosomes simples (monochromatidiens)</li>
+  </ul>
+</div>
+
+<div class="phase-card phase-telophase">
+  <h3>4. Télophase</h3>
+  <ul class="clean">
+    <li><strong>Arrivée aux pôles</strong> des chromosomes monochromatidiens (simples)</li>
+    <li><strong>Reformation</strong> de l'enveloppe nucléaire autour de chaque lot</li>
+    <li><strong>Décondensation</strong> des chromosomes en chromatine</li>
+    <li>Réapparition du nucléole</li>
+    <li>Animale : <strong>fin de la cytocinèse</strong> · Végétale : <strong>cytocinèse commence ici</strong></li>
+  </ul>
+</div>
+
+<h2>3. La cytocinèse — division du cytoplasme</h2>
+<p>La cytocinèse est le processus de séparation du cytoplasme en 2 cellules filles. Elle se déroule <strong>différemment</strong> selon le type cellulaire.</p>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Critère</th><th>Cellule animale</th><th>Cellule végétale</th></tr></thead>
+<tbody>
+<tr><td><strong>Mécanisme</strong></td><td>Étranglement par anneau contractile</td><td>Construction d'une nouvelle paroi à l'équateur</td></tr>
+<tr><td><strong>Composants</strong></td><td>Actine + myosine = microfilaments</td><td>Vésicules de Golgi formant la paroi pectocellulosique</td></tr>
+<tr><td><strong>Quand commence-t-elle ?</strong></td><td><span class="pill pill-warn">En fin d'anaphase</span></td><td><span class="pill pill-info">Après la télophase</span></td></tr>
+<tr><td><strong>Pourquoi cette différence ?</strong></td><td>Pas de paroi rigide</td><td>Paroi rigide impose la formation d'une nouvelle paroi</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="callout callout-warn">
+  <div class="callout-title"><span class="icon">⚠️</span>Point clé QCM ARES</div>
+  <p>Les cellules-filles, qu'elles soient animales ou végétales, ont chacune <strong>tous les organites nécessaires</strong> à la vie (mitochondries, ribosomes, etc.). Ils sont répartis approximativement entre les deux cellules pendant la cytocinèse.</p>
+</div>
+
+<h2>4. Les 4 rôles de la mitose</h2>
+<p>Pourquoi la mitose existe-t-elle ? Elle remplit <strong>4 fonctions essentielles</strong> :</p>
+
+<div class="callout callout-success">
+  <div class="callout-title"><span class="icon">🌱</span>1. Croissance et développement</div>
+  <ul>
+    <li>De l'œuf au nourrisson, à l'adulte : zygote → embryon → fœtus → vous</li>
+    <li>Multiplication par <strong>2ⁿ</strong> après n générations (1 → 2 → 4 → 8 → 16...)</li>
+    <li>Un être humain adulte = environ <strong>100 000 milliards de cellules</strong></li>
+  </ul>
+</div>
+
+<div class="callout callout-success">
+  <div class="callout-title"><span class="icon">🩹</span>2. Renouvellement cellulaire</div>
+  <ul>
+    <li>Cicatrisation : blessures, coups de soleil</li>
+    <li>Remplacement des cellules mortes</li>
+    <li>Épithélium intestinal renouvelé tous les <strong>3 à 5 jours</strong></li>
+    <li><strong>Exceptions importantes :</strong> neurones, cellules musculaires cardiaques (vieillissement)</li>
+  </ul>
+</div>
+
+<div class="callout callout-success">
+  <div class="callout-title"><span class="icon">🦠</span>3. Reproduction asexuée des unicellulaires</div>
+  <ul>
+    <li>Bactéries (par scissiparité, équivalent fonctionnel), paramécies</li>
+    <li>Tous les descendants sont des <strong>clones</strong> de la cellule mère</li>
+    <li>Note : la paramécie peut aussi se reproduire sexuellement</li>
+  </ul>
+</div>
+
+<div class="callout callout-success">
+  <div class="callout-title"><span class="icon">🌿</span>4. Reproduction végétative (asexuée des plantes)</div>
+  <ul>
+    <li><strong>Stolons</strong> (fraisiers)</li>
+    <li><strong>Bulbilles</strong> (oignons)</li>
+    <li><strong>Boutures</strong> (techniques horticoles)</li>
+    <li><strong>Plantules</strong> (Kalanchoë — qui produit des bébés sur ses feuilles)</li>
+  </ul>
+</div>
+
+<h2>5. Synthèse visuelle (J4 + J5)</h2>
+<p>Récapitulons l'enchaînement complet :</p>
+
+<div class="callout callout-mnemo">
+  <div class="callout-title"><span class="icon">🔄</span>Le cycle complet en une phrase</div>
+  <p style="text-align:center; font-size:15px; line-height:2;">
+    <strong>G1</strong> (chromosome simple) → <strong>S</strong> (réplication, devient double X) → <strong>G2</strong> (préparation) →
+    <br><strong>Prophase</strong> (X visibles) → <strong>Métaphase</strong> (X alignés à l'équateur) →
+    <br><strong>Anaphase</strong> (X séparés en 2 chromatides simples migrant) → <strong>Télophase</strong> (2 noyaux) →
+    <br><strong>Cytocinèse</strong> = 2 cellules filles avec chromosomes simples (comme en G1)
+  </p>
+</div>
+
+</section>
+
+<!-- ============ SCHEMAS ============ -->
+<section class="panel" id="schemas" role="tabpanel">
+  <h2>Schémas visuels</h2>
+  <p class="lead">Trois schémas-clés du J5 — surtout le schéma 1 (les 4 phases) que tu dois pouvoir redessiner de mémoire !</p>
+
+  <div class="schema">
+    <h3 style="margin-top:0; text-align:center;">1. Les 4 phases de la mitose (Pro-MAT)</h3>
+    <img src="schema1_4phases.png" alt="Les 4 phases de la mitose">
+    <p class="schema-caption">Prophase → Métaphase → Anaphase → Télophase + cytocinèse animale/végétale</p>
+  </div>
+
+  <div class="schema">
+    <h3 style="margin-top:0; text-align:center;">2. Les 4 rôles de la mitose</h3>
+    <img src="schema2_roles.png" alt="Rôles de la mitose">
+    <p class="schema-caption">Croissance · Renouvellement · Reproduction asexuée unicellulaire · Reproduction végétative</p>
+  </div>
+
+  <div class="schema">
+    <h3 style="margin-top:0; text-align:center;">3. Quantité d'ADN au fil du cycle</h3>
+    <img src="schema3_bilan.png" alt="Quantité d'ADN">
+    <p class="schema-caption">1x → 2x (réplication en S) → 1x (séparation en anaphase) — vue temporelle</p>
+  </div>
+</section>
+
+<!-- ============ MNEMOS ============ -->
+<section class="panel" id="mnemos" role="tabpanel">
+  <h2>Astuces mnémotechniques</h2>
+  <p class="lead">5 mnémos pour la mitose — le premier est INCONTOURNABLE.</p>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 1 — Les 4 phases (incontournable)</div>
+    <div class="formula">Pro-MAT</div>
+    <div class="detail"><strong>Pro</strong>phase · <strong>M</strong>étaphase · <strong>A</strong>naphase · <strong>T</strong>élophase<br><small>Ordre sacré, ne jamais l'oublier — base de toutes les questions ARES sur la mitose</small></div>
+  </div>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 2 — Action de chaque phase</div>
+    <div class="formula">Condense · Aligne · Sépare · Reforme</div>
+    <div class="detail">
+      <strong>Pro</strong>phase = ADN se <strong>condense</strong><br>
+      <strong>M</strong>étaphase = chromosomes s'<strong>alignent</strong> à l'équateur<br>
+      <strong>A</strong>naphase = chromatides se <strong>séparent</strong> vers les pôles<br>
+      <strong>T</strong>élophase = 2 noyaux se <strong>reforment</strong>
+    </div>
+  </div>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 3 — Cytocinèse animale vs végétale</div>
+    <div class="formula">Animal-Anneau / Végétal-Vraie paroi</div>
+    <div class="detail">
+      <strong>A</strong>nimale → <strong>A</strong>nneau contractile (étranglement)<br>
+      <strong>V</strong>égétale → construction d'une nouvelle <strong>paroi</strong><br>
+      <small>Animale dès l'anaphase | Végétale après la télophase</small>
+    </div>
+  </div>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 4 — Les 4 rôles de la mitose</div>
+    <div class="formula">CRRR : Croissance · Renouvellement · Reproduction × 2</div>
+    <div class="detail">
+      <strong>C</strong>roissance & développement<br>
+      <strong>R</strong>enouvellement cellulaire<br>
+      <strong>R</strong>eproduction asexuée (unicellulaires)<br>
+      <strong>R</strong>eproduction végétative (plantes)
+    </div>
+  </div>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 5 — Plaque équatoriale</div>
+    <div class="formula">Méta = Milieu</div>
+    <div class="detail">En <strong>Méta</strong>phase, les chromosomes sont au <strong>Milieu</strong> de la cellule (plaque équatoriale)<br><small>Astuce : "Méta = Milieu, juste avant la séparation"</small></div>
+  </div>
+</section>
+
+<!-- ============ FLASHCARDS ============ -->
+<section class="panel" id="flashcards" role="tabpanel">
+  <h2>Flashcards interactives</h2>
+  <p class="lead">Clique sur une carte pour révéler la réponse.</p>
+  <div class="flashcard-grid" id="flashcardGrid"></div>
+</section>
+
+<!-- ============ PLAN ============ -->
+<section class="panel" id="plan" role="tabpanel">
+  <h2>Plan de ta journée — méthode 3R</h2>
+
+  <div class="blocs">
+    <div class="bloc bloc-a">
+      <div class="bloc-time">2 heures</div>
+      <h3>Bloc A — Découverte</h3>
+      <ul>
+        <li>Lire le cours en entier</li>
+        <li>Étudier les 3 schémas</li>
+        <li>Noter les 5 mnémos</li>
+        <li>Regarder 1-2 vidéos YouTube</li>
+      </ul>
+    </div>
+    <div class="bloc bloc-b">
+      <div class="bloc-time">1h30</div>
+      <h3>Bloc B — Mémorisation</h3>
+      <ul>
+        <li>Importer flashcards Anki</li>
+        <li>Réécrire Pro-MAT et CRRR</li>
+        <li>Dessiner les 4 phases de mémoire</li>
+        <li>Réciter à voix haute</li>
+      </ul>
+    </div>
+    <div class="bloc bloc-c">
+      <div class="bloc-time">1–2 heures</div>
+      <h3>Bloc C — Application</h3>
+      <ul>
+        <li>15 QCM (chrono 20 min)</li>
+        <li>Corriger avec corrigé détaillé</li>
+        <li>Noter les pièges</li>
+        <li>Refaire les QCM ratés</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 style="margin-top:32px;">📺 Vidéos YouTube recommandées</h3>
+  <div class="video-grid">
+    <a href="https://www.youtube.com/watch?v=oH-lOJFex7I" target="_blank" class="video-card">
+      <div class="video-thumb">▶</div>
+      <div>
+        <div class="video-title">Mitose vs Méiose — Explication simple</div>
+        <div class="video-meta">Vulgarisation · ~10 min · idéal pour démarrer</div>
+      </div>
+    </a>
+    <a href="https://www.youtube.com/watch?v=tjxGrUPl26w" target="_blank" class="video-card">
+      <div class="video-thumb">▶</div>
+      <div>
+        <div class="video-title">La mitose, la méiose et les divisions cellulaires</div>
+        <div class="video-meta">SVT Collège · ~8 min · synthèse claire</div>
+      </div>
+    </a>
+    <a href="https://www.youtube.com/results?search_query=mitose+4+phases+lyc%C3%A9e+animation" target="_blank" class="video-card">
+      <div class="video-thumb">▶</div>
+      <div>
+        <div class="video-title">Recherche YouTube : « mitose 4 phases lycée »</div>
+        <div class="video-meta">Animations détaillées</div>
+      </div>
+    </a>
+  </div>
+
+  <div class="callout callout-danger" style="margin-top:24px;">
+    <div class="callout-title"><span class="icon">⚡</span>Stratégie ARES (-0,33 par mauvaise réponse)</div>
+    <ul>
+      <li>Hésitation pure ? <strong>Ne réponds pas</strong> (espérance = 0)</li>
+      <li>Tu peux éliminer 2 propositions ? <strong>Réponds</strong> (espérance = +0,33)</li>
+      <li>Pour ce chapitre : <strong>connais l'ordre Pro-MAT par cœur</strong></li>
+      <li>Méfie-toi des inversions Métaphase/Anaphase, animale/végétale, simple/double</li>
+    </ul>
+  </div>
+
+  <div style="text-align:center; margin-top:40px;">
+    <a href="J5_QCM_Interactif.html" style="display:inline-block; padding:14px 28px; background:var(--mnemo); color:white; text-decoration:none; border-radius:var(--radius-sm); font-weight:600;">🎯 Lancer le QCM →</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  J5 — La mitose · Module A · Concours ARES Médecine/Dentisterie 2026
+</footer>
+
+<script>
+const tabBtns = document.querySelectorAll('.tab-btn');
+const panels = document.querySelectorAll('.panel');
+tabBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const target = btn.dataset.tab;
+    tabBtns.forEach(b => b.classList.toggle('active', b === btn));
+    panels.forEach(p => p.classList.toggle('active', p.id === target));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+
+const flashcards = [
+  ["Définition de la mitose", "Division cellulaire qui produit 2 cellules-filles génétiquement identiques à la cellule-mère"],
+  ["Mnémo des 4 phases", "Pro-MAT : Prophase, Métaphase, Anaphase, Télophase"],
+  ["Que fait la prophase ?", "Condense l'ADN en chromosomes doubles, migration des centrosomes, fuseau mitotique, disparition enveloppe nucléaire"],
+  ["Que fait la métaphase ?", "Alignement des chromosomes sur la plaque équatoriale, chaque chromatide face à un pôle"],
+  ["Que fait l'anaphase ?", "Migration des chromatides vers les pôles opposés (raccourcissement microtubules kinétochoriens)"],
+  ["Que fait la télophase ?", "Arrivée aux pôles, reformation enveloppe nucléaire, décondensation en chromatine"],
+  ["Plaque équatoriale = quelle phase ?", "Métaphase (Méta = Milieu)"],
+  ["Quand commence la cytocinèse animale ?", "En FIN d'ANAPHASE (et se termine en télophase)"],
+  ["Quand commence la cytocinèse végétale ?", "APRÈS la télophase"],
+  ["Mécanisme cytocinèse animale", "Anneau contractile = actine + myosine (microfilaments) → étranglement"],
+  ["Mécanisme cytocinèse végétale", "Construction d'une nouvelle paroi à l'équateur (à cause de la paroi rigide)"],
+  ["Combien de chromatides après l'anaphase dans chaque pôle ?", "Chaque chromatide est devenue un chromosome simple (monochromatidien)"],
+  ["Quels sont les 2 types de microtubules en mitose ?", "Microtubules polaires (entre pôles) + microtubules kinétochoriens (sur centromères)"],
+  ["Les 4 rôles de la mitose", "Croissance · Renouvellement · Reproduction asexuée unicellulaires · Reproduction végétative (plantes)"],
+  ["Cellules qui ne se divisent plus (exceptions)", "Neurones et cellules musculaires cardiaques"],
+  ["Renouvellement intestin", "Tous les 3 à 5 jours"],
+  ["Combien de cellules après n générations ?", "2ⁿ cellules (ex : après 10 générations = 1024)"],
+  ["Exemples de reproduction végétative", "Stolons (fraisiers), bulbilles, boutures, plantules (Kalanchoë)"],
+  ["État final cellules filles", "Diploïdes (2n), chromosomes SIMPLES, génétiquement identiques à la mère"],
+  ["Différence mitose / méiose (préparation J6)", "Mitose : 1 → 2 cellules 2n identiques. Méiose : 1 → 4 cellules n (gamètes) avec brassage"]
+];
+
+const grid = document.getElementById('flashcardGrid');
+flashcards.forEach(([front, back]) => {
+  const card = document.createElement('div');
+  card.className = 'flashcard';
+  card.innerHTML = `
+    <div class="flashcard-inner">
+      <div class="flashcard-face flashcard-front"><span class="flashcard-hint">Clic pour retourner</span>${front}</div>
+      <div class="flashcard-face flashcard-back">${back}</div>
+    </div>`;
+  card.addEventListener('click', () => card.classList.toggle('flipped'));
+  grid.appendChild(card);
+});
+</script>
+
+</body>
+</html>

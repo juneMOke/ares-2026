@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module G · Chapitre 3 — Rendement &amp; taux de conversion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..900,0..100&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAF6F0;--bg-card:#F4EEE3;--bg-elevated:#FFFCF7;--bg-warm:#EFE6D6;
+  --ink:#1A1612;--ink-soft:#3D3833;--ink-muted:#7A736B;--ink-faint:#B5AEA4;
+  --accent:#1B3A4B;--accent-soft:#2D5366;--accent-tint:#E0E8EC;
+  --warn:#B14E3A;--warn-soft:#D17A66;--warn-tint:#F5E2DC;
+  --valid:#4F6E55;--valid-soft:#7A9180;--valid-tint:#E3EBE2;
+  --gold:#A68B3F;--gold-deep:#7d6726;--gold-tint:#F2E9CC;
+  --crit:#8B2F1E;--crit-tint:#F0DAD4;
+  --rule:rgba(26,22,18,0.10);--rule-soft:rgba(26,22,18,0.04);
+  --shadow:0 1px 2px rgba(26,22,18,0.04),0 4px 16px rgba(26,22,18,0.04);
+  --shadow-lg:0 4px 12px rgba(26,22,18,0.06),0 24px 48px rgba(26,22,18,0.08);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(circle at 15% 5%,rgba(139,47,30,0.05) 0%,transparent 45%),radial-gradient(circle at 85% 95%,rgba(27,58,75,0.04) 0%,transparent 45%);min-height:100vh}
+.display-lg{font-family:'Fraunces',Georgia,serif;font-weight:400;font-variation-settings:"opsz" 96;font-size:clamp(2rem,4.5vw,3.25rem);line-height:1.05;letter-spacing:-0.02em}
+.display-md{font-family:'Fraunces',Georgia,serif;font-weight:500;font-variation-settings:"opsz" 48;font-size:clamp(1.5rem,2.8vw,2.1rem);line-height:1.15;letter-spacing:-0.015em}
+.display-sm{font-family:'Fraunces',Georgia,serif;font-weight:500;font-variation-settings:"opsz" 24;font-size:1.35rem;line-height:1.2}
+.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:0.72rem;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:var(--ink-muted)}
+h3.sub{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:1.5rem;margin:2.5rem 0 1rem;color:var(--ink);letter-spacing:-0.01em}
+h4.sub{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:1.15rem;margin:1.75rem 0 0.75rem;color:var(--accent)}
+p{margin-bottom:1.1rem;color:var(--ink-soft)}
+strong{color:var(--ink);font-weight:600}em{color:var(--accent-soft);font-style:italic}
+.mono{font-family:'IBM Plex Mono',monospace;font-size:0.85em;background:var(--bg-warm);padding:0.1em 0.4em;border-radius:3px;color:var(--accent)}
+.lede{font-family:'Fraunces',serif;font-weight:300;font-size:1.2rem;color:var(--ink-soft)}
+.container{max-width:1080px;margin:0 auto;padding:0 clamp(1.2rem,4vw,2.5rem)}
+.chap-head{padding:clamp(2rem,5vw,3.5rem) 0 1.5rem;border-bottom:1px solid var(--rule);position:relative}
+.chap-head::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--crit),transparent)}
+.crumb{display:flex;align-items:center;gap:0.6rem;font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:var(--ink-muted);margin-bottom:1.25rem;flex-wrap:wrap}
+.crumb a{color:var(--accent);text-decoration:none}.crumb a:hover{text-decoration:underline}.crumb span{color:var(--ink-faint)}
+.head-row{display:flex;align-items:flex-start;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
+.badge{font-family:'IBM Plex Mono',monospace;font-size:0.7rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;padding:0.4rem 0.8rem;border-radius:4px;white-space:nowrap;display:inline-block}
+.badge-moy{background:var(--gold-tint);color:var(--gold-deep);border:1px solid var(--gold)}
+.badge-ele{background:var(--warn-tint);color:var(--warn);border:1px solid var(--warn-soft)}
+.badge-crit{background:var(--crit-tint);color:var(--crit);border:1px solid var(--crit)}
+.chap-sub{font-family:'Fraunces',Georgia,serif;font-weight:300;font-style:italic;font-size:clamp(1rem,1.8vw,1.25rem);color:var(--ink-soft);margin-top:0.75rem;max-width:640px}
+.tabbar{position:sticky;top:0;z-index:40;background:rgba(250,246,240,0.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule);margin-bottom:2.5rem}
+.tabs{display:flex;gap:0.25rem;overflow-x:auto;padding:0.5rem 0;scrollbar-width:thin}
+.tab{font-family:'IBM Plex Mono',monospace;font-size:0.78rem;font-weight:500;letter-spacing:0.04em;color:var(--ink-muted);background:none;border:none;padding:0.6rem 0.9rem;border-radius:5px;cursor:pointer;white-space:nowrap;transition:all 0.15s ease;display:flex;align-items:center;gap:0.45rem}
+.tab:hover{background:var(--bg-warm);color:var(--ink-soft)}.tab.active{background:var(--accent);color:#FAF6F0}
+.tab-n{font-size:0.68rem;opacity:0.6}.tab.active .tab-n{opacity:0.85}
+.panel{display:none;animation:fade 0.4s ease}.panel.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.panel-pad{padding-bottom:4rem}
+.callout{background:var(--accent-tint);border-left:4px solid var(--accent);padding:1.1rem 1.4rem;border-radius:0 6px 6px 0;margin:1.5rem 0}
+.callout p{margin:0;color:var(--accent-soft);font-size:0.95rem}.callout p strong{color:var(--accent)}
+.callout.warn{background:var(--warn-tint);border-left-color:var(--warn)}.callout.warn p{color:var(--warn)}.callout.warn p strong{color:var(--warn)}
+.callout.gold{background:var(--gold-tint);border-left-color:var(--gold)}.callout.gold p{color:var(--gold-deep)}.callout.gold p strong{color:var(--gold-deep)}
+.callout.valid{background:var(--valid-tint);border-left-color:var(--valid)}.callout.valid p{color:var(--valid)}.callout.valid p strong{color:#3c553f}
+.callout.crit{background:var(--crit-tint);border-left-color:var(--crit)}.callout.crit p{color:var(--crit)}.callout.crit p strong{color:var(--crit)}
+ul.clean,ol.clean{padding-left:0;margin:1rem 0;list-style:none}
+ul.clean li{position:relative;padding-left:1.5rem;margin-bottom:0.6rem;color:var(--ink-soft)}
+ul.clean li::before{content:"";position:absolute;left:0;top:0.65em;width:0.55rem;height:1px;background:var(--accent)}
+ol.steps{counter-reset:st;padding-left:0;margin:1.25rem 0;list-style:none}
+ol.steps li{position:relative;padding-left:2.6rem;margin-bottom:0.85rem;color:var(--ink-soft);min-height:1.8rem}
+ol.steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:-0.05em;width:1.8rem;height:1.8rem;background:var(--accent);color:#FAF6F0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:0.85rem;font-weight:600}
+.fbox{background:var(--ink);color:#E8E2D6;border-radius:8px;padding:1.5rem 1.6rem;margin:1.5rem 0;box-shadow:var(--shadow-lg);position:relative;overflow:hidden}
+.fbox::before{content:"";position:absolute;top:0;left:0;width:70px;height:70px;background:linear-gradient(135deg,var(--accent) 0%,transparent 70%);opacity:0.35}
+.fbox-label{font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:0.85rem;position:relative}
+.fbox-eq{font-family:'IBM Plex Mono',monospace;font-size:1.05rem;color:#FAF6F0;line-height:1.9;font-weight:500}
+.fbox-eq .big{font-size:1.3rem}
+.fbox-frac{display:inline-block;text-align:center;vertical-align:middle;margin:0 0.3rem}
+.fbox-frac .num{display:block;border-bottom:1.5px solid #B9B1A2;padding:0 0.5rem 0.15rem}
+.fbox-frac .den{display:block;padding:0.15rem 0.5rem 0}
+.fbox-note{font-family:'IBM Plex Mono',monospace;font-size:0.8rem;color:#B9B1A2;margin-top:0.85rem;line-height:1.6}
+.fbox-note em{color:var(--warn-soft);font-style:normal;font-weight:500}
+.fbox-grid{display:grid;gap:0.6rem;margin-top:0.5rem}.unit{color:var(--gold);font-size:0.82rem}
+.table-wrap{overflow-x:auto;margin:1.5rem 0;border-radius:6px;background:var(--bg-elevated);border:1px solid var(--rule);box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;font-size:0.9rem}
+thead{background:var(--accent);color:#FAF6F0}
+th{padding:0.8rem 0.95rem;text-align:left;font-family:'IBM Plex Mono',monospace;font-size:0.68rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;white-space:nowrap}
+td{padding:0.75rem 0.95rem;border-bottom:1px solid var(--rule-soft);color:var(--ink-soft);vertical-align:top}
+tbody tr:last-child td{border-bottom:none}tbody tr:hover{background:var(--bg-warm)}
+td.mono,th.mono{font-family:'IBM Plex Mono',monospace}
+td.c-prod{color:var(--valid);font-weight:600}td.c-react{color:var(--crit);font-weight:600}
+.bilan-wrap{overflow-x:auto;margin:1.5rem 0;border-radius:8px;border:1px solid var(--accent);box-shadow:var(--shadow-lg)}
+table.bilan{width:100%;border-collapse:collapse;font-family:'IBM Plex Mono',monospace;font-size:0.88rem;background:var(--bg-elevated)}
+table.bilan th{background:var(--accent);color:#FAF6F0;text-align:center;padding:0.7rem 0.85rem;font-size:0.82rem;letter-spacing:0.02em;text-transform:none}
+table.bilan th.rowlab{background:var(--accent-soft);text-align:left}
+table.bilan td{text-align:center;padding:0.7rem 0.85rem;border-bottom:1px solid var(--rule);border-left:1px solid var(--rule-soft);font-weight:500;color:var(--ink)}
+table.bilan td.rowlab{text-align:left;background:var(--bg-warm);color:var(--ink-soft);font-weight:500;white-space:nowrap;border-left:none}
+table.bilan tr:last-child td{border-bottom:none}
+.bilan .lim{background:var(--crit-tint);color:var(--crit);font-weight:600}
+.bilan .exc{background:var(--gold-tint);color:var(--gold-deep);font-weight:600}
+.bilan .react-tag{display:block;font-size:0.66rem;letter-spacing:0.04em;margin-top:0.2rem;text-transform:uppercase}
+.ex{background:var(--bg-elevated);border:1px solid var(--rule);border-radius:8px;padding:1.5rem 1.6rem;margin-bottom:1.4rem;box-shadow:var(--shadow)}
+.ex-head{display:flex;align-items:baseline;gap:0.8rem;margin-bottom:0.9rem;padding-bottom:0.7rem;border-bottom:1px solid var(--rule)}
+.ex-n{font-family:'Fraunces',Georgia,serif;font-weight:300;font-variation-settings:"opsz" 72;font-size:1.9rem;line-height:1;color:var(--accent);font-feature-settings:"lnum" 1}
+.ex-title{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:1.12rem;color:var(--ink);flex:1}
+.ex-statement{background:var(--bg-warm);border-radius:5px;padding:0.9rem 1.1rem;margin-bottom:1rem;font-size:0.96rem;color:var(--ink-soft)}
+.ex-statement strong{color:var(--ink)}
+.ex-sol{font-size:0.95rem}
+.ex-sol h5{font-family:'IBM Plex Mono',monospace;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);margin:1.1rem 0 0.5rem;font-weight:600}
+.calc{font-family:'IBM Plex Mono',monospace;font-size:0.9rem;background:var(--bg-card);border-left:3px solid var(--accent-soft);padding:0.7rem 1rem;margin:0.6rem 0;border-radius:0 4px 4px 0;line-height:1.8;color:var(--ink-soft);overflow-x:auto}
+.calc .res{color:var(--valid);font-weight:600}.calc .lim{color:var(--crit);font-weight:600}
+.ex-answer{background:var(--valid-tint);border-left:4px solid var(--valid);padding:0.8rem 1.1rem;border-radius:0 5px 5px 0;margin-top:1rem;font-size:0.95rem;color:#3c553f}
+.ex-answer strong{color:#2f432f}
+.exo{background:var(--bg-elevated);border:1px solid var(--rule);border-radius:8px;margin-bottom:1rem;box-shadow:var(--shadow);overflow:hidden}
+.exo summary{padding:1.1rem 1.4rem;cursor:pointer;font-size:0.97rem;color:var(--ink);list-style:none;display:flex;align-items:flex-start;gap:0.8rem;transition:background 0.15s ease}
+.exo summary:hover{background:var(--bg-warm)}.exo summary::-webkit-details-marker{display:none}
+.exo-tag{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;font-weight:600;color:#FAF6F0;background:var(--accent);padding:0.25rem 0.55rem;border-radius:4px;white-space:nowrap;flex-shrink:0}
+.exo-q{flex:1}.exo-q .src{font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:var(--ink-muted);display:block;margin-top:0.3rem}
+.exo summary::after{content:"+";font-family:'IBM Plex Mono',monospace;font-size:1.2rem;color:var(--accent);flex-shrink:0;transition:transform 0.2s}
+.exo[open] summary::after{content:"−"}
+.exo-body{padding:0 1.4rem 1.3rem;border-top:1px solid var(--rule);font-size:0.93rem}
+.exo-body h5{font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--valid);margin:1rem 0 0.5rem;font-weight:600}
+.qcm-intro{background:var(--bg-card);border-radius:8px;padding:1.3rem 1.5rem;margin-bottom:1.75rem;border:1px solid var(--rule)}
+.q{background:var(--bg-elevated);border:1px solid var(--rule);border-radius:8px;padding:1.4rem 1.5rem;margin-bottom:1.1rem;box-shadow:var(--shadow)}
+.q-head{display:flex;gap:0.7rem;margin-bottom:1rem}
+.q-n{font-family:'IBM Plex Mono',monospace;font-size:0.78rem;font-weight:600;color:#FAF6F0;background:var(--accent);width:1.7rem;height:1.7rem;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.q-text{font-size:0.97rem;color:var(--ink);font-weight:500;flex:1}
+.q-text .src{font-family:'IBM Plex Mono',monospace;font-size:0.7rem;color:var(--ink-muted);font-weight:400;display:block;margin-top:0.3rem}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:0.7rem 1rem;margin-bottom:0.55rem;font-size:0.93rem;color:var(--ink-soft);cursor:pointer;font-family:inherit;transition:all 0.15s ease;display:flex;gap:0.6rem;align-items:flex-start}
+.opt:hover{border-color:var(--accent-soft);background:var(--bg-warm)}
+.opt .ltr{font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--accent);flex-shrink:0}
+.opt.correct{background:var(--valid-tint);border-color:var(--valid);color:#3c553f}.opt.correct .ltr{color:var(--valid)}
+.opt.wrong{background:var(--warn-tint);border-color:var(--warn);color:var(--warn)}.opt.wrong .ltr{color:var(--warn)}
+.opt.disabled{cursor:default;pointer-events:none;opacity:0.65}.opt.disabled.correct,.opt.disabled.wrong{opacity:1}
+.q-exp{margin-top:0.8rem;padding:0.85rem 1.1rem;background:var(--accent-tint);border-left:3px solid var(--accent);border-radius:0 5px 5px 0;font-size:0.9rem;color:var(--accent-soft);display:none}
+.q-exp.show{display:block;animation:fade 0.3s ease}.q-exp strong{color:var(--accent)}
+.scorebar{position:sticky;bottom:0;background:rgba(250,246,240,0.95);backdrop-filter:blur(10px);border-top:1px solid var(--rule);padding:1rem 0;margin-top:2rem}
+.scorebar-inner{display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap}
+.score-txt{font-family:'IBM Plex Mono',monospace;font-size:0.85rem;color:var(--ink);font-weight:500}.score-txt b{color:var(--accent);font-size:1.05rem}
+.progress{flex:1;min-width:140px;height:8px;background:var(--bg-warm);border-radius:99px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--valid));border-radius:99px;transition:width 0.4s ease}
+.btn-reset{font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:var(--accent);background:none;border:1px solid var(--accent);border-radius:5px;padding:0.4rem 0.8rem;cursor:pointer;transition:all 0.15s}
+.btn-reset:hover{background:var(--accent);color:#FAF6F0}
+.mnemo{background:var(--bg-elevated);border:1px solid var(--rule);border-radius:8px;padding:1.4rem 1.6rem;margin-bottom:1.2rem;box-shadow:var(--shadow)}
+.mnemo-h{display:flex;align-items:center;gap:0.7rem;margin-bottom:0.8rem}
+.mnemo-ic{width:2.1rem;height:2.1rem;background:var(--gold-tint);border:1px solid var(--gold);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.mnemo-t{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:1.1rem;color:var(--ink)}
+.mnemo p{margin-bottom:0.6rem}.mnemo p:last-child{margin-bottom:0}
+.vs-grid{display:grid;grid-template-columns:1fr;gap:1rem;margin:1.5rem 0}
+@media(min-width:680px){.vs-grid{grid-template-columns:1fr 1fr}}
+.vs-card{border-radius:8px;padding:1.3rem 1.4rem;border:1px solid var(--rule)}
+.vs-card.prod{background:var(--valid-tint);border-color:var(--valid)}
+.vs-card.react{background:var(--crit-tint);border-color:var(--crit)}
+.vs-card h4{font-family:'Fraunces',serif;font-weight:600;font-size:1.15rem;margin-bottom:0.5rem}
+.vs-card.prod h4{color:#3c553f}.vs-card.react h4{color:var(--crit)}
+.vs-card .tag{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;font-weight:600;margin-bottom:0.6rem;display:block}
+.vs-card.prod .tag{color:var(--valid)}.vs-card.react .tag{color:var(--crit)}
+.vs-card p{font-size:0.9rem;margin-bottom:0.5rem}.vs-card.prod p{color:#3c553f}.vs-card.react p{color:var(--crit)}
+.vs-card .formula{font-family:'IBM Plex Mono',monospace;font-size:0.85rem;background:rgba(255,255,255,0.5);padding:0.6rem 0.8rem;border-radius:5px;margin-top:0.5rem;color:var(--ink)}
+.chap-nav{display:flex;justify-content:space-between;gap:1rem;padding:2rem 0 1rem;border-top:1px solid var(--rule);margin-top:1rem;flex-wrap:wrap}
+.chap-nav a{font-family:'IBM Plex Mono',monospace;font-size:0.8rem;color:var(--accent);text-decoration:none;padding:0.7rem 1.1rem;border:1px solid var(--rule);border-radius:6px;transition:all 0.15s;background:var(--bg-elevated)}
+.chap-nav a:hover{background:var(--accent);color:#FAF6F0;border-color:var(--accent)}.chap-nav a.next{margin-left:auto}
+footer{padding:2.5rem 0 3rem;text-align:center;border-top:1px solid var(--rule)}
+footer p{font-family:'IBM Plex Mono',monospace;font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-muted);margin:0}
+@media print{.tabbar,.scorebar,.chap-nav{display:none}.panel{display:block!important}}
+</style>
+</head>
+<body>
+<style>
+.ares-nav{position:static;background:#FFFCF7;border-bottom:1px solid rgba(26,22,18,0.10);font-family:'IBM Plex Sans',system-ui,sans-serif;}
+.ares-nav-inner{max-width:1080px;margin:0 auto;padding:9px clamp(1rem,4vw,2rem);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+.ares-nav-home{font-weight:600;font-size:14.5px;color:#1A1612;text-decoration:none;letter-spacing:-0.01em;display:flex;align-items:center;gap:7px;}
+.ares-nav-links{display:flex;gap:3px;flex-wrap:wrap;align-items:center;}
+.ares-nav-links .sep{color:#B5AEA4;font-size:12px;padding:0 3px;}
+.ares-nav-links a{font-size:13px;font-weight:600;color:#3D3833;text-decoration:none;padding:5px 11px;border-radius:999px;transition:background .15s ease,color .15s ease;line-height:1.1;}
+.ares-nav-links a:hover{background:#EFE6D6;color:#1A1612;}
+.ares-nav-links a.active{background:#1B3A4B;color:#FFFCF7;}
+.ares-nav-links a.ares-home-link{color:#1B3A4B;}
+@media (max-width:640px){.ares-nav-inner{padding:8px 14px;gap:8px;}.ares-nav-home{font-size:13.5px;}.ares-nav-links a{padding:5px 9px;font-size:12.5px;}}
+</style>
+
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="../index.html">⚗️ Chimie · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <span class="sep">·</span>
+    <a class="ares-home-link" href="../index.html">Accueil</a>
+    <span class="sep">·</span>
+    <a href="../Module%20A/Module_A_index.html" title="Module A — Fondamentaux & grandeurs">A</a>
+    <a href="../Module%20B/Module_B_index.html" title="Module B — Structure de la matière">B</a>
+    <a href="../Module%20C/Module_C_index.html" title="Module C — États de la matière & gaz">C</a>
+    <a href="../Module%20D/Module_D_index.html" title="Module D — Solutions & électrolytes">D</a>
+    <a href="../Module%20E/Module_E_index.html" title="Module E — Nomenclature & fonctions chimiques">E</a>
+    <a href="../Module%20F/Module_F_index.html" title="Module F — Réaction chimique — aspect qualitatif">F</a>
+    <a href="Module_G_index.html" class="active" title="Module G — Réaction chimique — aspect quantitatif">G</a>
+    <a href="../Module%20H/module-H-index.html" title="Module H — Équilibre chimique">H</a>
+  </div>
+</div></nav>
+
+
+<header class="chap-head">
+  <div class="container">
+    <div class="crumb"><a href="Module_G_index.html">Module G · Réaction quantitative</a><span>›</span><span>Chapitre 3</span></div>
+    <div class="head-row">
+      <div>
+        <div class="eyebrow">Chapitre 3 · Mesurer l'efficacité</div>
+        <h1 class="display-lg" style="margin-top:0.4rem">Rendement &amp; taux de conversion</h1>
+        <p class="chap-sub">Deux pourcentages à <em>ne jamais confondre</em> : l'un mesure un <em>produit</em>, l'autre un <em>réactif</em>.</p>
+      </div>
+      <span class="badge badge-crit">Criticité critique</span>
+    </div>
+  </div>
+</header>
+
+<div class="tabbar">
+  <div class="container">
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-p="cours"><span class="tab-n">01</span>Cours</button>
+      <button class="tab" data-p="formules"><span class="tab-n">02</span>Formules &amp; repères</button>
+      <button class="tab" data-p="exemples"><span class="tab-n">03</span>Exemples résolus</button>
+      <button class="tab" data-p="exos"><span class="tab-n">04</span>Exercices</button>
+      <button class="tab" data-p="qcm"><span class="tab-n">05</span>QCM</button>
+      <button class="tab" data-p="mnemo"><span class="tab-n">06</span>Astuces &amp; mnémo</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- ════════ 01 COURS ════════ -->
+<section class="panel active panel-pad" id="cours">
+
+  <p class="lede" style="margin-bottom:1.5rem">Jusqu'ici, le bilan donnait la quantité <em>théorique</em> de produit. En pratique, on en récupère <em>moins</em>. Deux indicateurs quantifient cet écart — et l'ARES adore vérifier qu'on ne les confond pas.</p>
+
+  <div class="callout crit">
+    <p><strong>La confusion à éviter coûte cher.</strong> Le <em>rendement</em> porte sur le <strong>produit</strong> (combien on a obtenu vs combien on aurait dû). Le <em>taux de conversion</em> porte sur un <strong>réactif</strong> (quelle part a réagi). Deux numérateurs, deux dénominateurs, deux notions distinctes.</p>
+  </div>
+
+  <h3 class="sub">1 · Le rendement d'une réaction</h3>
+  <p>Une réaction « parfaite » donnerait la quantité maximale de produit calculée par le bilan (à partir du limitant). En réalité, des pertes (réaction incomplète à l'échelle expérimentale, produit resté en solution, manipulations…) font qu'on récupère moins. Le <strong>rendement</strong> mesure ce rapport :</p>
+  <div class="fbox">
+    <div class="fbox-label">Rendement — formule du syllabus</div>
+    <div class="fbox-eq big">Rendement (%) =
+      <span class="fbox-frac"><span class="num">masse (ou n) de produit obtenue</span><span class="den">masse (ou n) maximale théorique</span></span> × 100</div>
+    <div class="fbox-note">« Maximale théorique » = ce que donne le bilan si la réaction est complète, calculé <em>à partir du réactif limitant</em>.<br>Toujours ≤ 100 %.</div>
+  </div>
+  <ul class="clean">
+    <li>Le numérateur est une <strong>donnée expérimentale</strong> de l'énoncé (« on recueille… », « on isole… »).</li>
+    <li>Le dénominateur se <strong>calcule</strong> par le bilan stœchiométrique (ch. 1 et 2).</li>
+    <li>On peut utiliser indifféremment des <strong>masses</strong> ou des <strong>moles</strong> — à condition d'être cohérent : même unité en haut et en bas, même espèce.</li>
+  </ul>
+
+  <div class="callout">
+    <p><strong>Important pour le Module G.</strong> Ici, les réactions sont <em>complètes</em> : l'écart au 100 % vient de pertes <em>expérimentales</em>, pas d'un équilibre. Les rendements limités par un équilibre chimique relèvent du Module H.</p>
+  </div>
+
+  <h3 class="sub">2 · Le taux de conversion d'un réactif</h3>
+  <p>Le taux de conversion mesure <strong>quelle proportion d'un réactif donné a effectivement réagi</strong> :</p>
+  <div class="fbox">
+    <div class="fbox-label">Taux de conversion — formule du syllabus</div>
+    <div class="fbox-eq big">Taux (%) =
+      <span class="fbox-frac"><span class="num">n<sub>r</sub></span><span class="den">n<sub>i</sub></span></span> × 100 =
+      <span class="fbox-frac"><span class="num">n<sub>i</sub> − n<sub>f</sub></span><span class="den">n<sub>i</sub></span></span> × 100</div>
+    <div class="fbox-note">n<sub>r</sub> = quantité qui a réagi · n<sub>i</sub> = quantité initiale · n<sub>f</sub> = quantité finale du <em>réactif</em> considéré.</div>
+  </div>
+  <ul class="clean">
+    <li>Le taux de conversion du <strong>réactif limitant est 100 %</strong> : il disparaît entièrement (réaction complète).</li>
+    <li>Le taux de conversion du <strong>réactif en excès est &lt; 100 %</strong> : il en reste à la fin.</li>
+    <li>On précise <em>toujours de quel réactif</em> on parle — la même réaction a des taux de conversion différents selon le réactif.</li>
+  </ul>
+
+  <h3 class="sub">3 · La distinction, en un coup d'œil</h3>
+  <div class="vs-grid">
+    <div class="vs-card prod">
+      <span class="tag">Mesure un PRODUIT</span>
+      <h4>Rendement</h4>
+      <p>« A-t-on obtenu autant de produit que prévu ? »</p>
+      <p>Limité par les <em>pertes expérimentales</em>.</p>
+      <div class="formula">obtenu / théorique × 100</div>
+    </div>
+    <div class="vs-card react">
+      <span class="tag">Mesure un RÉACTIF</span>
+      <h4>Taux de conversion</h4>
+      <p>« Quelle part de ce réactif a réagi ? »</p>
+      <p>= 100 % pour le limitant, &lt; 100 % pour l'excès.</p>
+      <div class="formula">(n<sub>i</sub> − n<sub>f</sub>) / n<sub>i</sub> × 100</div>
+    </div>
+  </div>
+  <p>Exemple du syllabus (Mg(OH)₂ + 2 HBr, Mg(OH)₂ en excès) : <strong>rendement = 40 %</strong> (552 mg de MgBr₂ récupérés sur 1,38 g théoriques) et, séparément, <strong>taux de conversion de Mg(OH)₂ = 87,5 %</strong> (il en a réagi 87,5 %, le reste est l'excès). Deux nombres, deux questions différentes.</p>
+
+  <h3 class="sub">4 · Les calculs « à rebours »</h3>
+  <p>L'ARES aime inverser la question : connaissant un rendement, retrouver une masse de produit réel ou une masse de réactif à engager.</p>
+  <h4 class="sub">a — Produit réel à partir du théorique</h4>
+  <div class="fbox">
+    <div class="fbox-label">Produit réellement obtenu</div>
+    <div class="fbox-eq big">m<sub>réel</sub> = m<sub>théorique</sub> × (Rendement / 100)</div>
+  </div>
+  <h4 class="sub">b — Réactif à engager pour une cible réelle</h4>
+  <p>Pour obtenir une masse <em>réelle</em> visée malgré un rendement &lt; 100 %, il faut <strong>viser plus haut</strong> en théorique, donc engager plus de réactif :</p>
+  <div class="fbox">
+    <div class="fbox-label">Remonter au réactif nécessaire</div>
+    <div class="fbox-eq">m<sub>théo</sub> = m<sub>réel</sub> ÷ (Rendement / 100)</div>
+    <div class="fbox-eq" style="margin-top:0.5rem">→ n(produit théo) → bilan inverse → n(réactif) → m(réactif)</div>
+    <div class="fbox-note"><em>Diviser</em> par le rendement (et non multiplier) : un faible rendement exige <em>davantage</em> de réactif.</div>
+  </div>
+
+  <div class="callout warn">
+    <p><strong>Piège de sens.</strong> Pour passer du théorique au réel, on <em>multiplie</em> par le rendement (on obtient moins). Pour remonter du réel au théorique, on <em>divise</em> (il faut prévoir plus). Inverser les deux est l'erreur classique.</p>
+  </div>
+
+</section>
+
+<!-- ════════ 02 FORMULES ════════ -->
+<section class="panel panel-pad" id="formules">
+  <h3 class="sub" style="margin-top:0.5rem">Les deux formules-cœur</h3>
+
+  <div class="fbox">
+    <div class="fbox-label">Rendement (sur un PRODUIT)</div>
+    <div class="fbox-eq big">η (%) =
+      <span class="fbox-frac"><span class="num">m<sub>réel</sub></span><span class="den">m<sub>théorique</sub></span></span> × 100</div>
+    <div class="fbox-note">ou avec les moles : n<sub>réel</sub> / n<sub>théorique</sub> × 100.<br>m<sub>réel</sub> <span class="unit">[g, donnée]</span> · m<sub>théo</sub> <span class="unit">[g, calculée par le bilan]</span><br>Toujours ≤ 100 %.</div>
+  </div>
+
+  <div class="fbox">
+    <div class="fbox-label">Taux de conversion (sur un RÉACTIF)</div>
+    <div class="fbox-eq big">τ (%) =
+      <span class="fbox-frac"><span class="num">n<sub>i</sub> − n<sub>f</sub></span><span class="den">n<sub>i</sub></span></span> × 100</div>
+    <div class="fbox-note">n<sub>i</sub>, n<sub>f</sub> = moles initiale et finale du réactif visé.<br><em>Limitant → 100 % · Excès → &lt; 100 %.</em></div>
+  </div>
+
+  <h3 class="sub">Les calculs à rebours</h3>
+  <div class="fbox">
+    <div class="fbox-label">Théorique → réel</div>
+    <div class="fbox-eq big">m<sub>réel</sub> = m<sub>théo</sub> × (η / 100)</div>
+  </div>
+  <div class="fbox">
+    <div class="fbox-label">Réel → théorique (puis réactif)</div>
+    <div class="fbox-eq big">m<sub>théo</sub> = m<sub>réel</sub> ÷ (η / 100)</div>
+    <div class="fbox-note">Puis : n(produit) → rapports stœchio → n(réactif) → m(réactif).</div>
+  </div>
+
+  <h3 class="sub">Garde-fous</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Indicateur</th><th>Porte sur</th><th>Numérateur</th><th>Dénominateur</th><th>Valeur</th></tr></thead>
+      <tbody>
+        <tr><td class="c-prod"><strong>Rendement</strong></td><td>un produit</td><td>obtenu (réel)</td><td>maximal théorique</td><td>≤ 100 %</td></tr>
+        <tr><td class="c-react"><strong>Conversion</strong></td><td>un réactif</td><td>ayant réagi (n<sub>r</sub>)</td><td>initial (n<sub>i</sub>)</td><td>= 100 % (limitant)<br>&lt; 100 % (excès)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout valid">
+    <p><strong>Vérification.</strong> Un rendement ou un taux &gt; 100 % est <em>impossible</em> : revoir le calcul (souvent une confusion réel/théorique ou une erreur de limitant).</p>
+  </div>
+</section>
+
+<!-- ════════ 03 EXEMPLES ════════ -->
+<section class="panel panel-pad" id="exemples">
+  <p style="margin-bottom:1.5rem">Six exemples : rendement direct, exemple exact du syllabus, taux de conversion, distinction des deux sur un même problème, et calcul à rebours.</p>
+
+  <!-- EX 1 -->
+  <div class="ex">
+    <div class="ex-head"><span class="ex-n">1</span><span class="ex-title">Rendement — calcul direct</span></div>
+    <div class="ex-statement">On chauffe <strong>100 g de CaCO₃</strong> : CaCO₃ → CaO + CO₂. On récupère <strong>42 g de CaO</strong>. Quel est le rendement ? (M(CaCO₃)=100, M(CaO)=56)</div>
+    <div class="ex-sol">
+      <h5>Masse théorique de CaO</h5>
+      <div class="calc">n(CaCO₃) = 100/100 = 1 mol → n(CaO) théo = 1 mol
+m(CaO) théo = 1 × 56 = 56 g</div>
+      <h5>Rendement</h5>
+      <div class="calc">η = 42 / 56 × 100 = <span class="res">75 %</span></div>
+      <div class="ex-answer"><strong>Rendement = 75 %.</strong> On a obtenu 42 g sur les 56 g possibles.</div>
+    </div>
+  </div>
+
+  <!-- EX 2 -->
+  <div class="ex">
+    <div class="ex-head"><span class="ex-n">2</span><span class="ex-title">Rendement — exemple du syllabus (Mg(OH)₂ + 2 HBr)</span></div>
+    <div class="ex-statement">Le bilan donne <strong>1,38 g de MgBr₂ théoriques</strong> (cf. ch. 2). Après évaporation et purification, on recueille <strong>552 mg</strong> de MgBr₂. Rendement ?</div>
+    <div class="ex-sol">
+      <h5>Convertir l'unité du réel</h5>
+      <div class="calc">552 mg = 0,552 g  (÷ 1000 — piège d'unité !)</div>
+      <h5>Rendement</h5>
+      <div class="calc">η = 0,552 / 1,38 × 100 = <span class="res">40,0 %</span></div>
+      <div class="ex-answer"><strong>Rendement = 40 %.</strong> Identique au syllabus. Noter : oublier la conversion mg→g donnerait un absurde 40 000 %.</div>
+    </div>
+  </div>
+
+  <!-- EX 3 -->
+  <div class="ex">
+    <div class="ex-head"><span class="ex-n">3</span><span class="ex-title">Taux de conversion d'un réactif en excès (syllabus)</span></div>
+    <div class="ex-statement">Toujours Mg(OH)₂ + 2 HBr, avec Mg(OH)₂ en excès : <strong>n<sub>i</sub> = 8,57·10⁻³ mol</strong>, il en reste <strong>n<sub>f</sub> = 1,07·10⁻³ mol</strong>. Taux de conversion du Mg(OH)₂ ?</div>
+    <div class="ex-sol">
+      <h5>Appliquer la formule</h5>
+      <div class="calc">τ = (n<sub>i</sub> − n<sub>f</sub>) / n<sub>i</sub> × 100
+τ = (8,57·10⁻³ − 1,07·10⁻³) / 8,57·10⁻³ × 100
+τ = 7,50·10⁻³ / 8,57·10⁻³ × 100 = <span class="res">87,5 %</span></div>
+      <div class="ex-answer"><strong>Taux de conversion = 87,5 %.</strong> Le Mg(OH)₂ étant en <em>excès</em>, il n'est pas converti à 100 % : il en reste. (Le HBr, lui, limitant, serait converti à 100 %.)</div>
+    </div>
+  </div>
+
+  <!-- EX 4 -->
+  <div class="ex">
+    <div class="ex-head"><span class="ex-n">4</span><span class="ex-title">Les TROIS nombres d'un même problème</span></div>
+    <div class="ex-statement">2 H₂ + O₂ → 2 H₂O, avec <strong>4 mol de H₂</strong> et <strong>1 mol de O₂</strong>. On récupère <strong>27 g d'eau</strong>. Donner : (a) le limitant, (b) le rendement, (c) la conversion de H₂. (M(H₂O)=18)</div>
+    <div class="ex-sol">
+      <h5>(a) Limitant</h5>
+      <div class="calc">H₂ : 4/2 = 2 · O₂ : 1/1 = <span class="lim">1 ← O₂ limitant</span></div>
+      <h5>(b) Rendement (sur le produit H₂O)</h5>
+      <div class="calc">n(H₂O) théo = (2/1) × n(O₂) = 2 × 1 = 2 mol → m théo = 2 × 18 = 36 g
+η = 27 / 36 × 100 = <span class="res">75 %</span></div>
+      <h5>(c) Conversion de H₂ (réactif en excès)</h5>
+      <div class="calc">H₂ réagi = (2/1) × n(O₂) = 2 mol → n<sub>f</sub>(H₂) = 4 − 2 = 2 mol
+τ(H₂) = (4 − 2)/4 × 100 = <span class="res">50 %</span></div>
+      <div class="ex-answer">Trois nombres bien distincts : <strong>O₂ limitant</strong> · <strong>rendement 75 %</strong> · <strong>conversion de H₂ = 50 %</strong> (et conversion de O₂ = 100 %).</div>
+    </div>
+  </div>
+
+  <!-- EX 5 -->
+  <div class="ex">
+    <div class="ex-head"><span class="ex-n">5</span><span class="ex-title">À rebours — produit réel attendu</span></div>
+    <div class="ex-statement">Une synthèse a un rendement connu de <strong>80 %</strong>. Le bilan prévoit <strong>50 g de produit théoriques</strong>. Quelle masse réelle obtiendra-t-on ?</div>
+    <div class="ex-sol">
+      <h5>Théorique → réel (on multiplie)</h5>
+      <div class="calc">m<sub>réel</sub> = m<sub>théo</sub> × (η/100) = 50 × 0,80 = <span class="res">40 g</span></div>
+      <div class="ex-answer"><strong>40 g</strong> réellement obtenus. Avec un rendement &lt; 100 %, on obtient logiquement <em>moins</em> que le théorique.</div>
+    </div>
+  </div>
+
+  <!-- EX 6 -->
+  <div class="ex">
+    <div class="ex-head"><span class="ex-n">6</span><span class="ex-title">À rebours — réactif à engager</span></div>
+    <div class="ex-statement">On veut produire <strong>34 g de NH₃</strong> réels (N₂ + 3 H₂ → 2 NH₃). Le rendement est de <strong>50 %</strong>. Quelle masse de N₂ faut-il engager ? (M(NH₃)=17, M(N₂)=28)</div>
+    <div class="ex-sol">
+      <h5>Réel → théorique (on divise)</h5>
+      <div class="calc">m(NH₃) théo = 34 ÷ 0,50 = 68 g
+n(NH₃) théo = 68 / 17 = 4 mol</div>
+      <h5>Bilan inverse → N₂</h5>
+      <div class="calc">n(N₂) = (1/2) × n(NH₃) = (1/2) × 4 = 2 mol
+m(N₂) = 2 × 28 = <span class="res">56 g</span></div>
+      <div class="ex-answer"><strong>56 g de N₂.</strong> Le rendement de 50 % impose de viser 68 g théoriques pour récupérer 34 g réels : on engage donc <em>deux fois plus</em> de réactif qu'à rendement parfait.</div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ════════ 04 EXERCICES ════════ -->
+<section class="panel panel-pad" id="exos">
+  <p style="margin-bottom:1.5rem">Huit exercices — la distinction rendement/conversion est testée sous tous les angles.</p>
+
+  <details class="exo">
+    <summary><span class="exo-tag">EX 1</span><span class="exo-q">Bilan théorique : 80 g de produit. On en récupère 60 g. Rendement ?</span></summary>
+    <div class="exo-body"><h5>Corrigé</h5><div class="calc">η = 60/80 × 100 = <span class="res">75 %</span></div></div>
+  </details>
+
+  <details class="exo">
+    <summary><span class="exo-tag">EX 2</span><span class="exo-q">Un réactif est introduit à 0,50 mol ; à la fin il en reste 0,10 mol. Taux de conversion ?</span></summary>
+    <div class="exo-body"><h5>Corrigé</h5><div class="calc">τ = (0,50 − 0,10)/0,50 × 100 = 0,40/0,50 × 100 = <span class="res">80 %</span></div></div>
+  </details>
+
+  <details class="exo">
+    <summary><span class="exo-tag">EX 3</span><span class="exo-q">Théorique 25 g de produit, rendement 60 %. Masse réelle obtenue ?</span></summary>
+    <div class="exo-body"><h5>Corrigé</h5><div class="calc">m<sub>réel</sub> = 25 × 0,60 = <span class="res">15 g</span></div></div>
+  </details>
+
+  <details class="exo">
+    <summary><span class="exo-tag">EX 4</span><span class="exo-q">C + O₂ → CO₂. 12 g de C donnent en théorie 44 g de CO₂. On recueille 33 g. Rendement ? (M(C)=12, M(CO₂)=44)</span></summary>
+    <div class="exo-body"><h5>Corrigé</h5><div class="calc">n(C)=12/12=1 mol → CO₂ théo = 1 mol = 44 g
+η = 33/44 × 100 = <span class="res">75 %</span></div></div>
+  </details>
+
+  <details class="exo">
+    <summary><span class="exo-tag">EX 5</span><span class="exo-q">On veut 90 g de produit réel, rendement 75 %. Quelle masse théorique faut-il viser ?</span></summary>
+    <div class="exo-body"><h5>Corrigé</h5><div class="calc">m<sub>théo</sub> = 90 ÷ 0,75 = <span class="res">120 g</span> (on divise : il faut viser plus haut)</div></div>
+  </details>
+
+  <details class="exo">
+    <summary><span class="exo-tag">EX 6</span><span class="exo-q">N₂ + 3 H₂ → 2 NH₃, avec 1 mol de N₂ et 1 mol de H₂. Quel est le taux de conversion de chaque réactif ?</span></summary>
+    <div class="exo-body"><h5>Corrigé</h5>
+      <div class="calc">N₂ : 1/1 = 1 · H₂ : 1/3 = <span class="lim">0,33 ← H₂ limitant</span>
+H₂ réagit entièrement → τ(H₂) = 100 %
+N₂ réagi = (1/3)×1 = 0,33 mol → τ(N₂) = 0,33/1 × 100 = <span class="res">33 %</span></div>
+      <p>Limitant = 100 %, excès &lt; 100 %. Toujours préciser de quel réactif on parle.</p>
+    </div>
+  </details>
+
+  <details class="exo">
+    <summary><span class="exo-tag">EX 7</span><span class="exo-q">2 Al + 3 Cl₂ → 2 AlCl₃, avec 0,20 mol d'Al et 0,30 mol de Cl₂. On récupère 0,16 mol d'AlCl₃. (a) limitant ? (b) rendement ?</span></summary>
+    <div class="exo-body"><h5>Corrigé</h5>
+      <div class="calc">(a) Al : 0,20/2 = <span class="lim">0,10</span> · Cl₂ : 0,30/3 = 0,10 → ÉGALITÉ : proportions exactes, aucun limitant
+n(AlCl₃) théo = (2/2)×0,20 = 0,20 mol
+(b) η = 0,16/0,20 × 100 = <span class="res">80 %</span></div>
+      <p>Bonus piège : proportions exactes (ch. 2) combinées à un calcul de rendement.</p>
+    </div>
+  </details>
+
+  <details class="exo">
+    <summary><span class="exo-tag">EX 8</span><span class="exo-q">On veut 28 g de NH₃ réels, rendement 70 %. Quelle masse de N₂ engager ? (M(NH₃)=17... ici on prend M(NH₃)=14 pour des nombres ronds : non — gardez 17)</span></summary>
+    <div class="exo-body"><h5>Corrigé</h5>
+      <div class="calc">m(NH₃) théo = 28 ÷ 0,70 = 40 g
+n(NH₃) = 40/17 ≈ 2,35 mol  (ici l'énoncé ne tombe pas rond → on garde 2 décimales)
+n(N₂) = (1/2)×2,35 = 1,18 mol → m(N₂) = 1,18 × 28 ≈ <span class="res">33 g</span></div>
+      <p>Exercice volontairement « moins rond » : au concours, certains énoncés exigent de garder 2 chiffres significatifs. Méthode identique.</p>
+    </div>
+  </details>
+
+</section>
+
+<!-- ════════ 05 QCM ════════ -->
+<section class="panel panel-pad" id="qcm">
+  <div class="qcm-intro"><p style="margin:0"><strong>8 questions</strong> centrées sur la distinction rendement / conversion et les calculs à rebours.</p></div>
+  <div id="quiz">
+
+    <div class="q" data-correct="b">
+      <div class="q-head"><span class="q-n">1</span><div class="q-text">Le rendement d'une réaction porte sur :</div></div>
+      <button class="opt" data-o="a"><span class="ltr">A</span><span>un réactif (part ayant réagi)</span></button>
+      <button class="opt" data-o="b"><span class="ltr">B</span><span>un produit (obtenu vs théorique)</span></button>
+      <button class="opt" data-o="c"><span class="ltr">C</span><span>le solvant</span></button>
+      <button class="opt" data-o="d"><span class="ltr">D</span><span>la masse molaire</span></button>
+      <div class="q-exp"><strong>B.</strong> Rendement = produit obtenu / produit théorique. C'est la conversion (A) qui porte sur un réactif.</div>
+    </div>
+
+    <div class="q" data-correct="a">
+      <div class="q-head"><span class="q-n">2</span><div class="q-text">Le taux de conversion du réactif <em>limitant</em> dans une réaction complète vaut :</div></div>
+      <button class="opt" data-o="a"><span class="ltr">A</span><span>100 %</span></button>
+      <button class="opt" data-o="b"><span class="ltr">B</span><span>0 %</span></button>
+      <button class="opt" data-o="c"><span class="ltr">C</span><span>égal au rendement</span></button>
+      <button class="opt" data-o="d"><span class="ltr">D</span><span>indéterminé</span></button>
+      <div class="q-exp"><strong>A.</strong> Le limitant est entièrement consommé → conversion 100 %. À ne pas confondre avec le rendement (qui peut être &lt; 100 %).</div>
+    </div>
+
+    <div class="q" data-correct="c">
+      <div class="q-head"><span class="q-n">3</span><div class="q-text">Bilan théorique 56 g, on récupère 42 g. Rendement ?</div></div>
+      <button class="opt" data-o="a"><span class="ltr">A</span><span>133 %</span></button>
+      <button class="opt" data-o="b"><span class="ltr">B</span><span>14 %</span></button>
+      <button class="opt" data-o="c"><span class="ltr">C</span><span>75 %</span></button>
+      <button class="opt" data-o="d"><span class="ltr">D</span><span>56 %</span></button>
+      <div class="q-exp"><strong>C.</strong> 42/56 = 0,75 = 75 %. Le piège A (56/42) inverse réel et théorique → donne &gt; 100 %, impossible.</div>
+    </div>
+
+    <div class="q" data-correct="c">
+      <div class="q-head"><span class="q-n">4</span><div class="q-text">Un réactif passe de n<sub>i</sub> = 0,40 mol à n<sub>f</sub> = 0,10 mol. Taux de conversion ?</div></div>
+      <button class="opt" data-o="a"><span class="ltr">A</span><span>25 %</span></button>
+      <button class="opt" data-o="b"><span class="ltr">B</span><span>10 %</span></button>
+      <button class="opt" data-o="c"><span class="ltr">C</span><span>75 %</span></button>
+      <button class="opt" data-o="d"><span class="ltr">D</span><span>40 %</span></button>
+      <div class="q-exp"><strong>C.</strong> τ = (0,40 − 0,10)/0,40 = 0,30/0,40 = 75 %. Le piège A calcule n<sub>f</sub>/n<sub>i</sub> (le <em>non</em>-converti).</div>
+    </div>
+
+    <div class="q" data-correct="b">
+      <div class="q-head"><span class="q-n">5</span><div class="q-text">Théorique 30 g, rendement 60 %. Masse réelle obtenue ?</div></div>
+      <button class="opt" data-o="a"><span class="ltr">A</span><span>50 g</span></button>
+      <button class="opt" data-o="b"><span class="ltr">B</span><span>18 g</span></button>
+      <button class="opt" data-o="c"><span class="ltr">C</span><span>36 g</span></button>
+      <button class="opt" data-o="d"><span class="ltr">D</span><span>90 g</span></button>
+      <div class="q-exp"><strong>B.</strong> m<sub>réel</sub> = 30 × 0,60 = 18 g. Le piège A (30 ÷ 0,60 = 50) divise au lieu de multiplier.</div>
+    </div>
+
+    <div class="q" data-correct="d">
+      <div class="q-head"><span class="q-n">6</span><div class="q-text">On veut 60 g de produit réel avec un rendement de 75 %. Masse théorique à viser ?</div></div>
+      <button class="opt" data-o="a"><span class="ltr">A</span><span>45 g</span></button>
+      <button class="opt" data-o="b"><span class="ltr">B</span><span>60 g</span></button>
+      <button class="opt" data-o="c"><span class="ltr">C</span><span>135 g</span></button>
+      <button class="opt" data-o="d"><span class="ltr">D</span><span>80 g</span></button>
+      <div class="q-exp"><strong>D.</strong> m<sub>théo</sub> = 60 ÷ 0,75 = 80 g. On <em>divise</em> : il faut viser plus haut. Le piège A multiplie (60 × 0,75 = 45).</div>
+    </div>
+
+    <div class="q" data-correct="c">
+      <div class="q-head"><span class="q-n">7</span><div class="q-text">Pour Mg(OH)₂ + 2 HBr (Mg(OH)₂ en excès), on lit rendement = 40 % et conversion de Mg(OH)₂ = 87,5 %. Que conclure ?<span class="src">Syllabus UNamur</span></div></div>
+      <button class="opt" data-o="a"><span class="ltr">A</span><span>Il y a une erreur : les deux devraient être égaux.</span></button>
+      <button class="opt" data-o="b"><span class="ltr">B</span><span>Le rendement est forcément faux car &lt; conversion.</span></button>
+      <button class="opt" data-o="c"><span class="ltr">C</span><span>C'est normal : ce sont deux notions différentes (produit vs réactif).</span></button>
+      <button class="opt" data-o="d"><span class="ltr">D</span><span>La conversion devrait valoir 100 %.</span></button>
+      <div class="q-exp"><strong>C.</strong> Le rendement (40 %) mesure le produit MgBr₂ récupéré ; la conversion (87,5 %) mesure le réactif Mg(OH)₂ ayant réagi (en excès → &lt; 100 %). Aucun lien d'égalité entre eux.</div>
+    </div>
+
+    <div class="q" data-correct="a">
+      <div class="q-head"><span class="q-n">8</span><div class="q-text">Quelle valeur est physiquement <em>impossible</em> ?</div></div>
+      <button class="opt" data-o="a"><span class="ltr">A</span><span>un rendement de 120 %</span></button>
+      <button class="opt" data-o="b"><span class="ltr">B</span><span>un rendement de 40 %</span></button>
+      <button class="opt" data-o="c"><span class="ltr">C</span><span>une conversion de 87,5 %</span></button>
+      <button class="opt" data-o="d"><span class="ltr">D</span><span>une conversion de 100 %</span></button>
+      <div class="q-exp"><strong>A.</strong> On ne peut pas obtenir plus de produit que le maximum théorique : η ≤ 100 %. Un résultat &gt; 100 % signale une erreur (souvent réel/théorique inversés).</div>
+    </div>
+
+  </div>
+
+  <div class="scorebar"><div class="container"><div class="scorebar-inner">
+    <span class="score-txt">Score : <b id="sc">0</b> / <span id="tot">8</span></span>
+    <div class="progress"><div class="progress-fill" id="pf"></div></div>
+    <button class="btn-reset" id="rs">Réinitialiser</button>
+  </div></div></div>
+</section>
+
+<!-- ════════ 06 MNEMO ════════ -->
+<section class="panel panel-pad" id="mnemo">
+  <p style="margin-bottom:1.5rem">Le seul vrai danger ici, c'est la confusion. Ces réflexes la rendent impossible.</p>
+
+  <div class="mnemo">
+    <div class="mnemo-h"><span class="mnemo-ic">🅿️</span><span class="mnemo-t">« RendementProduit, ConversionRéactif »</span></div>
+    <p>Associe par la lettre : <strong>R</strong>endement → <strong>P</strong>roduit (Réel/théorique) ; <strong>C</strong>onversion → <strong>R</strong>éactif (Consommé/initial). Avant de calculer, demande-toi : « la question parle d'un produit ou d'un réactif ? » La réponse choisit la formule.</p>
+  </div>
+
+  <div class="mnemo">
+    <div class="mnemo-h"><span class="mnemo-ic">📉</span><span class="mnemo-t">« On obtient toujours moins »</span></div>
+    <p>Le rendement est <strong>≤ 100 %</strong>, toujours. Donc le numérateur (réel) est le <em>plus petit</em>, le dénominateur (théorique) le <em>plus grand</em>. Si ton calcul dépasse 100 %, tu as mis le réel en bas : retourne la fraction.</p>
+  </div>
+
+  <div class="mnemo">
+    <div class="mnemo-h"><span class="mnemo-ic">↕️</span><span class="mnemo-t">« × pour descendre, ÷ pour remonter »</span></div>
+    <p>Du théorique vers le réel : on <strong>multiplie</strong> par le rendement (on perd). Du réel vers le théorique (pour savoir quoi engager) : on <strong>divise</strong> (il faut prévoir plus). Mémo : descendre la pente = ×, la remonter = ÷.</p>
+  </div>
+
+  <div class="mnemo">
+    <div class="mnemo-h"><span class="mnemo-ic">🎚️</span><span class="mnemo-t">« Limitant = 100, Excès = moins »</span></div>
+    <p>Pour la conversion : le <strong>limitant</strong> est consommé en totalité → 100 %. L'<strong>excès</strong> en garde une part → &lt; 100 %. Si on te demande « la » conversion sans préciser le réactif, c'est qu'il n'y en a qu'un qui réagit totalement, ou qu'il faut le préciser.</p>
+  </div>
+
+  <div class="mnemo">
+    <div class="mnemo-h"><span class="mnemo-ic">📏</span><span class="mnemo-t">L'unité avant tout</span></div>
+    <p>Avant de diviser réel/théorique, <strong>même unité en haut et en bas</strong> : 552 mg ≠ 1,38 g tant qu'on n'a pas converti (552 mg = 0,552 g). C'est le piège-classique qui transforme 40 % en 40 000 %.</p>
+  </div>
+
+  <div class="mnemo">
+    <div class="mnemo-h"><span class="mnemo-ic">🧩</span><span class="mnemo-t">Les trois nombres d'un problème complet</span></div>
+    <p>Un même énoncé peut demander : le <em>limitant</em>, le <em>rendement</em> (produit), et la <em>conversion</em> de tel réactif — trois valeurs différentes. Ne réponds pas à la première par le calcul de la seconde. Repère le mot-clé : « obtenu/récupéré » = rendement ; « a réagi/reste » = conversion.</p>
+  </div>
+
+</section>
+
+<div class="chap-nav">
+  <a href="Module_G_Chapitre_2.html">← Chapitre 2 · Limitant</a>
+  <a class="next" href="Module_G_Chapitre_4.html">Chapitre 4 · Titrages →</a>
+</div>
+
+<footer><p>Module G · Chapitre 3 — Rendement &amp; taux de conversion · Concours ARES Médecine 2026</p></footer>
+
+</div>
+
+<script>
+document.querySelectorAll('.tab').forEach(t=>{t.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
+  t.classList.add('active');document.getElementById(t.dataset.p).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});});});
+(function(){
+  const answered={};const total=document.querySelectorAll('#quiz .q').length;
+  document.getElementById('tot').textContent=total;
+  function update(){const sc=Object.values(answered).filter(v=>v).length;const done=Object.keys(answered).length;
+    document.getElementById('sc').textContent=sc;document.getElementById('pf').style.width=(done/total*100)+'%';}
+  document.querySelectorAll('#quiz .q').forEach((q,i)=>{const correct=q.dataset.correct;
+    q.querySelectorAll('.opt').forEach(opt=>{opt.addEventListener('click',()=>{
+      if(answered[i]!==undefined)return;const ok=opt.dataset.o===correct;answered[i]=ok;
+      q.querySelectorAll('.opt').forEach(o=>{o.classList.add('disabled');
+        if(o.dataset.o===correct)o.classList.add('correct');else if(o===opt)o.classList.add('wrong');});
+      q.querySelector('.q-exp').classList.add('show');update();});});});
+  document.getElementById('rs').addEventListener('click',()=>{for(const k in answered)delete answered[k];
+    document.querySelectorAll('#quiz .opt').forEach(o=>o.classList.remove('disabled','correct','wrong'));
+    document.querySelectorAll('#quiz .q-exp').forEach(e=>e.classList.remove('show'));update();});
+})();
+</script>
+</body>
+</html>

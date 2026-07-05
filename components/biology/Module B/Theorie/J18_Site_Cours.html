@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>J18 — Morgan, gènes liés & arbres généalogiques | ARES 2026</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #FAFAF7; --bg-card: #FFFFFF; --bg-soft: #F1EFE8;
+    --ink: #1F1F1D; --ink-soft: #4A4A47; --muted: #8A8A85;
+    --line: rgba(0,0,0,0.08); --line-strong: rgba(0,0,0,0.18);
+    --primary: #2E75B6; --primary-soft: #E6F1FB;
+    --accent: #0F6E56; --accent-soft: #E1F5EE;
+    --warn: #BA7517; --warn-soft: #FAEEDA;
+    --danger: #A32D2D; --danger-soft: #FCEBEB;
+    --mnemo: #534AB7; --mnemo-soft: #EEEDFE;
+    --pink: #993556; --pink-soft: #FBEAF0;
+    --font-display: Georgia, 'Times New Roman', serif;
+    --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    --font-mono: 'SF Mono', Menlo, Consolas, monospace;
+    --radius: 12px; --radius-sm: 8px;
+    --shadow-soft: 0 1px 3px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.04);
+    --shadow-card: 0 2px 8px rgba(0,0,0,0.06), 0 12px 32px rgba(0,0,0,0.06);
+  }
+  body { font-family: var(--font-body); color: var(--ink); background: var(--bg); line-height: 1.65; font-size: 16px; min-height: 100vh; }
+  .hero { background: linear-gradient(135deg, #0F6E56 0%, #534AB7 100%); color: white; padding: 48px 32px 80px; position: relative; overflow: hidden; }
+  .hero::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(circle at 20% 30%, rgba(255,255,255,0.08) 0%, transparent 40%), radial-gradient(circle at 80% 70%, rgba(255,255,255,0.06) 0%, transparent 35%); pointer-events: none; }
+  .hero-inner { max-width: 1100px; margin: 0 auto; position: relative; }
+  .hero-eyebrow { font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.85; margin-bottom: 14px; font-weight: 500; }
+  .hero h1 { font-family: var(--font-display); font-size: clamp(34px, 5vw, 52px); font-weight: 700; line-height: 1.1; margin-bottom: 16px; letter-spacing: -0.02em; }
+  .hero p { font-size: 18px; opacity: 0.92; max-width: 680px; }
+  .hero-meta { display: flex; gap: 24px; flex-wrap: wrap; margin-top: 28px; font-size: 14px; opacity: 0.85; }
+  .hero-meta span::before { content: "→ "; opacity: 0.6; margin-right: 4px; }
+  .hero-badge { display: inline-block; background: rgba(255,255,255,0.2); padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; margin-bottom: 12px; }
+  .tabs-wrap { max-width: 1100px; margin: -40px auto 0; padding: 0 32px; position: relative; z-index: 2; }
+  .tabs { background: var(--bg-card); border-radius: var(--radius); box-shadow: var(--shadow-card); display: flex; gap: 0; padding: 6px; overflow-x: auto; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab-btn { flex: 1 1 auto; min-width: 130px; padding: 14px 18px; border: none; background: transparent; cursor: pointer; border-radius: var(--radius-sm); font-family: var(--font-body); font-size: 14px; font-weight: 500; color: var(--ink-soft); transition: all 0.2s ease; white-space: nowrap; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .tab-btn:hover { background: var(--bg-soft); color: var(--ink); }
+  .tab-btn.active { background: var(--ink); color: white; }
+  main { max-width: 1100px; margin: 32px auto 80px; padding: 0 32px; }
+  .panel { display: none; animation: fadeIn 0.35s ease; }
+  .panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  .panel h2 { font-family: var(--font-display); font-size: 32px; font-weight: 700; color: var(--ink); margin: 32px 0 12px; letter-spacing: -0.01em; }
+  .panel h2:first-child { margin-top: 0; }
+  .panel h3 { font-family: var(--font-display); font-size: 22px; font-weight: 600; color: var(--ink); margin: 28px 0 10px; }
+  .panel h4 { font-size: 16px; font-weight: 600; color: var(--ink); margin: 20px 0 8px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .panel p { margin-bottom: 14px; color: var(--ink-soft); }
+  .panel p strong, .panel li strong { color: var(--ink); font-weight: 600; }
+  .lead { font-size: 18px; color: var(--ink); margin-bottom: 24px; line-height: 1.55; }
+  .card { background: var(--bg-card); border-radius: var(--radius); padding: 28px; margin: 20px 0; box-shadow: var(--shadow-soft); border: 1px solid var(--line); }
+  .callout { border-radius: var(--radius); padding: 20px 24px; margin: 20px 0; border-left: 4px solid; }
+  .callout-title { font-weight: 600; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; font-size: 15px; }
+  .callout-title .icon { font-size: 20px; }
+  .callout p { margin-bottom: 6px; color: inherit; }
+  .callout ul { margin-left: 18px; }
+  .callout li { margin-bottom: 4px; }
+  .callout-warn { background: var(--warn-soft); border-color: var(--warn); color: #5C3909; }
+  .callout-info { background: var(--primary-soft); border-color: var(--primary); color: #0C447C; }
+  .callout-success { background: var(--accent-soft); border-color: var(--accent); color: #04342C; }
+  .callout-danger { background: var(--danger-soft); border-color: var(--danger); color: #501313; }
+  .callout-mnemo { background: var(--mnemo-soft); border-color: var(--mnemo); color: #26215C; }
+  .callout-pink { background: var(--pink-soft); border-color: var(--pink); color: #5C1A30; }
+  .table-wrap { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--line); margin: 20px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  thead { background: var(--ink); color: white; }
+  th { text-align: left; padding: 14px 16px; font-weight: 500; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; }
+  td { padding: 14px 16px; border-top: 1px solid var(--line); vertical-align: top; }
+  tbody tr:nth-child(even) { background: #FAFAF7; }
+  tbody tr:hover { background: #F1EFE8; }
+  .schema { background: white; border-radius: var(--radius); padding: 24px; margin: 24px 0; box-shadow: var(--shadow-soft); border: 1px solid var(--line); }
+  .schema img { width: 100%; height: auto; display: block; border-radius: var(--radius-sm); }
+  .schema-caption { font-size: 13px; color: var(--muted); text-align: center; margin-top: 12px; font-style: italic; }
+  .mnemo-big { background: linear-gradient(135deg, var(--mnemo-soft) 0%, #F4F2FE 100%); border-radius: var(--radius); padding: 32px; margin: 20px 0; text-align: center; border: 2px solid var(--mnemo); }
+  .mnemo-big .label { font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--mnemo); font-weight: 600; margin-bottom: 12px; }
+  .mnemo-big .formula { font-family: var(--font-display); font-size: 32px; font-weight: 700; color: var(--mnemo); margin-bottom: 16px; letter-spacing: 0.02em; }
+  .mnemo-big .detail { color: #3C3489; font-size: 15px; line-height: 1.6; }
+  .flashcard-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin: 24px 0; }
+  .flashcard { perspective: 1000px; height: 200px; cursor: pointer; }
+  .flashcard-inner { position: relative; width: 100%; height: 100%; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); transform-style: preserve-3d; }
+  .flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+  .flashcard-face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: var(--radius); padding: 20px; display: flex; align-items: center; justify-content: center; text-align: center; box-shadow: var(--shadow-soft); }
+  .flashcard-front { background: var(--bg-card); border: 2px solid var(--line); color: var(--ink); font-weight: 500; font-size: 15px; }
+  .flashcard-back { background: var(--mnemo); color: white; transform: rotateY(180deg); font-size: 14px; line-height: 1.5; }
+  .flashcard-hint { position: absolute; top: 8px; right: 12px; font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.5; }
+  .blocs { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin: 24px 0; }
+  .bloc { border-radius: var(--radius); padding: 24px; border-top: 4px solid; }
+  .bloc h3 { margin: 0 0 12px 0; font-size: 18px; }
+  .bloc-time { font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px; font-weight: 600; }
+  .bloc ul { list-style: none; padding: 0; margin-top: 12px; }
+  .bloc li { padding: 6px 0; font-size: 14px; border-bottom: 1px solid rgba(0,0,0,0.06); }
+  .bloc li::before { content: "✓ "; margin-right: 6px; font-weight: bold; }
+  .bloc-a { background: var(--primary-soft); border-color: var(--primary); color: #0C447C; }
+  .bloc-b { background: var(--accent-soft); border-color: var(--accent); color: #04342C; }
+  .bloc-c { background: var(--warn-soft); border-color: var(--warn); color: #5C3909; }
+  ul.clean { list-style: none; padding-left: 0; }
+  ul.clean li { padding: 8px 0; border-bottom: 1px solid var(--line); }
+  ul.clean li:last-child { border: none; }
+  ul.clean li::before { content: "▸ "; color: var(--mnemo); font-weight: bold; margin-right: 6px; }
+  .video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 20px 0; }
+  .video-card { background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; text-decoration: none; color: inherit; transition: all 0.2s; display: flex; gap: 14px; align-items: flex-start; }
+  .video-card:hover { border-color: var(--mnemo); transform: translateY(-2px); box-shadow: var(--shadow-card); }
+  .video-thumb { width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, #FF0000, #CC0000); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: white; font-size: 20px; }
+  .video-title { font-weight: 600; font-size: 14px; margin-bottom: 4px; line-height: 1.3; }
+  .video-meta { font-size: 12px; color: var(--muted); }
+  .mode-card { background: var(--bg-card); border-radius: var(--radius); padding: 24px; margin: 20px 0; box-shadow: var(--shadow-soft); border-left: 6px solid; }
+  .mode-card h3 { margin-top: 0; font-family: var(--font-display); }
+  .mode-rec-auto { border-left-color: var(--accent); background: var(--accent-soft); }
+  .mode-rec-auto h3 { color: #04342C; }
+  .mode-dom-auto { border-left-color: var(--danger); background: var(--danger-soft); }
+  .mode-dom-auto h3 { color: #501313; }
+  .mode-rec-x { border-left-color: var(--warn); background: var(--warn-soft); }
+  .mode-rec-x h3 { color: #5C3909; }
+  .mode-dom-x { border-left-color: var(--mnemo); background: var(--mnemo-soft); }
+  .mode-dom-x h3 { color: #26215C; }
+  /* Tutoriel pas-à-pas */
+  .step { display: flex; gap: 16px; margin: 16px 0; padding: 16px; background: var(--bg-card); border-radius: 8px; border-left: 3px solid var(--primary); }
+  .step-num { background: var(--primary); color: white; width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+  .step-body { flex: 1; }
+  .step-body h4 { margin: 0 0 6px 0; font-size: 15px; text-transform: none; letter-spacing: 0; color: var(--ink); }
+  /* Symboles inline */
+  .pedi-symbol { display: inline-block; vertical-align: middle; margin: 0 4px; }
+  .pedi-symbol svg { display: inline-block; vertical-align: middle; }
+  /* Final celebration */
+  .end-card { background: linear-gradient(135deg, #0F6E56 0%, #534AB7 100%); color: white; border-radius: var(--radius); padding: 40px; text-align: center; margin: 40px 0; }
+  .end-card h3 { color: white; font-family: var(--font-display); font-size: 28px; margin-bottom: 16px; }
+  .end-card p { color: rgba(255,255,255,0.92); margin-bottom: 12px; }
+  footer { text-align: center; padding: 40px 20px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); margin-top: 60px; }
+  @media (max-width: 640px) {
+    .hero { padding: 32px 20px 60px; }
+    .hero h1 { font-size: 28px; }
+    .tabs-wrap, main { padding: 0 16px; }
+    .tab-btn { min-width: 100px; padding: 10px 12px; font-size: 13px; }
+    .card { padding: 20px; }
+    .panel h2 { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+<style>
+.ares-nav{position:sticky;top:0;z-index:99999;background:rgba(255,255,255,0.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,0,0,0.09);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;}
+.ares-nav-inner{max-width:1100px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.ares-nav-home{font-weight:700;font-size:15px;color:#1F1F1D;text-decoration:none;letter-spacing:-0.01em;}
+.ares-nav-links{display:flex;gap:4px;flex-wrap:wrap;}
+.ares-nav-links a{font-size:13.5px;font-weight:600;color:#4A4A47;text-decoration:none;padding:6px 14px;border-radius:999px;transition:all .15s ease;}
+.ares-nav-links a:hover{background:rgba(0,0,0,0.06);color:#1F1F1D;}
+.ares-nav-links a.active{background:#1F1F1D;color:#fff;}
+@media (max-width:600px){.ares-nav-inner{padding:8px 16px;}.ares-nav-home{font-size:14px;}.ares-nav-links a{padding:5px 10px;font-size:12.5px;}}
+</style>
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="../../index.html">🧬 Biologie · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../../../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <a href="../../index.html">Accueil</a>
+    <a href="../../Module%20A/Th%C3%A9orie/index/Index.html">Module A</a>
+    <a href="index.html" class="active">Module B</a>
+    <a href="../../Module%20C/Theory/index.html">Module C</a>
+  </div>
+</div></nav>
+
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Module B · Génétique · J18</div>
+    <span class="hero-badge">🎓 DERNIER CHAPITRE DU MODULE B</span>
+    <h1>Morgan, gènes liés & arbres généalogiques</h1>
+    <p>Le chapitre qui combine TOUT ce que tu as appris. Tu vas découvrir l'<strong>exception à Mendel</strong> (gènes liés) et apprendre à analyser des <strong>pedigrees</strong> comme un détective génétique. Chaque arbre a ses indices — apprends à les lire.</p>
+    <div class="hero-meta">
+      <span>Durée estimée : 5–6 h</span>
+      <span>Méthode 3R</span>
+      <span>Réutilise J13 + J17</span>
+    </div>
+  </div>
+</header>
+
+<div class="tabs-wrap">
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="cours" role="tab"><span>📖</span>Cours</button>
+    <button class="tab-btn" data-tab="schemas" role="tab"><span>🎨</span>Schémas</button>
+    <button class="tab-btn" data-tab="mnemos" role="tab"><span>🧠</span>Mnémos</button>
+    <button class="tab-btn" data-tab="exercices" role="tab"><span>🧮</span>Exercices</button>
+    <button class="tab-btn" data-tab="flashcards" role="tab"><span>🃏</span>Flashcards</button>
+    <button class="tab-btn" data-tab="plan" role="tab"><span>🎯</span>Plan du jour</button>
+  </nav>
+</div>
+
+<main>
+
+<!-- ============ COURS ============ -->
+<section class="panel active" id="cours" role="tabpanel">
+
+<h2>Partie 1 — Morgan et les gènes liés</h2>
+
+<p class="lead">Tu te souviens de la <strong>2ᵉ loi de Mendel</strong> (loi d'assortiment indépendant) ? Elle dit que 2 gènes sont transmis indépendamment l'un de l'autre. <strong>Morgan</strong> a découvert que ce n'est PAS toujours vrai : si 2 gènes sont sur le <strong>même chromosome</strong> et <strong>proches l'un de l'autre</strong>, ils sont transmis ENSEMBLE — on dit qu'ils sont <strong>liés</strong>.</p>
+
+<div class="callout callout-info">
+  <div class="callout-title"><span class="icon">📌</span>Le contexte historique</div>
+  <p><strong>Thomas Hunt Morgan</strong> (1866-1945) a travaillé sur les <strong>drosophiles</strong> (mouches du vinaigre) et a identifié plusieurs caractères dont la transmission ne suivait pas les ratios mendéliens classiques. Il a découvert que ces caractères étaient portés par les mêmes chromosomes.</p>
+</div>
+
+<h3>Quand la loi de Mendel n°2 fonctionne-t-elle ?</h3>
+
+<div class="callout callout-success">
+  <div class="callout-title"><span class="icon">✓</span>Mendel n°2 fonctionne SI :</div>
+  <ul>
+    <li>Les 2 gènes sont sur des <strong>chromosomes différents</strong> (cas idéal)</li>
+    <li>OU les 2 gènes sont sur le <strong>même chromosome mais TRÈS éloignés</strong> (le crossing-over les sépare presque toujours)</li>
+  </ul>
+</div>
+
+<div class="callout callout-danger">
+  <div class="callout-title"><span class="icon">✗</span>Mendel n°2 ne fonctionne PAS si :</div>
+  <p>Les 2 gènes sont sur le <strong>même chromosome et proches</strong>. Dans ce cas, ils sont <strong>liés</strong> et transmis ensemble dans la majorité des gamètes.</p>
+</div>
+
+<h3>Le crossing-over peut « casser » le lien</h3>
+
+<div class="card">
+<p>Le <strong>crossing-over (= enjambement)</strong> est un échange de fragments entre chromatides homologues qui a lieu pendant la <strong>prophase I de méiose I</strong>, durant la formation des tétrades (rappel du Module A).</p>
+
+<p>C'est cet échange qui permet de créer des <strong>gamètes recombinés</strong> où les allèles ne sont plus dans leur configuration parentale.</p>
+</div>
+
+<div class="callout callout-warn">
+  <div class="callout-title"><span class="icon">⚡</span>Distance & probabilité de crossing-over</div>
+  <ul>
+    <li><strong>Plus les gènes sont proches</strong> → moins de crossing-over → ils restent liés</li>
+    <li><strong>Plus les gènes sont éloignés</strong> → plus de crossing-over → ils se comportent comme indépendants</li>
+  </ul>
+  <p style="margin-top:8px;">C'est cette logique qui a permis aux généticiens de faire des <strong>cartes génétiques</strong> (mesurer la distance entre gènes par leur taux de recombinaison).</p>
+</div>
+
+<h3>Notation de Morgan : phénotypes sauvage et mutant</h3>
+
+<div class="card">
+<p>Morgan a introduit une notation spécifique :</p>
+<ul style="margin-left:20px;">
+  <li><strong>Phénotype sauvage</strong> = le plus courant dans la population (ex : drosophile aux yeux rouges)</li>
+  <li><strong>Phénotype mutant</strong> = moins fréquent (ex : drosophile aux yeux blancs)</li>
+</ul>
+
+<p>Les allèles sont représentés par la <strong>1ʳᵉ lettre du phénotype mutant</strong> (qu'il soit dominant ou récessif), et le <strong>« + » en exposant</strong> signale l'allèle sauvage :</p>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Phénotype</th><th>Allèle</th></tr></thead>
+<tbody>
+<tr><td>Mutant : yeux blancs (<em>White</em>)</td><td><code>w</code></td></tr>
+<tr><td>Sauvage : yeux rouges (le plus courant)</td><td><code>w⁺</code></td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Cette notation est différente de celle de Mendel (où l'allèle dominant était en majuscule). Avec Morgan, on prend toujours la lettre du <strong>mutant</strong>, qu'il soit dominant ou récessif.</p>
+</div>
+
+<h2>Partie 2 — Les arbres généalogiques (pedigrees)</h2>
+
+<p class="lead">Un <strong>pedigree</strong> (ou arbre généalogique) est un schéma qui représente la transmission d'un caractère héréditaire dans une famille. C'est l'<strong>outil principal</strong> des généticiens pour identifier le mode de transmission d'une maladie.</p>
+
+<h3>Les symboles à connaître</h3>
+
+<div class="card">
+<p><strong>Individus :</strong></p>
+<ul style="margin-left:20px;">
+  <li>□ = homme sain · ■ = homme malade</li>
+  <li>○ = femme saine · ● = femme malade</li>
+  <li>○ avec point central = femme porteuse saine (souvent pour les maladies récessives liées à X)</li>
+</ul>
+
+<p><strong>Relations :</strong></p>
+<ul style="margin-left:20px;">
+  <li>Trait horizontal entre symboles = couple (mariage / accouplement)</li>
+  <li>Trait vertical descendant = filiation (parents → enfants)</li>
+  <li>Trait horizontal entre 2 enfants reliés au même point = jumeaux</li>
+</ul>
+
+<p><strong>Numérotation :</strong> Génération I = grands-parents · II = parents · III = enfants. Chaque individu reçoit un numéro (ex : III-2 = 2ᵉ enfant de la génération III, de gauche à droite).</p>
+</div>
+
+<h2>Partie 3 — Les 4 modes de transmission à reconnaître</h2>
+
+<p class="lead">L'objectif quand tu lis un pedigree à l'ARES : <strong>identifier le mode de transmission</strong>. Il y a 4 modes principaux. Chacun a ses indices visuels distinctifs.</p>
+
+<div class="mode-card mode-rec-auto">
+  <h3>1. Récessif autosomique</h3>
+  <p style="color:#04342C;"><strong>Exemples :</strong> mucoviscidose, drépanocytose, phénylcétonurie</p>
+  <p style="color:#04342C;"><strong>Indices visuels :</strong></p>
+  <ul style="margin-left:20px; color:#04342C;">
+    <li><strong>Saut de génération possible</strong> (porteurs sains)</li>
+    <li>Parents sains peuvent avoir un enfant malade (= les 2 parents sont hétérozygotes Aa)</li>
+    <li>Sexes équivalents (autant de ♀ malades que de ♂)</li>
+    <li>Souvent retrouvée dans des familles consanguines</li>
+  </ul>
+  <p style="color:#04342C;"><strong>Notation :</strong> Aa × Aa → 1/4 aa (malade) — loi 3 de Mendel, ratio 3:1.</p>
+</div>
+
+<div class="mode-card mode-dom-auto">
+  <h3>2. Dominant autosomique</h3>
+  <p style="color:#501313;"><strong>Exemple :</strong> maladie de Huntington</p>
+  <p style="color:#501313;"><strong>Indices visuels :</strong></p>
+  <ul style="margin-left:20px; color:#501313;">
+    <li><strong>PAS de saut de génération</strong> (la maladie est visible à chaque génération)</li>
+    <li>Tout enfant malade a forcément <strong>au moins 1 parent malade</strong></li>
+    <li>Pas de porteur sain (si tu as l'allèle, tu es malade)</li>
+    <li>Sexes équivalents (avec un échantillon assez grand)</li>
+  </ul>
+  <p style="color:#501313;"><strong>Notation :</strong> Mm × mm → 1/2 Mm (malade).</p>
+</div>
+
+<div class="mode-card mode-rec-x">
+  <h3>3. Récessif lié à X (cas le PLUS FRÉQUENT à l'ARES) ⭐</h3>
+  <p style="color:#5C3909;"><strong>Exemples :</strong> daltonisme, hémophilie, myopathie de Duchenne, calvitie</p>
+  <p style="color:#5C3909;"><strong>Indices visuels :</strong></p>
+  <ul style="margin-left:20px; color:#5C3909;">
+    <li><strong>Fils ++ touchés</strong> que les filles (lourd indice)</li>
+    <li>Saut de génération possible (par les filles porteuses saines)</li>
+    <li><strong>Si une fille est malade → le père est forcément malade</strong> (règle d'or)</li>
+    <li>Père malade → toutes ses filles sont au moins porteuses</li>
+  </ul>
+  <p style="color:#5C3909;"><strong>Notation :</strong> X<sup>D</sup>X<sup>d</sup> × X<sup>D</sup>Y → 50% des fils malades (cas type J17).</p>
+</div>
+
+<div class="mode-card mode-dom-x">
+  <h3>4. Dominant lié à X (rare)</h3>
+  <p style="color:#26215C;"><strong>Exemple :</strong> rachitisme vitamino-résistant</p>
+  <p style="color:#26215C;"><strong>Indices visuels :</strong></p>
+  <ul style="margin-left:20px; color:#26215C;">
+    <li><strong>Filles ++ touchées</strong> que les fils (inverse du récessif lié à X)</li>
+    <li>Père malade → <strong>100% de ses filles atteintes</strong> (et 0% de ses fils)</li>
+    <li>Pas de saut de génération</li>
+  </ul>
+  <p style="color:#26215C;">Note : il existe aussi le mode <strong>lié à Y</strong> (très rare, ex : hypertrichose) → uniquement les hommes, père malade → tous fils malades.</p>
+</div>
+
+<h2>Partie 4 — Méthode systématique pour analyser un pedigree</h2>
+
+<p class="lead">Quand tu reçois un pedigree à l'ARES, suis ce protocole rigoureux :</p>
+
+<div class="step">
+  <div class="step-num">1</div>
+  <div class="step-body">
+    <h4>Récessif ou dominant ?</h4>
+    <p>Cherche un <strong>saut de génération</strong> (parents sains → enfant malade).</p>
+    <ul style="margin-left:20px;">
+      <li>Saut présent → <strong>récessif</strong></li>
+      <li>Pas de saut, malade à chaque génération → <strong>dominant</strong></li>
+    </ul>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-num">2</div>
+  <div class="step-body">
+    <h4>Autosomique ou lié au sexe ?</h4>
+    <p>Compte les ♀ malades vs ♂ malades :</p>
+    <ul style="margin-left:20px;">
+      <li>Sexes équivalents → <strong>autosomique</strong></li>
+      <li>Beaucoup plus de ♂ malades → suspect <strong>récessif lié à X</strong></li>
+      <li>Beaucoup plus de ♀ malades + père malade → toutes filles atteintes → <strong>dominant lié à X</strong></li>
+      <li>Que des ♂ malades, transmis père → tous fils → <strong>lié à Y</strong></li>
+    </ul>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-num">3</div>
+  <div class="step-body">
+    <h4>Tester les hypothèses avec les règles d'or</h4>
+    <p>Vérifie tes hypothèses avec les indices spécifiques :</p>
+    <ul style="margin-left:20px;">
+      <li>Si fille malade → est-ce qu'on a bien un père malade ? (récessif X)</li>
+      <li>Si parents sains → enfant malade : possible si récessif. Impossible si dominant.</li>
+      <li>Si père malade → toutes ses filles atteintes ? (dominant lié à X)</li>
+    </ul>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-num">4</div>
+  <div class="step-body">
+    <h4>Déduire les génotypes des individus connus</h4>
+    <p>Une fois le mode identifié, on peut écrire le génotype de chaque individu de l'arbre (souvent demandé en exercice).</p>
+  </div>
+</div>
+
+<div class="callout callout-warn">
+  <div class="callout-title"><span class="icon">⚠️</span>Pièges classiques</div>
+  <ul>
+    <li>Un petit pedigree (3 individus) <strong>ne permet pas toujours de trancher</strong>. Il faut au moins 3 générations pour être sûr.</li>
+    <li>Une maladie <strong>récessive lié à X</strong> et <strong>récessive autosomique</strong> peuvent ressembler — c'est la <strong>distribution par sexe</strong> qui les différencie.</li>
+    <li>Une fille atteinte par récessif lié à X est rare → vérifier que le père est bien malade.</li>
+  </ul>
+</div>
+
+<h2>Synthèse — bouclage du Module B</h2>
+
+<div class="callout callout-mnemo">
+  <div class="callout-title"><span class="icon">🎯</span>Les 6 trucs à retenir absolument</div>
+  <ol style="margin-left:20px; margin-top:8px;">
+    <li><strong>Morgan</strong> : 2 gènes proches sur le même chromosome = LIÉS (Mendel n°2 ne s'applique pas)</li>
+    <li><strong>Crossing-over</strong> en prophase I de méiose I → crée des gamètes recombinés</li>
+    <li><strong>Notation Morgan</strong> : 1ʳᵉ lettre du mutant + « + » en exposant pour le sauvage</li>
+    <li><strong>Pedigree</strong> : ■=♂ malade · ●=♀ malade · ○ avec point=♀ porteuse</li>
+    <li><strong>Étape 1</strong> de l'analyse : saut de génération ? → récessif. Pas de saut ? → dominant.</li>
+    <li><strong>Étape 2</strong> : ratio ♀:♂ malades → autosomique ou lié au sexe</li>
+  </ol>
+</div>
+
+<div class="end-card">
+  <h3>🎓 Bravo ! Tu as bouclé le Module B.</h3>
+  <p>Tu as maintenant tous les outils pour analyser n'importe quel exercice de génétique de l'ARES :</p>
+  <p><strong>vocabulaire (J12) · Mendel (J13) · cas particuliers (J15) · ABO/Rh (J16) · sexe (J17) · arbres (J18)</strong></p>
+  <p style="margin-top:16px; opacity:0.85; font-size:14px;">Maintenant, place à la pratique intensive. Refais les QCM de tous les jours plusieurs fois. La génétique se maîtrise par la répétition et la mise en situation.</p>
+</div>
+
+</section>
+
+<!-- ============ SCHEMAS ============ -->
+<section class="panel" id="schemas" role="tabpanel">
+  <h2>Schémas visuels</h2>
+  <p class="lead">4 schémas-clés pour Morgan + pedigrees. Le schéma 4 est le plus important — c'est ton mémo de référence pour tous les exercices d'arbre généalogique.</p>
+
+  <div class="schema">
+    <h3 style="margin-top:0; text-align:center;">1. Morgan : gènes indépendants vs gènes liés</h3>
+    <img src="schema1_morgan_genes_lies.png" alt="Morgan gènes liés">
+    <p class="schema-caption">Pourquoi la loi 2 de Mendel ne s'applique pas toujours · cas où elle fonctionne / ne fonctionne pas</p>
+  </div>
+
+  <div class="schema">
+    <h3 style="margin-top:0; text-align:center;">2. Le crossing-over étape par étape</h3>
+    <img src="schema2_crossing_over.png" alt="Crossing-over">
+    <p class="schema-caption">Avant méiose · pendant l'enjambement · après → 4 gamètes (2 parentaux + 2 recombinés)</p>
+  </div>
+
+  <div class="schema">
+    <h3 style="margin-top:0; text-align:center;">3. Symboles des arbres généalogiques</h3>
+    <img src="schema3_symboles_pedigree.png" alt="Symboles pedigree">
+    <p class="schema-caption">Convention internationale · individus · relations · astuces de lecture</p>
+  </div>
+
+  <div class="schema">
+    <h3 style="margin-top:0; text-align:center;">4. Reconnaître les 4 modes de transmission</h3>
+    <img src="schema4_modes_pedigrees.png" alt="4 modes pedigrees">
+    <p class="schema-caption">Ton mémo de référence pour identifier instantanément le mode de transmission</p>
+  </div>
+</section>
+
+<!-- ============ MNEMOS ============ -->
+<section class="panel" id="mnemos" role="tabpanel">
+  <h2>Astuces mnémotechniques</h2>
+  <p class="lead">7 mnémos pour identifier rapidement le mode de transmission et résoudre les exercices.</p>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 1 — Saut de génération = récessif</div>
+    <div class="formula">Saut → récessif · Pas de saut → dominant</div>
+    <div class="detail">
+      <strong>Saut de génération</strong> = parents sains qui ont un enfant malade<br>
+      → impossible avec un dominant (un parent serait forcément malade)<br>
+      → possible avec un récessif (les 2 parents sont hétérozygotes porteurs sains)
+    </div>
+  </div>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 2 — Sexes équivalents = autosomique</div>
+    <div class="formula">♀ ≈ ♂ → autosomique · ♂ ≫ ♀ → récessif X</div>
+    <div class="detail">
+      Si autant de filles malades que de garçons → <strong>gène autosomique</strong><br>
+      Si beaucoup plus de garçons → suspect <strong>récessif lié à X</strong><br>
+      Si beaucoup plus de filles + père malade → <strong>dominant lié à X</strong>
+    </div>
+  </div>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 3 — Règle d'or fille atteinte</div>
+    <div class="formula">Fille malade (X-récessif) ⟹ père malade</div>
+    <div class="detail">
+      Pour qu'une fille soit X^d X^d, elle DOIT avoir reçu X^d des 2 parents.<br>
+      → Père a forcément X^d Y → il est forcément malade.<br>
+      <small>Si tu vois une fille malade dans un pedigree pour une maladie liée à X, le père doit être noir aussi !</small>
+    </div>
+  </div>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 4 — Crossing-over : la pince à linge</div>
+    <div class="formula">Plus PROCHES → plus LIÉS</div>
+    <div class="detail">
+      Imagine 2 pinces à linge sur un fil. Plus elles sont proches, moins tu peux les séparer en pliant le fil entre elles.<br>
+      <strong>Gènes proches → peu de crossing-over → liés</strong> (toujours transmis ensemble)<br>
+      <strong>Gènes éloignés → beaucoup de crossing-over → indépendants</strong> (Mendel s'applique)
+    </div>
+  </div>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 5 — Notation Morgan</div>
+    <div class="formula">Mutant = lettre · Sauvage = lettre⁺</div>
+    <div class="detail">
+      <strong>Toujours partir de la 1ʳᵉ lettre du mutant</strong> (qu'il soit dominant ou récessif)<br>
+      Ex : drosophile aux yeux <em>White</em> (mutant) → allèle <code>w</code><br>
+      Allèle sauvage (yeux rouges) → <code>w⁺</code>
+    </div>
+  </div>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 6 — Le crossing-over a lieu QUAND ?</div>
+    <div class="formula">Prophase I · Méiose I · Tétrades</div>
+    <div class="detail">
+      <strong>Lieu</strong> : prophase I (la 1ʳᵉ phase de la 1ʳᵉ division méiotique)<br>
+      <strong>Moment</strong> : durant la formation des tétrades (4 chromatides associées)<br>
+      <small>Rappel Module A : tu as déjà vu cette étape dans la mitose/méiose !</small>
+    </div>
+  </div>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 7 — Méthode 4 étapes pedigree</div>
+    <div class="formula">SAUT → SEXE → RÈGLES → GÉNOTYPES</div>
+    <div class="detail">
+      <strong>1. Saut</strong> : récessif ou dominant ?<br>
+      <strong>2. Sexe</strong> : autosomique ou lié au sexe ?<br>
+      <strong>3. Règles</strong> : tester les hypothèses avec les règles d'or<br>
+      <strong>4. Génotypes</strong> : déduire les génotypes des individus
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXERCICES ============ -->
+<section class="panel" id="exercices" role="tabpanel">
+  <h2>Exercices types résolus</h2>
+  <p class="lead">5 exercices avec démarche détaillée. Fais-les <strong>seul</strong> avant la correction.</p>
+
+  <div class="card">
+    <h3>Exercice 1 — Identifier le mode (cas simple)</h3>
+    <p><strong>Énoncé :</strong> Dans un pedigree, on observe : 2 parents sains qui ont 4 enfants — 2 garçons malades, 1 fille malade, 1 garçon sain. De quel mode de transmission s'agit-il ?</p>
+
+    <h4>Démarche</h4>
+    <ol style="margin-left:20px;">
+      <li><strong>Saut de génération ?</strong> Oui (parents sains → enfants malades) → <strong>récessif</strong></li>
+      <li><strong>Sexes ?</strong> 2 garçons malades + 1 fille malade → mixte, à peu près équivalent</li>
+      <li><strong>Conclusion :</strong> Récessif autosomique</li>
+    </ol>
+
+    <div class="callout callout-success">
+      <div class="callout-title"><span class="icon">✅</span>Réponse : récessif autosomique</div>
+      <p>Les 2 parents sont forcément hétérozygotes Aa (porteurs sains). Probabilité d'avoir un enfant malade = 1/4 par enfant.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Exercice 2 — Identifier le mode (cas lié à X)</h3>
+    <p><strong>Énoncé :</strong> Dans une famille de 6 enfants (3 filles + 3 garçons), 2 garçons sont atteints d'une maladie. Aucune fille n'est malade. Le père est sain. La grand-mère maternelle avait 1 frère atteint. Quel est le mode ?</p>
+
+    <h4>Démarche</h4>
+    <ol style="margin-left:20px;">
+      <li><strong>Saut de génération ?</strong> Oui (parents sains → garçons malades) → <strong>récessif</strong></li>
+      <li><strong>Sexes ?</strong> Que des garçons malades (et le grand-oncle maternel) → suspect <strong>récessif lié à X</strong></li>
+      <li><strong>Vérification :</strong> Mère est porteuse (a hérité de l'allèle malade de sa propre mère, qui l'a donné à son frère). 50% de ses fils sont malades. ✓</li>
+    </ol>
+
+    <div class="callout callout-success">
+      <div class="callout-title"><span class="icon">✅</span>Réponse : récessif lié à X (X-linked recessive)</div>
+      <p>La transmission via la mère porteuse, sans fille atteinte, et le grand-oncle maternel atteint sont des indices typiques. Cas classique de daltonisme ou hémophilie.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Exercice 3 — Génotypes dans un pedigree</h3>
+    <p><strong>Énoncé :</strong> Pour la maladie récessive autosomique de l'exercice 1 (parents sains, fille malade) : quels sont les génotypes possibles des 2 parents et de la fille ?</p>
+
+    <h4>Démarche</h4>
+    <ol style="margin-left:20px;">
+      <li>Fille malade → génotype <strong>aa</strong> (homozygote récessive)</li>
+      <li>Elle reçoit a de chacun de ses parents → les 2 parents portent au moins un a</li>
+      <li>Mais les parents sont sains → ils ont aussi A → donc <strong>Aa</strong> chacun (hétérozygotes)</li>
+    </ol>
+
+    <div class="callout callout-success">
+      <div class="callout-title"><span class="icon">✅</span>Réponse</div>
+      <p>Père : <strong>Aa</strong> · Mère : <strong>Aa</strong> · Fille malade : <strong>aa</strong></p>
+      <p>Probabilité au prochain enfant : 1/4 sain homozygote (AA), 1/2 sain porteur (Aa), 1/4 malade (aa) — ratio 1:2:1.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Exercice 4 — Crossing-over et test cross</h3>
+    <p><strong>Énoncé :</strong> Une drosophile dihybride AaBb (yeux rouges, ailes longues) où A et B sont liés sur le même chromosome est croisée avec aabb (yeux blancs, ailes courtes — test cross). Sur 200 descendants, on observe : 90 AB, 88 ab, 12 Ab, 10 aB. Que peut-on conclure ?</p>
+
+    <h4>Démarche</h4>
+    <ol style="margin-left:20px;">
+      <li>Si Mendel s'appliquait → ratio 1:1:1:1 (50 par catégorie)</li>
+      <li>Ici : <strong>178 parentaux</strong> (AB+ab) vs <strong>22 recombinés</strong> (Ab+aB) → fortement déséquilibré</li>
+      <li>→ Les gènes A et B sont <strong>liés</strong> (sur le même chromosome, proches)</li>
+      <li>Taux de recombinaison = 22/200 = <strong>11%</strong></li>
+    </ol>
+
+    <div class="callout callout-success">
+      <div class="callout-title"><span class="icon">✅</span>Réponse</div>
+      <p>Les gènes A et B sont liés (Mendel n°2 brisé). Distance génétique ≈ 11 cM (centimorgans). Les 22 individus recombinés sont issus de gamètes formés par crossing-over.</p>
+    </div>
+    <div class="callout callout-info">
+      <div class="callout-title"><span class="icon">💡</span>Astuce</div>
+      <p>Plus le ratio s'écarte de 1:1:1:1, plus les gènes sont liés (proches). Si on avait eu exactement 50/50/50/50, on aurait conclu à des gènes indépendants.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Exercice 5 — Cas synthétique (questions ARES type)</h3>
+    <p><strong>Énoncé :</strong> Un homme de groupe A+ daltonien et une femme de groupe O− non daltonienne, dont le frère était daltonien, attendent un enfant. Quelle est la probabilité que ce soit un garçon daltonien ET de groupe O ?</p>
+
+    <h4>Démarche pas-à-pas</h4>
+    <ol style="margin-left:20px;">
+      <li><strong>Génotype ABO :</strong>
+        <ul style="margin-left:20px;">
+          <li>Père A+ : Iᴬi probable (ou IᴬIᴬ — on prendra Iᴬi)</li>
+          <li>Mère O− : ii (un seul génotype possible)</li>
+        </ul>
+      </li>
+      <li><strong>P(enfant O)</strong> = P(i du père) × 1 = 1/2 × 1 = <strong>1/2</strong></li>
+      <li><strong>Génotype daltonisme :</strong>
+        <ul style="margin-left:20px;">
+          <li>Père daltonien : X^d Y</li>
+          <li>Mère non daltonienne mais frère daltonien → mère sûrement porteuse X^D X^d</li>
+        </ul>
+      </li>
+      <li><strong>P(garçon daltonien)</strong> = P(garçon) × P(X^d) = 1/2 × 1/2 = <strong>1/4</strong></li>
+      <li>ABO et X-linked sont sur des chromosomes différents → indépendants</li>
+      <li>P(garçon daltonien O) = 1/4 × 1/2 = <strong>1/8 (12,5%)</strong></li>
+    </ol>
+
+    <div class="callout callout-success">
+      <div class="callout-title"><span class="icon">✅</span>Réponse : 1/8 (12,5%)</div>
+      <p>Méthode : multiplication des probabilités quand les caractères sont sur chromosomes différents (indépendance, loi 2 de Mendel).</p>
+    </div>
+    <div class="callout callout-warn">
+      <div class="callout-title"><span class="icon">💡</span>Méthode générale</div>
+      <p>Pour un caractère composite : P(A et B) = P(A) × P(B) si A et B sont sur des chromosomes différents.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FLASHCARDS ============ -->
+<section class="panel" id="flashcards" role="tabpanel">
+  <h2>Flashcards interactives</h2>
+  <p class="lead">Clique sur une carte pour révéler la réponse.</p>
+  <div class="flashcard-grid" id="flashcardGrid"></div>
+</section>
+
+<!-- ============ PLAN ============ -->
+<section class="panel" id="plan" role="tabpanel">
+  <h2>Plan de ta journée — méthode 3R</h2>
+
+  <div class="callout callout-mnemo" style="margin-bottom:24px;">
+    <div class="callout-title"><span class="icon">🎓</span>Dernier chapitre du Module B</div>
+    <p>Ce chapitre boucle ta préparation génétique. Après ça, tu auras vu 100% du programme. Concentre-toi sur la méthode d'analyse des pedigrees — c'est ce qui te fera gagner des points faciles à l'ARES.</p>
+  </div>
+
+  <div class="blocs">
+    <div class="bloc bloc-a">
+      <div class="bloc-time">2 heures</div>
+      <h3>Bloc A — Découverte</h3>
+      <ul>
+        <li>Lire le cours en entier (4 parties)</li>
+        <li>Étudier les 4 schémas (#4 surtout)</li>
+        <li>Noter les 7 mnémos</li>
+        <li>Regarder 1-2 vidéos YouTube</li>
+        <li>Dessiner un mini-pedigree de chaque mode</li>
+      </ul>
+    </div>
+    <div class="bloc bloc-b">
+      <div class="bloc-time">1h30</div>
+      <h3>Bloc B — Mémorisation</h3>
+      <ul>
+        <li>Importer les flashcards Anki</li>
+        <li>Mémoriser la méthode 4 étapes</li>
+        <li>Apprendre les 4 modes (récessif/dominant × auto/X)</li>
+        <li>Faire les 5 exercices SANS regarder</li>
+      </ul>
+    </div>
+    <div class="bloc bloc-c">
+      <div class="bloc-time">2 heures</div>
+      <h3>Bloc C — Application</h3>
+      <ul>
+        <li>15 QCM (chrono 25 min)</li>
+        <li>Corriger avec corrigé détaillé</li>
+        <li>Refaire les questions ratées</li>
+        <li>Synthèse globale Module B</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 style="margin-top:32px;">📺 Vidéos YouTube recommandées</h3>
+  <div class="video-grid">
+    <a href="https://www.youtube.com/results?search_query=arbre+g%C3%A9n%C3%A9alogique+g%C3%A9n%C3%A9tique+pedigree" target="_blank" class="video-card">
+      <div class="video-thumb">▶</div>
+      <div>
+        <div class="video-title">Recherche : « arbre généalogique génétique »</div>
+        <div class="video-meta">Méthode d'analyse de pedigree</div>
+      </div>
+    </a>
+    <a href="https://www.youtube.com/results?search_query=Morgan+drosophile+gènes+liés" target="_blank" class="video-card">
+      <div class="video-thumb">▶</div>
+      <div>
+        <div class="video-title">Recherche : « Morgan drosophile gènes liés »</div>
+        <div class="video-meta">L'expérience historique</div>
+      </div>
+    </a>
+    <a href="https://www.youtube.com/results?search_query=crossing+over+m%C3%A9iose" target="_blank" class="video-card">
+      <div class="video-thumb">▶</div>
+      <div>
+        <div class="video-title">Recherche : « crossing-over méiose »</div>
+        <div class="video-meta">L'enjambement étape par étape</div>
+      </div>
+    </a>
+  </div>
+
+  <div class="callout callout-danger" style="margin-top:24px;">
+    <div class="callout-title"><span class="icon">⚡</span>Stratégie ARES — finale</div>
+    <ul>
+      <li>Devant un pedigree : 1) cherche le saut · 2) compte ♀ vs ♂ · 3) applique les règles d'or</li>
+      <li>Si fille atteinte par récessif lié à X → vérifie que le père est aussi atteint</li>
+      <li>Pour Morgan : ratio 1:1:1:1 = indépendants ; ratio déséquilibré = liés</li>
+      <li>Pour les calculs composés : multiplie les probabilités si gènes sur chromosomes ≠</li>
+      <li><strong>Reviens régulièrement aux QCM des 6 jours du Module B</strong> pour consolider</li>
+    </ul>
+  </div>
+
+  <div style="text-align:center; margin-top:40px;">
+    <a href="J18_QCM_Interactif.html" style="display:inline-block; padding:14px 28px; background:var(--mnemo); color:white; text-decoration:none; border-radius:var(--radius-sm); font-weight:600;">🎯 Lancer le QCM final →</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  J18 — Morgan, gènes liés & arbres généalogiques · Module B · Concours ARES Médecine/Dentisterie 2026
+</footer>
+
+<script>
+const tabBtns = document.querySelectorAll('.tab-btn');
+const panels = document.querySelectorAll('.panel');
+tabBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const target = btn.dataset.tab;
+    tabBtns.forEach(b => b.classList.toggle('active', b === btn));
+    panels.forEach(p => p.classList.toggle('active', p.id === target));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+
+const flashcards = [
+  ["Qui est Morgan et qu'a-t-il découvert ?", "Thomas Hunt Morgan (drosophiles) a découvert que 2 gènes proches sur le même chromosome ne suivent pas la loi 2 de Mendel — ils sont LIÉS et transmis ensemble"],
+  ["Quand la loi 2 de Mendel ne s'applique-t-elle pas ?", "Quand 2 gènes sont sur le même chromosome ET proches l'un de l'autre. Dans ce cas ils sont liés et transmis ensemble"],
+  ["Qu'est-ce que le crossing-over ?", "Échange de fragments entre chromatides homologues, qui a lieu pendant la prophase I de méiose I, lors de la formation des tétrades"],
+  ["Effet du crossing-over sur les gènes liés", "Il peut « casser » le lien entre 2 gènes liés en créant des gamètes recombinés. Plus les gènes sont éloignés, plus c'est fréquent"],
+  ["Notation Morgan pour les allèles", "On utilise la 1ʳᵉ lettre du phénotype mutant (qu'il soit dominant ou récessif). Le « + » en exposant signale l'allèle sauvage. Ex : w (mutant blanc), w⁺ (sauvage rouge)"],
+  ["Symbole d'un homme sain dans un pedigree", "Carré vide □"],
+  ["Symbole d'une femme malade", "Cercle plein noir ●"],
+  ["Symbole d'une femme porteuse saine", "Cercle vide avec point central (○ avec point)"],
+  ["Trait horizontal entre 2 individus dans un pedigree", "Couple (mariage / accouplement)"],
+  ["Comment savoir si une maladie est récessive dans un pedigree ?", "Présence d'un saut de génération (parents sains → enfant malade). Les parents sont alors porteurs hétérozygotes"],
+  ["Comment savoir si une maladie est dominante ?", "Absence de saut de génération. Tout enfant malade a forcément au moins 1 parent malade. Pas de porteur sain"],
+  ["Indice d'une maladie récessive lié à X", "Beaucoup plus de garçons malades que de filles. Saut de génération possible (filles porteuses saines)"],
+  ["Indice d'une maladie dominante lié à X", "Filles plus touchées que les garçons. Père malade → 100% des filles atteintes"],
+  ["Indice d'une maladie liée à Y", "Uniquement les hommes touchés. Père malade → tous ses fils malades"],
+  ["Méthode 4 étapes pour analyser un pedigree", "1) Saut → récessif/dominant. 2) Sexe ♀:♂ → autosomique/lié au sexe. 3) Tester avec règles d'or. 4) Déduire les génotypes"],
+  ["Règle d'or — fille malade par maladie liée à X récessive", "Le père est forcément malade aussi. Sinon, la fille n'aurait pas pu recevoir 2 X^d"],
+  ["Règle d'or — père malade par récessif lié à X", "Toutes ses filles sont au moins porteuses (elles reçoivent forcément X^d de lui). Aucun fils n'est atteint par lui"],
+  ["Si un test cross AaBb × aabb donne 178 parentaux et 22 recombinés (sur 200)", "Les 2 gènes sont liés (proches sur le même chromosome). Taux de recombinaison = 11%. Mendel n°2 ne s'applique pas"],
+  ["Si un test cross AaBb × aabb donne ratio 1:1:1:1", "Les 2 gènes sont indépendants (chromosomes ≠ ou très éloignés). Mendel n°2 s'applique"],
+  ["Mucoviscidose, drépanocytose : mode de transmission ?", "Récessif autosomique"],
+  ["Maladie de Huntington : mode de transmission ?", "Dominant autosomique"],
+  ["Daltonisme, hémophilie : mode de transmission ?", "Récessif lié à X (cas le plus fréquent à l'ARES)"],
+  ["Rachitisme vitamino-résistant : mode de transmission ?", "Dominant lié à X (rare)"],
+  ["Hypertrichose auriculaire : mode de transmission ?", "Lié à Y (très rare). Père malade → tous fils malades"],
+  ["Méthode pour calculer P(caractère 1 ET caractère 2) si gènes indépendants", "Multiplier les probabilités : P(A et B) = P(A) × P(B). Possible car les chromosomes différents se transmettent indépendamment (loi 2 de Mendel)"]
+];
+
+const grid = document.getElementById('flashcardGrid');
+flashcards.forEach(([front, back]) => {
+  const card = document.createElement('div');
+  card.className = 'flashcard';
+  card.innerHTML = `
+    <div class="flashcard-inner">
+      <div class="flashcard-face flashcard-front"><span class="flashcard-hint">Clic pour retourner</span>${front}</div>
+      <div class="flashcard-face flashcard-back">${back}</div>
+    </div>`;
+  card.addEventListener('click', () => card.classList.toggle('flipped'));
+  grid.appendChild(card);
+});
+</script>
+
+</body>
+</html>

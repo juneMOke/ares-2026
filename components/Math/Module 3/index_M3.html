@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module M3 — Trigonométrie · Index · ARES Médecine 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Spline+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --encre:#16202e;--encre-2:#22303f;--papier:#fbfaf7;--craie:#ffffff;
+  --signal:#cf4034;--signal-bg:#fdf1ef;--orange:#e07b39;--orange-bg:#fbf0e6;
+  --or:#b5862a;--or-bg:#fbf4e6;--menthe:#0f7b6c;--menthe-bg:#eaf6f3;
+  --ardoise:#5b6675;--brume:#e7e2d7;--brume-2:#f1eee6;
+  --ombre:0 1px 2px rgba(22,32,46,.06),0 8px 24px rgba(22,32,46,.06);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--papier);color:var(--encre);font-family:'Spline Sans',sans-serif;line-height:1.55;font-size:15.5px}
+.wrap{max-width:980px;margin:0 auto;padding:0 22px}
+header{background:linear-gradient(180deg,#fff,var(--papier));border-bottom:1px solid var(--brume);padding:34px 0 26px}
+.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ardoise)}
+h1{font-family:'Archivo';font-weight:800;font-size:34px;margin:8px 0 6px;letter-spacing:-.01em}
+.sous{color:var(--encre-2);max-width:680px}
+.stats{display:flex;gap:26px;margin-top:18px;flex-wrap:wrap}
+.stat{display:flex;flex-direction:column}
+.stat .v{font-family:'Archivo';font-weight:800;font-size:26px}
+.stat .k{font-family:'IBM Plex Mono';font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ardoise)}
+main{padding:30px 0 60px}
+.cta{display:block;background:linear-gradient(135deg,var(--signal),var(--orange));color:#fff;border-radius:16px;padding:20px 24px;text-decoration:none;box-shadow:0 10px 30px rgba(207,64,52,.28);margin-bottom:30px;transition:.15s}
+.cta:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(207,64,52,.34)}
+.cta .t{font-family:'Archivo';font-weight:800;font-size:20px}
+.cta .d{opacity:.92;font-size:14px;margin-top:2px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin:0 0 22px;padding:14px 16px;background:var(--brume-2);border-radius:12px}
+.legend .it{display:flex;align-items:center;gap:7px;font-size:13.5px}
+.dot{width:13px;height:13px;border-radius:50%}
+.d-r{background:var(--signal)}.d-o{background:var(--orange)}.d-j{background:var(--or)}.d-v{background:var(--menthe)}
+h2{font-family:'Archivo';font-weight:700;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--ardoise);margin:30px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.card{display:block;background:var(--craie);border:1px solid var(--brume);border-radius:14px;padding:18px;text-decoration:none;color:inherit;box-shadow:var(--ombre);transition:.15s;border-left:5px solid var(--brume)}
+.card:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(22,32,46,.1)}
+.card.cr{border-left-color:var(--signal)}.card.co{border-left-color:var(--orange)}
+.card.cj{border-left-color:var(--or)}.card.cv{border-left-color:var(--menthe)}
+.card .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.card .ch{font-family:'IBM Plex Mono';font-size:12px;color:var(--ardoise)}
+.badge{font-family:'IBM Plex Mono';font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;color:#fff}
+.badge.cr{background:var(--signal)}.badge.co{background:var(--orange)}.badge.cj{background:var(--or)}.badge.cv{background:var(--menthe)}
+.card h3{font-family:'Archivo';font-weight:700;font-size:17px;margin:2px 0 6px}
+.card p{margin:0 0 10px;font-size:14px;color:var(--encre-2)}
+.card .foot{font-family:'IBM Plex Mono';font-size:12px;color:var(--ardoise);display:flex;justify-content:space-between}
+.advice{background:var(--menthe-bg);border:1px solid #bfe3db;border-radius:14px;padding:18px 20px;margin-top:30px}
+.advice h3{font-family:'Archivo';margin:0 0 8px;font-size:16px;color:var(--menthe)}
+.advice ol{margin:8px 0 0;padding-left:20px}
+.advice li{margin:4px 0}
+.foot-note{margin-top:30px;font-size:12.5px;color:var(--ardoise);font-family:'IBM Plex Mono'}
+</style>
+</head>
+<body>
+<style>
+.ares-nav{position:static;background:#ffffff;border-bottom:1px solid rgba(22,32,46,0.10);font-family:'Spline Sans',system-ui,-apple-system,'Segoe UI',sans-serif;}
+.ares-nav-inner{max-width:1080px;margin:0 auto;padding:9px clamp(1rem,4vw,2rem);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+.ares-nav-home{font-weight:700;font-size:14.5px;color:#16202e;text-decoration:none;letter-spacing:-0.01em;display:flex;align-items:center;gap:7px;}
+.ares-nav-links{display:flex;gap:3px;flex-wrap:wrap;align-items:center;}
+.ares-nav-links .sep{color:#b0a99a;font-size:12px;padding:0 3px;}
+.ares-nav-links a{font-size:13px;font-weight:600;color:#5b6675;text-decoration:none;padding:5px 12px;border-radius:999px;transition:background .15s ease,color .15s ease;line-height:1.1;}
+.ares-nav-links a:hover{background:#f1eee6;color:#16202e;}
+.ares-nav-links a.active{background:#16202e;color:#fbfaf7;}
+.ares-nav-links a.ares-home-link{color:#0f7b6c;}
+@media (max-width:640px){.ares-nav-inner{padding:8px 14px;gap:8px;}.ares-nav-home{font-size:13.5px;}.ares-nav-links a{padding:5px 9px;font-size:12.5px;}}
+</style>
+
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="../index.html">📐 Maths · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <span class="sep">·</span>
+    <a class="ares-home-link" href="../index.html">Accueil</a>
+    <span class="sep">·</span>
+    <a href="../Module%201/index_M1.html" title="Module 1 — Algèbre & calcul">Algèbre</a>
+    <a href="../Module%202/index_M2.html" title="Module 2 — Géométrie & vecteurs">Géométrie</a>
+    <a href="index_M3.html" class="active" title="Module 3 — Trigonométrie">Trigonométrie</a>
+  </div>
+</div></nav>
+
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">ARES Médecine 2026 · Mathématiques</div>
+    <h1>Module M3 — Trigonométrie</h1>
+    <div class="sous">Six chapitres couvrant le programme officiel ARES de trigonométrie, du cercle trigonométrique aux équations, avec annales 2021–2025 résolues et questions proches générées.</div>
+    <div class="stats">
+      <div class="stat"><span class="v">6</span><span class="k">chapitres</span></div>
+      <div class="stat"><span class="v">42</span><span class="k">QCM</span></div>
+      <div class="stat"><span class="v">14</span><span class="k">annales réelles</span></div>
+      <div class="stat"><span class="v">28</span><span class="k">proches générées</span></div>
+      <div class="stat"><span class="v">2 🔴</span><span class="k">chapitres critiques</span></div>
+    </div>
+  </div>
+</header>
+
+<main><div class="wrap">
+
+  <a class="cta" href="QCM_general_M3.html">
+    <div class="t">▶ QCM général — les 42 questions</div>
+    <div class="d">Filtres par chapitre, source et année · mélange des options · mode minuté (4 min 30/question) · cotation ARES live + récap par chapitre.</div>
+  </a>
+
+  <div class="legend">
+    <div class="it"><span class="dot d-r"></span> 🔴 Critique — effort maximal</div>
+    <div class="it"><span class="dot d-o"></span> 🟠 Important</div>
+    <div class="it"><span class="dot d-j"></span> 🟡 À maîtriser</div>
+    <div class="it"><span class="dot d-v"></span> 🟢 Fondations</div>
+    <div class="it" style="color:var(--ardoise)">« CI » = indice de criticité (occurrences pondérées aux annales)</div>
+  </div>
+
+  <h2>Chapitres</h2>
+  <div class="grid">
+
+    <a class="card cr" href="M3-4_relation_addition_duplication.html">
+      <div class="top"><span class="ch">M3.4</span><span class="badge cr">🔴 CI 6</span></div>
+      <h3>Relation fondamentale, addition &amp; duplication</h3>
+      <p>sin²+cos²=1, signe par quadrant, formules de somme/différence et d'angle double, identités.</p>
+      <div class="foot"><span>4 annales · 4 proches</span><span>6 ex · 8 exos</span></div>
+    </a>
+
+    <a class="card cr" href="M3-5_triangles_aire.html">
+      <div class="top"><span class="ch">M3.5</span><span class="badge cr">🔴 CI 6</span></div>
+      <h3>Trigonométrie dans les triangles &amp; aire</h3>
+      <p>SOH-CAH-TOA, résolution de triangles rectangles, aire ½·ab·sin C, losange, Al-Kashi (renvoi M2.2).</p>
+      <div class="foot"><span>4 annales · 4 proches</span><span>6 ex · 8 exos</span></div>
+    </a>
+
+    <a class="card co" href="M3-1_cercle_trigonometrique.html">
+      <div class="top"><span class="ch">M3.1</span><span class="badge co">🟠 CI 3</span></div>
+      <h3>Cercle trigonométrique, radians &amp; signes</h3>
+      <p>Angle orienté, conversion degrés↔radians, longueur d'arc, signes par quadrant, |sin| vs |cos|.</p>
+      <div class="foot"><span>2 annales · 5 proches</span><span>5 ex · 7 exos</span></div>
+    </a>
+
+    <a class="card co" href="M3-6_equations_trigo.html">
+      <div class="top"><span class="ch">M3.6</span><span class="badge co">🟠 CI 3</span></div>
+      <h3>Équations trigonométriques</h3>
+      <p>sin/cos/tan = c (deux familles), résolution sur intervalle, équations déguisées, solutions étrangères.</p>
+      <div class="foot"><span>2 annales · 5 proches</span><span>5 ex · 7 exos</span></div>
+    </a>
+
+    <a class="card cj" href="M3-3_angles_usuels.html">
+      <div class="top"><span class="ch">M3.3</span><span class="badge cj">🟡 CI 2</span></div>
+      <h3>Nombres trigonométriques &amp; angles usuels</h3>
+      <p>Valeurs de 0 à 2π, astuce √k/2, tour du cercle, réduction modulo 2π.</p>
+      <div class="foot"><span>1 annale · 5 proches</span><span>4 ex · 6 exos</span></div>
+    </a>
+
+    <a class="card cj" href="M3-2_angles_associes.html">
+      <div class="top"><span class="ch">M3.2</span><span class="badge cj">🟡 CI 1</span></div>
+      <h3>Angles associés</h3>
+      <p>Opposé, supplémentaire, antisupplémentaire, complémentaire, décalages d'un quart de tour.</p>
+      <div class="foot"><span>1 annale · 5 proches</span><span>4 ex · 6 exos</span></div>
+    </a>
+
+  </div>
+
+  <div class="advice">
+    <h3>🎯 Conseil d'organisation</h3>
+    <p style="margin:0">Travaillez par criticité décroissante pour maximiser le rendement points/temps :</p>
+    <ol>
+      <li><strong>M3.4</strong> et <strong>M3.5</strong> (🔴) d'abord : ils concentrent 8 des 14 annales et la plupart des pièges-signatures.</li>
+      <li>Puis <strong>M3.1</strong> et <strong>M3.6</strong> (🟠), qui s'appuient sur le socle des deux premiers.</li>
+      <li>Enfin <strong>M3.3</strong> et <strong>M3.2</strong> (🟡) : courts, ils consolident les automatismes (valeurs usuelles, symétries) utiles partout.</li>
+      <li>Terminez par le <strong>QCM général en mode minuté</strong>, options mélangées, pour simuler l'examen.</li>
+    </ol>
+  </div>
+
+  <div class="foot-note">Transparence syllabus : loi des sinus et résolution de triangles quelconques signalées hors-programme (Namur §9) ; fonctions réciproques arcsin/arccos/arctan renvoyées au Module M4 (Analyse). Al-Kashi traité en M2.2.</div>
+
+</div></main>
+
+</body>
+</html>

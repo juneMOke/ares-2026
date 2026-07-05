@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>J2 — Glucides & Lipides | ARES 2026</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #FAFAF7; --bg-card: #FFFFFF; --bg-soft: #F1EFE8;
+    --ink: #1F1F1D; --ink-soft: #4A4A47; --muted: #8A8A85;
+    --line: rgba(0,0,0,0.08); --line-strong: rgba(0,0,0,0.18);
+    --primary: #2E75B6; --primary-soft: #E6F1FB;
+    --accent: #0F6E56; --accent-soft: #E1F5EE;
+    --warn: #BA7517; --warn-soft: #FAEEDA;
+    --danger: #A32D2D; --danger-soft: #FCEBEB;
+    --mnemo: #534AB7; --mnemo-soft: #EEEDFE;
+    --font-display: Georgia, 'Times New Roman', serif;
+    --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    --font-mono: 'SF Mono', Menlo, Consolas, monospace;
+    --radius: 12px; --radius-sm: 8px;
+    --shadow-soft: 0 1px 3px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.04);
+    --shadow-card: 0 2px 8px rgba(0,0,0,0.06), 0 12px 32px rgba(0,0,0,0.06);
+  }
+  body { font-family: var(--font-body); color: var(--ink); background: var(--bg); line-height: 1.65; font-size: 16px; min-height: 100vh; }
+  .hero { background: linear-gradient(135deg, #BA7517 0%, #A32D2D 100%); color: white; padding: 48px 32px 80px; position: relative; overflow: hidden; }
+  .hero::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(circle at 20% 30%, rgba(255,255,255,0.08) 0%, transparent 40%), radial-gradient(circle at 80% 70%, rgba(255,255,255,0.06) 0%, transparent 35%); pointer-events: none; }
+  .hero-inner { max-width: 1100px; margin: 0 auto; position: relative; }
+  .hero-eyebrow { font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.85; margin-bottom: 14px; font-weight: 500; }
+  .hero h1 { font-family: var(--font-display); font-size: clamp(34px, 5vw, 52px); font-weight: 700; line-height: 1.1; margin-bottom: 16px; letter-spacing: -0.02em; }
+  .hero p { font-size: 18px; opacity: 0.92; max-width: 640px; }
+  .hero-meta { display: flex; gap: 24px; flex-wrap: wrap; margin-top: 28px; font-size: 14px; opacity: 0.85; }
+  .hero-meta span::before { content: "→ "; opacity: 0.6; margin-right: 4px; }
+  .tabs-wrap { max-width: 1100px; margin: -40px auto 0; padding: 0 32px; position: relative; z-index: 2; }
+  .tabs { background: var(--bg-card); border-radius: var(--radius); box-shadow: var(--shadow-card); display: flex; gap: 0; padding: 6px; overflow-x: auto; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab-btn { flex: 1 1 auto; min-width: 130px; padding: 14px 18px; border: none; background: transparent; cursor: pointer; border-radius: var(--radius-sm); font-family: var(--font-body); font-size: 14px; font-weight: 500; color: var(--ink-soft); transition: all 0.2s ease; white-space: nowrap; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .tab-btn:hover { background: var(--bg-soft); color: var(--ink); }
+  .tab-btn.active { background: var(--ink); color: white; }
+  main { max-width: 1100px; margin: 32px auto 80px; padding: 0 32px; }
+  .panel { display: none; animation: fadeIn 0.35s ease; }
+  .panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  .panel h2 { font-family: var(--font-display); font-size: 32px; font-weight: 700; color: var(--ink); margin: 32px 0 12px; letter-spacing: -0.01em; }
+  .panel h2:first-child { margin-top: 0; }
+  .panel h3 { font-family: var(--font-display); font-size: 22px; font-weight: 600; color: var(--ink); margin: 28px 0 10px; }
+  .panel h4 { font-size: 16px; font-weight: 600; color: var(--ink); margin: 20px 0 8px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .panel p { margin-bottom: 14px; color: var(--ink-soft); }
+  .panel p strong, .panel li strong { color: var(--ink); font-weight: 600; }
+  .lead { font-size: 18px; color: var(--ink); margin-bottom: 24px; line-height: 1.55; }
+  .card { background: var(--bg-card); border-radius: var(--radius); padding: 28px; margin: 20px 0; box-shadow: var(--shadow-soft); border: 1px solid var(--line); }
+  .callout { border-radius: var(--radius); padding: 20px 24px; margin: 20px 0; border-left: 4px solid; }
+  .callout-title { font-weight: 600; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; font-size: 15px; }
+  .callout-title .icon { font-size: 20px; }
+  .callout p { margin-bottom: 6px; color: inherit; }
+  .callout ul { margin-left: 18px; }
+  .callout li { margin-bottom: 4px; }
+  .callout-warn { background: var(--warn-soft); border-color: var(--warn); color: #5C3909; }
+  .callout-info { background: var(--primary-soft); border-color: var(--primary); color: #0C447C; }
+  .callout-success { background: var(--accent-soft); border-color: var(--accent); color: #04342C; }
+  .callout-danger { background: var(--danger-soft); border-color: var(--danger); color: #501313; }
+  .callout-mnemo { background: var(--mnemo-soft); border-color: var(--mnemo); color: #26215C; }
+  .table-wrap { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--line); margin: 20px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  thead { background: var(--ink); color: white; }
+  th { text-align: left; padding: 14px 16px; font-weight: 500; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; }
+  td { padding: 14px 16px; border-top: 1px solid var(--line); vertical-align: top; }
+  tbody tr:nth-child(even) { background: #FAFAF7; }
+  tbody tr:hover { background: #F1EFE8; }
+  .schema { background: white; border-radius: var(--radius); padding: 24px; margin: 24px 0; box-shadow: var(--shadow-soft); border: 1px solid var(--line); }
+  .schema img { width: 100%; height: auto; display: block; border-radius: var(--radius-sm); }
+  .schema-caption { font-size: 13px; color: var(--muted); text-align: center; margin-top: 12px; font-style: italic; }
+  .mnemo-big { background: linear-gradient(135deg, var(--mnemo-soft) 0%, #F4F2FE 100%); border-radius: var(--radius); padding: 32px; margin: 20px 0; text-align: center; border: 2px solid var(--mnemo); }
+  .mnemo-big .label { font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--mnemo); font-weight: 600; margin-bottom: 12px; }
+  .mnemo-big .formula { font-family: var(--font-display); font-size: 38px; font-weight: 700; color: var(--mnemo); margin-bottom: 16px; letter-spacing: 0.02em; }
+  .mnemo-big .detail { color: #3C3489; font-size: 15px; line-height: 1.6; }
+  .flashcard-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin: 24px 0; }
+  .flashcard { perspective: 1000px; height: 200px; cursor: pointer; }
+  .flashcard-inner { position: relative; width: 100%; height: 100%; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); transform-style: preserve-3d; }
+  .flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+  .flashcard-face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: var(--radius); padding: 20px; display: flex; align-items: center; justify-content: center; text-align: center; box-shadow: var(--shadow-soft); }
+  .flashcard-front { background: var(--bg-card); border: 2px solid var(--line); color: var(--ink); font-weight: 500; font-size: 15px; }
+  .flashcard-back { background: var(--accent); color: white; transform: rotateY(180deg); font-size: 14px; line-height: 1.5; }
+  .flashcard-hint { position: absolute; top: 8px; right: 12px; font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.5; }
+  .blocs { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin: 24px 0; }
+  .bloc { border-radius: var(--radius); padding: 24px; border-top: 4px solid; }
+  .bloc h3 { margin: 0 0 12px 0; font-size: 18px; }
+  .bloc-time { font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px; font-weight: 600; }
+  .bloc ul { list-style: none; padding: 0; margin-top: 12px; }
+  .bloc li { padding: 6px 0; font-size: 14px; border-bottom: 1px solid rgba(0,0,0,0.06); }
+  .bloc li::before { content: "✓ "; margin-right: 6px; font-weight: bold; }
+  .bloc-a { background: var(--primary-soft); border-color: var(--primary); color: #0C447C; }
+  .bloc-b { background: var(--accent-soft); border-color: var(--accent); color: #04342C; }
+  .bloc-c { background: var(--warn-soft); border-color: var(--warn); color: #5C3909; }
+  .pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--bg-soft); color: var(--ink); }
+  .pill-success { background: var(--accent-soft); color: var(--accent); }
+  .pill-warn { background: var(--warn-soft); color: var(--warn); }
+  .pill-danger { background: var(--danger-soft); color: var(--danger); }
+  ul.clean { list-style: none; padding-left: 0; }
+  ul.clean li { padding: 8px 0; border-bottom: 1px solid var(--line); }
+  ul.clean li:last-child { border: none; }
+  ul.clean li::before { content: "▸ "; color: var(--primary); font-weight: bold; margin-right: 6px; }
+  footer { text-align: center; padding: 40px 20px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); margin-top: 60px; }
+  .nav-link { color: var(--primary); text-decoration: none; font-weight: 500; }
+  .nav-link:hover { text-decoration: underline; }
+  @media (max-width: 640px) {
+    .hero { padding: 32px 20px 60px; } .hero h1 { font-size: 28px; }
+    .tabs-wrap, main { padding: 0 16px; }
+    .tab-btn { min-width: 100px; padding: 10px 12px; font-size: 13px; }
+    .card { padding: 20px; } .panel h2 { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+<style>
+.ares-nav{position:sticky;top:0;z-index:99999;background:rgba(255,255,255,0.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,0,0,0.09);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;}
+.ares-nav-inner{max-width:1100px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.ares-nav-home{font-weight:700;font-size:15px;color:#1F1F1D;text-decoration:none;letter-spacing:-0.01em;}
+.ares-nav-links{display:flex;gap:4px;flex-wrap:wrap;}
+.ares-nav-links a{font-size:13.5px;font-weight:600;color:#4A4A47;text-decoration:none;padding:6px 14px;border-radius:999px;transition:all .15s ease;}
+.ares-nav-links a:hover{background:rgba(0,0,0,0.06);color:#1F1F1D;}
+.ares-nav-links a.active{background:#1F1F1D;color:#fff;}
+@media (max-width:600px){.ares-nav-inner{padding:8px 16px;}.ares-nav-home{font-size:14px;}.ares-nav-links a{padding:5px 10px;font-size:12.5px;}}
+</style>
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="../../../index.html">🧬 Biologie · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../../../../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <a href="../../../index.html">Accueil</a>
+    <a href="Index.html" class="active">Module A</a>
+    <a href="../../../Module%20B/Theorie/index.html">Module B</a>
+    <a href="../../../Module%20C/Theory/index.html">Module C</a>
+  </div>
+</div></nav>
+
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Module A · Les molécules du vivant · J2</div>
+    <h1>Glucides & Lipides</h1>
+    <p>Les sucres et les graisses : carburant, réserve, structure et hormones. Le quotidien de toute cellule.</p>
+    <div class="hero-meta">
+      <span>Durée : 5–6 h</span>
+      <span>Méthode 3R</span>
+      <span><a href="Index.html" class="nav-link" style="color:white; opacity:0.95;">← Tableau de bord</a></span>
+    </div>
+  </div>
+</header>
+
+<div class="tabs-wrap">
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="cours" role="tab">📖 Cours</button>
+    <button class="tab-btn" data-tab="schemas" role="tab">🎨 Schémas</button>
+    <button class="tab-btn" data-tab="mnemos" role="tab">🧠 Mnémos</button>
+    <button class="tab-btn" data-tab="flashcards" role="tab">🃏 Flashcards</button>
+    <button class="tab-btn" data-tab="plan" role="tab">🎯 Plan du jour</button>
+  </nav>
+</div>
+
+<main>
+
+<!-- COURS -->
+<section class="panel active" id="cours" role="tabpanel">
+
+<h2>2.1 — Les molécules du vivant en bref</h2>
+<p class="lead">Les êtres vivants sont composés de <strong>4 grandes familles de macromolécules organiques</strong> : glucides, lipides, protides, acides nucléiques. Toutes contiennent du <strong>carbone</strong>.</p>
+
+<div class="callout callout-info">
+  <div class="callout-title"><span class="icon">💡</span>Notion-clé : l'émergence</div>
+  <p>« 1 + 1 = 3 » : quand des molécules s'assemblent, des propriétés <strong>nouvelles</strong> apparaissent.</p>
+  <p>Ex : poumons + sang ≠ simple addition → la <strong>respiration cellulaire</strong> émerge.</p>
+</div>
+
+<h2>2.2 — Les glucides</h2>
+<p>Les <strong>« sucres »</strong> — bien que tous n'aient pas un goût sucré ! Ce sont des <strong>hydrates de carbone</strong>, composés de <strong>C, H, O</strong> avec la formule générale <strong>CₙH₂ₙOₙ</strong>.</p>
+
+<h3>Les 4 types de glucides</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Type</th><th>Définition</th><th>Exemples</th></tr></thead>
+<tbody>
+<tr><td><strong>1. Monosaccharides</strong> (Oses)</td><td>Monomères 3–7 C</td><td>Glucose, fructose, galactose, ribose</td></tr>
+<tr><td><strong>2. Disaccharides</strong> (Diholosides)</td><td>2 oses unis (perte H₂O)</td><td>Saccharose, maltose, lactose</td></tr>
+<tr><td><strong>3. Polysaccharides</strong> (Polyholosides)</td><td>Polymères de nombreux oses</td><td>Amidon, glycogène, cellulose, chitine</td></tr>
+<tr><td><strong>4. Hétérosaccharides</strong> (Hétérosides)</td><td>Glucide + partie non glucidique</td><td>Glycoprotéines, glycolipides</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>La liaison osidique : mécanisme-clé</h3>
+<p>Quand 2 monosaccharides s'unissent, ils forment un disaccharide en <strong>perdant une molécule d'eau (H₂O)</strong>. Cette réaction s'appelle <strong>condensation</strong> ou <strong>déshydratation</strong>.</p>
+<div class="card" style="text-align:center; font-family:var(--font-mono); font-size:16px; background:var(--warn-soft);">
+  <strong>Glucose + Fructose → Saccharose + H₂O</strong>
+</div>
+<p>La réaction inverse (rupture d'une liaison osidique) s'appelle <strong>hydrolyse</strong> : on consomme une H₂O pour casser le lien.</p>
+
+<h3>Les 3 rôles des glucides</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Rôle</th><th>Exemples</th><th>Localisation</th></tr></thead>
+<tbody>
+<tr><td>⚡ <strong>Énergétique</strong></td><td>Glucose → ATP</td><td>Toutes cellules</td></tr>
+<tr><td>📦 <strong>Réserve</strong></td><td>Glycogène / Amidon</td><td>Animal / Végétal</td></tr>
+<tr><td>🏗️ <strong>Structure</strong></td><td>Cellulose / Chitine</td><td>Paroi végétale / Champignons</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="callout callout-info">
+  <div class="callout-title"><span class="icon">💡</span>Chiffres-clés à retenir</div>
+  <ul>
+    <li>1 g de glucide = <strong>4 kcal</strong></li>
+    <li>Glycogène = réserve animale (foie + muscles)</li>
+    <li>Amidon = réserve végétale</li>
+    <li>Cellulose = paroi des végétaux</li>
+    <li>Chitine = paroi des champignons</li>
+  </ul>
+</div>
+
+<h2>2.3 — Les lipides</h2>
+<p>Tous les lipides sont <strong>hydrophobes</strong> (insolubles dans l'eau). 3 types principaux :</p>
+
+<h3>1. Triglycérides — RÉSERVE D'ÉNERGIE</h3>
+<p>Composition : <strong>1 glycérol + 3 acides gras</strong></p>
+<ul class="clean">
+  <li><strong>Saturés</strong> : règne animal, solides à T° ambiante (beurre, suif). Risque athérosclérose en excès.</li>
+  <li><strong>Insaturés</strong> (mono- ou polyinsaturés) : règne végétal et poissons, liquides (huile d'olive, oméga-3).</li>
+</ul>
+<p>Énergétique : <strong>1 g de lipide = 9 kcal</strong> (plus du double des glucides !).</p>
+
+<h3>2. Phospholipides — MEMBRANES CELLULAIRES</h3>
+<p>Composition : <strong>1 glycérol + 2 acides gras + 1 phosphate</strong></p>
+<p>Caractéristique : <strong>amphiphiles</strong> — tête hydrophile + queues hydrophobes. Ils s'organisent en <strong>bicouche phospholipidique</strong> (têtes vers l'eau, queues vers l'intérieur). C'est la base de toutes les membranes cellulaires.</p>
+
+<h3>3. Stéroïdes — HORMONES & cholestérol</h3>
+<p>Structure : <strong>4 cycles carbonés accolés</strong> (3 hexagones + 1 pentagone).</p>
+<p>Le <strong>cholestérol</strong> est le précurseur de toutes les hormones stéroïdes :</p>
+<ul class="clean">
+  <li><strong>Testostérone</strong> — testicule (h. sexuelle masculine)</li>
+  <li><strong>Œstradiol, progestérone</strong> — ovaire (h. sexuelles féminines)</li>
+  <li><strong>Cortisol, aldostérone</strong> — glandes surrénales</li>
+</ul>
+
+<div class="callout callout-warn">
+  <div class="callout-title"><span class="icon">🎯</span>Récap : pourquoi 3 types ?</div>
+  <ul>
+    <li><strong>Triglycérides</strong> → RÉSERVE (stockage d'énergie)</li>
+    <li><strong>Phospholipides</strong> → STRUCTURE (membranes)</li>
+    <li><strong>Stéroïdes</strong> → SIGNALISATION (hormones)</li>
+  </ul>
+</div>
+
+</section>
+
+<!-- SCHEMAS -->
+<section class="panel" id="schemas" role="tabpanel">
+  <h2>Schémas visuels</h2>
+  <p class="lead">3 schémas-clés à mémoriser. Ferme les yeux après chaque visualisation et redessine mentalement.</p>
+
+  <div class="schema">
+    <h3 style="margin-top:0; text-align:center;">1. Les 4 types de glucides</h3>
+    <img src="schema1_glucides.png" alt="Classification des glucides">
+    <p class="schema-caption">MO-DI-PO-HÉ : monosaccharides, disaccharides, polysaccharides, hétérosides</p>
+  </div>
+
+  <div class="schema">
+    <h3 style="margin-top:0; text-align:center;">2. Acides gras saturés vs insaturés + bicouche</h3>
+    <img src="schema2_lipides.png" alt="Acides gras et bicouche">
+    <p class="schema-caption">SAT-PIN : saturés (animal, solide) vs insaturés (plante, liquide)</p>
+  </div>
+
+  <div class="schema">
+    <h3 style="margin-top:0; text-align:center;">3. Les 3 types de lipides</h3>
+    <img src="schema3_3lipides.png" alt="3 types de lipides">
+    <p class="schema-caption">TPS : Triglycérides (réserve), Phospholipides (membranes), Stéroïdes (hormones)</p>
+  </div>
+</section>
+
+<!-- MNÉMOS -->
+<section class="panel" id="mnemos" role="tabpanel">
+  <h2>Astuces mnémotechniques</h2>
+  <p class="lead">5 mnémos puissants pour J2. Réécris-les chaque matin pendant 1 semaine.</p>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 1 — Les 4 types de glucides</div>
+    <div class="formula">MO-DI-PO-HÉ</div>
+    <div class="detail"><strong>MO</strong>nosaccharides · <strong>DI</strong>saccharides · <strong>PO</strong>lysaccharides · <strong>HÉ</strong>térosides</div>
+  </div>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 2 — Les 3 rôles des glucides</div>
+    <div class="formula">ERS</div>
+    <div class="detail"><strong>É</strong>nergie (glucose→ATP) · <strong>R</strong>éserve (glycogène, amidon) · <strong>S</strong>tructure (cellulose, chitine)</div>
+  </div>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 3 — Acides gras</div>
+    <div class="formula">SAT-PIN</div>
+    <div class="detail"><strong>SAT</strong> = Solide, Animal, Terrible (santé)<br><strong>PIN</strong> = Plante, Insaturé, Nutritif</div>
+  </div>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 4 — Les 3 types de lipides</div>
+    <div class="formula">TPS</div>
+    <div class="detail"><strong>T</strong>riglycérides (réserve) · <strong>P</strong>hospholipides (membranes) · <strong>S</strong>téroïdes (hormones)</div>
+  </div>
+
+  <div class="mnemo-big">
+    <div class="label">Mnémo 5 — Stockage glucidique</div>
+    <div class="formula">GLY-AMI</div>
+    <div class="detail"><strong>GLY</strong>cogène = Animal · <strong>AMI</strong>don = Végétal</div>
+  </div>
+</section>
+
+<!-- FLASHCARDS -->
+<section class="panel" id="flashcards" role="tabpanel">
+  <h2>Flashcards interactives</h2>
+  <p class="lead">Clique sur une carte pour révéler la réponse.</p>
+  <div class="flashcard-grid" id="flashcardGrid"></div>
+</section>
+
+<!-- PLAN -->
+<section class="panel" id="plan" role="tabpanel">
+  <h2>Plan de ta journée — méthode 3R</h2>
+  <p class="lead">Glucides + Lipides : c'est <strong>dense en chiffres et mnémos</strong>. Privilégie la mémorisation active.</p>
+
+  <div class="blocs">
+    <div class="bloc bloc-a">
+      <div class="bloc-time">2 heures</div>
+      <h3>Bloc A — Découverte</h3>
+      <ul>
+        <li>Lire le cours en entier</li>
+        <li>Étudier les 3 schémas (15 min)</li>
+        <li>Noter les 5 mnémos au cahier</li>
+        <li>Regarder 1 vidéo YouTube</li>
+      </ul>
+    </div>
+    <div class="bloc bloc-b">
+      <div class="bloc-time">1h30</div>
+      <h3>Bloc B — Mémorisation</h3>
+      <ul>
+        <li>Importer les 27 flashcards</li>
+        <li>2 passes complètes Anki</li>
+        <li>Réécrire MO-DI-PO-HÉ, SAT-PIN, TPS</li>
+        <li>Réciter à voix haute</li>
+      </ul>
+    </div>
+    <div class="bloc bloc-c">
+      <div class="bloc-time">1–2 heures</div>
+      <h3>Bloc C — Application</h3>
+      <ul>
+        <li>15 QCM sans cours (chrono 20 min)</li>
+        <li>Corriger avec corrigé détaillé</li>
+        <li>Noter les pièges</li>
+        <li>Refaire les ratés</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout callout-danger">
+    <div class="callout-title"><span class="icon">⚡</span>Stratégie ARES (-0,33)</div>
+    <ul>
+      <li>Hésitation pure → ne réponds pas</li>
+      <li>Élimination de 2 propositions → réponds</li>
+      <li>Méfie-toi de « toujours, jamais, obligatoirement »</li>
+    </ul>
+  </div>
+
+  <div class="callout callout-info">
+    <div class="callout-title"><span class="icon">📺</span>Vidéos YouTube recommandées</div>
+    <ul>
+      <li><strong>Khan Academy FR</strong> — Glucides et lipides (12 min) — <a href="https://www.youtube.com/watch?v=8-HBxbpfnzM" target="_blank">Voir</a></li>
+      <li><strong>Biochimie Facile</strong> — Les Oses (15 min) — <a href="https://www.youtube.com/watch?v=CikfyS0My00" target="_blank">Voir</a></li>
+      <li><strong>BIBA SVT</strong> — Lipides membranaires (10 min) — <a href="https://www.youtube.com/watch?v=t9J4ACWTXk0" target="_blank">Voir</a></li>
+    </ul>
+  </div>
+
+  <div style="text-align:center; margin-top:40px;">
+    <a href="J2_QCM_Interactif.html" style="display:inline-block; padding:14px 28px; background:var(--warn); color:white; text-decoration:none; border-radius:var(--radius-sm); font-weight:600;">Lancer le QCM J2 →</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  J2 — Glucides & Lipides · Module A · ARES 2026 · <a href="Index.html" style="color:var(--primary);">Retour au tableau de bord</a>
+</footer>
+
+<script>
+const tabBtns = document.querySelectorAll('.tab-btn');
+const panels = document.querySelectorAll('.panel');
+tabBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const target = btn.dataset.tab;
+    tabBtns.forEach(b => b.classList.toggle('active', b === btn));
+    panels.forEach(p => p.classList.toggle('active', p.id === target));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+
+const flashcards = [
+  ["Définition d'un glucide", "Macromolécule organique CₙH₂ₙOₙ - C, H, O - hydrate de carbone"],
+  ["Les 4 types de glucides", "Monosaccharides · Disaccharides · Polysaccharides · Hétérosaccharides"],
+  ["Mnémo des 4 types de glucides", "MO-DI-PO-HÉ"],
+  ["Définition d'un monosaccharide", "Monomère glucidique de 3 à 7 carbones (glucose, fructose, ribose)"],
+  ["Disaccharide = ?", "Union de 2 monosaccharides avec PERTE d'1 H₂O (saccharose, maltose, lactose)"],
+  ["3 polysaccharides à connaître", "Amidon (végétal réserve) · Glycogène (animal réserve) · Cellulose (végétal structure)"],
+  ["Formule générale d'un glucide", "CₙH₂ₙOₙ"],
+  ["Réaction d'union de 2 oses", "Condensation/déshydratation - libère H₂O - liaison osidique"],
+  ["Hydrolyse d'une liaison osidique", "Rupture - consomme 1 H₂O"],
+  ["Énergie d'1 g de glucide", "4 kcal"],
+  ["Énergie d'1 g de lipide", "9 kcal (plus du double des glucides)"],
+  ["Caractéristique commune des lipides", "Hydrophobes (insolubles dans l'eau)"],
+  ["Les 3 types de lipides (TPS)", "Triglycérides · Phospholipides · Stéroïdes"],
+  ["Composition d'un triglycéride", "1 glycérol + 3 acides gras"],
+  ["Composition d'un phospholipide", "1 glycérol + 2 acides gras + 1 phosphate"],
+  ["Stéroïdes : structure de base", "4 cycles carbonés accolés (3 hexagones + 1 pentagone)"],
+  ["Différence saturé vs insaturé", "Saturé = aucune double liaison ; Insaturé = au moins 1 C=C"],
+  ["Acide gras saturé : caractéristiques", "Solide à T° ambiante · Animal · Risque athérosclérose"],
+  ["Acide gras insaturé : caractéristiques", "Liquide à T° ambiante · Plantes/poissons · Bons pour la santé"],
+  ["Rôle des phospholipides", "Constituants des membranes cellulaires (bicouche)"],
+  ["Pourquoi bicouche phospholipidique ?", "Amphiphiles : tête hydrophile + queues hydrophobes"],
+  ["Précurseur des hormones stéroïdes", "Cholestérol"],
+  ["3 hormones stéroïdes féminines/glandes", "Œstradiol · Progestérone · Cortisol/aldostérone (surrénales)"],
+  ["3 rôles des glucides (ERS)", "Énergie · Réserve · Structure"],
+  ["3 rôles des lipides", "Réserve énergétique · Construction membranes · Hormones"],
+  ["Glycogène vs amidon", "GLY = Animal · AMI = Végétal"],
+  ["Cellulose vs chitine", "Cellulose = paroi végétale ; Chitine = paroi champignons"]
+];
+
+const grid = document.getElementById('flashcardGrid');
+flashcards.forEach(([front, back]) => {
+  const card = document.createElement('div');
+  card.className = 'flashcard';
+  card.innerHTML = `<div class="flashcard-inner"><div class="flashcard-face flashcard-front"><span class="flashcard-hint">Clic</span>${front}</div><div class="flashcard-face flashcard-back">${back}</div></div>`;
+  card.addEventListener('click', () => card.classList.toggle('flipped'));
+  grid.appendChild(card);
+});
+</script>
+
+</body>
+</html>

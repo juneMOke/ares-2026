@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B2 · Configuration électronique &amp; électrons de valence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..900,0..100&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAF6F0;--bg-card:#F4EEE3;--bg-elevated:#FFFCF7;--bg-warm:#EFE6D6;
+  --ink:#1A1612;--ink-soft:#3D3833;--ink-muted:#7A736B;--ink-faint:#B5AEA4;
+  --accent:#1B3A4B;--accent-soft:#2D5366;--accent-tint:#E0E8EC;
+  --warn:#B14E3A;--warn-soft:#D17A66;--warn-tint:#F5E2DC;
+  --valid:#4F6E55;--valid-soft:#7A9180;--valid-tint:#E3EBE2;
+  --gold:#A68B3F;--gold-tint:#F2E9CC;--crit:#8B2F1E;--crit-tint:#F0D8D2;
+  --rule:rgba(26,22,18,0.10);--rule-soft:rgba(26,22,18,0.05);
+  --shadow:0 1px 2px rgba(26,22,18,0.04),0 4px 16px rgba(26,22,18,0.04);
+  --shadow-lg:0 4px 12px rgba(26,22,18,0.06),0 24px 48px rgba(26,22,18,0.08);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:'IBM Plex Sans',system-ui,sans-serif;line-height:1.6;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  background-image:radial-gradient(circle at 18% 8%,rgba(27,58,75,0.04) 0%,transparent 50%),radial-gradient(circle at 85% 92%,rgba(177,78,58,0.03) 0%,transparent 50%);
+  min-height:100vh;padding-bottom:4rem;
+}
+.container{max-width:920px;margin:0 auto;padding:0 clamp(1.1rem,4vw,2.5rem)}
+.display{font-family:'Fraunces',Georgia,serif;font-weight:400;font-variation-settings:"opsz" 96;letter-spacing:-0.02em;color:var(--ink);line-height:1.08}
+h2.sec{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:clamp(1.5rem,3vw,2rem);letter-spacing:-0.015em;color:var(--ink);margin:2.6rem 0 1rem;line-height:1.15}
+h3.sub{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:1.22rem;color:var(--accent);margin:1.8rem 0 .7rem}
+h4.mini{font-family:'IBM Plex Sans';font-weight:600;font-size:1rem;color:var(--ink);margin:1.1rem 0 .4rem}
+.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:.72rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-muted)}
+p{margin-bottom:1rem;color:var(--ink-soft)}
+strong{color:var(--ink);font-weight:600}
+em{color:var(--accent-soft);font-style:italic}
+.mono{font-family:'IBM Plex Mono',monospace;font-size:.86em;background:var(--bg-warm);padding:.08em .38em;border-radius:3px;color:var(--accent)}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+sub,sup{font-size:.72em}
+
+.chead{position:sticky;top:0;z-index:60;background:rgba(250,246,240,0.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--rule)}
+.chead-inner{max-width:920px;margin:0 auto;padding:.85rem clamp(1.1rem,4vw,2.5rem);display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.chead-back{font-family:'IBM Plex Mono',monospace;font-size:.74rem;letter-spacing:.08em;color:var(--ink-muted);white-space:nowrap}
+.chead-title{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:1.05rem;color:var(--ink);flex:1;min-width:160px;line-height:1.2}
+.chead-title b{color:var(--accent);font-weight:600}
+.badge{font-family:'IBM Plex Mono',monospace;font-size:.66rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:.32rem .6rem;border-radius:4px;white-space:nowrap}
+.badge-crit{background:var(--crit);color:#FAF6F0}.badge-warn{background:var(--warn);color:#FAF6F0}.badge-gold{background:var(--gold);color:#FAF6F0}
+
+.tabs{position:sticky;top:53px;z-index:55;background:rgba(250,246,240,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--rule);overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tabs-inner{max-width:920px;margin:0 auto;padding:0 clamp(1.1rem,4vw,2.5rem);display:flex;gap:.2rem}
+.tab{appearance:none;background:none;border:none;cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:.74rem;letter-spacing:.05em;color:var(--ink-muted);padding:.85rem .7rem;border-bottom:2px solid transparent;white-space:nowrap;transition:color .15s,border-color .15s}
+.tab:hover{color:var(--ink)}
+.tab.active{color:var(--accent);border-bottom-color:var(--accent);font-weight:500}
+.tab .tnum{color:var(--ink-faint);margin-right:.3rem}.tab.active .tnum{color:var(--accent-soft)}
+
+.panel{display:none;animation:fade .35s ease both;padding-top:1.6rem}
+.panel.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.lede{font-family:'Fraunces',Georgia,serif;font-weight:300;font-size:1.18rem;line-height:1.5;color:var(--ink-soft);margin-bottom:1.4rem}
+
+.formula{background:var(--ink);color:#E8E2D6;border-radius:10px;padding:1.3rem 1.5rem;margin:1.4rem 0;box-shadow:var(--shadow-lg);position:relative;overflow:hidden}
+.formula::before{content:"";position:absolute;top:0;left:0;width:70px;height:70px;background:linear-gradient(135deg,var(--accent) 0%,transparent 70%);opacity:.35}
+.formula-label{font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:.6rem}
+.formula-eq{font-family:'IBM Plex Mono',monospace;font-size:1.25rem;font-weight:500;color:#FAF6F0;line-height:1.55;letter-spacing:.01em}
+.formula-eq .v{color:var(--warn-soft)}
+.formula-units{font-family:'IBM Plex Mono',monospace;font-size:.82rem;color:#B9B2A4;margin-top:.7rem;line-height:1.7;border-top:1px solid rgba(232,226,214,.15);padding-top:.7rem}
+.formula-units b{color:#F2E9CC;font-weight:500}
+
+.callout{border-radius:0 8px 8px 0;padding:1rem 1.3rem;margin:1.3rem 0}
+.callout p{margin:0;font-size:.95rem}.callout p+p{margin-top:.5rem}
+.c-accent{background:var(--accent-tint);border-left:4px solid var(--accent)}.c-accent p{color:var(--accent-soft)}.c-accent strong{color:var(--accent)}
+.c-warn{background:var(--warn-tint);border-left:4px solid var(--warn)}.c-warn p{color:var(--ink-soft)}.c-warn strong{color:var(--warn)}
+.c-valid{background:var(--valid-tint);border-left:4px solid var(--valid)}.c-valid p{color:var(--ink-soft)}.c-valid strong{color:var(--valid)}
+.c-gold{background:var(--gold-tint);border-left:4px solid var(--gold)}.c-gold p{color:var(--ink-soft)}.c-gold strong{color:#8a702f}
+
+.table-wrap{overflow-x:auto;margin:1.4rem 0;border-radius:8px;background:var(--bg-elevated);border:1px solid var(--rule);box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+thead{background:var(--accent);color:#FAF6F0}
+th{padding:.75rem .9rem;text-align:left;font-family:'IBM Plex Mono',monospace;font-size:.68rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+td{padding:.7rem .9rem;border-bottom:1px solid var(--rule-soft);color:var(--ink-soft);vertical-align:top}
+tbody tr:last-child td{border-bottom:none}tbody tr:hover{background:var(--bg-warm)}
+td.num{font-family:'IBM Plex Mono',monospace;color:var(--accent);font-variant-numeric:tabular-nums}
+.tcap{font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:.5rem}
+
+ul.clean{list-style:none;padding:0;margin:1rem 0}
+ul.clean li{position:relative;padding-left:1.4rem;margin-bottom:.5rem;color:var(--ink-soft)}
+ul.clean li::before{content:"";position:absolute;left:0;top:.65em;width:.5rem;height:1px;background:var(--accent)}
+
+.ex{background:var(--bg-elevated);border:1px solid var(--rule);border-radius:10px;padding:1.4rem 1.5rem;margin-bottom:1.3rem;box-shadow:var(--shadow)}
+.ex-head{display:flex;align-items:baseline;gap:.8rem;margin-bottom:.6rem;flex-wrap:wrap}
+.ex-num{font-family:'Fraunces',Georgia,serif;font-weight:300;font-size:1.6rem;color:var(--accent);line-height:1;font-feature-settings:"lnum" 1}
+.ex-title{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:1.08rem;color:var(--ink);flex:1;min-width:160px}
+.ex-tag{font-family:'IBM Plex Mono',monospace;font-size:.66rem;color:#FAF6F0;background:var(--accent-soft);padding:.2rem .5rem;border-radius:3px;white-space:nowrap}
+.ex-q{color:var(--ink);font-weight:500;margin-bottom:.7rem}
+.ex-sol{background:var(--bg-warm);border-radius:6px;padding:.9rem 1.1rem;font-size:.93rem}
+.ex-sol .step{font-family:'IBM Plex Mono',monospace;font-size:.85rem;color:var(--ink-soft);line-height:1.9;white-space:pre-wrap}
+.ex-res{margin-top:.7rem;font-weight:600;color:var(--valid);font-size:.98rem}
+
+.exo{background:var(--bg-elevated);border:1px solid var(--rule);border-radius:10px;margin-bottom:1rem;box-shadow:var(--shadow);overflow:hidden}
+.exo-q{padding:1.1rem 1.3rem;display:flex;gap:.8rem;align-items:baseline}
+.exo-n{font-family:'IBM Plex Mono',monospace;font-weight:500;color:var(--accent);font-size:.9rem;white-space:nowrap}
+.exo-q p{margin:0;color:var(--ink)}
+details{border-top:1px solid var(--rule)}
+details summary{cursor:pointer;list-style:none;padding:.75rem 1.3rem;font-family:'IBM Plex Mono',monospace;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);background:var(--accent-tint);transition:background .15s}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▸ ";color:var(--accent-soft)}
+details[open] summary::before{content:"▾ "}
+details summary:hover{background:#d3e0e6}
+.exo-sol{padding:1.1rem 1.3rem;font-size:.93rem}
+.exo-sol .step{font-family:'IBM Plex Mono',monospace;font-size:.84rem;color:var(--ink-soft);line-height:1.85;white-space:pre-wrap;margin-bottom:.5rem}
+.exo-sol .ans{font-weight:600;color:var(--valid)}
+
+.qcm-bar{position:sticky;top:97px;z-index:40;background:var(--bg-elevated);border:1px solid var(--rule);border-radius:8px;padding:.7rem 1.1rem;margin-bottom:1.4rem;display:flex;justify-content:space-between;align-items:center;box-shadow:var(--shadow);font-family:'IBM Plex Mono',monospace;font-size:.82rem;color:var(--ink-muted)}
+.qcm-bar b{color:var(--accent);font-size:1rem}
+.qcm{background:var(--bg-elevated);border:1px solid var(--rule);border-radius:10px;padding:1.3rem 1.4rem;margin-bottom:1.2rem;box-shadow:var(--shadow)}
+.qcm-tag{font-family:'IBM Plex Mono',monospace;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:.6rem}
+.qcm-stem{color:var(--ink);font-weight:500;margin-bottom:.9rem}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);border:1px solid var(--rule);border-radius:7px;padding:.7rem .9rem;margin-bottom:.55rem;cursor:pointer;font-family:'IBM Plex Sans';font-size:.93rem;color:var(--ink-soft);transition:all .15s}
+.opt:hover:not(:disabled){border-color:var(--accent);background:var(--accent-tint)}
+.opt:disabled{cursor:default}
+.opt .ol{font-family:'IBM Plex Mono',monospace;font-weight:500;color:var(--accent);margin-right:.5rem}
+.opt.correct{background:var(--valid-tint);border-color:var(--valid);color:var(--ink)}.opt.correct .ol{color:var(--valid)}
+.opt.wrong{background:var(--warn-tint);border-color:var(--warn);color:var(--ink)}.opt.wrong .ol{color:var(--warn)}
+.qcm-explain{display:none;margin-top:.8rem;padding:.9rem 1.1rem;background:var(--bg-warm);border-left:3px solid var(--accent);border-radius:0 6px 6px 0;font-size:.9rem;color:var(--ink-soft)}
+.qcm-explain.show{display:block}.qcm-explain b{color:var(--accent)}
+
+.tip{background:var(--bg-elevated);border:1px solid var(--rule);border-left:4px solid var(--gold);border-radius:0 10px 10px 0;padding:1.2rem 1.4rem;margin-bottom:1.1rem;box-shadow:var(--shadow)}
+.tip-h{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:1.05rem;color:var(--ink);margin-bottom:.5rem;display:flex;align-items:center;gap:.55rem}
+.tip-ico{display:inline-flex;align-items:center;justify-content:center;width:1.7rem;height:1.7rem;background:var(--gold-tint);color:#8a702f;border-radius:50%;font-size:.95rem;flex:none}
+.tip p{margin-bottom:.4rem;font-size:.94rem}
+.tip .mono-block{font-family:'IBM Plex Mono',monospace;font-size:.85rem;background:var(--bg-warm);border-radius:6px;padding:.7rem .9rem;color:var(--ink-soft);line-height:1.8;white-space:pre-wrap;margin-top:.5rem}
+
+.footer-nav{margin-top:3rem;padding-top:1.6rem;border-top:1px solid var(--rule);display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.footer-nav a{font-family:'IBM Plex Mono',monospace;font-size:.78rem;letter-spacing:.05em}
+
+
+/* Lewis cards (ajout B2) */
+.lewis{display:flex;flex-wrap:wrap;gap:1rem;margin:1.2rem 0}
+.lewis-card{flex:1;min-width:150px;background:var(--bg-elevated);border:1px solid var(--rule);border-radius:8px;padding:1rem 1.1rem;text-align:center;box-shadow:var(--shadow)}
+.lewis-formula{font-family:'IBM Plex Mono',monospace;font-size:1.5rem;color:var(--ink);letter-spacing:.05em;margin:.4rem 0}
+.lewis-name{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-muted)}
+.lewis-formula .lp{color:var(--warn);font-weight:700}
+.lewis-sub{font-size:.82rem;color:var(--ink-soft);margin-top:.35rem}
+
+@media print{.tabs,.chead,.qcm-bar{position:static}.panel{display:block!important}.tab{display:none}}
+</style>
+</head>
+<body>
+<style>
+.ares-nav{position:static;background:#FFFCF7;border-bottom:1px solid rgba(26,22,18,0.10);font-family:'IBM Plex Sans',system-ui,sans-serif;}
+.ares-nav-inner{max-width:1080px;margin:0 auto;padding:9px clamp(1rem,4vw,2rem);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+.ares-nav-home{font-weight:600;font-size:14.5px;color:#1A1612;text-decoration:none;letter-spacing:-0.01em;display:flex;align-items:center;gap:7px;}
+.ares-nav-links{display:flex;gap:3px;flex-wrap:wrap;align-items:center;}
+.ares-nav-links .sep{color:#B5AEA4;font-size:12px;padding:0 3px;}
+.ares-nav-links a{font-size:13px;font-weight:600;color:#3D3833;text-decoration:none;padding:5px 11px;border-radius:999px;transition:background .15s ease,color .15s ease;line-height:1.1;}
+.ares-nav-links a:hover{background:#EFE6D6;color:#1A1612;}
+.ares-nav-links a.active{background:#1B3A4B;color:#FFFCF7;}
+.ares-nav-links a.ares-home-link{color:#1B3A4B;}
+@media (max-width:640px){.ares-nav-inner{padding:8px 14px;gap:8px;}.ares-nav-home{font-size:13.5px;}.ares-nav-links a{padding:5px 9px;font-size:12.5px;}}
+</style>
+
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="../index.html">⚗️ Chimie · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <span class="sep">·</span>
+    <a class="ares-home-link" href="../index.html">Accueil</a>
+    <span class="sep">·</span>
+    <a href="../Module%20A/Module_A_index.html" title="Module A — Fondamentaux & grandeurs">A</a>
+    <a href="Module_B_index.html" class="active" title="Module B — Structure de la matière">B</a>
+    <a href="../Module%20C/Module_C_index.html" title="Module C — États de la matière & gaz">C</a>
+    <a href="../Module%20D/Module_D_index.html" title="Module D — Solutions & électrolytes">D</a>
+    <a href="../Module%20E/Module_E_index.html" title="Module E — Nomenclature & fonctions chimiques">E</a>
+    <a href="../Module%20F/Module_F_index.html" title="Module F — Réaction chimique — aspect qualitatif">F</a>
+    <a href="../Module%20G/Module_G_index.html" title="Module G — Réaction chimique — aspect quantitatif">G</a>
+    <a href="../Module%20H/module-H-index.html" title="Module H — Équilibre chimique">H</a>
+  </div>
+</div></nav>
+
+
+<header class="chead">
+  <div class="chead-inner">
+    <a class="chead-back" href="Module_B_index.html">← Module B</a>
+    <div class="chead-title">B2 · <b>Configuration électronique</b> &amp; électrons de valence</div>
+    <span class="badge badge-warn">Criticité élevée</span>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="tabs-inner">
+    <button class="tab active" data-p="cours"><span class="tnum">01</span>Cours</button>
+    <button class="tab" data-p="formules"><span class="tnum">02</span>Formules</button>
+    <button class="tab" data-p="exemples"><span class="tnum">03</span>Exemples résolus</button>
+    <button class="tab" data-p="exos"><span class="tnum">04</span>Exercices</button>
+    <button class="tab" data-p="qcm"><span class="tnum">05</span>QCM</button>
+    <button class="tab" data-p="astuces"><span class="tnum">06</span>Astuces &amp; mnémo</button>
+  </div>
+</nav>
+
+<div class="container">
+
+<!-- ============ 01 COURS ============ -->
+<section class="panel active" id="cours">
+  <div class="eyebrow">Module B · Chapitre 2 · Cours</div>
+  <h1 class="display" style="font-size:clamp(2rem,5vw,3rem);margin:.4rem 0 1rem">Configuration électronique</h1>
+  <p class="lede">Comment les électrons se rangent autour du noyau détermine <em>tout</em> le comportement chimique d'un atome : les liaisons qu'il forme, les ions qu'il devient, sa place dans le tableau. Ce chapitre installe l'outil central — la configuration électronique — et lève le piège-vedette des annales : <em>valence</em> ≠ <em>électrons de valence</em>.</p>
+
+  <div class="callout c-accent"><p><strong>Objectif concours.</strong> Le tableau périodique est fourni : tu dois pouvoir lire instantanément le <strong>nombre d'électrons de valence</strong> d'un élément du groupe principal, en déduire l'<strong>ion</strong> qu'il forme (octet) et ne jamais confondre cette grandeur avec la <strong>valence</strong> (nombre de liaisons).</p></div>
+
+  <h2 class="sec">1. Le cortège électronique : couches et sous-couches</h2>
+  <p>Les électrons ne tournent pas n'importe où : ils occupent des <strong>niveaux d'énergie</strong> appelés <strong>couches</strong>, numérotées par l'entier <span class="mono">n</span> (n = 1, 2, 3…), parfois nommées K, L, M, N. Plus n est grand, plus la couche est éloignée du noyau et énergétique.</p>
+
+  <div class="formula">
+    <div class="formula-label">Capacité maximale d'une couche</div>
+    <div class="formula-eq">N<sub>max</sub>(n) = 2 n²</div>
+    <div class="formula-units">n = 1 (K) → 2 e⁻ · n = 2 (L) → 8 e⁻ · n = 3 (M) → 18 e⁻ · n = 4 (N) → 32 e⁻</div>
+  </div>
+
+  <p>Chaque couche se subdivise en <strong>sous-couches</strong> (ou orbitales) notées <strong>s, p, d, f</strong>, de capacités fixes :</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Sous-couche</th><th>s</th><th>p</th><th>d</th><th>f</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Nb d'orbitales</strong></td><td class="num">1</td><td class="num">3</td><td class="num">5</td><td class="num">7</td></tr>
+        <tr><td><strong>e⁻ maximum</strong></td><td class="num">2</td><td class="num">6</td><td class="num">10</td><td class="num">14</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>La couche n contient n sous-couches : n=1 → 1s ; n=2 → 2s 2p ; n=3 → 3s 3p 3d ; n=4 → 4s 4p 4d 4f.</p>
+
+  <h2 class="sec">2. L'ordre de remplissage : règle de Klechkowski</h2>
+  <p>Les électrons remplissent <strong>d'abord les sous-couches de plus basse énergie</strong>. L'ordre n'est pas simplement 1, 2, 3… : il suit la règle de Klechkowski (énergie croissante = <span class="mono">n + ℓ</span> croissant, et à égalité, n le plus petit d'abord).</p>
+
+  <div class="formula">
+    <div class="formula-label">Ordre de remplissage (Klechkowski)</div>
+    <div class="formula-eq" style="font-size:1.05rem">1s → 2s → 2p → 3s → 3p → <span class="v">4s</span> → 3d → 4p → 5s → 4d → 5p → 6s …</div>
+    <div class="formula-units"><b>Inversion-clé :</b> 4s se remplit AVANT 3d (et 5s avant 4d). C'est l'erreur la plus piégée.</div>
+  </div>
+
+  <p>Moyen mnémotechnique (diagonales) — on écrit les sous-couches en lignes et on suit les flèches en diagonale :</p>
+  <div class="ex-sol" style="background:var(--bg-warm)"><div class="ex-sol step" style="font-family:'IBM Plex Mono',monospace;font-size:.85rem;line-height:1.9;white-space:pre-wrap;color:var(--ink-soft)">1s
+2s  2p
+3s  3p  3d
+4s  4p  4d  4f
+5s  5p  5d  5f
+↳ on lit les diagonales de bas-gauche vers haut-droite :
+  1s · 2s · 2p,3s · 3p,4s · 3d,4p,5s · …</div></div>
+
+  <h2 class="sec">3. Écrire une configuration électronique</h2>
+  <p>On place les électrons (autant que Z pour un atome neutre) dans l'ordre de Klechkowski, en indiquant le nombre d'électrons en exposant.</p>
+  <div class="table-wrap">
+    <div class="tcap" style="padding:.7rem .9rem 0">Exemples (état fondamental)</div>
+    <table>
+      <thead><tr><th>Atome</th><th>Z</th><th>Configuration complète</th><th>Condensée</th></tr></thead>
+      <tbody>
+        <tr><td>H</td><td class="num">1</td><td class="num">1s¹</td><td class="num">1s¹</td></tr>
+        <tr><td>C</td><td class="num">6</td><td class="num">1s² 2s² 2p²</td><td class="num">[He] 2s² 2p²</td></tr>
+        <tr><td>Na</td><td class="num">11</td><td class="num">1s² 2s² 2p⁶ 3s¹</td><td class="num">[Ne] 3s¹</td></tr>
+        <tr><td>Cl</td><td class="num">17</td><td class="num">1s² 2s² 2p⁶ 3s² 3p⁵</td><td class="num">[Ne] 3s² 3p⁵</td></tr>
+        <tr><td>Ca</td><td class="num">20</td><td class="num">1s² 2s² 2p⁶ 3s² 3p⁶ 4s²</td><td class="num">[Ar] 4s²</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>La <strong>notation condensée</strong> remplace les couches internes pleines par le symbole du gaz noble précédent, entre crochets. Pratique et exigée pour aller vite.</p>
+
+  <h2 class="sec">4. Couche de valence &amp; électrons de valence</h2>
+  <p>La <strong>couche de valence</strong> est la dernière couche occupée — celle de plus grand n. Les électrons qui s'y trouvent sont les <strong>électrons de valence</strong> : ce sont eux qui participent aux liaisons et qui dictent les propriétés chimiques.</p>
+  <ul class="clean">
+    <li>Cl : [Ne] <strong>3s² 3p⁵</strong> → couche de valence n = 3 → <strong>7 électrons de valence</strong>.</li>
+    <li>Ca : [Ar] <strong>4s²</strong> → couche de valence n = 4 → <strong>2 électrons de valence</strong>.</li>
+  </ul>
+
+  <div class="callout c-valid"><p><strong>Raccourci d'or (groupe principal).</strong> Pour les colonnes principales, le <strong>nombre d'électrons de valence se lit directement dans le numéro de groupe</strong> : groupe 1 → 1, groupe 2 → 2, groupe 13 → 3, groupe 14 → 4, …, groupe 17 → 7, groupe 18 → 8 (He = 2). Avec le tableau fourni, c'est immédiat.</p></div>
+
+  <p>Les électrons des couches internes pleines sont les <strong>électrons de cœur</strong> (peu impliqués chimiquement). Na = [Ne]3s¹ → 1 électron de valence, 10 électrons de cœur.</p>
+
+  <h2 class="sec">5. Le modèle de Bohr &amp; la représentation de Lewis <span style="font-size:.7em;color:var(--valid)">★ niveau du cours officiel</span></h2>
+  <div class="callout c-accent"><p><strong>À savoir pour le concours.</strong> Le cours préparatoire s'appuie sur le <strong>modèle de Bohr</strong> (couches K, L, M…) et la <strong>représentation de Lewis</strong>. Les sous-couches s/p/d et la règle de Klechkowski des sections précédentes sont un <em>complément</em> (programme de Bac 1) : maîtrise d'abord ce qui suit, qui suffit pour l'épreuve.</p></div>
+
+  <p>Selon Bohr (1913), les électrons occupent des <strong>couches</strong> d'énergie quantifiées, nommées <strong>K (n=1), L (n=2), M (n=3), N (n=4)</strong>, de capacité <span class="mono">2n²</span> (soit 2, 8, 18, 32). On remplit de l'intérieur vers l'extérieur. Ce modèle décrit correctement les <strong>18 premiers éléments</strong> (jusqu'à l'argon) — l'essentiel du concours.</p>
+  <div class="table-wrap">
+    <div class="tcap" style="padding:.7rem .9rem 0">Remplissage en couches (modèle de Bohr)</div>
+    <table>
+      <thead><tr><th>Atome</th><th>Z</th><th>K</th><th>L</th><th>M</th><th>e⁻ de valence</th></tr></thead>
+      <tbody>
+        <tr><td>H</td><td class="num">1</td><td class="num">1</td><td>—</td><td>—</td><td class="num">1</td></tr>
+        <tr><td>C</td><td class="num">6</td><td class="num">2</td><td class="num">4</td><td>—</td><td class="num">4</td></tr>
+        <tr><td>O</td><td class="num">8</td><td class="num">2</td><td class="num">6</td><td>—</td><td class="num">6</td></tr>
+        <tr><td>Na</td><td class="num">11</td><td class="num">2</td><td class="num">8</td><td class="num">1</td><td class="num">1</td></tr>
+        <tr><td>Cl</td><td class="num">17</td><td class="num">2</td><td class="num">8</td><td class="num">7</td><td class="num">7</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4 class="mini">La représentation de Lewis</h4>
+  <p>La <strong>structure de Lewis</strong> schématise uniquement la <strong>couche de valence</strong> (les électrons externes) autour du symbole de l'élément, sous forme de <strong>points</strong> (électrons célibataires) et de <strong>tirets ou paires</strong> (doublets). On place les électrons de valence sur les quatre côtés du symbole, un par un d'abord, puis on les apparie.</p>
+  <div class="lewis">
+    <div class="lewis-card"><div class="lewis-name">1 e⁻ valence</div><div class="lewis-formula">H<span class="lp">•</span></div><div class="lewis-sub">hydrogène (groupe 1)</div></div>
+    <div class="lewis-card"><div class="lewis-name">4 e⁻ valence</div><div class="lewis-formula"><span class="lp">•</span>C<span class="lp">•</span></div><div class="lewis-sub">carbone : 4 célibataires</div></div>
+    <div class="lewis-card"><div class="lewis-name">6 e⁻ valence</div><div class="lewis-formula"><span class="lp">:</span>O<span class="lp">:</span></div><div class="lewis-sub">oxygène : 2 paires + 2 célib.</div></div>
+  </div>
+  <div class="callout c-gold"><p><strong>Pourquoi Lewis est utile.</strong> Le nombre d'électrons <em>célibataires</em> dans la structure de Lewis annonce directement la <strong>valence</strong> (nombre de liaisons) : C en a 4, N 3, O 2, H 1. C'est le pont vers le chapitre B4 (liaisons) et la base des formules de structure plane.</p></div>
+
+  <h2 class="sec">6. Règle du duet et de l'octet</h2>
+  <p>Les atomes tendent à acquérir la configuration <strong>stable d'un gaz noble</strong> : couche de valence saturée. C'est la règle de l'<strong>octet</strong> (8 électrons de valence) — et la règle du <strong>duet</strong> (2 électrons) pour H, He, Li, Be qui visent la structure de l'hélium.</p>
+
+  <div class="formula">
+    <div class="formula-label">Stabilité &amp; formation des ions</div>
+    <div class="formula-eq">viser 8 e⁻ de valence (ou 2 : duet)</div>
+    <div class="formula-units"><b>Métaux</b> (peu d'e⁻ de valence) → en <b>perdent</b> → cations.<br><b>Non-métaux</b> (presque l'octet) → en <b>gagnent</b> → anions.</div>
+  </div>
+
+  <p>D'où la prévision de la charge ionique :</p>
+  <ul class="clean">
+    <li>Na (1 e⁻ val) perd 1 e⁻ → <strong>Na⁺</strong> (structure de Ne).</li>
+    <li>Mg (2) → <strong>Mg²⁺</strong> · Al (3) → <strong>Al³⁺</strong>.</li>
+    <li>O (6) gagne 2 → <strong>O²⁻</strong> · Cl (7) gagne 1 → <strong>Cl⁻</strong>.</li>
+  </ul>
+  <div class="callout c-gold"><p><strong>Lien B1.</strong> Na⁺, Mg²⁺, F⁻, O²⁻ finissent tous avec 10 électrons (structure du néon) : ils sont <em>isoélectroniques</em>. La règle de l'octet explique <em>pourquoi</em> ces charges-là et pas d'autres.</p></div>
+
+  <h2 class="sec">7. ⚠ Valence ≠ électrons de valence</h2>
+  <div class="callout c-warn"><p><strong>Le piège n°1 du chapitre</strong> (déjà tombé). Deux mots proches, deux grandeurs distinctes :</p>
+  <p><strong>Électrons de valence</strong> = combien d'électrons il y a dans la couche externe.<br><strong>Valence</strong> = combien de <em>liaisons</em> l'atome forme habituellement (= le nombre d'électrons qui lui manquent pour compléter l'octet, pour un non-métal).</p></div>
+
+  <div class="table-wrap">
+    <div class="tcap" style="padding:.7rem .9rem 0">Les deux ne coïncident qu'au carbone</div>
+    <table>
+      <thead><tr><th>Atome</th><th>Groupe</th><th>e⁻ de valence</th><th>Valence (liaisons)</th><th>Exemple</th></tr></thead>
+      <tbody>
+        <tr><td>H</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td>H–H, H₂O</td></tr>
+        <tr><td>C</td><td class="num">14</td><td class="num">4</td><td class="num">4</td><td>CH₄</td></tr>
+        <tr><td>N</td><td class="num">15</td><td class="num">5</td><td class="num">3</td><td>NH₃</td></tr>
+        <tr><td>O</td><td class="num">16</td><td class="num">6</td><td class="num">2</td><td>H₂O</td></tr>
+        <tr><td>F</td><td class="num">17</td><td class="num">7</td><td class="num">1</td><td>HF</td></tr>
+        <tr><td>Ne</td><td class="num">18</td><td class="num">8</td><td class="num">0</td><td>inerte</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Pour les non-métaux : <span class="mono">valence = 8 − (e⁻ de valence)</span>. L'oxygène a 6 e⁻ de valence mais une valence de 2 — il forme 2 liaisons. Confondre les deux est l'erreur classique.</p>
+
+  <h2 class="sec">8. Cas des métaux de transition <span style="font-size:.7em;color:var(--ink-muted)">(questions difficiles)</span></h2>
+  <p>À partir du scandium (Z = 21), la sous-couche <strong>3d</strong> se remplit. Comme 4s se remplit avant 3d, on écrit par exemple le fer : Fe (Z = 26) = [Ar] 3d⁶ 4s². Ces éléments ont des valences variables (Fe²⁺ <em>et</em> Fe³⁺). Pour le concours, retiens surtout l'inversion 4s/3d et que ces métaux donnent plusieurs ions possibles ; le détail fin n'est pas le cœur de l'épreuve.</p>
+</section>
+
+<!-- ============ 02 FORMULES ============ -->
+<section class="panel" id="formules">
+  <div class="eyebrow">Module B · Chapitre 2 · Formules &amp; règles</div>
+  <h2 class="sec" style="margin-top:.6rem">Les règles à encadrer</h2>
+  <p class="lede">Ce chapitre est fait de règles plus que de calculs. Les voici, toutes mobilisables de tête.</p>
+
+  <div class="formula">
+    <div class="formula-label">① Capacités</div>
+    <div class="formula-eq">couche : 2n² &nbsp;·&nbsp; s=2 · p=6 · d=10 · f=14</div>
+    <div class="formula-units">Mémo capacités sous-couches : <b>2 – 6 – 10 – 14</b> (on ajoute 4 à chaque fois).</div>
+  </div>
+
+  <div class="formula">
+    <div class="formula-label">② Ordre de remplissage (Klechkowski)</div>
+    <div class="formula-eq" style="font-size:1.02rem">1s · 2s · 2p · 3s · 3p · <span class="v">4s</span> · 3d · 4p · 5s · 4d · 5p · 6s …</div>
+    <div class="formula-units"><b>4s avant 3d</b> · <b>5s avant 4d</b> : ne jamais l'oublier.</div>
+  </div>
+
+  <div class="formula">
+    <div class="formula-label">③ Électrons de valence (groupe principal)</div>
+    <div class="formula-eq">e⁻ valence = chiffre du groupe</div>
+    <div class="formula-units">Gr. 1→1 · 2→2 · 13→3 · 14→4 · 15→5 · 16→6 · 17→7 · 18→8 (He = 2).<br>= électrons de la dernière couche (plus grand n).</div>
+  </div>
+
+  <div class="formula">
+    <div class="formula-label">④ Règle de l'octet → charge ionique</div>
+    <div class="formula-eq">métal : q = +(e⁻ val) &nbsp;·&nbsp; non-métal : q = (e⁻ val) <span class="v">−</span> 8</div>
+    <div class="formula-units">Na (1) → +1 · Mg (2) → +2 · Al (3) → +3 · O (6) → 6−8 = −2 · Cl (7) → 7−8 = −1.</div>
+  </div>
+
+  <div class="formula">
+    <div class="formula-label">⑤ Valence (non-métaux)</div>
+    <div class="formula-eq">valence = 8 <span class="v">−</span> (e⁻ de valence)</div>
+    <div class="formula-units">Nombre de liaisons formées. C (4) · N (3) · O (2) · F (1). Métaux/groupes 1-2-13 : valence = e⁻ de valence.</div>
+  </div>
+
+  <div class="callout c-warn"><p><strong>À ne pas confondre :</strong> « combien d'<u>électrons</u> de valence ? » (compte les e⁻ externes) ≠ « quelle <u>valence</u> ? » (compte les liaisons). Lire la question deux fois.</p></div>
+</section>
+
+<!-- ============ 03 EXEMPLES ============ -->
+<section class="panel" id="exemples">
+  <div class="eyebrow">Module B · Chapitre 2 · Exemples résolus</div>
+  <h2 class="sec" style="margin-top:.6rem">Cinq exemples résolus</h2>
+  <p class="lede">De la configuration à la prévision d'ion, jusqu'au piège valence/électrons de valence.</p>
+
+  <div class="ex">
+    <div class="ex-head"><span class="ex-num">1</span><span class="ex-title">Configuration &amp; électrons de valence</span><span class="ex-tag">méthode de base</span></div>
+    <p class="ex-q">Écrire la configuration de l'atome de chlore (Z = 17). Identifier sa couche de valence et son nombre d'électrons de valence.</p>
+    <div class="ex-sol"><div class="step">17 e⁻ dans l'ordre de Klechkowski :
+1s²(2) 2s²(4) 2p⁶(10) 3s²(12) 3p⁵(17)
+Couche de valence = plus grand n = 3 → 3s² 3p⁵</div>
+      <div class="ex-res">→ 1s² 2s² 2p⁶ 3s² 3p⁵ = [Ne] 3s² 3p⁵ ; couche de valence n = 3 ; 2 + 5 = <strong>7 électrons de valence</strong>.</div>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-head"><span class="ex-num">2</span><span class="ex-title">Notation condensée</span><span class="ex-tag">méthode de base</span></div>
+    <p class="ex-q">Donner la configuration condensée du calcium (Z = 20) et le nombre d'électrons de cœur et de valence.</p>
+    <div class="ex-sol"><div class="step">1s² 2s² 2p⁶ 3s² 3p⁶ 4s²
+Cœur = [Ar] (18 e⁻) ; reste 4s²</div>
+      <div class="ex-res">→ [Ar] 4s² ; 18 électrons de cœur, <strong>2 électrons de valence</strong> (couche n = 4).</div>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-head"><span class="ex-num">3</span><span class="ex-title">Prévoir un ion par l'octet</span><span class="ex-tag">type 2025-Q3</span></div>
+    <p class="ex-q">Quels ions monoatomiques forment O (Z = 8), Mg (Z = 12) et P (Z = 15) ? Justifier par l'octet.</p>
+    <div class="ex-sol"><div class="step">O : [He]2s²2p⁴ → 6 e⁻ val → gagne 2 → O²⁻  (devient [Ne])
+Mg: [Ne]3s²    → 2 e⁻ val → perd 2  → Mg²⁺ (devient [Ne])
+P : [Ne]3s²3p³ → 5 e⁻ val → gagne 3 → P³⁻  (devient [Ar])</div>
+      <div class="ex-res">→ O²⁻, Mg²⁺, P³⁻. Chacun atteint l'octet du gaz noble le plus proche.</div>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-head"><span class="ex-num">4</span><span class="ex-title">Valence vs électrons de valence</span><span class="ex-tag">type 2022-Q12</span></div>
+    <p class="ex-q">Pour C, N, O : donner le nombre d'électrons de valence et la valence. Pourquoi diffèrent-ils ?</p>
+    <div class="ex-sol"><div class="step">C (gr.14) : 4 e⁻ val → valence 8−4 = 4
+N (gr.15) : 5 e⁻ val → valence 8−5 = 3
+O (gr.16) : 6 e⁻ val → valence 8−6 = 2</div>
+      <div class="ex-res">→ Les e⁻ de valence comptent les électrons externes ; la valence compte les liaisons (= ce qui manque pour l'octet). Ils ne coïncident qu'au carbone (4 = 4).</div>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-head"><span class="ex-num">5</span><span class="ex-title">Klechkowski : le piège 4s/3d</span><span class="ex-tag">question difficile</span></div>
+    <p class="ex-q">Écrire la configuration du fer (Z = 26) et expliquer l'ordre des deux dernières sous-couches.</p>
+    <div class="ex-sol"><div class="step">1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d⁶
+4s (n+ℓ = 4) se remplit AVANT 3d (n+ℓ = 5)
+On regroupe ensuite par n : [Ar] 3d⁶ 4s²</div>
+      <div class="ex-res">→ [Ar] 3d⁶ 4s². Métal de transition : valences multiples (Fe²⁺ et Fe³⁺).</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 EXERCICES ============ -->
+<section class="panel" id="exos">
+  <div class="eyebrow">Module B · Chapitre 2 · Exercices</div>
+  <h2 class="sec" style="margin-top:.6rem">Sept exercices d'entraînement</h2>
+  <p class="lede">Cherche, puis déplie la correction. Difficulté calée sur les QCM ARES.</p>
+
+  <div class="exo">
+    <div class="exo-q"><span class="exo-n">E1</span><p>Écrire la configuration du phosphore (Z = 15) et donner ses électrons de valence.</p></div>
+    <details><summary>Voir la correction</summary><div class="exo-sol"><div class="step">1s² 2s² 2p⁶ 3s² 3p³  = [Ne] 3s² 3p³
+Couche n = 3 → 2 + 3 = 5</div><p class="ans">→ [Ne] 3s² 3p³ ; 5 électrons de valence (groupe 15).</p></div></details>
+  </div>
+
+  <div class="exo">
+    <div class="exo-q"><span class="exo-n">E2</span><p>Donner la configuration condensée du potassium (Z = 19).</p></div>
+    <details><summary>Voir la correction</summary><div class="exo-sol"><div class="step">…3p⁶ puis 4s (avant 3d) : 4s¹</div><p class="ans">→ [Ar] 4s¹ ; 1 électron de valence (alcalin, groupe 1).</p></div></details>
+  </div>
+
+  <div class="exo">
+    <div class="exo-q"><span class="exo-n">E3</span><p>Quels ions forment Mg (Z = 12), F (Z = 9) et N (Z = 7) selon l'octet ?</p></div>
+    <details><summary>Voir la correction</summary><div class="exo-sol"><div class="step">Mg : 2 e⁻ val → perd 2 → Mg²⁺
+F  : 7 e⁻ val → gagne 1 → F⁻
+N  : 5 e⁻ val → gagne 3 → N³⁻</div><p class="ans">→ Mg²⁺, F⁻, N³⁻.</p></div></details>
+  </div>
+
+  <div class="exo">
+    <div class="exo-q"><span class="exo-n">E4</span><p>Combien d'électrons de valence ont Si (gr. 14), S (gr. 16), Br (gr. 17) ? (lecture du tableau)</p></div>
+    <details><summary>Voir la correction</summary><div class="exo-sol"><div class="step">Le chiffre du groupe donne directement les e⁻ de valence.</div><p class="ans">→ Si : 4 · S : 6 · Br : 7.</p></div></details>
+  </div>
+
+  <div class="exo">
+    <div class="exo-q"><span class="exo-n">E5</span><p>Compléter : pour H, C, N, O, F — électrons de valence puis valence (nombre de liaisons).</p></div>
+    <details><summary>Voir la correction</summary><div class="exo-sol"><div class="step">H : 1 e⁻ val → valence 1
+C : 4 e⁻ val → valence 4
+N : 5 e⁻ val → valence 3
+O : 6 e⁻ val → valence 2
+F : 7 e⁻ val → valence 1</div><p class="ans">→ Valence (non-métal) = 8 − e⁻ de valence ; pour H = duet → 1.</p></div></details>
+  </div>
+
+  <div class="exo">
+    <div class="exo-q"><span class="exo-n">E6</span><p>Écrire la configuration du zinc (Z = 30). Quelle est sa couche de valence ?</p></div>
+    <details><summary>Voir la correction</summary><div class="exo-sol"><div class="step">…[Ar] puis 4s² 3d¹⁰ (4s avant 3d, 3d saturée à 10)</div><p class="ans">→ [Ar] 3d¹⁰ 4s² ; couche de valence n = 4 (4s²) → ion usuel Zn²⁺.</p></div></details>
+  </div>
+
+  <div class="exo">
+    <div class="exo-q"><span class="exo-n">E7</span><p>Pourquoi le sodium (Na) et le potassium (K) ont-ils des propriétés chimiques très semblables ?</p></div>
+    <details><summary>Voir la correction</summary><div class="exo-sol"><div class="step">Na = [Ne]3s¹ ; K = [Ar]4s¹
+Tous deux : 1 seul électron de valence (groupe 1).</div><p class="ans">→ Même nombre d'électrons de valence (1) → même famille (alcalins) → réactivité analogue (forment des ions +1). Les propriétés chimiques dépendent des e⁻ de valence, pas de la taille.</p></div></details>
+  </div>
+</section>
+
+<!-- ============ 05 QCM ============ -->
+<section class="panel" id="qcm">
+  <div class="eyebrow">Module B · Chapitre 2 · QCM</div>
+  <h2 class="sec" style="margin-top:.6rem">QCM interactif</h2>
+  <p style="margin-bottom:.4rem">Une seule bonne réponse. Clique pour valider. Questions <em>inspirées</em> des annales indiquées (style ARES, non reproduites à l'identique).</p>
+  <div class="qcm-bar"><span>Progression</span><span>Score : <b id="score">0</b> / <span id="total">8</span></span></div>
+
+  <div class="qcm" data-answer="1">
+    <div class="qcm-tag">Inspiré de 2022-Q12 · Module B</div>
+    <p class="qcm-stem">L'atome d'oxygène (Z = 8) possède :</p>
+    <button class="opt"><span class="ol">A.</span>6 électrons de valence et une valence de 6</button>
+    <button class="opt"><span class="ol">B.</span>6 électrons de valence et une valence de 2</button>
+    <button class="opt"><span class="ol">C.</span>2 électrons de valence et une valence de 2</button>
+    <button class="opt"><span class="ol">D.</span>8 électrons de valence et une valence de 0</button>
+    <div class="qcm-explain"><b>Réponse B.</b> O = 1s²2s²2p⁴ → 6 électrons sur la couche de valence (n=2). Il lui manque 2 e⁻ pour l'octet → il forme 2 liaisons → valence = 2. Ne jamais confondre les deux grandeurs.</div>
+  </div>
+
+  <div class="qcm" data-answer="0">
+    <div class="qcm-tag">Inspiré de 2017-Q9 · Module B</div>
+    <p class="qcm-stem">La configuration électronique de l'atome de chlore (Z = 17) à l'état fondamental est :</p>
+    <button class="opt"><span class="ol">A.</span>1s² 2s² 2p⁶ 3s² 3p⁵</button>
+    <button class="opt"><span class="ol">B.</span>1s² 2s² 2p⁶ 3s² 3p⁶</button>
+    <button class="opt"><span class="ol">C.</span>1s² 2s² 2p⁶ 3s² 3p⁴</button>
+    <button class="opt"><span class="ol">D.</span>1s² 2s² 2p⁶ 3s² 3d⁵</button>
+    <div class="qcm-explain"><b>Réponse A.</b> 17 électrons : 2+2+6+2+5 = 17. D est faux car 3p se remplit avant 3d (et 4s avant 3d). B (3p⁶) ferait 18 électrons = argon.</div>
+  </div>
+
+  <div class="qcm" data-answer="1">
+    <div class="qcm-tag">Inspiré de 2025-Q8 · Module B</div>
+    <p class="qcm-stem">Combien d'électrons de valence possède le silicium (groupe 14) ?</p>
+    <button class="opt"><span class="ol">A.</span>2</button>
+    <button class="opt"><span class="ol">B.</span>4</button>
+    <button class="opt"><span class="ol">C.</span>6</button>
+    <button class="opt"><span class="ol">D.</span>14</button>
+    <div class="qcm-explain"><b>Réponse B.</b> Groupe 14 → 4 électrons de valence (config …3s² 3p²). Le « 14 » est le numéro de groupe, pas le nombre d'e⁻ de valence.</div>
+  </div>
+
+  <div class="qcm" data-answer="1">
+    <div class="qcm-tag">Inspiré de 2025-Q3 · Module B</div>
+    <p class="qcm-stem">Pour respecter la règle de l'octet, quel ion l'aluminium (Z = 13, groupe 13) forme-t-il ?</p>
+    <button class="opt"><span class="ol">A.</span>Al⁻</button>
+    <button class="opt"><span class="ol">B.</span>Al³⁺</button>
+    <button class="opt"><span class="ol">C.</span>Al³⁻</button>
+    <button class="opt"><span class="ol">D.</span>Al²⁺</button>
+    <div class="qcm-explain"><b>Réponse B.</b> Al a 3 électrons de valence ([Ne]3s²3p¹). Plus simple de perdre 3 e⁻ que d'en gagner 5 → Al³⁺, qui adopte la structure du néon.</div>
+  </div>
+
+  <div class="qcm" data-answer="1">
+    <div class="qcm-tag">Inspiré de 2022-Q12 (variante) · Module B</div>
+    <p class="qcm-stem">Dans l'ordre de remplissage de Klechkowski, quelle sous-couche se remplit juste après 3p ?</p>
+    <button class="opt"><span class="ol">A.</span>3d</button>
+    <button class="opt"><span class="ol">B.</span>4s</button>
+    <button class="opt"><span class="ol">C.</span>4p</button>
+    <button class="opt"><span class="ol">D.</span>4d</button>
+    <div class="qcm-explain"><b>Réponse B.</b> 4s (n+ℓ = 4) a une énergie plus basse que 3d (n+ℓ = 5), donc se remplit d'abord. C'est pourquoi K et Ca ont leurs derniers électrons en 4s.</div>
+  </div>
+
+  <div class="qcm" data-answer="0">
+    <div class="qcm-tag">Inspiré de 2017-Q10 · Module B</div>
+    <p class="qcm-stem">L'atome de sodium a pour configuration [Ne] 3s¹. On peut affirmer qu'il possède :</p>
+    <button class="opt"><span class="ol">A.</span>1 électron de valence et 10 électrons de cœur</button>
+    <button class="opt"><span class="ol">B.</span>11 électrons de valence</button>
+    <button class="opt"><span class="ol">C.</span>3 électrons de valence</button>
+    <button class="opt"><span class="ol">D.</span>1 électron de cœur</button>
+    <div class="qcm-explain"><b>Réponse A.</b> La couche de valence (n = 3) contient 1 électron ; [Ne] = 10 électrons de cœur. Total = 11 = Z. ✓</div>
+  </div>
+
+  <div class="qcm" data-answer="1">
+    <div class="qcm-tag">Inspiré de 2022-Q22 · Module B</div>
+    <p class="qcm-stem">Pourquoi les gaz nobles (groupe 18) sont-ils chimiquement très peu réactifs ?</p>
+    <button class="opt"><span class="ol">A.</span>Ils ne possèdent aucun électron de valence</button>
+    <button class="opt"><span class="ol">B.</span>Leur couche de valence est saturée (octet, ou duet pour He)</button>
+    <button class="opt"><span class="ol">C.</span>Ils ont une valence de 8</button>
+    <button class="opt"><span class="ol">D.</span>Ils forment très facilement des ions</button>
+    <div class="qcm-explain"><b>Réponse B.</b> Octet déjà complet → aucune tendance à gagner/perdre/partager des électrons → valence 0, inertie chimique. C'est l'état de stabilité que les autres atomes cherchent à imiter.</div>
+  </div>
+
+  <div class="qcm" data-answer="2">
+    <div class="qcm-tag">Inspiré de 2025-Q1 (style « toutes fausses ») · Module B</div>
+    <p class="qcm-stem">Concernant l'azote N (Z = 7), quelle proposition est <strong>correcte</strong> ?</p>
+    <button class="opt"><span class="ol">A.</span>Il possède 5 électrons de valence et une valence de 5</button>
+    <button class="opt"><span class="ol">B.</span>Il possède 7 électrons de valence</button>
+    <button class="opt"><span class="ol">C.</span>Il possède 5 électrons de valence et forme habituellement 3 liaisons</button>
+    <button class="opt"><span class="ol">D.</span>Toutes les propositions ci-dessus sont fausses</button>
+    <div class="qcm-explain"><b>Réponse C.</b> N = 1s²2s²2p³ → 5 e⁻ de valence ; il lui manque 3 e⁻ pour l'octet → valence 3 (NH₃). A confond valence et e⁻ de valence ; B compte tous les électrons (= Z). Ne jamais cocher « toutes fausses » sans vérifier.</div>
+  </div>
+</section>
+
+<!-- ============ 06 ASTUCES ============ -->
+<section class="panel" id="astuces">
+  <div class="eyebrow">Module B · Chapitre 2 · Astuces &amp; mnémo</div>
+  <h2 class="sec" style="margin-top:.6rem">Astuces, mnémoniques &amp; pièges</h2>
+  <p class="lede">Pour configurer, compter et prévoir sans hésiter.</p>
+
+  <div class="tip">
+    <div class="tip-h"><span class="tip-ico">2-6</span>Capacités des sous-couches</div>
+    <p>Retiens la suite <strong>2 – 6 – 10 – 14</strong> (s, p, d, f) : on ajoute 4 à chaque étape. Et la couche entière : <span class="mono">2n²</span>.</p>
+  </div>
+
+  <div class="tip">
+    <div class="tip-h"><span class="tip-ico">↘</span>Klechkowski en diagonale</div>
+    <p>Écris les couches en lignes (1s / 2s 2p / 3s 3p 3d / 4s 4p 4d 4f…) et lis les <strong>diagonales</strong>. Le résultat utile à mémoriser :</p>
+    <div class="mono-block">1s 2s 2p 3s 3p 4s 3d 4p 5s 4d 5p 6s
+                  └ 4s AVANT 3d ┘</div>
+  </div>
+
+  <div class="tip">
+    <div class="tip-h"><span class="tip-ico">#</span>Le groupe donne les électrons de valence</div>
+    <p>Avec le tableau fourni : le chiffre du groupe = électrons de valence (groupe principal). Pas besoin d'écrire toute la configuration pour une simple question de comptage.</p>
+    <div class="mono-block">gr.1→1 · gr.2→2 · gr.13→3 · gr.14→4
+gr.15→5 · gr.16→6 · gr.17→7 · gr.18→8</div>
+  </div>
+
+  <div class="tip">
+    <div class="tip-h"><span class="tip-ico">±</span>Octet → charge de l'ion</div>
+    <p><em>« Les métaux donnent, les non-métaux prennent. »</em> On va vers le gaz noble le plus proche.</p>
+    <div class="mono-block">métal      : q = + (e⁻ de valence)
+non-métal  : q = (e⁻ de valence) − 8
+Na→+1 · Mg→+2 · Al→+3 · O→−2 · Cl→−1</div>
+  </div>
+
+  <div class="tip">
+    <div class="tip-h"><span class="tip-ico">⚠</span>Valence ≠ électrons de valence</div>
+    <p>Le piège récurrent. <strong>Électrons de valence</strong> = ce qu'il <em>y a</em> dehors. <strong>Valence</strong> = combien de <em>liaisons</em> (ce qui <em>manque</em> pour l'octet, chez les non-métaux).</p>
+    <div class="mono-block">O : 6 e⁻ de valence  MAIS  valence 2
+N : 5 e⁻ de valence  MAIS  valence 3
+valence (non-métal) = 8 − e⁻ de valence
+(seul C : 4 = 4)</div>
+  </div>
+
+  <div class="tip">
+    <div class="tip-h"><span class="tip-ico">👥</span>Même colonne = mêmes propriétés</div>
+    <p>Les éléments d'un même groupe ont le même nombre d'électrons de valence → propriétés chimiques voisines (Na et K, F et Cl…). C'est le fondement du tableau périodique, détaillé en B3.</p>
+  </div>
+</section>
+
+<div class="footer-nav">
+  <a href="Module_B_Chapitre_1.html">← Chapitre B1 · L'atome</a>
+  <a href="Module_B_Chapitre_3.html">Chapitre B3 · Tableau périodique →</a>
+</div>
+
+</div>
+
+<script>
+const tabs=document.querySelectorAll('.tab');
+const panels=document.querySelectorAll('.panel');
+tabs.forEach(t=>t.addEventListener('click',()=>{
+  tabs.forEach(x=>x.classList.remove('active'));
+  panels.forEach(p=>p.classList.remove('active'));
+  t.classList.add('active');
+  document.getElementById(t.dataset.p).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}));
+let score=0;
+const scoreEl=document.getElementById('score');
+const qcms=document.querySelectorAll('.qcm');
+document.getElementById('total').textContent=qcms.length;
+qcms.forEach(q=>{
+  const ans=parseInt(q.dataset.answer,10);
+  const opts=q.querySelectorAll('.opt');
+  const exp=q.querySelector('.qcm-explain');
+  let answered=false;
+  opts.forEach((o,i)=>o.addEventListener('click',()=>{
+    if(answered)return;answered=true;
+    opts.forEach(x=>x.disabled=true);
+    opts[ans].classList.add('correct');
+    if(i===ans){score++;scoreEl.textContent=score;}
+    else o.classList.add('wrong');
+    exp.classList.add('show');
+  }));
+});
+</script>
+</body>
+</html>

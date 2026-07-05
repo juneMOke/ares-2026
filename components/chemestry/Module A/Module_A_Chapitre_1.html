@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A1 · Grandeurs, unités SI & conversions — Chimie ARES 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..900,0..100&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAF6F0; --bg-card:#F4EEE3; --bg-elevated:#FFFCF7; --bg-warm:#EFE6D6;
+  --ink:#1A1612; --ink-soft:#3D3833; --ink-muted:#7A736B; --ink-faint:#B5AEA4;
+  --accent:#1B3A4B; --accent-soft:#2D5366; --accent-tint:#E0E8EC;
+  --warn:#B14E3A; --warn-soft:#D17A66; --warn-tint:#F5E2DC;
+  --valid:#4F6E55; --valid-soft:#7A9180; --valid-tint:#E3EBE2;
+  --gold:#A68B3F; --gold-tint:#F2E9CC;
+  --rule:rgba(26,22,18,0.10); --rule-soft:rgba(26,22,18,0.04);
+  --shadow:0 1px 2px rgba(26,22,18,0.04),0 4px 16px rgba(26,22,18,0.04);
+  --shadow-lg:0 4px 12px rgba(26,22,18,0.06),0 24px 48px rgba(26,22,18,0.08);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:'IBM Plex Sans',system-ui,sans-serif;font-weight:400;line-height:1.65;
+  text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(circle at 18% 8%,rgba(27,58,75,0.04) 0%,transparent 48%),radial-gradient(circle at 85% 92%,rgba(177,78,58,0.03) 0%,transparent 50%);
+  min-height:100vh;padding-bottom:4rem;
+}
+.container{max-width:960px;margin:0 auto;padding:0 clamp(1.25rem,4vw,2.5rem)}
+
+/* TYPO */
+.display-lg{font-family:'Fraunces',Georgia,serif;font-weight:400;font-variation-settings:"opsz" 96;font-size:clamp(2rem,4.5vw,3.2rem);line-height:1.05;letter-spacing:-0.02em;color:var(--ink)}
+.display-md{font-family:'Fraunces',Georgia,serif;font-weight:500;font-variation-settings:"opsz" 48;font-size:clamp(1.5rem,2.8vw,2.1rem);line-height:1.15;letter-spacing:-0.015em;color:var(--ink)}
+.display-sm{font-family:'Fraunces',Georgia,serif;font-weight:500;font-variation-settings:"opsz" 24;font-size:1.35rem;line-height:1.25;letter-spacing:-0.01em;color:var(--ink)}
+.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:0.72rem;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:var(--ink-muted)}
+.lede{font-family:'Fraunces',Georgia,serif;font-weight:300;font-variation-settings:"opsz" 18;font-size:1.2rem;line-height:1.5;color:var(--ink-soft)}
+p{margin-bottom:1.1rem;color:var(--ink-soft);font-size:1.01rem}
+p:last-child{margin-bottom:0}
+strong{color:var(--ink);font-weight:600}
+em{color:var(--accent-soft);font-style:italic}
+.mono{font-family:'IBM Plex Mono',monospace;font-size:0.88em;background:var(--bg-warm);padding:0.1em 0.4em;border-radius:3px;color:var(--accent)}
+h3.sub{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:1.25rem;color:var(--ink);margin:2.2rem 0 0.9rem;letter-spacing:-0.01em}
+h4.sub{font-family:'IBM Plex Sans';font-weight:600;font-size:1.02rem;color:var(--ink);margin:1.4rem 0 0.6rem}
+
+/* HERO */
+.hero{padding:clamp(2.5rem,6vw,4.5rem) 0 2rem;border-bottom:1px solid var(--rule);position:relative}
+.hero::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent)}
+.crumb{display:flex;gap:0.5rem;align-items:center;font-family:'IBM Plex Mono',monospace;font-size:0.74rem;color:var(--ink-muted);margin-bottom:1.4rem;flex-wrap:wrap}
+.crumb a{color:var(--accent);text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.crit-badge{display:inline-flex;align-items:center;gap:0.45rem;font-family:'IBM Plex Mono',monospace;font-size:0.7rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;padding:0.35rem 0.7rem;border-radius:3px;background:var(--warn-tint);color:var(--warn);border:1px solid var(--warn-soft)}
+.crit-badge .dot{width:0.5rem;height:0.5rem;border-radius:50%;background:var(--warn)}
+.hero h1{margin:1.1rem 0 0.9rem}
+.hero-sub{font-family:'Fraunces',Georgia,serif;font-weight:300;font-variation-settings:"opsz" 24;font-style:italic;font-size:clamp(1rem,1.8vw,1.25rem);color:var(--ink-soft);line-height:1.4;max-width:620px}
+
+/* TABS */
+.tabs{position:sticky;top:0;z-index:40;background:rgba(250,246,240,0.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule);margin-bottom:2.5rem}
+.tabs-inner{max-width:960px;margin:0 auto;padding:0 clamp(1.25rem,4vw,2.5rem);display:flex;gap:0.25rem;overflow-x:auto;scrollbar-width:none}
+.tabs-inner::-webkit-scrollbar{display:none}
+.tab-btn{flex:none;background:none;border:none;cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:0.78rem;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-muted);padding:1rem 0.9rem;border-bottom:2px solid transparent;transition:color .15s,border-color .15s;white-space:nowrap}
+.tab-btn:hover{color:var(--ink)}
+.tab-btn.active{color:var(--accent);border-bottom-color:var(--accent)}
+.panel{display:none;animation:fade .4s ease}
+.panel.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* FORMULA BOX */
+.formula{background:var(--ink);color:#F2E9CC;border-radius:8px;padding:1.4rem 1.6rem;margin:1.4rem 0;box-shadow:var(--shadow-lg);position:relative;overflow:hidden}
+.formula::before{content:"";position:absolute;top:0;left:0;width:50px;height:50px;background:linear-gradient(135deg,var(--accent) 0%,transparent 70%);opacity:0.35}
+.formula .f-label{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);margin-bottom:0.6rem}
+.formula .f-eq{font-family:'IBM Plex Mono',monospace;font-size:1.35rem;font-weight:500;color:#FFFCF7;line-height:1.5;letter-spacing:0.01em}
+.formula .f-eq sub,.formula .f-eq sup{font-size:0.65em}
+.formula .f-note{font-family:'IBM Plex Mono',monospace;font-size:0.8rem;color:#C9C0AF;margin-top:0.7rem;line-height:1.6}
+.formula .f-note b{color:#F2E9CC;font-weight:500}
+.formula.light{background:var(--bg-elevated);color:var(--ink-soft);border:1px solid var(--rule)}
+.formula.light .f-eq{color:var(--accent)}
+.formula.light .f-note{color:var(--ink-muted)}
+.formula.light .f-note b{color:var(--ink)}
+.formula.light .f-label{color:var(--accent-soft)}
+
+/* TABLES */
+.table-wrap{overflow-x:auto;margin:1.6rem 0;border-radius:6px;background:var(--bg-elevated);border:1px solid var(--rule);box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;font-size:0.92rem}
+thead{background:var(--accent);color:#FAF6F0}
+th{padding:0.8rem 1rem;text-align:left;font-family:'IBM Plex Mono',monospace;font-size:0.68rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;white-space:nowrap}
+td{padding:0.75rem 1rem;border-bottom:1px solid var(--rule-soft);color:var(--ink-soft);vertical-align:top}
+tbody tr:hover{background:var(--bg-warm)}
+tbody tr:last-child td{border-bottom:none}
+tbody td:first-child{font-weight:500;color:var(--ink)}
+.num{font-family:'IBM Plex Mono',monospace;font-weight:500;font-variant-numeric:tabular-nums;color:var(--accent)}
+.table-caption{font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:0.6rem}
+
+/* CALLOUTS */
+.callout{background:var(--accent-tint);border-left:4px solid var(--accent);padding:1.1rem 1.4rem;border-radius:0 6px 6px 0;margin:1.5rem 0}
+.callout p{margin:0;color:var(--accent-soft);font-size:0.96rem}
+.callout p strong{color:var(--accent)}
+.warn-box{background:var(--warn-tint);border-left:4px solid var(--warn);padding:1.1rem 1.4rem;border-radius:0 6px 6px 0;margin:1.5rem 0}
+.warn-box p{margin:0;color:var(--ink-soft);font-size:0.96rem}
+.warn-box strong{color:var(--warn)}
+.warn-box .wt{font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--warn);display:block;margin-bottom:0.4rem}
+.tip-box{background:var(--valid-tint);border-left:4px solid var(--valid);padding:1.1rem 1.4rem;border-radius:0 6px 6px 0;margin:1.5rem 0}
+.tip-box p{margin:0;color:var(--ink-soft);font-size:0.96rem}
+.tip-box strong{color:var(--valid)}
+.tip-box .wt{font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--valid);display:block;margin-bottom:0.4rem}
+
+ul.clean{list-style:none;padding:0;margin:1rem 0}
+ul.clean li{position:relative;padding-left:1.4rem;margin-bottom:0.55rem;color:var(--ink-soft);line-height:1.55}
+ul.clean li::before{content:"";position:absolute;left:0;top:0.7em;width:0.55rem;height:1px;background:var(--accent)}
+ul.clean li strong{color:var(--ink)}
+
+/* WORKED EXAMPLE */
+.example{background:var(--bg-elevated);border:1px solid var(--rule);border-radius:8px;padding:1.5rem 1.6rem;margin-bottom:1.4rem;box-shadow:var(--shadow)}
+.example-head{display:flex;align-items:baseline;gap:0.85rem;margin-bottom:0.9rem;padding-bottom:0.7rem;border-bottom:1px solid var(--rule)}
+.example-num{font-family:'Fraunces',Georgia,serif;font-weight:400;font-variation-settings:"opsz" 48;font-size:1.7rem;color:var(--accent);line-height:1}
+.example-title{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:1.1rem;color:var(--ink);flex:1}
+.example-tag{font-family:'IBM Plex Mono',monospace;font-size:0.66rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-muted);background:var(--bg-warm);padding:0.25rem 0.55rem;border-radius:3px;white-space:nowrap}
+.statement{font-size:0.98rem;color:var(--ink-soft);margin-bottom:0.4rem}
+.solution{margin-top:1rem}
+.sol-step{display:grid;grid-template-columns:1.6rem 1fr;gap:0.8rem;margin-bottom:0.75rem;align-items:start}
+.sol-step .s-n{font-family:'IBM Plex Mono',monospace;font-size:0.78rem;font-weight:500;color:#FAF6F0;background:var(--accent);width:1.6rem;height:1.6rem;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-top:0.1rem}
+.sol-step .s-txt{font-size:0.96rem;color:var(--ink-soft)}
+.sol-step .s-txt .calc{font-family:'IBM Plex Mono',monospace;font-size:0.9rem;color:var(--accent);display:block;margin-top:0.25rem;background:var(--bg-warm);padding:0.5rem 0.7rem;border-radius:4px}
+.answer{margin-top:0.9rem;padding:0.8rem 1.1rem;background:var(--valid-tint);border-radius:6px;font-size:0.98rem;color:var(--ink);border-left:3px solid var(--valid)}
+.answer strong{color:var(--valid)}
+
+/* EXERCISES / REVEAL */
+details.ex{background:var(--bg-elevated);border:1px solid var(--rule);border-radius:8px;margin-bottom:1rem;box-shadow:var(--shadow);overflow:hidden}
+details.ex summary{cursor:pointer;padding:1.1rem 1.4rem;list-style:none;display:flex;gap:0.85rem;align-items:flex-start;font-size:0.98rem;color:var(--ink);transition:background .15s}
+details.ex summary::-webkit-details-marker{display:none}
+details.ex summary:hover{background:var(--bg-warm)}
+details.ex summary .ex-n{font-family:'IBM Plex Mono',monospace;font-weight:500;color:var(--accent);flex:none}
+details.ex summary .ex-q{flex:1}
+details.ex summary .ex-toggle{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-muted);flex:none;align-self:center}
+details.ex[open] summary .ex-toggle::after{content:"Masquer"}
+details.ex:not([open]) summary .ex-toggle::after{content:"Voir corrigé"}
+.ex-body{padding:0 1.4rem 1.3rem;border-top:1px solid var(--rule)}
+.ex-body .corr-label{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--valid);margin:1rem 0 0.5rem}
+.ex-body .calc{font-family:'IBM Plex Mono',monospace;font-size:0.88rem;color:var(--accent);background:var(--bg-warm);padding:0.6rem 0.8rem;border-radius:4px;margin:0.5rem 0;line-height:1.7;white-space:pre-wrap}
+.ex-body p{font-size:0.95rem;margin-bottom:0.7rem}
+
+/* QCM */
+.qcm{background:var(--bg-elevated);border:1px solid var(--rule);border-radius:8px;padding:1.5rem 1.6rem;margin-bottom:1.4rem;box-shadow:var(--shadow)}
+.qcm-head{display:flex;gap:0.8rem;align-items:baseline;margin-bottom:1rem}
+.qcm-n{font-family:'IBM Plex Mono',monospace;font-size:0.72rem;font-weight:500;color:#FAF6F0;background:var(--accent);padding:0.3rem 0.6rem;border-radius:3px;flex:none}
+.qcm-src{font-family:'IBM Plex Mono',monospace;font-size:0.66rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-muted);margin-left:auto}
+.qcm-q{font-size:1rem;color:var(--ink);font-weight:500;line-height:1.5}
+.qcm-opts{margin-top:1rem;display:flex;flex-direction:column;gap:0.55rem}
+.qcm-opt{display:flex;gap:0.75rem;align-items:flex-start;padding:0.75rem 1rem;background:var(--bg);border:1px solid var(--rule);border-radius:6px;cursor:pointer;transition:all .15s;font-size:0.95rem;color:var(--ink-soft)}
+.qcm-opt:hover{border-color:var(--accent-soft);background:var(--bg-warm)}
+.qcm-opt .opt-l{font-family:'IBM Plex Mono',monospace;font-weight:500;color:var(--accent);flex:none}
+.qcm-opt.correct{background:var(--valid-tint);border-color:var(--valid);color:var(--ink)}
+.qcm-opt.correct .opt-l{color:var(--valid)}
+.qcm-opt.wrong{background:var(--warn-tint);border-color:var(--warn);color:var(--ink)}
+.qcm-opt.wrong .opt-l{color:var(--warn)}
+.qcm-opt.disabled{cursor:default;opacity:0.7}
+.qcm-opt.disabled:hover{border-color:var(--rule);background:var(--bg)}
+.qcm-opt.correct.disabled:hover{background:var(--valid-tint);border-color:var(--valid)}
+.qcm-exp{margin-top:1rem;padding:0.9rem 1.1rem;background:var(--accent-tint);border-left:3px solid var(--accent);border-radius:0 6px 6px 0;font-size:0.93rem;color:var(--accent-soft);display:none}
+.qcm-exp.show{display:block;animation:fade .3s ease}
+.qcm-exp strong{color:var(--accent)}
+.qcm-exp .calc{font-family:'IBM Plex Mono',monospace;font-size:0.86rem;display:block;margin-top:0.4rem;color:var(--accent)}
+
+/* MNEMO */
+.mnemo{background:var(--gold-tint);border:1px solid var(--gold);border-radius:8px;padding:1.4rem 1.6rem;margin-bottom:1.3rem;box-shadow:var(--shadow)}
+.mnemo h4{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:1.1rem;color:var(--ink);margin-bottom:0.6rem;display:flex;align-items:center;gap:0.6rem}
+.mnemo h4 .ic{font-size:1.2rem}
+.mnemo p{font-size:0.96rem;color:var(--ink-soft)}
+.mnemo .ladder{font-family:'IBM Plex Mono',monospace;font-size:0.82rem;background:var(--bg-elevated);border-radius:6px;padding:0.9rem 1.1rem;margin-top:0.7rem;color:var(--ink-soft);line-height:1.9;overflow-x:auto;white-space:nowrap}
+.mnemo .ladder b{color:var(--accent)}
+
+.divider{margin:2.5rem auto;width:50px;height:1px;background:var(--rule);position:relative}
+.divider::after{content:"§";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--bg);padding:0 0.6rem;font-family:'Fraunces',Georgia,serif;color:var(--ink-faint)}
+
+footer{margin-top:3.5rem;padding:2.5rem 0;border-top:1px solid var(--rule);text-align:center}
+footer p{font-family:'IBM Plex Mono',monospace;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-muted);margin:0}
+.navfoot{display:flex;justify-content:space-between;gap:1rem;margin-top:1.5rem;flex-wrap:wrap}
+.navfoot a{font-family:'IBM Plex Mono',monospace;font-size:0.78rem;color:var(--accent);text-decoration:none;padding:0.6rem 1rem;border:1px solid var(--rule);border-radius:6px;transition:background .15s}
+.navfoot a:hover{background:var(--bg-warm)}
+</style>
+</head>
+<body>
+<style>
+.ares-nav{position:static;background:#FFFCF7;border-bottom:1px solid rgba(26,22,18,0.10);font-family:'IBM Plex Sans',system-ui,sans-serif;}
+.ares-nav-inner{max-width:1080px;margin:0 auto;padding:9px clamp(1rem,4vw,2rem);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+.ares-nav-home{font-weight:600;font-size:14.5px;color:#1A1612;text-decoration:none;letter-spacing:-0.01em;display:flex;align-items:center;gap:7px;}
+.ares-nav-links{display:flex;gap:3px;flex-wrap:wrap;align-items:center;}
+.ares-nav-links .sep{color:#B5AEA4;font-size:12px;padding:0 3px;}
+.ares-nav-links a{font-size:13px;font-weight:600;color:#3D3833;text-decoration:none;padding:5px 11px;border-radius:999px;transition:background .15s ease,color .15s ease;line-height:1.1;}
+.ares-nav-links a:hover{background:#EFE6D6;color:#1A1612;}
+.ares-nav-links a.active{background:#1B3A4B;color:#FFFCF7;}
+.ares-nav-links a.ares-home-link{color:#1B3A4B;}
+@media (max-width:640px){.ares-nav-inner{padding:8px 14px;gap:8px;}.ares-nav-home{font-size:13.5px;}.ares-nav-links a{padding:5px 9px;font-size:12.5px;}}
+</style>
+
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="../index.html">⚗️ Chimie · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <span class="sep">·</span>
+    <a class="ares-home-link" href="../index.html">Accueil</a>
+    <span class="sep">·</span>
+    <a href="Module_A_index.html" class="active" title="Module A — Fondamentaux & grandeurs">A</a>
+    <a href="../Module%20B/Module_B_index.html" title="Module B — Structure de la matière">B</a>
+    <a href="../Module%20C/Module_C_index.html" title="Module C — États de la matière & gaz">C</a>
+    <a href="../Module%20D/Module_D_index.html" title="Module D — Solutions & électrolytes">D</a>
+    <a href="../Module%20E/Module_E_index.html" title="Module E — Nomenclature & fonctions chimiques">E</a>
+    <a href="../Module%20F/Module_F_index.html" title="Module F — Réaction chimique — aspect qualitatif">F</a>
+    <a href="../Module%20G/Module_G_index.html" title="Module G — Réaction chimique — aspect quantitatif">G</a>
+    <a href="../Module%20H/module-H-index.html" title="Module H — Équilibre chimique">H</a>
+  </div>
+</div></nav>
+
+
+<header class="hero">
+  <div class="container">
+    <div class="crumb">
+      <a href="Module_A_index.html">Module A · Fondamentaux</a>
+      <span>›</span>
+      <span>Chapitre 1</span>
+    </div>
+    <div class="crit-badge"><span class="dot"></span>Criticité élevée</div>
+    <h1 class="display-lg">Grandeurs, unités SI<br>&amp; conversions</h1>
+    <p class="hero-sub">Le langage commun de toute la chimie. Maîtriser les unités et leurs conversions, c'est neutraliser le piège n°1 des annales ARES — celui qui fait perdre des points sur des questions par ailleurs faciles.</p>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="tabs-inner">
+    <button class="tab-btn active" data-tab="cours">01 · Cours</button>
+    <button class="tab-btn" data-tab="formules">02 · Formules</button>
+    <button class="tab-btn" data-tab="exemples">03 · Exemples résolus</button>
+    <button class="tab-btn" data-tab="exos">04 · Exercices</button>
+    <button class="tab-btn" data-tab="qcm">05 · QCM</button>
+    <button class="tab-btn" data-tab="astuces">06 · Astuces & mnémo</button>
+  </div>
+</nav>
+
+<main class="container">
+
+<!-- ════════ COURS ════════ -->
+<section class="panel active" id="cours">
+  <p class="lede">En chimie, presque toute erreur de calcul vient d'une erreur d'unité, pas d'une erreur de raisonnement. Ce chapitre pose les bases : ce qu'est une grandeur, le Système international, les préfixes, et surtout les conversions qui reviennent à chaque édition du concours.</p>
+
+  <h3 class="sub">1 · Qu'est-ce qu'une grandeur physique ?</h3>
+  <p>Une <strong>grandeur physique</strong> est tout ce qui se mesure. Elle s'exprime toujours comme le produit d'une <strong>valeur numérique</strong> et d'une <strong>unité</strong> :</p>
+  <div class="formula light">
+    <div class="f-label">Structure d'une grandeur</div>
+    <div class="f-eq">grandeur = valeur numérique × unité</div>
+    <div class="f-note">Exemple : <b>m = 2,5 g</b> → la valeur est 2,5, l'unité est le gramme. Écrire « m = 2,5 » sans unité n'a aucun sens physique.</div>
+  </div>
+  <p>Conséquence pratique : dans un calcul, <strong>les unités se manipulent comme des nombres</strong> (elles se multiplient, se divisent, se simplifient). Vérifier que l'unité du résultat est cohérente est le meilleur garde-fou contre l'erreur — c'est l'<em>analyse dimensionnelle</em>.</p>
+
+  <h3 class="sub">2 · Le Système international (SI) : les 7 unités de base</h3>
+  <p>Tout le SI repose sur 7 unités de base. En chimie au concours, cinq d'entre elles sont réellement utilisées :</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Grandeur</th><th>Unité de base</th><th>Symbole</th><th>Usage en chimie</th></tr></thead>
+      <tbody>
+        <tr><td>Masse</td><td>kilogramme</td><td class="num">kg</td><td>masses (souvent ramenées au gramme)</td></tr>
+        <tr><td>Longueur</td><td>mètre</td><td class="num">m</td><td>volumes (via le m³)</td></tr>
+        <tr><td>Temps</td><td>seconde</td><td class="num">s</td><td>cinétique, vitesses de réaction</td></tr>
+        <tr><td>Quantité de matière</td><td>mole</td><td class="num">mol</td><td><strong>l'unité reine de la chimie</strong></td></tr>
+        <tr><td>Température</td><td>kelvin</td><td class="num">K</td><td>gaz parfaits, équilibres</td></tr>
+        <tr><td>Courant électrique</td><td>ampère</td><td class="num">A</td><td>électrochimie (rare)</td></tr>
+        <tr><td>Intensité lumineuse</td><td>candela</td><td class="num">cd</td><td>jamais au concours</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout"><p><strong>À retenir.</strong> L'unité SI de masse est le <strong>kilogramme</strong>, pas le gramme — c'est la seule unité de base qui contient déjà un préfixe. En pratique, on travaille presque toujours en grammes pour les calculs de chimie.</p></div>
+
+  <h3 class="sub">3 · Les préfixes multiplicateurs</h3>
+  <p>Un préfixe placé devant une unité la multiplie par une puissance de 10. Les connaître par cœur fait gagner un temps précieux et évite des erreurs de facteur 1000.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Préfixe</th><th>Symbole</th><th>Facteur</th><th>Puissance</th></tr></thead>
+      <tbody>
+        <tr><td>giga</td><td class="num">G</td><td>1 000 000 000</td><td class="num">10⁹</td></tr>
+        <tr><td>méga</td><td class="num">M</td><td>1 000 000</td><td class="num">10⁶</td></tr>
+        <tr><td>kilo</td><td class="num">k</td><td>1 000</td><td class="num">10³</td></tr>
+        <tr><td>déci</td><td class="num">d</td><td>0,1</td><td class="num">10⁻¹</td></tr>
+        <tr><td>centi</td><td class="num">c</td><td>0,01</td><td class="num">10⁻²</td></tr>
+        <tr><td>milli</td><td class="num">m</td><td>0,001</td><td class="num">10⁻³</td></tr>
+        <tr><td>micro</td><td class="num">µ</td><td>0,000 001</td><td class="num">10⁻⁶</td></tr>
+        <tr><td>nano</td><td class="num">n</td><td>0,000 000 001</td><td class="num">10⁻⁹</td></tr>
+        <tr><td>pico</td><td class="num">p</td><td>—</td><td class="num">10⁻¹²</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="warn-box"><p><span class="wt">⚠ Piège classique des annales</span><strong>µ (micro) = 10⁻⁶, pas 10⁻³.</strong> Confondre milli et micro est l'erreur la plus fréquente. <span class="mono">1 mg = 10⁻³ g</span> mais <span class="mono">1 µg = 10⁻⁶ g</span> (un facteur 1000 d'écart).</p></div>
+
+  <h3 class="sub">4 · Les conversions de volume (les plus piégeuses)</h3>
+  <p>Le volume se déduit d'une longueur au cube. C'est là que se cachent les pièges les plus rentables du concours, car un facteur 10 sur la longueur devient un facteur 1000 sur le volume.</p>
+  <div class="formula">
+    <div class="f-label">Chaîne de conversion des volumes</div>
+    <div class="f-eq">1 m³ = 1000 L &nbsp;=&nbsp; 1 L = 1 dm³ = 1000 cm³ = 1000 mL</div>
+    <div class="f-note"><b>Donc :</b> 1 mL = 1 cm³ &nbsp;·&nbsp; 1 m³ = 10⁶ cm³ &nbsp;·&nbsp; 1 L = 10⁻³ m³</div>
+  </div>
+  <p>La clé : <strong>cube les facteurs</strong>. Comme <span class="mono">1 m = 10 dm</span>, on a <span class="mono">1 m³ = (10 dm)³ = 1000 dm³ = 1000 L</span>. De même <span class="mono">1 dm = 10 cm</span> donne <span class="mono">1 dm³ = (10 cm)³ = 1000 cm³</span>.</p>
+  <div class="callout"><p><strong>L'égalité à graver.</strong> <span class="mono">1 L = 1 dm³ = 1000 cm³ = 1000 mL</span>, et donc <span class="mono">1 mL = 1 cm³</span>. C'est l'équivalence la plus utile de toute la chimie quantitative.</p></div>
+
+  <h3 class="sub">5 · La température : toujours en kelvin pour les calculs</h3>
+  <p>Le kelvin (K) et le degré Celsius (°C) ont la <strong>même taille de graduation</strong> ; ils ne diffèrent que par leur origine. Le zéro absolu (0 K) correspond à −273,15 °C.</p>
+  <div class="formula">
+    <div class="f-label">Conversion de température</div>
+    <div class="f-eq">T(K) = T(°C) + 273,15</div>
+    <div class="f-note">Au concours, on arrondit presque toujours à <b>+ 273</b>. Exemple : 25 °C = 298 K ; 0 °C = 273 K.</div>
+  </div>
+  <div class="warn-box"><p><span class="wt">⚠ Piège systématique (2022-Q4, 2023-Q5)</span>Dans <strong>toute</strong> loi des gaz (PV = nRT), la température DOIT être en kelvin. Oublier la conversion fausse tout le calcul. Un écart en °C (ex. ΔT) reste en revanche identique en K.</p></div>
+
+  <h3 class="sub">6 · La pression</h3>
+  <p>L'unité SI est le pascal (Pa = N/m²), mais la chimie utilise surtout l'atmosphère et le bar.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Unité</th><th>Symbole</th><th>Équivalence</th></tr></thead>
+      <tbody>
+        <tr><td>pascal (SI)</td><td class="num">Pa</td><td>unité de base</td></tr>
+        <tr><td>kilopascal</td><td class="num">kPa</td><td>1 kPa = 1000 Pa</td></tr>
+        <tr><td>bar</td><td class="num">bar</td><td>1 bar = 10⁵ Pa = 100 kPa</td></tr>
+        <tr><td>atmosphère</td><td class="num">atm</td><td>1 atm = 101 325 Pa = 1,013 bar</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout"><p><strong>Approximation tolérée.</strong> <span class="mono">1 bar ≈ 1 atm</span> (l'écart est de 1,3 %). Pour le choix de R dans PV = nRT : si P est en atm, R = 0,0821 L·atm·mol⁻¹·K⁻¹ ; si P est en Pa, R = 8,314 J·mol⁻¹·K⁻¹. (Détails au Module C.)</p></div>
+
+  <h3 class="sub">7 · Notation scientifique &amp; chiffres significatifs</h3>
+  <p>La <strong>notation scientifique</strong> écrit tout nombre sous la forme <span class="mono">a × 10ⁿ</span> avec <span class="mono">1 ≤ a &lt; 10</span>. Elle est indispensable pour manipuler N_A (≈ 6,022 × 10²³) ou des concentrations très faibles sans se tromper de zéro.</p>
+  <p>Les <strong>chiffres significatifs</strong> indiquent la précision d'une mesure. Règles essentielles :</p>
+  <ul class="clean">
+    <li>Tous les chiffres <strong>non nuls</strong> sont significatifs : 3,72 → 3 chiffres.</li>
+    <li>Les zéros <strong>entre</strong> des chiffres non nuls comptent : 5,03 → 3 chiffres.</li>
+    <li>Les zéros <strong>en tête</strong> ne comptent pas : 0,0042 → 2 chiffres.</li>
+    <li>Les zéros <strong>finaux après la virgule</strong> comptent : 2,50 → 3 chiffres.</li>
+    <li><strong>Multiplication / division</strong> : le résultat garde le nombre de chiffres significatifs du facteur le moins précis.</li>
+    <li><strong>Addition / soustraction</strong> : le résultat garde le nombre de décimales du terme le moins précis.</li>
+  </ul>
+  <div class="tip-box"><p><span class="wt">Réflexe concours</span>Le concours ARES est en QCM : les réponses proposées sont déjà arrondies. Calcule avec une précision suffisante, puis choisis la proposition la plus proche. Ne te perds pas dans 6 décimales inutiles.</p></div>
+
+  <div class="divider"></div>
+  <h3 class="sub">Synthèse : ce qu'il faut absolument savoir faire</h3>
+  <ul class="clean">
+    <li>Passer instantanément de <strong>m³ ↔ L ↔ mL ↔ cm³</strong> sans hésiter sur le facteur 1000.</li>
+    <li>Convertir <strong>kg ↔ g ↔ mg ↔ µg</strong> en distinguant milli (10⁻³) de micro (10⁻⁶).</li>
+    <li>Convertir <strong>°C → K</strong> par réflexe avant tout calcul de gaz ou d'équilibre.</li>
+    <li>Reconnaître <strong>1 bar ≈ 1 atm</strong> et choisir le bon R.</li>
+    <li>Lire et écrire en <strong>notation scientifique</strong> et arrondir intelligemment.</li>
+  </ul>
+</section>
+
+<!-- ════════ FORMULES ════════ -->
+<section class="panel" id="formules">
+  <p class="lede">Toutes les équivalences à mémoriser, regroupées. À relire jusqu'à ce qu'elles deviennent des automatismes.</p>
+
+  <h3 class="sub">Volumes</h3>
+  <div class="formula">
+    <div class="f-label">Conversions de volume</div>
+    <div class="f-eq">1 m³ = 1000 L<br>1 L = 1 dm³ = 1000 cm³ = 1000 mL<br>1 mL = 1 cm³</div>
+    <div class="f-note">Règle : on <b>cube</b> le facteur de longueur. 1 m = 10 dm → 1 m³ = 1000 dm³.</div>
+  </div>
+
+  <h3 class="sub">Masses</h3>
+  <div class="formula">
+    <div class="f-label">Conversions de masse</div>
+    <div class="f-eq">1 kg = 1000 g<br>1 g = 1000 mg = 10⁶ µg<br>1 mg = 1000 µg</div>
+    <div class="f-note"><b>milli</b> = 10⁻³ &nbsp;·&nbsp; <b>micro (µ)</b> = 10⁻⁶ &nbsp;→&nbsp; facteur 1000 entre les deux.</div>
+  </div>
+
+  <h3 class="sub">Température</h3>
+  <div class="formula">
+    <div class="f-label">Celsius → Kelvin</div>
+    <div class="f-eq">T(K) = T(°C) + 273,15 &nbsp;≈&nbsp; T(°C) + 273</div>
+    <div class="f-note">0 °C = 273 K &nbsp;·&nbsp; 25 °C = 298 K &nbsp;·&nbsp; 100 °C = 373 K. <b>Jamais</b> de calcul de gaz en °C.</div>
+  </div>
+
+  <h3 class="sub">Pression</h3>
+  <div class="formula">
+    <div class="f-label">Équivalences de pression</div>
+    <div class="f-eq">1 atm = 101 325 Pa = 1,013 bar<br>1 bar = 10⁵ Pa = 100 kPa<br>1 bar ≈ 1 atm</div>
+    <div class="f-note">Choix de R : P en atm → <b>R = 0,0821</b> L·atm·mol⁻¹·K⁻¹ ; P en Pa → <b>R = 8,314</b> J·mol⁻¹·K⁻¹.</div>
+  </div>
+
+  <h3 class="sub">Préfixes (puissances de 10)</h3>
+  <div class="formula light">
+    <div class="f-label">Mémo préfixes</div>
+    <div class="f-eq">G 10⁹ · M 10⁶ · k 10³ · (unité) · d 10⁻¹ · c 10⁻² · m 10⁻³ · µ 10⁻⁶ · n 10⁻⁹ · p 10⁻¹²</div>
+    <div class="f-note">Pour convertir : multiplier par le facteur du préfixe pour revenir à l'unité de base.</div>
+  </div>
+
+  <h3 class="sub">Notation scientifique</h3>
+  <div class="formula light">
+    <div class="f-label">Forme normalisée</div>
+    <div class="f-eq">N = a × 10ⁿ &nbsp; avec &nbsp; 1 ≤ a &lt; 10</div>
+    <div class="f-note">Produit : 10ⁿ × 10ᵐ = 10ⁿ⁺ᵐ &nbsp;·&nbsp; Quotient : 10ⁿ / 10ᵐ = 10ⁿ⁻ᵐ</div>
+  </div>
+</section>
+
+<!-- ════════ EXEMPLES ════════ -->
+<section class="panel" id="exemples">
+  <p class="lede">Cinq exemples résolus pas à pas, choisis sur les pièges réellement tombés aux annales. Suis chaque étape avant de passer aux exercices.</p>
+
+  <div class="example">
+    <div class="example-head"><span class="example-num">1</span><span class="example-title">Convertir un volume en litres</span><span class="example-tag">Inspiré 2022-Q6/Q21</span></div>
+    <p class="statement">Un récipient a un volume de <strong>0,250 m³</strong>. Exprime ce volume en litres, puis en cm³.</p>
+    <div class="solution">
+      <div class="sol-step"><span class="s-n">1</span><span class="s-txt">Utiliser l'équivalence de base.<span class="calc">1 m³ = 1000 L</span></span></div>
+      <div class="sol-step"><span class="s-n">2</span><span class="s-txt">Multiplier.<span class="calc">V = 0,250 × 1000 = 250 L</span></span></div>
+      <div class="sol-step"><span class="s-n">3</span><span class="s-txt">Passer aux cm³ : 1 L = 1000 cm³.<span class="calc">V = 250 × 1000 = 250 000 cm³ = 2,5 × 10⁵ cm³</span></span></div>
+      <div class="answer"><strong>Réponse :</strong> 0,250 m³ = 250 L = 2,5 × 10⁵ cm³.</div>
+    </div>
+  </div>
+
+  <div class="example">
+    <div class="example-head"><span class="example-num">2</span><span class="example-title">Distinguer milli et micro</span><span class="example-tag">Inspiré 2022-Q19</span></div>
+    <p class="statement">Une dose de médicament est de <strong>250 µg</strong>. Combien de grammes cela représente-t-il ? Et combien de mg ?</p>
+    <div class="solution">
+      <div class="sol-step"><span class="s-n">1</span><span class="s-txt">µ (micro) = 10⁻⁶.<span class="calc">1 µg = 10⁻⁶ g</span></span></div>
+      <div class="sol-step"><span class="s-n">2</span><span class="s-txt">Convertir en grammes.<span class="calc">m = 250 × 10⁻⁶ = 2,5 × 10⁻⁴ g = 0,000 25 g</span></span></div>
+      <div class="sol-step"><span class="s-n">3</span><span class="s-txt">En mg (1 mg = 1000 µg).<span class="calc">m = 250 / 1000 = 0,250 mg</span></span></div>
+      <div class="answer"><strong>Réponse :</strong> 250 µg = 2,5 × 10⁻⁴ g = 0,250 mg. <em>Le piège serait de lire µg comme mg et de trouver 1000× trop.</em></div>
+    </div>
+  </div>
+
+  <div class="example">
+    <div class="example-head"><span class="example-num">3</span><span class="example-title">Convertir une température avant un calcul de gaz</span><span class="example-tag">Inspiré 2022-Q4 / 2023-Q5</span></div>
+    <p class="statement">Un gaz est à <strong>27 °C</strong>. Quelle est sa température en kelvin ? Qu'est-ce que les « conditions normales » (CNTP) ?</p>
+    <div class="solution">
+      <div class="sol-step"><span class="s-n">1</span><span class="s-txt">Appliquer la conversion.<span class="calc">T = 27 + 273 = 300 K</span></span></div>
+      <div class="sol-step"><span class="s-n">2</span><span class="s-txt">Les CNTP correspondent à 0 °C et 1 atm.<span class="calc">T(CNTP) = 0 + 273 = 273 K &nbsp;(et non 298 K !)</span></span></div>
+      <div class="answer"><strong>Réponse :</strong> 27 °C = 300 K. Les CNTP sont à <strong>273 K</strong> (0 °C). Attention : « conditions standard » en thermodynamique = 298 K (25 °C) — ne pas confondre les deux jeux de conditions.</div>
+    </div>
+  </div>
+
+  <div class="example">
+    <div class="example-head"><span class="example-num">4</span><span class="example-title">Lire des unités composées de masse volumique</span><span class="example-tag">Inspiré 2024-Q3</span></div>
+    <p class="statement">Une masse volumique vaut <strong>2,7 g/cm³</strong>. Exprime-la en kg/m³ (l'unité SI).</p>
+    <div class="solution">
+      <div class="sol-step"><span class="s-n">1</span><span class="s-txt">Convertir le numérateur : 1 g = 10⁻³ kg.<span class="calc">2,7 g = 2,7 × 10⁻³ kg</span></span></div>
+      <div class="sol-step"><span class="s-n">2</span><span class="s-txt">Convertir le dénominateur : 1 cm³ = 10⁻⁶ m³.<span class="calc">1 cm³ = (10⁻² m)³ = 10⁻⁶ m³</span></span></div>
+      <div class="sol-step"><span class="s-n">3</span><span class="s-txt">Assembler.<span class="calc">ρ = (2,7 × 10⁻³ kg) / (10⁻⁶ m³) = 2,7 × 10³ = 2700 kg/m³</span></span></div>
+      <div class="answer"><strong>Réponse :</strong> 2,7 g/cm³ = 2700 kg/m³. <em>Astuce : 1 g/cm³ = 1000 kg/m³ exactement. Multiplie simplement par 1000.</em></div>
+    </div>
+  </div>
+
+  <div class="example">
+    <div class="example-head"><span class="example-num">5</span><span class="example-title">Notation scientifique &amp; chiffres significatifs</span><span class="example-tag">Compétence transversale</span></div>
+    <p class="statement">Calcule <strong>(3,0 × 10⁴) × (2,0 × 10⁻⁶)</strong> et exprime le résultat en notation scientifique avec le bon nombre de chiffres significatifs.</p>
+    <div class="solution">
+      <div class="sol-step"><span class="s-n">1</span><span class="s-txt">Multiplier les mantisses, additionner les exposants.<span class="calc">3,0 × 2,0 = 6,0 ; &nbsp; 10⁴ × 10⁻⁶ = 10⁻²</span></span></div>
+      <div class="sol-step"><span class="s-n">2</span><span class="s-txt">Assembler.<span class="calc">= 6,0 × 10⁻²</span></span></div>
+      <div class="sol-step"><span class="s-n">3</span><span class="s-txt">Chiffres significatifs : les deux facteurs ont 2 chiffres → le résultat en a 2.<span class="calc">→ 6,0 × 10⁻² (= 0,060)</span></span></div>
+      <div class="answer"><strong>Réponse :</strong> 6,0 × 10⁻² = 0,060. Le « 0 » final est conservé car il indique la précision (2 chiffres significatifs).</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ EXERCICES ════════ -->
+<section class="panel" id="exos">
+  <p class="lede">Six exercices calibrés sur la difficulté des QCM ARES. Cherche d'abord seul·e, calculatrice posée, puis déplie le corrigé.</p>
+
+  <details class="ex">
+    <summary><span class="ex-n">E1</span><span class="ex-q">Convertis : (a) 3,5 L en mL — (b) 0,75 m³ en L — (c) 4500 cm³ en L.</span><span class="ex-toggle"></span></summary>
+    <div class="ex-body">
+      <div class="corr-label">Corrigé</div>
+      <div class="calc">(a) 3,5 L × 1000 = 3500 mL
+(b) 0,75 m³ × 1000 = 750 L
+(c) 4500 cm³ ÷ 1000 = 4,5 L</div>
+      <p>Rappel : 1 L = 1000 mL = 1000 cm³ ; 1 m³ = 1000 L.</p>
+    </div>
+  </details>
+
+  <details class="ex">
+    <summary><span class="ex-n">E2</span><span class="ex-q">Convertis en grammes : (a) 2,5 kg — (b) 340 mg — (c) 1,2 × 10⁵ µg.</span><span class="ex-toggle"></span></summary>
+    <div class="ex-body">
+      <div class="corr-label">Corrigé</div>
+      <div class="calc">(a) 2,5 kg × 1000 = 2500 g
+(b) 340 mg × 10⁻³ = 0,340 g
+(c) 1,2 × 10⁵ µg × 10⁻⁶ = 1,2 × 10⁻¹ = 0,12 g</div>
+      <p>Le (c) est le piège micro : 1 µg = 10⁻⁶ g.</p>
+    </div>
+  </details>
+
+  <details class="ex">
+    <summary><span class="ex-n">E3</span><span class="ex-q">Un gaz passe de 17 °C à 87 °C. Donne les deux températures en kelvin et l'écart ΔT en K.</span><span class="ex-toggle"></span></summary>
+    <div class="ex-body">
+      <div class="corr-label">Corrigé</div>
+      <div class="calc">T₁ = 17 + 273 = 290 K
+T₂ = 87 + 273 = 360 K
+ΔT = 360 − 290 = 70 K  (= 87 − 17 = 70 °C aussi)</div>
+      <p>Un <em>écart</em> de température a la même valeur en K et en °C ; une <em>valeur absolue</em> non.</p>
+    </div>
+  </details>
+
+  <details class="ex">
+    <summary><span class="ex-n">E4</span><span class="ex-q">Exprime 1,5 atm en pascals et en bars (1 atm = 101 325 Pa).</span><span class="ex-toggle"></span></summary>
+    <div class="ex-body">
+      <div class="corr-label">Corrigé</div>
+      <div class="calc">P = 1,5 × 101 325 = 151 987,5 ≈ 1,52 × 10⁵ Pa
+En bar : 1,52 × 10⁵ / 10⁵ = 1,52 bar
+(vérif : 1,5 atm × 1,013 ≈ 1,52 bar)</div>
+      <p>1 bar = 10⁵ Pa ; 1 atm ≈ 1,013 bar.</p>
+    </div>
+  </details>
+
+  <details class="ex">
+    <summary><span class="ex-n">E5</span><span class="ex-q">Convertis une masse volumique de 0,92 g/mL en kg/m³.</span><span class="ex-toggle"></span></summary>
+    <div class="ex-body">
+      <div class="corr-label">Corrigé</div>
+      <div class="calc">1 g/mL = 1 g/cm³ = 1000 kg/m³
+ρ = 0,92 × 1000 = 920 kg/m³</div>
+      <p>Rappel : 1 mL = 1 cm³, donc g/mL et g/cm³ sont identiques ; ×1000 pour passer en kg/m³.</p>
+    </div>
+  </details>
+
+  <details class="ex">
+    <summary><span class="ex-n">E6</span><span class="ex-q">Effectue et donne le résultat en notation scientifique : (8,0 × 10⁻³) ÷ (4,0 × 10⁵).</span><span class="ex-toggle"></span></summary>
+    <div class="ex-body">
+      <div class="corr-label">Corrigé</div>
+      <div class="calc">Mantisses : 8,0 ÷ 4,0 = 2,0
+Exposants : 10⁻³ ÷ 10⁵ = 10⁻³⁻⁵ = 10⁻⁸
+Résultat = 2,0 × 10⁻⁸</div>
+      <p>Division → on <em>soustrait</em> les exposants.</p>
+    </div>
+  </details>
+</section>
+
+<!-- ════════ QCM ════════ -->
+<section class="panel" id="qcm">
+  <p class="lede">Six questions au format ARES (une seule bonne réponse). Clique sur ta proposition : la correction et l'explication s'affichent.</p>
+  <div id="qcm-zone"></div>
+</section>
+
+<!-- ════════ ASTUCES ════════ -->
+<section class="panel" id="astuces">
+  <p class="lede">Les automatismes qui font gagner du temps et évitent les pièges classiques le jour J.</p>
+
+  <div class="mnemo">
+    <h4><span class="ic">🪜</span>L'échelle des préfixes</h4>
+    <p>Visualise une échelle : chaque barreau vaut un facteur 10. Pour convertir, compte les barreaux entre les deux préfixes.</p>
+    <div class="ladder"><b>k</b>(10³) — h(10²) — da(10¹) — <b>unité</b>(10⁰) — d(10⁻¹) — c(10⁻²) — <b>m</b>(10⁻³) — · — · — <b>µ</b>(10⁻⁶)</div>
+    <p style="margin-top:0.7rem">De milli (10⁻³) à micro (10⁻⁶) : 3 barreaux → facteur 1000. C'est tout le piège.</p>
+  </div>
+
+  <div class="mnemo">
+    <h4><span class="ic">📦</span>Le réflexe « cube » des volumes</h4>
+    <p>Quand on passe d'une unité de longueur à une autre pour un <strong>volume</strong>, le facteur est <strong>au cube</strong>. 1 m = 10 dm, donc 1 m³ = 10³ dm³ = 1000 L. Ne jamais convertir un volume avec un simple ×10.</p>
+  </div>
+
+  <div class="mnemo">
+    <h4><span class="ic">🌡️</span>« Kelvin d'abord »</h4>
+    <p>Dès qu'une question parle de gaz, d'équilibre ou de température dans une formule : <strong>convertis en K avant tout</strong>. Écris « +273 » comme premier geste, automatiquement. C'est le piège récurrent le plus coûteux des annales.</p>
+  </div>
+
+  <div class="mnemo">
+    <h4><span class="ic">⚖️</span>g/cm³ → kg/m³ : ×1000</h4>
+    <p>Égalité à retenir telle quelle : <strong>1 g/cm³ = 1 g/mL = 1000 kg/m³</strong>. L'eau vaut 1 g/mL = 1000 kg/m³ — un excellent point de repère pour vérifier l'ordre de grandeur.</p>
+  </div>
+
+  <div class="tip-box"><p><span class="wt">Stratégie QCM</span>Avant de te lancer dans un calcul, <strong>repère l'unité demandée dans la réponse</strong>. Souvent, deux propositions ne diffèrent que d'un facteur 1000 : c'est le signe qu'un piège d'unité est tendu. Convertis tout dans une seule unité cohérente <em>avant</em> de calculer.</p></div>
+
+  <div class="mnemo">
+    <h4><span class="ic">🎯</span>CNTP ≠ conditions standard</h4>
+    <p><strong>CNTP</strong> (« normales ») = 0 °C = <strong>273 K</strong>, 1 atm → V_molaire = 22,4 L/mol. <br><strong>Conditions standard thermo</strong> = 25 °C = 298 K. Le mot « normales » dans un énoncé pointe vers 273 K.</p>
+  </div>
+</section>
+
+<footer class="container">
+  <div class="navfoot">
+    <a href="Module_A_index.html">← Index du Module A</a>
+    <a href="Module_A_Chapitre_2.html">Chapitre 2 · La mole →</a>
+  </div>
+  <p style="margin-top:1.5rem">Chimie ARES · Module A · Chapitre 1 — Préparation Concours Médecine 2026</p>
+</footer>
+
+</main>
+
+<script>
+// Tabs
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+
+// QCM engine
+const QCM=[
+  {src:"Inspiré 2024-Q3",q:"Parmi ces égalités d'unités, laquelle est CORRECTE ?",
+   opts:["1 m³ = 100 L","1 L = 1 dm³ = 1000 cm³","1 cm³ = 1000 mL","1 mg = 1 µg"],
+   correct:1,
+   exp:"1 L = 1 dm³ = 1000 cm³ = 1000 mL est l'égalité fondamentale. 1 m³ = 1000 L (pas 100). 1 cm³ = 1 mL. 1 mg = 1000 µg."},
+  {src:"Inspiré 2022-Q4",q:"Un gaz est à 127 °C. Quelle est sa température en kelvin ?",
+   opts:["127 K","146 K","273 K","400 K"],
+   correct:3,
+   exp:"T(K) = T(°C) + 273 = 127 + 273 = 400 K. Oublier le +273 (réponse 127 K) est l'erreur classique."},
+  {src:"Inspiré 2022-Q19",q:"Une masse de 4,0 × 10⁵ µg correspond à :",
+   opts:["0,40 g","4,0 g","40 g","400 g"],
+   correct:0,
+   exp:"1 µg = 10⁻⁶ g, donc 4,0 × 10⁵ × 10⁻⁶ = 4,0 × 10⁻¹ = 0,40 g. Confondre µg et mg donnerait 400 g (1000× trop)."},
+  {src:"Inspiré 2023-Q5",q:"Les conditions normales de température et de pression (CNTP) correspondent à :",
+   opts:["298 K et 1 atm","273 K et 1 atm","273 K et 1 bar exactement","310 K et 1 atm"],
+   correct:1,
+   exp:"CNTP = « normales » = 0 °C = 273 K, sous 1 atm. 298 K (25 °C) correspond aux conditions standard thermodynamiques, à ne pas confondre."},
+  {src:"Compétence transversale",q:"Le résultat de (6,0 × 10⁻⁴) × (5,0 × 10⁷) en notation scientifique est :",
+   opts:["3,0 × 10³","3,0 × 10⁴","30 × 10³","1,1 × 10⁴"],
+   correct:1,
+   exp:"Mantisses : 6,0 × 5,0 = 30 = 3,0 × 10¹. Exposants : 10⁻⁴ × 10⁷ = 10³. Total : 3,0 × 10¹ × 10³ = 3,0 × 10⁴. La forme « 30 × 10³ » n'est pas normalisée (a doit être entre 1 et 10)."},
+  {src:"Inspiré 2024-Q3",q:"Une masse volumique de 1,06 g/mL s'écrit, en unités SI :",
+   opts:["1,06 kg/m³","10,6 kg/m³","106 kg/m³","1060 kg/m³"],
+   correct:3,
+   exp:"1 g/mL = 1 g/cm³ = 1000 kg/m³. Donc 1,06 g/mL = 1060 kg/m³. Repère : l'eau (≈ 1 g/mL) vaut 1000 kg/m³."}
+];
+
+const zone=document.getElementById('qcm-zone');
+QCM.forEach((item,i)=>{
+  const card=document.createElement('div');card.className='qcm';
+  const letters=['A','B','C','D','E'];
+  card.innerHTML=`<div class="qcm-head"><span class="qcm-n">Q${i+1}</span><span class="qcm-q">${item.q}</span><span class="qcm-src">${item.src}</span></div>`;
+  const optWrap=document.createElement('div');optWrap.className='qcm-opts';
+  item.opts.forEach((o,j)=>{
+    const opt=document.createElement('div');opt.className='qcm-opt';
+    opt.innerHTML=`<span class="opt-l">${letters[j]}</span><span>${o}</span>`;
+    opt.addEventListener('click',()=>{
+      if(card.dataset.done)return;
+      card.dataset.done="1";
+      optWrap.querySelectorAll('.qcm-opt').forEach((el,k)=>{
+        el.classList.add('disabled');
+        if(k===item.correct)el.classList.add('correct');
+      });
+      if(j!==item.correct)opt.classList.add('wrong');
+      card.querySelector('.qcm-exp').classList.add('show');
+    });
+    optWrap.appendChild(opt);
+  });
+  card.appendChild(optWrap);
+  const exp=document.createElement('div');exp.className='qcm-exp';
+  exp.innerHTML=`<strong>Réponse : ${letters[item.correct]}.</strong> ${item.exp}`;
+  card.appendChild(exp);
+  zone.appendChild(card);
+});
+</script>
+</body>
+</html>

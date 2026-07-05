@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mathématiques — ARES 2026 | Accueil du cours</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Spline+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --encre:#16202e;--encre-2:#22303f;--papier:#fbfaf7;--craie:#ffffff;
+    --signal:#cf4034;--menthe:#0f7b6c;--or:#b5862a;--orange:#e07b39;
+    --ardoise:#5b6675;--brume:#e7e2d7;--brume-2:#f1eee6;
+    --ombre:0 1px 2px rgba(22,32,46,.06),0 8px 24px rgba(22,32,46,.05);
+    --ombre-lg:0 4px 12px rgba(22,32,46,.08),0 24px 48px rgba(22,32,46,.10);
+    --r:14px;
+    --display:'Archivo',system-ui,sans-serif;
+    --sans:'Spline Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+    --mono:'IBM Plex Mono',monospace;
+  }
+  body{background:var(--papier);color:var(--encre);font-family:var(--sans);font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased;min-height:100vh}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 clamp(1.2rem,4vw,2.5rem)}
+
+  /* ===== TOP NAV (shared, non-sticky) ===== */
+  .ares-nav{position:static;background:#ffffff;border-bottom:1px solid rgba(22,32,46,0.10);font-family:var(--sans);}
+  .ares-nav-inner{max-width:1080px;margin:0 auto;padding:9px clamp(1rem,4vw,2rem);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+  .ares-nav-home{font-weight:700;font-size:14.5px;color:var(--encre);text-decoration:none;letter-spacing:-0.01em;display:flex;align-items:center;gap:7px;}
+  .ares-nav-links{display:flex;gap:3px;flex-wrap:wrap;align-items:center;}
+  .ares-nav-links .sep{color:#b0a99a;font-size:12px;padding:0 3px;}
+  .ares-nav-links a{font-size:13px;font-weight:600;color:var(--ardoise);text-decoration:none;padding:5px 12px;border-radius:999px;transition:background .15s ease,color .15s ease;line-height:1.1;}
+  .ares-nav-links a:hover{background:var(--brume-2);color:var(--encre);}
+  .ares-nav-links a.active{background:var(--encre);color:var(--papier);}
+  .ares-nav-links a.ares-home-link{color:var(--menthe);}
+  @media (max-width:640px){.ares-nav-inner{padding:8px 14px;gap:8px;}.ares-nav-home{font-size:13.5px;}.ares-nav-links a{padding:5px 9px;font-size:12.5px;}}
+
+  /* ===== HERO ===== */
+  header.hero{background:var(--craie);border-bottom:1px solid var(--brume);position:relative;overflow:hidden}
+  header.hero::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--signal),var(--menthe),var(--orange))}
+  header.hero::after{content:"∑  √  π  ∫  ×  ÷  ≠  ≤  ∞";position:absolute;right:-10px;top:8px;font-family:var(--mono);font-size:80px;color:var(--encre);opacity:.03;letter-spacing:14px;white-space:nowrap;pointer-events:none}
+  .hero-in{padding:clamp(2.6rem,6vw,4.4rem) 0 2.6rem;position:relative;z-index:1}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ardoise);margin-bottom:16px}
+  .countdown{display:inline-block;background:var(--brume-2);color:var(--encre);border:1px solid var(--brume);padding:6px 15px;border-radius:999px;font-size:12.5px;font-weight:600;margin-bottom:20px}
+  header.hero h1{font-family:var(--display);font-size:clamp(38px,6.5vw,66px);font-weight:800;line-height:1.02;letter-spacing:-0.025em;margin-bottom:18px}
+  header.hero h1 span{color:var(--menthe)}
+  .lede{font-size:18px;color:var(--encre-2);max-width:700px;margin-bottom:28px}
+  .stats{display:flex;gap:34px;flex-wrap:wrap}
+  .stat{display:flex;flex-direction:column}
+  .stat b{font-family:var(--display);font-size:32px;font-weight:700;line-height:1}
+  .stat small{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--ardoise);margin-top:6px}
+
+  /* ===== SECTION ===== */
+  main{padding:44px 0 70px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
+  .sec-num{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--menthe)}
+  .sec-title{font-family:var(--display);font-size:26px;font-weight:700;letter-spacing:-0.01em}
+  .sec-sub{color:var(--ardoise);font-size:15px;margin-bottom:28px;max-width:720px}
+
+  /* ===== MODULE CARDS ===== */
+  .modules{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:20px}
+  .mod-card{background:var(--craie);border:1px solid var(--brume);border-top:3px solid var(--mc,var(--encre));border-radius:var(--r);padding:24px 24px 22px;box-shadow:var(--ombre);transition:transform .2s ease,box-shadow .2s ease;display:flex;flex-direction:column}
+  .mod-card:hover{transform:translateY(-3px);box-shadow:var(--ombre-lg)}
+  .mod-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:6px}
+  .mod-badge{font-family:var(--display);font-size:20px;font-weight:800;line-height:1;color:var(--mc,var(--encre));min-width:46px;height:46px;padding:0 8px;border-radius:11px;background:var(--mc-tint,var(--brume-2));display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .mod-weight{font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:999px;white-space:nowrap}
+  .w-critique{background:rgba(207,64,52,.12);color:var(--signal)}
+  .w-haute{background:rgba(224,123,57,.14);color:#b85f22}
+  .w-moyenne{background:rgba(15,123,108,.12);color:var(--menthe)}
+  .mod-theme{font-family:var(--display);font-size:21px;font-weight:700;line-height:1.2;margin:4px 0 8px}
+  .mod-liner{font-size:13.5px;color:var(--ardoise);line-height:1.5;margin-bottom:12px}
+  .mod-note{font-size:12px;color:#8b93a0;font-style:italic;margin-bottom:14px;padding-left:12px;border-left:2px solid var(--brume)}
+  .mod-chapters{list-style:none;margin-bottom:14px;border-top:1px solid var(--brume-2);padding-top:12px}
+  .mod-chapters li{padding:1px 0}
+  .mod-chapters a{display:flex;gap:9px;align-items:baseline;font-size:12.8px;color:var(--encre-2);text-decoration:none;padding:3px 6px;margin:0 -6px;border-radius:6px;transition:background .12s ease}
+  .mod-chapters a:hover{background:var(--brume-2);color:var(--encre)}
+  .mod-chapters .ch-id{font-family:var(--mono);font-size:10.5px;font-weight:500;color:var(--mc,var(--menthe));min-width:30px}
+  .mod-mnemo{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+  .mnemo{font-family:var(--mono);font-size:10.5px;color:var(--encre-2);background:var(--brume-2);border:1px solid var(--brume);border-radius:6px;padding:3px 8px}
+  .mod-actions{display:flex;gap:9px;margin-top:auto}
+  .btn{font-family:var(--sans);font-size:13px;font-weight:600;text-decoration:none;padding:10px 15px;border-radius:9px;text-align:center;transition:transform .12s ease,filter .12s ease,background .12s ease;display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:1}
+  .btn-primary{background:var(--mc,var(--encre));color:#fff}
+  .btn-primary:hover{transform:translateY(-1px);filter:brightness(1.08)}
+  .btn-ghost{background:var(--brume-2);color:var(--encre);border:1px solid var(--brume)}
+  .btn-ghost:hover{background:var(--brume);transform:translateY(-1px)}
+
+  footer{border-top:1px solid var(--brume);margin-top:54px;padding:34px 0 10px;text-align:center;color:var(--ardoise);font-size:13px}
+  footer p{margin-bottom:5px}
+  footer .ft{font-family:var(--display);font-size:16px;color:var(--encre);font-weight:700}
+
+  @media (max-width:640px){.modules{grid-template-columns:1fr}.stats{gap:22px}.stat b{font-size:27px}}
+</style>
+</head>
+<body>
+
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="index.html">📐 Maths · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <span class="sep">·</span>
+    <a class="ares-home-link active" href="index.html">Accueil</a>
+    <span class="sep">·</span>
+    <a href="Module%201/index_M1.html" title="Module 1 — Algèbre & calcul">Algèbre</a>
+    <a href="Module%202/index_M2.html" title="Module 2 — Géométrie & vecteurs">Géométrie</a>
+    <a href="Module%203/index_M3.html" title="Module 3 — Trigonométrie">Trigonométrie</a>
+  </div>
+</div></nav>
+
+<header class="hero">
+  <div class="wrap hero-in">
+    <div class="eyebrow">ARES Médecine &amp; Dentisterie · Mathématiques</div>
+    <span class="countdown">🎯 Concours : jeudi 27 août 2026 · Brussels Expo</span>
+    <h1>Mathématiques —<br>le cours <span>complet</span></h1>
+    <p class="lede">Les trois modules du programme : le socle algébrique, la géométrie et le calcul vectoriel, puis la trigonométrie. Chaque chapitre est une fiche autonome — cours, méthodes &amp; exemples, exercices, QCM d'annales et pièges ARES — calibrée sur les annales 2021–2025.</p>
+    <div class="stats">
+      <div class="stat"><b>3</b><small>Modules</small></div>
+      <div class="stat"><b>21</b><small>Chapitres</small></div>
+      <div class="stat"><b>3</b><small>QCM généraux</small></div>
+      <div class="stat"><b>21–25</b><small>Annales couvertes</small></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <div class="sec-head"><span class="sec-num">§ 1</span><h2 class="sec-title">Les trois modules</h2></div>
+    <p class="sec-sub">Ordre conseillé M1 → M2 → M3 : l'algèbre est le prérequis de tout le reste. Le badge indique le poids estimé au concours. Clique sur un chapitre pour l'ouvrir, ou sur « Index » pour le tableau de bord complet du module.</p>
+
+    <div class="modules">
+
+      <!-- MODULE 1 -->
+      <article class="mod-card" style="--mc:#cf4034;--mc-tint:#f6ddd9">
+        <div class="mod-top">
+          <div class="mod-badge">M1</div>
+          <span class="mod-weight w-critique">Critique</span>
+        </div>
+        <div class="mod-theme">Algèbre &amp; calcul</div>
+        <p class="mod-liner">Le socle : des nombres réels aux équations du 2nd degré, systèmes, pourcentages et mise en équation d'énoncés.</p>
+        <p class="mod-note">Prérequis transversal : le calcul algébrique conditionne tous les autres modules de maths et de physique.</p>
+        <ul class="mod-chapters">
+          <li><a href="Module%201/M1-1_nombres_reels.html"><span class="ch-id">M1.1</span>Nombres réels &amp; fractions</a></li>
+          <li><a href="Module%201/M1-2_produits_remarquables.html"><span class="ch-id">M1.2</span>Produits remarquables &amp; factorisation</a></li>
+          <li><a href="Module%201/M1-3_puissances_radicaux.html"><span class="ch-id">M1.3</span>Puissances &amp; radicaux</a></li>
+          <li><a href="Module%201/M1-4_polynomes.html"><span class="ch-id">M1.4</span>Polynômes</a></li>
+          <li><a href="Module%201/M1-5_equations_inequations_1er.html"><span class="ch-id">M1.5</span>Équations &amp; inéquations du 1er degré</a></li>
+          <li><a href="Module%201/M1-6_second_degre.html"><span class="ch-id">M1.6</span>Équations &amp; inéquations du 2nd degré</a></li>
+          <li><a href="Module%201/M1-7_systemes_equations.html"><span class="ch-id">M1.7</span>Systèmes d'équations</a></li>
+          <li><a href="Module%201/M1-8_equations_irrationnelles.html"><span class="ch-id">M1.8</span>Équations irrationnelles</a></li>
+          <li><a href="Module%201/M1-9_proportionnalite_pourcentages.html"><span class="ch-id">M1.9</span>Proportionnalité &amp; pourcentages</a></li>
+          <li><a href="Module%201/M1-P_modelisation.html"><span class="ch-id">M1.P</span>Modélisation &amp; mise en équation</a></li>
+        </ul>
+        <div class="mod-mnemo">
+          <span class="mnemo">√(A²) = |A|</span>
+          <span class="mnemo">Δ = b² − 4ac</span>
+          <span class="mnemo">S = −b/a · P = c/a</span>
+        </div>
+        <div class="mod-actions">
+          <a class="btn btn-primary" href="Module%201/index_M1.html">Index</a>
+          <a class="btn btn-ghost" href="Module%201/QCM_general_M1.html">QCM</a>
+        </div>
+      </article>
+
+      <!-- MODULE 2 -->
+      <article class="mod-card" style="--mc:#0f7b6c;--mc-tint:#d3e8e4">
+        <div class="mod-top">
+          <div class="mod-badge">M2</div>
+          <span class="mod-weight w-haute">Haute</span>
+        </div>
+        <div class="mod-theme">Géométrie &amp; calcul vectoriel</div>
+        <p class="mod-liner">Géométrie synthétique, vecteurs et géométrie analytique du plan : des angles et Pythagore jusqu'au produit scalaire et aux droites.</p>
+        <p class="mod-note">M2.5 (géométrie analytique) est le chapitre le plus rentable — présent dans 6 annales.</p>
+        <ul class="mod-chapters">
+          <li><a href="Module%202/M2-1_angles_perpendicularite.html"><span class="ch-id">M2.1</span>Parallélisme, angles &amp; perpendicularité</a></li>
+          <li><a href="Module%202/M2-2_pythagore_alkashi.html"><span class="ch-id">M2.2</span>Pythagore &amp; sa généralisation</a></li>
+          <li><a href="Module%202/M2-3_vecteurs_chasles.html"><span class="ch-id">M2.3</span>Vecteurs : addition, Chasles, composantes</a></li>
+          <li><a href="Module%202/M2-4_produit_scalaire.html"><span class="ch-id">M2.4</span>Produit scalaire, bases orthonormées, norme</a></li>
+          <li><a href="Module%202/M2-5_geometrie_analytique.html"><span class="ch-id">M2.5</span>Géométrie analytique : droites, pente, ∥, ⊥</a></li>
+        </ul>
+        <div class="mod-mnemo">
+          <span class="mnemo">a² = b² + c² − 2bc·cos A</span>
+          <span class="mnemo">∥ : mêmes pentes · ⊥ : produit = −1</span>
+        </div>
+        <div class="mod-actions">
+          <a class="btn btn-primary" href="Module%202/index_M2.html">Index</a>
+          <a class="btn btn-ghost" href="Module%202/M2_QCM_general.html">QCM</a>
+        </div>
+      </article>
+
+      <!-- MODULE 3 -->
+      <article class="mod-card" style="--mc:#e07b39;--mc-tint:#f6e1cf">
+        <div class="mod-top">
+          <div class="mod-badge">M3</div>
+          <span class="mod-weight w-haute">Haute</span>
+        </div>
+        <div class="mod-theme">Trigonométrie</div>
+        <p class="mod-liner">Cercle trigonométrique, angles associés et usuels, identités fondamentales, triangles &amp; aire, et équations trigonométriques.</p>
+        <p class="mod-note">14 annales réelles ; M3.4 et M3.5 concentrent 8 annales et les pièges-signatures.</p>
+        <ul class="mod-chapters">
+          <li><a href="Module%203/M3-1_cercle_trigonometrique.html"><span class="ch-id">M3.1</span>Cercle trigo, radians &amp; signes par quadrant</a></li>
+          <li><a href="Module%203/M3-2_angles_associes.html"><span class="ch-id">M3.2</span>Angles associés</a></li>
+          <li><a href="Module%203/M3-3_angles_usuels.html"><span class="ch-id">M3.3</span>Nombres trigonométriques &amp; angles usuels</a></li>
+          <li><a href="Module%203/M3-4_relation_addition_duplication.html"><span class="ch-id">M3.4</span>Relation fondamentale, addition &amp; duplication</a></li>
+          <li><a href="Module%203/M3-5_triangles_aire.html"><span class="ch-id">M3.5</span>Trigonométrie dans les triangles &amp; aire</a></li>
+          <li><a href="Module%203/M3-6_equations_trigo.html"><span class="ch-id">M3.6</span>Équations trigonométriques</a></li>
+        </ul>
+        <div class="mod-mnemo">
+          <span class="mnemo">sin²x + cos²x = 1</span>
+          <span class="mnemo">Aire = ½·a·b·sin C</span>
+          <span class="mnemo">SOH-CAH-TOA</span>
+        </div>
+        <div class="mod-actions">
+          <a class="btn btn-primary" href="Module%203/index_M3.html">Index</a>
+          <a class="btn btn-ghost" href="Module%203/QCM_general_M3.html">QCM</a>
+        </div>
+      </article>
+
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="ft">Mathématiques — Préparation au concours ARES</p>
+    <p>Médecine &amp; Dentisterie · Belgique · session du 27 août 2026</p>
+    <p style="margin-top:12px;color:#a7a293">Page d'accueil du cours — conserve l'arborescence des dossiers intacte pour que tous les liens fonctionnent.</p>
+  </div>
+</footer>
+
+</body>
+</html>

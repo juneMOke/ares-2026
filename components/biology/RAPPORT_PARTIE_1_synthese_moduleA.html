@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rapport Stratégique ARES Bio · Partie 1 · Synthèse + Module A</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --paper: #fdfcf7;
+    --rule: #d4cfc0;
+    --muted: #6b6557;
+    --accent-A: #2d5d3f;
+    --accent-A-soft: #e8f0e8;
+    --accent-B: #8b3a2a;
+    --accent-B-soft: #f5e8e3;
+    --accent-C: #b8842c;
+    --accent-C-soft: #f7eed9;
+    --highlight: #fef4c8;
+    --warn: #c4452f;
+    --warn-soft: #fbe8e3;
+    --code-bg: #f0ece0;
+    --shadow-paper: 0 1px 0 rgba(0,0,0,0.04), 0 4px 24px rgba(0,0,0,0.06);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter Tight', -apple-system, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.65;
+    font-size: 16px;
+    padding: 0;
+  }
+  .page-wrap {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 60px 48px 120px;
+  }
+  /* Header de couverture */
+  .cover {
+    border-top: 4px solid var(--ink);
+    border-bottom: 1px solid var(--rule);
+    padding: 48px 0 56px;
+    margin-bottom: 48px;
+  }
+  .cover-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 24px;
+  }
+  .cover h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 800;
+    font-size: 56px;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+  }
+  .cover h1 em {
+    font-style: italic;
+    color: var(--accent-A);
+  }
+  .cover-sub {
+    font-size: 18px;
+    color: var(--muted);
+    max-width: 600px;
+    line-height: 1.5;
+  }
+  .cover-tags {
+    margin-top: 32px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    padding: 5px 12px;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    background: var(--paper);
+    text-transform: uppercase;
+  }
+  .tag.module-A { border-color: var(--accent-A); color: var(--accent-A); }
+  .tag.module-B { border-color: var(--accent-B); color: var(--accent-B); }
+  .tag.module-C { border-color: var(--accent-C); color: var(--accent-C); }
+
+  /* Sommaire */
+  .toc {
+    background: var(--accent-A-soft);
+    padding: 32px 36px;
+    margin: 0 0 56px;
+    border-left: 4px solid var(--accent-A);
+  }
+  .toc h2 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    color: var(--accent-A);
+  }
+  .toc ol {
+    list-style: none;
+    counter-reset: toc-counter;
+  }
+  .toc ol li {
+    counter-increment: toc-counter;
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--rule);
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .toc ol li:last-child { border-bottom: none; }
+  .toc ol li::before {
+    content: counter(toc-counter, decimal-leading-zero);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+  .toc ol li a {
+    color: var(--ink);
+    text-decoration: none;
+    flex-grow: 1;
+    transition: color 0.2s;
+  }
+  .toc ol li a:hover { color: var(--accent-A); }
+  .toc ol li .page-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  /* Sections principales */
+  section {
+    margin-bottom: 72px;
+  }
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  h2.section-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 800;
+    font-size: 38px;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    margin-bottom: 24px;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 16px;
+  }
+  h3.subsection-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 26px;
+    line-height: 1.2;
+    margin: 40px 0 16px;
+    color: var(--ink);
+  }
+  h4.minor-title {
+    font-family: 'Inter Tight', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin: 28px 0 12px;
+    color: var(--accent-A);
+  }
+  p { margin-bottom: 14px; }
+
+  /* Blocs spécifiques */
+  .pull-quote {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 22px;
+    line-height: 1.4;
+    color: var(--accent-A);
+    border-left: 3px solid var(--accent-A);
+    padding: 16px 24px;
+    margin: 28px 0;
+    background: var(--accent-A-soft);
+  }
+  .key-fact {
+    background: var(--highlight);
+    padding: 20px 24px;
+    margin: 24px 0;
+    border-left: 4px solid #d4a72c;
+    font-size: 15px;
+  }
+  .key-fact strong {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    color: #8a6d12;
+  }
+  .warning-box {
+    background: var(--warn-soft);
+    padding: 20px 24px;
+    margin: 24px 0;
+    border-left: 4px solid var(--warn);
+    font-size: 15px;
+  }
+  .warning-box strong {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    color: var(--warn);
+  }
+  .mnemo-box {
+    background: var(--accent-A-soft);
+    padding: 16px 22px;
+    margin: 16px 0;
+    border-radius: 4px;
+    font-size: 15px;
+  }
+  .mnemo-box strong {
+    color: var(--accent-A);
+    font-weight: 700;
+  }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 24px 0;
+    font-size: 14px;
+  }
+  th {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 10px 12px;
+    text-align: left;
+    font-family: 'Inter Tight', sans-serif;
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+  }
+  tr:hover { background: var(--accent-A-soft); }
+  td.center { text-align: center; }
+  td.mono {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+  }
+
+  /* Sous-thème card */
+  .theme-card {
+    border: 1px solid var(--rule);
+    border-left-width: 6px;
+    padding: 32px 36px;
+    margin: 32px 0;
+    background: white;
+    box-shadow: var(--shadow-paper);
+    border-radius: 2px;
+  }
+  .theme-card.module-A { border-left-color: var(--accent-A); }
+  .theme-card.priority-critical { border-left-color: var(--warn); border-left-width: 8px; }
+  .theme-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px dashed var(--rule);
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .theme-card-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 24px;
+    line-height: 1.2;
+    flex-grow: 1;
+  }
+  .theme-card-meta {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .priority-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    padding: 5px 12px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .priority-critical { background: var(--warn); color: white; }
+  .priority-high { background: #e6a82c; color: white; }
+  .priority-medium { background: var(--muted); color: white; }
+  .priority-low { background: var(--rule); color: var(--ink); }
+  .freq-counter {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    background: var(--code-bg);
+    padding: 5px 10px;
+    border-radius: 4px;
+  }
+  .theme-card h5 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin: 20px 0 10px;
+    color: var(--accent-A);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .theme-card h5::before {
+    content: "▸";
+    color: var(--accent-A);
+  }
+  .theme-card ul, .theme-card ol {
+    padding-left: 22px;
+    font-size: 15px;
+  }
+  .theme-card ul li, .theme-card ol li {
+    margin-bottom: 6px;
+    line-height: 1.55;
+  }
+  .qcm-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .qcm-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 4px 10px;
+    background: var(--code-bg);
+    border-radius: 3px;
+    color: var(--ink);
+  }
+
+  /* Stats hero */
+  .stats-hero {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin: 32px 0;
+  }
+  .stat-cell {
+    background: white;
+    border: 1px solid var(--rule);
+    padding: 24px 16px;
+    text-align: center;
+    border-radius: 4px;
+  }
+  .stat-num {
+    font-family: 'Fraunces', serif;
+    font-weight: 800;
+    font-size: 42px;
+    line-height: 1;
+    color: var(--ink);
+    display: block;
+    margin-bottom: 6px;
+  }
+  .stat-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .stat-cell.module-A .stat-num { color: var(--accent-A); }
+  .stat-cell.module-B .stat-num { color: var(--accent-B); }
+  .stat-cell.module-C .stat-num { color: var(--accent-C); }
+
+  /* Citations / sources */
+  .source-list {
+    background: var(--code-bg);
+    padding: 16px 24px;
+    border-radius: 4px;
+    margin: 16px 0;
+    font-size: 13px;
+  }
+  .source-list strong {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    color: var(--muted);
+  }
+
+  /* Print styles */
+  @media print {
+    body { font-size: 11pt; }
+    .page-wrap { padding: 0; max-width: none; }
+    section { page-break-inside: avoid; }
+    .theme-card { page-break-inside: avoid; }
+    .cover { page-break-after: always; }
+    h2.section-title { page-break-before: always; }
+  }
+
+  /* Responsive */
+  @media (max-width: 640px) {
+    .page-wrap { padding: 32px 20px; }
+    .cover h1 { font-size: 36px; }
+    .stats-hero { grid-template-columns: repeat(2, 1fr); }
+    .theme-card { padding: 20px 22px; }
+  }
+
+  hr.section-break {
+    border: none;
+    border-top: 1px solid var(--rule);
+    margin: 56px 0;
+  }
+  hr.fancy {
+    border: none;
+    text-align: center;
+    margin: 48px 0;
+    color: var(--muted);
+  }
+  hr.fancy::before {
+    content: "❦";
+    font-size: 20px;
+  }
+</style>
+</head>
+<body>
+<style>
+.ares-nav{position:sticky;top:0;z-index:99999;background:rgba(255,255,255,0.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,0,0,0.09);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;}
+.ares-nav-inner{max-width:1100px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.ares-nav-home{font-weight:700;font-size:15px;color:#1F1F1D;text-decoration:none;letter-spacing:-0.01em;}
+.ares-nav-links{display:flex;gap:4px;flex-wrap:wrap;}
+.ares-nav-links a{font-size:13.5px;font-weight:600;color:#4A4A47;text-decoration:none;padding:6px 14px;border-radius:999px;transition:all .15s ease;}
+.ares-nav-links a:hover{background:rgba(0,0,0,0.06);color:#1F1F1D;}
+.ares-nav-links a.active{background:#1F1F1D;color:#fff;}
+@media (max-width:600px){.ares-nav-inner{padding:8px 16px;}.ares-nav-home{font-size:14px;}.ares-nav-links a{padding:5px 10px;font-size:12.5px;}}
+</style>
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="index.html">🧬 Biologie · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <a href="index.html">Accueil</a>
+    <a href="Module%20A/Th%C3%A9orie/index/Index.html">Module A</a>
+    <a href="Module%20B/Theorie/index.html">Module B</a>
+    <a href="Module%20C/Theory/index.html">Module C</a>
+  </div>
+</div></nav>
+
+<div class="page-wrap">
+
+<!-- ============================================================ -->
+<!-- COUVERTURE                                                   -->
+<!-- ============================================================ -->
+<header class="cover">
+  <div class="cover-meta">
+    <span>Rapport stratégique · Partie 1/3</span>
+    <span>Mai 2026</span>
+  </div>
+  <h1>ARES Biologie<br><em>Cartographie pédagogique</em><br>2022–2025</h1>
+  <p class="cover-sub">
+    Analyse de 58 questions authentiques d'examens d'entrée
+    Médecine/Dentisterie. Synthèse exécutive et plongée
+    approfondie dans le Module A — le plus représenté
+    (32 questions, 55 % des annales).
+  </p>
+  <div class="cover-tags">
+    <span class="tag">58 questions analysées</span>
+    <span class="tag">4 années consécutives</span>
+    <span class="tag module-A">Module A · 32 Q</span>
+    <span class="tag module-B">Module B · 13 Q</span>
+    <span class="tag module-C">Module C · 13 Q</span>
+  </div>
+</header>
+
+<!-- ============================================================ -->
+<!-- SOMMAIRE                                                     -->
+<!-- ============================================================ -->
+<nav class="toc">
+  <h2>Sommaire — Partie 1</h2>
+  <ol>
+    <li><a href="#pourquoi">Pourquoi ce rapport et comment l'utiliser</a><span class="page-num">§ 1</span></li>
+    <li><a href="#synthese">Synthèse exécutive</a><span class="page-num">§ 2</span></li>
+    <li><a href="#tendances">Tendances clés sur 4 ans</a><span class="page-num">§ 3</span></li>
+    <li><a href="#methode">Méthodologie d'analyse</a><span class="page-num">§ 4</span></li>
+    <li><a href="#moduleA-intro">Module A — Vue d'ensemble</a><span class="page-num">§ 5</span></li>
+    <li><a href="#A4">A4 · Méiose et gamétogenèse <em>(critique)</em></a><span class="page-num">§ 6</span></li>
+    <li><a href="#A8">A8 · Synthèse des protéines <em>(critique)</em></a><span class="page-num">§ 7</span></li>
+    <li><a href="#A3">A3 · Mitose et cycle cellulaire <em>(critique)</em></a><span class="page-num">§ 8</span></li>
+    <li><a href="#A5">A5 · Organites cellulaires <em>(haute)</em></a><span class="page-num">§ 9</span></li>
+    <li><a href="#A1">A1 · Le vivant <em>(haute)</em></a><span class="page-num">§ 10</span></li>
+    <li><a href="#A2">A2 · Molécules du vivant <em>(moyenne)</em></a><span class="page-num">§ 11</span></li>
+    <li><a href="#A7">A7 · Métabolisme <em>(moyenne)</em></a><span class="page-num">§ 12</span></li>
+    <li><a href="#A6">A6 · Transport membranaire <em>(faible)</em></a><span class="page-num">§ 13</span></li>
+    <li><a href="#suite">Ce qui vient en Parties 2 et 3</a><span class="page-num">§ 14</span></li>
+  </ol>
+</nav>
+
+<!-- ============================================================ -->
+<!-- 1. POURQUOI CE RAPPORT                                       -->
+<!-- ============================================================ -->
+<section id="pourquoi">
+  <div class="section-num">§ 1 · Préambule</div>
+  <h2 class="section-title">Pourquoi ce rapport et comment l'utiliser</h2>
+
+  <p>Ce document est le résultat d'une analyse systématique de <strong>58 questions ARES authentiques</strong> sur les sessions 2022, 2023, 2024 et 2025. Chaque question a été décomposée selon son module, son sous-thème, sa difficulté, ses pièges et ses connexions conceptuelles avec d'autres notions du programme.</p>
+
+  <p>L'objectif n'est <em>pas</em> de fournir un résumé de cours — les supports UCL le font déjà très bien. L'objectif est de répondre à une question pratique :</p>
+
+  <div class="pull-quote">
+    « Étant donné le temps limité avant le concours, sur quelles notions concentrer la révision pour maximiser la probabilité de répondre juste, et avec quels supports concrets ? »
+  </div>
+
+  <h4 class="minor-title">Trois usages principaux</h4>
+  <ol style="padding-left: 22px; margin-bottom: 20px;">
+    <li><strong>Pilotage personnel</strong> — Identifier les sous-thèmes à priorité critique et y consacrer plus de temps qu'aux thèmes secondaires.</li>
+    <li><strong>Brief pour le second chat</strong> — La Partie 3 contient un prompt prêt à l'emploi qui transformera ce rapport en générateur de cours ciblés.</li>
+    <li><strong>Diagnostic de progression</strong> — Pour chaque sous-thème, des QCM de référence sont listés avec leur ID. Tu peux les refaire pour valider ta maîtrise avant de passer au suivant.</li>
+  </ol>
+
+  <div class="key-fact">
+    <strong>À garder en tête</strong>
+    L'échantillon de 58 questions sur 4 ans donne une <em>tendance solide</em> mais pas une exhaustivité. Les notions absentes des annales 2022–2025 ne sont pas pour autant exclues du concours 2026. Ce rapport oriente sans dispenser de couvrir l'ensemble du programme officiel.
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 2. SYNTHÈSE EXÉCUTIVE                                        -->
+<!-- ============================================================ -->
+<section id="synthese">
+  <div class="section-num">§ 2 · Vue d'ensemble</div>
+  <h2 class="section-title">Synthèse exécutive</h2>
+
+  <p>Voici les chiffres clés, à connaître pour comprendre la suite du rapport.</p>
+
+  <div class="stats-hero">
+    <div class="stat-cell">
+      <span class="stat-num">58</span>
+      <span class="stat-label">Questions analysées</span>
+    </div>
+    <div class="stat-cell module-A">
+      <span class="stat-num">55 %</span>
+      <span class="stat-label">Module A</span>
+    </div>
+    <div class="stat-cell module-B">
+      <span class="stat-num">22 %</span>
+      <span class="stat-label">Module B</span>
+    </div>
+    <div class="stat-cell module-C">
+      <span class="stat-num">22 %</span>
+      <span class="stat-label">Module C</span>
+    </div>
+  </div>
+
+  <h3 class="subsection-title">Répartition par année et par module</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Année</th>
+        <th class="center">Total</th>
+        <th class="center">Module A</th>
+        <th class="center">Module B</th>
+        <th class="center">Module C</th>
+        <th class="center">Difficulté moyenne</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>2022</strong></td>
+        <td class="center">28</td>
+        <td class="center">17</td>
+        <td class="center">5</td>
+        <td class="center">6</td>
+        <td class="center">3,1 / 5</td>
+      </tr>
+      <tr>
+        <td><strong>2023</strong></td>
+        <td class="center">10</td>
+        <td class="center">5</td>
+        <td class="center">3</td>
+        <td class="center">2</td>
+        <td class="center">3,5 / 5</td>
+      </tr>
+      <tr>
+        <td><strong>2024</strong></td>
+        <td class="center">10</td>
+        <td class="center">6</td>
+        <td class="center">3</td>
+        <td class="center">1</td>
+        <td class="center">3,7 / 5</td>
+      </tr>
+      <tr>
+        <td><strong>2025</strong></td>
+        <td class="center">10</td>
+        <td class="center">4</td>
+        <td class="center">2</td>
+        <td class="center">4</td>
+        <td class="center">3,6 / 5</td>
+      </tr>
+      <tr style="background: var(--accent-A-soft); font-weight: 600;">
+        <td>Total</td>
+        <td class="center">58</td>
+        <td class="center">32</td>
+        <td class="center">13</td>
+        <td class="center">13</td>
+        <td class="center">≈ 3,5 / 5</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>L'examen 2022 est l'unique année à 28 questions — le format suivant (10 questions/an) reflète probablement un changement dans la part biologie au sein de l'examen global. Pour 2026, tabler sur <strong>une dizaine de questions de biologie</strong> est l'hypothèse la plus prudente.</p>
+
+  <h3 class="subsection-title">Top 5 des sous-thèmes les plus fréquents</h3>
+  <table>
+    <thead>
+      <tr>
+        <th class="center">Rang</th>
+        <th>Sous-thème</th>
+        <th>Module</th>
+        <th class="center">Occurrences</th>
+        <th class="center">% des annales</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="center">🥇</td>
+        <td><strong>A4 · Méiose et gamétogenèse</strong></td>
+        <td>A</td>
+        <td class="center">8</td>
+        <td class="center">14 %</td>
+      </tr>
+      <tr>
+        <td class="center">🥈</td>
+        <td><strong>A8 · Synthèse des protéines</strong></td>
+        <td>A</td>
+        <td class="center">7</td>
+        <td class="center">12 %</td>
+      </tr>
+      <tr>
+        <td class="center">🥉</td>
+        <td><strong>A3 · Mitose et cycle cellulaire</strong></td>
+        <td>A</td>
+        <td class="center">7</td>
+        <td class="center">12 %</td>
+      </tr>
+      <tr>
+        <td class="center">4</td>
+        <td><strong>B2 · Hérédité humaine</strong></td>
+        <td>B</td>
+        <td class="center">7</td>
+        <td class="center">12 %</td>
+      </tr>
+      <tr>
+        <td class="center">5</td>
+        <td><strong>C1 · Évolution</strong></td>
+        <td>C</td>
+        <td class="center">6</td>
+        <td class="center">10 %</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="key-fact">
+    <strong>Le constat fort</strong>
+    Cinq sous-thèmes concentrent à eux seuls <strong>60 % des questions</strong> sur 4 ans. Trois sont dans le Module A. Maîtriser ces cinq blocs est la priorité absolue avant de s'étendre au reste du programme.
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 3. TENDANCES CLÉS                                            -->
+<!-- ============================================================ -->
+<section id="tendances">
+  <div class="section-num">§ 3 · Lecture longitudinale</div>
+  <h2 class="section-title">Tendances clés sur 4 ans</h2>
+
+  <h3 class="subsection-title">Tendance n°1 — La difficulté augmente</h3>
+  <p>La difficulté moyenne passe de <strong>3,1/5 en 2022 à 3,7/5 en 2024</strong>, puis se stabilise à 3,6/5 en 2025. Concrètement, cela signifie que la proportion de questions « ⭐⭐⭐⭐ » (difficiles) et « ⭐⭐⭐⭐⭐ » (très difficiles) augmente. Les questions de pure mémorisation deviennent rares ; les questions de raisonnement, de calcul ou de synthèse multi-modules dominent.</p>
+
+  <p><strong>Implication pour la préparation :</strong> viser un niveau de maîtrise « ⭐⭐⭐⭐ » sur les sous-thèmes prioritaires. Connaître la définition d'une notion ne suffit plus — il faut savoir l'appliquer dans des situations nouvelles.</p>
+
+  <h3 class="subsection-title">Tendance n°2 — Les questions « négatives » sont la norme</h3>
+  <p>Une fraction importante des questions est formulée sous la forme <em>« laquelle est fausse ? »</em> ou <em>« lequel n'est pas… ? »</em>. Sur les 58 questions, on en compte au moins une douzaine de ce type. Cette formulation impose une discipline de lecture : éliminer méthodiquement les propositions vraies pour identifier la fausse.</p>
+
+  <div class="warning-box">
+    <strong>Erreur fréquente</strong>
+    En lecture rapide, l'œil cherche la « bonne » proposition et tombe dans le piège : on coche celle qui semble la plus juste, alors qu'on devait identifier celle qui est <em>fausse</em>. Toujours souligner le mot-clé « fausse », « pas », « ne… pas » avant de lire les propositions.
+  </div>
+
+  <h3 class="subsection-title">Tendance n°3 — Distinctions conceptuelles fines</h3>
+  <p>Les distracteurs ne sont quasiment jamais grossiers. Ils reposent presque tous sur des distinctions subtiles entre concepts proches :</p>
+  <ul style="padding-left: 22px;">
+    <li><strong>Sélection naturelle</strong> vs <strong>dérive génétique</strong> (Q6 et Q9-2022, Q7-2023, Q9-2025)</li>
+    <li><strong>Code génétique</strong> vs <strong>séquence d'ADN</strong> (Q17-2022)</li>
+    <li><strong>Chromatides sœurs</strong> vs <strong>chromosomes homologues</strong> (Q12-2022, Q27-2022)</li>
+    <li><strong>Brassage interchromosomique</strong> vs <strong>intrachromosomique</strong> (Q2-2025)</li>
+    <li><strong>Parasitisme</strong> vs <strong>commensalisme</strong> vs <strong>mutualisme</strong> (Q16-2022, Q5-2024)</li>
+    <li><strong>Code génétique redondant</strong> vs <strong>« 1 a.a. = 1 ARNt »</strong> — concept des isoaccepteurs (Q10-2025)</li>
+  </ul>
+
+  <p>Ces distinctions sont le cœur de la difficulté de l'examen. Un cours efficace doit y consacrer un temps disproportionné par rapport à leur volume théorique.</p>
+
+  <h3 class="subsection-title">Tendance n°4 — Les calculs reviennent régulièrement</h3>
+  <p>Au moins six questions impliquent un calcul explicite :</p>
+  <ul style="padding-left: 22px;">
+    <li><strong>Puissances de 2</strong> — gamètes (Q10-2022), mitoses successives (Q11-2022), Meselson-Stahl (Q7-2024)</li>
+    <li><strong>Probabilités génétiques</strong> — arbre généalogique (Q24-2022), Huntington (Q3-2023), tétrahybridisme (Q8-2023)</li>
+    <li><strong>Loi de Chargaff</strong> — calcul de pourcentages de bases (Q2-2024)</li>
+    <li><strong>Comptage</strong> — nombre d'uraciles dans un ARN à partir d'un brin matrice (Q26-2022)</li>
+  </ul>
+
+  <p>Une heure consacrée à l'automatisation de ces calculs (puissances de 2 jusqu'à 2¹⁰, formules de probabilité de Mendel) rapporte beaucoup au moment de l'examen, où le temps est compté.</p>
+
+  <h3 class="subsection-title">Tendance n°5 — Schémas et graphiques se multiplient</h3>
+  <p>Sept questions sur 58 impliquent l'interprétation directe d'un schéma ou d'un graphique : caryotype (Q12, Q21, Q28-2022, Q5-2025), arbre généalogique (Q24-2022, Q9-2023), cinétique enzymatique (Q6-2023), traduction (Q4-2024), atmosphère terrestre (Q6-2025), expérience radioactive (Q10-2023). L'entraînement à la lecture rapide de schémas est donc une compétence à part entière.</p>
+
+  <hr class="fancy">
+</section>
+
+<!-- ============================================================ -->
+<!-- 4. MÉTHODOLOGIE                                              -->
+<!-- ============================================================ -->
+<section id="methode">
+  <div class="section-num">§ 4 · Méthode</div>
+  <h2 class="section-title">Méthodologie d'analyse</h2>
+
+  <p>Pour permettre la lecture critique de ce rapport, voici comment chaque sous-thème a été évalué.</p>
+
+  <h4 class="minor-title">Critères de classification</h4>
+  <table>
+    <thead>
+      <tr>
+        <th>Critère</th>
+        <th>Définition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Fréquence</strong></td>
+        <td>Nombre d'apparitions dans les 58 questions analysées</td>
+      </tr>
+      <tr>
+        <td><strong>Difficulté</strong></td>
+        <td>Évaluation sur 5 étoiles, basée sur la subtilité des distracteurs et la complexité du raisonnement requis</td>
+      </tr>
+      <tr>
+        <td><strong>Priorité</strong></td>
+        <td>Synthèse fréquence × difficulté × récurrence des concepts dans d'autres modules</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h4 class="minor-title">Niveaux de priorité</h4>
+  <p style="margin-bottom: 8px;">
+    <span class="priority-badge priority-critical">Critique</span> Sous-thème apparu ≥ 6 fois sur 4 ans, ou central pour la compréhension d'autres modules. <strong>À maîtriser à 100 %.</strong>
+  </p>
+  <p style="margin-bottom: 8px;">
+    <span class="priority-badge priority-high">Haute</span> Sous-thème apparu 3 à 5 fois, avec des notions souvent piégeuses. <strong>Bonne maîtrise requise.</strong>
+  </p>
+  <p style="margin-bottom: 8px;">
+    <span class="priority-badge priority-medium">Moyenne</span> Sous-thème apparu 1 à 2 fois, mais figure au programme officiel. <strong>Connaissance solide des bases.</strong>
+  </p>
+  <p style="margin-bottom: 24px;">
+    <span class="priority-badge priority-low">Faible</span> Sous-thème non observé dans les annales 2022–2025 mais présent au programme. <strong>Couverture minimale.</strong>
+  </p>
+
+  <hr class="fancy">
+</section>
+
+<!-- ============================================================ -->
+<!-- 5. MODULE A — VUE D'ENSEMBLE                                 -->
+<!-- ============================================================ -->
+<section id="moduleA-intro">
+  <div class="section-num">§ 5 · Module A</div>
+  <h2 class="section-title">Module A — Vue d'ensemble</h2>
+
+  <p>Le Module A représente <strong>32 questions sur 58</strong>, soit 55 % des annales. C'est le module dominant et celui sur lequel concentrer le plus d'efforts. Il couvre la cellule, ses molécules, son cycle et son métabolisme.</p>
+
+  <h3 class="subsection-title">Carte de chaleur du Module A</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Sous-thème</th>
+        <th class="center">Occurrences</th>
+        <th class="center">Difficulté moy.</th>
+        <th class="center">Priorité</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>A4 · Méiose et gamétogenèse</strong></td>
+        <td class="center">8</td>
+        <td class="center">⭐⭐⭐⭐</td>
+        <td class="center"><span class="priority-badge priority-critical">Critique</span></td>
+      </tr>
+      <tr>
+        <td><strong>A8 · Synthèse des protéines</strong></td>
+        <td class="center">7</td>
+        <td class="center">⭐⭐⭐½</td>
+        <td class="center"><span class="priority-badge priority-critical">Critique</span></td>
+      </tr>
+      <tr>
+        <td><strong>A3 · Mitose et cycle cellulaire</strong></td>
+        <td class="center">7</td>
+        <td class="center">⭐⭐⭐</td>
+        <td class="center"><span class="priority-badge priority-critical">Critique</span></td>
+      </tr>
+      <tr>
+        <td><strong>A5 · Organites cellulaires</strong></td>
+        <td class="center">5</td>
+        <td class="center">⭐⭐⭐</td>
+        <td class="center"><span class="priority-badge priority-high">Haute</span></td>
+      </tr>
+      <tr>
+        <td><strong>A1 · Le vivant</strong></td>
+        <td class="center">3</td>
+        <td class="center">⭐⭐⭐½</td>
+        <td class="center"><span class="priority-badge priority-high">Haute</span></td>
+      </tr>
+      <tr>
+        <td><strong>A2 · Molécules du vivant</strong></td>
+        <td class="center">3</td>
+        <td class="center">⭐⭐⭐</td>
+        <td class="center"><span class="priority-badge priority-medium">Moyenne</span></td>
+      </tr>
+      <tr>
+        <td><strong>A7 · Métabolisme</strong></td>
+        <td class="center">1</td>
+        <td class="center">⭐⭐⭐</td>
+        <td class="center"><span class="priority-badge priority-medium">Moyenne</span></td>
+      </tr>
+      <tr>
+        <td><strong>A6 · Transport membranaire</strong></td>
+        <td class="center">0*</td>
+        <td class="center">—</td>
+        <td class="center"><span class="priority-badge priority-low">Faible</span></td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="font-size: 13px; color: var(--muted);"><em>* A6 (osmose, transport actif/passif) n'apparaît pas isolément mais est sous-jacent à plusieurs questions (Q2-2022 sur l'osmose, par exemple). À ne pas négliger.</em></p>
+
+  <hr class="fancy">
+</section>
+
+<!-- ============================================================ -->
+<!-- 6. A4 — MÉIOSE                                               -->
+<!-- ============================================================ -->
+<section id="A4">
+  <div class="section-num">§ 6 · Module A — Sous-thème prioritaire #1</div>
+  <h2 class="section-title">A4 · Méiose et gamétogenèse</h2>
+
+  <div class="theme-card module-A priority-critical">
+    <div class="theme-card-header">
+      <div class="theme-card-title">Le sujet le plus testé sur 4 ans</div>
+      <div class="theme-card-meta">
+        <span class="freq-counter">8 occurrences</span>
+        <span class="priority-badge priority-critical">Critique</span>
+      </div>
+    </div>
+
+    <h5>Pourquoi c'est critique</h5>
+    <p>La méiose est <strong>présente dans tous les examens 2022–2025 sans exception</strong>, souvent par 2 questions par an. C'est le sous-thème statistiquement le plus probable au concours 2026. Les questions sont presque toujours difficiles (⭐⭐⭐⭐) car elles testent simultanément plusieurs concepts : ploïdie, chromatides, brassages, chronologie chez l'homme vs la femme, comparaison avec mitose.</p>
+
+    <h5>Concepts à maîtriser absolument</h5>
+    <ul>
+      <li><strong>Distinction méiose I (réductionnelle, 2n→n) et méiose II (équationnelle, n→n).</strong> Savoir précisément ce qui se passe en métaphase et anaphase de chaque division.</li>
+      <li><strong>Quantité d'ADN à chaque phase.</strong> Pour une cellule humaine : G1 = 46 ADN, G2/début prophase I = 92 ADN, après méiose I = 46 ADN dans chaque cellule fille, après méiose II = 23 ADN dans chaque gamète.</li>
+      <li><strong>Brassages génétiques.</strong> <em>Intra</em>chromosomique = crossing-over en prophase I (pachytène). <em>Inter</em>chromosomique = ségrégation indépendante des homologues en anaphase I. Aucun n'a lieu en méiose II.</li>
+      <li><strong>Chromosomes en X (à 2 chromatides) vs chromosomes simples</strong> — clé de l'identification des phases sur un schéma.</li>
+      <li><strong>Différence ovogenèse / spermatogenèse.</strong> Chez la femme : méiose démarre en vie fœtale, blocage en prophase I jusqu'à l'ovulation. Chez l'homme : méiose démarre à la puberté, production continue.</li>
+      <li><strong>1 cellule 2n → 4 gamètes haploïdes.</strong> Mais chez la femme, formation simultanée de 3 globules polaires (qui dégénèrent) et 1 ovule.</li>
+    </ul>
+
+    <h5>Pièges récurrents identifiés</h5>
+    <ul>
+      <li><strong>Le caryotype 2n est toujours pair</strong> — un énoncé proposant 2n = 3 ou 2n = 5 est nécessairement faux (Q12-2022).</li>
+      <li><strong>La méiose ne peut pas démarrer à partir d'une cellule haploïde</strong> — elle nécessite des homologues à apparier (Q28-2022). Une cellule n ne peut faire que de la mitose.</li>
+      <li><strong>Confondre les schémas anaphase I (chromosomes en X) et anaphase II (chromosomes simples)</strong> — distinction visuelle cruciale.</li>
+      <li><strong>Compter les gamètes possibles</strong> avec la formule 2ⁿ où n = nombre de gènes <em>hétérozygotes</em> seulement (les homozygotes ne contribuent pas à la diversité — Q10-2022).</li>
+      <li><strong>Le 1er globule polaire</strong> est haploïde mais avec 2 chromatides par chromosome — donc 46 unités d'ADN, soit 2× moins qu'une cellule en mitose (Q10-2024).</li>
+      <li><strong>Le brassage interchromosomique a lieu en anaphase I</strong>, pas en métaphase II — distracteur classique en 2025.</li>
+    </ul>
+
+    <h5>Mnémos clés à intégrer</h5>
+    <div class="mnemo-box">
+      <strong>« CHROMOSOMES en X = HOMOLOGUES (anaphase I) ; chromosomes en / = CHROMATIDES (anaphase II) »</strong> — repère visuel pour identifier la phase d'un schéma.
+    </div>
+    <div class="mnemo-box">
+      <strong>« MÉIOSE = 1 → 4 cellules HAPLOÏDES »</strong> — rapport de production fixe.
+    </div>
+    <div class="mnemo-box">
+      <strong>« MÉIOSE = TOUJOURS 2n AU DÉPART »</strong> — condition nécessaire (besoin d'homologues).
+    </div>
+    <div class="mnemo-box">
+      <strong>« BRASSAGE INTER = MÉIOSE I (homologues) ; INTRA = PROPHASE I (crossing-over) »</strong> — pas en méiose II.
+    </div>
+
+    <h5>Liens conceptuels avec d'autres modules</h5>
+    <ul>
+      <li><strong>Module A3</strong> — la méiose s'inscrit dans la lignée germinale qui passe d'abord par des mitoses (multiplication des spermatogonies/ovogonies).</li>
+      <li><strong>Module B1</strong> — les lois de Mendel reposent sur les brassages méiotiques. Le brassage interchromosomique = base de la 3ᵉ loi (ségrégation indépendante).</li>
+      <li><strong>Module B2</strong> — les anomalies de méiose (non-disjonction) causent les trisomies (T21 majoritairement par non-disjonction maternelle, risque qui augmente avec l'âge).</li>
+      <li><strong>Module C1</strong> — le brassage méiotique est l'une des trois sources de variabilité génétique (avec mutations et recombinaison) qui alimente l'évolution.</li>
+    </ul>
+
+    <h5>QCM ARES de référence</h5>
+    <p>Questions à refaire pour valider la maîtrise de A4 :</p>
+    <div class="qcm-list">
+      <span class="qcm-pill">Q10-2022 (gamètes)</span>
+      <span class="qcm-pill">Q12-2022 (anaphase II)</span>
+      <span class="qcm-pill">Q18-2022 (spermatozoïde)</span>
+      <span class="qcm-pill">Q27-2022 (crossing-over)</span>
+      <span class="qcm-pill">Q28-2022 (méiose impossible si n)</span>
+      <span class="qcm-pill">Q4-2023 (méiose 4 cellules)</span>
+      <span class="qcm-pill">Q10-2024 (globule polaire)</span>
+      <span class="qcm-pill">Q2-2025 (brassage)</span>
+    </div>
+
+    <h5>Sources externes recommandées pour approfondir</h5>
+    <div class="source-list">
+      <strong>Pour le cours et l'animation</strong>
+      • Hans Bio — vidéos « Méiose détaillée : I vs II » et « Brassage génétique »<br>
+      • Khan Academy — section « Meiosis » avec exercices interactifs<br>
+      • PDF UCL Bio Module A 3 — La mitose et méiose (slides comparatives)
+    </div>
+    <div class="source-list">
+      <strong>Pour les schémas à imprimer</strong>
+      • Tableau comparatif mitose vs méiose I vs méiose II (chromosomes, ploïdie, ADN à chaque phase)<br>
+      • Diagramme des 5 sous-stades de la prophase I (leptotène, zygotène, pachytène, diplotène, diacinèse)
+    </div>
+
+    <h5>Recommandation pédagogique pour le futur cours</h5>
+    <p>A4 mérite <strong>au moins 2 séances de 90 minutes</strong> : (1) théorie + schémas avec un focus particulier sur la quantité d'ADN à chaque phase, (2) entraînement intensif sur les schémas et les calculs de gamètes. Un récapitulatif sous forme de tableau « ploïdie / chromatides / ADN / brassages » phase par phase est essentiel pour fixer les notions.</p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 7. A8 — SYNTHÈSE PROTÉINES                                   -->
+<!-- ============================================================ -->
+<section id="A8">
+  <div class="section-num">§ 7 · Module A — Sous-thème prioritaire #2</div>
+  <h2 class="section-title">A8 · Synthèse des protéines et mutations</h2>
+
+  <div class="theme-card module-A priority-critical">
+    <div class="theme-card-header">
+      <div class="theme-card-title">Transcription, traduction, code génétique</div>
+      <div class="theme-card-meta">
+        <span class="freq-counter">7 occurrences</span>
+        <span class="priority-badge priority-critical">Critique</span>
+      </div>
+    </div>
+
+    <h5>Pourquoi c'est critique</h5>
+    <p>A8 couvre la « voie centrale » de la biologie moléculaire (ADN → ARN → protéine). Les questions vont du calcul de comptage de bases (Q26-2022) à l'interprétation expérimentale fine (Q10-2023 sur puromycine et actinomycine). L'examen 2025 contenait deux questions A8 dans les 10 totales — preuve de l'importance.</p>
+
+    <h5>Concepts à maîtriser absolument</h5>
+    <ul>
+      <li><strong>Transcription</strong> dans le noyau (eucaryotes) ou cytoplasme (procaryotes) ; complémentarité ADN / ARN avec A→U, T→A, G↔C ; sens de lecture 3'→5' du brin matrice ; production d'ARN dans le sens 5'→3'.</li>
+      <li><strong>Traduction</strong> dans le cytoplasme + mitochondries + chloroplastes ; ribosome lit l'ARNm 5'→3' ; peptide synthétisé dans le sens N-terminal → C-terminal.</li>
+      <li><strong>Sites du ribosome</strong> — E (Exit), P (Peptidyl, peptide en croissance), A (Aminoacyl, nouvel ARNt). Ordre du flux : entrée par A → translocation en P → sortie par E.</li>
+      <li><strong>Code génétique</strong> universel, redondant (= dégénéré : plusieurs codons pour un acide aminé), non ambigu (1 codon → 1 acide aminé précis).</li>
+      <li><strong>Isoaccepteurs</strong> — un même acide aminé peut être porté par plusieurs ARNt différents (anticodons différents). La leucine en a 5–6 ; méthionine et tryptophane n'en ont qu'un.</li>
+      <li><strong>Liaison peptidique catalysée par un ARN ribosomal</strong> (ribozyme, peptidyl transférase). Pas par une protéine.</li>
+      <li><strong>Types de mutations ponctuelles</strong> — silencieuse (synonyme), faux-sens, non-sens, décalage du cadre (insertion/délétion).</li>
+      <li><strong>Brin matrice vs brin codant</strong> — distinction essentielle pour les calculs de complémentarité.</li>
+    </ul>
+
+    <h5>Pièges récurrents identifiés</h5>
+    <ul>
+      <li><strong>Pour compter les uraciles dans l'ARN</strong>, il faut compter les A (adénines) du brin matrice, pas les T. C'est le piège classique de Q26-2022.</li>
+      <li><strong>Code génétique ≠ séquence génétique</strong> — Q17-2022. Le code est la règle (universelle, invariante : codon → acide aminé) ; la séquence est le texte écrit avec ce code. Une mutation modifie la séquence, pas le code.</li>
+      <li><strong>La traduction n'est pas exclusive aux eucaryotes</strong> — elle existe aussi chez les procaryotes et dans les organites endosymbiotiques (mitochondries, chloroplastes). Q4-2024.</li>
+      <li><strong>Polysomes (= polyribosomes)</strong> sont ubiquitaires : pas restreints au cytosol eucaryote (Q8-2025).</li>
+      <li><strong>Antibiotiques inhibiteurs spécifiques</strong> : <em>puromycine</em> = traduction (analogue d'ARNt) ; <em>actinomycine</em> = transcription (intercalant ADN). À ne pas inverser (Q10-2023).</li>
+      <li><strong>Plusieurs ARNt par acide aminé</strong> (isoaccepteurs) — ne pas penser « 1 acide aminé = 1 ARNt » (Q10-2025).</li>
+    </ul>
+
+    <h5>Mnémos clés à intégrer</h5>
+    <div class="mnemo-box">
+      <strong>« 3 lit, 5 écrit »</strong> — sens de la transcription : le brin matrice est lu 3'→5', l'ARN s'écrit 5'→3'.
+    </div>
+    <div class="mnemo-box">
+      <strong>« A → U dans l'ARN »</strong> — pour compter les U dans l'ARN, on compte les A du brin matrice ADN (pas les T).
+    </div>
+    <div class="mnemo-box">
+      <strong>« CODE = DICTIONNAIRE INVARIANT, SÉQUENCE = TEXTE QUI VARIE »</strong> — distinction Q17-2022.
+    </div>
+    <div class="mnemo-box">
+      <strong>« PURomycine = PROtéine bloquée (traduction) ; ACTINOmycine = ARN bloqué (transcription) »</strong> — un par mécanisme.
+    </div>
+    <div class="mnemo-box">
+      <strong>« SI · FAUX · NON »</strong> — types de mutations ponctuelles : <em>Si</em>lencieuse, <em>Faux</em>-sens, <em>Non</em>-sens.
+    </div>
+    <div class="mnemo-box">
+      <strong>« POLYSOMES = PARTOUT OÙ IL Y A TRADUCTION »</strong> — cytosol eucaryote + procaryote + mitochondrie + chloroplaste.
+    </div>
+
+    <h5>Liens conceptuels avec d'autres modules</h5>
+    <ul>
+      <li><strong>Module A2</strong> — bases azotées (purines A/G, pyrimidines C/T/U), structure des acides aminés (groupe amine + carboxyle + R), liaison peptidique.</li>
+      <li><strong>Module A5</strong> — ribosomes (cytoplasmiques 80S vs mitochondriaux 70S vs procaryotes 70S), continuité RER ↔ enveloppe nucléaire, voie de sécrétion.</li>
+      <li><strong>Module B2</strong> — maladies génétiques causées par des mutations (mucoviscidose, drépanocytose, Huntington).</li>
+      <li><strong>Module C1</strong> — antibiorésistance par sélection de mutations préexistantes (cf. A8 sur les antibiotiques inhibiteurs de la traduction).</li>
+    </ul>
+
+    <h5>QCM ARES de référence</h5>
+    <div class="qcm-list">
+      <span class="qcm-pill">Q3-2022 (synthèse protéines)</span>
+      <span class="qcm-pill">Q17-2022 (code vs séquence)</span>
+      <span class="qcm-pill">Q20-2022 (ARN compartiments)</span>
+      <span class="qcm-pill">Q26-2022 (comptage U)</span>
+      <span class="qcm-pill">Q10-2023 (puromycine/actinomycine)</span>
+      <span class="qcm-pill">Q4-2024 (traduction mitochondrie)</span>
+      <span class="qcm-pill">Q10-2025 (isoaccepteurs)</span>
+    </div>
+
+    <h5>Sources externes recommandées</h5>
+    <div class="source-list">
+      <strong>Cours et animations</strong>
+      • Hans Bio — « Transcription expliquée » et « La traduction étape par étape »<br>
+      • Khan Academy — section « Translation » avec animation interactive du ribosome<br>
+      • DNALC (DNA Learning Center) — animations 3D de la traduction<br>
+      • PDF UCL Bio Module A 4 — Synthèse des protéines
+    </div>
+    <div class="source-list">
+      <strong>Pour les inhibiteurs et l'antibiothérapie</strong>
+      • Article INSERM — « Antibiotiques inhibant la synthèse protéique »<br>
+      • Site Pasteur — mécanismes d'action des principaux antibiotiques
+    </div>
+
+    <h5>Recommandation pédagogique</h5>
+    <p>Prévoir <strong>2 séances de 90 minutes</strong> : (1) transcription complète avec un exercice de comptage à chaque grand point ; (2) traduction avec accent sur le tableau du code génétique et les isoaccepteurs. Imprimer le tableau du code génétique et le manipuler jusqu'à fluidité.</p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 8. A3 — MITOSE                                               -->
+<!-- ============================================================ -->
+<section id="A3">
+  <div class="section-num">§ 8 · Module A — Sous-thème prioritaire #3</div>
+  <h2 class="section-title">A3 · Mitose et cycle cellulaire</h2>
+
+  <div class="theme-card module-A priority-critical">
+    <div class="theme-card-header">
+      <div class="theme-card-title">Cycle cellulaire, réplication, calculs</div>
+      <div class="theme-card-meta">
+        <span class="freq-counter">7 occurrences</span>
+        <span class="priority-badge priority-critical">Critique</span>
+      </div>
+    </div>
+
+    <h5>Pourquoi c'est critique</h5>
+    <p>La mitose et le cycle cellulaire reviennent dans tous les examens. Les questions oscillent entre l'identification de phases sur schéma (Q21-2022, Q5-2025), les calculs de mitoses successives (Q11-2022) et la réplication semi-conservative (Q7-2024 sur Meselson-Stahl). C'est aussi le pré-requis de la méiose : sans maîtrise solide de la mitose, la méiose est incompréhensible.</p>
+
+    <h5>Concepts à maîtriser absolument</h5>
+    <ul>
+      <li><strong>Phases du cycle cellulaire</strong> : G1 (croissance), S (réplication), G2 (préparation à la division), M (mitose). Interphase = G1+S+G2.</li>
+      <li><strong>Phases de la mitose</strong> : prophase (condensation, disparition enveloppe nucléaire), métaphase (alignement à l'équateur), anaphase (séparation des chromatides), télophase (reformation des noyaux, cytocinèse).</li>
+      <li><strong>Quantité d'ADN à chaque phase</strong> : G1 = 2c (46 ADN chez l'humain) ; après S = 4c (92 ADN) ; après mitose = 2c (46 ADN par cellule fille).</li>
+      <li><strong>Réplication semi-conservative</strong> — chaque ADN fille = 1 brin parental + 1 brin néosynthétisé. Démontrée par l'expérience de Meselson-Stahl (1958).</li>
+      <li><strong>Caryotype</strong> = représentation classée des chromosomes, réalisé en métaphase (condensation maximale + alignement). Technique : colchicine pour bloquer en métaphase.</li>
+      <li><strong>Mitose vs méiose I</strong> : en mitose, les chromosomes s'alignent <em>individuellement</em> ; en méiose I, ils s'alignent <em>par paires d'homologues</em> (bivalents).</li>
+      <li><strong>Calculs de croissance</strong> — N cellules après n mitoses = 2ⁿ, à partir d'1 cellule de départ.</li>
+    </ul>
+
+    <h5>Pièges récurrents identifiés</h5>
+    <ul>
+      <li><strong>92 ADN en métaphase de mitose chez l'humain</strong> (Q15-2022). 46 chromosomes × 2 chromatides = 92 molécules d'ADN, identiques 2 à 2.</li>
+      <li><strong>Le caryotype se fait en métaphase</strong> — pas en prophase (condensation insuffisante) ni en anaphase (chromosomes en mouvement) (Q21-2022).</li>
+      <li><strong>Calculs exponentiels</strong> — 256 cellules après 16 h ⇒ 2⁸ ⇒ 8 mitoses ⇒ 2 h par cycle (Q11-2022). Connaître par cœur les puissances de 2 jusqu'à 2¹⁰.</li>
+      <li><strong>Meselson-Stahl</strong> — à chaque génération, le pourcentage d'ADN parental est divisé par 2. Pour atteindre 6,25 %, il faut 4 générations (1/16 = 1/2⁴) (Q7-2024).</li>
+      <li><strong>La réplication conserve la composition en bases</strong> (loi de Chargaff respectée à toutes les phases) — Q2-2024.</li>
+      <li><strong>Mitose = même ploïdie</strong> que la cellule mère. Une cellule n donne 2 cellules n par mitose ; une cellule 2n donne 2 cellules 2n. La mitose ne change pas la ploïdie.</li>
+      <li><strong>La mitose ne concerne pas que les cellules somatiques</strong> — les cellules germinales se multiplient aussi par mitose avant d'entrer en méiose (Q4-2023).</li>
+    </ul>
+
+    <h5>Mnémos clés</h5>
+    <div class="mnemo-box">
+      <strong>« 2 PUISSANCE 8 = 256 »</strong> — valeur clé à connaître. Plus généralement : mémoriser 2¹ à 2¹⁰.
+    </div>
+    <div class="mnemo-box">
+      <strong>« MÉTAphase = MÉTier du caryotype »</strong> — colchicine + métaphase = combo gagnant.
+    </div>
+    <div class="mnemo-box">
+      <strong>« CHAQUE GÉNÉRATION DIVISE LE % PARENTAL PAR 2 »</strong> — Meselson-Stahl. 6,25 % = 1/16 = 1/2⁴ → 4 générations.
+    </div>
+    <div class="mnemo-box">
+      <strong>« MITOSE = MÊME PLOÏDIE »</strong> — n→2×n ou 2n→2×2n. Pas de réduction.
+    </div>
+
+    <h5>Liens conceptuels</h5>
+    <ul>
+      <li><strong>Module A4</strong> — la mitose précède la méiose dans la lignée germinale (multiplication des cellules souches reproductives).</li>
+      <li><strong>Module A2</strong> — réplication ADN (ADN polymérase, sens 5'→3', amorces, fragments d'Okazaki).</li>
+      <li><strong>Module B2</strong> — anomalies de mitose (non-disjonction, polyploïdie) → mosaïcisme, certains cancers.</li>
+      <li><strong>Médecine</strong> — chimiothérapie cible les cellules à division rapide (taxanes, vinca-alcaloïdes) ; effets secondaires sur cellules à renouvellement rapide (moelle, muqueuses, follicules).</li>
+    </ul>
+
+    <h5>QCM ARES de référence</h5>
+    <div class="qcm-list">
+      <span class="qcm-pill">Q5-2022 (chromatine)</span>
+      <span class="qcm-pill">Q11-2022 (calcul mitoses)</span>
+      <span class="qcm-pill">Q15-2022 (métaphase 92 ADN)</span>
+      <span class="qcm-pill">Q21-2022 (caryotype = métaphase)</span>
+      <span class="qcm-pill">Q2-2024 (Chargaff G1/G2)</span>
+      <span class="qcm-pill">Q7-2024 (Meselson-Stahl)</span>
+      <span class="qcm-pill">Q5-2025 (schéma cellule mitose)</span>
+    </div>
+
+    <h5>Sources externes recommandées</h5>
+    <div class="source-list">
+      <strong>Cours et animations</strong>
+      • Khan Academy — « The cell cycle and division »<br>
+      • HHMI BioInteractive — animation Meselson-Stahl interactive<br>
+      • Hans Bio — « Cycle cellulaire et cancer »<br>
+      • PDF UCL Bio Module A 3 — La mitose et méiose
+    </div>
+
+    <h5>Recommandation pédagogique</h5>
+    <p>1 séance de 90 minutes pour la théorie + une séance d'1 h dédiée aux calculs (puissances de 2, Meselson-Stahl, Chargaff). Cartes mnémoniques recommandées pour fixer les valeurs et formules.</p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 9. A5 — ORGANITES                                            -->
+<!-- ============================================================ -->
+<section id="A5">
+  <div class="section-num">§ 9 · Module A — Sous-thème haute priorité</div>
+  <h2 class="section-title">A5 · Organites cellulaires</h2>
+
+  <div class="theme-card module-A">
+    <div class="theme-card-header">
+      <div class="theme-card-title">Cartographie de la cellule eucaryote</div>
+      <div class="theme-card-meta">
+        <span class="freq-counter">5 occurrences</span>
+        <span class="priority-badge priority-high">Haute</span>
+      </div>
+    </div>
+
+    <h5>Concepts à maîtriser</h5>
+    <ul>
+      <li><strong>Organites à double membrane (mnémo NoMiCh)</strong> — Noyau, Mitochondrie, Chloroplaste. Tous les autres ont une simple membrane (RE, Golgi, lysosome, peroxysome, vacuole).</li>
+      <li><strong>Organites sans membrane</strong> — ribosomes, centrosomes, nucléoles. À ne pas confondre avec « simple membrane ».</li>
+      <li><strong>Système endomembranaire</strong> — noyau, RE (lisse + rugueux), Golgi, lysosomes, vésicules. Mitochondries et chloroplastes n'en font pas partie (origine endosymbiotique distincte).</li>
+      <li><strong>Continuité physique</strong> entre la membrane externe de l'enveloppe nucléaire et le RER. Tout le reste (RE → Golgi → membrane plasmique) communique par <em>vésicules</em>, pas par continuité.</li>
+      <li><strong>Théorie endosymbiotique</strong> (Lynn Margulis, 1967) — mitochondries et chloroplastes descendent de bactéries phagocytées. Preuves : double membrane, ADN propre, ribosomes 70S, division par scissiparité.</li>
+      <li><strong>Mitochondrie = exclusivement eucaryote.</strong> Pas de mitochondries chez procaryotes ni virus.</li>
+      <li><strong>ATP produit dans mitochondries (phosphorylation oxydative) et chloroplastes (phase claire).</strong></li>
+    </ul>
+
+    <h5>Pièges identifiés</h5>
+    <ul>
+      <li><strong>Golgi = simple membrane</strong> malgré son apparence en pile (chaque saccule a 1 membrane). Q14-2022.</li>
+      <li><strong>Pas d'ARN dans le Golgi</strong> — ARN partout ailleurs (noyau, cytoplasme, mitochondrie, RE). Q20-2022.</li>
+      <li><strong>Continuité directe RER ↔ noyau</strong> uniquement — pas RE ↔ Golgi qui passe par vésicules. Q3-2024.</li>
+      <li><strong>Polysomes ubiquitaires</strong>, pas exclusifs au cytosol eucaryote (Q8-2025).</li>
+      <li><strong>Identifier la nature des entités</strong> — pneumocoque = bactérie (pas de mito), coronavirus = virus (pas de mito), neurone et ovocyte = cellules humaines (avec mito). Q1-2024.</li>
+    </ul>
+
+    <h5>Mnémos clés</h5>
+    <div class="mnemo-box">
+      <strong>« NoMiCh = double membrane »</strong> — Noyau, Mitochondrie, Chloroplaste.
+    </div>
+    <div class="mnemo-box">
+      <strong>« GOLGI = TRI DES PROTÉINES, PAS D'ARN »</strong> — service postal, pas bibliothèque génétique.
+    </div>
+    <div class="mnemo-box">
+      <strong>« MITOCHONDRIES = EUCARYOTES SEULEMENT »</strong> — pas chez procaryotes ni virus.
+    </div>
+
+    <h5>Liens conceptuels</h5>
+    <ul>
+      <li><strong>Module A8</strong> — ribosomes (sites de traduction), localisation libre vs attachée au RER.</li>
+      <li><strong>Module A7</strong> — ATP produit dans mitochondrie (cycle de Krebs, chaîne respiratoire) et chloroplaste (photosynthèse).</li>
+      <li><strong>Module B2</strong> — hérédité mitochondriale matrilinéaire (LHON, MELAS), distincte de l'hérédité nucléaire.</li>
+    </ul>
+
+    <h5>QCM ARES de référence</h5>
+    <div class="qcm-list">
+      <span class="qcm-pill">Q14-2022 (double membrane)</span>
+      <span class="qcm-pill">Q20-2022 (ARN/compartiments)</span>
+      <span class="qcm-pill">Q22-2022 (chloroplastes)</span>
+      <span class="qcm-pill">Q1-2024 (mitochondries entités)</span>
+      <span class="qcm-pill">Q3-2024 (continuité RER-noyau)</span>
+      <span class="qcm-pill">Q8-2025 (polysomes/membranes)</span>
+    </div>
+
+    <h5>Sources et recommandation</h5>
+    <div class="source-list">
+      <strong>À utiliser</strong>
+      • Animation Visual Biology — système endomembranaire 3D<br>
+      • PDF UCL Bio Module A 4 — Organites<br>
+      • Hans Bio — « Hérédité mitochondriale »
+    </div>
+    <p>1 séance de 90 minutes avec un grand schéma cellulaire à compléter à la main (« cellule muette ») suffit à fixer les organites et leurs fonctions.</p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 10. A1 — LE VIVANT                                           -->
+<!-- ============================================================ -->
+<section id="A1">
+  <div class="section-num">§ 10 · Module A — Sous-thème haute priorité</div>
+  <h2 class="section-title">A1 · Le vivant</h2>
+
+  <div class="theme-card module-A">
+    <div class="theme-card-header">
+      <div class="theme-card-title">Procaryotes, eucaryotes, virus</div>
+      <div class="theme-card-meta">
+        <span class="freq-counter">3 occurrences</span>
+        <span class="priority-badge priority-high">Haute</span>
+      </div>
+    </div>
+
+    <h5>Concepts à maîtriser</h5>
+    <ul>
+      <li><strong>Procaryotes</strong> (bactéries, archées) — pas de noyau, pas d'organites à membrane, ribosomes 70S, ADN circulaire dans le cytoplasme, paroi (peptidoglycane chez bactéries).</li>
+      <li><strong>Eucaryotes</strong> (animaux, végétaux, champignons, protistes) — noyau, organites à membrane, ribosomes 80S, ADN linéaire dans le noyau.</li>
+      <li><strong>Virus</strong> — pas de cellule. Capside protéique + génome (ADN ou ARN, jamais les deux). Parfois enveloppe lipidique (virus enveloppés). Pas de ribosomes — parasites obligatoires.</li>
+      <li><strong>Échelles biologiques</strong> — acide aminé (~1 nm) &lt; enzyme (~10 nm) &lt; ribosome (~25 nm) &lt; virus (~100 nm) &lt; bactérie/mitochondrie (~1 µm) &lt; cellule animale (~10 µm) &lt; ovocyte humain (~100 µm, visible à l'œil nu).</li>
+      <li><strong>Modes de nutrition</strong> — autotrophie (photosynthétiques, fabriquent leur matière organique) vs hétérotrophie (consomment de la matière organique préexistante). Saprophytes = hétérotrophes décomposeurs (matière morte).</li>
+      <li><strong>Fonctions universelles du vivant</strong> — division cellulaire, métabolisme (glycolyse universelle), transcription, traduction. La fixation de l'azote atmosphérique est <em>exclusive aux bactéries</em>.</li>
+    </ul>
+
+    <h5>Pièges identifiés</h5>
+    <ul>
+      <li><strong>Distinction virus / procaryote</strong> — différence essentielle = absence de ribosomes chez le virus (pas absence d'enzymes ni de phospholipides ; certains virus en ont). Q8-2022.</li>
+      <li><strong>Fixation de l'azote</strong> = bactéries seules (Rhizobium, cyanobactéries). Pas les plantes (qui assimilent l'azote déjà fixé). Q7-2022, Q22-2022.</li>
+      <li><strong>Ordres de grandeur</strong> à mémoriser. Confusion fréquente entre nm et µm (différence ×1000). Q2-2023.</li>
+      <li><strong>Saprophyte</strong> = matière morte (du grec <em>sapros</em> = pourri). À ne pas confondre avec parasite (vivant). Q13-2022.</li>
+    </ul>
+
+    <h5>Mnémos clés</h5>
+    <div class="mnemo-box">
+      <strong>« VIRUS = PARASITE de RIBOSOMES »</strong> — pas de ribosomes propres, dépend de la cellule hôte.
+    </div>
+    <div class="mnemo-box">
+      <strong>« AZOTE = AFFAIRE DE BACTÉRIES »</strong> — seules elles ont la nitrogénase.
+    </div>
+    <div class="mnemo-box">
+      <strong>« SAPRO = MORT »</strong> — saprophyte se nourrit de matière organique morte.
+    </div>
+
+    <h5>QCM ARES de référence</h5>
+    <div class="qcm-list">
+      <span class="qcm-pill">Q7-2022 (fonctions universelles)</span>
+      <span class="qcm-pill">Q8-2022 (virus vs procaryote)</span>
+      <span class="qcm-pill">Q13-2022 (saprophyte)</span>
+      <span class="qcm-pill">Q2-2023 (échelles)</span>
+    </div>
+
+    <h5>Sources et recommandation</h5>
+    <div class="source-list">
+      <strong>À utiliser</strong>
+      • Hans Bio — « Virus vs Bactéries : différences essentielles »<br>
+      • BioInteractive — « Scale of cells »<br>
+      • PDF UCL Bio Module A 1 — Le vivant
+    </div>
+    <p>1 séance de 60 minutes avec tableau comparatif procaryote / eucaryote / virus + frise des ordres de grandeur. Fiche A4 à imprimer.</p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 11. A2 — MOLÉCULES                                           -->
+<!-- ============================================================ -->
+<section id="A2">
+  <div class="section-num">§ 11 · Module A — Sous-thème moyen</div>
+  <h2 class="section-title">A2 · Molécules du vivant</h2>
+
+  <div class="theme-card module-A">
+    <div class="theme-card-header">
+      <div class="theme-card-title">Glucides, lipides, protéines, acides nucléiques</div>
+      <div class="theme-card-meta">
+        <span class="freq-counter">3 occurrences</span>
+        <span class="priority-badge priority-medium">Moyenne</span>
+      </div>
+    </div>
+
+    <h5>Concepts à maîtriser</h5>
+    <ul>
+      <li><strong>4 grandes familles de biomolécules</strong> — glucides (cycles + multi-OH), lipides (chaînes hydrocarbonées + parfois cycles fusionnés stéroïdiens), protéines (a.a. avec NH₂, COOH, R), acides nucléiques (base azotée + sucre + phosphate).</li>
+      <li><strong>Reconnaître une structure chimique</strong> — savoir associer un schéma à sa famille (Q25-2022 sur le saccharose).</li>
+      <li><strong>Bicouche lipidique des membranes</strong> — têtes polaires hydrophiles à l'extérieur, queues hydrocarbonées hydrophobes au centre.</li>
+      <li><strong>Loi de Chargaff</strong> — A=T, G=C dans l'ADN double brin. Permet le calcul de pourcentage des bases (Q2-2024).</li>
+      <li><strong>Cinétique enzymatique</strong> — courbes selon le paramètre : enzyme (linéaire), substrat (hyperbole de Michaelis-Menten), température et pH (cloche avec optimum + dénaturation au-delà), temps (saturation).</li>
+      <li><strong>Dénaturation</strong> — perte de structure 3D par rupture de liaisons faibles (H, ioniques, hydrophobes), souvent irréversible.</li>
+    </ul>
+
+    <h5>Mnémos clés</h5>
+    <div class="mnemo-box">
+      <strong>« GLUCIDES = CYCLES + OH PARTOUT »</strong> — pas d'azote ni de phosphate, pas de longues chaînes.
+    </div>
+    <div class="mnemo-box">
+      <strong>« CLOCHE = TEMPÉRATURE (ou pH) »</strong> — pic = optimum, chute = dénaturation. Hyperbole = substrat.
+    </div>
+    <div class="mnemo-box">
+      <strong>« A = T, G = C »</strong> — loi de Chargaff dans l'ADN double brin uniquement.
+    </div>
+
+    <h5>QCM ARES de référence</h5>
+    <div class="qcm-list">
+      <span class="qcm-pill">Q25-2022 (saccharose glucides)</span>
+      <span class="qcm-pill">Q6-2023 (cinétique enzyme)</span>
+      <span class="qcm-pill">Q2-2024 (Chargaff)</span>
+    </div>
+
+    <p>Sources : PDF UCL Bio Module A 2 ; Khan Academy — « Macromolecules ». 1 séance de 60 minutes avec exercices de reconnaissance de structures.</p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 12. A7 — MÉTABOLISME                                         -->
+<!-- ============================================================ -->
+<section id="A7">
+  <div class="section-num">§ 12 · Module A — Sous-thème moyen</div>
+  <h2 class="section-title">A7 · Métabolisme</h2>
+
+  <div class="theme-card module-A">
+    <div class="theme-card-header">
+      <div class="theme-card-title">Glycolyse, photosynthèse, respiration</div>
+      <div class="theme-card-meta">
+        <span class="freq-counter">1 occurrence</span>
+        <span class="priority-badge priority-medium">Moyenne</span>
+      </div>
+    </div>
+
+    <h5>Concepts à maîtriser</h5>
+    <ul>
+      <li><strong>Glycolyse</strong> — universelle, dans le cytosol, anaérobie, glucose → 2 pyruvates + 2 ATP + 2 NADH.</li>
+      <li><strong>Cycle de Krebs</strong> — dans la matrice mitochondriale, eucaryote uniquement (le procaryote a une version cytosolique).</li>
+      <li><strong>Chaîne respiratoire</strong> — membrane interne mitochondriale, phosphorylation oxydative, production massive d'ATP.</li>
+      <li><strong>Photosynthèse</strong> — phase claire (thylakoïdes, photolyse de l'eau, production O₂) + phase sombre (stroma, cycle de Calvin, fixation du CO₂).</li>
+      <li><strong>Différence animal / végétal photosynthétique</strong> = mode d'assimilation du carbone : hétérotrophe (carbone organique ingéré) vs autotrophe (CO₂ via photosynthèse). Q5-2023.</li>
+    </ul>
+
+    <h5>Mnémo clé</h5>
+    <div class="mnemo-box">
+      <strong>« GLYCOLYSE = UNIVERSELLE et CYTOSOLIQUE »</strong> — pas besoin d'oxygène, présente chez TOUS les organismes.
+    </div>
+
+    <h5>QCM ARES de référence</h5>
+    <div class="qcm-list">
+      <span class="qcm-pill">Q5-2023 (animal vs végétal)</span>
+    </div>
+
+    <p>Source : PDF UCL Bio Module A 4 — Métabolisme. 1 séance de 90 minutes recommandée malgré la faible occurrence : la glycolyse et la photosynthèse sont au programme officiel et peuvent tomber en 2026.</p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 13. A6 — TRANSPORT MEMBRANAIRE                               -->
+<!-- ============================================================ -->
+<section id="A6">
+  <div class="section-num">§ 13 · Module A — Sous-thème faible</div>
+  <h2 class="section-title">A6 · Transport membranaire</h2>
+
+  <div class="theme-card module-A">
+    <div class="theme-card-header">
+      <div class="theme-card-title">Diffusion, osmose, transport actif</div>
+      <div class="theme-card-meta">
+        <span class="freq-counter">implicite (≥ 1)</span>
+        <span class="priority-badge priority-low">Faible</span>
+      </div>
+    </div>
+
+    <h5>Statut</h5>
+    <p>Aucune question explicite sur A6 dans les annales 2022–2025, mais Q2-2022 portait sur l'osmose (concentration et flux d'eau). Le sujet est au programme officiel ARES et peut apparaître. À ne pas négliger entièrement.</p>
+
+    <h5>Concepts à maîtriser (couverture minimale)</h5>
+    <ul>
+      <li><strong>Diffusion simple</strong> — passage passif des petites molécules apolaires à travers la bicouche lipidique.</li>
+      <li><strong>Diffusion facilitée</strong> — passive, via des protéines transmembranaires (canaux, perméases).</li>
+      <li><strong>Osmose</strong> — diffusion de l'eau à travers une membrane semi-perméable, du milieu hypotonique vers le milieu hypertonique.</li>
+      <li><strong>Transport actif</strong> — contre le gradient, consomme de l'ATP. Exemple : pompe Na⁺/K⁺.</li>
+      <li><strong>Endocytose / exocytose</strong> — transport en masse via des vésicules.</li>
+    </ul>
+
+    <h5>Mnémo</h5>
+    <div class="mnemo-box">
+      <strong>« HYPER attire, HYPO lâche »</strong> — l'eau migre vers le milieu hypertonique (forte concentration en solutés).
+    </div>
+
+    <p>Source : PDF UCL Bio Module A 4 — Transport. 30 minutes de révision rapide suffisent si les autres priorités sont déjà couvertes.</p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SUITE                                                        -->
+<!-- ============================================================ -->
+<section id="suite">
+  <div class="section-num">§ 14 · Suite du rapport</div>
+  <h2 class="section-title">Ce qui vient en Parties 2 et 3</h2>
+
+  <p>La Partie 1 a couvert la synthèse exécutive et le Module A complet. La suite du rapport contient :</p>
+
+  <h4 class="minor-title">Partie 2 — Modules B et C</h4>
+  <ul style="padding-left: 22px;">
+    <li><strong>Module B</strong> — Génétique mendélienne (B1), Hérédité humaine (B2), Génétique des populations (B3). 13 questions analysées, dont B2 en priorité critique.</li>
+    <li><strong>Module C</strong> — Évolution (C1), Écologie (C2), Biodiversité (C3). 13 questions analysées, dont C1 en priorité haute.</li>
+  </ul>
+
+  <h4 class="minor-title">Partie 3 — Stratégie globale</h4>
+  <ul style="padding-left: 22px;">
+    <li><strong>Top 10 des notions critiques</strong> tous modules confondus, à maîtriser à 100 %.</li>
+    <li><strong>Cartographie des erreurs fréquentes</strong> — distracteurs récurrents et techniques pour les éviter.</li>
+    <li><strong>Plan de cours suggéré</strong> avec durées, formats et sources externes recommandées.</li>
+    <li><strong>Prompt prêt à l'emploi</strong> pour le futur chat — un brief complet permettant de générer des cours ciblés à partir de ce rapport.</li>
+  </ul>
+
+  <hr class="fancy">
+
+  <p style="text-align: center; color: var(--muted); font-size: 14px; margin-top: 48px;">
+    <em>Fin de la Partie 1 — synthèse + Module A.<br>Suite : Partie 2 (Modules B et C).</em>
+  </p>
+</section>
+
+</div>
+</body>
+</html>

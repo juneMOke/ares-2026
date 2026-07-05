@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" font-family="-apple-system, 'Segoe UI', sans-serif">
+  <style>
+    .title { font-size: 26px; font-weight: 700; fill: #1F1F1D; }
+    .subtitle { font-size: 14px; fill: #8A8A85; }
+    .col-title { font-size: 17px; font-weight: 700; }
+    .label { font-size: 11px; fill: #4A4A47; }
+  </style>
+
+  <text x="600" y="40" text-anchor="middle" class="title">Origine de la vie : 2 expériences fondatrices</text>
+  <text x="600" y="62" text-anchor="middle" class="subtitle">Pasteur (1862) tue la génération spontanée · Miller-Urey (1953) valide l'abiogenèse originelle d'Oparin-Haldane (1920)</text>
+
+  <!-- ========== COL 1 : PASTEUR ========== -->
+  <g transform="translate(40,90)">
+    <rect width="540" height="640" rx="14" fill="#E1F5EE" stroke="#0F6E56" stroke-width="2"/>
+    <rect width="540" height="50" rx="14" fill="#0F6E56"/>
+    <text x="270" y="32" text-anchor="middle" fill="white" class="col-title">🧪 PASTEUR (1862) — Biogenèse</text>
+
+    <text x="270" y="78" text-anchor="middle" font-size="13" fill="#04342C">
+      <tspan font-weight="700">Question :</tspan> la vie peut-elle naître spontanément de la matière inerte ?
+    </text>
+    <text x="270" y="98" text-anchor="middle" font-size="12" font-style="italic" fill="#04342C">(idée populaire à l'époque : oui — les mouches naissent du fumier)</text>
+
+    <!-- Schéma des 3 ballons -->
+    <g transform="translate(40,130)">
+      <text x="230" y="0" text-anchor="middle" font-size="13" font-weight="700" fill="#04342C">Le célèbre ballon à col de cygne</text>
+
+      <!-- Ballon 1 : chauffage -->
+      <g transform="translate(0,30)">
+        <text x="65" y="0" text-anchor="middle" font-size="12" font-weight="700" fill="#04342C">1. Chauffage</text>
+        <text x="65" y="14" text-anchor="middle" font-size="10" fill="#04342C">stérilisation</text>
+        <ellipse cx="65" cy="65" rx="35" ry="35" fill="white" stroke="#04342C" stroke-width="1.5"/>
+        <path d="M 65,30 Q 60,15 80,5 Q 100,-5 110,15" fill="none" stroke="#04342C" stroke-width="1.5"/>
+        <path d="M 65,80 L 55,100 L 75,100 Z" fill="#FAEEDA" stroke="#BA7517"/>
+        <line x1="50" y1="105" x2="80" y2="105" stroke="#BA7517" stroke-width="2"/>
+        <path d="M 55,108 Q 65,115 75,108" fill="none" stroke="#A32D2D" stroke-width="1.5"/>
+        <text x="65" y="135" text-anchor="middle" font-size="9" fill="#04342C">🔥 flamme</text>
+        <text x="65" y="148" text-anchor="middle" font-size="10" fill="#04342C">bouillon stérilisé</text>
+      </g>
+
+      <!-- Ballon 2 : col intact -->
+      <g transform="translate(150,30)">
+        <text x="65" y="0" text-anchor="middle" font-size="12" font-weight="700" fill="#04342C">2. Col intact</text>
+        <text x="65" y="14" text-anchor="middle" font-size="10" fill="#04342C">→ STÉRILE</text>
+        <ellipse cx="65" cy="65" rx="35" ry="35" fill="#E1F5EE" stroke="#04342C" stroke-width="1.5"/>
+        <path d="M 65,30 Q 60,15 80,5 Q 100,-5 110,15" fill="none" stroke="#04342C" stroke-width="1.5"/>
+        <text x="65" y="138" text-anchor="middle" font-size="11" fill="#04342C">microbes piégés</text>
+        <text x="65" y="151" text-anchor="middle" font-size="11" fill="#04342C">dans le col ✓</text>
+      </g>
+
+      <!-- Ballon 3 : col cassé -->
+      <g transform="translate(300,30)">
+        <text x="65" y="0" text-anchor="middle" font-size="12" font-weight="700" fill="#A32D2D">3. Col cassé</text>
+        <text x="65" y="14" text-anchor="middle" font-size="10" fill="#A32D2D">→ CONTAMINÉ</text>
+        <ellipse cx="65" cy="65" rx="35" ry="35" fill="#FCEBEB" stroke="#04342C" stroke-width="1.5"/>
+        <path d="M 65,30 L 70,15" fill="none" stroke="#04342C" stroke-width="1.5"/>
+        <text x="78" y="14" font-size="14" fill="#A32D2D">✗</text>
+        <!-- Microbes -->
+        <circle cx="55" cy="60" r="2" fill="#A32D2D"/>
+        <circle cx="65" cy="55" r="2" fill="#A32D2D"/>
+        <circle cx="75" cy="65" r="2" fill="#A32D2D"/>
+        <circle cx="60" cy="70" r="2" fill="#A32D2D"/>
+        <circle cx="72" cy="72" r="2" fill="#A32D2D"/>
+        <text x="65" y="138" text-anchor="middle" font-size="11" fill="#A32D2D">microbes de l'air</text>
+        <text x="65" y="151" text-anchor="middle" font-size="11" fill="#A32D2D">→ prolifèrent ✗</text>
+      </g>
+    </g>
+
+    <!-- Conclusion Pasteur -->
+    <g transform="translate(40,360)">
+      <rect width="460" height="120" rx="10" fill="white" stroke="#0F6E56" stroke-width="2"/>
+      <text x="14" y="22" font-size="14" font-weight="700" fill="#04342C">📌 Conclusion de Pasteur</text>
+      <foreignObject x="14" y="28" width="436" height="90">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:12.5px; color:#04342C; line-height:1.5;">
+          La vie ne naît PAS spontanément à partir de la matière inerte aujourd'hui.<br/>
+          <b>« Tout être vivant provient d'un autre être vivant »</b><br/>
+          → C'est la <b>BIOGENÈSE</b> (« vie engendre vie »).<br/>
+          ✗ Réfute la <b>génération spontanée</b> (théorie défendue depuis Aristote).
+        </div>
+      </foreignObject>
+    </g>
+
+    <!-- Mais... -->
+    <g transform="translate(40,500)">
+      <rect width="460" height="120" rx="10" fill="#FAEEDA" stroke="#BA7517"/>
+      <text x="14" y="22" font-size="13" font-weight="700" fill="#5C3909">⚠ Le paradoxe que ça crée</text>
+      <foreignObject x="14" y="28" width="436" height="90">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:12px; color:#5C3909; line-height:1.5;">
+          Si la vie ne peut PAS apparaître spontanément… alors comment est-elle apparue la <b>première fois</b> ?<br/>
+          → Il a fallu un mécanisme <b>différent</b> dans les conditions très particulières de la Terre primitive.<br/>
+          ➡ C'est ce qu'expliquera Oparin-Haldane (1920) puis Miller-Urey (1953).
+        </div>
+      </foreignObject>
+    </g>
+  </g>
+
+  <!-- ========== COL 2 : MILLER-UREY ========== -->
+  <g transform="translate(620,90)">
+    <rect width="540" height="640" rx="14" fill="#FAEEDA" stroke="#BA7517" stroke-width="2"/>
+    <rect width="540" height="50" rx="14" fill="#BA7517"/>
+    <text x="270" y="32" text-anchor="middle" fill="white" class="col-title">⚗ MILLER &amp; UREY (1953) — Abiogenèse</text>
+
+    <text x="270" y="78" text-anchor="middle" font-size="13" fill="#5C3909">
+      <tspan font-weight="700">Hypothèse à tester (Oparin-Haldane, 1920) :</tspan>
+    </text>
+    <text x="270" y="96" text-anchor="middle" font-size="12" fill="#5C3909" font-style="italic">les conditions de la Terre primitive permettaient la formation</text>
+    <text x="270" y="111" text-anchor="middle" font-size="12" fill="#5C3909" font-style="italic">de molécules organiques à partir du monde minéral</text>
+
+    <!-- Schéma du dispositif Miller-Urey -->
+    <g transform="translate(60,140)">
+      <!-- Décharge électrique en haut -->
+      <text x="190" y="0" text-anchor="middle" font-size="12" font-weight="700" fill="#5C3909">⚡ Décharges électriques</text>
+      <text x="190" y="14" text-anchor="middle" font-size="10" fill="#5C3909">(simule les éclairs)</text>
+
+      <ellipse cx="190" cy="55" rx="50" ry="40" fill="white" stroke="#5C3909" stroke-width="1.5"/>
+      <text x="190" y="48" text-anchor="middle" font-size="10" fill="#5C3909">CH₄</text>
+      <text x="190" y="60" text-anchor="middle" font-size="10" fill="#5C3909">NH₃ · H₂</text>
+      <text x="190" y="72" text-anchor="middle" font-size="10" fill="#5C3909">H₂O (vapeur)</text>
+      <!-- Éclairs -->
+      <line x1="170" y1="40" x2="180" y2="55" stroke="#FFD700" stroke-width="2"/>
+      <line x1="200" y1="40" x2="210" y2="55" stroke="#FFD700" stroke-width="2"/>
+
+      <!-- Tube descendant -->
+      <path d="M 240,75 Q 280,90 280,120 L 280,180" fill="none" stroke="#5C3909" stroke-width="1.5"/>
+
+      <!-- Condenseur -->
+      <text x="320" y="130" font-size="10" fill="#5C3909">refroidisseur</text>
+      <rect x="270" y="130" width="20" height="40" fill="#E6F1FB" stroke="#0C447C"/>
+
+      <!-- Tube remontant à gauche -->
+      <path d="M 140,75 Q 100,90 100,120 L 100,200" fill="none" stroke="#5C3909" stroke-width="1.5"/>
+
+      <!-- Ballon "océan" en bas -->
+      <ellipse cx="190" cy="220" rx="55" ry="35" fill="#E6F1FB" stroke="#5C3909" stroke-width="1.5"/>
+      <text x="190" y="220" text-anchor="middle" font-size="11" font-weight="700" fill="#0C447C">« océan »</text>
+      <text x="190" y="234" text-anchor="middle" font-size="9" fill="#0C447C">eau chauffée</text>
+      <!-- Flamme sous le ballon -->
+      <path d="M 180,260 Q 190,275 200,260 Q 195,255 200,250 Q 190,248 180,250 Q 185,255 180,260 Z" fill="#A32D2D"/>
+      <text x="190" y="285" text-anchor="middle" font-size="10" fill="#A32D2D">🔥 chauffage</text>
+
+      <!-- Connexion ballon → atmosphère -->
+      <path d="M 100,200 L 145,210" fill="none" stroke="#5C3909" stroke-width="1.5"/>
+    </g>
+
+    <!-- Résultats -->
+    <g transform="translate(40,440)">
+      <rect width="460" height="80" rx="10" fill="#E1F5EE" stroke="#0F6E56" stroke-width="2"/>
+      <text x="14" y="22" font-size="14" font-weight="700" fill="#04342C">✅ Résultat après plusieurs jours/semaines</text>
+      <foreignObject x="14" y="28" width="436" height="50">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:12.5px; color:#04342C; line-height:1.5;">
+          Apparition de <b>molécules organiques simples</b> : acides aminés, bases azotées, sucres → les briques élémentaires de la vie ! Confirmé par d'autres équipes par la suite.
+        </div>
+      </foreignObject>
+    </g>
+
+    <!-- Suite -->
+    <g transform="translate(40,540)">
+      <rect width="460" height="80" rx="10" fill="white" stroke="#BA7517"/>
+      <text x="14" y="22" font-size="13" font-weight="700" fill="#5C3909">📌 Schéma global de l'abiogenèse</text>
+      <foreignObject x="14" y="28" width="436" height="50">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:12.5px; color:#5C3909; line-height:1.5; text-align:center;">
+          <b>Matière inorganique → matière organique → protobionte → cellule</b><br/>
+          <i>(« proto- » = primitif · le protobionte = système prébiotique encore non vivant)</i>
+        </div>
+      </foreignObject>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QCM J4 — Cycle cellulaire | ARES 2026</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #FAFAF7; --bg-card: #FFFFFF; --bg-soft: #F1EFE8;
+    --ink: #1F1F1D; --ink-soft: #4A4A47; --muted: #8A8A85;
+    --line: rgba(0,0,0,0.08);
+    --primary: #2E75B6; --primary-soft: #E6F1FB;
+    --success: #1D9E75; --success-bg: #E1F5EE; --success-deep: #04342C;
+    --error: #D14545; --error-bg: #FCEBEB; --error-deep: #501313;
+    --warn: #BA7517; --warn-bg: #FAEEDA;
+    --mnemo: #534AB7; --mnemo-bg: #EEEDFE;
+    --font-display: Georgia, 'Times New Roman', serif;
+    --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    --radius: 12px; --radius-sm: 8px;
+    --shadow: 0 2px 8px rgba(0,0,0,0.06), 0 12px 32px rgba(0,0,0,0.06);
+  }
+  body { font-family: var(--font-body); color: var(--ink); background: var(--bg); line-height: 1.6; min-height: 100vh; }
+  header { background: linear-gradient(135deg, #185FA5 0%, #0F6E56 100%); color: white; padding: 36px 24px; text-align: center; }
+  header h1 { font-family: var(--font-display); font-size: clamp(28px, 4vw, 40px); font-weight: 700; }
+  header .subtitle { opacity: 0.85; margin-top: 6px; font-size: 15px; }
+  main { max-width: 820px; margin: 0 auto; padding: 32px 20px 80px; }
+  .progress-wrap { background: var(--bg-card); border-radius: var(--radius); padding: 20px 24px; margin-bottom: 24px; box-shadow: var(--shadow); position: sticky; top: 16px; z-index: 10; }
+  .progress-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .progress-label { font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); font-weight: 600; }
+  .progress-stats { display: flex; gap: 16px; font-size: 14px; font-weight: 500; }
+  .stat-good { color: var(--success); }
+  .stat-bad { color: var(--error); }
+  .stat-skip { color: var(--muted); }
+  .progress-bar { height: 6px; background: var(--bg-soft); border-radius: 3px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--success)); transition: width 0.4s ease; width: 0%; }
+  .question { background: var(--bg-card); border-radius: var(--radius); padding: 28px 32px; margin-bottom: 24px; box-shadow: var(--shadow); border-left: 4px solid var(--ink); transition: border-color 0.3s; }
+  .question.answered-correct { border-left-color: var(--success); }
+  .question.answered-wrong { border-left-color: var(--error); }
+  .question.answered-skipped { border-left-color: var(--warn); }
+  .q-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; gap: 12px; }
+  .q-number { background: var(--ink); color: white; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; flex-shrink: 0; font-size: 14px; }
+  .q-text { font-size: 17px; font-weight: 500; color: var(--ink); line-height: 1.5; }
+  .options { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+  .option { display: flex; align-items: flex-start; gap: 14px; padding: 14px 18px; border: 2px solid var(--line); border-radius: var(--radius-sm); background: var(--bg-card); cursor: pointer; transition: all 0.15s ease; font-size: 15px; color: var(--ink-soft); }
+  .option:hover:not(.disabled) { border-color: var(--primary); background: var(--primary-soft); color: var(--ink); }
+  .option.disabled { cursor: not-allowed; pointer-events: none; }
+  .option-letter { width: 28px; height: 28px; border-radius: 50%; background: var(--bg-soft); color: var(--ink); display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 13px; flex-shrink: 0; }
+  .option-text { flex: 1; line-height: 1.45; }
+  .option.correct { border-color: var(--success); background: var(--success-bg); color: var(--success-deep); }
+  .option.correct .option-letter { background: var(--success); color: white; }
+  .option.wrong { border-color: var(--error); background: var(--error-bg); color: var(--error-deep); }
+  .option.wrong .option-letter { background: var(--error); color: white; }
+  .actions { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+  .btn { padding: 10px 18px; border: none; border-radius: var(--radius-sm); font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer; transition: all 0.15s; }
+  .btn-skip { background: var(--bg-soft); color: var(--ink-soft); }
+  .btn-skip:hover { background: var(--warn-bg); color: var(--warn); }
+  .btn-skip:disabled { opacity: 0.4; cursor: not-allowed; }
+  .feedback { margin-top: 18px; padding: 18px 22px; border-radius: var(--radius-sm); border-left: 4px solid; font-size: 14.5px; line-height: 1.6; display: none; animation: slideIn 0.3s ease; }
+  .feedback.show { display: block; }
+  @keyframes slideIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+  .feedback-header { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; margin-bottom: 10px; }
+  .feedback-correct { background: var(--success-bg); border-color: var(--success); color: var(--success-deep); }
+  .feedback-wrong { background: var(--error-bg); border-color: var(--error); color: var(--error-deep); }
+  .feedback-skip { background: var(--warn-bg); border-color: var(--warn); color: #5C3909; }
+  .feedback-trap { background: rgba(255,255,255,0.6); padding: 10px 14px; border-radius: 6px; margin-top: 12px; font-size: 13.5px; border-left: 3px solid var(--mnemo); }
+  .feedback-trap::before { content: "🪤 Piège : "; font-weight: 600; color: var(--mnemo); }
+  .breakdown { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(0,0,0,0.1); }
+  .breakdown-title { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: inherit; opacity: 0.7; margin-bottom: 10px; font-weight: 600; }
+  .breakdown-item { display: flex; gap: 10px; padding: 8px 0; font-size: 13.5px; line-height: 1.5; }
+  .breakdown-letter { font-weight: 700; flex-shrink: 0; width: 22px; }
+  .final-card { background: var(--bg-card); border-radius: var(--radius); padding: 40px; box-shadow: var(--shadow); text-align: center; display: none; margin-top: 32px; }
+  .final-card.show { display: block; }
+  .final-card h2 { font-family: var(--font-display); font-size: 32px; margin-bottom: 12px; }
+  .score-big { font-family: var(--font-display); font-size: 72px; font-weight: 700; margin: 20px 0; line-height: 1; }
+  .score-out-of { font-size: 24px; color: var(--muted); font-weight: 400; }
+  .score-points { font-size: 16px; color: var(--ink-soft); margin-bottom: 24px; }
+  .score-points strong { font-size: 22px; color: var(--ink); }
+  .verdict { display: inline-block; padding: 8px 20px; border-radius: 999px; font-weight: 600; margin-bottom: 24px; }
+  .verdict-excellent { background: var(--success-bg); color: var(--success-deep); }
+  .verdict-good { background: var(--primary-soft); color: #0C447C; }
+  .verdict-medium { background: var(--warn-bg); color: #5C3909; }
+  .verdict-low { background: var(--error-bg); color: var(--error-deep); }
+  .breakdown-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 14px; margin: 28px 0; }
+  .stat-card { padding: 16px; border-radius: var(--radius-sm); background: var(--bg-soft); }
+  .stat-num { font-size: 32px; font-weight: 700; line-height: 1; }
+  .stat-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-top: 4px; font-weight: 600; }
+  .restart-btn { background: var(--ink); color: white; padding: 14px 32px; font-size: 15px; font-weight: 600; border-radius: var(--radius-sm); border: none; cursor: pointer; margin-top: 12px; }
+  .intro { background: var(--bg-card); border-radius: var(--radius); padding: 28px 32px; margin-bottom: 24px; box-shadow: var(--shadow); border-left: 4px solid var(--mnemo); }
+  .intro h2 { font-family: var(--font-display); font-size: 22px; margin-bottom: 12px; }
+  .intro ul { margin-left: 20px; margin-top: 8px; }
+  .intro li { margin: 4px 0; font-size: 14.5px; }
+  .intro strong { color: var(--mnemo); }
+  @media (max-width: 600px) {
+    .question { padding: 22px 20px; }
+    .option { padding: 12px 14px; font-size: 14px; }
+    .score-big { font-size: 56px; }
+  }
+</style>
+</head>
+<body>
+<style>
+.ares-nav{position:sticky;top:0;z-index:99999;background:rgba(255,255,255,0.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,0,0,0.09);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;}
+.ares-nav-inner{max-width:1100px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.ares-nav-home{font-weight:700;font-size:15px;color:#1F1F1D;text-decoration:none;letter-spacing:-0.01em;}
+.ares-nav-links{display:flex;gap:4px;flex-wrap:wrap;}
+.ares-nav-links a{font-size:13.5px;font-weight:600;color:#4A4A47;text-decoration:none;padding:6px 14px;border-radius:999px;transition:all .15s ease;}
+.ares-nav-links a:hover{background:rgba(0,0,0,0.06);color:#1F1F1D;}
+.ares-nav-links a.active{background:#1F1F1D;color:#fff;}
+@media (max-width:600px){.ares-nav-inner{padding:8px 16px;}.ares-nav-home{font-size:14px;}.ares-nav-links a{padding:5px 10px;font-size:12.5px;}}
+</style>
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="../../../index.html">🧬 Biologie · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../../../../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <a href="../../../index.html">Accueil</a>
+    <a href="../index/Index.html" class="active">Module A</a>
+    <a href="../../../Module%20B/Theorie/index.html">Module B</a>
+    <a href="../../../Module%20C/Theory/index.html">Module C</a>
+  </div>
+</div></nav>
+
+
+<header>
+  <h1>QCM J4 — Cycle cellulaire</h1>
+  <div class="subtitle">15 questions style ARES · Module A · Concours 2026</div>
+</header>
+
+<main>
+
+<div class="intro">
+  <h2>📌 Avant de commencer</h2>
+  <p><strong>Format ARES :</strong> 1 seule bonne réponse par question.</p>
+  <p><strong>Barème :</strong> +1 point bonne réponse · −0,33 mauvaise réponse · 0 sans réponse</p>
+  <ul>
+    <li>Tu hésites entre 2 sans aucune intuition ? <strong>Passe</strong> (espérance = 0)</li>
+    <li>Tu peux éliminer 2 propositions ? <strong>Réponds</strong> (espérance = +0,33)</li>
+    <li>Méfie-toi des inversions G1/G2, chromatine/chromosome, simple/double</li>
+  </ul>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-top">
+    <span class="progress-label">Progression</span>
+    <div class="progress-stats">
+      <span class="stat-good">✓ <span id="countGood">0</span></span>
+      <span class="stat-bad">✗ <span id="countBad">0</span></span>
+      <span class="stat-skip">– <span id="countSkip">0</span></span>
+    </div>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+</div>
+
+<div id="questions"></div>
+
+<div class="final-card" id="finalCard">
+  <h2>🎯 Résultats</h2>
+  <div class="verdict" id="verdict"></div>
+  <div class="score-big"><span id="scoreGood">0</span><span class="score-out-of">/15</span></div>
+  <div class="score-points">Score ARES : <strong id="scorePoints">0</strong> points</div>
+  <div class="breakdown-stats">
+    <div class="stat-card"><div class="stat-num" style="color:var(--success);" id="finalGood">0</div><div class="stat-label">Bonnes</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:var(--error);" id="finalBad">0</div><div class="stat-label">Mauvaises</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:var(--muted);" id="finalSkip">0</div><div class="stat-label">Passées</div></div>
+  </div>
+  <p id="advice" style="color:var(--ink-soft); font-size:15px; max-width:520px; margin:0 auto;"></p>
+  <button class="restart-btn" onclick="location.reload()">🔄 Refaire le QCM</button>
+</div>
+
+</main>
+
+<script>
+const QUESTIONS = [
+  {
+    q: "Le cycle cellulaire existe :",
+    options: [
+      "Chez tous les organismes vivants (procaryotes et eucaryotes)",
+      "Uniquement chez les eucaryotes",
+      "Uniquement chez les animaux",
+      "Uniquement chez les pluricellulaires"
+    ],
+    correct: 1,
+    explain: {
+      correct: "Le cycle cellulaire (avec interphase + mitose) existe uniquement chez les EUCARYOTES, c'est-à-dire les organismes dotés de cellules à noyau.",
+      a: "Faux : les procaryotes (bactéries) se divisent par scissiparité, pas par mitose.",
+      c: "Faux : tous les eucaryotes (animaux, végétaux, eumycètes, protistes) ont un cycle cellulaire.",
+      d: "Faux : les unicellulaires eucaryotes (paramécie) ont aussi un cycle cellulaire."
+    },
+    trap: "Le terme « tous les organismes vivants » est trop large : les bactéries n'ont pas de mitose au sens strict."
+  },
+  {
+    q: "Quelle est la <strong>séquence correcte</strong> des phases du cycle cellulaire ?",
+    options: ["G1 → G2 → S → M", "G1 → S → G2 → M", "S → G1 → G2 → M", "M → G1 → G2 → S"],
+    correct: 1,
+    explain: {
+      correct: "La séquence est G1 → S → G2 → M : Growth → Synthèse (réplication ADN) → Growth 2 (préparation) → Mitose.",
+      a: "Faux : S vient AVANT G2 (la synthèse précède la 2e phase de croissance).",
+      c: "Faux : G1 vient avant S.",
+      d: "Faux : la mitose est la dernière phase, pas la première."
+    },
+    trap: "Astuce : G1 + S + G2 = INTERphase (entre 2 mitoses). La mitose vient à la fin."
+  },
+  {
+    q: "Quelle est la <strong>phase la plus longue</strong> d'un cycle cellulaire de 24 h ?",
+    options: ["G1 (~12 h)", "S (~8 h)", "G2 (~3-5 h)", "M (~1 h)"],
+    correct: 0,
+    explain: {
+      correct: "G1 dure environ 12 heures, c'est de loin la phase la plus longue (50% du cycle).",
+      b: "Faux : la phase S dure ~8 h, mais reste plus courte que G1.",
+      c: "Faux : G2 est plus courte (~3-5 h).",
+      d: "Faux : la mitose est la phase la plus COURTE (~1 h)."
+    },
+    trap: "Mnémo : G1 = 'Grandit longtemps' / M = 'Mince, vite fait' (1h)."
+  },
+  {
+    q: "Pendant la <strong>phase S</strong>, il se passe :",
+    options: [
+      "La division de la cellule",
+      "La réplication de l'ADN",
+      "La condensation des chromosomes",
+      "La synthèse du centrosome"
+    ],
+    correct: 1,
+    explain: {
+      correct: "La phase S = Synthèse = réplication de l'ADN. Chaque chromosome simple devient double (2 chromatides).",
+      a: "Faux : la division cellulaire a lieu en phase M (mitose).",
+      c: "Faux : la condensation des chromosomes a lieu en prophase (mitose).",
+      d: "Faux : la synthèse du centrosome a lieu en G2."
+    },
+    trap: "S comme Synthèse — facile à retenir : l'ADN est SYNTHÉTISÉ (= recopié)."
+  },
+  {
+    q: "À la fin de la <strong>phase S</strong>, chaque chromosome est :",
+    options: [
+      "Simple (1 chromatide)",
+      "Double (2 chromatides sœurs)",
+      "Triple (3 chromatides)",
+      "Décondensé en chromatine"
+    ],
+    correct: 1,
+    explain: {
+      correct: "Après la phase S (réplication), chaque chromosome simple est devenu double : il a 2 chromatides sœurs identiques reliées par le centromère.",
+      a: "Faux : c'est l'état AVANT la phase S (en G1).",
+      c: "Faux : il n'y a jamais de chromosomes triples.",
+      d: "Faux : l'ADN reste sous forme de chromatine pendant l'interphase, mais avec une quantité doublée."
+    },
+    trap: "Avant S : | (simple) | Après S : X (double, 2 chromatides). C'est le X qu'on voit pendant la mitose."
+  },
+  {
+    q: "Quelle proposition est <strong>fausse</strong> concernant la phase G2 ?",
+    options: [
+      "Elle prépare la cellule à la mitose",
+      "Le centrosome y est synthétisé (cellules animales)",
+      "L'ADN y est répliqué",
+      "Activité métabolique importante"
+    ],
+    correct: 2,
+    explain: {
+      correct: "FAUX — l'ADN est répliqué en phase S, PAS en G2. En G2, l'ADN est déjà doublé.",
+      a: "Vrai : G2 = phase de préparation à la mitose.",
+      b: "Vrai : le centrosome est dupliqué en G2 (cellules animales uniquement).",
+      d: "Vrai : G2 a une intense activité métabolique."
+    },
+    trap: "Confusion classique S/G2. Mnémo : 'S' comme Synthèse ADN, 'G2' comme Garde-fou (vérifie + prépare)."
+  },
+  {
+    q: "Le centrosome :",
+    options: [
+      "Existe chez les cellules animales et végétales",
+      "Existe uniquement chez les cellules animales",
+      "Existe uniquement chez les cellules végétales",
+      "Existe uniquement chez les bactéries"
+    ],
+    correct: 1,
+    explain: {
+      correct: "Le centrosome existe UNIQUEMENT chez les cellules animales (2 centrioles + aster). Chez les végétales, il est remplacé par des calottes polaires.",
+      a: "Faux : seules les animales en ont.",
+      c: "Faux : c'est l'inverse.",
+      d: "Faux : les bactéries n'ont pas de cycle eucaryote."
+    },
+    trap: "Cellule végétale = pas de centrosome → calottes polaires. Mnémo : 'Animale = Centrosome' (les deux ont des C)."
+  },
+  {
+    q: "Pendant l'<strong>interphase</strong>, l'ADN est sous forme de :",
+    options: [
+      "Chromosomes condensés visibles au microscope optique",
+      "Chromatine décondensée",
+      "Plasmides circulaires",
+      "ARN messager"
+    ],
+    correct: 1,
+    explain: {
+      correct: "Pendant l'interphase (G1, S, G2), l'ADN est sous forme de chromatine décondensée — invisible au microscope optique mais lisible et active.",
+      a: "Faux : les chromosomes condensés apparaissent en phase M (mitose).",
+      c: "Faux : les plasmides sont des structures bactériennes circulaires.",
+      d: "Faux : l'ARN messager est une copie de l'ADN, pas l'ADN lui-même."
+    },
+    trap: "Mnémo : INTER-phase = chroma-TINE | Mitose = chromosomes."
+  },
+  {
+    q: "Un <strong>chromosome simple</strong> est composé de :",
+    options: [
+      "1 chromatide = 1 molécule d'ADN",
+      "2 chromatides sœurs = 2 molécules d'ADN",
+      "1 chromatide + 1 centromère + 1 télomère",
+      "2 chromosomes attachés"
+    ],
+    correct: 0,
+    explain: {
+      correct: "Un chromosome simple = 1 chromatide = 1 molécule d'ADN. Présent en G1 et après la mitose.",
+      b: "Faux : c'est un chromosome DOUBLE.",
+      c: "Faux : centromère et télomères sont des régions du chromosome, pas une 'somme' de structures.",
+      d: "Faux : un chromosome est une seule entité génétique."
+    },
+    trap: "Simple = 1 chromatide (forme |), Double = 2 chromatides sœurs (forme X)."
+  },
+  {
+    q: "Combien de chromosomes possède une cellule humaine somatique ?",
+    options: ["23", "46", "92", "Variable selon la cellule"],
+    correct: 1,
+    explain: {
+      correct: "Une cellule somatique humaine est diploïde (2n) avec 46 chromosomes : 22 paires d'autosomes + 1 paire de gonosomes (XX ou XY).",
+      a: "Faux : 23 (n) est le nombre de chromosomes dans une cellule reproductrice (gamète).",
+      c: "Faux : 92 = 46 × 2, ce qui n'a aucun sens biologique normal.",
+      d: "Faux : sauf cellules anormales, toutes les cellules somatiques ont 46 chromosomes."
+    },
+    trap: "n = 23 (haploïde, gamètes), 2n = 46 (diploïde, somatique)."
+  },
+  {
+    q: "Le <strong>premier point de contrôle</strong> du cycle vérifie :",
+    options: [
+      "La qualité de l'ADN après réplication",
+      "L'alignement des chromosomes sur la plaque équatoriale",
+      "Les conditions favorables à la division (nutriments, taille, facteurs de croissance)",
+      "Le bon déroulement de la cytocinèse"
+    ],
+    correct: 2,
+    explain: {
+      correct: "Le point de contrôle G1 (point 1) vérifie si les conditions sont favorables : nutriments présents, facteurs de croissance, taille suffisante.",
+      a: "Faux : c'est le point de contrôle G2 (point 2).",
+      b: "Faux : c'est le point de contrôle de métaphase (point 3).",
+      d: "Faux : la cytocinèse n'a pas de point de contrôle distinct dans le programme ARES."
+    },
+    trap: "Ordre des points : G1 → G2 → Métaphase. Penser au timing du cycle."
+  },
+  {
+    q: "Les cellules <strong>bloquées en G1</strong> incluent :",
+    options: [
+      "Les cellules de la peau",
+      "Les neurones et les cellules musculaires cardiaques",
+      "Les cellules sanguines",
+      "Les cellules épithéliales intestinales"
+    ],
+    correct: 1,
+    explain: {
+      correct: "Les neurones et les cellules musculaires cardiaques sont bloqués en G1 — ils ne se divisent plus, ce qui explique les difficultés de récupération après AVC ou infarctus.",
+      a: "Faux : les cellules de peau se renouvellent activement par mitose.",
+      c: "Faux : les cellules sanguines sont produites en continu.",
+      d: "Faux : l'épithélium intestinal se renouvelle tous les 3-5 jours par mitose."
+    },
+    trap: "Astuce : 'Cœur et Cerveau ne se réparent pas' — c'est pourquoi un AVC ou un infarctus ont des séquelles permanentes."
+  },
+  {
+    q: "L'expression de gènes différents dans des cellules avec le <strong>même ADN</strong> s'explique par :",
+    options: [
+      "Une différence d'ADN entre cellules",
+      "Une différence dans les portions de chromatine lâche vs dense",
+      "Une mutation génétique",
+      "Une variabilité du nombre de chromosomes"
+    ],
+    correct: 1,
+    explain: {
+      correct: "Toutes les cellules ont le même ADN, mais elles n'expriment pas les mêmes gènes. La chromatine LÂCHE expose les gènes utiles, la chromatine DENSE cache ceux non utilisés.",
+      a: "Faux : l'ADN est strictement identique dans toutes les cellules d'un individu (sauf gamètes).",
+      c: "Faux : il y aurait alors un problème génétique.",
+      d: "Faux : toutes les cellules somatiques ont 46 chromosomes."
+    },
+    trap: "Concept clé : un neurone et une cellule du pancréas ont le MÊME ADN, mais expriment des gènes différents grâce à la chromatine lâche/dense."
+  },
+  {
+    q: "Concernant le <strong>caryotype humain</strong>, quelle proposition est <strong>fausse</strong> ?",
+    options: [
+      "Il comporte 22 paires d'autosomes",
+      "Les gonosomes sont les chromosomes sexuels (XX ou XY)",
+      "Une trisomie 21 implique 47 chromosomes",
+      "Le syndrome de Turner correspond à un chromosome Y supplémentaire"
+    ],
+    correct: 3,
+    explain: {
+      correct: "FAUX : le syndrome de Turner correspond à l'absence d'un X (45,X au lieu de 46,XX). Le Klinefelter (47,XXY) est celui avec X ou Y supplémentaire.",
+      a: "Vrai : 22 paires d'autosomes (chromosomes non sexuels).",
+      b: "Vrai : XX (femme) ou XY (homme).",
+      c: "Vrai : trisomie 21 = chromosome 21 en triple = 46+1 = 47 chromosomes."
+    },
+    trap: "Turner = monosomie X (45,X). Klinefelter = XXY (47). Ne pas confondre."
+  },
+  {
+    q: "Une mutation dans un <strong>gène suppresseur de tumeur</strong> (ex : p53) :",
+    options: [
+      "Stimule directement la division cellulaire",
+      "Empêche la cellule d'arrêter sa division en cas d'anomalie",
+      "Provoque l'apoptose immédiate",
+      "Bloque la phase S"
+    ],
+    correct: 1,
+    explain: {
+      correct: "Les gènes suppresseurs de tumeurs (comme p53) BLOQUENT normalement la mitose en cas d'anomalie. Si mutés, ils ne peuvent plus arrêter la cellule → prolifération anarchique = cancer.",
+      a: "Faux : c'est le rôle des oncogènes (qui stimulent la mitose).",
+      c: "Faux : c'est l'inverse, leur perte EMPÊCHE l'apoptose.",
+      d: "Faux : ils ne bloquent pas la phase S spécifiquement."
+    },
+    trap: "Oncogènes (stimulent mitose) ↔ Suppresseurs de tumeurs (freinent mitose). Mutations dans l'un ou l'autre → cancer."
+  }
+];
+
+const container = document.getElementById('questions');
+const state = QUESTIONS.map(() => ({ answered: false, correct: null, skipped: false }));
+
+QUESTIONS.forEach((q, idx) => {
+  const card = document.createElement('div');
+  card.className = 'question';
+  card.id = `q-${idx}`;
+  const optionsHTML = q.options.map((opt, i) => `
+    <div class="option" data-q="${idx}" data-opt="${i}">
+      <div class="option-letter">${String.fromCharCode(65 + i)}</div>
+      <div class="option-text">${opt}</div>
+    </div>`).join('');
+  card.innerHTML = `
+    <div class="q-header">
+      <div class="q-number">${idx + 1}</div>
+      <div class="q-text">${q.q}</div>
+    </div>
+    <div class="options">${optionsHTML}</div>
+    <div class="actions">
+      <button class="btn btn-skip" data-skip="${idx}">Passer (espérance = 0)</button>
+    </div>
+    <div class="feedback" id="feedback-${idx}"></div>`;
+  container.appendChild(card);
+});
+
+container.addEventListener('click', (e) => {
+  const opt = e.target.closest('.option');
+  const skip = e.target.closest('.btn-skip');
+  if (opt) {
+    const qIdx = parseInt(opt.dataset.q);
+    const optIdx = parseInt(opt.dataset.opt);
+    if (state[qIdx].answered) return;
+    handleAnswer(qIdx, optIdx);
+  } else if (skip) {
+    const qIdx = parseInt(skip.dataset.skip);
+    if (state[qIdx].answered) return;
+    handleSkip(qIdx);
+  }
+});
+
+function handleAnswer(qIdx, optIdx) {
+  const q = QUESTIONS[qIdx];
+  const correct = optIdx === q.correct;
+  state[qIdx] = { answered: true, correct, skipped: false };
+  const card = document.getElementById(`q-${qIdx}`);
+  card.classList.add(correct ? 'answered-correct' : 'answered-wrong');
+  card.querySelectorAll('.option').forEach((opt, i) => {
+    opt.classList.add('disabled');
+    if (i === q.correct) opt.classList.add('correct');
+    if (i === optIdx && !correct) opt.classList.add('wrong');
+  });
+  card.querySelector('.btn-skip').disabled = true;
+  showFeedback(qIdx, correct ? 'correct' : 'wrong', optIdx);
+  updateProgress();
+  scrollToNext(qIdx);
+}
+
+function handleSkip(qIdx) {
+  state[qIdx] = { answered: true, correct: null, skipped: true };
+  const card = document.getElementById(`q-${qIdx}`);
+  card.classList.add('answered-skipped');
+  card.querySelectorAll('.option').forEach((opt, i) => {
+    opt.classList.add('disabled');
+    if (i === QUESTIONS[qIdx].correct) opt.classList.add('correct');
+  });
+  card.querySelector('.btn-skip').disabled = true;
+  showFeedback(qIdx, 'skip');
+  updateProgress();
+  scrollToNext(qIdx);
+}
+
+function showFeedback(qIdx, type, optIdx = null) {
+  const q = QUESTIONS[qIdx];
+  const fb = document.getElementById(`feedback-${qIdx}`);
+  const correctLetter = String.fromCharCode(65 + q.correct);
+  let header, headerClass;
+  if (type === 'correct') {
+    header = '✓ Bonne réponse — +1 point';
+    headerClass = 'feedback-correct';
+  } else if (type === 'wrong') {
+    header = `✗ Mauvaise réponse — −0,33 point. La bonne réponse était <strong>${correctLetter}</strong>.`;
+    headerClass = 'feedback-wrong';
+  } else {
+    header = `– Question passée — 0 point. La bonne réponse était <strong>${correctLetter}</strong>.`;
+    headerClass = 'feedback-skip';
+  }
+  const breakdown = q.options.map((opt, i) => {
+    const letter = String.fromCharCode(65 + i);
+    const isCorrect = i === q.correct;
+    const explainKey = isCorrect ? 'correct' : letter.toLowerCase();
+    const explanation = q.explain[explainKey] || '';
+    return `
+      <div class="breakdown-item">
+        <span class="breakdown-letter" style="color:${isCorrect ? 'var(--success)' : 'var(--error)'};">${letter}</span>
+        <div><strong>${isCorrect ? '✓' : '✗'}</strong> ${explanation}</div>
+      </div>`;
+  }).join('');
+  fb.className = `feedback show ${headerClass}`;
+  fb.innerHTML = `
+    <div class="feedback-header">${header}</div>
+    <div><strong>Pourquoi ${correctLetter} :</strong> ${q.explain.correct}</div>
+    ${q.trap ? `<div class="feedback-trap">${q.trap}</div>` : ''}
+    <div class="breakdown">
+      <div class="breakdown-title">Analyse complète des 4 propositions</div>
+      ${breakdown}
+    </div>`;
+}
+
+function updateProgress() {
+  const good = state.filter(s => s.correct === true).length;
+  const bad = state.filter(s => s.correct === false).length;
+  const skip = state.filter(s => s.skipped).length;
+  const total = good + bad + skip;
+  document.getElementById('countGood').textContent = good;
+  document.getElementById('countBad').textContent = bad;
+  document.getElementById('countSkip').textContent = skip;
+  document.getElementById('progressFill').style.width = (total / QUESTIONS.length * 100) + '%';
+  if (total === QUESTIONS.length) showFinal(good, bad, skip);
+}
+
+function showFinal(good, bad, skip) {
+  const points = (good * 1 - bad * 0.33).toFixed(2);
+  const finalCard = document.getElementById('finalCard');
+  document.getElementById('scoreGood').textContent = good;
+  document.getElementById('scorePoints').textContent = points;
+  document.getElementById('finalGood').textContent = good;
+  document.getElementById('finalBad').textContent = bad;
+  document.getElementById('finalSkip').textContent = skip;
+  let verdictText, verdictClass, advice;
+  if (good >= 13) {
+    verdictText = '🏆 Excellent !'; verdictClass = 'verdict-excellent';
+    advice = "Maîtrise excellente. Tu peux passer au J5 (mitose) en confiance. Note les 1-2 erreurs dans ton carnet « pièges ARES ».";
+  } else if (good >= 10) {
+    verdictText = '👍 Bon niveau'; verdictClass = 'verdict-good';
+    advice = "Bon niveau global. Identifie les questions ratées, comprends pourquoi, et refais-les avant d'attaquer la mitose.";
+  } else if (good >= 7) {
+    verdictText = '📚 Encore du travail'; verdictClass = 'verdict-medium';
+    advice = "Le cycle cellulaire est le fondement des chapitres suivants. Relis le cours, refais le QCM ce soir.";
+  } else {
+    verdictText = '🔄 À reprendre'; verdictClass = 'verdict-low';
+    advice = "Reprends depuis le début : les phases du cycle, les 3 points de contrôle. Mémorise les mnémos avant de retenter.";
+  }
+  document.getElementById('verdict').textContent = verdictText;
+  document.getElementById('verdict').className = 'verdict ' + verdictClass;
+  document.getElementById('advice').textContent = advice;
+  finalCard.classList.add('show');
+  finalCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function scrollToNext(qIdx) {
+  setTimeout(() => {
+    const next = document.getElementById(`q-${qIdx + 1}`);
+    if (next) next.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 1200);
+}
+</script>
+
+</body>
+</html>

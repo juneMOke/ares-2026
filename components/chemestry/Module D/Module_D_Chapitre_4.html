@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>D4 — Électrolytes, dissociation &amp; conductivité</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..900,0..100&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAF6F0; --bg-card:#F4EEE3; --bg-elevated:#FFFCF7; --bg-warm:#EFE6D6;
+  --ink:#1A1612; --ink-soft:#3D3833; --ink-muted:#7A736B; --ink-faint:#B5AEA4;
+  --accent:#1B3A4B; --accent-soft:#2D5366; --accent-tint:#E0E8EC;
+  --warn:#B14E3A; --warn-soft:#D17A66; --warn-tint:#F5E2DC;
+  --valid:#4F6E55; --valid-soft:#7A9180; --valid-tint:#E3EBE2;
+  --gold:#A68B3F; --gold-tint:#F2E9CC; --crit:#8B2F1E; --crit-tint:#F0D9D2;
+  --rule:rgba(26,22,18,0.10); --rule-soft:rgba(26,22,18,0.04);
+  --shadow:0 1px 2px rgba(26,22,18,0.04),0 4px 16px rgba(26,22,18,0.04);
+  --shadow-lg:0 4px 12px rgba(26,22,18,0.06),0 24px 48px rgba(26,22,18,0.08);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',system-ui,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(circle at 18% 4%,rgba(177,78,58,0.04) 0%,transparent 42%),radial-gradient(circle at 88% 96%,rgba(166,139,63,0.04) 0%,transparent 50%);min-height:100vh}
+.container{max-width:880px;margin:0 auto;padding:0 clamp(1.1rem,4vw,2rem)}
+.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:.72rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-muted)}
+.mono{font-family:'IBM Plex Mono',monospace;font-size:.88em;background:var(--bg-warm);padding:.08em .38em;border-radius:3px;color:var(--accent)}
+sub,sup{font-size:.72em}
+
+.chero{padding:clamp(2rem,5vw,3.4rem) 0 1.5rem;border-bottom:1px solid var(--rule);position:relative}
+.chero::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--warn),transparent)}
+.crumb{display:flex;align-items:center;gap:.5rem;font-family:'IBM Plex Mono',monospace;font-size:.72rem;color:var(--ink-muted);margin-bottom:1rem;flex-wrap:wrap}
+.crumb a{color:var(--accent);text-decoration:none}.crumb a:hover{text-decoration:underline}
+.chero h1{font-family:'Fraunces',Georgia,serif;font-weight:300;font-variation-settings:"opsz" 144,"SOFT" 30;font-size:clamp(2.1rem,5vw,3.4rem);line-height:1;letter-spacing:-.025em;margin:.3rem 0 .9rem}
+.chero h1 em{font-style:italic;color:var(--accent)}
+.chero .sub{font-family:'Fraunces',Georgia,serif;font-weight:300;font-style:italic;font-size:1.1rem;color:var(--ink-soft);max-width:600px}
+.badge{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:.66rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;padding:.3rem .6rem;border-radius:4px;white-space:nowrap}
+.badge-warn{background:var(--warn-tint);color:var(--warn)}
+.chero-tags{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem;align-items:center}
+.chero-tags .annales{font-family:'IBM Plex Mono',monospace;font-size:.7rem;color:var(--ink-muted)}
+
+.tabbar{position:sticky;top:0;z-index:40;background:rgba(250,246,240,0.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.tabbar-inner{max-width:880px;margin:0 auto;padding:0 clamp(1.1rem,4vw,2rem);display:flex;gap:.25rem;overflow-x:auto;scrollbar-width:none}
+.tabbar-inner::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;background:none;border:none;cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:.76rem;letter-spacing:.04em;color:var(--ink-muted);padding:.95rem .85rem;border-bottom:2px solid transparent;transition:color .15s ease,border-color .15s ease;white-space:nowrap}
+.tab:hover{color:var(--ink)}
+.tab.active{color:var(--accent);border-bottom-color:var(--accent);font-weight:500}
+.tab .tnum{color:var(--ink-faint);margin-right:.3rem}
+.tab.active .tnum{color:var(--accent)}
+
+.panel{display:none;padding:clamp(1.8rem,4vw,2.8rem) 0 3rem;animation:fade .35s ease}
+.panel.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+h2.dh{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.12;letter-spacing:-.015em;margin:0 0 .4rem}
+h3.sh{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:1.28rem;line-height:1.2;margin:2.2rem 0 .8rem;color:var(--ink);padding-bottom:.4rem;border-bottom:1px solid var(--rule)}
+h4.mh{font-family:'IBM Plex Sans',sans-serif;font-weight:600;font-size:1.02rem;color:var(--accent);margin:1.4rem 0 .5rem}
+p{margin-bottom:1rem;color:var(--ink-soft)}
+.panel-lede{font-family:'Fraunces',Georgia,serif;font-weight:300;font-size:1.15rem;line-height:1.5;color:var(--ink-soft);margin-bottom:1.5rem}
+strong{color:var(--ink);font-weight:600}
+em.hl{color:var(--accent-soft);font-style:italic;font-weight:500}
+ul.clean{margin:1rem 0 1.2rem;padding-left:0;list-style:none}
+ul.clean li{position:relative;padding-left:1.4rem;margin-bottom:.5rem;color:var(--ink-soft)}
+ul.clean li::before{content:"";position:absolute;left:0;top:.65em;width:.5rem;height:1px;background:var(--accent)}
+ol.num{margin:1rem 0 1.2rem;padding-left:1.4rem;color:var(--ink-soft)}
+ol.num li{margin-bottom:.45rem}
+
+.table-wrap{overflow-x:auto;margin:1.5rem 0;border-radius:8px;background:var(--bg-elevated);border:1px solid var(--rule);box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+thead{background:var(--accent);color:#FAF6F0}
+th{padding:.8rem .9rem;text-align:left;font-family:'IBM Plex Mono',monospace;font-size:.68rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+td{padding:.75rem .9rem;border-bottom:1px solid var(--rule-soft);color:var(--ink-soft);vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:var(--bg-warm)}
+tbody td:first-child{font-weight:500;color:var(--ink)}
+
+.fbox{background:var(--ink);color:#E8E2D6;border-radius:10px;padding:1.4rem 1.6rem;margin:1.4rem 0;box-shadow:var(--shadow-lg);position:relative;overflow:hidden}
+.fbox::before{content:"";position:absolute;top:0;left:0;width:54px;height:54px;background:linear-gradient(135deg,var(--accent) 0%,transparent 70%);opacity:.35}
+.fbox .ftag{font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:.7rem}
+.fbox .formula{font-family:'IBM Plex Mono',monospace;font-size:clamp(1.05rem,2.6vw,1.4rem);font-weight:500;color:#FFFCF7;line-height:1.5;letter-spacing:.01em}
+.fbox .formula .op{color:var(--warn-soft)}
+.fbox .units{margin-top:.85rem;padding-top:.7rem;border-top:1px solid rgba(232,226,214,.16);font-family:'IBM Plex Mono',monospace;font-size:.78rem;line-height:1.7;color:#BDB5A6}
+.fbox .units b{color:#F2E9CC;font-weight:500}
+.fbox.warnbox::before{background:linear-gradient(135deg,var(--warn) 0%,transparent 70%);opacity:.5}
+
+.callout{padding:1.1rem 1.4rem;border-radius:0 8px 8px 0;margin:1.4rem 0}
+.callout p{margin:0;font-size:.95rem}
+.callout.accent{background:var(--accent-tint);border-left:4px solid var(--accent)}
+.callout.accent p{color:var(--accent-soft)}.callout.accent strong{color:var(--accent)}
+.callout.warn{background:var(--warn-tint);border-left:4px solid var(--warn)}
+.callout.warn p{color:#7A3325}.callout.warn strong{color:var(--warn)}
+.callout.valid{background:var(--valid-tint);border-left:4px solid var(--valid)}
+.callout.valid p{color:#3A5240}.callout.valid strong{color:var(--valid)}
+.callout.gold{background:var(--gold-tint);border-left:4px solid var(--gold)}
+.callout.gold p{color:#6E5A1C}.callout.gold strong{color:#7A6420}
+.callout.crit{background:var(--crit-tint);border-left:4px solid var(--crit)}
+.callout.crit p{color:#6E2517}.callout.crit strong{color:var(--crit)}
+
+.ex{background:var(--bg-elevated);border:1px solid var(--rule);border-radius:10px;padding:1.5rem 1.6rem;margin:1.4rem 0;box-shadow:var(--shadow)}
+.ex-head{display:flex;align-items:baseline;gap:.7rem;margin-bottom:.9rem;padding-bottom:.6rem;border-bottom:1px solid var(--rule)}
+.ex-num{font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;background:var(--accent);color:#FAF6F0;padding:.25rem .55rem;border-radius:4px;font-weight:500}
+.ex-title{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:1.08rem;color:var(--ink)}
+.ex-q{font-style:italic;color:var(--ink-soft);margin-bottom:.9rem}
+.ex-sol{font-size:.95rem}
+.ex-sol .step{margin-bottom:.7rem;padding-left:1.1rem;position:relative}
+.ex-sol .step::before{content:"›";position:absolute;left:0;color:var(--accent);font-weight:700}
+.ex-res{margin-top:.9rem;background:var(--valid-tint);border-left:3px solid var(--valid);padding:.7rem 1rem;border-radius:0 6px 6px 0;font-weight:500;color:#3A5240}
+.calc{font-family:'IBM Plex Mono',monospace;font-size:.86rem;background:var(--bg-warm);padding:.5rem .75rem;border-radius:5px;margin:.4rem 0;color:var(--ink-soft);display:block;overflow-x:auto;white-space:nowrap}
+
+.exo{background:var(--bg-elevated);border:1px solid var(--rule);border-radius:10px;margin:1rem 0;box-shadow:var(--shadow);overflow:hidden}
+.exo-q{padding:1.2rem 1.5rem}
+.exo-q .lab{font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--warn);font-weight:500;margin-bottom:.5rem;display:block}
+.exo-q p{margin:0;color:var(--ink)}
+details{border-top:1px solid var(--rule)}
+summary{cursor:pointer;padding:.85rem 1.5rem;font-family:'IBM Plex Mono',monospace;font-size:.78rem;letter-spacing:.05em;color:var(--accent);background:var(--bg-warm);list-style:none;transition:background .15s ease;user-select:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸ ";color:var(--accent)}
+details[open] summary::before{content:"▾ "}
+summary:hover{background:var(--accent-tint)}
+.exo-sol{padding:1.2rem 1.5rem;font-size:.93rem;color:var(--ink-soft)}
+.exo-sol .ex-res{margin-top:.8rem}
+
+.qcm{background:var(--bg-elevated);border:1px solid var(--rule);border-radius:10px;padding:1.4rem 1.5rem;margin:1.1rem 0;box-shadow:var(--shadow)}
+.qcm-q{font-weight:600;color:var(--ink);margin-bottom:.5rem;display:flex;gap:.6rem;align-items:baseline}
+.qcm-q .qn{font-family:'IBM Plex Mono',monospace;font-size:.74rem;color:var(--accent);background:var(--accent-tint);padding:.18rem .5rem;border-radius:4px;flex:0 0 auto}
+.qcm-src{font-family:'IBM Plex Mono',monospace;font-size:.68rem;color:var(--ink-faint);margin-bottom:.9rem;margin-left:2.4rem}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);border:1px solid var(--rule);border-radius:7px;padding:.7rem .9rem;margin-bottom:.5rem;cursor:pointer;font-family:inherit;font-size:.92rem;color:var(--ink-soft);transition:all .14s ease}
+.opt:hover{border-color:var(--accent);background:var(--accent-tint)}
+.opt .ol{font-family:'IBM Plex Mono',monospace;font-weight:500;color:var(--accent);margin-right:.5rem}
+.opt.correct{background:var(--valid-tint);border-color:var(--valid);color:#3A5240}
+.opt.correct .ol{color:var(--valid)}
+.opt.wrong{background:var(--warn-tint);border-color:var(--warn);color:#7A3325}
+.opt.wrong .ol{color:var(--warn)}
+.opt.dim{opacity:.5}
+.opt:disabled{cursor:default}
+.qcm-exp{margin-top:.6rem;padding:.85rem 1.1rem;border-radius:7px;font-size:.9rem;display:none;line-height:1.55}
+.qcm-exp.show{display:block}
+.qcm-exp.ok{background:var(--valid-tint);color:#3A5240;border-left:3px solid var(--valid)}
+.qcm-exp.no{background:var(--warn-tint);color:#7A3325;border-left:3px solid var(--warn)}
+
+.tip{display:grid;grid-template-columns:auto 1fr;gap:1.1rem;background:var(--bg-elevated);border:1px solid var(--rule);border-radius:10px;padding:1.3rem 1.5rem;margin:1rem 0;box-shadow:var(--shadow)}
+.tip-ic{font-family:'Fraunces',Georgia,serif;font-size:1.6rem;color:var(--gold);line-height:1}
+.tip h4{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:1.08rem;margin-bottom:.35rem;color:var(--ink)}
+.tip p{margin:0;font-size:.93rem}
+.mnemo{font-family:'IBM Plex Mono',monospace;background:var(--ink);color:#F2E9CC;padding:.55rem .8rem;border-radius:6px;font-size:.82rem;margin-top:.5rem;display:inline-block}
+
+.chap-nav{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin:2.5rem 0 0;padding-top:1.5rem;border-top:1px solid var(--rule)}
+.chap-nav a{font-family:'IBM Plex Mono',monospace;font-size:.78rem;text-decoration:none;color:var(--accent);border:1px solid var(--rule);padding:.6rem 1rem;border-radius:7px;transition:all .15s ease}
+.chap-nav a:hover{background:var(--accent);color:#FAF6F0;border-color:var(--accent)}
+.chap-nav a.dis{opacity:.4;pointer-events:none}
+
+footer{padding:2.2rem 0 3rem;background:var(--ink);color:#A8A095;text-align:center;margin-top:2rem}
+footer p{font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;margin:0}
+footer p+p{margin-top:.4rem;color:#7A736B}
+</style>
+</head>
+<body>
+<style>
+.ares-nav{position:static;background:#FFFCF7;border-bottom:1px solid rgba(26,22,18,0.10);font-family:'IBM Plex Sans',system-ui,sans-serif;}
+.ares-nav-inner{max-width:1080px;margin:0 auto;padding:9px clamp(1rem,4vw,2rem);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+.ares-nav-home{font-weight:600;font-size:14.5px;color:#1A1612;text-decoration:none;letter-spacing:-0.01em;display:flex;align-items:center;gap:7px;}
+.ares-nav-links{display:flex;gap:3px;flex-wrap:wrap;align-items:center;}
+.ares-nav-links .sep{color:#B5AEA4;font-size:12px;padding:0 3px;}
+.ares-nav-links a{font-size:13px;font-weight:600;color:#3D3833;text-decoration:none;padding:5px 11px;border-radius:999px;transition:background .15s ease,color .15s ease;line-height:1.1;}
+.ares-nav-links a:hover{background:#EFE6D6;color:#1A1612;}
+.ares-nav-links a.active{background:#1B3A4B;color:#FFFCF7;}
+.ares-nav-links a.ares-home-link{color:#1B3A4B;}
+@media (max-width:640px){.ares-nav-inner{padding:8px 14px;gap:8px;}.ares-nav-home{font-size:13.5px;}.ares-nav-links a{padding:5px 9px;font-size:12.5px;}}
+</style>
+
+<nav class="ares-nav"><div class="ares-nav-inner">
+  <a class="ares-nav-home" href="../index.html">⚗️ Chimie · ARES 2026</a>
+  <div class="ares-nav-links">
+    <a class="ares-hub-link" href="../../index.html" title="Toutes les matières — Biologie · Chimie · Maths">◇ Matières</a>
+    <span class="sep">·</span>
+    <a class="ares-home-link" href="../index.html">Accueil</a>
+    <span class="sep">·</span>
+    <a href="../Module%20A/Module_A_index.html" title="Module A — Fondamentaux & grandeurs">A</a>
+    <a href="../Module%20B/Module_B_index.html" title="Module B — Structure de la matière">B</a>
+    <a href="../Module%20C/Module_C_index.html" title="Module C — États de la matière & gaz">C</a>
+    <a href="Module_D_index.html" class="active" title="Module D — Solutions & électrolytes">D</a>
+    <a href="../Module%20E/Module_E_index.html" title="Module E — Nomenclature & fonctions chimiques">E</a>
+    <a href="../Module%20F/Module_F_index.html" title="Module F — Réaction chimique — aspect qualitatif">F</a>
+    <a href="../Module%20G/Module_G_index.html" title="Module G — Réaction chimique — aspect quantitatif">G</a>
+    <a href="../Module%20H/module-H-index.html" title="Module H — Équilibre chimique">H</a>
+  </div>
+</div></nav>
+
+
+<header class="chero">
+  <div class="container">
+    <div class="crumb"><a href="Module_D_index.html">Module D</a><span>›</span><span>Chapitre 4</span></div>
+    <span class="badge badge-warn">Criticité élevée</span>
+    <h1>D4 · Électrolytes <em>&amp; dissociation</em></h1>
+    <p class="sub">Pourquoi l'eau salée conduit le courant, comment écrire une dissociation, et comment compter les ions sans se faire piéger.</p>
+    <div class="chero-tags">
+      <span class="annales">Annales liées : dissociation — 2022-Q1 / Q29 (Sr(IO₃)₂ → 1 Sr²⁺ + 2 IO₃⁻)</span>
+    </div>
+  </div>
+</header>
+
+<nav class="tabbar">
+  <div class="tabbar-inner">
+    <button class="tab active" data-tab="cours"><span class="tnum">01</span>Cours</button>
+    <button class="tab" data-tab="form"><span class="tnum">02</span>Formules</button>
+    <button class="tab" data-tab="ex"><span class="tnum">03</span>Exemples résolus</button>
+    <button class="tab" data-tab="exo"><span class="tnum">04</span>Exercices</button>
+    <button class="tab" data-tab="qcm"><span class="tnum">05</span>QCM</button>
+    <button class="tab" data-tab="tips"><span class="tnum">06</span>Astuces &amp; mnémo</button>
+  </div>
+</nav>
+
+<div class="container">
+
+<!-- ===== 01 COURS ===== -->
+<section class="panel active" id="cours">
+  <h2 class="dh">Quand une solution conduit le courant</h2>
+  <p class="panel-lede">Certaines substances, une fois dissoutes, libèrent des ions et rendent la solution conductrice : ce sont les <em class="hl">électrolytes</em>. Tout le chapitre consiste à savoir lesquels se dissocient, comment l'écrire, et combien d'ions ils libèrent.</p>
+
+  <h3 class="sh">1 · Électrolyte vs non-électrolyte</h3>
+  <p>Un courant ne passe dans une solution que s'il y a des <strong>porteurs de charge mobiles</strong> : les ions. D'où la classification :</p>
+  <ul class="clean">
+    <li><strong>Électrolyte</strong> — substance qui, dissoute, libère des ions et rend la solution conductrice (sels, acides, bases).</li>
+    <li><strong>Non-électrolyte</strong> — substance qui se dissout sans former d'ions ; la solution ne conduit pas. Exemples : le <strong>sucre (glucose, saccharose)</strong>, l'<strong>éthanol</strong>, le glycérol.</li>
+  </ul>
+  <div class="callout accent"><p><strong>Le mécanisme.</strong> L'eau est une molécule <em>polaire</em> : ses extrémités δ⁺ et δ⁻ arrachent les ions du réseau cristallin (dislocation), puis les entourent (solvatation/hydratation). Le sucre, lui, se disperse en molécules neutres : aucun ion, donc aucune conduction.</p></div>
+
+  <h3 class="sh">2 · Électrolytes forts vs faibles</h3>
+  <p>Parmi les électrolytes, deux degrés selon que la dissociation est totale ou partielle :</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Type</th><th>Dissociation</th><th>Exemples à connaître</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Électrolyte fort</strong></td><td><strong>totale</strong> (α ≈ 1), flèche simple →</td><td>tous les sels solubles ; acides forts ; bases fortes</td></tr>
+        <tr><td><strong>Électrolyte faible</strong></td><td><strong>partielle</strong> (α &lt; 1), équilibre ⇌</td><td>acides faibles, bases faibles</td></tr>
+        <tr><td><strong>Non-électrolyte</strong></td><td>aucune</td><td>sucre, éthanol, glycérol</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4 class="mh">Les listes à mémoriser (très rentable au concours)</h4>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th></th><th>Forts (dissociation totale)</th><th>Faibles (dissociation partielle)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Acides</strong></td><td>HCl, HBr, HI, HNO₃, H₂SO₄ (1ʳᵉ acidité), HClO₄</td><td>CH₃COOH, HF, H₂CO₃, H₃PO₄, H₂S, HCN</td></tr>
+        <tr><td><strong>Bases</strong></td><td>hydroxydes alcalins (NaOH, KOH, LiOH) et alcalino-terreux (Ca(OH)₂, Ba(OH)₂)</td><td>NH₃ (ammoniac), amines</td></tr>
+        <tr><td><strong>Sels</strong></td><td>quasi tous les sels solubles (NaCl, KNO₃, CaCl₂…)</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout warn"><p><strong>Mémo des 6 acides forts.</strong> « HCl, HBr, HI, HNO₃, H₂SO₄, HClO₄ » : trois hydracides halogénés (Cl, Br, I — mais <em>pas</em> HF !), plus les trois oxacides nitrique, sulfurique, perchlorique. Tout le reste est faible par défaut.</p></div>
+
+  <h3 class="sh">3 · Écrire une équation de dissociation</h3>
+  <p>Une dissociation sépare le composé en ses ions, en respectant <strong>les indices de la formule</strong> et la <strong>conservation de la charge</strong> (la somme des charges doit être nulle, comme dans le composé neutre).</p>
+  <div class="fbox">
+    <div class="ftag">Exemples canoniques</div>
+    <div class="formula" style="font-size:1.05rem">NaCl <span class="op">→</span> Na⁺ + Cl⁻<br>CaCl₂ <span class="op">→</span> Ca²⁺ + 2 Cl⁻<br>Na₂SO₄ <span class="op">→</span> 2 Na⁺ + SO₄²⁻<br>Al₂(SO₄)₃ <span class="op">→</span> 2 Al³⁺ + 3 SO₄²⁻</div>
+    <div class="units">l'indice de la formule devient le coefficient de l'ion &nbsp;·&nbsp; vérifier que Σ(charges +) = Σ(charges −)</div>
+  </div>
+
+  <h3 class="sh">4 · Le piège-star : Sr(IO₃)₂ (annales 2022)</h3>
+  <div class="callout crit"><p><strong>Sr(IO₃)₂ → 1 Sr²⁺ + 2 IO₃⁻.</strong> Les parenthèses indiquent que l'ion <em>iodate</em> IO₃⁻ est présent <strong>2 fois</strong>. On ne casse PAS l'iodate (IO₃⁻ reste entier, c'est un ion polyatomique). Le double piège : croire qu'il y a 1 seul IO₃⁻, ou décomposer IO₃⁻ en I + O. C'est exactement l'écueil de 2022-Q1/Q29.</p></div>
+  <p>Règle générale : un <strong>ion polyatomique</strong> (SO₄²⁻, NO₃⁻, IO₃⁻, CO₃²⁻, PO₄³⁻, NH₄⁺…) reste groupé lors de la dissociation. Seule la liaison ionique entre le cation et l'anion se rompt.</p>
+
+  <h3 class="sh">5 · Concentration des ions</h3>
+  <p>Après dissociation totale, la concentration d'un ion = concentration du sel × son <strong>indice</strong> dans la formule (déjà rencontré en D1/D2).</p>
+  <div class="fbox warnbox">
+    <div class="ftag">★ Concentration ionique</div>
+    <div class="formula">[ion] <span class="op">=</span> indice <span class="op">×</span> C<sub>sel</sub></div>
+    <div class="units">ex. CaCl₂ 0,1 M → [Ca²⁺] = 0,1 ; [Cl⁻] = 2 × 0,1 = 0,2 mol/L<br>concentration <b>totale en ions</b> = somme de toutes les concentrations ioniques</div>
+  </div>
+
+  <h3 class="sh">6 · Le taux (ou degré) de dissociation α</h3>
+  <p>Le degré de dissociation <span class="mono">α</span> mesure la fraction de soluté effectivement dissociée. Sans unité, entre 0 et 1 (ou 0 à 100 %).</p>
+  <div class="fbox">
+    <div class="ftag">Degré de dissociation</div>
+    <div class="formula">α <span class="op">=</span> n<sub>dissocié</sub> / n<sub>initial</sub></div>
+    <div class="units">électrolyte <b>fort</b> : α ≈ 1 (≈ 100 %) &nbsp;·&nbsp; électrolyte <b>faible</b> : α ≪ 1 (quelques %)</div>
+  </div>
+
+  <h3 class="sh">7 · Conductivité &amp; électroneutralité</h3>
+  <p>Plus une solution contient d'ions (et plus ils sont chargés), mieux elle conduit. À <strong>concentration égale</strong>, un électrolyte fort conduit beaucoup mieux qu'un faible (qui libère peu d'ions). L'eau pure et les solutions de non-électrolytes ne conduisent (quasiment) pas.</p>
+  <p>Enfin, toute solution est <strong>globalement neutre</strong> : la somme des charges positives égale la somme des charges négatives.</p>
+  <div class="fbox">
+    <div class="ftag">Électroneutralité</div>
+    <div class="formula">Σ (z<sub>+</sub> · [cations]) <span class="op">=</span> Σ (z<sub>−</sub> · [anions])</div>
+    <div class="units">z = valeur absolue de la charge de l'ion &nbsp;·&nbsp; ex. solution de CaCl₂ : 2·[Ca²⁺] = 1·[Cl⁻]</div>
+  </div>
+
+  <div class="callout gold"><p><strong>Synthèse.</strong> Électrolyte = libère des ions = conduit. Fort = dissociation totale (sels, acides/bases forts) ; faible = partielle (CH₃COOH, NH₃…) ; non-électrolyte = aucun ion (sucre). On écrit la dissociation en gardant les ions polyatomiques entiers et en respectant les indices, puis [ion] = indice × C<sub>sel</sub>.</p></div>
+</section>
+
+<!-- ===== 02 FORMULES ===== -->
+<section class="panel" id="form">
+  <h2 class="dh">Formulaire — électrolytes</h2>
+  <p class="panel-lede">Moins de calculs ici que dans les autres chapitres : l'essentiel est de bien classer (fort/faible) et de bien compter les ions.</p>
+
+  <div class="fbox warnbox">
+    <div class="ftag">★ Concentration d'un ion</div>
+    <div class="formula">[ion] <span class="op">=</span> indice <span class="op">×</span> C<sub>sel</sub></div>
+    <div class="units">indice = nombre de cet ion dans la formule (après dissociation totale)</div>
+  </div>
+
+  <div class="fbox">
+    <div class="ftag">Concentration totale en ions</div>
+    <div class="formula">[ions]<sub>tot</sub> <span class="op">=</span> Σ [chaque ion]</div>
+    <div class="units">ex. CaCl₂ C → [Ca²⁺] + [Cl⁻] = C + 2C = 3C</div>
+  </div>
+
+  <div class="fbox">
+    <div class="ftag">Degré de dissociation</div>
+    <div class="formula">α <span class="op">=</span> n<sub>dissocié</sub> / n<sub>initial</sub></div>
+    <div class="units">sans unité, 0 → 1 &nbsp;·&nbsp; fort : α ≈ 1 &nbsp;·&nbsp; faible : α ≪ 1</div>
+  </div>
+
+  <div class="fbox">
+    <div class="ftag">Électroneutralité de la solution</div>
+    <div class="formula">Σ z<sub>+</sub>[cations] <span class="op">=</span> Σ z<sub>−</sub>[anions]</div>
+    <div class="units">z = |charge| de l'ion &nbsp;·&nbsp; toute solution est globalement neutre</div>
+  </div>
+
+  <div class="callout gold"><p><strong>Règle d'écriture.</strong> Dissociation : indice de la formule → coefficient de l'ion ; ions polyatomiques (SO₄²⁻, NO₃⁻, IO₃⁻, CO₃²⁻, PO₄³⁻, NH₄⁺) restent <strong>entiers</strong> ; vérifier la conservation de la charge.</p></div>
+</section>
+
+<!-- ===== 03 EXEMPLES ===== -->
+<section class="panel" id="ex">
+  <h2 class="dh">Exemples résolus</h2>
+  <p class="panel-lede">Six exemples : classer, écrire la dissociation, compter les ions (dont Sr(IO₃)₂), vérifier l'électroneutralité, comparer la conductivité.</p>
+
+  <div class="ex">
+    <div class="ex-head"><span class="ex-num">Exemple 1</span><span class="ex-title">Classer fort / faible / non-électrolyte</span></div>
+    <p class="ex-q">Classe : NaCl, CH₃COOH, glucose, HNO₃, NH₃.</p>
+    <div class="ex-sol">
+      <div class="step">NaCl → sel soluble → <strong>électrolyte fort</strong></div>
+      <div class="step">CH₃COOH → acide faible → <strong>électrolyte faible</strong></div>
+      <div class="step">glucose → molécule neutre, pas d'ions → <strong>non-électrolyte</strong></div>
+      <div class="step">HNO₃ → acide fort → <strong>électrolyte fort</strong></div>
+      <div class="step">NH₃ → base faible → <strong>électrolyte faible</strong></div>
+      <div class="ex-res">Forts : NaCl, HNO₃ · Faibles : CH₃COOH, NH₃ · Non-électrolyte : glucose.</div>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-head"><span class="ex-num">Exemple 2</span><span class="ex-title">Écrire des équations de dissociation</span></div>
+    <p class="ex-q">Écris la dissociation de K₂SO₄ et de Al(NO₃)₃.</p>
+    <div class="ex-sol">
+      <div class="step">K₂SO₄ : 2 K⁺ d'un côté, 1 sulfate entier de l'autre : <span class="calc">K₂SO₄ → 2 K⁺ + SO₄²⁻</span></div>
+      <div class="step">Vérif charge : 2(+1) + 1(−2) = 0 ✓</div>
+      <div class="step">Al(NO₃)₃ : 1 Al³⁺, 3 nitrates entiers : <span class="calc">Al(NO₃)₃ → Al³⁺ + 3 NO₃⁻</span></div>
+      <div class="step">Vérif charge : (+3) + 3(−1) = 0 ✓</div>
+      <div class="ex-res">K₂SO₄ → 2 K⁺ + SO₄²⁻ ; Al(NO₃)₃ → Al³⁺ + 3 NO₃⁻ (sulfate et nitrate restent entiers).</div>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-head"><span class="ex-num">Exemple 3</span><span class="ex-title">Le piège Sr(IO₃)₂</span></div>
+    <p class="ex-q">Écris la dissociation de Sr(IO₃)₂ et donne le nombre total d'ions libérés par formule.</p>
+    <div class="ex-sol">
+      <div class="step">Les parenthèses + indice 2 → 2 ions iodate (entiers) : <span class="calc">Sr(IO₃)₂ → Sr²⁺ + 2 IO₃⁻</span></div>
+      <div class="step">Vérif charge : (+2) + 2(−1) = 0 ✓</div>
+      <div class="step">Nombre d'ions par formule : 1 (Sr²⁺) + 2 (IO₃⁻) = <strong>3 ions</strong></div>
+      <div class="ex-res">Sr(IO₃)₂ → Sr²⁺ + 2 IO₃⁻ : 3 ions au total. Ne jamais casser IO₃⁻, ni oublier le « ×2 ».</div>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-head"><span class="ex-num">Exemple 4</span><span class="ex-title">Concentrations ioniques</span></div>
+    <p class="ex-q">On dissout 0,15 mol/L de Al₂(SO₄)₃ (dissociation totale). Donne [Al³⁺], [SO₄²⁻] et la concentration totale en ions.</p>
+    <div class="ex-sol">
+      <div class="step">Dissociation : <span class="calc">Al₂(SO₄)₃ → 2 Al³⁺ + 3 SO₄²⁻</span></div>
+      <div class="step">Concentrations : <span class="calc">[Al³⁺] = 2 × 0,15 = 0,30 mol/L ; [SO₄²⁻] = 3 × 0,15 = 0,45 mol/L</span></div>
+      <div class="step">Total ions : <span class="calc">0,30 + 0,45 = 0,75 mol/L (= 5 × 0,15, car 5 ions par formule)</span></div>
+      <div class="ex-res">[Al³⁺] = 0,30 · [SO₄²⁻] = 0,45 · total = 0,75 mol/L.</div>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-head"><span class="ex-num">Exemple 5</span><span class="ex-title">Vérifier l'électroneutralité</span></div>
+    <p class="ex-q">Vérifie que la solution de l'exemple 4 est électriquement neutre.</p>
+    <div class="ex-sol">
+      <div class="step">Charges + : <span class="calc">z₊ × [Al³⁺] = 3 × 0,30 = 0,90</span></div>
+      <div class="step">Charges − : <span class="calc">z₋ × [SO₄²⁻] = 2 × 0,45 = 0,90</span></div>
+      <div class="ex-res">0,90 = 0,90 ✓ La solution est bien neutre (chaque charge + a sa charge −).</div>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-head"><span class="ex-num">Exemple 6</span><span class="ex-title">Comparer la conductivité</span></div>
+    <p class="ex-q">À 0,1 mol/L, classe par conductivité décroissante : HCl, CH₃COOH, glucose.</p>
+    <div class="ex-sol">
+      <div class="step">HCl : acide fort, totalement dissocié → beaucoup d'ions → <strong>conduit le mieux</strong></div>
+      <div class="step">CH₃COOH : acide faible, peu dissocié (α faible) → peu d'ions → conduit faiblement</div>
+      <div class="step">glucose : non-électrolyte, aucun ion → ne conduit pas</div>
+      <div class="ex-res">HCl &gt; CH₃COOH &gt; glucose. La conductivité suit la quantité d'ions libérés.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 04 EXERCICES ===== -->
+<section class="panel" id="exo">
+  <h2 class="dh">Exercices</h2>
+  <p class="panel-lede">Huit exercices : classification, dissociation, comptage d'ions (dont le piège des polyatomiques), α et électroneutralité.</p>
+
+  <div class="exo">
+    <div class="exo-q"><span class="lab">Exercice 1</span><p>Classe en électrolyte fort, faible ou non-électrolyte : KOH, HF, saccharose, H₂SO₄, NH₃.</p></div>
+    <details><summary>Voir la correction</summary><div class="exo-sol">
+      KOH = base forte → <strong>fort</strong> ; HF = acide faible → <strong>faible</strong> ; saccharose → <strong>non-électrolyte</strong> ; H₂SO₄ = acide fort → <strong>fort</strong> ; NH₃ = base faible → <strong>faible</strong>.
+      <div class="ex-res">Forts : KOH, H₂SO₄ · Faibles : HF, NH₃ · Non-électrolyte : saccharose.</div>
+    </div></details>
+  </div>
+
+  <div class="exo">
+    <div class="exo-q"><span class="lab">Exercice 2</span><p>Écris les équations de dissociation de MgCl₂, Na₃PO₄ et (NH₄)₂SO₄.</p></div>
+    <details><summary>Voir la correction</summary><div class="exo-sol">
+      <span class="calc">MgCl₂ → Mg²⁺ + 2 Cl⁻</span>
+      <span class="calc">Na₃PO₄ → 3 Na⁺ + PO₄³⁻</span>
+      <span class="calc">(NH₄)₂SO₄ → 2 NH₄⁺ + SO₄²⁻</span>
+      <div class="ex-res">Phosphate et sulfate restent entiers ; l'ammonium NH₄⁺ aussi (2 fois ici).</div>
+    </div></details>
+  </div>
+
+  <div class="exo">
+    <div class="exo-q"><span class="lab">Exercice 3 · piège polyatomique</span><p>Écris la dissociation de Ca(NO₃)₂ et indique le nombre total d'ions libérés par formule.</p></div>
+    <details><summary>Voir la correction</summary><div class="exo-sol">
+      <span class="calc">Ca(NO₃)₂ → Ca²⁺ + 2 NO₃⁻</span>
+      Charge : (+2) + 2(−1) = 0 ✓. Ions : 1 + 2 = 3.
+      <div class="ex-res">3 ions par formule (le nitrate reste entier, présent 2 fois).</div>
+    </div></details>
+  </div>
+
+  <div class="exo">
+    <div class="exo-q"><span class="lab">Exercice 4 · concentrations</span><p>On dissout 0,20 mol/L de K₃PO₄ (dissociation totale). Donne [K⁺], [PO₄³⁻] et la concentration totale en ions.</p></div>
+    <details><summary>Voir la correction</summary><div class="exo-sol">
+      <span class="calc">K₃PO₄ → 3 K⁺ + PO₄³⁻</span>
+      <span class="calc">[K⁺] = 3 × 0,20 = 0,60 mol/L ; [PO₄³⁻] = 0,20 mol/L</span>
+      <span class="calc">total = 0,60 + 0,20 = 0,80 mol/L (= 4 ions × 0,20)</span>
+      <div class="ex-res">[K⁺] = 0,60 · [PO₄³⁻] = 0,20 · total = 0,80 mol/L</div>
+    </div></details>
+  </div>
+
+  <div class="exo">
+    <div class="exo-q"><span class="lab">Exercice 5 · Sr(IO₃)₂ (annales 2022)</span><p>On prépare 250 mL de solution avec 0,050 mol de Sr(IO₃)₂ (totalement dissocié). Donne [Sr²⁺] et [IO₃⁻].</p></div>
+    <details><summary>Voir la correction</summary><div class="exo-sol">
+      <span class="calc">C(sel) = 0,050 / 0,250 = 0,20 mol/L</span>
+      <span class="calc">Sr(IO₃)₂ → Sr²⁺ + 2 IO₃⁻</span>
+      <span class="calc">[Sr²⁺] = 1 × 0,20 = 0,20 mol/L ; [IO₃⁻] = 2 × 0,20 = 0,40 mol/L</span>
+      <div class="ex-res">[Sr²⁺] = 0,20 mol/L ; [IO₃⁻] = 0,40 mol/L. Le « ×2 » de l'iodate est le cœur du piège.</div>
+    </div></details>
+  </div>
+
+  <div class="exo">
+    <div class="exo-q"><span class="lab">Exercice 6 · degré de dissociation</span><p>Une solution contient 0,10 mol d'acide acétique, dont 4,0 × 10⁻³ mol sont dissociées. Calcule le degré de dissociation α.</p></div>
+    <details><summary>Voir la correction</summary><div class="exo-sol">
+      <span class="calc">α = n<sub>dissocié</sub> / n<sub>initial</sub> = 4,0×10⁻³ / 0,10 = 0,040</span>
+      <div class="ex-res">α = 0,040 (soit 4 %). Valeur faible → cohérent avec un acide faible.</div>
+    </div></details>
+  </div>
+
+  <div class="exo">
+    <div class="exo-q"><span class="lab">Exercice 7 · électroneutralité</span><p>Une solution de Na₂SO₄ à 0,10 mol/L est-elle électriquement neutre ? Vérifie par le calcul.</p></div>
+    <details><summary>Voir la correction</summary><div class="exo-sol">
+      <span class="calc">Na₂SO₄ → 2 Na⁺ + SO₄²⁻ → [Na⁺] = 0,20 ; [SO₄²⁻] = 0,10</span>
+      <span class="calc">charges + : 1 × 0,20 = 0,20 ; charges − : 2 × 0,10 = 0,20</span>
+      <div class="ex-res">0,20 = 0,20 ✓ La solution est neutre.</div>
+    </div></details>
+  </div>
+
+  <div class="exo">
+    <div class="exo-q"><span class="lab">Exercice 8 · conductivité (raisonnement)</span><p>On dispose de quatre solutions à 0,1 mol/L : NaCl, glucose, CH₃COOH, MgCl₂. Classe-les de la meilleure à la moins bonne conductrice et justifie.</p></div>
+    <details><summary>Voir la correction</summary><div class="exo-sol">
+      MgCl₂ → 3 ions (Mg²⁺ + 2 Cl⁻), charges élevées → conduit le mieux.
+      NaCl → 2 ions, fort → bon conducteur (moins que MgCl₂).
+      CH₃COOH → faible, peu d'ions → conduit faiblement.
+      glucose → non-électrolyte → ne conduit pas.
+      <div class="ex-res">MgCl₂ &gt; NaCl &gt; CH₃COOH &gt; glucose. (Plus d'ions et plus de charges = meilleure conductivité.)</div>
+    </div></details>
+  </div>
+</section>
+
+<!-- ===== 05 QCM ===== -->
+<section class="panel" id="qcm">
+  <h2 class="dh">QCM — entraînement</h2>
+  <p class="panel-lede">Sept questions de style ARES (dissociation &amp; électrolytes). Clique : correction immédiate, score automatique.</p>
+
+  <div class="qcm" data-correct="C">
+    <div class="qcm-q"><span class="qn">Q1</span><span>Parmi ces espèces, laquelle est un électrolyte FORT ?</span></div>
+    <div class="qcm-src">Style ARES · classification forts/faibles</div>
+    <button class="opt" data-opt="A"><span class="ol">A.</span>CH₃COOH</button>
+    <button class="opt" data-opt="B"><span class="ol">B.</span>NH₃</button>
+    <button class="opt" data-opt="C"><span class="ol">C.</span>HCl</button>
+    <button class="opt" data-opt="D"><span class="ol">D.</span>le saccharose</button>
+    <div class="qcm-exp"></div>
+  </div>
+
+  <div class="qcm" data-correct="C">
+    <div class="qcm-q"><span class="qn">Q2</span><span>Laquelle de ces substances est un NON-électrolyte (sa solution ne conduit pas) ?</span></div>
+    <div class="qcm-src">Style ARES · non-électrolyte</div>
+    <button class="opt" data-opt="A"><span class="ol">A.</span>NaCl</button>
+    <button class="opt" data-opt="B"><span class="ol">B.</span>HNO₃</button>
+    <button class="opt" data-opt="C"><span class="ol">C.</span>le glucose</button>
+    <button class="opt" data-opt="D"><span class="ol">D.</span>KOH</button>
+    <div class="qcm-exp"></div>
+  </div>
+
+  <div class="qcm" data-correct="A">
+    <div class="qcm-q"><span class="qn">Q3</span><span>La dissociation totale de Sr(IO₃)₂ donne :</span></div>
+    <div class="qcm-src">Style ARES · piège polyatomique (2022-Q1/Q29)</div>
+    <button class="opt" data-opt="A"><span class="ol">A.</span>1 Sr²⁺ + 2 IO₃⁻</button>
+    <button class="opt" data-opt="B"><span class="ol">B.</span>1 Sr²⁺ + 1 IO₃²⁻</button>
+    <button class="opt" data-opt="C"><span class="ol">C.</span>2 Sr⁺ + 1 IO₃²⁻</button>
+    <button class="opt" data-opt="D"><span class="ol">D.</span>1 Sr²⁺ + 2 I⁻ + 6 O²⁻</button>
+    <div class="qcm-exp"></div>
+  </div>
+
+  <div class="qcm" data-correct="C">
+    <div class="qcm-q"><span class="qn">Q4</span><span>On dissout 0,20 mol/L de Al₂(SO₄)₃ (dissociation totale). La concentration en ions sulfate [SO₄²⁻] est :</span></div>
+    <div class="qcm-src">Style ARES · comptage d'ions</div>
+    <button class="opt" data-opt="A"><span class="ol">A.</span>0,20 mol/L</button>
+    <button class="opt" data-opt="B"><span class="ol">B.</span>0,40 mol/L</button>
+    <button class="opt" data-opt="C"><span class="ol">C.</span>0,60 mol/L</button>
+    <button class="opt" data-opt="D"><span class="ol">D.</span>0,30 mol/L</button>
+    <div class="qcm-exp"></div>
+  </div>
+
+  <div class="qcm" data-correct="C">
+    <div class="qcm-q"><span class="qn">Q5</span><span>Pour une solution de CaCl₂ à 0,10 mol/L (totalement dissocié), la concentration TOTALE en ions (cations + anions) est :</span></div>
+    <div class="qcm-src">Style ARES · concentration totale en ions</div>
+    <button class="opt" data-opt="A"><span class="ol">A.</span>0,10 mol/L</button>
+    <button class="opt" data-opt="B"><span class="ol">B.</span>0,20 mol/L</button>
+    <button class="opt" data-opt="C"><span class="ol">C.</span>0,30 mol/L</button>
+    <button class="opt" data-opt="D"><span class="ol">D.</span>0,15 mol/L</button>
+    <div class="qcm-exp"></div>
+  </div>
+
+  <div class="qcm" data-correct="C">
+    <div class="qcm-q"><span class="qn">Q6</span><span>Un acide faible en solution aqueuse :</span></div>
+    <div class="qcm-src">Style ARES · conceptuel (degré de dissociation)</div>
+    <button class="opt" data-opt="A"><span class="ol">A.</span>est totalement dissocié (α = 1)</button>
+    <button class="opt" data-opt="B"><span class="ol">B.</span>ne libère aucun ion</button>
+    <button class="opt" data-opt="C"><span class="ol">C.</span>est partiellement dissocié (α &lt; 1), un équilibre s'établit</button>
+    <button class="opt" data-opt="D"><span class="ol">D.</span>conduit mieux qu'un acide fort de même concentration</button>
+    <div class="qcm-exp"></div>
+  </div>
+
+  <div class="qcm" data-correct="A">
+    <div class="qcm-q"><span class="qn">Q7</span><span>À concentration égale (0,1 mol/L), quelle solution conduit le mieux le courant ?</span></div>
+    <div class="qcm-src">Style ARES · conductivité</div>
+    <button class="opt" data-opt="A"><span class="ol">A.</span>HCl</button>
+    <button class="opt" data-opt="B"><span class="ol">B.</span>CH₃COOH</button>
+    <button class="opt" data-opt="C"><span class="ol">C.</span>l'éthanol</button>
+    <button class="opt" data-opt="D"><span class="ol">D.</span>l'eau pure</button>
+    <div class="qcm-exp"></div>
+  </div>
+
+  <div id="score" style="margin-top:1.5rem;padding:1.1rem 1.4rem;background:var(--accent);color:#FAF6F0;border-radius:9px;font-family:'IBM Plex Mono',monospace;font-size:.9rem;display:none">
+    Score : <span id="score-val">0</span> / 7
+  </div>
+</section>
+
+<!-- ===== 06 ASTUCES ===== -->
+<section class="panel" id="tips">
+  <h2 class="dh">Astuces &amp; moyens mnémotechniques</h2>
+  <p class="panel-lede">Pour classer sans hésiter et compter les ions sans piège.</p>
+
+  <div class="tip">
+    <div class="tip-ic">①</div>
+    <div><h4>Les 6 acides forts par cœur</h4>
+      <p>Tout le reste est faible. Retiens la courte liste, c'est plus efficace que d'apprendre les faibles.</p>
+      <span class="mnemo">FORTS : HCl · HBr · HI · HNO₃ · H₂SO₄ · HClO₄ &nbsp;(HF est FAIBLE !)</span>
+    </div>
+  </div>
+
+  <div class="tip">
+    <div class="tip-ic">②</div>
+    <div><h4>Bases fortes = hydroxydes de métaux des colonnes 1 et 2</h4>
+      <p>NaOH, KOH, LiOH (alcalins) ; Ca(OH)₂, Ba(OH)₂ (alcalino-terreux). NH₃ n'a pas de OH dans sa formule → base faible.</p>
+    </div>
+  </div>
+
+  <div class="tip">
+    <div class="tip-ic">③</div>
+    <div><h4>Le sucre ne conduit pas</h4>
+      <p>Glucose, saccharose, éthanol, glycérol : molécules neutres → non-électrolytes. C'est le contre-exemple favori des QCM (« laquelle ne conduit pas »).</p>
+    </div>
+  </div>
+
+  <div class="tip">
+    <div class="tip-ic">④</div>
+    <div><h4>Les parenthèses = un ion polyatomique × indice</h4>
+      <p>Devant un « (…)ₙ », l'ion entre parenthèses reste entier et apparaît n fois. Ne casse jamais SO₄²⁻, NO₃⁻, IO₃⁻, CO₃²⁻, PO₄³⁻, NH₄⁺.</p>
+      <span class="mnemo">Sr(IO₃)₂ → Sr²⁺ + 2 IO₃⁻ (jamais I + O !)</span>
+    </div>
+  </div>
+
+  <div class="tip">
+    <div class="tip-ic">⑤</div>
+    <div><h4>[ion] = indice × C, et vérifie la neutralité</h4>
+      <p>Multiplie la concentration du sel par l'indice de l'ion. Contrôle : Σ charges + = Σ charges −. Si ça ne colle pas, tu as mal compté un indice.</p>
+    </div>
+  </div>
+
+  <div class="tip">
+    <div class="tip-ic">⑥</div>
+    <div><h4>Conductivité = nombre d'ions × charges</h4>
+      <p>À concentration égale : plus d'ions libérés (fort &gt; faible &gt; non-électrolyte) et charges plus élevées = meilleure conduction.</p>
+      <span class="mnemo">MgCl₂ (3 ions) &gt; NaCl (2 ions) &gt; CH₃COOH &gt; sucre</span>
+    </div>
+  </div>
+
+  <div class="chap-nav">
+    <a href="Module_D_Chapitre_3.html">← Chapitre D3</a>
+    <a href="Module_D_index.html">Index du module D</a>
+    <a href="Module_D_QCM_general.html">QCM général →</a>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <p>Chimie ARES · Module D · Chapitre D4 — Électrolytes &amp; dissociation</p>
+  <p>Préparation au Concours d'entrée en Médecine 2026</p>
+</footer>
+
+<script>
+const tabs=document.querySelectorAll('.tab');
+const panels=document.querySelectorAll('.panel');
+tabs.forEach(t=>t.addEventListener('click',()=>{
+  tabs.forEach(x=>x.classList.remove('active'));
+  panels.forEach(p=>p.classList.remove('active'));
+  t.classList.add('active');
+  document.getElementById(t.dataset.tab).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}));
+
+const explanations={
+  Q1:"HCl est un acide fort → électrolyte fort (dissociation totale). CH₃COOH et NH₃ sont des électrolytes faibles ; le saccharose est un non-électrolyte.",
+  Q2:"Le glucose se dissout sous forme de molécules neutres : aucun ion, donc aucune conduction. NaCl, HNO₃ et KOH libèrent tous des ions (électrolytes).",
+  Q3:"Sr(IO₃)₂ → Sr²⁺ + 2 IO₃⁻. Les parenthèses indiquent 2 ions iodate, qui restent ENTIERS (on ne casse pas IO₃⁻ en I + O). Charge : (+2) + 2(−1) = 0 ✓. C'est le piège exact de 2022-Q1/Q29.",
+  Q4:"Al₂(SO₄)₃ → 2 Al³⁺ + 3 SO₄²⁻. [SO₄²⁻] = 3 × 0,20 = 0,60 mol/L. Oublier l'indice 3 (réponse 0,20) est l'erreur classique.",
+  Q5:"CaCl₂ → Ca²⁺ + 2 Cl⁻ = 3 ions par formule. [ions]_tot = (1+2) × 0,10 = 0,30 mol/L.",
+  Q6:"Un acide faible n'est que partiellement dissocié (α < 1) : il s'établit un équilibre entre la forme moléculaire et les ions. A et B sont faux ; D est faux car, à concentration égale, un acide faible libère MOINS d'ions qu'un fort, donc conduit moins.",
+  Q7:"HCl est un électrolyte fort totalement dissocié → maximum d'ions → meilleure conduction. CH₃COOH (faible) conduit peu ; l'éthanol et l'eau pure ne conduisent quasiment pas."
+};
+let correct=0;
+document.querySelectorAll('.qcm').forEach(q=>{
+  const right=q.dataset.correct;
+  const exp=q.querySelector('.qcm-exp');
+  const qn=q.querySelector('.qn').textContent.trim();
+  q.querySelectorAll('.opt').forEach(opt=>{
+    opt.addEventListener('click',()=>{
+      if(q.dataset.done)return;
+      q.dataset.done="1";
+      const ok=opt.dataset.opt===right;
+      if(ok)correct++;
+      q.querySelectorAll('.opt').forEach(o=>{
+        o.disabled=true;
+        if(o.dataset.opt===right)o.classList.add('correct');
+        else if(o===opt)o.classList.add('wrong');
+        else o.classList.add('dim');
+      });
+      exp.innerHTML=(ok?"<strong>✓ Correct.</strong> ":"<strong>✗ Incorrect.</strong> ")+explanations[qn];
+      exp.classList.add('show',ok?'ok':'no');
+      const sc=document.getElementById('score');
+      sc.style.display='block';
+      document.getElementById('score-val').textContent=correct;
+    });
+  });
+});
+</script>
+</body>
+</html>
